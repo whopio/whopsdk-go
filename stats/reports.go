@@ -1989,11 +1989,17 @@ func (p *PartnerRevenueLinesReportsResponsePageInfo) String() string {
 type PlatformTrendsReportsRequestBreakdownBy string
 
 const (
-	PlatformTrendsReportsRequestBreakdownByBusinessType    PlatformTrendsReportsRequestBreakdownBy = "business_type"
-	PlatformTrendsReportsRequestBreakdownByIndustryType    PlatformTrendsReportsRequestBreakdownBy = "industry_type"
-	PlatformTrendsReportsRequestBreakdownByProductCategory PlatformTrendsReportsRequestBreakdownBy = "product_category"
-	PlatformTrendsReportsRequestBreakdownByAccountCountry  PlatformTrendsReportsRequestBreakdownBy = "account_country"
-	PlatformTrendsReportsRequestBreakdownByCustomerCountry PlatformTrendsReportsRequestBreakdownBy = "customer_country"
+	PlatformTrendsReportsRequestBreakdownByBusinessType            PlatformTrendsReportsRequestBreakdownBy = "business_type"
+	PlatformTrendsReportsRequestBreakdownByIndustryType            PlatformTrendsReportsRequestBreakdownBy = "industry_type"
+	PlatformTrendsReportsRequestBreakdownByProductCategory         PlatformTrendsReportsRequestBreakdownBy = "product_category"
+	PlatformTrendsReportsRequestBreakdownByAccountCountry          PlatformTrendsReportsRequestBreakdownBy = "account_country"
+	PlatformTrendsReportsRequestBreakdownByCustomerCountry         PlatformTrendsReportsRequestBreakdownBy = "customer_country"
+	PlatformTrendsReportsRequestBreakdownByOrderValueBand          PlatformTrendsReportsRequestBreakdownBy = "order_value_band"
+	PlatformTrendsReportsRequestBreakdownByCustomerAgeBand         PlatformTrendsReportsRequestBreakdownBy = "customer_age_band"
+	PlatformTrendsReportsRequestBreakdownByOwnerAgeBand            PlatformTrendsReportsRequestBreakdownBy = "owner_age_band"
+	PlatformTrendsReportsRequestBreakdownByBusinessAgeBand         PlatformTrendsReportsRequestBreakdownBy = "business_age_band"
+	PlatformTrendsReportsRequestBreakdownByProductsPerBusinessBand PlatformTrendsReportsRequestBreakdownBy = "products_per_business_band"
+	PlatformTrendsReportsRequestBreakdownByPaymentsPerCustomerBand PlatformTrendsReportsRequestBreakdownBy = "payments_per_customer_band"
 )
 
 func NewPlatformTrendsReportsRequestBreakdownByFromString(s string) (PlatformTrendsReportsRequestBreakdownBy, error) {
@@ -2008,6 +2014,18 @@ func NewPlatformTrendsReportsRequestBreakdownByFromString(s string) (PlatformTre
 		return PlatformTrendsReportsRequestBreakdownByAccountCountry, nil
 	case "customer_country":
 		return PlatformTrendsReportsRequestBreakdownByCustomerCountry, nil
+	case "order_value_band":
+		return PlatformTrendsReportsRequestBreakdownByOrderValueBand, nil
+	case "customer_age_band":
+		return PlatformTrendsReportsRequestBreakdownByCustomerAgeBand, nil
+	case "owner_age_band":
+		return PlatformTrendsReportsRequestBreakdownByOwnerAgeBand, nil
+	case "business_age_band":
+		return PlatformTrendsReportsRequestBreakdownByBusinessAgeBand, nil
+	case "products_per_business_band":
+		return PlatformTrendsReportsRequestBreakdownByProductsPerBusinessBand, nil
+	case "payments_per_customer_band":
+		return PlatformTrendsReportsRequestBreakdownByPaymentsPerCustomerBand, nil
 	}
 	var t PlatformTrendsReportsRequestBreakdownBy
 	return "", fmt.Errorf("%s is not a valid %T", s, t)
@@ -2077,6 +2095,15 @@ const (
 	PlatformTrendsReportsRequestOrderAvgBusinessAge     PlatformTrendsReportsRequestOrder = "avg_business_age"
 	PlatformTrendsReportsRequestOrderAvgOwnerAge        PlatformTrendsReportsRequestOrder = "avg_owner_age"
 	PlatformTrendsReportsRequestOrderAvgCustomerAge     PlatformTrendsReportsRequestOrder = "avg_customer_age"
+	PlatformTrendsReportsRequestOrderP10GrossRevenue    PlatformTrendsReportsRequestOrder = "p10_gross_revenue"
+	PlatformTrendsReportsRequestOrderP25GrossRevenue    PlatformTrendsReportsRequestOrder = "p25_gross_revenue"
+	PlatformTrendsReportsRequestOrderP75GrossRevenue    PlatformTrendsReportsRequestOrder = "p75_gross_revenue"
+	PlatformTrendsReportsRequestOrderP90GrossRevenue    PlatformTrendsReportsRequestOrder = "p90_gross_revenue"
+	PlatformTrendsReportsRequestOrderWhopIndex          PlatformTrendsReportsRequestOrder = "whop_index"
+	PlatformTrendsReportsRequestOrderCheckouts          PlatformTrendsReportsRequestOrder = "checkouts"
+	PlatformTrendsReportsRequestOrderPaymentStarted     PlatformTrendsReportsRequestOrder = "payment_started"
+	PlatformTrendsReportsRequestOrderCompletedCheckouts PlatformTrendsReportsRequestOrder = "completed_checkouts"
+	PlatformTrendsReportsRequestOrderCheckoutConversion PlatformTrendsReportsRequestOrder = "checkout_conversion"
 )
 
 func NewPlatformTrendsReportsRequestOrderFromString(s string) (PlatformTrendsReportsRequestOrder, error) {
@@ -2107,6 +2134,24 @@ func NewPlatformTrendsReportsRequestOrderFromString(s string) (PlatformTrendsRep
 		return PlatformTrendsReportsRequestOrderAvgOwnerAge, nil
 	case "avg_customer_age":
 		return PlatformTrendsReportsRequestOrderAvgCustomerAge, nil
+	case "p10_gross_revenue":
+		return PlatformTrendsReportsRequestOrderP10GrossRevenue, nil
+	case "p25_gross_revenue":
+		return PlatformTrendsReportsRequestOrderP25GrossRevenue, nil
+	case "p75_gross_revenue":
+		return PlatformTrendsReportsRequestOrderP75GrossRevenue, nil
+	case "p90_gross_revenue":
+		return PlatformTrendsReportsRequestOrderP90GrossRevenue, nil
+	case "whop_index":
+		return PlatformTrendsReportsRequestOrderWhopIndex, nil
+	case "checkouts":
+		return PlatformTrendsReportsRequestOrderCheckouts, nil
+	case "payment_started":
+		return PlatformTrendsReportsRequestOrderPaymentStarted, nil
+	case "completed_checkouts":
+		return PlatformTrendsReportsRequestOrderCompletedCheckouts, nil
+	case "checkout_conversion":
+		return PlatformTrendsReportsRequestOrderCheckoutConversion, nil
 	}
 	var t PlatformTrendsReportsRequestOrder
 	return "", fmt.Errorf("%s is not a valid %T", s, t)
@@ -2754,46 +2799,78 @@ func (p *PlatformTrendsReportsResponseDataReportsItem) String() string {
 }
 
 var (
-	platformTrendsReportsResponseDataReportsItemRowsItemFieldAccountCountry     = big.NewInt(1 << 0)
-	platformTrendsReportsResponseDataReportsItemRowsItemFieldAov                = big.NewInt(1 << 1)
-	platformTrendsReportsResponseDataReportsItemRowsItemFieldAvgBusinessAge     = big.NewInt(1 << 2)
-	platformTrendsReportsResponseDataReportsItemRowsItemFieldAvgCustomerAge     = big.NewInt(1 << 3)
-	platformTrendsReportsResponseDataReportsItemRowsItemFieldAvgOwnerAge        = big.NewInt(1 << 4)
-	platformTrendsReportsResponseDataReportsItemRowsItemFieldBusinessType       = big.NewInt(1 << 5)
-	platformTrendsReportsResponseDataReportsItemRowsItemFieldBusinesses         = big.NewInt(1 << 6)
-	platformTrendsReportsResponseDataReportsItemRowsItemFieldCustomerCountry    = big.NewInt(1 << 7)
-	platformTrendsReportsResponseDataReportsItemRowsItemFieldCustomers          = big.NewInt(1 << 8)
-	platformTrendsReportsResponseDataReportsItemRowsItemFieldGrossRevenue       = big.NewInt(1 << 9)
-	platformTrendsReportsResponseDataReportsItemRowsItemFieldIndustryType       = big.NewInt(1 << 10)
-	platformTrendsReportsResponseDataReportsItemRowsItemFieldMedianGrossRevenue = big.NewInt(1 << 11)
-	platformTrendsReportsResponseDataReportsItemRowsItemFieldNewBusinesses      = big.NewInt(1 << 12)
-	platformTrendsReportsResponseDataReportsItemRowsItemFieldNewCustomers       = big.NewInt(1 << 13)
-	platformTrendsReportsResponseDataReportsItemRowsItemFieldPayments           = big.NewInt(1 << 14)
-	platformTrendsReportsResponseDataReportsItemRowsItemFieldProductCategory    = big.NewInt(1 << 15)
-	platformTrendsReportsResponseDataReportsItemRowsItemFieldProducts           = big.NewInt(1 << 16)
-	platformTrendsReportsResponseDataReportsItemRowsItemFieldRepeatRate         = big.NewInt(1 << 17)
+	platformTrendsReportsResponseDataReportsItemRowsItemFieldAccountCountry          = big.NewInt(1 << 0)
+	platformTrendsReportsResponseDataReportsItemRowsItemFieldAov                     = big.NewInt(1 << 1)
+	platformTrendsReportsResponseDataReportsItemRowsItemFieldAvgBusinessAge          = big.NewInt(1 << 2)
+	platformTrendsReportsResponseDataReportsItemRowsItemFieldAvgCustomerAge          = big.NewInt(1 << 3)
+	platformTrendsReportsResponseDataReportsItemRowsItemFieldAvgOwnerAge             = big.NewInt(1 << 4)
+	platformTrendsReportsResponseDataReportsItemRowsItemFieldBusinessAgeBand         = big.NewInt(1 << 5)
+	platformTrendsReportsResponseDataReportsItemRowsItemFieldBusinessType            = big.NewInt(1 << 6)
+	platformTrendsReportsResponseDataReportsItemRowsItemFieldBusinesses              = big.NewInt(1 << 7)
+	platformTrendsReportsResponseDataReportsItemRowsItemFieldCheckoutConversion      = big.NewInt(1 << 8)
+	platformTrendsReportsResponseDataReportsItemRowsItemFieldCheckouts               = big.NewInt(1 << 9)
+	platformTrendsReportsResponseDataReportsItemRowsItemFieldCompletedCheckouts      = big.NewInt(1 << 10)
+	platformTrendsReportsResponseDataReportsItemRowsItemFieldCustomerAgeBand         = big.NewInt(1 << 11)
+	platformTrendsReportsResponseDataReportsItemRowsItemFieldCustomerCountry         = big.NewInt(1 << 12)
+	platformTrendsReportsResponseDataReportsItemRowsItemFieldCustomers               = big.NewInt(1 << 13)
+	platformTrendsReportsResponseDataReportsItemRowsItemFieldGrossRevenue            = big.NewInt(1 << 14)
+	platformTrendsReportsResponseDataReportsItemRowsItemFieldIndustryType            = big.NewInt(1 << 15)
+	platformTrendsReportsResponseDataReportsItemRowsItemFieldIndustryTypeGroup       = big.NewInt(1 << 16)
+	platformTrendsReportsResponseDataReportsItemRowsItemFieldMedianGrossRevenue      = big.NewInt(1 << 17)
+	platformTrendsReportsResponseDataReportsItemRowsItemFieldNewBusinesses           = big.NewInt(1 << 18)
+	platformTrendsReportsResponseDataReportsItemRowsItemFieldNewCustomers            = big.NewInt(1 << 19)
+	platformTrendsReportsResponseDataReportsItemRowsItemFieldOrderValueBand          = big.NewInt(1 << 20)
+	platformTrendsReportsResponseDataReportsItemRowsItemFieldOwnerAgeBand            = big.NewInt(1 << 21)
+	platformTrendsReportsResponseDataReportsItemRowsItemFieldP10GrossRevenue         = big.NewInt(1 << 22)
+	platformTrendsReportsResponseDataReportsItemRowsItemFieldP25GrossRevenue         = big.NewInt(1 << 23)
+	platformTrendsReportsResponseDataReportsItemRowsItemFieldP75GrossRevenue         = big.NewInt(1 << 24)
+	platformTrendsReportsResponseDataReportsItemRowsItemFieldP90GrossRevenue         = big.NewInt(1 << 25)
+	platformTrendsReportsResponseDataReportsItemRowsItemFieldPaymentStarted          = big.NewInt(1 << 26)
+	platformTrendsReportsResponseDataReportsItemRowsItemFieldPayments                = big.NewInt(1 << 27)
+	platformTrendsReportsResponseDataReportsItemRowsItemFieldPaymentsPerCustomerBand = big.NewInt(1 << 28)
+	platformTrendsReportsResponseDataReportsItemRowsItemFieldProductCategory         = big.NewInt(1 << 29)
+	platformTrendsReportsResponseDataReportsItemRowsItemFieldProducts                = big.NewInt(1 << 30)
+	platformTrendsReportsResponseDataReportsItemRowsItemFieldProductsPerBusinessBand = big.NewInt(1 << 31)
+	platformTrendsReportsResponseDataReportsItemRowsItemFieldRepeatRate              = big.NewInt(1 << 32)
+	platformTrendsReportsResponseDataReportsItemRowsItemFieldWhopIndex               = big.NewInt(1 << 33)
 )
 
 // platformTrendsReportsResponseDataReportsItemRowsItemNullableFields maps the wire names of PlatformTrendsReportsResponseDataReportsItemRowsItem's nullable fields (required or optional) to their field bits.
 var platformTrendsReportsResponseDataReportsItemRowsItemNullableFields = map[string]*big.Int{
-	"account_country":      platformTrendsReportsResponseDataReportsItemRowsItemFieldAccountCountry,
-	"aov":                  platformTrendsReportsResponseDataReportsItemRowsItemFieldAov,
-	"avg_business_age":     platformTrendsReportsResponseDataReportsItemRowsItemFieldAvgBusinessAge,
-	"avg_customer_age":     platformTrendsReportsResponseDataReportsItemRowsItemFieldAvgCustomerAge,
-	"avg_owner_age":        platformTrendsReportsResponseDataReportsItemRowsItemFieldAvgOwnerAge,
-	"business_type":        platformTrendsReportsResponseDataReportsItemRowsItemFieldBusinessType,
-	"businesses":           platformTrendsReportsResponseDataReportsItemRowsItemFieldBusinesses,
-	"customer_country":     platformTrendsReportsResponseDataReportsItemRowsItemFieldCustomerCountry,
-	"customers":            platformTrendsReportsResponseDataReportsItemRowsItemFieldCustomers,
-	"gross_revenue":        platformTrendsReportsResponseDataReportsItemRowsItemFieldGrossRevenue,
-	"industry_type":        platformTrendsReportsResponseDataReportsItemRowsItemFieldIndustryType,
-	"median_gross_revenue": platformTrendsReportsResponseDataReportsItemRowsItemFieldMedianGrossRevenue,
-	"new_businesses":       platformTrendsReportsResponseDataReportsItemRowsItemFieldNewBusinesses,
-	"new_customers":        platformTrendsReportsResponseDataReportsItemRowsItemFieldNewCustomers,
-	"payments":             platformTrendsReportsResponseDataReportsItemRowsItemFieldPayments,
-	"product_category":     platformTrendsReportsResponseDataReportsItemRowsItemFieldProductCategory,
-	"products":             platformTrendsReportsResponseDataReportsItemRowsItemFieldProducts,
-	"repeat_rate":          platformTrendsReportsResponseDataReportsItemRowsItemFieldRepeatRate,
+	"account_country":            platformTrendsReportsResponseDataReportsItemRowsItemFieldAccountCountry,
+	"aov":                        platformTrendsReportsResponseDataReportsItemRowsItemFieldAov,
+	"avg_business_age":           platformTrendsReportsResponseDataReportsItemRowsItemFieldAvgBusinessAge,
+	"avg_customer_age":           platformTrendsReportsResponseDataReportsItemRowsItemFieldAvgCustomerAge,
+	"avg_owner_age":              platformTrendsReportsResponseDataReportsItemRowsItemFieldAvgOwnerAge,
+	"business_age_band":          platformTrendsReportsResponseDataReportsItemRowsItemFieldBusinessAgeBand,
+	"business_type":              platformTrendsReportsResponseDataReportsItemRowsItemFieldBusinessType,
+	"businesses":                 platformTrendsReportsResponseDataReportsItemRowsItemFieldBusinesses,
+	"checkout_conversion":        platformTrendsReportsResponseDataReportsItemRowsItemFieldCheckoutConversion,
+	"checkouts":                  platformTrendsReportsResponseDataReportsItemRowsItemFieldCheckouts,
+	"completed_checkouts":        platformTrendsReportsResponseDataReportsItemRowsItemFieldCompletedCheckouts,
+	"customer_age_band":          platformTrendsReportsResponseDataReportsItemRowsItemFieldCustomerAgeBand,
+	"customer_country":           platformTrendsReportsResponseDataReportsItemRowsItemFieldCustomerCountry,
+	"customers":                  platformTrendsReportsResponseDataReportsItemRowsItemFieldCustomers,
+	"gross_revenue":              platformTrendsReportsResponseDataReportsItemRowsItemFieldGrossRevenue,
+	"industry_type":              platformTrendsReportsResponseDataReportsItemRowsItemFieldIndustryType,
+	"industry_type_group":        platformTrendsReportsResponseDataReportsItemRowsItemFieldIndustryTypeGroup,
+	"median_gross_revenue":       platformTrendsReportsResponseDataReportsItemRowsItemFieldMedianGrossRevenue,
+	"new_businesses":             platformTrendsReportsResponseDataReportsItemRowsItemFieldNewBusinesses,
+	"new_customers":              platformTrendsReportsResponseDataReportsItemRowsItemFieldNewCustomers,
+	"order_value_band":           platformTrendsReportsResponseDataReportsItemRowsItemFieldOrderValueBand,
+	"owner_age_band":             platformTrendsReportsResponseDataReportsItemRowsItemFieldOwnerAgeBand,
+	"p10_gross_revenue":          platformTrendsReportsResponseDataReportsItemRowsItemFieldP10GrossRevenue,
+	"p25_gross_revenue":          platformTrendsReportsResponseDataReportsItemRowsItemFieldP25GrossRevenue,
+	"p75_gross_revenue":          platformTrendsReportsResponseDataReportsItemRowsItemFieldP75GrossRevenue,
+	"p90_gross_revenue":          platformTrendsReportsResponseDataReportsItemRowsItemFieldP90GrossRevenue,
+	"payment_started":            platformTrendsReportsResponseDataReportsItemRowsItemFieldPaymentStarted,
+	"payments":                   platformTrendsReportsResponseDataReportsItemRowsItemFieldPayments,
+	"payments_per_customer_band": platformTrendsReportsResponseDataReportsItemRowsItemFieldPaymentsPerCustomerBand,
+	"product_category":           platformTrendsReportsResponseDataReportsItemRowsItemFieldProductCategory,
+	"products":                   platformTrendsReportsResponseDataReportsItemRowsItemFieldProducts,
+	"products_per_business_band": platformTrendsReportsResponseDataReportsItemRowsItemFieldProductsPerBusinessBand,
+	"repeat_rate":                platformTrendsReportsResponseDataReportsItemRowsItemFieldRepeatRate,
+	"whop_index":                 platformTrendsReportsResponseDataReportsItemRowsItemFieldWhopIndex,
 }
 
 type PlatformTrendsReportsResponseDataReportsItemRowsItem struct {
@@ -2805,29 +2882,55 @@ type PlatformTrendsReportsResponseDataReportsItemRowsItem struct {
 	// Average age in years of the paying customers.
 	AvgCustomerAge *float64 `json:"avg_customer_age,omitempty" url:"avg_customer_age,omitempty"`
 	// Average age in years of those businesses' owners.
-	AvgOwnerAge  *float64                                                          `json:"avg_owner_age,omitempty" url:"avg_owner_age,omitempty"`
-	BusinessType *PlatformTrendsReportsResponseDataReportsItemRowsItemBusinessType `json:"business_type,omitempty" url:"business_type,omitempty"`
+	AvgOwnerAge     *float64                                                             `json:"avg_owner_age,omitempty" url:"avg_owner_age,omitempty"`
+	BusinessAgeBand *PlatformTrendsReportsResponseDataReportsItemRowsItemBusinessAgeBand `json:"business_age_band,omitempty" url:"business_age_band,omitempty"`
+	BusinessType    *PlatformTrendsReportsResponseDataReportsItemRowsItemBusinessType    `json:"business_type,omitempty" url:"business_type,omitempty"`
 	// Businesses with a paid payment.
-	Businesses      *int                                                                 `json:"businesses,omitempty" url:"businesses,omitempty"`
-	CustomerCountry *PlatformTrendsReportsResponseDataReportsItemRowsItemCustomerCountry `json:"customer_country,omitempty" url:"customer_country,omitempty"`
+	Businesses *int `json:"businesses,omitempty" url:"businesses,omitempty"`
+	// Completed checkouts over checkouts, as a fraction.
+	CheckoutConversion *float64 `json:"checkout_conversion,omitempty" url:"checkout_conversion,omitempty"`
+	// Checkout sessions opened in the window, by the industry of the business selling.
+	Checkouts *int `json:"checkouts,omitempty" url:"checkouts,omitempty"`
+	// Of those checkouts, the ones that completed.
+	CompletedCheckouts *int                                                                 `json:"completed_checkouts,omitempty" url:"completed_checkouts,omitempty"`
+	CustomerAgeBand    *PlatformTrendsReportsResponseDataReportsItemRowsItemCustomerAgeBand `json:"customer_age_band,omitempty" url:"customer_age_band,omitempty"`
+	CustomerCountry    *PlatformTrendsReportsResponseDataReportsItemRowsItemCustomerCountry `json:"customer_country,omitempty" url:"customer_country,omitempty"`
 	// Distinct paying customers. A customer who pays in two groups counts in both.
 	Customers *int `json:"customers,omitempty" url:"customers,omitempty"`
 	// Paid sales, before refunds and fees, measured the way an account's gross revenue is.
 	GrossRevenue *v2.Money                                                         `json:"gross_revenue,omitempty" url:"gross_revenue,omitempty"`
 	IndustryType *PlatformTrendsReportsResponseDataReportsItemRowsItemIndustryType `json:"industry_type,omitempty" url:"industry_type,omitempty"`
+	// Slug linking the row's `industry_type` with related industry types under other business types, such as trading courses and trading bots. Rides on `industry_type` rows.
+	IndustryTypeGroup *PlatformTrendsReportsResponseDataReportsItemRowsItemIndustryTypeGroup `json:"industry_type_group,omitempty" url:"industry_type_group,omitempty"`
 	// The median paid volume per business that sold.
 	MedianGrossRevenue *v2.Money `json:"median_gross_revenue,omitempty" url:"median_gross_revenue,omitempty"`
 	// Businesses created in the window that also sold in it.
 	NewBusinesses *int `json:"new_businesses,omitempty" url:"new_businesses,omitempty"`
 	// Customers who joined Whop in the window and paid in it. A customer who pays in two groups counts in both.
-	NewCustomers *int `json:"new_customers,omitempty" url:"new_customers,omitempty"`
+	NewCustomers   *int                                                                `json:"new_customers,omitempty" url:"new_customers,omitempty"`
+	OrderValueBand *PlatformTrendsReportsResponseDataReportsItemRowsItemOrderValueBand `json:"order_value_band,omitempty" url:"order_value_band,omitempty"`
+	OwnerAgeBand   *PlatformTrendsReportsResponseDataReportsItemRowsItemOwnerAgeBand   `json:"owner_age_band,omitempty" url:"owner_age_band,omitempty"`
+	// The 10th percentile of paid volume per business that sold.
+	P10GrossRevenue *v2.Money `json:"p10_gross_revenue,omitempty" url:"p10_gross_revenue,omitempty"`
+	// The 25th percentile of paid volume per business that sold.
+	P25GrossRevenue *v2.Money `json:"p25_gross_revenue,omitempty" url:"p25_gross_revenue,omitempty"`
+	// The 75th percentile of paid volume per business that sold.
+	P75GrossRevenue *v2.Money `json:"p75_gross_revenue,omitempty" url:"p75_gross_revenue,omitempty"`
+	// The 90th percentile of paid volume per business that sold.
+	P90GrossRevenue *v2.Money `json:"p90_gross_revenue,omitempty" url:"p90_gross_revenue,omitempty"`
+	// Of those checkouts, the ones where a payment was submitted.
+	PaymentStarted *int `json:"payment_started,omitempty" url:"payment_started,omitempty"`
 	// Paid payments.
-	Payments        *int                                                                 `json:"payments,omitempty" url:"payments,omitempty"`
-	ProductCategory *PlatformTrendsReportsResponseDataReportsItemRowsItemProductCategory `json:"product_category,omitempty" url:"product_category,omitempty"`
+	Payments                *int                                                                         `json:"payments,omitempty" url:"payments,omitempty"`
+	PaymentsPerCustomerBand *PlatformTrendsReportsResponseDataReportsItemRowsItemPaymentsPerCustomerBand `json:"payments_per_customer_band,omitempty" url:"payments_per_customer_band,omitempty"`
+	ProductCategory         *PlatformTrendsReportsResponseDataReportsItemRowsItemProductCategory         `json:"product_category,omitempty" url:"product_category,omitempty"`
 	// Products with a paid payment.
-	Products *int `json:"products,omitempty" url:"products,omitempty"`
+	Products                *int                                                                         `json:"products,omitempty" url:"products,omitempty"`
+	ProductsPerBusinessBand *PlatformTrendsReportsResponseDataReportsItemRowsItemProductsPerBusinessBand `json:"products_per_business_band,omitempty" url:"products_per_business_band,omitempty"`
 	// Share of customers who paid more than once, as a fraction.
 	RepeatRate *float64 `json:"repeat_rate,omitempty" url:"repeat_rate,omitempty"`
+	// Market opportunity score from 0 to 100. It weighs business earnings, businesses above $1,000 per month, customer growth, competition, and newcomers.
+	WhopIndex *int `json:"whop_index,omitempty" url:"whop_index,omitempty"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -2871,6 +2974,13 @@ func (p *PlatformTrendsReportsResponseDataReportsItemRowsItem) GetAvgOwnerAge() 
 	return p.AvgOwnerAge
 }
 
+func (p *PlatformTrendsReportsResponseDataReportsItemRowsItem) GetBusinessAgeBand() *PlatformTrendsReportsResponseDataReportsItemRowsItemBusinessAgeBand {
+	if p == nil {
+		return nil
+	}
+	return p.BusinessAgeBand
+}
+
 func (p *PlatformTrendsReportsResponseDataReportsItemRowsItem) GetBusinessType() *PlatformTrendsReportsResponseDataReportsItemRowsItemBusinessType {
 	if p == nil {
 		return nil
@@ -2883,6 +2993,34 @@ func (p *PlatformTrendsReportsResponseDataReportsItemRowsItem) GetBusinesses() *
 		return nil
 	}
 	return p.Businesses
+}
+
+func (p *PlatformTrendsReportsResponseDataReportsItemRowsItem) GetCheckoutConversion() *float64 {
+	if p == nil {
+		return nil
+	}
+	return p.CheckoutConversion
+}
+
+func (p *PlatformTrendsReportsResponseDataReportsItemRowsItem) GetCheckouts() *int {
+	if p == nil {
+		return nil
+	}
+	return p.Checkouts
+}
+
+func (p *PlatformTrendsReportsResponseDataReportsItemRowsItem) GetCompletedCheckouts() *int {
+	if p == nil {
+		return nil
+	}
+	return p.CompletedCheckouts
+}
+
+func (p *PlatformTrendsReportsResponseDataReportsItemRowsItem) GetCustomerAgeBand() *PlatformTrendsReportsResponseDataReportsItemRowsItemCustomerAgeBand {
+	if p == nil {
+		return nil
+	}
+	return p.CustomerAgeBand
 }
 
 func (p *PlatformTrendsReportsResponseDataReportsItemRowsItem) GetCustomerCountry() *PlatformTrendsReportsResponseDataReportsItemRowsItemCustomerCountry {
@@ -2913,6 +3051,13 @@ func (p *PlatformTrendsReportsResponseDataReportsItemRowsItem) GetIndustryType()
 	return p.IndustryType
 }
 
+func (p *PlatformTrendsReportsResponseDataReportsItemRowsItem) GetIndustryTypeGroup() *PlatformTrendsReportsResponseDataReportsItemRowsItemIndustryTypeGroup {
+	if p == nil {
+		return nil
+	}
+	return p.IndustryTypeGroup
+}
+
 func (p *PlatformTrendsReportsResponseDataReportsItemRowsItem) GetMedianGrossRevenue() *v2.Money {
 	if p == nil {
 		return nil
@@ -2934,11 +3079,67 @@ func (p *PlatformTrendsReportsResponseDataReportsItemRowsItem) GetNewCustomers()
 	return p.NewCustomers
 }
 
+func (p *PlatformTrendsReportsResponseDataReportsItemRowsItem) GetOrderValueBand() *PlatformTrendsReportsResponseDataReportsItemRowsItemOrderValueBand {
+	if p == nil {
+		return nil
+	}
+	return p.OrderValueBand
+}
+
+func (p *PlatformTrendsReportsResponseDataReportsItemRowsItem) GetOwnerAgeBand() *PlatformTrendsReportsResponseDataReportsItemRowsItemOwnerAgeBand {
+	if p == nil {
+		return nil
+	}
+	return p.OwnerAgeBand
+}
+
+func (p *PlatformTrendsReportsResponseDataReportsItemRowsItem) GetP10GrossRevenue() *v2.Money {
+	if p == nil {
+		return nil
+	}
+	return p.P10GrossRevenue
+}
+
+func (p *PlatformTrendsReportsResponseDataReportsItemRowsItem) GetP25GrossRevenue() *v2.Money {
+	if p == nil {
+		return nil
+	}
+	return p.P25GrossRevenue
+}
+
+func (p *PlatformTrendsReportsResponseDataReportsItemRowsItem) GetP75GrossRevenue() *v2.Money {
+	if p == nil {
+		return nil
+	}
+	return p.P75GrossRevenue
+}
+
+func (p *PlatformTrendsReportsResponseDataReportsItemRowsItem) GetP90GrossRevenue() *v2.Money {
+	if p == nil {
+		return nil
+	}
+	return p.P90GrossRevenue
+}
+
+func (p *PlatformTrendsReportsResponseDataReportsItemRowsItem) GetPaymentStarted() *int {
+	if p == nil {
+		return nil
+	}
+	return p.PaymentStarted
+}
+
 func (p *PlatformTrendsReportsResponseDataReportsItemRowsItem) GetPayments() *int {
 	if p == nil {
 		return nil
 	}
 	return p.Payments
+}
+
+func (p *PlatformTrendsReportsResponseDataReportsItemRowsItem) GetPaymentsPerCustomerBand() *PlatformTrendsReportsResponseDataReportsItemRowsItemPaymentsPerCustomerBand {
+	if p == nil {
+		return nil
+	}
+	return p.PaymentsPerCustomerBand
 }
 
 func (p *PlatformTrendsReportsResponseDataReportsItemRowsItem) GetProductCategory() *PlatformTrendsReportsResponseDataReportsItemRowsItemProductCategory {
@@ -2955,11 +3156,25 @@ func (p *PlatformTrendsReportsResponseDataReportsItemRowsItem) GetProducts() *in
 	return p.Products
 }
 
+func (p *PlatformTrendsReportsResponseDataReportsItemRowsItem) GetProductsPerBusinessBand() *PlatformTrendsReportsResponseDataReportsItemRowsItemProductsPerBusinessBand {
+	if p == nil {
+		return nil
+	}
+	return p.ProductsPerBusinessBand
+}
+
 func (p *PlatformTrendsReportsResponseDataReportsItemRowsItem) GetRepeatRate() *float64 {
 	if p == nil {
 		return nil
 	}
 	return p.RepeatRate
+}
+
+func (p *PlatformTrendsReportsResponseDataReportsItemRowsItem) GetWhopIndex() *int {
+	if p == nil {
+		return nil
+	}
+	return p.WhopIndex
 }
 
 func (p *PlatformTrendsReportsResponseDataReportsItemRowsItem) GetExtraProperties() map[string]interface{} {
@@ -3013,6 +3228,13 @@ func (p *PlatformTrendsReportsResponseDataReportsItemRowsItem) SetAvgOwnerAge(av
 	p.require(platformTrendsReportsResponseDataReportsItemRowsItemFieldAvgOwnerAge)
 }
 
+// SetBusinessAgeBand sets the BusinessAgeBand field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PlatformTrendsReportsResponseDataReportsItemRowsItem) SetBusinessAgeBand(businessAgeBand *PlatformTrendsReportsResponseDataReportsItemRowsItemBusinessAgeBand) {
+	p.BusinessAgeBand = businessAgeBand
+	p.require(platformTrendsReportsResponseDataReportsItemRowsItemFieldBusinessAgeBand)
+}
+
 // SetBusinessType sets the BusinessType field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
 func (p *PlatformTrendsReportsResponseDataReportsItemRowsItem) SetBusinessType(businessType *PlatformTrendsReportsResponseDataReportsItemRowsItemBusinessType) {
@@ -3025,6 +3247,34 @@ func (p *PlatformTrendsReportsResponseDataReportsItemRowsItem) SetBusinessType(b
 func (p *PlatformTrendsReportsResponseDataReportsItemRowsItem) SetBusinesses(businesses *int) {
 	p.Businesses = businesses
 	p.require(platformTrendsReportsResponseDataReportsItemRowsItemFieldBusinesses)
+}
+
+// SetCheckoutConversion sets the CheckoutConversion field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PlatformTrendsReportsResponseDataReportsItemRowsItem) SetCheckoutConversion(checkoutConversion *float64) {
+	p.CheckoutConversion = checkoutConversion
+	p.require(platformTrendsReportsResponseDataReportsItemRowsItemFieldCheckoutConversion)
+}
+
+// SetCheckouts sets the Checkouts field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PlatformTrendsReportsResponseDataReportsItemRowsItem) SetCheckouts(checkouts *int) {
+	p.Checkouts = checkouts
+	p.require(platformTrendsReportsResponseDataReportsItemRowsItemFieldCheckouts)
+}
+
+// SetCompletedCheckouts sets the CompletedCheckouts field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PlatformTrendsReportsResponseDataReportsItemRowsItem) SetCompletedCheckouts(completedCheckouts *int) {
+	p.CompletedCheckouts = completedCheckouts
+	p.require(platformTrendsReportsResponseDataReportsItemRowsItemFieldCompletedCheckouts)
+}
+
+// SetCustomerAgeBand sets the CustomerAgeBand field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PlatformTrendsReportsResponseDataReportsItemRowsItem) SetCustomerAgeBand(customerAgeBand *PlatformTrendsReportsResponseDataReportsItemRowsItemCustomerAgeBand) {
+	p.CustomerAgeBand = customerAgeBand
+	p.require(platformTrendsReportsResponseDataReportsItemRowsItemFieldCustomerAgeBand)
 }
 
 // SetCustomerCountry sets the CustomerCountry field and marks it as non-optional;
@@ -3055,6 +3305,13 @@ func (p *PlatformTrendsReportsResponseDataReportsItemRowsItem) SetIndustryType(i
 	p.require(platformTrendsReportsResponseDataReportsItemRowsItemFieldIndustryType)
 }
 
+// SetIndustryTypeGroup sets the IndustryTypeGroup field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PlatformTrendsReportsResponseDataReportsItemRowsItem) SetIndustryTypeGroup(industryTypeGroup *PlatformTrendsReportsResponseDataReportsItemRowsItemIndustryTypeGroup) {
+	p.IndustryTypeGroup = industryTypeGroup
+	p.require(platformTrendsReportsResponseDataReportsItemRowsItemFieldIndustryTypeGroup)
+}
+
 // SetMedianGrossRevenue sets the MedianGrossRevenue field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
 func (p *PlatformTrendsReportsResponseDataReportsItemRowsItem) SetMedianGrossRevenue(medianGrossRevenue *v2.Money) {
@@ -3076,11 +3333,67 @@ func (p *PlatformTrendsReportsResponseDataReportsItemRowsItem) SetNewCustomers(n
 	p.require(platformTrendsReportsResponseDataReportsItemRowsItemFieldNewCustomers)
 }
 
+// SetOrderValueBand sets the OrderValueBand field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PlatformTrendsReportsResponseDataReportsItemRowsItem) SetOrderValueBand(orderValueBand *PlatformTrendsReportsResponseDataReportsItemRowsItemOrderValueBand) {
+	p.OrderValueBand = orderValueBand
+	p.require(platformTrendsReportsResponseDataReportsItemRowsItemFieldOrderValueBand)
+}
+
+// SetOwnerAgeBand sets the OwnerAgeBand field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PlatformTrendsReportsResponseDataReportsItemRowsItem) SetOwnerAgeBand(ownerAgeBand *PlatformTrendsReportsResponseDataReportsItemRowsItemOwnerAgeBand) {
+	p.OwnerAgeBand = ownerAgeBand
+	p.require(platformTrendsReportsResponseDataReportsItemRowsItemFieldOwnerAgeBand)
+}
+
+// SetP10GrossRevenue sets the P10GrossRevenue field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PlatformTrendsReportsResponseDataReportsItemRowsItem) SetP10GrossRevenue(p10GrossRevenue *v2.Money) {
+	p.P10GrossRevenue = p10GrossRevenue
+	p.require(platformTrendsReportsResponseDataReportsItemRowsItemFieldP10GrossRevenue)
+}
+
+// SetP25GrossRevenue sets the P25GrossRevenue field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PlatformTrendsReportsResponseDataReportsItemRowsItem) SetP25GrossRevenue(p25GrossRevenue *v2.Money) {
+	p.P25GrossRevenue = p25GrossRevenue
+	p.require(platformTrendsReportsResponseDataReportsItemRowsItemFieldP25GrossRevenue)
+}
+
+// SetP75GrossRevenue sets the P75GrossRevenue field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PlatformTrendsReportsResponseDataReportsItemRowsItem) SetP75GrossRevenue(p75GrossRevenue *v2.Money) {
+	p.P75GrossRevenue = p75GrossRevenue
+	p.require(platformTrendsReportsResponseDataReportsItemRowsItemFieldP75GrossRevenue)
+}
+
+// SetP90GrossRevenue sets the P90GrossRevenue field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PlatformTrendsReportsResponseDataReportsItemRowsItem) SetP90GrossRevenue(p90GrossRevenue *v2.Money) {
+	p.P90GrossRevenue = p90GrossRevenue
+	p.require(platformTrendsReportsResponseDataReportsItemRowsItemFieldP90GrossRevenue)
+}
+
+// SetPaymentStarted sets the PaymentStarted field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PlatformTrendsReportsResponseDataReportsItemRowsItem) SetPaymentStarted(paymentStarted *int) {
+	p.PaymentStarted = paymentStarted
+	p.require(platformTrendsReportsResponseDataReportsItemRowsItemFieldPaymentStarted)
+}
+
 // SetPayments sets the Payments field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
 func (p *PlatformTrendsReportsResponseDataReportsItemRowsItem) SetPayments(payments *int) {
 	p.Payments = payments
 	p.require(platformTrendsReportsResponseDataReportsItemRowsItemFieldPayments)
+}
+
+// SetPaymentsPerCustomerBand sets the PaymentsPerCustomerBand field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PlatformTrendsReportsResponseDataReportsItemRowsItem) SetPaymentsPerCustomerBand(paymentsPerCustomerBand *PlatformTrendsReportsResponseDataReportsItemRowsItemPaymentsPerCustomerBand) {
+	p.PaymentsPerCustomerBand = paymentsPerCustomerBand
+	p.require(platformTrendsReportsResponseDataReportsItemRowsItemFieldPaymentsPerCustomerBand)
 }
 
 // SetProductCategory sets the ProductCategory field and marks it as non-optional;
@@ -3097,11 +3410,25 @@ func (p *PlatformTrendsReportsResponseDataReportsItemRowsItem) SetProducts(produ
 	p.require(platformTrendsReportsResponseDataReportsItemRowsItemFieldProducts)
 }
 
+// SetProductsPerBusinessBand sets the ProductsPerBusinessBand field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PlatformTrendsReportsResponseDataReportsItemRowsItem) SetProductsPerBusinessBand(productsPerBusinessBand *PlatformTrendsReportsResponseDataReportsItemRowsItemProductsPerBusinessBand) {
+	p.ProductsPerBusinessBand = productsPerBusinessBand
+	p.require(platformTrendsReportsResponseDataReportsItemRowsItemFieldProductsPerBusinessBand)
+}
+
 // SetRepeatRate sets the RepeatRate field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
 func (p *PlatformTrendsReportsResponseDataReportsItemRowsItem) SetRepeatRate(repeatRate *float64) {
 	p.RepeatRate = repeatRate
 	p.require(platformTrendsReportsResponseDataReportsItemRowsItemFieldRepeatRate)
+}
+
+// SetWhopIndex sets the WhopIndex field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PlatformTrendsReportsResponseDataReportsItemRowsItem) SetWhopIndex(whopIndex *int) {
+	p.WhopIndex = whopIndex
+	p.require(platformTrendsReportsResponseDataReportsItemRowsItemFieldWhopIndex)
 }
 
 func (p *PlatformTrendsReportsResponseDataReportsItemRowsItem) UnmarshalJSON(data []byte) error {
@@ -3258,6 +3585,110 @@ func (p *PlatformTrendsReportsResponseDataReportsItemRowsItemAccountCountry) Str
 }
 
 var (
+	platformTrendsReportsResponseDataReportsItemRowsItemBusinessAgeBandFieldID   = big.NewInt(1 << 0)
+	platformTrendsReportsResponseDataReportsItemRowsItemBusinessAgeBandFieldName = big.NewInt(1 << 1)
+)
+
+type PlatformTrendsReportsResponseDataReportsItemRowsItemBusinessAgeBand struct {
+	// The value's id, such as `options_trading`.
+	ID string `json:"id" url:"id"`
+	// The value's display name.
+	Name string `json:"name" url:"name"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (p *PlatformTrendsReportsResponseDataReportsItemRowsItemBusinessAgeBand) GetID() string {
+	if p == nil {
+		return ""
+	}
+	return p.ID
+}
+
+func (p *PlatformTrendsReportsResponseDataReportsItemRowsItemBusinessAgeBand) GetName() string {
+	if p == nil {
+		return ""
+	}
+	return p.Name
+}
+
+func (p *PlatformTrendsReportsResponseDataReportsItemRowsItemBusinessAgeBand) GetExtraProperties() map[string]interface{} {
+	if p == nil {
+		return nil
+	}
+	return p.extraProperties
+}
+
+func (p *PlatformTrendsReportsResponseDataReportsItemRowsItemBusinessAgeBand) require(field *big.Int) {
+	next := new(big.Int)
+	if p.explicitFields != nil {
+		next.Set(p.explicitFields)
+	}
+	next.Or(next, field)
+	p.explicitFields = next
+}
+
+// SetID sets the ID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PlatformTrendsReportsResponseDataReportsItemRowsItemBusinessAgeBand) SetID(id string) {
+	p.ID = id
+	p.require(platformTrendsReportsResponseDataReportsItemRowsItemBusinessAgeBandFieldID)
+}
+
+// SetName sets the Name field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PlatformTrendsReportsResponseDataReportsItemRowsItemBusinessAgeBand) SetName(name string) {
+	p.Name = name
+	p.require(platformTrendsReportsResponseDataReportsItemRowsItemBusinessAgeBandFieldName)
+}
+
+func (p *PlatformTrendsReportsResponseDataReportsItemRowsItemBusinessAgeBand) UnmarshalJSON(data []byte) error {
+	type unmarshaler PlatformTrendsReportsResponseDataReportsItemRowsItemBusinessAgeBand
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*p = PlatformTrendsReportsResponseDataReportsItemRowsItemBusinessAgeBand(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *p)
+	if err != nil {
+		return err
+	}
+	p.extraProperties = extraProperties
+	p.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (p *PlatformTrendsReportsResponseDataReportsItemRowsItemBusinessAgeBand) MarshalJSON() ([]byte, error) {
+	type embed PlatformTrendsReportsResponseDataReportsItemRowsItemBusinessAgeBand
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*p),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, p.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (p *PlatformTrendsReportsResponseDataReportsItemRowsItemBusinessAgeBand) String() string {
+	if p == nil {
+		return "<nil>"
+	}
+	if len(p.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(p.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(p); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", p)
+}
+
+var (
 	platformTrendsReportsResponseDataReportsItemRowsItemBusinessTypeFieldID   = big.NewInt(1 << 0)
 	platformTrendsReportsResponseDataReportsItemRowsItemBusinessTypeFieldName = big.NewInt(1 << 1)
 )
@@ -3347,6 +3778,110 @@ func (p *PlatformTrendsReportsResponseDataReportsItemRowsItemBusinessType) Marsh
 }
 
 func (p *PlatformTrendsReportsResponseDataReportsItemRowsItemBusinessType) String() string {
+	if p == nil {
+		return "<nil>"
+	}
+	if len(p.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(p.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(p); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", p)
+}
+
+var (
+	platformTrendsReportsResponseDataReportsItemRowsItemCustomerAgeBandFieldID   = big.NewInt(1 << 0)
+	platformTrendsReportsResponseDataReportsItemRowsItemCustomerAgeBandFieldName = big.NewInt(1 << 1)
+)
+
+type PlatformTrendsReportsResponseDataReportsItemRowsItemCustomerAgeBand struct {
+	// The value's id, such as `options_trading`.
+	ID string `json:"id" url:"id"`
+	// The value's display name.
+	Name string `json:"name" url:"name"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (p *PlatformTrendsReportsResponseDataReportsItemRowsItemCustomerAgeBand) GetID() string {
+	if p == nil {
+		return ""
+	}
+	return p.ID
+}
+
+func (p *PlatformTrendsReportsResponseDataReportsItemRowsItemCustomerAgeBand) GetName() string {
+	if p == nil {
+		return ""
+	}
+	return p.Name
+}
+
+func (p *PlatformTrendsReportsResponseDataReportsItemRowsItemCustomerAgeBand) GetExtraProperties() map[string]interface{} {
+	if p == nil {
+		return nil
+	}
+	return p.extraProperties
+}
+
+func (p *PlatformTrendsReportsResponseDataReportsItemRowsItemCustomerAgeBand) require(field *big.Int) {
+	next := new(big.Int)
+	if p.explicitFields != nil {
+		next.Set(p.explicitFields)
+	}
+	next.Or(next, field)
+	p.explicitFields = next
+}
+
+// SetID sets the ID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PlatformTrendsReportsResponseDataReportsItemRowsItemCustomerAgeBand) SetID(id string) {
+	p.ID = id
+	p.require(platformTrendsReportsResponseDataReportsItemRowsItemCustomerAgeBandFieldID)
+}
+
+// SetName sets the Name field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PlatformTrendsReportsResponseDataReportsItemRowsItemCustomerAgeBand) SetName(name string) {
+	p.Name = name
+	p.require(platformTrendsReportsResponseDataReportsItemRowsItemCustomerAgeBandFieldName)
+}
+
+func (p *PlatformTrendsReportsResponseDataReportsItemRowsItemCustomerAgeBand) UnmarshalJSON(data []byte) error {
+	type unmarshaler PlatformTrendsReportsResponseDataReportsItemRowsItemCustomerAgeBand
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*p = PlatformTrendsReportsResponseDataReportsItemRowsItemCustomerAgeBand(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *p)
+	if err != nil {
+		return err
+	}
+	p.extraProperties = extraProperties
+	p.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (p *PlatformTrendsReportsResponseDataReportsItemRowsItemCustomerAgeBand) MarshalJSON() ([]byte, error) {
+	type embed PlatformTrendsReportsResponseDataReportsItemRowsItemCustomerAgeBand
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*p),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, p.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (p *PlatformTrendsReportsResponseDataReportsItemRowsItemCustomerAgeBand) String() string {
 	if p == nil {
 		return "<nil>"
 	}
@@ -3570,6 +4105,423 @@ func (p *PlatformTrendsReportsResponseDataReportsItemRowsItemIndustryType) Strin
 }
 
 var (
+	platformTrendsReportsResponseDataReportsItemRowsItemIndustryTypeGroupFieldID   = big.NewInt(1 << 0)
+	platformTrendsReportsResponseDataReportsItemRowsItemIndustryTypeGroupFieldName = big.NewInt(1 << 1)
+)
+
+// Slug linking the row's `industry_type` with related industry types under other business types, such as trading courses and trading bots. Rides on `industry_type` rows.
+type PlatformTrendsReportsResponseDataReportsItemRowsItemIndustryTypeGroup struct {
+	// The value's id, such as `options_trading`.
+	ID string `json:"id" url:"id"`
+	// The value's display name.
+	Name string `json:"name" url:"name"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (p *PlatformTrendsReportsResponseDataReportsItemRowsItemIndustryTypeGroup) GetID() string {
+	if p == nil {
+		return ""
+	}
+	return p.ID
+}
+
+func (p *PlatformTrendsReportsResponseDataReportsItemRowsItemIndustryTypeGroup) GetName() string {
+	if p == nil {
+		return ""
+	}
+	return p.Name
+}
+
+func (p *PlatformTrendsReportsResponseDataReportsItemRowsItemIndustryTypeGroup) GetExtraProperties() map[string]interface{} {
+	if p == nil {
+		return nil
+	}
+	return p.extraProperties
+}
+
+func (p *PlatformTrendsReportsResponseDataReportsItemRowsItemIndustryTypeGroup) require(field *big.Int) {
+	next := new(big.Int)
+	if p.explicitFields != nil {
+		next.Set(p.explicitFields)
+	}
+	next.Or(next, field)
+	p.explicitFields = next
+}
+
+// SetID sets the ID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PlatformTrendsReportsResponseDataReportsItemRowsItemIndustryTypeGroup) SetID(id string) {
+	p.ID = id
+	p.require(platformTrendsReportsResponseDataReportsItemRowsItemIndustryTypeGroupFieldID)
+}
+
+// SetName sets the Name field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PlatformTrendsReportsResponseDataReportsItemRowsItemIndustryTypeGroup) SetName(name string) {
+	p.Name = name
+	p.require(platformTrendsReportsResponseDataReportsItemRowsItemIndustryTypeGroupFieldName)
+}
+
+func (p *PlatformTrendsReportsResponseDataReportsItemRowsItemIndustryTypeGroup) UnmarshalJSON(data []byte) error {
+	type unmarshaler PlatformTrendsReportsResponseDataReportsItemRowsItemIndustryTypeGroup
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*p = PlatformTrendsReportsResponseDataReportsItemRowsItemIndustryTypeGroup(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *p)
+	if err != nil {
+		return err
+	}
+	p.extraProperties = extraProperties
+	p.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (p *PlatformTrendsReportsResponseDataReportsItemRowsItemIndustryTypeGroup) MarshalJSON() ([]byte, error) {
+	type embed PlatformTrendsReportsResponseDataReportsItemRowsItemIndustryTypeGroup
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*p),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, p.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (p *PlatformTrendsReportsResponseDataReportsItemRowsItemIndustryTypeGroup) String() string {
+	if p == nil {
+		return "<nil>"
+	}
+	if len(p.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(p.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(p); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", p)
+}
+
+var (
+	platformTrendsReportsResponseDataReportsItemRowsItemOrderValueBandFieldID   = big.NewInt(1 << 0)
+	platformTrendsReportsResponseDataReportsItemRowsItemOrderValueBandFieldName = big.NewInt(1 << 1)
+)
+
+type PlatformTrendsReportsResponseDataReportsItemRowsItemOrderValueBand struct {
+	// The value's id, such as `options_trading`.
+	ID string `json:"id" url:"id"`
+	// The value's display name.
+	Name string `json:"name" url:"name"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (p *PlatformTrendsReportsResponseDataReportsItemRowsItemOrderValueBand) GetID() string {
+	if p == nil {
+		return ""
+	}
+	return p.ID
+}
+
+func (p *PlatformTrendsReportsResponseDataReportsItemRowsItemOrderValueBand) GetName() string {
+	if p == nil {
+		return ""
+	}
+	return p.Name
+}
+
+func (p *PlatformTrendsReportsResponseDataReportsItemRowsItemOrderValueBand) GetExtraProperties() map[string]interface{} {
+	if p == nil {
+		return nil
+	}
+	return p.extraProperties
+}
+
+func (p *PlatformTrendsReportsResponseDataReportsItemRowsItemOrderValueBand) require(field *big.Int) {
+	next := new(big.Int)
+	if p.explicitFields != nil {
+		next.Set(p.explicitFields)
+	}
+	next.Or(next, field)
+	p.explicitFields = next
+}
+
+// SetID sets the ID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PlatformTrendsReportsResponseDataReportsItemRowsItemOrderValueBand) SetID(id string) {
+	p.ID = id
+	p.require(platformTrendsReportsResponseDataReportsItemRowsItemOrderValueBandFieldID)
+}
+
+// SetName sets the Name field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PlatformTrendsReportsResponseDataReportsItemRowsItemOrderValueBand) SetName(name string) {
+	p.Name = name
+	p.require(platformTrendsReportsResponseDataReportsItemRowsItemOrderValueBandFieldName)
+}
+
+func (p *PlatformTrendsReportsResponseDataReportsItemRowsItemOrderValueBand) UnmarshalJSON(data []byte) error {
+	type unmarshaler PlatformTrendsReportsResponseDataReportsItemRowsItemOrderValueBand
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*p = PlatformTrendsReportsResponseDataReportsItemRowsItemOrderValueBand(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *p)
+	if err != nil {
+		return err
+	}
+	p.extraProperties = extraProperties
+	p.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (p *PlatformTrendsReportsResponseDataReportsItemRowsItemOrderValueBand) MarshalJSON() ([]byte, error) {
+	type embed PlatformTrendsReportsResponseDataReportsItemRowsItemOrderValueBand
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*p),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, p.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (p *PlatformTrendsReportsResponseDataReportsItemRowsItemOrderValueBand) String() string {
+	if p == nil {
+		return "<nil>"
+	}
+	if len(p.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(p.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(p); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", p)
+}
+
+var (
+	platformTrendsReportsResponseDataReportsItemRowsItemOwnerAgeBandFieldID   = big.NewInt(1 << 0)
+	platformTrendsReportsResponseDataReportsItemRowsItemOwnerAgeBandFieldName = big.NewInt(1 << 1)
+)
+
+type PlatformTrendsReportsResponseDataReportsItemRowsItemOwnerAgeBand struct {
+	// The value's id, such as `options_trading`.
+	ID string `json:"id" url:"id"`
+	// The value's display name.
+	Name string `json:"name" url:"name"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (p *PlatformTrendsReportsResponseDataReportsItemRowsItemOwnerAgeBand) GetID() string {
+	if p == nil {
+		return ""
+	}
+	return p.ID
+}
+
+func (p *PlatformTrendsReportsResponseDataReportsItemRowsItemOwnerAgeBand) GetName() string {
+	if p == nil {
+		return ""
+	}
+	return p.Name
+}
+
+func (p *PlatformTrendsReportsResponseDataReportsItemRowsItemOwnerAgeBand) GetExtraProperties() map[string]interface{} {
+	if p == nil {
+		return nil
+	}
+	return p.extraProperties
+}
+
+func (p *PlatformTrendsReportsResponseDataReportsItemRowsItemOwnerAgeBand) require(field *big.Int) {
+	next := new(big.Int)
+	if p.explicitFields != nil {
+		next.Set(p.explicitFields)
+	}
+	next.Or(next, field)
+	p.explicitFields = next
+}
+
+// SetID sets the ID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PlatformTrendsReportsResponseDataReportsItemRowsItemOwnerAgeBand) SetID(id string) {
+	p.ID = id
+	p.require(platformTrendsReportsResponseDataReportsItemRowsItemOwnerAgeBandFieldID)
+}
+
+// SetName sets the Name field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PlatformTrendsReportsResponseDataReportsItemRowsItemOwnerAgeBand) SetName(name string) {
+	p.Name = name
+	p.require(platformTrendsReportsResponseDataReportsItemRowsItemOwnerAgeBandFieldName)
+}
+
+func (p *PlatformTrendsReportsResponseDataReportsItemRowsItemOwnerAgeBand) UnmarshalJSON(data []byte) error {
+	type unmarshaler PlatformTrendsReportsResponseDataReportsItemRowsItemOwnerAgeBand
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*p = PlatformTrendsReportsResponseDataReportsItemRowsItemOwnerAgeBand(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *p)
+	if err != nil {
+		return err
+	}
+	p.extraProperties = extraProperties
+	p.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (p *PlatformTrendsReportsResponseDataReportsItemRowsItemOwnerAgeBand) MarshalJSON() ([]byte, error) {
+	type embed PlatformTrendsReportsResponseDataReportsItemRowsItemOwnerAgeBand
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*p),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, p.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (p *PlatformTrendsReportsResponseDataReportsItemRowsItemOwnerAgeBand) String() string {
+	if p == nil {
+		return "<nil>"
+	}
+	if len(p.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(p.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(p); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", p)
+}
+
+var (
+	platformTrendsReportsResponseDataReportsItemRowsItemPaymentsPerCustomerBandFieldID   = big.NewInt(1 << 0)
+	platformTrendsReportsResponseDataReportsItemRowsItemPaymentsPerCustomerBandFieldName = big.NewInt(1 << 1)
+)
+
+type PlatformTrendsReportsResponseDataReportsItemRowsItemPaymentsPerCustomerBand struct {
+	// The value's id, such as `options_trading`.
+	ID string `json:"id" url:"id"`
+	// The value's display name.
+	Name string `json:"name" url:"name"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (p *PlatformTrendsReportsResponseDataReportsItemRowsItemPaymentsPerCustomerBand) GetID() string {
+	if p == nil {
+		return ""
+	}
+	return p.ID
+}
+
+func (p *PlatformTrendsReportsResponseDataReportsItemRowsItemPaymentsPerCustomerBand) GetName() string {
+	if p == nil {
+		return ""
+	}
+	return p.Name
+}
+
+func (p *PlatformTrendsReportsResponseDataReportsItemRowsItemPaymentsPerCustomerBand) GetExtraProperties() map[string]interface{} {
+	if p == nil {
+		return nil
+	}
+	return p.extraProperties
+}
+
+func (p *PlatformTrendsReportsResponseDataReportsItemRowsItemPaymentsPerCustomerBand) require(field *big.Int) {
+	next := new(big.Int)
+	if p.explicitFields != nil {
+		next.Set(p.explicitFields)
+	}
+	next.Or(next, field)
+	p.explicitFields = next
+}
+
+// SetID sets the ID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PlatformTrendsReportsResponseDataReportsItemRowsItemPaymentsPerCustomerBand) SetID(id string) {
+	p.ID = id
+	p.require(platformTrendsReportsResponseDataReportsItemRowsItemPaymentsPerCustomerBandFieldID)
+}
+
+// SetName sets the Name field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PlatformTrendsReportsResponseDataReportsItemRowsItemPaymentsPerCustomerBand) SetName(name string) {
+	p.Name = name
+	p.require(platformTrendsReportsResponseDataReportsItemRowsItemPaymentsPerCustomerBandFieldName)
+}
+
+func (p *PlatformTrendsReportsResponseDataReportsItemRowsItemPaymentsPerCustomerBand) UnmarshalJSON(data []byte) error {
+	type unmarshaler PlatformTrendsReportsResponseDataReportsItemRowsItemPaymentsPerCustomerBand
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*p = PlatformTrendsReportsResponseDataReportsItemRowsItemPaymentsPerCustomerBand(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *p)
+	if err != nil {
+		return err
+	}
+	p.extraProperties = extraProperties
+	p.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (p *PlatformTrendsReportsResponseDataReportsItemRowsItemPaymentsPerCustomerBand) MarshalJSON() ([]byte, error) {
+	type embed PlatformTrendsReportsResponseDataReportsItemRowsItemPaymentsPerCustomerBand
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*p),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, p.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (p *PlatformTrendsReportsResponseDataReportsItemRowsItemPaymentsPerCustomerBand) String() string {
+	if p == nil {
+		return "<nil>"
+	}
+	if len(p.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(p.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(p); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", p)
+}
+
+var (
 	platformTrendsReportsResponseDataReportsItemRowsItemProductCategoryFieldID   = big.NewInt(1 << 0)
 	platformTrendsReportsResponseDataReportsItemRowsItemProductCategoryFieldName = big.NewInt(1 << 1)
 )
@@ -3659,6 +4611,110 @@ func (p *PlatformTrendsReportsResponseDataReportsItemRowsItemProductCategory) Ma
 }
 
 func (p *PlatformTrendsReportsResponseDataReportsItemRowsItemProductCategory) String() string {
+	if p == nil {
+		return "<nil>"
+	}
+	if len(p.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(p.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(p); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", p)
+}
+
+var (
+	platformTrendsReportsResponseDataReportsItemRowsItemProductsPerBusinessBandFieldID   = big.NewInt(1 << 0)
+	platformTrendsReportsResponseDataReportsItemRowsItemProductsPerBusinessBandFieldName = big.NewInt(1 << 1)
+)
+
+type PlatformTrendsReportsResponseDataReportsItemRowsItemProductsPerBusinessBand struct {
+	// The value's id, such as `options_trading`.
+	ID string `json:"id" url:"id"`
+	// The value's display name.
+	Name string `json:"name" url:"name"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (p *PlatformTrendsReportsResponseDataReportsItemRowsItemProductsPerBusinessBand) GetID() string {
+	if p == nil {
+		return ""
+	}
+	return p.ID
+}
+
+func (p *PlatformTrendsReportsResponseDataReportsItemRowsItemProductsPerBusinessBand) GetName() string {
+	if p == nil {
+		return ""
+	}
+	return p.Name
+}
+
+func (p *PlatformTrendsReportsResponseDataReportsItemRowsItemProductsPerBusinessBand) GetExtraProperties() map[string]interface{} {
+	if p == nil {
+		return nil
+	}
+	return p.extraProperties
+}
+
+func (p *PlatformTrendsReportsResponseDataReportsItemRowsItemProductsPerBusinessBand) require(field *big.Int) {
+	next := new(big.Int)
+	if p.explicitFields != nil {
+		next.Set(p.explicitFields)
+	}
+	next.Or(next, field)
+	p.explicitFields = next
+}
+
+// SetID sets the ID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PlatformTrendsReportsResponseDataReportsItemRowsItemProductsPerBusinessBand) SetID(id string) {
+	p.ID = id
+	p.require(platformTrendsReportsResponseDataReportsItemRowsItemProductsPerBusinessBandFieldID)
+}
+
+// SetName sets the Name field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PlatformTrendsReportsResponseDataReportsItemRowsItemProductsPerBusinessBand) SetName(name string) {
+	p.Name = name
+	p.require(platformTrendsReportsResponseDataReportsItemRowsItemProductsPerBusinessBandFieldName)
+}
+
+func (p *PlatformTrendsReportsResponseDataReportsItemRowsItemProductsPerBusinessBand) UnmarshalJSON(data []byte) error {
+	type unmarshaler PlatformTrendsReportsResponseDataReportsItemRowsItemProductsPerBusinessBand
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*p = PlatformTrendsReportsResponseDataReportsItemRowsItemProductsPerBusinessBand(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *p)
+	if err != nil {
+		return err
+	}
+	p.extraProperties = extraProperties
+	p.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (p *PlatformTrendsReportsResponseDataReportsItemRowsItemProductsPerBusinessBand) MarshalJSON() ([]byte, error) {
+	type embed PlatformTrendsReportsResponseDataReportsItemRowsItemProductsPerBusinessBand
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*p),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, p.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (p *PlatformTrendsReportsResponseDataReportsItemRowsItemProductsPerBusinessBand) String() string {
 	if p == nil {
 		return "<nil>"
 	}
