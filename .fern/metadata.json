@@ -10,7 +10,7 @@
     "packageName": "whopsdk",
     "clientName": "Whop"
   },
-  "originGitCommit": "0b1479417bda20e9f48f2263170cc9e8d181f932",
+  "originGitCommit": "176c1e3851117561a1829b1eed0c30ba0f99caca",
   "invokedBy": "ci",
   "requestedVersion": "2.8.1",
   "ciProvider": "unknown",
