@@ -2115,7 +2115,7 @@ type CreateTransfersResponseTransfer struct {
 	Notes *string `json:"notes,omitempty" url:"notes,omitempty"`
 	// Business account or user sending the transfer.
 	Origin *CreateTransfersResponseTransferOrigin `json:"origin,omitempty" url:"origin,omitempty"`
-	// Current transfer status. A transfer can be created `processing` and settle a few seconds later; poll Retrieve Transfer or listen for the `transfer.completed` and `transfer.failed` webhooks instead of treating the create response as final. `succeeded` and `failed` are final.
+	// Current transfer status. A transfer can be created `processing`. Most settle a few seconds later. A transfer held for review settles when the review decides. Most reviews decide within a minute. A few take several hours. Poll Retrieve Transfer or listen for the `transfer.completed` and `transfer.failed` webhooks instead of treating the create response as final. `succeeded` and `failed` are final.
 	Status CreateTransfersResponseTransferStatus `json:"status" url:"status"`
 	// Recorded time of the current transition. Null when the historical transition time is unknown.
 	StatusChangedAt *time.Time `json:"status_changed_at,omitempty" url:"status_changed_at,omitempty"`
@@ -2776,7 +2776,7 @@ func (c CreateTransfersResponseTransferOriginObject) Ptr() *CreateTransfersRespo
 	return &c
 }
 
-// Current transfer status. A transfer can be created `processing` and settle a few seconds later; poll Retrieve Transfer or listen for the `transfer.completed` and `transfer.failed` webhooks instead of treating the create response as final. `succeeded` and `failed` are final.
+// Current transfer status. A transfer can be created `processing`. Most settle a few seconds later. A transfer held for review settles when the review decides. Most reviews decide within a minute. A few take several hours. Poll Retrieve Transfer or listen for the `transfer.completed` and `transfer.failed` webhooks instead of treating the create response as final. `succeeded` and `failed` are final.
 type CreateTransfersResponseTransferStatus string
 
 const (
@@ -3686,7 +3686,7 @@ type ListTransfersResponseDataItem struct {
 	Object ListTransfersResponseDataItemObject `json:"object" url:"object"`
 	// Business account or user sending the transfer.
 	Origin *ListTransfersResponseDataItemOrigin `json:"origin,omitempty" url:"origin,omitempty"`
-	// Current transfer status. A transfer can be created `processing` and settle a few seconds later; poll Retrieve Transfer or listen for the `transfer.completed` and `transfer.failed` webhooks instead of treating the create response as final. `succeeded` and `failed` are final.
+	// Current transfer status. A transfer can be created `processing`. Most settle a few seconds later. A transfer held for review settles when the review decides. Most reviews decide within a minute. A few take several hours. Poll Retrieve Transfer or listen for the `transfer.completed` and `transfer.failed` webhooks instead of treating the create response as final. `succeeded` and `failed` are final.
 	Status ListTransfersResponseDataItemStatus `json:"status" url:"status"`
 	// Recorded time of the current transition. Null when the historical transition time is unknown.
 	StatusChangedAt *time.Time `json:"status_changed_at,omitempty" url:"status_changed_at,omitempty"`
@@ -4381,7 +4381,7 @@ func (l ListTransfersResponseDataItemOriginObject) Ptr() *ListTransfersResponseD
 	return &l
 }
 
-// Current transfer status. A transfer can be created `processing` and settle a few seconds later; poll Retrieve Transfer or listen for the `transfer.completed` and `transfer.failed` webhooks instead of treating the create response as final. `succeeded` and `failed` are final.
+// Current transfer status. A transfer can be created `processing`. Most settle a few seconds later. A transfer held for review settles when the review decides. Most reviews decide within a minute. A few take several hours. Poll Retrieve Transfer or listen for the `transfer.completed` and `transfer.failed` webhooks instead of treating the create response as final. `succeeded` and `failed` are final.
 type ListTransfersResponseDataItemStatus string
 
 const (
@@ -4860,7 +4860,7 @@ type PostTransferCompletedPayloadData struct {
 	Object PostTransferCompletedPayloadDataObject `json:"object" url:"object"`
 	// Business account or user sending the transfer.
 	Origin *PostTransferCompletedPayloadDataOrigin `json:"origin,omitempty" url:"origin,omitempty"`
-	// Current transfer status. A transfer can be created `processing` and settle a few seconds later; poll Retrieve Transfer or listen for the `transfer.completed` and `transfer.failed` webhooks instead of treating the create response as final. `succeeded` and `failed` are final.
+	// Current transfer status. A transfer can be created `processing`. Most settle a few seconds later. A transfer held for review settles when the review decides. Most reviews decide within a minute. A few take several hours. Poll Retrieve Transfer or listen for the `transfer.completed` and `transfer.failed` webhooks instead of treating the create response as final. `succeeded` and `failed` are final.
 	Status PostTransferCompletedPayloadDataStatus `json:"status" url:"status"`
 	// Recorded time of the current transition. Null when the historical transition time is unknown.
 	StatusChangedAt *time.Time `json:"status_changed_at,omitempty" url:"status_changed_at,omitempty"`
@@ -5555,7 +5555,7 @@ func (p PostTransferCompletedPayloadDataOriginObject) Ptr() *PostTransferComplet
 	return &p
 }
 
-// Current transfer status. A transfer can be created `processing` and settle a few seconds later; poll Retrieve Transfer or listen for the `transfer.completed` and `transfer.failed` webhooks instead of treating the create response as final. `succeeded` and `failed` are final.
+// Current transfer status. A transfer can be created `processing`. Most settle a few seconds later. A transfer held for review settles when the review decides. Most reviews decide within a minute. A few take several hours. Poll Retrieve Transfer or listen for the `transfer.completed` and `transfer.failed` webhooks instead of treating the create response as final. `succeeded` and `failed` are final.
 type PostTransferCompletedPayloadDataStatus string
 
 const (
@@ -5907,7 +5907,7 @@ type PostTransferCreatedPayloadData struct {
 	Object PostTransferCreatedPayloadDataObject `json:"object" url:"object"`
 	// Business account or user sending the transfer.
 	Origin *PostTransferCreatedPayloadDataOrigin `json:"origin,omitempty" url:"origin,omitempty"`
-	// Current transfer status. A transfer can be created `processing` and settle a few seconds later; poll Retrieve Transfer or listen for the `transfer.completed` and `transfer.failed` webhooks instead of treating the create response as final. `succeeded` and `failed` are final.
+	// Current transfer status. A transfer can be created `processing`. Most settle a few seconds later. A transfer held for review settles when the review decides. Most reviews decide within a minute. A few take several hours. Poll Retrieve Transfer or listen for the `transfer.completed` and `transfer.failed` webhooks instead of treating the create response as final. `succeeded` and `failed` are final.
 	Status PostTransferCreatedPayloadDataStatus `json:"status" url:"status"`
 	// Recorded time of the current transition. Null when the historical transition time is unknown.
 	StatusChangedAt *time.Time `json:"status_changed_at,omitempty" url:"status_changed_at,omitempty"`
@@ -6602,7 +6602,7 @@ func (p PostTransferCreatedPayloadDataOriginObject) Ptr() *PostTransferCreatedPa
 	return &p
 }
 
-// Current transfer status. A transfer can be created `processing` and settle a few seconds later; poll Retrieve Transfer or listen for the `transfer.completed` and `transfer.failed` webhooks instead of treating the create response as final. `succeeded` and `failed` are final.
+// Current transfer status. A transfer can be created `processing`. Most settle a few seconds later. A transfer held for review settles when the review decides. Most reviews decide within a minute. A few take several hours. Poll Retrieve Transfer or listen for the `transfer.completed` and `transfer.failed` webhooks instead of treating the create response as final. `succeeded` and `failed` are final.
 type PostTransferCreatedPayloadDataStatus string
 
 const (
@@ -6954,7 +6954,7 @@ type PostTransferFailedPayloadData struct {
 	Object PostTransferFailedPayloadDataObject `json:"object" url:"object"`
 	// Business account or user sending the transfer.
 	Origin *PostTransferFailedPayloadDataOrigin `json:"origin,omitempty" url:"origin,omitempty"`
-	// Current transfer status. A transfer can be created `processing` and settle a few seconds later; poll Retrieve Transfer or listen for the `transfer.completed` and `transfer.failed` webhooks instead of treating the create response as final. `succeeded` and `failed` are final.
+	// Current transfer status. A transfer can be created `processing`. Most settle a few seconds later. A transfer held for review settles when the review decides. Most reviews decide within a minute. A few take several hours. Poll Retrieve Transfer or listen for the `transfer.completed` and `transfer.failed` webhooks instead of treating the create response as final. `succeeded` and `failed` are final.
 	Status PostTransferFailedPayloadDataStatus `json:"status" url:"status"`
 	// Recorded time of the current transition. Null when the historical transition time is unknown.
 	StatusChangedAt *time.Time `json:"status_changed_at,omitempty" url:"status_changed_at,omitempty"`
@@ -7649,7 +7649,7 @@ func (p PostTransferFailedPayloadDataOriginObject) Ptr() *PostTransferFailedPayl
 	return &p
 }
 
-// Current transfer status. A transfer can be created `processing` and settle a few seconds later; poll Retrieve Transfer or listen for the `transfer.completed` and `transfer.failed` webhooks instead of treating the create response as final. `succeeded` and `failed` are final.
+// Current transfer status. A transfer can be created `processing`. Most settle a few seconds later. A transfer held for review settles when the review decides. Most reviews decide within a minute. A few take several hours. Poll Retrieve Transfer or listen for the `transfer.completed` and `transfer.failed` webhooks instead of treating the create response as final. `succeeded` and `failed` are final.
 type PostTransferFailedPayloadDataStatus string
 
 const (
@@ -7754,7 +7754,7 @@ type RetrieveTransfersResponse struct {
 	Object RetrieveTransfersResponseObject `json:"object" url:"object"`
 	// Business account or user sending the transfer.
 	Origin *RetrieveTransfersResponseOrigin `json:"origin,omitempty" url:"origin,omitempty"`
-	// Current transfer status. A transfer can be created `processing` and settle a few seconds later; poll Retrieve Transfer or listen for the `transfer.completed` and `transfer.failed` webhooks instead of treating the create response as final. `succeeded` and `failed` are final.
+	// Current transfer status. A transfer can be created `processing`. Most settle a few seconds later. A transfer held for review settles when the review decides. Most reviews decide within a minute. A few take several hours. Poll Retrieve Transfer or listen for the `transfer.completed` and `transfer.failed` webhooks instead of treating the create response as final. `succeeded` and `failed` are final.
 	Status RetrieveTransfersResponseStatus `json:"status" url:"status"`
 	// Recorded time of the current transition. Null when the historical transition time is unknown.
 	StatusChangedAt *time.Time `json:"status_changed_at,omitempty" url:"status_changed_at,omitempty"`
@@ -8449,7 +8449,7 @@ func (r RetrieveTransfersResponseOriginObject) Ptr() *RetrieveTransfersResponseO
 	return &r
 }
 
-// Current transfer status. A transfer can be created `processing` and settle a few seconds later; poll Retrieve Transfer or listen for the `transfer.completed` and `transfer.failed` webhooks instead of treating the create response as final. `succeeded` and `failed` are final.
+// Current transfer status. A transfer can be created `processing`. Most settle a few seconds later. A transfer held for review settles when the review decides. Most reviews decide within a minute. A few take several hours. Poll Retrieve Transfer or listen for the `transfer.completed` and `transfer.failed` webhooks instead of treating the create response as final. `succeeded` and `failed` are final.
 type RetrieveTransfersResponseStatus string
 
 const (
