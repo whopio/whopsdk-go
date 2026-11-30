@@ -1131,8 +1131,9 @@ var (
 	experimentArmResultsFieldLiftPercentage           = big.NewInt(1 << 2)
 	experimentArmResultsFieldLiftUnit                 = big.NewInt(1 << 3)
 	experimentArmResultsFieldParams                   = big.NewInt(1 << 4)
-	experimentArmResultsFieldStatisticallySignificant = big.NewInt(1 << 5)
-	experimentArmResultsFieldValue                    = big.NewInt(1 << 6)
+	experimentArmResultsFieldSampleSize               = big.NewInt(1 << 5)
+	experimentArmResultsFieldStatisticallySignificant = big.NewInt(1 << 6)
+	experimentArmResultsFieldValue                    = big.NewInt(1 << 7)
 )
 
 // experimentArmResultsNullableFields maps the wire names of ExperimentArmResults's nullable fields (required or optional) to their field bits.
@@ -1142,6 +1143,7 @@ var experimentArmResultsNullableFields = map[string]*big.Int{
 	"lift_percentage":           experimentArmResultsFieldLiftPercentage,
 	"lift_unit":                 experimentArmResultsFieldLiftUnit,
 	"params":                    experimentArmResultsFieldParams,
+	"sample_size":               experimentArmResultsFieldSampleSize,
 	"statistically_significant": experimentArmResultsFieldStatisticallySignificant,
 	"value":                     experimentArmResultsFieldValue,
 }
@@ -1157,6 +1159,8 @@ type ExperimentArmResults struct {
 	LiftUnit *float64 `json:"lift_unit,omitempty" url:"lift_unit,omitempty"`
 	// This arm's own parameters where they differ from the reading's. `null` when they do not.
 	Params map[string]*string `json:"params,omitempty" url:"params,omitempty"`
+	// How many entered the measure on this arm, such as the visitors shown this version for a funnel. `null` when the measure has no such count.
+	SampleSize *int `json:"sample_size,omitempty" url:"sample_size,omitempty"`
 	// Whether `lift_confidence_interval` excludes zero, so the lift is unlikely to be noise. `false` while the interval is unknown. `null` on the control.
 	StatisticallySignificant *bool `json:"statistically_significant,omitempty" url:"statistically_significant,omitempty"`
 	// The measure on this arm, in the reading's unit. `null` when unknown.
@@ -1202,6 +1206,13 @@ func (e *ExperimentArmResults) GetParams() map[string]*string {
 		return nil
 	}
 	return e.Params
+}
+
+func (e *ExperimentArmResults) GetSampleSize() *int {
+	if e == nil {
+		return nil
+	}
+	return e.SampleSize
 }
 
 func (e *ExperimentArmResults) GetStatisticallySignificant() *bool {
@@ -1267,6 +1278,13 @@ func (e *ExperimentArmResults) SetLiftUnit(liftUnit *float64) {
 func (e *ExperimentArmResults) SetParams(params map[string]*string) {
 	e.Params = params
 	e.require(experimentArmResultsFieldParams)
+}
+
+// SetSampleSize sets the SampleSize field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *ExperimentArmResults) SetSampleSize(sampleSize *int) {
+	e.SampleSize = sampleSize
+	e.require(experimentArmResultsFieldSampleSize)
 }
 
 // SetStatisticallySignificant sets the StatisticallySignificant field and marks it as non-optional;
