@@ -552,6 +552,324 @@ func (r *RetrievePayoutsRequest) SetUserID(userID *string) {
 	r.require(retrievePayoutsRequestFieldUserID)
 }
 
+// The provider limit that stopped the payout. `type` is `amount` for a monetary cap or `count` for a transaction count cap.
+type PayoutFailureLimit struct {
+	Type   string
+	Amount *PayoutFailureLimitAmount
+	Count  *PayoutFailureLimitCount
+
+	rawJSON json.RawMessage
+}
+
+func (p *PayoutFailureLimit) GetType() string {
+	if p == nil {
+		return ""
+	}
+	return p.Type
+}
+
+func (p *PayoutFailureLimit) GetAmount() *PayoutFailureLimitAmount {
+	if p == nil {
+		return nil
+	}
+	return p.Amount
+}
+
+func (p *PayoutFailureLimit) GetCount() *PayoutFailureLimitCount {
+	if p == nil {
+		return nil
+	}
+	return p.Count
+}
+
+func (p *PayoutFailureLimit) UnmarshalJSON(data []byte) error {
+	var unmarshaler struct {
+		Type string `json:"type"`
+	}
+	if err := json.Unmarshal(data, &unmarshaler); err != nil {
+		return err
+	}
+	p.Type = unmarshaler.Type
+	if unmarshaler.Type == "" {
+		return fmt.Errorf("%T did not include discriminant type", p)
+	}
+	switch unmarshaler.Type {
+	case "amount":
+		value := new(PayoutFailureLimitAmount)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		p.Amount = value
+	case "count":
+		value := new(PayoutFailureLimitCount)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		p.Count = value
+	}
+	p.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (p PayoutFailureLimit) MarshalJSON() ([]byte, error) {
+	if err := p.validate(); err != nil {
+		return nil, err
+	}
+	if p.Amount != nil {
+		return internal.MarshalJSONWithExtraProperty(p.Amount, "type", "amount")
+	}
+	if p.Count != nil {
+		return internal.MarshalJSONWithExtraProperty(p.Count, "type", "count")
+	}
+	if len(p.rawJSON) > 0 {
+		return p.rawJSON, nil
+	}
+	return nil, fmt.Errorf("type %T does not define a non-empty union type", p)
+}
+
+type PayoutFailureLimitVisitor interface {
+	VisitAmount(*PayoutFailureLimitAmount) error
+	VisitCount(*PayoutFailureLimitCount) error
+}
+
+func (p *PayoutFailureLimit) Accept(visitor PayoutFailureLimitVisitor) error {
+	if p.Amount != nil {
+		return visitor.VisitAmount(p.Amount)
+	}
+	if p.Count != nil {
+		return visitor.VisitCount(p.Count)
+	}
+	return fmt.Errorf("type %T does not define a non-empty union type", p)
+}
+
+func (p *PayoutFailureLimit) validate() error {
+	if p == nil {
+		return fmt.Errorf("type %T is nil", p)
+	}
+	var fields []string
+	if p.Amount != nil {
+		fields = append(fields, "amount")
+	}
+	if p.Count != nil {
+		fields = append(fields, "count")
+	}
+	if len(fields) == 0 {
+		if p.Type != "" {
+			if len(p.rawJSON) > 0 {
+				return nil
+			}
+			return fmt.Errorf("type %T defines a discriminant set to %q but the field is not set", p, p.Type)
+		}
+		return fmt.Errorf("type %T is empty", p)
+	}
+	if len(fields) > 1 {
+		return fmt.Errorf("type %T defines values for %s, but only one value is allowed", p, fields)
+	}
+	if p.Type != "" {
+		field := fields[0]
+		if p.Type != field {
+			return fmt.Errorf(
+				"type %T defines a discriminant set to %q, but it does not match the %T field; either remove or update the discriminant to match",
+				p,
+				p.Type,
+				p,
+			)
+		}
+	}
+	return nil
+}
+
+var (
+	payoutFailureLimitAmountFieldAmount = big.NewInt(1 << 0)
+)
+
+type PayoutFailureLimitAmount struct {
+	// Maximum payout volume allowed by the provider limit.
+	Amount *Money `json:"amount" url:"amount"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (p *PayoutFailureLimitAmount) GetAmount() *Money {
+	if p == nil {
+		return nil
+	}
+	return p.Amount
+}
+
+func (p *PayoutFailureLimitAmount) GetExtraProperties() map[string]interface{} {
+	if p == nil {
+		return nil
+	}
+	return p.extraProperties
+}
+
+func (p *PayoutFailureLimitAmount) require(field *big.Int) {
+	next := new(big.Int)
+	if p.explicitFields != nil {
+		next.Set(p.explicitFields)
+	}
+	next.Or(next, field)
+	p.explicitFields = next
+}
+
+// SetAmount sets the Amount field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PayoutFailureLimitAmount) SetAmount(amount *Money) {
+	p.Amount = amount
+	p.require(payoutFailureLimitAmountFieldAmount)
+}
+
+func (p *PayoutFailureLimitAmount) UnmarshalJSON(data []byte) error {
+	type unmarshaler PayoutFailureLimitAmount
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*p = PayoutFailureLimitAmount(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *p)
+	if err != nil {
+		return err
+	}
+	p.extraProperties = extraProperties
+	p.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (p *PayoutFailureLimitAmount) MarshalJSON() ([]byte, error) {
+	type embed PayoutFailureLimitAmount
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*p),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, p.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (p *PayoutFailureLimitAmount) String() string {
+	if p == nil {
+		return "<nil>"
+	}
+	if len(p.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(p.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(p); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", p)
+}
+
+var (
+	payoutFailureLimitCountFieldCount    = big.NewInt(1 << 0)
+	payoutFailureLimitCountFieldCurrency = big.NewInt(1 << 1)
+)
+
+type PayoutFailureLimitCount struct {
+	// Maximum number of payouts allowed by the provider limit.
+	Count int `json:"count" url:"count"`
+	// Three-letter ISO 4217 currency code, lowercase, for the counted payouts.
+	Currency string `json:"currency" url:"currency"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (p *PayoutFailureLimitCount) GetCount() int {
+	if p == nil {
+		return 0
+	}
+	return p.Count
+}
+
+func (p *PayoutFailureLimitCount) GetCurrency() string {
+	if p == nil {
+		return ""
+	}
+	return p.Currency
+}
+
+func (p *PayoutFailureLimitCount) GetExtraProperties() map[string]interface{} {
+	if p == nil {
+		return nil
+	}
+	return p.extraProperties
+}
+
+func (p *PayoutFailureLimitCount) require(field *big.Int) {
+	next := new(big.Int)
+	if p.explicitFields != nil {
+		next.Set(p.explicitFields)
+	}
+	next.Or(next, field)
+	p.explicitFields = next
+}
+
+// SetCount sets the Count field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PayoutFailureLimitCount) SetCount(count int) {
+	p.Count = count
+	p.require(payoutFailureLimitCountFieldCount)
+}
+
+// SetCurrency sets the Currency field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PayoutFailureLimitCount) SetCurrency(currency string) {
+	p.Currency = currency
+	p.require(payoutFailureLimitCountFieldCurrency)
+}
+
+func (p *PayoutFailureLimitCount) UnmarshalJSON(data []byte) error {
+	type unmarshaler PayoutFailureLimitCount
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*p = PayoutFailureLimitCount(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *p)
+	if err != nil {
+		return err
+	}
+	p.extraProperties = extraProperties
+	p.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (p *PayoutFailureLimitCount) MarshalJSON() ([]byte, error) {
+	type embed PayoutFailureLimitCount
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*p),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, p.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (p *PayoutFailureLimitCount) String() string {
+	if p == nil {
+		return "<nil>"
+	}
+	if len(p.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(p.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(p); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", p)
+}
+
 var (
 	cancelPayoutsResponseFieldAmount              = big.NewInt(1 << 0)
 	cancelPayoutsResponseFieldCancelable          = big.NewInt(1 << 1)
@@ -1241,14 +1559,16 @@ func (c *CancelPayoutsResponseConversion) String() string {
 var (
 	cancelPayoutsResponseFailureFieldCode            = big.NewInt(1 << 0)
 	cancelPayoutsResponseFailureFieldFundsReturnedAt = big.NewInt(1 << 1)
-	cancelPayoutsResponseFailureFieldMessage         = big.NewInt(1 << 2)
-	cancelPayoutsResponseFailureFieldNextStep        = big.NewInt(1 << 3)
+	cancelPayoutsResponseFailureFieldLimit           = big.NewInt(1 << 2)
+	cancelPayoutsResponseFailureFieldMessage         = big.NewInt(1 << 3)
+	cancelPayoutsResponseFailureFieldNextStep        = big.NewInt(1 << 4)
 )
 
 // cancelPayoutsResponseFailureNullableFields maps the wire names of CancelPayoutsResponseFailure's nullable fields (required or optional) to their field bits.
 var cancelPayoutsResponseFailureNullableFields = map[string]*big.Int{
 	"code":              cancelPayoutsResponseFailureFieldCode,
 	"funds_returned_at": cancelPayoutsResponseFailureFieldFundsReturnedAt,
+	"limit":             cancelPayoutsResponseFailureFieldLimit,
 	"message":           cancelPayoutsResponseFailureFieldMessage,
 	"next_step":         cancelPayoutsResponseFailureFieldNextStep,
 }
@@ -1259,6 +1579,8 @@ type CancelPayoutsResponseFailure struct {
 	Code *string `json:"code,omitempty" url:"code,omitempty"`
 	// The effective time of the reversal that put the funds back in the balance — `null` if they never left it or have not returned yet. Set only once the return is confirmed in the ledger; the ledger posting itself can land moments after this time.
 	FundsReturnedAt *time.Time `json:"funds_returned_at,omitempty" url:"funds_returned_at,omitempty"`
+	// The provider limit reached by the payout when `code` is `provider_daily_limit_reached`. `null` when the failure does not carry a limit.
+	Limit *PayoutFailureLimit `json:"limit,omitempty" url:"limit,omitempty"`
 	// Human-readable explanation of the failure. Callers holding `payout:destination:read` may receive text personalized to the destination. Other callers get the generic catalog message.
 	Message *string `json:"message,omitempty" url:"message,omitempty"`
 	// What to do before a new payout can succeed. `withdraw_again` means that the payout method needs no change. `null` when the failure has no code from the error catalog, or when the account owner canceled the payout.
@@ -1283,6 +1605,13 @@ func (c *CancelPayoutsResponseFailure) GetFundsReturnedAt() *time.Time {
 		return nil
 	}
 	return c.FundsReturnedAt
+}
+
+func (c *CancelPayoutsResponseFailure) GetLimit() *PayoutFailureLimit {
+	if c == nil {
+		return nil
+	}
+	return c.Limit
 }
 
 func (c *CancelPayoutsResponseFailure) GetMessage() *string {
@@ -1327,6 +1656,13 @@ func (c *CancelPayoutsResponseFailure) SetCode(code *string) {
 func (c *CancelPayoutsResponseFailure) SetFundsReturnedAt(fundsReturnedAt *time.Time) {
 	c.FundsReturnedAt = fundsReturnedAt
 	c.require(cancelPayoutsResponseFailureFieldFundsReturnedAt)
+}
+
+// SetLimit sets the Limit field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CancelPayoutsResponseFailure) SetLimit(limit *PayoutFailureLimit) {
+	c.Limit = limit
+	c.require(cancelPayoutsResponseFailureFieldLimit)
 }
 
 // SetMessage sets the Message field and marks it as non-optional;
@@ -2616,14 +2952,16 @@ func (c *CreatePayoutsResponseConversion) String() string {
 var (
 	createPayoutsResponseFailureFieldCode            = big.NewInt(1 << 0)
 	createPayoutsResponseFailureFieldFundsReturnedAt = big.NewInt(1 << 1)
-	createPayoutsResponseFailureFieldMessage         = big.NewInt(1 << 2)
-	createPayoutsResponseFailureFieldNextStep        = big.NewInt(1 << 3)
+	createPayoutsResponseFailureFieldLimit           = big.NewInt(1 << 2)
+	createPayoutsResponseFailureFieldMessage         = big.NewInt(1 << 3)
+	createPayoutsResponseFailureFieldNextStep        = big.NewInt(1 << 4)
 )
 
 // createPayoutsResponseFailureNullableFields maps the wire names of CreatePayoutsResponseFailure's nullable fields (required or optional) to their field bits.
 var createPayoutsResponseFailureNullableFields = map[string]*big.Int{
 	"code":              createPayoutsResponseFailureFieldCode,
 	"funds_returned_at": createPayoutsResponseFailureFieldFundsReturnedAt,
+	"limit":             createPayoutsResponseFailureFieldLimit,
 	"message":           createPayoutsResponseFailureFieldMessage,
 	"next_step":         createPayoutsResponseFailureFieldNextStep,
 }
@@ -2634,6 +2972,8 @@ type CreatePayoutsResponseFailure struct {
 	Code *string `json:"code,omitempty" url:"code,omitempty"`
 	// The effective time of the reversal that put the funds back in the balance — `null` if they never left it or have not returned yet. Set only once the return is confirmed in the ledger; the ledger posting itself can land moments after this time.
 	FundsReturnedAt *time.Time `json:"funds_returned_at,omitempty" url:"funds_returned_at,omitempty"`
+	// The provider limit reached by the payout when `code` is `provider_daily_limit_reached`. `null` when the failure does not carry a limit.
+	Limit *PayoutFailureLimit `json:"limit,omitempty" url:"limit,omitempty"`
 	// Human-readable explanation of the failure. Callers holding `payout:destination:read` may receive text personalized to the destination. Other callers get the generic catalog message.
 	Message *string `json:"message,omitempty" url:"message,omitempty"`
 	// What to do before a new payout can succeed. `withdraw_again` means that the payout method needs no change. `null` when the failure has no code from the error catalog, or when the account owner canceled the payout.
@@ -2658,6 +2998,13 @@ func (c *CreatePayoutsResponseFailure) GetFundsReturnedAt() *time.Time {
 		return nil
 	}
 	return c.FundsReturnedAt
+}
+
+func (c *CreatePayoutsResponseFailure) GetLimit() *PayoutFailureLimit {
+	if c == nil {
+		return nil
+	}
+	return c.Limit
 }
 
 func (c *CreatePayoutsResponseFailure) GetMessage() *string {
@@ -2702,6 +3049,13 @@ func (c *CreatePayoutsResponseFailure) SetCode(code *string) {
 func (c *CreatePayoutsResponseFailure) SetFundsReturnedAt(fundsReturnedAt *time.Time) {
 	c.FundsReturnedAt = fundsReturnedAt
 	c.require(createPayoutsResponseFailureFieldFundsReturnedAt)
+}
+
+// SetLimit sets the Limit field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreatePayoutsResponseFailure) SetLimit(limit *PayoutFailureLimit) {
+	c.Limit = limit
+	c.require(createPayoutsResponseFailureFieldLimit)
 }
 
 // SetMessage sets the Message field and marks it as non-optional;
@@ -4859,14 +5213,16 @@ func (l *ListPayoutsResponseDataItemConversion) String() string {
 var (
 	listPayoutsResponseDataItemFailureFieldCode            = big.NewInt(1 << 0)
 	listPayoutsResponseDataItemFailureFieldFundsReturnedAt = big.NewInt(1 << 1)
-	listPayoutsResponseDataItemFailureFieldMessage         = big.NewInt(1 << 2)
-	listPayoutsResponseDataItemFailureFieldNextStep        = big.NewInt(1 << 3)
+	listPayoutsResponseDataItemFailureFieldLimit           = big.NewInt(1 << 2)
+	listPayoutsResponseDataItemFailureFieldMessage         = big.NewInt(1 << 3)
+	listPayoutsResponseDataItemFailureFieldNextStep        = big.NewInt(1 << 4)
 )
 
 // listPayoutsResponseDataItemFailureNullableFields maps the wire names of ListPayoutsResponseDataItemFailure's nullable fields (required or optional) to their field bits.
 var listPayoutsResponseDataItemFailureNullableFields = map[string]*big.Int{
 	"code":              listPayoutsResponseDataItemFailureFieldCode,
 	"funds_returned_at": listPayoutsResponseDataItemFailureFieldFundsReturnedAt,
+	"limit":             listPayoutsResponseDataItemFailureFieldLimit,
 	"message":           listPayoutsResponseDataItemFailureFieldMessage,
 	"next_step":         listPayoutsResponseDataItemFailureFieldNextStep,
 }
@@ -4877,6 +5233,8 @@ type ListPayoutsResponseDataItemFailure struct {
 	Code *string `json:"code,omitempty" url:"code,omitempty"`
 	// The effective time of the reversal that put the funds back in the balance — `null` if they never left it or have not returned yet. Set only once the return is confirmed in the ledger; the ledger posting itself can land moments after this time.
 	FundsReturnedAt *time.Time `json:"funds_returned_at,omitempty" url:"funds_returned_at,omitempty"`
+	// The provider limit reached by the payout when `code` is `provider_daily_limit_reached`. `null` when the failure does not carry a limit.
+	Limit *PayoutFailureLimit `json:"limit,omitempty" url:"limit,omitempty"`
 	// Human-readable explanation of the failure. Callers holding `payout:destination:read` may receive text personalized to the destination. Other callers get the generic catalog message.
 	Message *string `json:"message,omitempty" url:"message,omitempty"`
 	// What to do before a new payout can succeed. `withdraw_again` means that the payout method needs no change. `null` when the failure has no code from the error catalog, or when the account owner canceled the payout.
@@ -4901,6 +5259,13 @@ func (l *ListPayoutsResponseDataItemFailure) GetFundsReturnedAt() *time.Time {
 		return nil
 	}
 	return l.FundsReturnedAt
+}
+
+func (l *ListPayoutsResponseDataItemFailure) GetLimit() *PayoutFailureLimit {
+	if l == nil {
+		return nil
+	}
+	return l.Limit
 }
 
 func (l *ListPayoutsResponseDataItemFailure) GetMessage() *string {
@@ -4945,6 +5310,13 @@ func (l *ListPayoutsResponseDataItemFailure) SetCode(code *string) {
 func (l *ListPayoutsResponseDataItemFailure) SetFundsReturnedAt(fundsReturnedAt *time.Time) {
 	l.FundsReturnedAt = fundsReturnedAt
 	l.require(listPayoutsResponseDataItemFailureFieldFundsReturnedAt)
+}
+
+// SetLimit sets the Limit field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *ListPayoutsResponseDataItemFailure) SetLimit(limit *PayoutFailureLimit) {
+	l.Limit = limit
+	l.require(listPayoutsResponseDataItemFailureFieldLimit)
 }
 
 // SetMessage sets the Message field and marks it as non-optional;
@@ -6604,14 +6976,16 @@ func (p *PostPayoutCreatedPayloadDataConversion) String() string {
 var (
 	postPayoutCreatedPayloadDataFailureFieldCode            = big.NewInt(1 << 0)
 	postPayoutCreatedPayloadDataFailureFieldFundsReturnedAt = big.NewInt(1 << 1)
-	postPayoutCreatedPayloadDataFailureFieldMessage         = big.NewInt(1 << 2)
-	postPayoutCreatedPayloadDataFailureFieldNextStep        = big.NewInt(1 << 3)
+	postPayoutCreatedPayloadDataFailureFieldLimit           = big.NewInt(1 << 2)
+	postPayoutCreatedPayloadDataFailureFieldMessage         = big.NewInt(1 << 3)
+	postPayoutCreatedPayloadDataFailureFieldNextStep        = big.NewInt(1 << 4)
 )
 
 // postPayoutCreatedPayloadDataFailureNullableFields maps the wire names of PostPayoutCreatedPayloadDataFailure's nullable fields (required or optional) to their field bits.
 var postPayoutCreatedPayloadDataFailureNullableFields = map[string]*big.Int{
 	"code":              postPayoutCreatedPayloadDataFailureFieldCode,
 	"funds_returned_at": postPayoutCreatedPayloadDataFailureFieldFundsReturnedAt,
+	"limit":             postPayoutCreatedPayloadDataFailureFieldLimit,
 	"message":           postPayoutCreatedPayloadDataFailureFieldMessage,
 	"next_step":         postPayoutCreatedPayloadDataFailureFieldNextStep,
 }
@@ -6622,6 +6996,8 @@ type PostPayoutCreatedPayloadDataFailure struct {
 	Code *string `json:"code,omitempty" url:"code,omitempty"`
 	// The effective time of the reversal that put the funds back in the balance — `null` if they never left it or have not returned yet. Set only once the return is confirmed in the ledger; the ledger posting itself can land moments after this time.
 	FundsReturnedAt *time.Time `json:"funds_returned_at,omitempty" url:"funds_returned_at,omitempty"`
+	// The provider limit reached by the payout when `code` is `provider_daily_limit_reached`. `null` when the failure does not carry a limit.
+	Limit *PayoutFailureLimit `json:"limit,omitempty" url:"limit,omitempty"`
 	// Human-readable explanation of the failure. Callers holding `payout:destination:read` may receive text personalized to the destination. Other callers get the generic catalog message.
 	Message *string `json:"message,omitempty" url:"message,omitempty"`
 	// What to do before a new payout can succeed. `withdraw_again` means that the payout method needs no change. `null` when the failure has no code from the error catalog, or when the account owner canceled the payout.
@@ -6646,6 +7022,13 @@ func (p *PostPayoutCreatedPayloadDataFailure) GetFundsReturnedAt() *time.Time {
 		return nil
 	}
 	return p.FundsReturnedAt
+}
+
+func (p *PostPayoutCreatedPayloadDataFailure) GetLimit() *PayoutFailureLimit {
+	if p == nil {
+		return nil
+	}
+	return p.Limit
 }
 
 func (p *PostPayoutCreatedPayloadDataFailure) GetMessage() *string {
@@ -6690,6 +7073,13 @@ func (p *PostPayoutCreatedPayloadDataFailure) SetCode(code *string) {
 func (p *PostPayoutCreatedPayloadDataFailure) SetFundsReturnedAt(fundsReturnedAt *time.Time) {
 	p.FundsReturnedAt = fundsReturnedAt
 	p.require(postPayoutCreatedPayloadDataFailureFieldFundsReturnedAt)
+}
+
+// SetLimit sets the Limit field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PostPayoutCreatedPayloadDataFailure) SetLimit(limit *PayoutFailureLimit) {
+	p.Limit = limit
+	p.require(postPayoutCreatedPayloadDataFailureFieldLimit)
 }
 
 // SetMessage sets the Message field and marks it as non-optional;
@@ -10233,14 +10623,16 @@ func (p *PostPayoutReversedPayloadDataConversion) String() string {
 var (
 	postPayoutReversedPayloadDataFailureFieldCode            = big.NewInt(1 << 0)
 	postPayoutReversedPayloadDataFailureFieldFundsReturnedAt = big.NewInt(1 << 1)
-	postPayoutReversedPayloadDataFailureFieldMessage         = big.NewInt(1 << 2)
-	postPayoutReversedPayloadDataFailureFieldNextStep        = big.NewInt(1 << 3)
+	postPayoutReversedPayloadDataFailureFieldLimit           = big.NewInt(1 << 2)
+	postPayoutReversedPayloadDataFailureFieldMessage         = big.NewInt(1 << 3)
+	postPayoutReversedPayloadDataFailureFieldNextStep        = big.NewInt(1 << 4)
 )
 
 // postPayoutReversedPayloadDataFailureNullableFields maps the wire names of PostPayoutReversedPayloadDataFailure's nullable fields (required or optional) to their field bits.
 var postPayoutReversedPayloadDataFailureNullableFields = map[string]*big.Int{
 	"code":              postPayoutReversedPayloadDataFailureFieldCode,
 	"funds_returned_at": postPayoutReversedPayloadDataFailureFieldFundsReturnedAt,
+	"limit":             postPayoutReversedPayloadDataFailureFieldLimit,
 	"message":           postPayoutReversedPayloadDataFailureFieldMessage,
 	"next_step":         postPayoutReversedPayloadDataFailureFieldNextStep,
 }
@@ -10251,6 +10643,8 @@ type PostPayoutReversedPayloadDataFailure struct {
 	Code *string `json:"code,omitempty" url:"code,omitempty"`
 	// The effective time of the reversal that put the funds back in the balance — `null` if they never left it or have not returned yet. Set only once the return is confirmed in the ledger; the ledger posting itself can land moments after this time.
 	FundsReturnedAt *time.Time `json:"funds_returned_at,omitempty" url:"funds_returned_at,omitempty"`
+	// The provider limit reached by the payout when `code` is `provider_daily_limit_reached`. `null` when the failure does not carry a limit.
+	Limit *PayoutFailureLimit `json:"limit,omitempty" url:"limit,omitempty"`
 	// Human-readable explanation of the failure. Callers holding `payout:destination:read` may receive text personalized to the destination. Other callers get the generic catalog message.
 	Message *string `json:"message,omitempty" url:"message,omitempty"`
 	// What to do before a new payout can succeed. `withdraw_again` means that the payout method needs no change. `null` when the failure has no code from the error catalog, or when the account owner canceled the payout.
@@ -10275,6 +10669,13 @@ func (p *PostPayoutReversedPayloadDataFailure) GetFundsReturnedAt() *time.Time {
 		return nil
 	}
 	return p.FundsReturnedAt
+}
+
+func (p *PostPayoutReversedPayloadDataFailure) GetLimit() *PayoutFailureLimit {
+	if p == nil {
+		return nil
+	}
+	return p.Limit
 }
 
 func (p *PostPayoutReversedPayloadDataFailure) GetMessage() *string {
@@ -10319,6 +10720,13 @@ func (p *PostPayoutReversedPayloadDataFailure) SetCode(code *string) {
 func (p *PostPayoutReversedPayloadDataFailure) SetFundsReturnedAt(fundsReturnedAt *time.Time) {
 	p.FundsReturnedAt = fundsReturnedAt
 	p.require(postPayoutReversedPayloadDataFailureFieldFundsReturnedAt)
+}
+
+// SetLimit sets the Limit field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PostPayoutReversedPayloadDataFailure) SetLimit(limit *PayoutFailureLimit) {
+	p.Limit = limit
+	p.require(postPayoutReversedPayloadDataFailureFieldLimit)
 }
 
 // SetMessage sets the Message field and marks it as non-optional;
@@ -11851,14 +12259,16 @@ func (p *PostPayoutUpdatedPayloadDataConversion) String() string {
 var (
 	postPayoutUpdatedPayloadDataFailureFieldCode            = big.NewInt(1 << 0)
 	postPayoutUpdatedPayloadDataFailureFieldFundsReturnedAt = big.NewInt(1 << 1)
-	postPayoutUpdatedPayloadDataFailureFieldMessage         = big.NewInt(1 << 2)
-	postPayoutUpdatedPayloadDataFailureFieldNextStep        = big.NewInt(1 << 3)
+	postPayoutUpdatedPayloadDataFailureFieldLimit           = big.NewInt(1 << 2)
+	postPayoutUpdatedPayloadDataFailureFieldMessage         = big.NewInt(1 << 3)
+	postPayoutUpdatedPayloadDataFailureFieldNextStep        = big.NewInt(1 << 4)
 )
 
 // postPayoutUpdatedPayloadDataFailureNullableFields maps the wire names of PostPayoutUpdatedPayloadDataFailure's nullable fields (required or optional) to their field bits.
 var postPayoutUpdatedPayloadDataFailureNullableFields = map[string]*big.Int{
 	"code":              postPayoutUpdatedPayloadDataFailureFieldCode,
 	"funds_returned_at": postPayoutUpdatedPayloadDataFailureFieldFundsReturnedAt,
+	"limit":             postPayoutUpdatedPayloadDataFailureFieldLimit,
 	"message":           postPayoutUpdatedPayloadDataFailureFieldMessage,
 	"next_step":         postPayoutUpdatedPayloadDataFailureFieldNextStep,
 }
@@ -11869,6 +12279,8 @@ type PostPayoutUpdatedPayloadDataFailure struct {
 	Code *string `json:"code,omitempty" url:"code,omitempty"`
 	// The effective time of the reversal that put the funds back in the balance — `null` if they never left it or have not returned yet. Set only once the return is confirmed in the ledger; the ledger posting itself can land moments after this time.
 	FundsReturnedAt *time.Time `json:"funds_returned_at,omitempty" url:"funds_returned_at,omitempty"`
+	// The provider limit reached by the payout when `code` is `provider_daily_limit_reached`. `null` when the failure does not carry a limit.
+	Limit *PayoutFailureLimit `json:"limit,omitempty" url:"limit,omitempty"`
 	// Human-readable explanation of the failure. Callers holding `payout:destination:read` may receive text personalized to the destination. Other callers get the generic catalog message.
 	Message *string `json:"message,omitempty" url:"message,omitempty"`
 	// What to do before a new payout can succeed. `withdraw_again` means that the payout method needs no change. `null` when the failure has no code from the error catalog, or when the account owner canceled the payout.
@@ -11893,6 +12305,13 @@ func (p *PostPayoutUpdatedPayloadDataFailure) GetFundsReturnedAt() *time.Time {
 		return nil
 	}
 	return p.FundsReturnedAt
+}
+
+func (p *PostPayoutUpdatedPayloadDataFailure) GetLimit() *PayoutFailureLimit {
+	if p == nil {
+		return nil
+	}
+	return p.Limit
 }
 
 func (p *PostPayoutUpdatedPayloadDataFailure) GetMessage() *string {
@@ -11937,6 +12356,13 @@ func (p *PostPayoutUpdatedPayloadDataFailure) SetCode(code *string) {
 func (p *PostPayoutUpdatedPayloadDataFailure) SetFundsReturnedAt(fundsReturnedAt *time.Time) {
 	p.FundsReturnedAt = fundsReturnedAt
 	p.require(postPayoutUpdatedPayloadDataFailureFieldFundsReturnedAt)
+}
+
+// SetLimit sets the Limit field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PostPayoutUpdatedPayloadDataFailure) SetLimit(limit *PayoutFailureLimit) {
+	p.Limit = limit
+	p.require(postPayoutUpdatedPayloadDataFailureFieldLimit)
 }
 
 // SetMessage sets the Message field and marks it as non-optional;
@@ -13315,14 +13741,16 @@ func (r *RetrievePayoutsResponseConversion) String() string {
 var (
 	retrievePayoutsResponseFailureFieldCode            = big.NewInt(1 << 0)
 	retrievePayoutsResponseFailureFieldFundsReturnedAt = big.NewInt(1 << 1)
-	retrievePayoutsResponseFailureFieldMessage         = big.NewInt(1 << 2)
-	retrievePayoutsResponseFailureFieldNextStep        = big.NewInt(1 << 3)
+	retrievePayoutsResponseFailureFieldLimit           = big.NewInt(1 << 2)
+	retrievePayoutsResponseFailureFieldMessage         = big.NewInt(1 << 3)
+	retrievePayoutsResponseFailureFieldNextStep        = big.NewInt(1 << 4)
 )
 
 // retrievePayoutsResponseFailureNullableFields maps the wire names of RetrievePayoutsResponseFailure's nullable fields (required or optional) to their field bits.
 var retrievePayoutsResponseFailureNullableFields = map[string]*big.Int{
 	"code":              retrievePayoutsResponseFailureFieldCode,
 	"funds_returned_at": retrievePayoutsResponseFailureFieldFundsReturnedAt,
+	"limit":             retrievePayoutsResponseFailureFieldLimit,
 	"message":           retrievePayoutsResponseFailureFieldMessage,
 	"next_step":         retrievePayoutsResponseFailureFieldNextStep,
 }
@@ -13333,6 +13761,8 @@ type RetrievePayoutsResponseFailure struct {
 	Code *string `json:"code,omitempty" url:"code,omitempty"`
 	// The effective time of the reversal that put the funds back in the balance — `null` if they never left it or have not returned yet. Set only once the return is confirmed in the ledger; the ledger posting itself can land moments after this time.
 	FundsReturnedAt *time.Time `json:"funds_returned_at,omitempty" url:"funds_returned_at,omitempty"`
+	// The provider limit reached by the payout when `code` is `provider_daily_limit_reached`. `null` when the failure does not carry a limit.
+	Limit *PayoutFailureLimit `json:"limit,omitempty" url:"limit,omitempty"`
 	// Human-readable explanation of the failure. Callers holding `payout:destination:read` may receive text personalized to the destination. Other callers get the generic catalog message.
 	Message *string `json:"message,omitempty" url:"message,omitempty"`
 	// What to do before a new payout can succeed. `withdraw_again` means that the payout method needs no change. `null` when the failure has no code from the error catalog, or when the account owner canceled the payout.
@@ -13357,6 +13787,13 @@ func (r *RetrievePayoutsResponseFailure) GetFundsReturnedAt() *time.Time {
 		return nil
 	}
 	return r.FundsReturnedAt
+}
+
+func (r *RetrievePayoutsResponseFailure) GetLimit() *PayoutFailureLimit {
+	if r == nil {
+		return nil
+	}
+	return r.Limit
 }
 
 func (r *RetrievePayoutsResponseFailure) GetMessage() *string {
@@ -13401,6 +13838,13 @@ func (r *RetrievePayoutsResponseFailure) SetCode(code *string) {
 func (r *RetrievePayoutsResponseFailure) SetFundsReturnedAt(fundsReturnedAt *time.Time) {
 	r.FundsReturnedAt = fundsReturnedAt
 	r.require(retrievePayoutsResponseFailureFieldFundsReturnedAt)
+}
+
+// SetLimit sets the Limit field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (r *RetrievePayoutsResponseFailure) SetLimit(limit *PayoutFailureLimit) {
+	r.Limit = limit
+	r.require(retrievePayoutsResponseFailureFieldLimit)
 }
 
 // SetMessage sets the Message field and marks it as non-optional;
