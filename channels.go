@@ -825,25 +825,27 @@ func (r *RetrieveChannelsRequest) SetID(id string) {
 }
 
 var (
-	channelFieldAccountID            = big.NewInt(1 << 0)
-	channelFieldCreatedAt            = big.NewInt(1 << 1)
-	channelFieldDeletedAt            = big.NewInt(1 << 2)
-	channelFieldExperienceID         = big.NewInt(1 << 3)
-	channelFieldIcon                 = big.NewInt(1 << 4)
-	channelFieldID                   = big.NewInt(1 << 5)
-	channelFieldKind                 = big.NewInt(1 << 6)
-	channelFieldLastMessageAt        = big.NewInt(1 << 7)
-	channelFieldLastMessageID        = big.NewInt(1 << 8)
-	channelFieldMembership           = big.NewInt(1 << 9)
-	channelFieldModeration           = big.NewInt(1 << 10)
-	channelFieldName                 = big.NewInt(1 << 11)
-	channelFieldNotificationsEnabled = big.NewInt(1 << 12)
-	channelFieldSupport              = big.NewInt(1 << 13)
-	channelFieldUpdatedAt            = big.NewInt(1 << 14)
+	channelFieldAccount              = big.NewInt(1 << 0)
+	channelFieldAccountID            = big.NewInt(1 << 1)
+	channelFieldCreatedAt            = big.NewInt(1 << 2)
+	channelFieldDeletedAt            = big.NewInt(1 << 3)
+	channelFieldExperienceID         = big.NewInt(1 << 4)
+	channelFieldIcon                 = big.NewInt(1 << 5)
+	channelFieldID                   = big.NewInt(1 << 6)
+	channelFieldKind                 = big.NewInt(1 << 7)
+	channelFieldLastMessageAt        = big.NewInt(1 << 8)
+	channelFieldLastMessageID        = big.NewInt(1 << 9)
+	channelFieldMembership           = big.NewInt(1 << 10)
+	channelFieldModeration           = big.NewInt(1 << 11)
+	channelFieldName                 = big.NewInt(1 << 12)
+	channelFieldNotificationsEnabled = big.NewInt(1 << 13)
+	channelFieldSupport              = big.NewInt(1 << 14)
+	channelFieldUpdatedAt            = big.NewInt(1 << 15)
 )
 
 // channelNullableFields maps the wire names of Channel's nullable fields (required or optional) to their field bits.
 var channelNullableFields = map[string]*big.Int{
+	"account":         channelFieldAccount,
 	"account_id":      channelFieldAccountID,
 	"deleted_at":      channelFieldDeletedAt,
 	"experience_id":   channelFieldExperienceID,
@@ -857,7 +859,9 @@ var channelNullableFields = map[string]*big.Int{
 }
 
 type Channel struct {
-	AccountID *string `json:"account_id,omitempty" url:"account_id,omitempty"`
+	// Account that owns the channel. `null` when the channel has no account or was removed from your channel list.
+	Account   *ChannelAccount `json:"account,omitempty" url:"account,omitempty"`
+	AccountID *string         `json:"account_id,omitempty" url:"account_id,omitempty"`
 	// Creation time as an ISO 8601 timestamp.
 	CreatedAt string `json:"created_at" url:"created_at"`
 	// When the channel was deleted or removed from your channel list, as an ISO 8601 timestamp. Null for a live channel.
@@ -885,6 +889,13 @@ type Channel struct {
 
 	extraProperties map[string]interface{}
 	rawJSON         json.RawMessage
+}
+
+func (c *Channel) GetAccount() *ChannelAccount {
+	if c == nil {
+		return nil
+	}
+	return c.Account
 }
 
 func (c *Channel) GetAccountID() *string {
@@ -1006,6 +1017,13 @@ func (c *Channel) require(field *big.Int) {
 	}
 	next.Or(next, field)
 	c.explicitFields = next
+}
+
+// SetAccount sets the Account field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *Channel) SetAccount(account *ChannelAccount) {
+	c.Account = account
+	c.require(channelFieldAccount)
 }
 
 // SetAccountID sets the AccountID field and marks it as non-optional;
@@ -1162,6 +1180,139 @@ func (c *Channel) String() string {
 	return fmt.Sprintf("%#v", c)
 }
 
+var (
+	channelAccountFieldID      = big.NewInt(1 << 0)
+	channelAccountFieldLogoURL = big.NewInt(1 << 1)
+	channelAccountFieldTitle   = big.NewInt(1 << 2)
+)
+
+// channelAccountNullableFields maps the wire names of ChannelAccount's nullable fields (required or optional) to their field bits.
+var channelAccountNullableFields = map[string]*big.Int{
+	"logo_url": channelAccountFieldLogoURL,
+}
+
+type ChannelAccount struct {
+	// Account ID, prefixed `biz_`.
+	ID string `json:"id" url:"id"`
+	// Account logo image URL. `null` when the account has not set one.
+	LogoURL *string `json:"logo_url,omitempty" url:"logo_url,omitempty"`
+	// Account display name.
+	Title string `json:"title" url:"title"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (c *ChannelAccount) GetID() string {
+	if c == nil {
+		return ""
+	}
+	return c.ID
+}
+
+func (c *ChannelAccount) GetLogoURL() *string {
+	if c == nil {
+		return nil
+	}
+	return c.LogoURL
+}
+
+func (c *ChannelAccount) GetTitle() string {
+	if c == nil {
+		return ""
+	}
+	return c.Title
+}
+
+func (c *ChannelAccount) GetExtraProperties() map[string]interface{} {
+	if c == nil {
+		return nil
+	}
+	return c.extraProperties
+}
+
+func (c *ChannelAccount) require(field *big.Int) {
+	next := new(big.Int)
+	if c.explicitFields != nil {
+		next.Set(c.explicitFields)
+	}
+	next.Or(next, field)
+	c.explicitFields = next
+}
+
+// SetID sets the ID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *ChannelAccount) SetID(id string) {
+	c.ID = id
+	c.require(channelAccountFieldID)
+}
+
+// SetLogoURL sets the LogoURL field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *ChannelAccount) SetLogoURL(logoURL *string) {
+	c.LogoURL = logoURL
+	c.require(channelAccountFieldLogoURL)
+}
+
+// SetTitle sets the Title field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *ChannelAccount) SetTitle(title string) {
+	c.Title = title
+	c.require(channelAccountFieldTitle)
+}
+
+func (c *ChannelAccount) UnmarshalJSON(data []byte) error {
+	type unmarshaler ChannelAccount
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*c = ChannelAccount(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *c)
+	if err != nil {
+		return err
+	}
+	c.extraProperties = extraProperties
+	presentFields, err := internal.ExplicitFieldsFromJSON(data, channelAccountNullableFields)
+	if err != nil {
+		return err
+	}
+	if presentFields != nil {
+		c.require(presentFields)
+	}
+	c.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (c *ChannelAccount) MarshalJSON() ([]byte, error) {
+	type embed ChannelAccount
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*c),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, c.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (c *ChannelAccount) String() string {
+	if c == nil {
+		return "<nil>"
+	}
+	if len(c.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(c.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(c); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", c)
+}
+
 type ChannelKind string
 
 const (
@@ -1188,28 +1339,30 @@ func (c ChannelKind) Ptr() *ChannelKind {
 }
 
 var (
-	channelListItemFieldAccountID            = big.NewInt(1 << 0)
-	channelListItemFieldCreatedAt            = big.NewInt(1 << 1)
-	channelListItemFieldDeletedAt            = big.NewInt(1 << 2)
-	channelListItemFieldExperienceID         = big.NewInt(1 << 3)
-	channelListItemFieldIcon                 = big.NewInt(1 << 4)
-	channelListItemFieldID                   = big.NewInt(1 << 5)
-	channelListItemFieldKind                 = big.NewInt(1 << 6)
-	channelListItemFieldLastMessage          = big.NewInt(1 << 7)
-	channelListItemFieldLastMessageAt        = big.NewInt(1 << 8)
-	channelListItemFieldLastMessageID        = big.NewInt(1 << 9)
-	channelListItemFieldMembers              = big.NewInt(1 << 10)
-	channelListItemFieldMembership           = big.NewInt(1 << 11)
-	channelListItemFieldModeration           = big.NewInt(1 << 12)
-	channelListItemFieldName                 = big.NewInt(1 << 13)
-	channelListItemFieldNotificationsEnabled = big.NewInt(1 << 14)
-	channelListItemFieldSupport              = big.NewInt(1 << 15)
-	channelListItemFieldSynchronizedAt       = big.NewInt(1 << 16)
-	channelListItemFieldUpdatedAt            = big.NewInt(1 << 17)
+	channelListItemFieldAccount              = big.NewInt(1 << 0)
+	channelListItemFieldAccountID            = big.NewInt(1 << 1)
+	channelListItemFieldCreatedAt            = big.NewInt(1 << 2)
+	channelListItemFieldDeletedAt            = big.NewInt(1 << 3)
+	channelListItemFieldExperienceID         = big.NewInt(1 << 4)
+	channelListItemFieldIcon                 = big.NewInt(1 << 5)
+	channelListItemFieldID                   = big.NewInt(1 << 6)
+	channelListItemFieldKind                 = big.NewInt(1 << 7)
+	channelListItemFieldLastMessage          = big.NewInt(1 << 8)
+	channelListItemFieldLastMessageAt        = big.NewInt(1 << 9)
+	channelListItemFieldLastMessageID        = big.NewInt(1 << 10)
+	channelListItemFieldMembers              = big.NewInt(1 << 11)
+	channelListItemFieldMembership           = big.NewInt(1 << 12)
+	channelListItemFieldModeration           = big.NewInt(1 << 13)
+	channelListItemFieldName                 = big.NewInt(1 << 14)
+	channelListItemFieldNotificationsEnabled = big.NewInt(1 << 15)
+	channelListItemFieldSupport              = big.NewInt(1 << 16)
+	channelListItemFieldSynchronizedAt       = big.NewInt(1 << 17)
+	channelListItemFieldUpdatedAt            = big.NewInt(1 << 18)
 )
 
 // channelListItemNullableFields maps the wire names of ChannelListItem's nullable fields (required or optional) to their field bits.
 var channelListItemNullableFields = map[string]*big.Int{
+	"account":         channelListItemFieldAccount,
 	"account_id":      channelListItemFieldAccountID,
 	"deleted_at":      channelListItemFieldDeletedAt,
 	"experience_id":   channelListItemFieldExperienceID,
@@ -1224,7 +1377,9 @@ var channelListItemNullableFields = map[string]*big.Int{
 }
 
 type ChannelListItem struct {
-	AccountID *string `json:"account_id,omitempty" url:"account_id,omitempty"`
+	// Account that owns the channel. `null` when the channel has no account or was removed from your channel list.
+	Account   *ChannelAccount `json:"account,omitempty" url:"account,omitempty"`
+	AccountID *string         `json:"account_id,omitempty" url:"account_id,omitempty"`
 	// Creation time as an ISO 8601 timestamp.
 	CreatedAt string `json:"created_at" url:"created_at"`
 	// When the channel was deleted or removed from your channel list, as an ISO 8601 timestamp. Null for a live channel.
@@ -1257,6 +1412,13 @@ type ChannelListItem struct {
 
 	extraProperties map[string]interface{}
 	rawJSON         json.RawMessage
+}
+
+func (c *ChannelListItem) GetAccount() *ChannelAccount {
+	if c == nil {
+		return nil
+	}
+	return c.Account
 }
 
 func (c *ChannelListItem) GetAccountID() *string {
@@ -1399,6 +1561,13 @@ func (c *ChannelListItem) require(field *big.Int) {
 	}
 	next.Or(next, field)
 	c.explicitFields = next
+}
+
+// SetAccount sets the Account field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *ChannelListItem) SetAccount(account *ChannelAccount) {
+	c.Account = account
+	c.require(channelListItemFieldAccount)
 }
 
 // SetAccountID sets the AccountID field and marks it as non-optional;
