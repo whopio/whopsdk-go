@@ -1121,7 +1121,7 @@ func TestSettersMarkExplicitIndustryTypeReference(t *testing.T) {
 func TestSettersPartnerReferralRequest(t *testing.T) {
 	t.Run("SetAccount", func(t *testing.T) {
 		obj := &PartnerReferralRequest{}
-		var fernTestValueAccount *AccountSummary
+		var fernTestValueAccount *StorefrontAccount
 		obj.SetAccount(fernTestValueAccount)
 		assert.Equal(t, fernTestValueAccount, obj.Account)
 		assert.NotNil(t, obj.explicitFields)
@@ -1262,7 +1262,7 @@ func TestGettersPartnerReferralRequest(t *testing.T) {
 		t.Parallel()
 		// Arrange
 		obj := &PartnerReferralRequest{}
-		var expected *AccountSummary
+		var expected *StorefrontAccount
 		obj.Account = expected
 
 		// Act & Assert
@@ -1786,7 +1786,7 @@ func TestSettersMarkExplicitPartnerReferralRequest(t *testing.T) {
 		t.Parallel()
 		// Arrange
 		obj := &PartnerReferralRequest{}
-		var fernTestValueAccount *AccountSummary
+		var fernTestValueAccount *StorefrontAccount
 
 		// Act
 		obj.SetAccount(fernTestValueAccount)

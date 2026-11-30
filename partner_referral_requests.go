@@ -551,7 +551,7 @@ var partnerReferralRequestNullableFields = map[string]*big.Int{
 
 type PartnerReferralRequest struct {
 	// Business receiving the request, when one is assigned.
-	Account *AccountSummary `json:"account,omitempty" url:"account,omitempty"`
+	Account *StorefrontAccount `json:"account,omitempty" url:"account,omitempty"`
 	// The partner's team membership this referral was created for, prefixed `ausr_`. `null` when the referral is personal.
 	AuthorizedUserID *string `json:"authorized_user_id,omitempty" url:"authorized_user_id,omitempty"`
 	// Unique referral code, when assigned.
@@ -592,7 +592,7 @@ type PartnerReferralRequest struct {
 	rawJSON         json.RawMessage
 }
 
-func (p *PartnerReferralRequest) GetAccount() *AccountSummary {
+func (p *PartnerReferralRequest) GetAccount() *StorefrontAccount {
 	if p == nil {
 		return nil
 	}
@@ -729,7 +729,7 @@ func (p *PartnerReferralRequest) require(field *big.Int) {
 
 // SetAccount sets the Account field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PartnerReferralRequest) SetAccount(account *AccountSummary) {
+func (p *PartnerReferralRequest) SetAccount(account *StorefrontAccount) {
 	p.Account = account
 	p.require(partnerReferralRequestFieldAccount)
 }
