@@ -100,3 +100,29 @@ func TestAccessTokensCreateWithWireMock(
 	require.NoError(t, invocationErr, "Client method call should succeed")
 	VerifyRequestCount(t, "TestAccessTokensCreateWithWireMock", "POST", "/access_tokens", nil, 1)
 }
+
+func TestAccessTokensIdentityWithWireMock(
+	t *testing.T,
+) {
+	WireMockBaseURL := os.Getenv("WIREMOCK_URL")
+	if WireMockBaseURL == "" {
+		WireMockBaseURL = "http://localhost:8080"
+	}
+	client := client.NewWhop(
+		option.WithBaseURL(WireMockBaseURL),
+		option.WithToken("test-token"),
+	)
+	request := &whopsdk.IdentityAccessTokensRequest{
+		Audience: "https://database.example.com",
+	}
+	_, invocationErr := client.AccessTokens.Identity(
+		context.TODO(),
+		request,
+		option.WithHTTPHeader(
+			http.Header{"X-Test-Id": []string{"TestAccessTokensIdentityWithWireMock"}},
+		),
+	)
+
+	require.NoError(t, invocationErr, "Client method call should succeed")
+	VerifyRequestCount(t, "TestAccessTokensIdentityWithWireMock", "POST", "/access_tokens/identity", nil, 1)
+}

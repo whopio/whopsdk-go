@@ -1344,6 +1344,13 @@ func TestEnumPermissionAction(t *testing.T) {
 		assert.Equal(t, PermissionAction("identity:write"), val, "enum value should match expected wire value")
 	})
 
+	t.Run("NewFromString_identity_token_create", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewPermissionActionFromString("identity_token:create")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, PermissionAction("identity_token:create"), val, "enum value should match expected wire value")
+	})
+
 	t.Run("NewFromString_incorporation_read", func(t *testing.T) {
 		t.Parallel()
 		val, err := NewPermissionActionFromString("incorporation:read")

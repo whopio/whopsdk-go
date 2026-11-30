@@ -98,6 +98,55 @@ func (c *CreateAccessTokensRequest) MarshalJSON() ([]byte, error) {
 }
 
 var (
+	identityAccessTokensRequestFieldAudience = big.NewInt(1 << 0)
+)
+
+type IdentityAccessTokensRequest struct {
+	// The service that verifies the token, as that service names itself. It becomes the `aud` claim. The service must reject a token with another audience. It must be a URL or a hostname, such as `https://database.example.com` or `sts.amazonaws.com`.
+	Audience string `json:"audience" url:"-"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+}
+
+func (i *IdentityAccessTokensRequest) require(field *big.Int) {
+	next := new(big.Int)
+	if i.explicitFields != nil {
+		next.Set(i.explicitFields)
+	}
+	next.Or(next, field)
+	i.explicitFields = next
+}
+
+// SetAudience sets the Audience field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *IdentityAccessTokensRequest) SetAudience(audience string) {
+	i.Audience = audience
+	i.require(identityAccessTokensRequestFieldAudience)
+}
+
+func (i *IdentityAccessTokensRequest) UnmarshalJSON(data []byte) error {
+	type unmarshaler IdentityAccessTokensRequest
+	var body unmarshaler
+	if err := json.Unmarshal(data, &body); err != nil {
+		return err
+	}
+	*i = IdentityAccessTokensRequest(body)
+	return nil
+}
+
+func (i *IdentityAccessTokensRequest) MarshalJSON() ([]byte, error) {
+	type embed IdentityAccessTokensRequest
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*i),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, i.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+var (
 	accessTokenFieldExpiresAt = big.NewInt(1 << 0)
 	accessTokenFieldToken     = big.NewInt(1 << 1)
 )
@@ -208,4 +257,116 @@ func (a *AccessToken) String() string {
 		return value
 	}
 	return fmt.Sprintf("%#v", a)
+}
+
+var (
+	identityAccessTokensResponseFieldExpiresAt = big.NewInt(1 << 0)
+	identityAccessTokensResponseFieldToken     = big.NewInt(1 << 1)
+)
+
+type IdentityAccessTokensResponse struct {
+	// When the identity token expires, as an ISO 8601 timestamp.
+	ExpiresAt time.Time `json:"expires_at" url:"expires_at"`
+	// The identity token, a signed JWT. Send it to the service named in `audience`.
+	Token string `json:"token" url:"token"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (i *IdentityAccessTokensResponse) GetExpiresAt() time.Time {
+	if i == nil {
+		return time.Time{}
+	}
+	return i.ExpiresAt
+}
+
+func (i *IdentityAccessTokensResponse) GetToken() string {
+	if i == nil {
+		return ""
+	}
+	return i.Token
+}
+
+func (i *IdentityAccessTokensResponse) GetExtraProperties() map[string]interface{} {
+	if i == nil {
+		return nil
+	}
+	return i.extraProperties
+}
+
+func (i *IdentityAccessTokensResponse) require(field *big.Int) {
+	next := new(big.Int)
+	if i.explicitFields != nil {
+		next.Set(i.explicitFields)
+	}
+	next.Or(next, field)
+	i.explicitFields = next
+}
+
+// SetExpiresAt sets the ExpiresAt field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *IdentityAccessTokensResponse) SetExpiresAt(expiresAt time.Time) {
+	i.ExpiresAt = expiresAt
+	i.require(identityAccessTokensResponseFieldExpiresAt)
+}
+
+// SetToken sets the Token field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *IdentityAccessTokensResponse) SetToken(token string) {
+	i.Token = token
+	i.require(identityAccessTokensResponseFieldToken)
+}
+
+func (i *IdentityAccessTokensResponse) UnmarshalJSON(data []byte) error {
+	type embed IdentityAccessTokensResponse
+	var unmarshaler = struct {
+		embed
+		ExpiresAt *internal.DateTime `json:"expires_at"`
+	}{
+		embed: embed(*i),
+	}
+	if err := json.Unmarshal(data, &unmarshaler); err != nil {
+		return err
+	}
+	*i = IdentityAccessTokensResponse(unmarshaler.embed)
+	i.ExpiresAt = unmarshaler.ExpiresAt.Time()
+	extraProperties, err := internal.ExtractExtraProperties(data, *i)
+	if err != nil {
+		return err
+	}
+	i.extraProperties = extraProperties
+	i.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (i *IdentityAccessTokensResponse) MarshalJSON() ([]byte, error) {
+	type embed IdentityAccessTokensResponse
+	var marshaler = struct {
+		embed
+		ExpiresAt *internal.DateTime `json:"expires_at"`
+	}{
+		embed:     embed(*i),
+		ExpiresAt: internal.NewDateTime(i.ExpiresAt),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, i.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (i *IdentityAccessTokensResponse) String() string {
+	if i == nil {
+		return "<nil>"
+	}
+	if len(i.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(i.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(i); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", i)
 }

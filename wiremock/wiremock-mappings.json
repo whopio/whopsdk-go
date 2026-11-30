@@ -32,6 +32,37 @@
       }
     },
     {
+      "id": "9017f3bc-ba13-4de1-8abe-bb35988e1f8d",
+      "name": "Create Identity Token - default",
+      "request": {
+        "urlPathTemplate": "/access_tokens/identity",
+        "method": "POST",
+        "headers": {
+          "Authorization": {
+            "matches": "Bearer .+"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "{\n  \"expires_at\": \"2026-01-01T12:00:00Z\",\n  \"token\": \"eyJhbGciOiJIUzI1NiJ9.xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx.xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\"\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "9017f3bc-ba13-4de1-8abe-bb35988e1f8d",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
       "id": "dee2b808-0b46-4298-b42b-34aa51e6cc48",
       "name": "Create account link - default",
       "request": {
@@ -19320,6 +19351,6 @@
     }
   ],
   "meta": {
-    "total": 539
+    "total": 540
   }
 }

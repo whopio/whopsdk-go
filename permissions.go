@@ -185,6 +185,7 @@ const (
 	PermissionActionIapRead                           PermissionAction = "iap:read"
 	PermissionActionIdentityRead                      PermissionAction = "identity:read"
 	PermissionActionIdentityWrite                     PermissionAction = "identity:write"
+	PermissionActionIdentityTokenCreate               PermissionAction = "identity_token:create"
 	PermissionActionIncorporationRead                 PermissionAction = "incorporation:read"
 	PermissionActionIncorporationWrite                PermissionAction = "incorporation:write"
 	PermissionActionInvoiceBasicExport                PermissionAction = "invoice:basic:export"
@@ -622,6 +623,8 @@ func NewPermissionActionFromString(s string) (PermissionAction, error) {
 		return PermissionActionIdentityRead, nil
 	case "identity:write":
 		return PermissionActionIdentityWrite, nil
+	case "identity_token:create":
+		return PermissionActionIdentityTokenCreate, nil
 	case "incorporation:read":
 		return PermissionActionIncorporationRead, nil
 	case "incorporation:write":
