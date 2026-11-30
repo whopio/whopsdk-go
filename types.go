@@ -51519,7 +51519,7 @@ var paymentInstrumentNullableFields = map[string]*big.Int{
 type PaymentInstrument struct {
 	// Card, Apple Pay, and Google Pay payments only: the card's network, last four, issuer identification number, expiry, and network transaction id.
 	Card *PaymentInstrumentCard `json:"card,omitempty" url:"card,omitempty"`
-	// Crypto payments only: the on-chain transaction that the buyer sent.
+	// Crypto payments only: the on-chain transaction that the buyer sent. List responses and objects that embed a payment set only `transaction_hash`.
 	Crypto *PaymentInstrumentCrypto `json:"crypto,omitempty" url:"crypto,omitempty"`
 	// Buyer-facing instrument name — "Visa •••• 4242" when the card surfaced, else the method's own name ("Klarna").
 	DisplayName string `json:"display_name" url:"display_name"`
@@ -51876,15 +51876,35 @@ func (p *PaymentInstrumentCard) String() string {
 }
 
 var (
-	paymentInstrumentCryptoFieldTransactionHash = big.NewInt(1 << 0)
+	paymentInstrumentCryptoFieldDepositAddress  = big.NewInt(1 << 0)
+	paymentInstrumentCryptoFieldNetwork         = big.NewInt(1 << 1)
+	paymentInstrumentCryptoFieldSenderAddress   = big.NewInt(1 << 2)
+	paymentInstrumentCryptoFieldToken           = big.NewInt(1 << 3)
+	paymentInstrumentCryptoFieldTokenAmount     = big.NewInt(1 << 4)
+	paymentInstrumentCryptoFieldTransactionHash = big.NewInt(1 << 5)
 )
 
 // paymentInstrumentCryptoNullableFields maps the wire names of PaymentInstrumentCrypto's nullable fields (required or optional) to their field bits.
 var paymentInstrumentCryptoNullableFields = map[string]*big.Int{
+	"deposit_address":  paymentInstrumentCryptoFieldDepositAddress,
+	"network":          paymentInstrumentCryptoFieldNetwork,
+	"sender_address":   paymentInstrumentCryptoFieldSenderAddress,
+	"token":            paymentInstrumentCryptoFieldToken,
+	"token_amount":     paymentInstrumentCryptoFieldTokenAmount,
 	"transaction_hash": paymentInstrumentCryptoFieldTransactionHash,
 }
 
 type PaymentInstrumentCrypto struct {
+	// Address that the buyer was asked to send `token` to on `network`. Null when the payment provider has not reported it.
+	DepositAddress *string `json:"deposit_address,omitempty" url:"deposit_address,omitempty"`
+	// Name of the blockchain network that the buyer paid on, for example `Base` or `Solana`. Null when the payment provider has not reported it.
+	Network *string `json:"network,omitempty" url:"network,omitempty"`
+	// Address of the wallet that sent the payment. A payment from an exchange can come from a shared wallet that is not the buyer's own. Null when the payment provider has not reported it.
+	SenderAddress *string `json:"sender_address,omitempty" url:"sender_address,omitempty"`
+	// Symbol of the token that the buyer paid with, for example `USDC`. Null when the payment provider has not reported it.
+	Token *string `json:"token,omitempty" url:"token,omitempty"`
+	// Amount of `token` that the payment asked the buyer to send, as a decimal string in whole token units, for example `25.5`. Null when the payment provider has not reported it.
+	TokenAmount *string `json:"token_amount,omitempty" url:"token_amount,omitempty"`
 	// The hash of the on-chain transaction that the buyer sent to pay. Use it to find the payment from a hash that the buyer gives you. Null until the payment provider reports the transaction.
 	TransactionHash *string `json:"transaction_hash,omitempty" url:"transaction_hash,omitempty"`
 
@@ -51893,6 +51913,41 @@ type PaymentInstrumentCrypto struct {
 
 	extraProperties map[string]interface{}
 	rawJSON         json.RawMessage
+}
+
+func (p *PaymentInstrumentCrypto) GetDepositAddress() *string {
+	if p == nil {
+		return nil
+	}
+	return p.DepositAddress
+}
+
+func (p *PaymentInstrumentCrypto) GetNetwork() *string {
+	if p == nil {
+		return nil
+	}
+	return p.Network
+}
+
+func (p *PaymentInstrumentCrypto) GetSenderAddress() *string {
+	if p == nil {
+		return nil
+	}
+	return p.SenderAddress
+}
+
+func (p *PaymentInstrumentCrypto) GetToken() *string {
+	if p == nil {
+		return nil
+	}
+	return p.Token
+}
+
+func (p *PaymentInstrumentCrypto) GetTokenAmount() *string {
+	if p == nil {
+		return nil
+	}
+	return p.TokenAmount
 }
 
 func (p *PaymentInstrumentCrypto) GetTransactionHash() *string {
@@ -51916,6 +51971,41 @@ func (p *PaymentInstrumentCrypto) require(field *big.Int) {
 	}
 	next.Or(next, field)
 	p.explicitFields = next
+}
+
+// SetDepositAddress sets the DepositAddress field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PaymentInstrumentCrypto) SetDepositAddress(depositAddress *string) {
+	p.DepositAddress = depositAddress
+	p.require(paymentInstrumentCryptoFieldDepositAddress)
+}
+
+// SetNetwork sets the Network field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PaymentInstrumentCrypto) SetNetwork(network *string) {
+	p.Network = network
+	p.require(paymentInstrumentCryptoFieldNetwork)
+}
+
+// SetSenderAddress sets the SenderAddress field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PaymentInstrumentCrypto) SetSenderAddress(senderAddress *string) {
+	p.SenderAddress = senderAddress
+	p.require(paymentInstrumentCryptoFieldSenderAddress)
+}
+
+// SetToken sets the Token field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PaymentInstrumentCrypto) SetToken(token *string) {
+	p.Token = token
+	p.require(paymentInstrumentCryptoFieldToken)
+}
+
+// SetTokenAmount sets the TokenAmount field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PaymentInstrumentCrypto) SetTokenAmount(tokenAmount *string) {
+	p.TokenAmount = tokenAmount
+	p.require(paymentInstrumentCryptoFieldTokenAmount)
 }
 
 // SetTransactionHash sets the TransactionHash field and marks it as non-optional;
