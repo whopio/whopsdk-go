@@ -94,6 +94,9 @@ func TestShipmentsListWithWireMock(
 				"pay_xxxxxxxxxxxxxx",
 			),
 		},
+		UserID: whopsdk.String(
+			"me",
+		),
 	}
 	_, invocationErr := client.Shipments.List(
 		context.TODO(),
@@ -104,7 +107,7 @@ func TestShipmentsListWithWireMock(
 	)
 
 	require.NoError(t, invocationErr, "Client method call should succeed")
-	VerifyRequestCount(t, "TestShipmentsListWithWireMock", "GET", "/shipments", map[string]interface{}{"payment_id": "pay_xxxxxxxxxxxxxx"}, 1)
+	VerifyRequestCount(t, "TestShipmentsListWithWireMock", "GET", "/shipments", map[string]interface{}{"payment_id": "pay_xxxxxxxxxxxxxx", "user_id": "me"}, 1)
 }
 
 func TestShipmentsCreateWithWireMock(

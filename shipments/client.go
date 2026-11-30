@@ -39,7 +39,7 @@ func NewClient(options *core.RequestOptions) *Client {
 	}
 }
 
-// Lists an account's shipments.
+// Lists an account's shipments. With `user_id` set to `me`, lists the shipments of the payments the authenticated user made instead.
 //
 // Example:
 //
@@ -49,6 +49,9 @@ func NewClient(options *core.RequestOptions) *Client {
 //	            "pay_xxxxxxxxxxxxxx",
 //	        ),
 //	    },
+//	    UserID: whopsdk.String(
+//	        "me",
+//	    ),
 //	}
 //	client.Shipments.List(
 //	    context.TODO(),

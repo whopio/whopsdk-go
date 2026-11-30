@@ -39939,7 +39939,7 @@ client.SetupIntents.RetrieveStatus(
 <dl>
 <dd>
 
-Lists an account's shipments.
+Lists an account's shipments. With `user_id` set to `me`, lists the shipments of the payments the authenticated user made instead.
 </dd>
 </dl>
 </dd>
@@ -39960,6 +39960,9 @@ request := &whopsdk.ListShipmentsRequest{
             "pay_xxxxxxxxxxxxxx",
         ),
     },
+    UserID: whopsdk.String(
+        "me",
+    ),
 }
 client.Shipments.List(
     context.TODO(),
@@ -39979,7 +39982,7 @@ client.Shipments.List(
 <dl>
 <dd>
 
-**accountID:** `*string` — The account to list shipments for. Defaults to the acting account.
+**accountID:** `*string` — The account to list shipments for. Defaults to the acting account. With `user_id`, only the user's shipments from this account.
     
 </dd>
 </dl>
@@ -39996,6 +39999,14 @@ client.Shipments.List(
 <dd>
 
 **paymentID:** `*string` — Only shipments fulfilling these payments, each prefixed `pay_`. Repeat the parameter to pass several, up to 100 per request — one paginated list covers all of them.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**userID:** `*string` — `me` lists the shipments of the payments the authenticated user made, across all accounts, and needs a user credential. A user ID, prefixed `user_`, narrows the account's shipments to that buyer's payments.
     
 </dd>
 </dl>

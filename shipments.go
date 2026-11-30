@@ -83,23 +83,26 @@ var (
 	listShipmentsRequestFieldAccountID     = big.NewInt(1 << 0)
 	listShipmentsRequestFieldStatus        = big.NewInt(1 << 1)
 	listShipmentsRequestFieldPaymentID     = big.NewInt(1 << 2)
-	listShipmentsRequestFieldCreatedBefore = big.NewInt(1 << 3)
-	listShipmentsRequestFieldCreatedAfter  = big.NewInt(1 << 4)
-	listShipmentsRequestFieldOrder         = big.NewInt(1 << 5)
-	listShipmentsRequestFieldDirection     = big.NewInt(1 << 6)
-	listShipmentsRequestFieldFirst         = big.NewInt(1 << 7)
-	listShipmentsRequestFieldAfter         = big.NewInt(1 << 8)
-	listShipmentsRequestFieldLast          = big.NewInt(1 << 9)
-	listShipmentsRequestFieldBefore        = big.NewInt(1 << 10)
+	listShipmentsRequestFieldUserID        = big.NewInt(1 << 3)
+	listShipmentsRequestFieldCreatedBefore = big.NewInt(1 << 4)
+	listShipmentsRequestFieldCreatedAfter  = big.NewInt(1 << 5)
+	listShipmentsRequestFieldOrder         = big.NewInt(1 << 6)
+	listShipmentsRequestFieldDirection     = big.NewInt(1 << 7)
+	listShipmentsRequestFieldFirst         = big.NewInt(1 << 8)
+	listShipmentsRequestFieldAfter         = big.NewInt(1 << 9)
+	listShipmentsRequestFieldLast          = big.NewInt(1 << 10)
+	listShipmentsRequestFieldBefore        = big.NewInt(1 << 11)
 )
 
 type ListShipmentsRequest struct {
-	// The account to list shipments for. Defaults to the acting account.
+	// The account to list shipments for. Defaults to the acting account. With `user_id`, only the user's shipments from this account.
 	AccountID *string `json:"-" url:"account_id,omitempty"`
 	// Filter to shipments with this delivery status.
 	Status *ListShipmentsRequestStatus `json:"-" url:"status,omitempty"`
 	// Only shipments fulfilling these payments, each prefixed `pay_`. Repeat the parameter to pass several, up to 100 per request — one paginated list covers all of them.
 	PaymentID []*string `json:"-" url:"payment_id,omitempty"`
+	// `me` lists the shipments of the payments the authenticated user made, across all accounts, and needs a user credential. A user ID, prefixed `user_`, narrows the account's shipments to that buyer's payments.
+	UserID *string `json:"-" url:"user_id,omitempty"`
 	// Return shipments created before this ISO 8601 timestamp.
 	CreatedBefore *string `json:"-" url:"created_before,omitempty"`
 	// Return shipments created after this ISO 8601 timestamp.
@@ -149,6 +152,13 @@ func (l *ListShipmentsRequest) SetStatus(status *ListShipmentsRequestStatus) {
 func (l *ListShipmentsRequest) SetPaymentID(paymentID []*string) {
 	l.PaymentID = paymentID
 	l.require(listShipmentsRequestFieldPaymentID)
+}
+
+// SetUserID sets the UserID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *ListShipmentsRequest) SetUserID(userID *string) {
+	l.UserID = userID
+	l.require(listShipmentsRequestFieldUserID)
 }
 
 // SetCreatedBefore sets the CreatedBefore field and marks it as non-optional;
@@ -321,15 +331,17 @@ var (
 	shipmentFieldCreatedAt      = big.NewInt(1 << 3)
 	shipmentFieldID             = big.NewInt(1 << 4)
 	shipmentFieldPaymentID      = big.NewInt(1 << 5)
-	shipmentFieldStatus         = big.NewInt(1 << 6)
-	shipmentFieldTrackingNumber = big.NewInt(1 << 7)
-	shipmentFieldTrackingURL    = big.NewInt(1 << 8)
-	shipmentFieldUpdatedAt      = big.NewInt(1 << 9)
+	shipmentFieldProduct        = big.NewInt(1 << 6)
+	shipmentFieldStatus         = big.NewInt(1 << 7)
+	shipmentFieldTrackingNumber = big.NewInt(1 << 8)
+	shipmentFieldTrackingURL    = big.NewInt(1 << 9)
+	shipmentFieldUpdatedAt      = big.NewInt(1 << 10)
 )
 
 // shipmentNullableFields maps the wire names of Shipment's nullable fields (required or optional) to their field bits.
 var shipmentNullableFields = map[string]*big.Int{
 	"carrier": shipmentFieldCarrier,
+	"product": shipmentFieldProduct,
 }
 
 type Shipment struct {
@@ -344,6 +356,8 @@ type Shipment struct {
 	ID string `json:"id" url:"id"`
 	// The payment this shipment fulfills, prefixed `pay_`.
 	PaymentID string `json:"payment_id" url:"payment_id"`
+	// The product bought with the payment this shipment fulfills. `null` when the payment has no product.
+	Product *ShipmentProduct `json:"product,omitempty" url:"product,omitempty"`
 	// The current delivery status of this shipment.
 	Status ShipmentStatus `json:"status" url:"status"`
 	// The carrier-assigned tracking number used to look up shipment progress.
@@ -400,6 +414,13 @@ func (s *Shipment) GetPaymentID() string {
 		return ""
 	}
 	return s.PaymentID
+}
+
+func (s *Shipment) GetProduct() *ShipmentProduct {
+	if s == nil {
+		return nil
+	}
+	return s.Product
 }
 
 func (s *Shipment) GetStatus() ShipmentStatus {
@@ -486,6 +507,13 @@ func (s *Shipment) SetID(id string) {
 func (s *Shipment) SetPaymentID(paymentID string) {
 	s.PaymentID = paymentID
 	s.require(shipmentFieldPaymentID)
+}
+
+// SetProduct sets the Product field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *Shipment) SetProduct(product *ShipmentProduct) {
+	s.Product = product
+	s.require(shipmentFieldProduct)
 }
 
 // SetStatus sets the Status field and marks it as non-optional;
@@ -866,6 +894,139 @@ func (s *ShipmentLookup) MarshalJSON() ([]byte, error) {
 }
 
 func (s *ShipmentLookup) String() string {
+	if s == nil {
+		return "<nil>"
+	}
+	if len(s.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(s.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(s); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", s)
+}
+
+var (
+	shipmentProductFieldID       = big.NewInt(1 << 0)
+	shipmentProductFieldImageURL = big.NewInt(1 << 1)
+	shipmentProductFieldTitle    = big.NewInt(1 << 2)
+)
+
+// shipmentProductNullableFields maps the wire names of ShipmentProduct's nullable fields (required or optional) to their field bits.
+var shipmentProductNullableFields = map[string]*big.Int{
+	"image_url": shipmentProductFieldImageURL,
+}
+
+type ShipmentProduct struct {
+	// Product ID, prefixed `prod_`.
+	ID string `json:"id" url:"id"`
+	// The image of the variant that was bought, or the first image in the product's gallery. `null` when neither has an image.
+	ImageURL *string `json:"image_url,omitempty" url:"image_url,omitempty"`
+	// Product display name.
+	Title string `json:"title" url:"title"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (s *ShipmentProduct) GetID() string {
+	if s == nil {
+		return ""
+	}
+	return s.ID
+}
+
+func (s *ShipmentProduct) GetImageURL() *string {
+	if s == nil {
+		return nil
+	}
+	return s.ImageURL
+}
+
+func (s *ShipmentProduct) GetTitle() string {
+	if s == nil {
+		return ""
+	}
+	return s.Title
+}
+
+func (s *ShipmentProduct) GetExtraProperties() map[string]interface{} {
+	if s == nil {
+		return nil
+	}
+	return s.extraProperties
+}
+
+func (s *ShipmentProduct) require(field *big.Int) {
+	next := new(big.Int)
+	if s.explicitFields != nil {
+		next.Set(s.explicitFields)
+	}
+	next.Or(next, field)
+	s.explicitFields = next
+}
+
+// SetID sets the ID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *ShipmentProduct) SetID(id string) {
+	s.ID = id
+	s.require(shipmentProductFieldID)
+}
+
+// SetImageURL sets the ImageURL field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *ShipmentProduct) SetImageURL(imageURL *string) {
+	s.ImageURL = imageURL
+	s.require(shipmentProductFieldImageURL)
+}
+
+// SetTitle sets the Title field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *ShipmentProduct) SetTitle(title string) {
+	s.Title = title
+	s.require(shipmentProductFieldTitle)
+}
+
+func (s *ShipmentProduct) UnmarshalJSON(data []byte) error {
+	type unmarshaler ShipmentProduct
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*s = ShipmentProduct(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *s)
+	if err != nil {
+		return err
+	}
+	s.extraProperties = extraProperties
+	presentFields, err := internal.ExplicitFieldsFromJSON(data, shipmentProductNullableFields)
+	if err != nil {
+		return err
+	}
+	if presentFields != nil {
+		s.require(presentFields)
+	}
+	s.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (s *ShipmentProduct) MarshalJSON() ([]byte, error) {
+	type embed ShipmentProduct
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*s),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, s.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (s *ShipmentProduct) String() string {
 	if s == nil {
 		return "<nil>"
 	}
