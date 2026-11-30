@@ -2846,7 +2846,7 @@ type CaptureSpecVideo struct {
 	Fps int `json:"fps" url:"fps"`
 	// Longest stall between consecutive frames a clip may contain before the client rejects it, in milliseconds. Every frame is timestamped in the frame log, so a stall stays alignable downstream — this bounds how broken a capture may be, not how evenly it must be paced.
 	FrameGapToleranceMs int `json:"frame_gap_tolerance_ms" url:"frame_gap_tolerance_ms"`
-	// Required frame height in pixels — recorded footage must match exactly.
+	// Required frame height in pixels. Recorded footage must match exactly.
 	Height int `json:"height" url:"height"`
 	// Minimum acceptable horizontal field of view, in degrees.
 	MinFovDegrees int `json:"min_fov_degrees" url:"min_fov_degrees"`
@@ -2858,7 +2858,7 @@ type CaptureSpecVideo struct {
 	StabilizationMode CaptureSpecVideoStabilizationMode `json:"stabilization_mode" url:"stabilization_mode"`
 	// Whether hardware/software stabilization must be enabled. True exactly when stabilization_mode is `on`.
 	StabilizationRequired bool `json:"stabilization_required" url:"stabilization_required"`
-	// Required frame width in pixels — recorded footage must match exactly.
+	// Required frame width in pixels. Recorded footage must match exactly.
 	Width int `json:"width" url:"width"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted

@@ -63593,7 +63593,7 @@ var (
 )
 
 type PaymentNextActionCollectCardPresent struct {
-	// What the Terminal SDK needs to collect this payment.
+	// What the reader needs to collect this payment.
 	Data *PaymentNextActionCollectCardPresentData `json:"data" url:"data"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
@@ -63680,7 +63680,7 @@ var (
 )
 
 type PaymentNextActionCollectCardPresentData struct {
-	// The Stripe PaymentIntent client secret the Terminal SDK retrieves, collects and confirms this payment with. Treat it as a credential: together with a card-present connection token it is what a device needs to take the payment.
+	// The client secret the reader collects and confirms this payment with. Treat it as a secret.
 	ClientSecret string `json:"client_secret" url:"client_secret"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
