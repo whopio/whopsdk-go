@@ -939,7 +939,7 @@ type PartnerReferralRequestLead struct {
 	RevenueBand *string `json:"revenue_band,omitempty" url:"revenue_band,omitempty"`
 	// When the business was created, as an ISO 8601 timestamp.
 	SignedUpAt string `json:"signed_up_at" url:"signed_up_at"`
-	// The business's website. `null` when the business has none.
+	// The business's website. When the owner typed none but signed up with a company email address, that address's domain, such as `acme.com`. `null` when it has neither.
 	Website *string `json:"website,omitempty" url:"website,omitempty"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
