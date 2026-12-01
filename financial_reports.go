@@ -724,7 +724,8 @@ var (
 	retrieveFinancialReportsResponseFieldPaymentFeeBreakdown  = big.NewInt(1 << 4)
 	retrieveFinancialReportsResponseFieldReportType           = big.NewInt(1 << 5)
 	retrieveFinancialReportsResponseFieldRows                 = big.NewInt(1 << 6)
-	retrieveFinancialReportsResponseFieldTotal                = big.NewInt(1 << 7)
+	retrieveFinancialReportsResponseFieldSavings              = big.NewInt(1 << 7)
+	retrieveFinancialReportsResponseFieldTotal                = big.NewInt(1 << 8)
 )
 
 // retrieveFinancialReportsResponseNullableFields maps the wire names of RetrieveFinancialReportsResponse's nullable fields (required or optional) to their field bits.
@@ -744,7 +745,9 @@ type RetrieveFinancialReportsResponse struct {
 	// The report that was generated, echoing the requested `report_type`.
 	ReportType RetrieveFinancialReportsResponseReportType  `json:"report_type" url:"report_type"`
 	Rows       []*RetrieveFinancialReportsResponseRowsItem `json:"rows" url:"rows"`
-	Total      float64                                     `json:"total" url:"total"`
+	// Savings shares and share prices behind the `savings_revaluation` rows. Present on USD `balance_activity` reports for one account when the account held or swapped savings shares in the period. Absent when the request filters by `line_types` or `direction`. To rebuild the `savings_revaluation` total, start with the closing shares times the closing price. Subtract the opening shares times the opening price and the `value_swapped_in` amount, then add the `value_swapped_out` amount.
+	Savings *RetrieveFinancialReportsResponseSavings `json:"savings,omitempty" url:"savings,omitempty"`
+	Total   float64                                  `json:"total" url:"total"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -800,6 +803,13 @@ func (r *RetrieveFinancialReportsResponse) GetRows() []*RetrieveFinancialReports
 		return nil
 	}
 	return r.Rows
+}
+
+func (r *RetrieveFinancialReportsResponse) GetSavings() *RetrieveFinancialReportsResponseSavings {
+	if r == nil {
+		return nil
+	}
+	return r.Savings
 }
 
 func (r *RetrieveFinancialReportsResponse) GetTotal() float64 {
@@ -872,6 +882,13 @@ func (r *RetrieveFinancialReportsResponse) SetReportType(reportType RetrieveFina
 func (r *RetrieveFinancialReportsResponse) SetRows(rows []*RetrieveFinancialReportsResponseRowsItem) {
 	r.Rows = rows
 	r.require(retrieveFinancialReportsResponseFieldRows)
+}
+
+// SetSavings sets the Savings field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (r *RetrieveFinancialReportsResponse) SetSavings(savings *RetrieveFinancialReportsResponseSavings) {
+	r.Savings = savings
+	r.require(retrieveFinancialReportsResponseFieldSavings)
 }
 
 // SetTotal sets the Total field and marks it as non-optional;
@@ -1175,7 +1192,7 @@ type RetrieveFinancialReportsResponseRowsItem struct {
 	Amount        float64 `json:"amount" url:"amount"`
 	// The family the row's `line_category` rolls up into. Balance summary rows are always `balance`.
 	Grouping RetrieveFinancialReportsResponseRowsItemGrouping `json:"grouping" url:"grouping"`
-	// The ledger line category the row aggregates. Balance summary rows carry the balance bucket instead. A `savings_revaluation` row is the change in the value of savings shares above one dollar each. A `currency_conversion` row is the gain or loss when the account moves its own funds between USD and a USD stablecoin.
+	// The ledger line category the row aggregates. Balance summary rows carry the balance bucket instead. A `savings_revaluation` row is the interest that savings shares earn while they are held. A `currency_conversion` row is the gain or loss when the account moves its own funds between USD and a USD stablecoin.
 	LineCategory RetrieveFinancialReportsResponseRowsItemLineCategory `json:"line_category" url:"line_category"`
 	LineCount    *int                                                 `json:"line_count,omitempty" url:"line_count,omitempty"`
 	// Start of the time bucket this row covers, truncated to `group_by`.
@@ -1488,7 +1505,7 @@ func (r RetrieveFinancialReportsResponseRowsItemGrouping) Ptr() *RetrieveFinanci
 	return &r
 }
 
-// The ledger line category the row aggregates. Balance summary rows carry the balance bucket instead. A `savings_revaluation` row is the change in the value of savings shares above one dollar each. A `currency_conversion` row is the gain or loss when the account moves its own funds between USD and a USD stablecoin.
+// The ledger line category the row aggregates. Balance summary rows carry the balance bucket instead. A `savings_revaluation` row is the interest that savings shares earn while they are held. A `currency_conversion` row is the gain or loss when the account moves its own funds between USD and a USD stablecoin.
 type RetrieveFinancialReportsResponseRowsItemLineCategory string
 
 const (
@@ -2579,4 +2596,224 @@ func NewRetrieveFinancialReportsResponseRowsItemProfitAndLossSectionFromString(s
 
 func (r RetrieveFinancialReportsResponseRowsItemProfitAndLossSection) Ptr() *RetrieveFinancialReportsResponseRowsItemProfitAndLossSection {
 	return &r
+}
+
+var (
+	retrieveFinancialReportsResponseSavingsFieldClosingSharePrice = big.NewInt(1 << 0)
+	retrieveFinancialReportsResponseSavingsFieldClosingShares     = big.NewInt(1 << 1)
+	retrieveFinancialReportsResponseSavingsFieldOpeningSharePrice = big.NewInt(1 << 2)
+	retrieveFinancialReportsResponseSavingsFieldOpeningShares     = big.NewInt(1 << 3)
+	retrieveFinancialReportsResponseSavingsFieldSharesSwappedIn   = big.NewInt(1 << 4)
+	retrieveFinancialReportsResponseSavingsFieldSharesSwappedOut  = big.NewInt(1 << 5)
+	retrieveFinancialReportsResponseSavingsFieldValueSwappedIn    = big.NewInt(1 << 6)
+	retrieveFinancialReportsResponseSavingsFieldValueSwappedOut   = big.NewInt(1 << 7)
+)
+
+// retrieveFinancialReportsResponseSavingsNullableFields maps the wire names of RetrieveFinancialReportsResponseSavings's nullable fields (required or optional) to their field bits.
+var retrieveFinancialReportsResponseSavingsNullableFields = map[string]*big.Int{
+	"closing_share_price": retrieveFinancialReportsResponseSavingsFieldClosingSharePrice,
+	"opening_share_price": retrieveFinancialReportsResponseSavingsFieldOpeningSharePrice,
+}
+
+// Savings shares and share prices behind the `savings_revaluation` rows. Present on USD `balance_activity` reports for one account when the account held or swapped savings shares in the period. Absent when the request filters by `line_types` or `direction`. To rebuild the `savings_revaluation` total, start with the closing shares times the closing price. Subtract the opening shares times the opening price and the `value_swapped_in` amount, then add the `value_swapped_out` amount.
+type RetrieveFinancialReportsResponseSavings struct {
+	// USD price of one savings share at the end of the report, as a decimal string with six decimal places. `null` when the account held no shares then.
+	ClosingSharePrice *string `json:"closing_share_price,omitempty" url:"closing_share_price,omitempty"`
+	// Savings shares the account held at the end of the report, as a decimal string.
+	ClosingShares string `json:"closing_shares" url:"closing_shares"`
+	// USD price of one savings share at the start of the report, as a decimal string with six decimal places. `null` when the account held no shares then.
+	OpeningSharePrice *string `json:"opening_share_price,omitempty" url:"opening_share_price,omitempty"`
+	// Savings shares the account held at the start of the report, as a decimal string.
+	OpeningShares string `json:"opening_shares" url:"opening_shares"`
+	// Savings shares that swaps added during the report, as a decimal string.
+	SharesSwappedIn string `json:"shares_swapped_in" url:"shares_swapped_in"`
+	// Savings shares that swaps removed during the report, as a decimal string.
+	SharesSwappedOut string `json:"shares_swapped_out" url:"shares_swapped_out"`
+	// USD value of the shares that swaps added, to eight decimal places. Each swap uses the share price when the swap posted.
+	ValueSwappedIn *Money `json:"value_swapped_in" url:"value_swapped_in"`
+	// USD value of the shares that swaps removed, to eight decimal places. Each swap uses the share price when the swap posted.
+	ValueSwappedOut *Money `json:"value_swapped_out" url:"value_swapped_out"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (r *RetrieveFinancialReportsResponseSavings) GetClosingSharePrice() *string {
+	if r == nil {
+		return nil
+	}
+	return r.ClosingSharePrice
+}
+
+func (r *RetrieveFinancialReportsResponseSavings) GetClosingShares() string {
+	if r == nil {
+		return ""
+	}
+	return r.ClosingShares
+}
+
+func (r *RetrieveFinancialReportsResponseSavings) GetOpeningSharePrice() *string {
+	if r == nil {
+		return nil
+	}
+	return r.OpeningSharePrice
+}
+
+func (r *RetrieveFinancialReportsResponseSavings) GetOpeningShares() string {
+	if r == nil {
+		return ""
+	}
+	return r.OpeningShares
+}
+
+func (r *RetrieveFinancialReportsResponseSavings) GetSharesSwappedIn() string {
+	if r == nil {
+		return ""
+	}
+	return r.SharesSwappedIn
+}
+
+func (r *RetrieveFinancialReportsResponseSavings) GetSharesSwappedOut() string {
+	if r == nil {
+		return ""
+	}
+	return r.SharesSwappedOut
+}
+
+func (r *RetrieveFinancialReportsResponseSavings) GetValueSwappedIn() *Money {
+	if r == nil {
+		return nil
+	}
+	return r.ValueSwappedIn
+}
+
+func (r *RetrieveFinancialReportsResponseSavings) GetValueSwappedOut() *Money {
+	if r == nil {
+		return nil
+	}
+	return r.ValueSwappedOut
+}
+
+func (r *RetrieveFinancialReportsResponseSavings) GetExtraProperties() map[string]interface{} {
+	if r == nil {
+		return nil
+	}
+	return r.extraProperties
+}
+
+func (r *RetrieveFinancialReportsResponseSavings) require(field *big.Int) {
+	next := new(big.Int)
+	if r.explicitFields != nil {
+		next.Set(r.explicitFields)
+	}
+	next.Or(next, field)
+	r.explicitFields = next
+}
+
+// SetClosingSharePrice sets the ClosingSharePrice field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (r *RetrieveFinancialReportsResponseSavings) SetClosingSharePrice(closingSharePrice *string) {
+	r.ClosingSharePrice = closingSharePrice
+	r.require(retrieveFinancialReportsResponseSavingsFieldClosingSharePrice)
+}
+
+// SetClosingShares sets the ClosingShares field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (r *RetrieveFinancialReportsResponseSavings) SetClosingShares(closingShares string) {
+	r.ClosingShares = closingShares
+	r.require(retrieveFinancialReportsResponseSavingsFieldClosingShares)
+}
+
+// SetOpeningSharePrice sets the OpeningSharePrice field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (r *RetrieveFinancialReportsResponseSavings) SetOpeningSharePrice(openingSharePrice *string) {
+	r.OpeningSharePrice = openingSharePrice
+	r.require(retrieveFinancialReportsResponseSavingsFieldOpeningSharePrice)
+}
+
+// SetOpeningShares sets the OpeningShares field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (r *RetrieveFinancialReportsResponseSavings) SetOpeningShares(openingShares string) {
+	r.OpeningShares = openingShares
+	r.require(retrieveFinancialReportsResponseSavingsFieldOpeningShares)
+}
+
+// SetSharesSwappedIn sets the SharesSwappedIn field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (r *RetrieveFinancialReportsResponseSavings) SetSharesSwappedIn(sharesSwappedIn string) {
+	r.SharesSwappedIn = sharesSwappedIn
+	r.require(retrieveFinancialReportsResponseSavingsFieldSharesSwappedIn)
+}
+
+// SetSharesSwappedOut sets the SharesSwappedOut field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (r *RetrieveFinancialReportsResponseSavings) SetSharesSwappedOut(sharesSwappedOut string) {
+	r.SharesSwappedOut = sharesSwappedOut
+	r.require(retrieveFinancialReportsResponseSavingsFieldSharesSwappedOut)
+}
+
+// SetValueSwappedIn sets the ValueSwappedIn field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (r *RetrieveFinancialReportsResponseSavings) SetValueSwappedIn(valueSwappedIn *Money) {
+	r.ValueSwappedIn = valueSwappedIn
+	r.require(retrieveFinancialReportsResponseSavingsFieldValueSwappedIn)
+}
+
+// SetValueSwappedOut sets the ValueSwappedOut field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (r *RetrieveFinancialReportsResponseSavings) SetValueSwappedOut(valueSwappedOut *Money) {
+	r.ValueSwappedOut = valueSwappedOut
+	r.require(retrieveFinancialReportsResponseSavingsFieldValueSwappedOut)
+}
+
+func (r *RetrieveFinancialReportsResponseSavings) UnmarshalJSON(data []byte) error {
+	type unmarshaler RetrieveFinancialReportsResponseSavings
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*r = RetrieveFinancialReportsResponseSavings(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *r)
+	if err != nil {
+		return err
+	}
+	r.extraProperties = extraProperties
+	presentFields, err := internal.ExplicitFieldsFromJSON(data, retrieveFinancialReportsResponseSavingsNullableFields)
+	if err != nil {
+		return err
+	}
+	if presentFields != nil {
+		r.require(presentFields)
+	}
+	r.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (r *RetrieveFinancialReportsResponseSavings) MarshalJSON() ([]byte, error) {
+	type embed RetrieveFinancialReportsResponseSavings
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*r),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, r.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (r *RetrieveFinancialReportsResponseSavings) String() string {
+	if r == nil {
+		return "<nil>"
+	}
+	if len(r.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(r.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(r); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", r)
 }
