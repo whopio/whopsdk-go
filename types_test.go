@@ -203373,6 +203373,13 @@ func TestEnumLedgerActivityLineType(t *testing.T) {
 		assert.Equal(t, LedgerActivityLineType("currency_conversion_incoming"), val, "enum value should match expected wire value")
 	})
 
+	t.Run("NewFromString_currency_conversion", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewLedgerActivityLineTypeFromString("currency_conversion")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, LedgerActivityLineType("currency_conversion"), val, "enum value should match expected wire value")
+	})
+
 	t.Run("NewFromString_balance_reservation", func(t *testing.T) {
 		t.Parallel()
 		val, err := NewLedgerActivityLineTypeFromString("balance_reservation")

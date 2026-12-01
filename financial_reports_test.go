@@ -4293,6 +4293,13 @@ func TestEnumRetrieveFinancialReportsResponseRowsItemLineCategory(t *testing.T) 
 		assert.Equal(t, RetrieveFinancialReportsResponseRowsItemLineCategory("crypto"), val, "enum value should match expected wire value")
 	})
 
+	t.Run("NewFromString_currency_conversion", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewRetrieveFinancialReportsResponseRowsItemLineCategoryFromString("currency_conversion")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, RetrieveFinancialReportsResponseRowsItemLineCategory("currency_conversion"), val, "enum value should match expected wire value")
+	})
+
 	t.Run("NewFromString_currency_conversion_incoming", func(t *testing.T) {
 		t.Parallel()
 		val, err := NewRetrieveFinancialReportsResponseRowsItemLineCategoryFromString("currency_conversion_incoming")

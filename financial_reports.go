@@ -1175,7 +1175,7 @@ type RetrieveFinancialReportsResponseRowsItem struct {
 	Amount        float64 `json:"amount" url:"amount"`
 	// The family the row's `line_category` rolls up into. Balance summary rows are always `balance`.
 	Grouping RetrieveFinancialReportsResponseRowsItemGrouping `json:"grouping" url:"grouping"`
-	// The ledger line category the row aggregates. Balance summary rows carry the balance bucket instead. A `savings_revaluation` row is the change in the value of savings shares above one dollar each.
+	// The ledger line category the row aggregates. Balance summary rows carry the balance bucket instead. A `savings_revaluation` row is the change in the value of savings shares above one dollar each. A `currency_conversion` row is the gain or loss when the account moves its own funds between USD and a USD stablecoin.
 	LineCategory RetrieveFinancialReportsResponseRowsItemLineCategory `json:"line_category" url:"line_category"`
 	LineCount    *int                                                 `json:"line_count,omitempty" url:"line_count,omitempty"`
 	// Start of the time bucket this row covers, truncated to `group_by`.
@@ -1488,7 +1488,7 @@ func (r RetrieveFinancialReportsResponseRowsItemGrouping) Ptr() *RetrieveFinanci
 	return &r
 }
 
-// The ledger line category the row aggregates. Balance summary rows carry the balance bucket instead. A `savings_revaluation` row is the change in the value of savings shares above one dollar each.
+// The ledger line category the row aggregates. Balance summary rows carry the balance bucket instead. A `savings_revaluation` row is the change in the value of savings shares above one dollar each. A `currency_conversion` row is the gain or loss when the account moves its own funds between USD and a USD stablecoin.
 type RetrieveFinancialReportsResponseRowsItemLineCategory string
 
 const (
@@ -1567,6 +1567,7 @@ const (
 	RetrieveFinancialReportsResponseRowsItemLineCategoryConnectedAccountNegativeBalance           RetrieveFinancialReportsResponseRowsItemLineCategory = "connected_account_negative_balance"
 	RetrieveFinancialReportsResponseRowsItemLineCategoryCrossBorderPercentageFee                  RetrieveFinancialReportsResponseRowsItemLineCategory = "cross_border_percentage_fee"
 	RetrieveFinancialReportsResponseRowsItemLineCategoryCrypto                                    RetrieveFinancialReportsResponseRowsItemLineCategory = "crypto"
+	RetrieveFinancialReportsResponseRowsItemLineCategoryCurrencyConversion                        RetrieveFinancialReportsResponseRowsItemLineCategory = "currency_conversion"
 	RetrieveFinancialReportsResponseRowsItemLineCategoryCurrencyConversionIncoming                RetrieveFinancialReportsResponseRowsItemLineCategory = "currency_conversion_incoming"
 	RetrieveFinancialReportsResponseRowsItemLineCategoryCurrencyConversionOutgoing                RetrieveFinancialReportsResponseRowsItemLineCategory = "currency_conversion_outgoing"
 	RetrieveFinancialReportsResponseRowsItemLineCategoryDisputeAlertFee                           RetrieveFinancialReportsResponseRowsItemLineCategory = "dispute_alert_fee"
@@ -1996,6 +1997,8 @@ func NewRetrieveFinancialReportsResponseRowsItemLineCategoryFromString(s string)
 		return RetrieveFinancialReportsResponseRowsItemLineCategoryCrossBorderPercentageFee, nil
 	case "crypto":
 		return RetrieveFinancialReportsResponseRowsItemLineCategoryCrypto, nil
+	case "currency_conversion":
+		return RetrieveFinancialReportsResponseRowsItemLineCategoryCurrencyConversion, nil
 	case "currency_conversion_incoming":
 		return RetrieveFinancialReportsResponseRowsItemLineCategoryCurrencyConversionIncoming, nil
 	case "currency_conversion_outgoing":

@@ -28570,6 +28570,7 @@ const (
 	LedgerActivityLineTypeAccountSettlement                         LedgerActivityLineType = "account_settlement"
 	LedgerActivityLineTypeCurrencyConversionOutgoing                LedgerActivityLineType = "currency_conversion_outgoing"
 	LedgerActivityLineTypeCurrencyConversionIncoming                LedgerActivityLineType = "currency_conversion_incoming"
+	LedgerActivityLineTypeCurrencyConversion                        LedgerActivityLineType = "currency_conversion"
 	LedgerActivityLineTypeBalanceReservation                        LedgerActivityLineType = "balance_reservation"
 	LedgerActivityLineTypeBalanceReservationHold                    LedgerActivityLineType = "balance_reservation_hold"
 	LedgerActivityLineTypeBalanceReservationReversal                LedgerActivityLineType = "balance_reservation_reversal"
@@ -29074,6 +29075,8 @@ func NewLedgerActivityLineTypeFromString(s string) (LedgerActivityLineType, erro
 		return LedgerActivityLineTypeCurrencyConversionOutgoing, nil
 	case "currency_conversion_incoming":
 		return LedgerActivityLineTypeCurrencyConversionIncoming, nil
+	case "currency_conversion":
+		return LedgerActivityLineTypeCurrencyConversion, nil
 	case "balance_reservation":
 		return LedgerActivityLineTypeBalanceReservation, nil
 	case "balance_reservation_hold":
