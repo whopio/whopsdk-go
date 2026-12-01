@@ -4141,6 +4141,7 @@ const (
 	ListMethodsResponseLimitsStandardErrorCodeRmiClear                         ListMethodsResponseLimitsStandardErrorCode = "rmi_clear"
 	ListMethodsResponseLimitsStandardErrorCodeIdentityRfiClear                 ListMethodsResponseLimitsStandardErrorCode = "identity_rfi_clear"
 	ListMethodsResponseLimitsStandardErrorCodeGuardianIDClear                  ListMethodsResponseLimitsStandardErrorCode = "guardian_id_clear"
+	ListMethodsResponseLimitsStandardErrorCodePayoutProvidersVerified          ListMethodsResponseLimitsStandardErrorCode = "payout_providers_verified"
 	ListMethodsResponseLimitsStandardErrorCodeBlockMoveMoneyOut                ListMethodsResponseLimitsStandardErrorCode = "block_move_money_out"
 	ListMethodsResponseLimitsStandardErrorCodeBlockMoveMoneyOutSetByParent     ListMethodsResponseLimitsStandardErrorCode = "block_move_money_out_set_by_parent"
 	ListMethodsResponseLimitsStandardErrorCodeNoAvailableBalance               ListMethodsResponseLimitsStandardErrorCode = "no_available_balance"
@@ -4164,6 +4165,8 @@ func NewListMethodsResponseLimitsStandardErrorCodeFromString(s string) (ListMeth
 		return ListMethodsResponseLimitsStandardErrorCodeIdentityRfiClear, nil
 	case "guardian_id_clear":
 		return ListMethodsResponseLimitsStandardErrorCodeGuardianIDClear, nil
+	case "payout_providers_verified":
+		return ListMethodsResponseLimitsStandardErrorCodePayoutProvidersVerified, nil
 	case "block_move_money_out":
 		return ListMethodsResponseLimitsStandardErrorCodeBlockMoveMoneyOut, nil
 	case "block_move_money_out_set_by_parent":
