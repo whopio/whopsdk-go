@@ -64,7 +64,7 @@ type CreateAdCampaignsRequest struct {
 	BudgetOptimization *CreateAdCampaignsRequestBudgetOptimization `json:"budget_optimization,omitempty" url:"-"`
 	// Deprecated: lifetime budgets have ended. Every new campaign has a daily budget. `lifetime` returns a `400`.
 	BudgetType *CreateAdCampaignsRequestBudgetType `json:"budget_type,omitempty" url:"-"`
-	// The kind of campaign to create. `standard` runs image and video ads; `search` shows text ads on search results for the ad groups' keywords. Defaults to `standard`. Can't be changed after creation.
+	// The type of campaign. Defaults to `standard`. It can't change after the campaign is created.
 	CampaignType *CreateAdCampaignsRequestCampaignType `json:"campaign_type,omitempty" url:"-"`
 	// The cost per result, in USD, you want this campaign to achieve. A target only: it is not a bid, cost cap, or bid cap, and doesn't change how the campaign's ads bid. An ad group's own `desired_cost_per_result` overrides it. For an `awareness` campaign, it's the cost per 1,000 impressions. Omit or send `null` for no target.
 	DesiredCostPerResult *float64 `json:"desired_cost_per_result,omitempty" url:"-"`
@@ -675,7 +675,7 @@ type AdCampaign struct {
 	BudgetOptimization *AdCampaignBudgetOptimization `json:"budget_optimization,omitempty" url:"budget_optimization,omitempty"`
 	// Whether `budget_amount` is spent per day (`daily`) or over the campaign's full run (`lifetime`).
 	BudgetType *AdCampaignBudgetType `json:"budget_type,omitempty" url:"budget_type,omitempty"`
-	// The kind of campaign, fixed at creation. `standard` runs image and video ads; `search` shows text ads on search results for the ad groups' keywords.
+	// The type of campaign. It can't change after the campaign is created.
 	CampaignType AdCampaignCampaignType `json:"campaign_type" url:"campaign_type"`
 	// Clicks divided by impressions, between 0 and 1.
 	ClickThroughRate float64 `json:"click_through_rate" url:"click_through_rate"`
@@ -1832,12 +1832,13 @@ func (a AdCampaignBudgetType) Ptr() *AdCampaignBudgetType {
 	return &a
 }
 
-// The kind of campaign, fixed at creation. `standard` runs image and video ads; `search` shows text ads on search results for the ad groups' keywords.
+// The type of campaign. It can't change after the campaign is created.
 type AdCampaignCampaignType string
 
 const (
 	AdCampaignCampaignTypeStandard AdCampaignCampaignType = "standard"
 	AdCampaignCampaignTypeSearch   AdCampaignCampaignType = "search"
+	AdCampaignCampaignTypePhysical AdCampaignCampaignType = "physical"
 )
 
 func NewAdCampaignCampaignTypeFromString(s string) (AdCampaignCampaignType, error) {
@@ -1846,6 +1847,8 @@ func NewAdCampaignCampaignTypeFromString(s string) (AdCampaignCampaignType, erro
 		return AdCampaignCampaignTypeStandard, nil
 	case "search":
 		return AdCampaignCampaignTypeSearch, nil
+	case "physical":
+		return AdCampaignCampaignTypePhysical, nil
 	}
 	var t AdCampaignCampaignType
 	return "", fmt.Errorf("%s is not a valid %T", s, t)
@@ -2100,12 +2103,13 @@ func (c CreateAdCampaignsRequestBudgetType) Ptr() *CreateAdCampaignsRequestBudge
 	return &c
 }
 
-// The kind of campaign to create. `standard` runs image and video ads; `search` shows text ads on search results for the ad groups' keywords. Defaults to `standard`. Can't be changed after creation.
+// The type of campaign. Defaults to `standard`. It can't change after the campaign is created.
 type CreateAdCampaignsRequestCampaignType string
 
 const (
 	CreateAdCampaignsRequestCampaignTypeStandard CreateAdCampaignsRequestCampaignType = "standard"
 	CreateAdCampaignsRequestCampaignTypeSearch   CreateAdCampaignsRequestCampaignType = "search"
+	CreateAdCampaignsRequestCampaignTypePhysical CreateAdCampaignsRequestCampaignType = "physical"
 )
 
 func NewCreateAdCampaignsRequestCampaignTypeFromString(s string) (CreateAdCampaignsRequestCampaignType, error) {
@@ -2114,6 +2118,8 @@ func NewCreateAdCampaignsRequestCampaignTypeFromString(s string) (CreateAdCampai
 		return CreateAdCampaignsRequestCampaignTypeStandard, nil
 	case "search":
 		return CreateAdCampaignsRequestCampaignTypeSearch, nil
+	case "physical":
+		return CreateAdCampaignsRequestCampaignTypePhysical, nil
 	}
 	var t CreateAdCampaignsRequestCampaignType
 	return "", fmt.Errorf("%s is not a valid %T", s, t)
@@ -2397,6 +2403,7 @@ type ListAdCampaignsRequestCampaignType string
 const (
 	ListAdCampaignsRequestCampaignTypeStandard ListAdCampaignsRequestCampaignType = "standard"
 	ListAdCampaignsRequestCampaignTypeSearch   ListAdCampaignsRequestCampaignType = "search"
+	ListAdCampaignsRequestCampaignTypePhysical ListAdCampaignsRequestCampaignType = "physical"
 )
 
 func NewListAdCampaignsRequestCampaignTypeFromString(s string) (ListAdCampaignsRequestCampaignType, error) {
@@ -2405,6 +2412,8 @@ func NewListAdCampaignsRequestCampaignTypeFromString(s string) (ListAdCampaignsR
 		return ListAdCampaignsRequestCampaignTypeStandard, nil
 	case "search":
 		return ListAdCampaignsRequestCampaignTypeSearch, nil
+	case "physical":
+		return ListAdCampaignsRequestCampaignTypePhysical, nil
 	}
 	var t ListAdCampaignsRequestCampaignType
 	return "", fmt.Errorf("%s is not a valid %T", s, t)
@@ -3072,7 +3081,7 @@ type PostAdCampaignPaymentFailedPayloadData struct {
 	BudgetOptimization *PostAdCampaignPaymentFailedPayloadDataBudgetOptimization `json:"budget_optimization,omitempty" url:"budget_optimization,omitempty"`
 	// Whether `budget_amount` is spent per day (`daily`) or over the campaign's full run (`lifetime`).
 	BudgetType *PostAdCampaignPaymentFailedPayloadDataBudgetType `json:"budget_type,omitempty" url:"budget_type,omitempty"`
-	// The kind of campaign, fixed at creation. `standard` runs image and video ads; `search` shows text ads on search results for the ad groups' keywords.
+	// The type of campaign. It can't change after the campaign is created.
 	CampaignType PostAdCampaignPaymentFailedPayloadDataCampaignType `json:"campaign_type" url:"campaign_type"`
 	// When the campaign was created, as an ISO 8601 timestamp.
 	CreatedAt string `json:"created_at" url:"created_at"`
@@ -3513,12 +3522,13 @@ func (p PostAdCampaignPaymentFailedPayloadDataBudgetType) Ptr() *PostAdCampaignP
 	return &p
 }
 
-// The kind of campaign, fixed at creation. `standard` runs image and video ads; `search` shows text ads on search results for the ad groups' keywords.
+// The type of campaign. It can't change after the campaign is created.
 type PostAdCampaignPaymentFailedPayloadDataCampaignType string
 
 const (
 	PostAdCampaignPaymentFailedPayloadDataCampaignTypeStandard PostAdCampaignPaymentFailedPayloadDataCampaignType = "standard"
 	PostAdCampaignPaymentFailedPayloadDataCampaignTypeSearch   PostAdCampaignPaymentFailedPayloadDataCampaignType = "search"
+	PostAdCampaignPaymentFailedPayloadDataCampaignTypePhysical PostAdCampaignPaymentFailedPayloadDataCampaignType = "physical"
 )
 
 func NewPostAdCampaignPaymentFailedPayloadDataCampaignTypeFromString(s string) (PostAdCampaignPaymentFailedPayloadDataCampaignType, error) {
@@ -3527,6 +3537,8 @@ func NewPostAdCampaignPaymentFailedPayloadDataCampaignTypeFromString(s string) (
 		return PostAdCampaignPaymentFailedPayloadDataCampaignTypeStandard, nil
 	case "search":
 		return PostAdCampaignPaymentFailedPayloadDataCampaignTypeSearch, nil
+	case "physical":
+		return PostAdCampaignPaymentFailedPayloadDataCampaignTypePhysical, nil
 	}
 	var t PostAdCampaignPaymentFailedPayloadDataCampaignType
 	return "", fmt.Errorf("%s is not a valid %T", s, t)
@@ -4003,7 +4015,7 @@ type PostAdCampaignUpdatedPayloadData struct {
 	BudgetOptimization *PostAdCampaignUpdatedPayloadDataBudgetOptimization `json:"budget_optimization,omitempty" url:"budget_optimization,omitempty"`
 	// Whether `budget_amount` is spent per day (`daily`) or over the campaign's full run (`lifetime`).
 	BudgetType *PostAdCampaignUpdatedPayloadDataBudgetType `json:"budget_type,omitempty" url:"budget_type,omitempty"`
-	// The kind of campaign, fixed at creation. `standard` runs image and video ads; `search` shows text ads on search results for the ad groups' keywords.
+	// The type of campaign. It can't change after the campaign is created.
 	CampaignType PostAdCampaignUpdatedPayloadDataCampaignType `json:"campaign_type" url:"campaign_type"`
 	// When the campaign was created, as an ISO 8601 timestamp.
 	CreatedAt string `json:"created_at" url:"created_at"`
@@ -4444,12 +4456,13 @@ func (p PostAdCampaignUpdatedPayloadDataBudgetType) Ptr() *PostAdCampaignUpdated
 	return &p
 }
 
-// The kind of campaign, fixed at creation. `standard` runs image and video ads; `search` shows text ads on search results for the ad groups' keywords.
+// The type of campaign. It can't change after the campaign is created.
 type PostAdCampaignUpdatedPayloadDataCampaignType string
 
 const (
 	PostAdCampaignUpdatedPayloadDataCampaignTypeStandard PostAdCampaignUpdatedPayloadDataCampaignType = "standard"
 	PostAdCampaignUpdatedPayloadDataCampaignTypeSearch   PostAdCampaignUpdatedPayloadDataCampaignType = "search"
+	PostAdCampaignUpdatedPayloadDataCampaignTypePhysical PostAdCampaignUpdatedPayloadDataCampaignType = "physical"
 )
 
 func NewPostAdCampaignUpdatedPayloadDataCampaignTypeFromString(s string) (PostAdCampaignUpdatedPayloadDataCampaignType, error) {
@@ -4458,6 +4471,8 @@ func NewPostAdCampaignUpdatedPayloadDataCampaignTypeFromString(s string) (PostAd
 		return PostAdCampaignUpdatedPayloadDataCampaignTypeStandard, nil
 	case "search":
 		return PostAdCampaignUpdatedPayloadDataCampaignTypeSearch, nil
+	case "physical":
+		return PostAdCampaignUpdatedPayloadDataCampaignTypePhysical, nil
 	}
 	var t PostAdCampaignUpdatedPayloadDataCampaignType
 	return "", fmt.Errorf("%s is not a valid %T", s, t)
@@ -4710,6 +4725,7 @@ type UpdateAdCampaignsRequestCampaignType string
 const (
 	UpdateAdCampaignsRequestCampaignTypeStandard UpdateAdCampaignsRequestCampaignType = "standard"
 	UpdateAdCampaignsRequestCampaignTypeSearch   UpdateAdCampaignsRequestCampaignType = "search"
+	UpdateAdCampaignsRequestCampaignTypePhysical UpdateAdCampaignsRequestCampaignType = "physical"
 )
 
 func NewUpdateAdCampaignsRequestCampaignTypeFromString(s string) (UpdateAdCampaignsRequestCampaignType, error) {
@@ -4718,6 +4734,8 @@ func NewUpdateAdCampaignsRequestCampaignTypeFromString(s string) (UpdateAdCampai
 		return UpdateAdCampaignsRequestCampaignTypeStandard, nil
 	case "search":
 		return UpdateAdCampaignsRequestCampaignTypeSearch, nil
+	case "physical":
+		return UpdateAdCampaignsRequestCampaignTypePhysical, nil
 	}
 	var t UpdateAdCampaignsRequestCampaignType
 	return "", fmt.Errorf("%s is not a valid %T", s, t)

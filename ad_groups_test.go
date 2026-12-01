@@ -123,6 +123,14 @@ func TestSettersCreateAdGroupsRequest(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetMedium", func(t *testing.T) {
+		obj := &CreateAdGroupsRequest{}
+		var fernTestValueMedium *CreateAdGroupsRequestMedium
+		obj.SetMedium(fernTestValueMedium)
+		assert.Equal(t, fernTestValueMedium, obj.Medium)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 	t.Run("SetRegions", func(t *testing.T) {
 		obj := &CreateAdGroupsRequest{}
 		var fernTestValueRegions *AdGroupRegionsBody
@@ -569,6 +577,37 @@ func TestSettersMarkExplicitCreateAdGroupsRequest(t *testing.T) {
 
 		// Act
 		obj.SetLanguages(fernTestValueLanguages)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetMedium_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAdGroupsRequest{}
+		var fernTestValueMedium *CreateAdGroupsRequestMedium
+
+		// Act
+		obj.SetMedium(fernTestValueMedium)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -2186,6 +2225,14 @@ func TestSettersAdGroup(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetMedium", func(t *testing.T) {
+		obj := &AdGroup{}
+		var fernTestValueMedium *AdGroupMedium
+		obj.SetMedium(fernTestValueMedium)
+		assert.Equal(t, fernTestValueMedium, obj.Medium)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 	t.Run("SetPurchaseValue", func(t *testing.T) {
 		obj := &AdGroup{}
 		var fernTestValuePurchaseValue float64
@@ -3757,6 +3804,39 @@ func TestGettersAdGroup(t *testing.T) {
 			}
 		}()
 		_ = obj.GetLinkClicks() // Should return zero value
+	})
+
+	t.Run("GetMedium", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AdGroup{}
+		var expected *AdGroupMedium
+		obj.Medium = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetMedium(), "getter should return the property value")
+	})
+
+	t.Run("GetMedium_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AdGroup{}
+		obj.Medium = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetMedium(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetMedium_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AdGroup
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetMedium() // Should return zero value
 	})
 
 	t.Run("GetPurchaseValue", func(t *testing.T) {
@@ -5813,6 +5893,37 @@ func TestSettersMarkExplicitAdGroup(t *testing.T) {
 
 		// Act
 		obj.SetLinkClicks(fernTestValueLinkClicks)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetMedium_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AdGroup{}
+		var fernTestValueMedium *AdGroupMedium
+
+		// Act
+		obj.SetMedium(fernTestValueMedium)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -14502,6 +14613,14 @@ func TestSettersPostAdGroupUpdatedPayloadData(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetMedium", func(t *testing.T) {
+		obj := &PostAdGroupUpdatedPayloadData{}
+		var fernTestValueMedium *PostAdGroupUpdatedPayloadDataMedium
+		obj.SetMedium(fernTestValueMedium)
+		assert.Equal(t, fernTestValueMedium, obj.Medium)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 	t.Run("SetRegions", func(t *testing.T) {
 		obj := &PostAdGroupUpdatedPayloadData{}
 		var fernTestValueRegions *AdGroupRegions
@@ -15163,6 +15282,39 @@ func TestGettersPostAdGroupUpdatedPayloadData(t *testing.T) {
 			}
 		}()
 		_ = obj.GetLearningProgress() // Should return zero value
+	})
+
+	t.Run("GetMedium", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &PostAdGroupUpdatedPayloadData{}
+		var expected *PostAdGroupUpdatedPayloadDataMedium
+		obj.Medium = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetMedium(), "getter should return the property value")
+	})
+
+	t.Run("GetMedium_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &PostAdGroupUpdatedPayloadData{}
+		obj.Medium = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetMedium(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetMedium_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *PostAdGroupUpdatedPayloadData
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetMedium() // Should return zero value
 	})
 
 	t.Run("GetRegions", func(t *testing.T) {
@@ -15910,6 +16062,37 @@ func TestSettersMarkExplicitPostAdGroupUpdatedPayloadData(t *testing.T) {
 
 		// Act
 		obj.SetLearningProgress(fernTestValueLearningProgress)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetMedium_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &PostAdGroupUpdatedPayloadData{}
+		var fernTestValueMedium *PostAdGroupUpdatedPayloadDataMedium
+
+		// Act
+		obj.SetMedium(fernTestValueMedium)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -17907,6 +18090,14 @@ func TestSettersUpdateAdGroupsRequest(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetMedium", func(t *testing.T) {
+		obj := &UpdateAdGroupsRequest{}
+		var fernTestValueMedium *UpdateAdGroupsRequestMedium
+		obj.SetMedium(fernTestValueMedium)
+		assert.Equal(t, fernTestValueMedium, obj.Medium)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 	t.Run("SetRegions", func(t *testing.T) {
 		obj := &UpdateAdGroupsRequest{}
 		var fernTestValueRegions *AdGroupRegionsBody
@@ -18353,6 +18544,37 @@ func TestSettersMarkExplicitUpdateAdGroupsRequest(t *testing.T) {
 
 		// Act
 		obj.SetLanguages(fernTestValueLanguages)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetMedium_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &UpdateAdGroupsRequest{}
+		var fernTestValueMedium *UpdateAdGroupsRequestMedium
+
+		// Act
+		obj.SetMedium(fernTestValueMedium)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -20042,6 +20264,7 @@ func TestRequiredNullableRoundTripAdGroup(t *testing.T) {
 		"ends_at",
 		"frequency",
 		"learning_progress",
+		"medium",
 		"result_event",
 		"result_event_name",
 		"results",
@@ -20061,7 +20284,7 @@ func TestRequiredNullableRoundTripAdGroup(t *testing.T) {
 	t.Run("NullPreserved", func(t *testing.T) {
 		t.Parallel()
 		var obj AdGroup
-		require.NoError(t, json.Unmarshal([]byte(`{"bid_type":null,"budget_amount":null,"budget_amount_local":null,"budget_type":null,"conversion_event":null,"cost_per_added_to_cart":null,"cost_per_completed_registration":null,"cost_per_contact":null,"cost_per_lead":null,"cost_per_purchase":null,"cost_per_result":null,"cost_per_schedule":null,"cost_per_submitted_application":null,"cost_per_unique_click":null,"cost_per_viewed_content":null,"delivery_schedule":null,"desired_cost_per_result":null,"ends_at":null,"frequency":null,"learning_progress":null,"result_event":null,"result_event_name":null,"results":null,"spend_currency":null,"starts_at":null,"title":null,"unique_click_through_rate":null}`), &obj))
+		require.NoError(t, json.Unmarshal([]byte(`{"bid_type":null,"budget_amount":null,"budget_amount_local":null,"budget_type":null,"conversion_event":null,"cost_per_added_to_cart":null,"cost_per_completed_registration":null,"cost_per_contact":null,"cost_per_lead":null,"cost_per_purchase":null,"cost_per_result":null,"cost_per_schedule":null,"cost_per_submitted_application":null,"cost_per_unique_click":null,"cost_per_viewed_content":null,"delivery_schedule":null,"desired_cost_per_result":null,"ends_at":null,"frequency":null,"learning_progress":null,"medium":null,"result_event":null,"result_event_name":null,"results":null,"spend_currency":null,"starts_at":null,"title":null,"unique_click_through_rate":null}`), &obj))
 		result := marshalToMap(t, &obj)
 		for _, key := range requiredNullableKeys {
 			value, ok := result[key]
@@ -20231,6 +20454,7 @@ func TestRequiredNullableRoundTripPostAdGroupUpdatedPayloadData(t *testing.T) {
 		"desired_cost_per_result",
 		"ends_at",
 		"learning_progress",
+		"medium",
 		"starts_at",
 		"title",
 	}
@@ -20245,7 +20469,7 @@ func TestRequiredNullableRoundTripPostAdGroupUpdatedPayloadData(t *testing.T) {
 	t.Run("NullPreserved", func(t *testing.T) {
 		t.Parallel()
 		var obj PostAdGroupUpdatedPayloadData
-		require.NoError(t, json.Unmarshal([]byte(`{"bid_type":null,"budget_amount":null,"budget_amount_local":null,"budget_type":null,"conversion_event":null,"delivery_schedule":null,"desired_cost_per_result":null,"ends_at":null,"learning_progress":null,"starts_at":null,"title":null}`), &obj))
+		require.NoError(t, json.Unmarshal([]byte(`{"bid_type":null,"budget_amount":null,"budget_amount_local":null,"budget_type":null,"conversion_event":null,"delivery_schedule":null,"desired_cost_per_result":null,"ends_at":null,"learning_progress":null,"medium":null,"starts_at":null,"title":null}`), &obj))
 		result := marshalToMap(t, &obj)
 		for _, key := range requiredNullableKeys {
 			value, ok := result[key]
@@ -21462,6 +21686,35 @@ func TestEnumAdGroupKeywordMatchType(t *testing.T) {
 	})
 }
 
+func TestEnumAdGroupMedium(t *testing.T) {
+	t.Run("NewFromString_blimp", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAdGroupMediumFromString("blimp")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AdGroupMedium("blimp"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_billboard", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAdGroupMediumFromString("billboard")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AdGroupMedium("billboard"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_Invalid", func(t *testing.T) {
+		_, err := NewAdGroupMediumFromString("invalid_value_that_does_not_exist")
+		assert.Error(t, err)
+	})
+
+	t.Run("Ptr", func(t *testing.T) {
+		val, err := NewAdGroupMediumFromString("blimp")
+		assert.NoError(t, err)
+		ptr := val.Ptr()
+		assert.NotNil(t, ptr)
+		assert.Equal(t, val, *ptr)
+	})
+}
+
 func TestEnumAdGroupOperatingSystemOs(t *testing.T) {
 	t.Run("NewFromString_ios", func(t *testing.T) {
 		t.Parallel()
@@ -21847,6 +22100,35 @@ func TestEnumCreateAdGroupsRequestKeywordsItemMatchType(t *testing.T) {
 
 	t.Run("Ptr", func(t *testing.T) {
 		val, err := NewCreateAdGroupsRequestKeywordsItemMatchTypeFromString("broad")
+		assert.NoError(t, err)
+		ptr := val.Ptr()
+		assert.NotNil(t, ptr)
+		assert.Equal(t, val, *ptr)
+	})
+}
+
+func TestEnumCreateAdGroupsRequestMedium(t *testing.T) {
+	t.Run("NewFromString_blimp", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewCreateAdGroupsRequestMediumFromString("blimp")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, CreateAdGroupsRequestMedium("blimp"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_billboard", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewCreateAdGroupsRequestMediumFromString("billboard")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, CreateAdGroupsRequestMedium("billboard"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_Invalid", func(t *testing.T) {
+		_, err := NewCreateAdGroupsRequestMediumFromString("invalid_value_that_does_not_exist")
+		assert.Error(t, err)
+	})
+
+	t.Run("Ptr", func(t *testing.T) {
+		val, err := NewCreateAdGroupsRequestMediumFromString("blimp")
 		assert.NoError(t, err)
 		ptr := val.Ptr()
 		assert.NotNil(t, ptr)
@@ -22283,6 +22565,35 @@ func TestEnumPostAdGroupUpdatedPayloadDataDeliveryStatus(t *testing.T) {
 	})
 }
 
+func TestEnumPostAdGroupUpdatedPayloadDataMedium(t *testing.T) {
+	t.Run("NewFromString_blimp", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewPostAdGroupUpdatedPayloadDataMediumFromString("blimp")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, PostAdGroupUpdatedPayloadDataMedium("blimp"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_billboard", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewPostAdGroupUpdatedPayloadDataMediumFromString("billboard")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, PostAdGroupUpdatedPayloadDataMedium("billboard"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_Invalid", func(t *testing.T) {
+		_, err := NewPostAdGroupUpdatedPayloadDataMediumFromString("invalid_value_that_does_not_exist")
+		assert.Error(t, err)
+	})
+
+	t.Run("Ptr", func(t *testing.T) {
+		val, err := NewPostAdGroupUpdatedPayloadDataMediumFromString("blimp")
+		assert.NoError(t, err)
+		ptr := val.Ptr()
+		assert.NotNil(t, ptr)
+		assert.Equal(t, val, *ptr)
+	})
+}
+
 func TestEnumPostAdGroupUpdatedPayloadDataStatus(t *testing.T) {
 	t.Run("NewFromString_active", func(t *testing.T) {
 		t.Parallel()
@@ -22471,6 +22782,35 @@ func TestEnumUpdateAdGroupsRequestKeywordsItemMatchType(t *testing.T) {
 
 	t.Run("Ptr", func(t *testing.T) {
 		val, err := NewUpdateAdGroupsRequestKeywordsItemMatchTypeFromString("broad")
+		assert.NoError(t, err)
+		ptr := val.Ptr()
+		assert.NotNil(t, ptr)
+		assert.Equal(t, val, *ptr)
+	})
+}
+
+func TestEnumUpdateAdGroupsRequestMedium(t *testing.T) {
+	t.Run("NewFromString_blimp", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewUpdateAdGroupsRequestMediumFromString("blimp")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, UpdateAdGroupsRequestMedium("blimp"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_billboard", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewUpdateAdGroupsRequestMediumFromString("billboard")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, UpdateAdGroupsRequestMedium("billboard"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_Invalid", func(t *testing.T) {
+		_, err := NewUpdateAdGroupsRequestMediumFromString("invalid_value_that_does_not_exist")
+		assert.Error(t, err)
+	})
+
+	t.Run("Ptr", func(t *testing.T) {
+		val, err := NewUpdateAdGroupsRequestMediumFromString("blimp")
 		assert.NoError(t, err)
 		ptr := val.Ptr()
 		assert.NotNil(t, ptr)

@@ -1999,7 +1999,7 @@ client.AdCampaigns.Create(
 <dl>
 <dd>
 
-**campaignType:** `*whopsdk.CreateAdCampaignsRequestCampaignType` — The kind of campaign to create. `standard` runs image and video ads; `search` shows text ads on search results for the ad groups' keywords. Defaults to `standard`. Can't be changed after creation.
+**campaignType:** `*whopsdk.CreateAdCampaignsRequestCampaignType` — The type of campaign. Defaults to `standard`. It can't change after the campaign is created.
     
 </dd>
 </dl>
@@ -2960,6 +2960,14 @@ client.AdGroups.Create(
 <dl>
 <dd>
 
+**medium:** `*whopsdk.CreateAdGroupsRequestMedium` — The object that shows the ad group's ads. Required in a `physical` campaign.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
 **regions:** `*whopsdk.AdGroupRegionsBody` — Locations to target and exclude.
     
 </dd>
@@ -3301,6 +3309,14 @@ client.AdGroups.Update(
 <dd>
 
 **languages:** `[]string` — Languages to target, as ISO 639 codes such as `en` or `es`. Empty or omitted targets all languages.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**medium:** `*whopsdk.UpdateAdGroupsRequestMedium` — The object that shows the ad group's ads. Required in a `physical` campaign.
     
 </dd>
 </dl>

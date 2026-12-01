@@ -12111,6 +12111,13 @@ func TestEnumAdCampaignCampaignType(t *testing.T) {
 		assert.Equal(t, AdCampaignCampaignType("search"), val, "enum value should match expected wire value")
 	})
 
+	t.Run("NewFromString_physical", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAdCampaignCampaignTypeFromString("physical")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AdCampaignCampaignType("physical"), val, "enum value should match expected wire value")
+	})
+
 	t.Run("NewFromString_Invalid", func(t *testing.T) {
 		_, err := NewAdCampaignCampaignTypeFromString("invalid_value_that_does_not_exist")
 		assert.Error(t, err)
@@ -12539,6 +12546,13 @@ func TestEnumCreateAdCampaignsRequestCampaignType(t *testing.T) {
 		assert.Equal(t, CreateAdCampaignsRequestCampaignType("search"), val, "enum value should match expected wire value")
 	})
 
+	t.Run("NewFromString_physical", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewCreateAdCampaignsRequestCampaignTypeFromString("physical")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, CreateAdCampaignsRequestCampaignType("physical"), val, "enum value should match expected wire value")
+	})
+
 	t.Run("NewFromString_Invalid", func(t *testing.T) {
 		_, err := NewCreateAdCampaignsRequestCampaignTypeFromString("invalid_value_that_does_not_exist")
 		assert.Error(t, err)
@@ -12681,6 +12695,13 @@ func TestEnumListAdCampaignsRequestCampaignType(t *testing.T) {
 		val, err := NewListAdCampaignsRequestCampaignTypeFromString("search")
 		assert.NoError(t, err, "valid enum value should not return error")
 		assert.Equal(t, ListAdCampaignsRequestCampaignType("search"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_physical", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewListAdCampaignsRequestCampaignTypeFromString("physical")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ListAdCampaignsRequestCampaignType("physical"), val, "enum value should match expected wire value")
 	})
 
 	t.Run("NewFromString_Invalid", func(t *testing.T) {
@@ -12982,6 +13003,13 @@ func TestEnumPostAdCampaignPaymentFailedPayloadDataCampaignType(t *testing.T) {
 		val, err := NewPostAdCampaignPaymentFailedPayloadDataCampaignTypeFromString("search")
 		assert.NoError(t, err, "valid enum value should not return error")
 		assert.Equal(t, PostAdCampaignPaymentFailedPayloadDataCampaignType("search"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_physical", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewPostAdCampaignPaymentFailedPayloadDataCampaignTypeFromString("physical")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, PostAdCampaignPaymentFailedPayloadDataCampaignType("physical"), val, "enum value should match expected wire value")
 	})
 
 	t.Run("NewFromString_Invalid", func(t *testing.T) {
@@ -13362,6 +13390,13 @@ func TestEnumPostAdCampaignUpdatedPayloadDataCampaignType(t *testing.T) {
 		val, err := NewPostAdCampaignUpdatedPayloadDataCampaignTypeFromString("search")
 		assert.NoError(t, err, "valid enum value should not return error")
 		assert.Equal(t, PostAdCampaignUpdatedPayloadDataCampaignType("search"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_physical", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewPostAdCampaignUpdatedPayloadDataCampaignTypeFromString("physical")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, PostAdCampaignUpdatedPayloadDataCampaignType("physical"), val, "enum value should match expected wire value")
 	})
 
 	t.Run("NewFromString_Invalid", func(t *testing.T) {
@@ -13749,6 +13784,13 @@ func TestEnumUpdateAdCampaignsRequestCampaignType(t *testing.T) {
 		val, err := NewUpdateAdCampaignsRequestCampaignTypeFromString("search")
 		assert.NoError(t, err, "valid enum value should not return error")
 		assert.Equal(t, UpdateAdCampaignsRequestCampaignType("search"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_physical", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewUpdateAdCampaignsRequestCampaignTypeFromString("physical")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, UpdateAdCampaignsRequestCampaignType("physical"), val, "enum value should match expected wire value")
 	})
 
 	t.Run("NewFromString_Invalid", func(t *testing.T) {

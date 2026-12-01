@@ -979,7 +979,7 @@ type Ad struct {
 	UniqueClicks float64 `json:"unique_clicks" url:"unique_clicks"`
 	// When the ad was last updated, as an ISO 8601 timestamp.
 	UpdatedAt string `json:"updated_at" url:"updated_at"`
-	// The URL the ad links to, without its query string. Parameters belong in `url_parameters`; any you send on `url` are moved there.
+	// The URL the ad links to, without its query string. Parameters belong in `url_parameters`. Any you send on `url` are moved there.
 	URL *string `json:"url,omitempty" url:"url,omitempty"`
 	// Query parameters appended to `url`, keyed by name. Whop's click-attribution parameters are reserved.
 	URLParameters map[string]any `json:"url_parameters" url:"url_parameters"`
@@ -5037,7 +5037,7 @@ type PostAdUpdatedPayloadData struct {
 	Title *string `json:"title,omitempty" url:"title,omitempty"`
 	// When the ad was last updated, as an ISO 8601 timestamp.
 	UpdatedAt string `json:"updated_at" url:"updated_at"`
-	// The URL the ad links to, without its query string. Parameters belong in `url_parameters`; any you send on `url` are moved there.
+	// The URL the ad links to, without its query string. Parameters belong in `url_parameters`. Any you send on `url` are moved there.
 	URL *string `json:"url,omitempty" url:"url,omitempty"`
 	// Query parameters appended to `url`, keyed by name. Whop's click-attribution parameters are reserved.
 	URLParameters map[string]any `json:"url_parameters" url:"url_parameters"`

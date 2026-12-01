@@ -25,10 +25,11 @@ var (
 	createAdGroupsRequestFieldEndsAt               = big.NewInt(1 << 11)
 	createAdGroupsRequestFieldKeywords             = big.NewInt(1 << 12)
 	createAdGroupsRequestFieldLanguages            = big.NewInt(1 << 13)
-	createAdGroupsRequestFieldRegions              = big.NewInt(1 << 14)
-	createAdGroupsRequestFieldStartsAt             = big.NewInt(1 << 15)
-	createAdGroupsRequestFieldStatus               = big.NewInt(1 << 16)
-	createAdGroupsRequestFieldTitle                = big.NewInt(1 << 17)
+	createAdGroupsRequestFieldMedium               = big.NewInt(1 << 14)
+	createAdGroupsRequestFieldRegions              = big.NewInt(1 << 15)
+	createAdGroupsRequestFieldStartsAt             = big.NewInt(1 << 16)
+	createAdGroupsRequestFieldStatus               = big.NewInt(1 << 17)
+	createAdGroupsRequestFieldTitle                = big.NewInt(1 << 18)
 )
 
 type CreateAdGroupsRequest struct {
@@ -59,6 +60,8 @@ type CreateAdGroupsRequest struct {
 	Keywords []*CreateAdGroupsRequestKeywordsItem `json:"keywords,omitempty" url:"-"`
 	// Languages to target, as ISO 639 codes such as `en` or `es`. Empty or omitted targets all languages.
 	Languages []string `json:"languages,omitempty" url:"-"`
+	// The object that shows the ad group's ads. Required in a `physical` campaign.
+	Medium *CreateAdGroupsRequestMedium `json:"medium,omitempty" url:"-"`
 	// Locations to target and exclude.
 	Regions *AdGroupRegionsBody `json:"regions,omitempty" url:"-"`
 	// When the ad group starts delivering, as an ISO 8601 timestamp. Omit to start as soon as it's active.
@@ -177,6 +180,13 @@ func (c *CreateAdGroupsRequest) SetKeywords(keywords []*CreateAdGroupsRequestKey
 func (c *CreateAdGroupsRequest) SetLanguages(languages []string) {
 	c.Languages = languages
 	c.require(createAdGroupsRequestFieldLanguages)
+}
+
+// SetMedium sets the Medium field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateAdGroupsRequest) SetMedium(medium *CreateAdGroupsRequestMedium) {
+	c.Medium = medium
+	c.require(createAdGroupsRequestFieldMedium)
 }
 
 // SetRegions sets the Regions field and marks it as non-optional;
@@ -658,28 +668,29 @@ var (
 	adGroupFieldLeads                        = big.NewInt(1 << 45)
 	adGroupFieldLearningProgress             = big.NewInt(1 << 46)
 	adGroupFieldLinkClicks                   = big.NewInt(1 << 47)
-	adGroupFieldPurchaseValue                = big.NewInt(1 << 48)
-	adGroupFieldPurchases                    = big.NewInt(1 << 49)
-	adGroupFieldReach                        = big.NewInt(1 << 50)
-	adGroupFieldRegions                      = big.NewInt(1 << 51)
-	adGroupFieldResultEvent                  = big.NewInt(1 << 52)
-	adGroupFieldResultEventName              = big.NewInt(1 << 53)
-	adGroupFieldResults                      = big.NewInt(1 << 54)
-	adGroupFieldReturnOnAdSpend              = big.NewInt(1 << 55)
-	adGroupFieldScheduleValue                = big.NewInt(1 << 56)
-	adGroupFieldSchedules                    = big.NewInt(1 << 57)
-	adGroupFieldSpend                        = big.NewInt(1 << 58)
-	adGroupFieldSpendCurrency                = big.NewInt(1 << 59)
-	adGroupFieldStartsAt                     = big.NewInt(1 << 60)
-	adGroupFieldStatus                       = big.NewInt(1 << 61)
-	adGroupFieldSubmittedApplicationValue    = big.NewInt(1 << 62)
-	adGroupFieldSubmittedApplications        = big.NewInt(0).Lsh(big.NewInt(1), 63)
-	adGroupFieldTitle                        = big.NewInt(0).Lsh(big.NewInt(1), 64)
-	adGroupFieldUniqueClickThroughRate       = big.NewInt(0).Lsh(big.NewInt(1), 65)
-	adGroupFieldUniqueClicks                 = big.NewInt(0).Lsh(big.NewInt(1), 66)
-	adGroupFieldUpdatedAt                    = big.NewInt(0).Lsh(big.NewInt(1), 67)
-	adGroupFieldViewedContentValue           = big.NewInt(0).Lsh(big.NewInt(1), 68)
-	adGroupFieldViewedContents               = big.NewInt(0).Lsh(big.NewInt(1), 69)
+	adGroupFieldMedium                       = big.NewInt(1 << 48)
+	adGroupFieldPurchaseValue                = big.NewInt(1 << 49)
+	adGroupFieldPurchases                    = big.NewInt(1 << 50)
+	adGroupFieldReach                        = big.NewInt(1 << 51)
+	adGroupFieldRegions                      = big.NewInt(1 << 52)
+	adGroupFieldResultEvent                  = big.NewInt(1 << 53)
+	adGroupFieldResultEventName              = big.NewInt(1 << 54)
+	adGroupFieldResults                      = big.NewInt(1 << 55)
+	adGroupFieldReturnOnAdSpend              = big.NewInt(1 << 56)
+	adGroupFieldScheduleValue                = big.NewInt(1 << 57)
+	adGroupFieldSchedules                    = big.NewInt(1 << 58)
+	adGroupFieldSpend                        = big.NewInt(1 << 59)
+	adGroupFieldSpendCurrency                = big.NewInt(1 << 60)
+	adGroupFieldStartsAt                     = big.NewInt(1 << 61)
+	adGroupFieldStatus                       = big.NewInt(1 << 62)
+	adGroupFieldSubmittedApplicationValue    = big.NewInt(0).Lsh(big.NewInt(1), 63)
+	adGroupFieldSubmittedApplications        = big.NewInt(0).Lsh(big.NewInt(1), 64)
+	adGroupFieldTitle                        = big.NewInt(0).Lsh(big.NewInt(1), 65)
+	adGroupFieldUniqueClickThroughRate       = big.NewInt(0).Lsh(big.NewInt(1), 66)
+	adGroupFieldUniqueClicks                 = big.NewInt(0).Lsh(big.NewInt(1), 67)
+	adGroupFieldUpdatedAt                    = big.NewInt(0).Lsh(big.NewInt(1), 68)
+	adGroupFieldViewedContentValue           = big.NewInt(0).Lsh(big.NewInt(1), 69)
+	adGroupFieldViewedContents               = big.NewInt(0).Lsh(big.NewInt(1), 70)
 )
 
 // adGroupNullableFields maps the wire names of AdGroup's nullable fields (required or optional) to their field bits.
@@ -704,6 +715,7 @@ var adGroupNullableFields = map[string]*big.Int{
 	"ends_at":                         adGroupFieldEndsAt,
 	"frequency":                       adGroupFieldFrequency,
 	"learning_progress":               adGroupFieldLearningProgress,
+	"medium":                          adGroupFieldMedium,
 	"result_event":                    adGroupFieldResultEvent,
 	"result_event_name":               adGroupFieldResultEventName,
 	"results":                         adGroupFieldResults,
@@ -806,6 +818,8 @@ type AdGroup struct {
 	LearningProgress *AdGroupLearningProgress `json:"learning_progress,omitempty" url:"learning_progress,omitempty"`
 	// Page views on your destination from people who clicked the ad, recorded by the Whop pixel. Counted the same way on every ad platform.
 	LinkClicks float64 `json:"link_clicks" url:"link_clicks"`
+	// The object that shows the ad group's ads. `null` outside a `physical` campaign.
+	Medium *AdGroupMedium `json:"medium,omitempty" url:"medium,omitempty"`
 	// USD value of pixel-attributed purchases.
 	PurchaseValue float64 `json:"purchase_value" url:"purchase_value"`
 	// Whop pixel-attributed purchases, last-click.
@@ -1192,6 +1206,13 @@ func (a *AdGroup) GetLinkClicks() float64 {
 		return 0
 	}
 	return a.LinkClicks
+}
+
+func (a *AdGroup) GetMedium() *AdGroupMedium {
+	if a == nil {
+		return nil
+	}
+	return a.Medium
 }
 
 func (a *AdGroup) GetPurchaseValue() float64 {
@@ -1698,6 +1719,13 @@ func (a *AdGroup) SetLearningProgress(learningProgress *AdGroupLearningProgress)
 func (a *AdGroup) SetLinkClicks(linkClicks float64) {
 	a.LinkClicks = linkClicks
 	a.require(adGroupFieldLinkClicks)
+}
+
+// SetMedium sets the Medium field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AdGroup) SetMedium(medium *AdGroupMedium) {
+	a.Medium = medium
+	a.require(adGroupFieldMedium)
 }
 
 // SetPurchaseValue sets the PurchaseValue field and marks it as non-optional;
@@ -4585,6 +4613,29 @@ func (a *AdGroupLearningProgress) String() string {
 	return fmt.Sprintf("%#v", a)
 }
 
+// The object that shows the ad group's ads. `null` outside a `physical` campaign.
+type AdGroupMedium string
+
+const (
+	AdGroupMediumBlimp     AdGroupMedium = "blimp"
+	AdGroupMediumBillboard AdGroupMedium = "billboard"
+)
+
+func NewAdGroupMediumFromString(s string) (AdGroupMedium, error) {
+	switch s {
+	case "blimp":
+		return AdGroupMediumBlimp, nil
+	case "billboard":
+		return AdGroupMediumBillboard, nil
+	}
+	var t AdGroupMedium
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (a AdGroupMedium) Ptr() *AdGroupMedium {
+	return &a
+}
+
 var (
 	adGroupOperatingSystemFieldMinimumVersion = big.NewInt(1 << 0)
 	adGroupOperatingSystemFieldOs             = big.NewInt(1 << 1)
@@ -6241,6 +6292,29 @@ func (c CreateAdGroupsRequestKeywordsItemMatchType) Ptr() *CreateAdGroupsRequest
 	return &c
 }
 
+// The object that shows the ad group's ads. Required in a `physical` campaign.
+type CreateAdGroupsRequestMedium string
+
+const (
+	CreateAdGroupsRequestMediumBlimp     CreateAdGroupsRequestMedium = "blimp"
+	CreateAdGroupsRequestMediumBillboard CreateAdGroupsRequestMedium = "billboard"
+)
+
+func NewCreateAdGroupsRequestMediumFromString(s string) (CreateAdGroupsRequestMedium, error) {
+	switch s {
+	case "blimp":
+		return CreateAdGroupsRequestMediumBlimp, nil
+	case "billboard":
+		return CreateAdGroupsRequestMediumBillboard, nil
+	}
+	var t CreateAdGroupsRequestMedium
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (c CreateAdGroupsRequestMedium) Ptr() *CreateAdGroupsRequestMedium {
+	return &c
+}
+
 // Initial status (default: `active`).
 type CreateAdGroupsRequestStatus string
 
@@ -7103,11 +7177,12 @@ var (
 	postAdGroupUpdatedPayloadDataFieldKeywords             = big.NewInt(1 << 17)
 	postAdGroupUpdatedPayloadDataFieldLanguages            = big.NewInt(1 << 18)
 	postAdGroupUpdatedPayloadDataFieldLearningProgress     = big.NewInt(1 << 19)
-	postAdGroupUpdatedPayloadDataFieldRegions              = big.NewInt(1 << 20)
-	postAdGroupUpdatedPayloadDataFieldStartsAt             = big.NewInt(1 << 21)
-	postAdGroupUpdatedPayloadDataFieldStatus               = big.NewInt(1 << 22)
-	postAdGroupUpdatedPayloadDataFieldTitle                = big.NewInt(1 << 23)
-	postAdGroupUpdatedPayloadDataFieldUpdatedAt            = big.NewInt(1 << 24)
+	postAdGroupUpdatedPayloadDataFieldMedium               = big.NewInt(1 << 20)
+	postAdGroupUpdatedPayloadDataFieldRegions              = big.NewInt(1 << 21)
+	postAdGroupUpdatedPayloadDataFieldStartsAt             = big.NewInt(1 << 22)
+	postAdGroupUpdatedPayloadDataFieldStatus               = big.NewInt(1 << 23)
+	postAdGroupUpdatedPayloadDataFieldTitle                = big.NewInt(1 << 24)
+	postAdGroupUpdatedPayloadDataFieldUpdatedAt            = big.NewInt(1 << 25)
 )
 
 // postAdGroupUpdatedPayloadDataNullableFields maps the wire names of PostAdGroupUpdatedPayloadData's nullable fields (required or optional) to their field bits.
@@ -7121,6 +7196,7 @@ var postAdGroupUpdatedPayloadDataNullableFields = map[string]*big.Int{
 	"desired_cost_per_result": postAdGroupUpdatedPayloadDataFieldDesiredCostPerResult,
 	"ends_at":                 postAdGroupUpdatedPayloadDataFieldEndsAt,
 	"learning_progress":       postAdGroupUpdatedPayloadDataFieldLearningProgress,
+	"medium":                  postAdGroupUpdatedPayloadDataFieldMedium,
 	"starts_at":               postAdGroupUpdatedPayloadDataFieldStartsAt,
 	"title":                   postAdGroupUpdatedPayloadDataFieldTitle,
 }
@@ -7162,6 +7238,8 @@ type PostAdGroupUpdatedPayloadData struct {
 	Languages []string           `json:"languages" url:"languages"`
 	// Progress toward the conversions this ad group's learning phase needs. Null unless it is learning or learning limited and valid counts are available. Reaching the threshold does not determine delivery status.
 	LearningProgress *AdGroupLearningProgress `json:"learning_progress,omitempty" url:"learning_progress,omitempty"`
+	// The object that shows the ad group's ads. `null` outside a `physical` campaign.
+	Medium *PostAdGroupUpdatedPayloadDataMedium `json:"medium,omitempty" url:"medium,omitempty"`
 	// Locations targeted and excluded.
 	Regions *AdGroupRegions `json:"regions" url:"regions"`
 	// When the ad group starts delivering, as an ISO 8601 timestamp. `null` when it starts as soon as it's active.
@@ -7318,6 +7396,13 @@ func (p *PostAdGroupUpdatedPayloadData) GetLearningProgress() *AdGroupLearningPr
 		return nil
 	}
 	return p.LearningProgress
+}
+
+func (p *PostAdGroupUpdatedPayloadData) GetMedium() *PostAdGroupUpdatedPayloadDataMedium {
+	if p == nil {
+		return nil
+	}
+	return p.Medium
 }
 
 func (p *PostAdGroupUpdatedPayloadData) GetRegions() *AdGroupRegions {
@@ -7511,6 +7596,13 @@ func (p *PostAdGroupUpdatedPayloadData) SetLearningProgress(learningProgress *Ad
 	p.require(postAdGroupUpdatedPayloadDataFieldLearningProgress)
 }
 
+// SetMedium sets the Medium field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PostAdGroupUpdatedPayloadData) SetMedium(medium *PostAdGroupUpdatedPayloadDataMedium) {
+	p.Medium = medium
+	p.require(postAdGroupUpdatedPayloadDataFieldMedium)
+}
+
 // SetRegions sets the Regions field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
 func (p *PostAdGroupUpdatedPayloadData) SetRegions(regions *AdGroupRegions) {
@@ -7691,6 +7783,29 @@ func NewPostAdGroupUpdatedPayloadDataDeliveryStatusFromString(s string) (PostAdG
 }
 
 func (p PostAdGroupUpdatedPayloadDataDeliveryStatus) Ptr() *PostAdGroupUpdatedPayloadDataDeliveryStatus {
+	return &p
+}
+
+// The object that shows the ad group's ads. `null` outside a `physical` campaign.
+type PostAdGroupUpdatedPayloadDataMedium string
+
+const (
+	PostAdGroupUpdatedPayloadDataMediumBlimp     PostAdGroupUpdatedPayloadDataMedium = "blimp"
+	PostAdGroupUpdatedPayloadDataMediumBillboard PostAdGroupUpdatedPayloadDataMedium = "billboard"
+)
+
+func NewPostAdGroupUpdatedPayloadDataMediumFromString(s string) (PostAdGroupUpdatedPayloadDataMedium, error) {
+	switch s {
+	case "blimp":
+		return PostAdGroupUpdatedPayloadDataMediumBlimp, nil
+	case "billboard":
+		return PostAdGroupUpdatedPayloadDataMediumBillboard, nil
+	}
+	var t PostAdGroupUpdatedPayloadDataMedium
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (p PostAdGroupUpdatedPayloadDataMedium) Ptr() *PostAdGroupUpdatedPayloadDataMedium {
 	return &p
 }
 
@@ -8879,6 +8994,29 @@ func (u UpdateAdGroupsRequestKeywordsItemMatchType) Ptr() *UpdateAdGroupsRequest
 	return &u
 }
 
+// The object that shows the ad group's ads. Required in a `physical` campaign.
+type UpdateAdGroupsRequestMedium string
+
+const (
+	UpdateAdGroupsRequestMediumBlimp     UpdateAdGroupsRequestMedium = "blimp"
+	UpdateAdGroupsRequestMediumBillboard UpdateAdGroupsRequestMedium = "billboard"
+)
+
+func NewUpdateAdGroupsRequestMediumFromString(s string) (UpdateAdGroupsRequestMedium, error) {
+	switch s {
+	case "blimp":
+		return UpdateAdGroupsRequestMediumBlimp, nil
+	case "billboard":
+		return UpdateAdGroupsRequestMediumBillboard, nil
+	}
+	var t UpdateAdGroupsRequestMedium
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (u UpdateAdGroupsRequestMedium) Ptr() *UpdateAdGroupsRequestMedium {
+	return &u
+}
+
 // Initial status (default: `active`).
 type UpdateAdGroupsRequestStatus string
 
@@ -8945,10 +9083,11 @@ var (
 	updateAdGroupsRequestFieldEndsAt               = big.NewInt(1 << 11)
 	updateAdGroupsRequestFieldKeywords             = big.NewInt(1 << 12)
 	updateAdGroupsRequestFieldLanguages            = big.NewInt(1 << 13)
-	updateAdGroupsRequestFieldRegions              = big.NewInt(1 << 14)
-	updateAdGroupsRequestFieldStartsAt             = big.NewInt(1 << 15)
-	updateAdGroupsRequestFieldStatus               = big.NewInt(1 << 16)
-	updateAdGroupsRequestFieldTitle                = big.NewInt(1 << 17)
+	updateAdGroupsRequestFieldMedium               = big.NewInt(1 << 14)
+	updateAdGroupsRequestFieldRegions              = big.NewInt(1 << 15)
+	updateAdGroupsRequestFieldStartsAt             = big.NewInt(1 << 16)
+	updateAdGroupsRequestFieldStatus               = big.NewInt(1 << 17)
+	updateAdGroupsRequestFieldTitle                = big.NewInt(1 << 18)
 )
 
 type UpdateAdGroupsRequest struct {
@@ -8979,6 +9118,8 @@ type UpdateAdGroupsRequest struct {
 	Keywords []*UpdateAdGroupsRequestKeywordsItem `json:"keywords,omitempty" url:"-"`
 	// Languages to target, as ISO 639 codes such as `en` or `es`. Empty or omitted targets all languages.
 	Languages []string `json:"languages,omitempty" url:"-"`
+	// The object that shows the ad group's ads. Required in a `physical` campaign.
+	Medium *UpdateAdGroupsRequestMedium `json:"medium,omitempty" url:"-"`
 	// Locations to target and exclude.
 	Regions *AdGroupRegionsBody `json:"regions,omitempty" url:"-"`
 	// When the ad group starts delivering, as an ISO 8601 timestamp. Omit to start as soon as it's active.
@@ -9097,6 +9238,13 @@ func (u *UpdateAdGroupsRequest) SetKeywords(keywords []*UpdateAdGroupsRequestKey
 func (u *UpdateAdGroupsRequest) SetLanguages(languages []string) {
 	u.Languages = languages
 	u.require(updateAdGroupsRequestFieldLanguages)
+}
+
+// SetMedium sets the Medium field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateAdGroupsRequest) SetMedium(medium *UpdateAdGroupsRequestMedium) {
+	u.Medium = medium
+	u.require(updateAdGroupsRequestFieldMedium)
 }
 
 // SetRegions sets the Regions field and marks it as non-optional;
