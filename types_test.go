@@ -206620,6 +206620,13 @@ func TestEnumPaymentDeclineCodes(t *testing.T) {
 		assert.Equal(t, PaymentDeclineCodes("try_again_later"), val, "enum value should match expected wire value")
 	})
 
+	t.Run("NewFromString_card_not_activated", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewPaymentDeclineCodesFromString("card_not_activated")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, PaymentDeclineCodes("card_not_activated"), val, "enum value should match expected wire value")
+	})
+
 	t.Run("NewFromString_transaction_not_allowed", func(t *testing.T) {
 		t.Parallel()
 		val, err := NewPaymentDeclineCodesFromString("transaction_not_allowed")

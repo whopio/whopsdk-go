@@ -1819,6 +1819,7 @@ const (
 	PaymentLastPaymentErrorDeclineCodeBlockedByCardholder              PaymentLastPaymentErrorDeclineCode = "blocked_by_cardholder"
 	PaymentLastPaymentErrorDeclineCodeTestModeTestCard                 PaymentLastPaymentErrorDeclineCode = "test_mode_test_card"
 	PaymentLastPaymentErrorDeclineCodeTryAgainLater                    PaymentLastPaymentErrorDeclineCode = "try_again_later"
+	PaymentLastPaymentErrorDeclineCodeCardNotActivated                 PaymentLastPaymentErrorDeclineCode = "card_not_activated"
 	PaymentLastPaymentErrorDeclineCodeTransactionNotAllowed            PaymentLastPaymentErrorDeclineCode = "transaction_not_allowed"
 	PaymentLastPaymentErrorDeclineCodeBankInsufficientFunds            PaymentLastPaymentErrorDeclineCode = "bank_insufficient_funds"
 	PaymentLastPaymentErrorDeclineCodeBankAccountNotFound              PaymentLastPaymentErrorDeclineCode = "bank_account_not_found"
@@ -1976,6 +1977,8 @@ func NewPaymentLastPaymentErrorDeclineCodeFromString(s string) (PaymentLastPayme
 		return PaymentLastPaymentErrorDeclineCodeTestModeTestCard, nil
 	case "try_again_later":
 		return PaymentLastPaymentErrorDeclineCodeTryAgainLater, nil
+	case "card_not_activated":
+		return PaymentLastPaymentErrorDeclineCodeCardNotActivated, nil
 	case "transaction_not_allowed":
 		return PaymentLastPaymentErrorDeclineCodeTransactionNotAllowed, nil
 	case "bank_insufficient_funds":

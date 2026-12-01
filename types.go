@@ -49668,6 +49668,7 @@ const (
 	PaymentDeclineCodesBlockedByCardholder              PaymentDeclineCodes = "blocked_by_cardholder"
 	PaymentDeclineCodesTestModeTestCard                 PaymentDeclineCodes = "test_mode_test_card"
 	PaymentDeclineCodesTryAgainLater                    PaymentDeclineCodes = "try_again_later"
+	PaymentDeclineCodesCardNotActivated                 PaymentDeclineCodes = "card_not_activated"
 	PaymentDeclineCodesTransactionNotAllowed            PaymentDeclineCodes = "transaction_not_allowed"
 	PaymentDeclineCodesBankInsufficientFunds            PaymentDeclineCodes = "bank_insufficient_funds"
 	PaymentDeclineCodesBankAccountNotFound              PaymentDeclineCodes = "bank_account_not_found"
@@ -49825,6 +49826,8 @@ func NewPaymentDeclineCodesFromString(s string) (PaymentDeclineCodes, error) {
 		return PaymentDeclineCodesTestModeTestCard, nil
 	case "try_again_later":
 		return PaymentDeclineCodesTryAgainLater, nil
+	case "card_not_activated":
+		return PaymentDeclineCodesCardNotActivated, nil
 	case "transaction_not_allowed":
 		return PaymentDeclineCodesTransactionNotAllowed, nil
 	case "bank_insufficient_funds":
