@@ -47,11 +47,12 @@ var (
 	listReviewsRequestFieldCreatedAfter      = big.NewInt(1 << 5)
 	listReviewsRequestFieldOrder             = big.NewInt(1 << 6)
 	listReviewsRequestFieldDirection         = big.NewInt(1 << 7)
-	listReviewsRequestFieldFirst             = big.NewInt(1 << 8)
-	listReviewsRequestFieldAfter             = big.NewInt(1 << 9)
-	listReviewsRequestFieldLast              = big.NewInt(1 << 10)
-	listReviewsRequestFieldBefore            = big.NewInt(1 << 11)
-	listReviewsRequestFieldIncludeTotalCount = big.NewInt(1 << 12)
+	listReviewsRequestFieldWrittenFirst      = big.NewInt(1 << 8)
+	listReviewsRequestFieldFirst             = big.NewInt(1 << 9)
+	listReviewsRequestFieldAfter             = big.NewInt(1 << 10)
+	listReviewsRequestFieldLast              = big.NewInt(1 << 11)
+	listReviewsRequestFieldBefore            = big.NewInt(1 << 12)
+	listReviewsRequestFieldIncludeTotalCount = big.NewInt(1 << 13)
 )
 
 type ListReviewsRequest struct {
@@ -71,6 +72,8 @@ type ListReviewsRequest struct {
 	Order *ListReviewsRequestOrder `json:"-" url:"order,omitempty"`
 	// The sort direction.
 	Direction *ListReviewsRequestDirection `json:"-" url:"direction,omitempty"`
+	// Whether to list reviews with written text before star-only reviews. Each group uses the requested sort order.
+	WrittenFirst *bool `json:"-" url:"written_first,omitempty"`
 	// Number of results to return from the start of the range.
 	First *int `json:"-" url:"first,omitempty"`
 	// Return results after this cursor. Use `page_info.end_cursor` from the previous response to fetch the next page.
@@ -149,6 +152,13 @@ func (l *ListReviewsRequest) SetOrder(order *ListReviewsRequestOrder) {
 func (l *ListReviewsRequest) SetDirection(direction *ListReviewsRequestDirection) {
 	l.Direction = direction
 	l.require(listReviewsRequestFieldDirection)
+}
+
+// SetWrittenFirst sets the WrittenFirst field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *ListReviewsRequest) SetWrittenFirst(writtenFirst *bool) {
+	l.WrittenFirst = writtenFirst
+	l.require(listReviewsRequestFieldWrittenFirst)
 }
 
 // SetFirst sets the First field and marks it as non-optional;
@@ -1250,9 +1260,10 @@ func (r ReviewStatus) Ptr() *ReviewStatus {
 }
 
 var (
-	reviewUserFieldID       = big.NewInt(1 << 0)
-	reviewUserFieldName     = big.NewInt(1 << 1)
-	reviewUserFieldUsername = big.NewInt(1 << 2)
+	reviewUserFieldID             = big.NewInt(1 << 0)
+	reviewUserFieldName           = big.NewInt(1 << 1)
+	reviewUserFieldProfilePicture = big.NewInt(1 << 2)
+	reviewUserFieldUsername       = big.NewInt(1 << 3)
 )
 
 // reviewUserNullableFields maps the wire names of ReviewUser's nullable fields (required or optional) to their field bits.
@@ -1265,6 +1276,8 @@ type ReviewUser struct {
 	ID string `json:"id" url:"id"`
 	// The user's display name shown on their public profile.
 	Name *string `json:"name,omitempty" url:"name,omitempty"`
+	// The user's avatar. Its `url` is always present. It is a generated placeholder when the user set no picture.
+	ProfilePicture *UserProfilePicture `json:"profile_picture" url:"profile_picture"`
 	// The user's unique username shown on their public profile.
 	Username string `json:"username" url:"username"`
 
@@ -1287,6 +1300,13 @@ func (r *ReviewUser) GetName() *string {
 		return nil
 	}
 	return r.Name
+}
+
+func (r *ReviewUser) GetProfilePicture() *UserProfilePicture {
+	if r == nil {
+		return nil
+	}
+	return r.ProfilePicture
 }
 
 func (r *ReviewUser) GetUsername() string {
@@ -1324,6 +1344,13 @@ func (r *ReviewUser) SetID(id string) {
 func (r *ReviewUser) SetName(name *string) {
 	r.Name = name
 	r.require(reviewUserFieldName)
+}
+
+// SetProfilePicture sets the ProfilePicture field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (r *ReviewUser) SetProfilePicture(profilePicture *UserProfilePicture) {
+	r.ProfilePicture = profilePicture
+	r.require(reviewUserFieldProfilePicture)
 }
 
 // SetUsername sets the Username field and marks it as non-optional;

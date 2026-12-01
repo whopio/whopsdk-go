@@ -39278,6 +39278,14 @@ client.Reviews.List(
 <dl>
 <dd>
 
+**writtenFirst:** `*bool` — Whether to list reviews with written text before star-only reviews. Each group uses the requested sort order.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
 **first:** `*int` — Number of results to return from the start of the range.
     
 </dd>
