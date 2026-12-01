@@ -3964,7 +3964,7 @@ var (
 	createVerificationsResponseRequestedInformationItemFieldLabel                             = big.NewInt(1 << 7)
 	createVerificationsResponseRequestedInformationItemFieldOptional                          = big.NewInt(1 << 8)
 	createVerificationsResponseRequestedInformationItemFieldOptions                           = big.NewInt(1 << 9)
-	createVerificationsResponseRequestedInformationItemFieldQuote                             = big.NewInt(1 << 10)
+	createVerificationsResponseRequestedInformationItemFieldPrescreen                         = big.NewInt(1 << 10)
 	createVerificationsResponseRequestedInformationItemFieldRequirement                       = big.NewInt(1 << 11)
 	createVerificationsResponseRequestedInformationItemFieldResponseType                      = big.NewInt(1 << 12)
 	createVerificationsResponseRequestedInformationItemFieldSelectionMode                     = big.NewInt(1 << 13)
@@ -3996,8 +3996,8 @@ type CreateVerificationsResponseRequestedInformationItem struct {
 	Optional *bool `json:"optional,omitempty" url:"optional,omitempty"`
 	// The values `value` may take on a `select` item. On an `id_document` item these are the ID types accepted, and the chosen one decides which `documents` slots to send. Absent when the item has no choice to make.
 	Options []string `json:"options,omitempty" url:"options,omitempty"`
-	// How likely review is to accept the answer sent for this item. Present only in the response to an Update Verification request with `quote` set to `true`.
-	Quote *CreateVerificationsResponseRequestedInformationItemQuote `json:"quote,omitempty" url:"quote,omitempty"`
+	// How likely review is to accept the answer sent for this item. Present only in the response to an Update Verification request with `prescreen` set to `true`.
+	Prescreen *CreateVerificationsResponseRequestedInformationItemPrescreen `json:"prescreen,omitempty" url:"prescreen,omitempty"`
 	// What is needed: a document name such as `bank_statement`, or a field key such as `ssn` or `identity_document`. Handle unrecognized values by `type`.
 	Requirement string `json:"requirement" url:"requirement"`
 	// Optional native input format for a text response.
@@ -4092,11 +4092,11 @@ func (c *CreateVerificationsResponseRequestedInformationItem) GetOptions() []str
 	return c.Options
 }
 
-func (c *CreateVerificationsResponseRequestedInformationItem) GetQuote() *CreateVerificationsResponseRequestedInformationItemQuote {
+func (c *CreateVerificationsResponseRequestedInformationItem) GetPrescreen() *CreateVerificationsResponseRequestedInformationItemPrescreen {
 	if c == nil {
 		return nil
 	}
-	return c.Quote
+	return c.Prescreen
 }
 
 func (c *CreateVerificationsResponseRequestedInformationItem) GetRequirement() string {
@@ -4241,11 +4241,11 @@ func (c *CreateVerificationsResponseRequestedInformationItem) SetOptions(options
 	c.require(createVerificationsResponseRequestedInformationItemFieldOptions)
 }
 
-// SetQuote sets the Quote field and marks it as non-optional;
+// SetPrescreen sets the Prescreen field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (c *CreateVerificationsResponseRequestedInformationItem) SetQuote(quote *CreateVerificationsResponseRequestedInformationItemQuote) {
-	c.Quote = quote
-	c.require(createVerificationsResponseRequestedInformationItemFieldQuote)
+func (c *CreateVerificationsResponseRequestedInformationItem) SetPrescreen(prescreen *CreateVerificationsResponseRequestedInformationItemPrescreen) {
+	c.Prescreen = prescreen
+	c.require(createVerificationsResponseRequestedInformationItemFieldPrescreen)
 }
 
 // SetRequirement sets the Requirement field and marks it as non-optional;
@@ -4451,14 +4451,14 @@ func (c *CreateVerificationsResponseRequestedInformationItemErrorsItem) String()
 }
 
 var (
-	createVerificationsResponseRequestedInformationItemQuoteFieldApprovalLikelihood = big.NewInt(1 << 0)
-	createVerificationsResponseRequestedInformationItemQuoteFieldDescription        = big.NewInt(1 << 1)
+	createVerificationsResponseRequestedInformationItemPrescreenFieldApprovalLikelihood = big.NewInt(1 << 0)
+	createVerificationsResponseRequestedInformationItemPrescreenFieldDescription        = big.NewInt(1 << 1)
 )
 
-// How likely review is to accept the answer sent for this item. Present only in the response to an Update Verification request with `quote` set to `true`.
-type CreateVerificationsResponseRequestedInformationItemQuote struct {
+// How likely review is to accept the answer sent for this item. Present only in the response to an Update Verification request with `prescreen` set to `true`.
+type CreateVerificationsResponseRequestedInformationItemPrescreen struct {
 	// How likely review is to accept the answer. `low` means review will probably refuse it.
-	ApprovalLikelihood CreateVerificationsResponseRequestedInformationItemQuoteApprovalLikelihood `json:"approval_likelihood" url:"approval_likelihood"`
+	ApprovalLikelihood CreateVerificationsResponseRequestedInformationItemPrescreenApprovalLikelihood `json:"approval_likelihood" url:"approval_likelihood"`
 	// Why the answer got this likelihood, and what to change before you submit it.
 	Description string `json:"description" url:"description"`
 
@@ -4469,28 +4469,28 @@ type CreateVerificationsResponseRequestedInformationItemQuote struct {
 	rawJSON         json.RawMessage
 }
 
-func (c *CreateVerificationsResponseRequestedInformationItemQuote) GetApprovalLikelihood() CreateVerificationsResponseRequestedInformationItemQuoteApprovalLikelihood {
+func (c *CreateVerificationsResponseRequestedInformationItemPrescreen) GetApprovalLikelihood() CreateVerificationsResponseRequestedInformationItemPrescreenApprovalLikelihood {
 	if c == nil {
 		return ""
 	}
 	return c.ApprovalLikelihood
 }
 
-func (c *CreateVerificationsResponseRequestedInformationItemQuote) GetDescription() string {
+func (c *CreateVerificationsResponseRequestedInformationItemPrescreen) GetDescription() string {
 	if c == nil {
 		return ""
 	}
 	return c.Description
 }
 
-func (c *CreateVerificationsResponseRequestedInformationItemQuote) GetExtraProperties() map[string]interface{} {
+func (c *CreateVerificationsResponseRequestedInformationItemPrescreen) GetExtraProperties() map[string]interface{} {
 	if c == nil {
 		return nil
 	}
 	return c.extraProperties
 }
 
-func (c *CreateVerificationsResponseRequestedInformationItemQuote) require(field *big.Int) {
+func (c *CreateVerificationsResponseRequestedInformationItemPrescreen) require(field *big.Int) {
 	next := new(big.Int)
 	if c.explicitFields != nil {
 		next.Set(c.explicitFields)
@@ -4501,25 +4501,25 @@ func (c *CreateVerificationsResponseRequestedInformationItemQuote) require(field
 
 // SetApprovalLikelihood sets the ApprovalLikelihood field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (c *CreateVerificationsResponseRequestedInformationItemQuote) SetApprovalLikelihood(approvalLikelihood CreateVerificationsResponseRequestedInformationItemQuoteApprovalLikelihood) {
+func (c *CreateVerificationsResponseRequestedInformationItemPrescreen) SetApprovalLikelihood(approvalLikelihood CreateVerificationsResponseRequestedInformationItemPrescreenApprovalLikelihood) {
 	c.ApprovalLikelihood = approvalLikelihood
-	c.require(createVerificationsResponseRequestedInformationItemQuoteFieldApprovalLikelihood)
+	c.require(createVerificationsResponseRequestedInformationItemPrescreenFieldApprovalLikelihood)
 }
 
 // SetDescription sets the Description field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (c *CreateVerificationsResponseRequestedInformationItemQuote) SetDescription(description string) {
+func (c *CreateVerificationsResponseRequestedInformationItemPrescreen) SetDescription(description string) {
 	c.Description = description
-	c.require(createVerificationsResponseRequestedInformationItemQuoteFieldDescription)
+	c.require(createVerificationsResponseRequestedInformationItemPrescreenFieldDescription)
 }
 
-func (c *CreateVerificationsResponseRequestedInformationItemQuote) UnmarshalJSON(data []byte) error {
-	type unmarshaler CreateVerificationsResponseRequestedInformationItemQuote
+func (c *CreateVerificationsResponseRequestedInformationItemPrescreen) UnmarshalJSON(data []byte) error {
+	type unmarshaler CreateVerificationsResponseRequestedInformationItemPrescreen
 	var value unmarshaler
 	if err := json.Unmarshal(data, &value); err != nil {
 		return err
 	}
-	*c = CreateVerificationsResponseRequestedInformationItemQuote(value)
+	*c = CreateVerificationsResponseRequestedInformationItemPrescreen(value)
 	extraProperties, err := internal.ExtractExtraProperties(data, *c)
 	if err != nil {
 		return err
@@ -4529,8 +4529,8 @@ func (c *CreateVerificationsResponseRequestedInformationItemQuote) UnmarshalJSON
 	return nil
 }
 
-func (c *CreateVerificationsResponseRequestedInformationItemQuote) MarshalJSON() ([]byte, error) {
-	type embed CreateVerificationsResponseRequestedInformationItemQuote
+func (c *CreateVerificationsResponseRequestedInformationItemPrescreen) MarshalJSON() ([]byte, error) {
+	type embed CreateVerificationsResponseRequestedInformationItemPrescreen
 	var marshaler = struct {
 		embed
 	}{
@@ -4540,7 +4540,7 @@ func (c *CreateVerificationsResponseRequestedInformationItemQuote) MarshalJSON()
 	return json.Marshal(explicitMarshaler)
 }
 
-func (c *CreateVerificationsResponseRequestedInformationItemQuote) String() string {
+func (c *CreateVerificationsResponseRequestedInformationItemPrescreen) String() string {
 	if c == nil {
 		return "<nil>"
 	}
@@ -4556,28 +4556,28 @@ func (c *CreateVerificationsResponseRequestedInformationItemQuote) String() stri
 }
 
 // How likely review is to accept the answer. `low` means review will probably refuse it.
-type CreateVerificationsResponseRequestedInformationItemQuoteApprovalLikelihood string
+type CreateVerificationsResponseRequestedInformationItemPrescreenApprovalLikelihood string
 
 const (
-	CreateVerificationsResponseRequestedInformationItemQuoteApprovalLikelihoodLow    CreateVerificationsResponseRequestedInformationItemQuoteApprovalLikelihood = "low"
-	CreateVerificationsResponseRequestedInformationItemQuoteApprovalLikelihoodMedium CreateVerificationsResponseRequestedInformationItemQuoteApprovalLikelihood = "medium"
-	CreateVerificationsResponseRequestedInformationItemQuoteApprovalLikelihoodHigh   CreateVerificationsResponseRequestedInformationItemQuoteApprovalLikelihood = "high"
+	CreateVerificationsResponseRequestedInformationItemPrescreenApprovalLikelihoodLow    CreateVerificationsResponseRequestedInformationItemPrescreenApprovalLikelihood = "low"
+	CreateVerificationsResponseRequestedInformationItemPrescreenApprovalLikelihoodMedium CreateVerificationsResponseRequestedInformationItemPrescreenApprovalLikelihood = "medium"
+	CreateVerificationsResponseRequestedInformationItemPrescreenApprovalLikelihoodHigh   CreateVerificationsResponseRequestedInformationItemPrescreenApprovalLikelihood = "high"
 )
 
-func NewCreateVerificationsResponseRequestedInformationItemQuoteApprovalLikelihoodFromString(s string) (CreateVerificationsResponseRequestedInformationItemQuoteApprovalLikelihood, error) {
+func NewCreateVerificationsResponseRequestedInformationItemPrescreenApprovalLikelihoodFromString(s string) (CreateVerificationsResponseRequestedInformationItemPrescreenApprovalLikelihood, error) {
 	switch s {
 	case "low":
-		return CreateVerificationsResponseRequestedInformationItemQuoteApprovalLikelihoodLow, nil
+		return CreateVerificationsResponseRequestedInformationItemPrescreenApprovalLikelihoodLow, nil
 	case "medium":
-		return CreateVerificationsResponseRequestedInformationItemQuoteApprovalLikelihoodMedium, nil
+		return CreateVerificationsResponseRequestedInformationItemPrescreenApprovalLikelihoodMedium, nil
 	case "high":
-		return CreateVerificationsResponseRequestedInformationItemQuoteApprovalLikelihoodHigh, nil
+		return CreateVerificationsResponseRequestedInformationItemPrescreenApprovalLikelihoodHigh, nil
 	}
-	var t CreateVerificationsResponseRequestedInformationItemQuoteApprovalLikelihood
+	var t CreateVerificationsResponseRequestedInformationItemPrescreenApprovalLikelihood
 	return "", fmt.Errorf("%s is not a valid %T", s, t)
 }
 
-func (c CreateVerificationsResponseRequestedInformationItemQuoteApprovalLikelihood) Ptr() *CreateVerificationsResponseRequestedInformationItemQuoteApprovalLikelihood {
+func (c CreateVerificationsResponseRequestedInformationItemPrescreenApprovalLikelihood) Ptr() *CreateVerificationsResponseRequestedInformationItemPrescreenApprovalLikelihood {
 	return &c
 }
 
@@ -6718,7 +6718,7 @@ var (
 	listVerificationsResponseDataItemRequestedInformationItemFieldLabel                             = big.NewInt(1 << 7)
 	listVerificationsResponseDataItemRequestedInformationItemFieldOptional                          = big.NewInt(1 << 8)
 	listVerificationsResponseDataItemRequestedInformationItemFieldOptions                           = big.NewInt(1 << 9)
-	listVerificationsResponseDataItemRequestedInformationItemFieldQuote                             = big.NewInt(1 << 10)
+	listVerificationsResponseDataItemRequestedInformationItemFieldPrescreen                         = big.NewInt(1 << 10)
 	listVerificationsResponseDataItemRequestedInformationItemFieldRequirement                       = big.NewInt(1 << 11)
 	listVerificationsResponseDataItemRequestedInformationItemFieldResponseType                      = big.NewInt(1 << 12)
 	listVerificationsResponseDataItemRequestedInformationItemFieldSelectionMode                     = big.NewInt(1 << 13)
@@ -6750,8 +6750,8 @@ type ListVerificationsResponseDataItemRequestedInformationItem struct {
 	Optional *bool `json:"optional,omitempty" url:"optional,omitempty"`
 	// The values `value` may take on a `select` item. On an `id_document` item these are the ID types accepted, and the chosen one decides which `documents` slots to send. Absent when the item has no choice to make.
 	Options []string `json:"options,omitempty" url:"options,omitempty"`
-	// How likely review is to accept the answer sent for this item. Present only in the response to an Update Verification request with `quote` set to `true`.
-	Quote *ListVerificationsResponseDataItemRequestedInformationItemQuote `json:"quote,omitempty" url:"quote,omitempty"`
+	// How likely review is to accept the answer sent for this item. Present only in the response to an Update Verification request with `prescreen` set to `true`.
+	Prescreen *ListVerificationsResponseDataItemRequestedInformationItemPrescreen `json:"prescreen,omitempty" url:"prescreen,omitempty"`
 	// What is needed: a document name such as `bank_statement`, or a field key such as `ssn` or `identity_document`. Handle unrecognized values by `type`.
 	Requirement string `json:"requirement" url:"requirement"`
 	// Optional native input format for a text response.
@@ -6846,11 +6846,11 @@ func (l *ListVerificationsResponseDataItemRequestedInformationItem) GetOptions()
 	return l.Options
 }
 
-func (l *ListVerificationsResponseDataItemRequestedInformationItem) GetQuote() *ListVerificationsResponseDataItemRequestedInformationItemQuote {
+func (l *ListVerificationsResponseDataItemRequestedInformationItem) GetPrescreen() *ListVerificationsResponseDataItemRequestedInformationItemPrescreen {
 	if l == nil {
 		return nil
 	}
-	return l.Quote
+	return l.Prescreen
 }
 
 func (l *ListVerificationsResponseDataItemRequestedInformationItem) GetRequirement() string {
@@ -6995,11 +6995,11 @@ func (l *ListVerificationsResponseDataItemRequestedInformationItem) SetOptions(o
 	l.require(listVerificationsResponseDataItemRequestedInformationItemFieldOptions)
 }
 
-// SetQuote sets the Quote field and marks it as non-optional;
+// SetPrescreen sets the Prescreen field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (l *ListVerificationsResponseDataItemRequestedInformationItem) SetQuote(quote *ListVerificationsResponseDataItemRequestedInformationItemQuote) {
-	l.Quote = quote
-	l.require(listVerificationsResponseDataItemRequestedInformationItemFieldQuote)
+func (l *ListVerificationsResponseDataItemRequestedInformationItem) SetPrescreen(prescreen *ListVerificationsResponseDataItemRequestedInformationItemPrescreen) {
+	l.Prescreen = prescreen
+	l.require(listVerificationsResponseDataItemRequestedInformationItemFieldPrescreen)
 }
 
 // SetRequirement sets the Requirement field and marks it as non-optional;
@@ -7205,14 +7205,14 @@ func (l *ListVerificationsResponseDataItemRequestedInformationItemErrorsItem) St
 }
 
 var (
-	listVerificationsResponseDataItemRequestedInformationItemQuoteFieldApprovalLikelihood = big.NewInt(1 << 0)
-	listVerificationsResponseDataItemRequestedInformationItemQuoteFieldDescription        = big.NewInt(1 << 1)
+	listVerificationsResponseDataItemRequestedInformationItemPrescreenFieldApprovalLikelihood = big.NewInt(1 << 0)
+	listVerificationsResponseDataItemRequestedInformationItemPrescreenFieldDescription        = big.NewInt(1 << 1)
 )
 
-// How likely review is to accept the answer sent for this item. Present only in the response to an Update Verification request with `quote` set to `true`.
-type ListVerificationsResponseDataItemRequestedInformationItemQuote struct {
+// How likely review is to accept the answer sent for this item. Present only in the response to an Update Verification request with `prescreen` set to `true`.
+type ListVerificationsResponseDataItemRequestedInformationItemPrescreen struct {
 	// How likely review is to accept the answer. `low` means review will probably refuse it.
-	ApprovalLikelihood ListVerificationsResponseDataItemRequestedInformationItemQuoteApprovalLikelihood `json:"approval_likelihood" url:"approval_likelihood"`
+	ApprovalLikelihood ListVerificationsResponseDataItemRequestedInformationItemPrescreenApprovalLikelihood `json:"approval_likelihood" url:"approval_likelihood"`
 	// Why the answer got this likelihood, and what to change before you submit it.
 	Description string `json:"description" url:"description"`
 
@@ -7223,28 +7223,28 @@ type ListVerificationsResponseDataItemRequestedInformationItemQuote struct {
 	rawJSON         json.RawMessage
 }
 
-func (l *ListVerificationsResponseDataItemRequestedInformationItemQuote) GetApprovalLikelihood() ListVerificationsResponseDataItemRequestedInformationItemQuoteApprovalLikelihood {
+func (l *ListVerificationsResponseDataItemRequestedInformationItemPrescreen) GetApprovalLikelihood() ListVerificationsResponseDataItemRequestedInformationItemPrescreenApprovalLikelihood {
 	if l == nil {
 		return ""
 	}
 	return l.ApprovalLikelihood
 }
 
-func (l *ListVerificationsResponseDataItemRequestedInformationItemQuote) GetDescription() string {
+func (l *ListVerificationsResponseDataItemRequestedInformationItemPrescreen) GetDescription() string {
 	if l == nil {
 		return ""
 	}
 	return l.Description
 }
 
-func (l *ListVerificationsResponseDataItemRequestedInformationItemQuote) GetExtraProperties() map[string]interface{} {
+func (l *ListVerificationsResponseDataItemRequestedInformationItemPrescreen) GetExtraProperties() map[string]interface{} {
 	if l == nil {
 		return nil
 	}
 	return l.extraProperties
 }
 
-func (l *ListVerificationsResponseDataItemRequestedInformationItemQuote) require(field *big.Int) {
+func (l *ListVerificationsResponseDataItemRequestedInformationItemPrescreen) require(field *big.Int) {
 	next := new(big.Int)
 	if l.explicitFields != nil {
 		next.Set(l.explicitFields)
@@ -7255,25 +7255,25 @@ func (l *ListVerificationsResponseDataItemRequestedInformationItemQuote) require
 
 // SetApprovalLikelihood sets the ApprovalLikelihood field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (l *ListVerificationsResponseDataItemRequestedInformationItemQuote) SetApprovalLikelihood(approvalLikelihood ListVerificationsResponseDataItemRequestedInformationItemQuoteApprovalLikelihood) {
+func (l *ListVerificationsResponseDataItemRequestedInformationItemPrescreen) SetApprovalLikelihood(approvalLikelihood ListVerificationsResponseDataItemRequestedInformationItemPrescreenApprovalLikelihood) {
 	l.ApprovalLikelihood = approvalLikelihood
-	l.require(listVerificationsResponseDataItemRequestedInformationItemQuoteFieldApprovalLikelihood)
+	l.require(listVerificationsResponseDataItemRequestedInformationItemPrescreenFieldApprovalLikelihood)
 }
 
 // SetDescription sets the Description field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (l *ListVerificationsResponseDataItemRequestedInformationItemQuote) SetDescription(description string) {
+func (l *ListVerificationsResponseDataItemRequestedInformationItemPrescreen) SetDescription(description string) {
 	l.Description = description
-	l.require(listVerificationsResponseDataItemRequestedInformationItemQuoteFieldDescription)
+	l.require(listVerificationsResponseDataItemRequestedInformationItemPrescreenFieldDescription)
 }
 
-func (l *ListVerificationsResponseDataItemRequestedInformationItemQuote) UnmarshalJSON(data []byte) error {
-	type unmarshaler ListVerificationsResponseDataItemRequestedInformationItemQuote
+func (l *ListVerificationsResponseDataItemRequestedInformationItemPrescreen) UnmarshalJSON(data []byte) error {
+	type unmarshaler ListVerificationsResponseDataItemRequestedInformationItemPrescreen
 	var value unmarshaler
 	if err := json.Unmarshal(data, &value); err != nil {
 		return err
 	}
-	*l = ListVerificationsResponseDataItemRequestedInformationItemQuote(value)
+	*l = ListVerificationsResponseDataItemRequestedInformationItemPrescreen(value)
 	extraProperties, err := internal.ExtractExtraProperties(data, *l)
 	if err != nil {
 		return err
@@ -7283,8 +7283,8 @@ func (l *ListVerificationsResponseDataItemRequestedInformationItemQuote) Unmarsh
 	return nil
 }
 
-func (l *ListVerificationsResponseDataItemRequestedInformationItemQuote) MarshalJSON() ([]byte, error) {
-	type embed ListVerificationsResponseDataItemRequestedInformationItemQuote
+func (l *ListVerificationsResponseDataItemRequestedInformationItemPrescreen) MarshalJSON() ([]byte, error) {
+	type embed ListVerificationsResponseDataItemRequestedInformationItemPrescreen
 	var marshaler = struct {
 		embed
 	}{
@@ -7294,7 +7294,7 @@ func (l *ListVerificationsResponseDataItemRequestedInformationItemQuote) Marshal
 	return json.Marshal(explicitMarshaler)
 }
 
-func (l *ListVerificationsResponseDataItemRequestedInformationItemQuote) String() string {
+func (l *ListVerificationsResponseDataItemRequestedInformationItemPrescreen) String() string {
 	if l == nil {
 		return "<nil>"
 	}
@@ -7310,28 +7310,28 @@ func (l *ListVerificationsResponseDataItemRequestedInformationItemQuote) String(
 }
 
 // How likely review is to accept the answer. `low` means review will probably refuse it.
-type ListVerificationsResponseDataItemRequestedInformationItemQuoteApprovalLikelihood string
+type ListVerificationsResponseDataItemRequestedInformationItemPrescreenApprovalLikelihood string
 
 const (
-	ListVerificationsResponseDataItemRequestedInformationItemQuoteApprovalLikelihoodLow    ListVerificationsResponseDataItemRequestedInformationItemQuoteApprovalLikelihood = "low"
-	ListVerificationsResponseDataItemRequestedInformationItemQuoteApprovalLikelihoodMedium ListVerificationsResponseDataItemRequestedInformationItemQuoteApprovalLikelihood = "medium"
-	ListVerificationsResponseDataItemRequestedInformationItemQuoteApprovalLikelihoodHigh   ListVerificationsResponseDataItemRequestedInformationItemQuoteApprovalLikelihood = "high"
+	ListVerificationsResponseDataItemRequestedInformationItemPrescreenApprovalLikelihoodLow    ListVerificationsResponseDataItemRequestedInformationItemPrescreenApprovalLikelihood = "low"
+	ListVerificationsResponseDataItemRequestedInformationItemPrescreenApprovalLikelihoodMedium ListVerificationsResponseDataItemRequestedInformationItemPrescreenApprovalLikelihood = "medium"
+	ListVerificationsResponseDataItemRequestedInformationItemPrescreenApprovalLikelihoodHigh   ListVerificationsResponseDataItemRequestedInformationItemPrescreenApprovalLikelihood = "high"
 )
 
-func NewListVerificationsResponseDataItemRequestedInformationItemQuoteApprovalLikelihoodFromString(s string) (ListVerificationsResponseDataItemRequestedInformationItemQuoteApprovalLikelihood, error) {
+func NewListVerificationsResponseDataItemRequestedInformationItemPrescreenApprovalLikelihoodFromString(s string) (ListVerificationsResponseDataItemRequestedInformationItemPrescreenApprovalLikelihood, error) {
 	switch s {
 	case "low":
-		return ListVerificationsResponseDataItemRequestedInformationItemQuoteApprovalLikelihoodLow, nil
+		return ListVerificationsResponseDataItemRequestedInformationItemPrescreenApprovalLikelihoodLow, nil
 	case "medium":
-		return ListVerificationsResponseDataItemRequestedInformationItemQuoteApprovalLikelihoodMedium, nil
+		return ListVerificationsResponseDataItemRequestedInformationItemPrescreenApprovalLikelihoodMedium, nil
 	case "high":
-		return ListVerificationsResponseDataItemRequestedInformationItemQuoteApprovalLikelihoodHigh, nil
+		return ListVerificationsResponseDataItemRequestedInformationItemPrescreenApprovalLikelihoodHigh, nil
 	}
-	var t ListVerificationsResponseDataItemRequestedInformationItemQuoteApprovalLikelihood
+	var t ListVerificationsResponseDataItemRequestedInformationItemPrescreenApprovalLikelihood
 	return "", fmt.Errorf("%s is not a valid %T", s, t)
 }
 
-func (l ListVerificationsResponseDataItemRequestedInformationItemQuoteApprovalLikelihood) Ptr() *ListVerificationsResponseDataItemRequestedInformationItemQuoteApprovalLikelihood {
+func (l ListVerificationsResponseDataItemRequestedInformationItemPrescreenApprovalLikelihood) Ptr() *ListVerificationsResponseDataItemRequestedInformationItemPrescreenApprovalLikelihood {
 	return &l
 }
 
@@ -9919,7 +9919,7 @@ var (
 	retrieveVerificationsResponseRequestedInformationItemFieldLabel                             = big.NewInt(1 << 7)
 	retrieveVerificationsResponseRequestedInformationItemFieldOptional                          = big.NewInt(1 << 8)
 	retrieveVerificationsResponseRequestedInformationItemFieldOptions                           = big.NewInt(1 << 9)
-	retrieveVerificationsResponseRequestedInformationItemFieldQuote                             = big.NewInt(1 << 10)
+	retrieveVerificationsResponseRequestedInformationItemFieldPrescreen                         = big.NewInt(1 << 10)
 	retrieveVerificationsResponseRequestedInformationItemFieldRequirement                       = big.NewInt(1 << 11)
 	retrieveVerificationsResponseRequestedInformationItemFieldResponseType                      = big.NewInt(1 << 12)
 	retrieveVerificationsResponseRequestedInformationItemFieldSelectionMode                     = big.NewInt(1 << 13)
@@ -9951,8 +9951,8 @@ type RetrieveVerificationsResponseRequestedInformationItem struct {
 	Optional *bool `json:"optional,omitempty" url:"optional,omitempty"`
 	// The values `value` may take on a `select` item. On an `id_document` item these are the ID types accepted, and the chosen one decides which `documents` slots to send. Absent when the item has no choice to make.
 	Options []string `json:"options,omitempty" url:"options,omitempty"`
-	// How likely review is to accept the answer sent for this item. Present only in the response to an Update Verification request with `quote` set to `true`.
-	Quote *RetrieveVerificationsResponseRequestedInformationItemQuote `json:"quote,omitempty" url:"quote,omitempty"`
+	// How likely review is to accept the answer sent for this item. Present only in the response to an Update Verification request with `prescreen` set to `true`.
+	Prescreen *RetrieveVerificationsResponseRequestedInformationItemPrescreen `json:"prescreen,omitempty" url:"prescreen,omitempty"`
 	// What is needed: a document name such as `bank_statement`, or a field key such as `ssn` or `identity_document`. Handle unrecognized values by `type`.
 	Requirement string `json:"requirement" url:"requirement"`
 	// Optional native input format for a text response.
@@ -10047,11 +10047,11 @@ func (r *RetrieveVerificationsResponseRequestedInformationItem) GetOptions() []s
 	return r.Options
 }
 
-func (r *RetrieveVerificationsResponseRequestedInformationItem) GetQuote() *RetrieveVerificationsResponseRequestedInformationItemQuote {
+func (r *RetrieveVerificationsResponseRequestedInformationItem) GetPrescreen() *RetrieveVerificationsResponseRequestedInformationItemPrescreen {
 	if r == nil {
 		return nil
 	}
-	return r.Quote
+	return r.Prescreen
 }
 
 func (r *RetrieveVerificationsResponseRequestedInformationItem) GetRequirement() string {
@@ -10196,11 +10196,11 @@ func (r *RetrieveVerificationsResponseRequestedInformationItem) SetOptions(optio
 	r.require(retrieveVerificationsResponseRequestedInformationItemFieldOptions)
 }
 
-// SetQuote sets the Quote field and marks it as non-optional;
+// SetPrescreen sets the Prescreen field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (r *RetrieveVerificationsResponseRequestedInformationItem) SetQuote(quote *RetrieveVerificationsResponseRequestedInformationItemQuote) {
-	r.Quote = quote
-	r.require(retrieveVerificationsResponseRequestedInformationItemFieldQuote)
+func (r *RetrieveVerificationsResponseRequestedInformationItem) SetPrescreen(prescreen *RetrieveVerificationsResponseRequestedInformationItemPrescreen) {
+	r.Prescreen = prescreen
+	r.require(retrieveVerificationsResponseRequestedInformationItemFieldPrescreen)
 }
 
 // SetRequirement sets the Requirement field and marks it as non-optional;
@@ -10406,14 +10406,14 @@ func (r *RetrieveVerificationsResponseRequestedInformationItemErrorsItem) String
 }
 
 var (
-	retrieveVerificationsResponseRequestedInformationItemQuoteFieldApprovalLikelihood = big.NewInt(1 << 0)
-	retrieveVerificationsResponseRequestedInformationItemQuoteFieldDescription        = big.NewInt(1 << 1)
+	retrieveVerificationsResponseRequestedInformationItemPrescreenFieldApprovalLikelihood = big.NewInt(1 << 0)
+	retrieveVerificationsResponseRequestedInformationItemPrescreenFieldDescription        = big.NewInt(1 << 1)
 )
 
-// How likely review is to accept the answer sent for this item. Present only in the response to an Update Verification request with `quote` set to `true`.
-type RetrieveVerificationsResponseRequestedInformationItemQuote struct {
+// How likely review is to accept the answer sent for this item. Present only in the response to an Update Verification request with `prescreen` set to `true`.
+type RetrieveVerificationsResponseRequestedInformationItemPrescreen struct {
 	// How likely review is to accept the answer. `low` means review will probably refuse it.
-	ApprovalLikelihood RetrieveVerificationsResponseRequestedInformationItemQuoteApprovalLikelihood `json:"approval_likelihood" url:"approval_likelihood"`
+	ApprovalLikelihood RetrieveVerificationsResponseRequestedInformationItemPrescreenApprovalLikelihood `json:"approval_likelihood" url:"approval_likelihood"`
 	// Why the answer got this likelihood, and what to change before you submit it.
 	Description string `json:"description" url:"description"`
 
@@ -10424,28 +10424,28 @@ type RetrieveVerificationsResponseRequestedInformationItemQuote struct {
 	rawJSON         json.RawMessage
 }
 
-func (r *RetrieveVerificationsResponseRequestedInformationItemQuote) GetApprovalLikelihood() RetrieveVerificationsResponseRequestedInformationItemQuoteApprovalLikelihood {
+func (r *RetrieveVerificationsResponseRequestedInformationItemPrescreen) GetApprovalLikelihood() RetrieveVerificationsResponseRequestedInformationItemPrescreenApprovalLikelihood {
 	if r == nil {
 		return ""
 	}
 	return r.ApprovalLikelihood
 }
 
-func (r *RetrieveVerificationsResponseRequestedInformationItemQuote) GetDescription() string {
+func (r *RetrieveVerificationsResponseRequestedInformationItemPrescreen) GetDescription() string {
 	if r == nil {
 		return ""
 	}
 	return r.Description
 }
 
-func (r *RetrieveVerificationsResponseRequestedInformationItemQuote) GetExtraProperties() map[string]interface{} {
+func (r *RetrieveVerificationsResponseRequestedInformationItemPrescreen) GetExtraProperties() map[string]interface{} {
 	if r == nil {
 		return nil
 	}
 	return r.extraProperties
 }
 
-func (r *RetrieveVerificationsResponseRequestedInformationItemQuote) require(field *big.Int) {
+func (r *RetrieveVerificationsResponseRequestedInformationItemPrescreen) require(field *big.Int) {
 	next := new(big.Int)
 	if r.explicitFields != nil {
 		next.Set(r.explicitFields)
@@ -10456,25 +10456,25 @@ func (r *RetrieveVerificationsResponseRequestedInformationItemQuote) require(fie
 
 // SetApprovalLikelihood sets the ApprovalLikelihood field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (r *RetrieveVerificationsResponseRequestedInformationItemQuote) SetApprovalLikelihood(approvalLikelihood RetrieveVerificationsResponseRequestedInformationItemQuoteApprovalLikelihood) {
+func (r *RetrieveVerificationsResponseRequestedInformationItemPrescreen) SetApprovalLikelihood(approvalLikelihood RetrieveVerificationsResponseRequestedInformationItemPrescreenApprovalLikelihood) {
 	r.ApprovalLikelihood = approvalLikelihood
-	r.require(retrieveVerificationsResponseRequestedInformationItemQuoteFieldApprovalLikelihood)
+	r.require(retrieveVerificationsResponseRequestedInformationItemPrescreenFieldApprovalLikelihood)
 }
 
 // SetDescription sets the Description field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (r *RetrieveVerificationsResponseRequestedInformationItemQuote) SetDescription(description string) {
+func (r *RetrieveVerificationsResponseRequestedInformationItemPrescreen) SetDescription(description string) {
 	r.Description = description
-	r.require(retrieveVerificationsResponseRequestedInformationItemQuoteFieldDescription)
+	r.require(retrieveVerificationsResponseRequestedInformationItemPrescreenFieldDescription)
 }
 
-func (r *RetrieveVerificationsResponseRequestedInformationItemQuote) UnmarshalJSON(data []byte) error {
-	type unmarshaler RetrieveVerificationsResponseRequestedInformationItemQuote
+func (r *RetrieveVerificationsResponseRequestedInformationItemPrescreen) UnmarshalJSON(data []byte) error {
+	type unmarshaler RetrieveVerificationsResponseRequestedInformationItemPrescreen
 	var value unmarshaler
 	if err := json.Unmarshal(data, &value); err != nil {
 		return err
 	}
-	*r = RetrieveVerificationsResponseRequestedInformationItemQuote(value)
+	*r = RetrieveVerificationsResponseRequestedInformationItemPrescreen(value)
 	extraProperties, err := internal.ExtractExtraProperties(data, *r)
 	if err != nil {
 		return err
@@ -10484,8 +10484,8 @@ func (r *RetrieveVerificationsResponseRequestedInformationItemQuote) UnmarshalJS
 	return nil
 }
 
-func (r *RetrieveVerificationsResponseRequestedInformationItemQuote) MarshalJSON() ([]byte, error) {
-	type embed RetrieveVerificationsResponseRequestedInformationItemQuote
+func (r *RetrieveVerificationsResponseRequestedInformationItemPrescreen) MarshalJSON() ([]byte, error) {
+	type embed RetrieveVerificationsResponseRequestedInformationItemPrescreen
 	var marshaler = struct {
 		embed
 	}{
@@ -10495,7 +10495,7 @@ func (r *RetrieveVerificationsResponseRequestedInformationItemQuote) MarshalJSON
 	return json.Marshal(explicitMarshaler)
 }
 
-func (r *RetrieveVerificationsResponseRequestedInformationItemQuote) String() string {
+func (r *RetrieveVerificationsResponseRequestedInformationItemPrescreen) String() string {
 	if r == nil {
 		return "<nil>"
 	}
@@ -10511,28 +10511,28 @@ func (r *RetrieveVerificationsResponseRequestedInformationItemQuote) String() st
 }
 
 // How likely review is to accept the answer. `low` means review will probably refuse it.
-type RetrieveVerificationsResponseRequestedInformationItemQuoteApprovalLikelihood string
+type RetrieveVerificationsResponseRequestedInformationItemPrescreenApprovalLikelihood string
 
 const (
-	RetrieveVerificationsResponseRequestedInformationItemQuoteApprovalLikelihoodLow    RetrieveVerificationsResponseRequestedInformationItemQuoteApprovalLikelihood = "low"
-	RetrieveVerificationsResponseRequestedInformationItemQuoteApprovalLikelihoodMedium RetrieveVerificationsResponseRequestedInformationItemQuoteApprovalLikelihood = "medium"
-	RetrieveVerificationsResponseRequestedInformationItemQuoteApprovalLikelihoodHigh   RetrieveVerificationsResponseRequestedInformationItemQuoteApprovalLikelihood = "high"
+	RetrieveVerificationsResponseRequestedInformationItemPrescreenApprovalLikelihoodLow    RetrieveVerificationsResponseRequestedInformationItemPrescreenApprovalLikelihood = "low"
+	RetrieveVerificationsResponseRequestedInformationItemPrescreenApprovalLikelihoodMedium RetrieveVerificationsResponseRequestedInformationItemPrescreenApprovalLikelihood = "medium"
+	RetrieveVerificationsResponseRequestedInformationItemPrescreenApprovalLikelihoodHigh   RetrieveVerificationsResponseRequestedInformationItemPrescreenApprovalLikelihood = "high"
 )
 
-func NewRetrieveVerificationsResponseRequestedInformationItemQuoteApprovalLikelihoodFromString(s string) (RetrieveVerificationsResponseRequestedInformationItemQuoteApprovalLikelihood, error) {
+func NewRetrieveVerificationsResponseRequestedInformationItemPrescreenApprovalLikelihoodFromString(s string) (RetrieveVerificationsResponseRequestedInformationItemPrescreenApprovalLikelihood, error) {
 	switch s {
 	case "low":
-		return RetrieveVerificationsResponseRequestedInformationItemQuoteApprovalLikelihoodLow, nil
+		return RetrieveVerificationsResponseRequestedInformationItemPrescreenApprovalLikelihoodLow, nil
 	case "medium":
-		return RetrieveVerificationsResponseRequestedInformationItemQuoteApprovalLikelihoodMedium, nil
+		return RetrieveVerificationsResponseRequestedInformationItemPrescreenApprovalLikelihoodMedium, nil
 	case "high":
-		return RetrieveVerificationsResponseRequestedInformationItemQuoteApprovalLikelihoodHigh, nil
+		return RetrieveVerificationsResponseRequestedInformationItemPrescreenApprovalLikelihoodHigh, nil
 	}
-	var t RetrieveVerificationsResponseRequestedInformationItemQuoteApprovalLikelihood
+	var t RetrieveVerificationsResponseRequestedInformationItemPrescreenApprovalLikelihood
 	return "", fmt.Errorf("%s is not a valid %T", s, t)
 }
 
-func (r RetrieveVerificationsResponseRequestedInformationItemQuoteApprovalLikelihood) Ptr() *RetrieveVerificationsResponseRequestedInformationItemQuoteApprovalLikelihood {
+func (r RetrieveVerificationsResponseRequestedInformationItemPrescreenApprovalLikelihood) Ptr() *RetrieveVerificationsResponseRequestedInformationItemPrescreenApprovalLikelihood {
 	return &r
 }
 
@@ -10966,7 +10966,7 @@ func (u *UpdateVerificationsRequestBody) GetUpdateVerificationsRequestBodyBusine
 }
 
 func (u *UpdateVerificationsRequestBody) UnmarshalJSON(data []byte) error {
-	if internal.MatchesObjectKeys(data, []string{"business_name", "business_structure", "business_tax_identification_number", "country", "date_of_birth", "first_name", "last_name", "personal_address", "phone", "quote", "requested_information", "tax_identification_number"}, []string{}) {
+	if internal.MatchesObjectKeys(data, []string{"business_name", "business_structure", "business_tax_identification_number", "country", "date_of_birth", "first_name", "last_name", "personal_address", "phone", "prescreen", "requested_information", "tax_identification_number"}, []string{}) {
 		valueUpdateVerificationsRequestBodyPersonalAddress := new(UpdateVerificationsRequestBodyPersonalAddress)
 		if err := json.Unmarshal(data, &valueUpdateVerificationsRequestBodyPersonalAddress); err == nil {
 			u.typ = "UpdateVerificationsRequestBodyPersonalAddress"
@@ -10974,7 +10974,7 @@ func (u *UpdateVerificationsRequestBody) UnmarshalJSON(data []byte) error {
 			return nil
 		}
 	}
-	if internal.MatchesObjectKeys(data, []string{"business_address", "business_name", "business_structure", "business_tax_identification_number", "country", "date_of_birth", "documents", "first_name", "incorporation_date", "last_name", "owners", "phone", "place_of_incorporation", "quote", "registration_number", "requested_information", "tax_identification_number"}, []string{}) {
+	if internal.MatchesObjectKeys(data, []string{"business_address", "business_name", "business_structure", "business_tax_identification_number", "country", "date_of_birth", "documents", "first_name", "incorporation_date", "last_name", "owners", "phone", "place_of_incorporation", "prescreen", "registration_number", "requested_information", "tax_identification_number"}, []string{}) {
 		valueUpdateVerificationsRequestBodyBusinessAddress := new(UpdateVerificationsRequestBodyBusinessAddress)
 		if err := json.Unmarshal(data, &valueUpdateVerificationsRequestBodyBusinessAddress); err == nil {
 			u.typ = "UpdateVerificationsRequestBodyBusinessAddress"
@@ -11036,7 +11036,7 @@ var (
 	updateVerificationsRequestBodyBusinessAddressFieldOwners                          = big.NewInt(1 << 10)
 	updateVerificationsRequestBodyBusinessAddressFieldPhone                           = big.NewInt(1 << 11)
 	updateVerificationsRequestBodyBusinessAddressFieldPlaceOfIncorporation            = big.NewInt(1 << 12)
-	updateVerificationsRequestBodyBusinessAddressFieldQuote                           = big.NewInt(1 << 13)
+	updateVerificationsRequestBodyBusinessAddressFieldPrescreen                       = big.NewInt(1 << 13)
 	updateVerificationsRequestBodyBusinessAddressFieldRegistrationNumber              = big.NewInt(1 << 14)
 	updateVerificationsRequestBodyBusinessAddressFieldRequestedInformation            = big.NewInt(1 << 15)
 	updateVerificationsRequestBodyBusinessAddressFieldTaxIdentificationNumber         = big.NewInt(1 << 16)
@@ -11070,8 +11070,8 @@ type UpdateVerificationsRequestBodyBusinessAddress struct {
 	Phone *string `json:"phone,omitempty" url:"phone,omitempty"`
 	// State or region where the business is incorporated. Sent to the verification provider and returned in the response; `requested_information` asks for it while it is still missing.
 	PlaceOfIncorporation *string `json:"place_of_incorporation,omitempty" url:"place_of_incorporation,omitempty"`
-	// When `true`, checks the `requested_information` answers and does not submit them. Each answered item in the response gets a `quote`. Other fields in the request are ignored.
-	Quote *bool `json:"quote,omitempty" url:"quote,omitempty"`
+	// When `true`, checks the `requested_information` answers and does not submit them. Each answered item in the response gets a `prescreen`. Other fields in the request are ignored.
+	Prescreen *bool `json:"prescreen,omitempty" url:"prescreen,omitempty"`
 	// Number the business was registered under in its place of incorporation, such as a state file number in the US or a Company Number in the UK. Sent to the verification provider and returned in the response; `requested_information` asks for it while it is still missing.
 	RegistrationNumber *string `json:"registration_number,omitempty" url:"registration_number,omitempty"`
 	// Answers to items in `requested_information`. Each entry pairs the item `id` with one answer payload matching its `type`.
@@ -11177,11 +11177,11 @@ func (u *UpdateVerificationsRequestBodyBusinessAddress) GetPlaceOfIncorporation(
 	return u.PlaceOfIncorporation
 }
 
-func (u *UpdateVerificationsRequestBodyBusinessAddress) GetQuote() *bool {
+func (u *UpdateVerificationsRequestBodyBusinessAddress) GetPrescreen() *bool {
 	if u == nil {
 		return nil
 	}
-	return u.Quote
+	return u.Prescreen
 }
 
 func (u *UpdateVerificationsRequestBodyBusinessAddress) GetRegistrationNumber() *string {
@@ -11312,11 +11312,11 @@ func (u *UpdateVerificationsRequestBodyBusinessAddress) SetPlaceOfIncorporation(
 	u.require(updateVerificationsRequestBodyBusinessAddressFieldPlaceOfIncorporation)
 }
 
-// SetQuote sets the Quote field and marks it as non-optional;
+// SetPrescreen sets the Prescreen field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (u *UpdateVerificationsRequestBodyBusinessAddress) SetQuote(quote *bool) {
-	u.Quote = quote
-	u.require(updateVerificationsRequestBodyBusinessAddressFieldQuote)
+func (u *UpdateVerificationsRequestBodyBusinessAddress) SetPrescreen(prescreen *bool) {
+	u.Prescreen = prescreen
+	u.require(updateVerificationsRequestBodyBusinessAddressFieldPrescreen)
 }
 
 // SetRegistrationNumber sets the RegistrationNumber field and marks it as non-optional;
@@ -13106,7 +13106,7 @@ var (
 	updateVerificationsRequestBodyPersonalAddressFieldLastName                        = big.NewInt(1 << 6)
 	updateVerificationsRequestBodyPersonalAddressFieldPersonalAddress                 = big.NewInt(1 << 7)
 	updateVerificationsRequestBodyPersonalAddressFieldPhone                           = big.NewInt(1 << 8)
-	updateVerificationsRequestBodyPersonalAddressFieldQuote                           = big.NewInt(1 << 9)
+	updateVerificationsRequestBodyPersonalAddressFieldPrescreen                       = big.NewInt(1 << 9)
 	updateVerificationsRequestBodyPersonalAddressFieldRequestedInformation            = big.NewInt(1 << 10)
 	updateVerificationsRequestBodyPersonalAddressFieldTaxIdentificationNumber         = big.NewInt(1 << 11)
 )
@@ -13129,8 +13129,8 @@ type UpdateVerificationsRequestBodyPersonalAddress struct {
 	PersonalAddress *UpdateVerificationsRequestBodyPersonalAddressPersonalAddress `json:"personal_address,omitempty" url:"personal_address,omitempty"`
 	// Phone number of the person, with country code.
 	Phone *string `json:"phone,omitempty" url:"phone,omitempty"`
-	// When `true`, checks the `requested_information` answers and does not submit them. Each answered item in the response gets a `quote`. Other fields in the request are ignored.
-	Quote *bool `json:"quote,omitempty" url:"quote,omitempty"`
+	// When `true`, checks the `requested_information` answers and does not submit them. Each answered item in the response gets a `prescreen`. Other fields in the request are ignored.
+	Prescreen *bool `json:"prescreen,omitempty" url:"prescreen,omitempty"`
 	// Answers to items in `requested_information`. Each entry pairs the item `id` with one answer payload matching its `type`.
 	RequestedInformation []*UpdateVerificationsRequestBodyPersonalAddressRequestedInformationItem `json:"requested_information,omitempty" url:"requested_information,omitempty"`
 	// The government-issued ID number of the person being verified — the individual for a KYC verification, or the business representative for a KYB verification — as appropriate for their country. Examples are a Social Security Number (SSN) in the US, or a Social Insurance Number in Canada.
@@ -13206,11 +13206,11 @@ func (u *UpdateVerificationsRequestBodyPersonalAddress) GetPhone() *string {
 	return u.Phone
 }
 
-func (u *UpdateVerificationsRequestBodyPersonalAddress) GetQuote() *bool {
+func (u *UpdateVerificationsRequestBodyPersonalAddress) GetPrescreen() *bool {
 	if u == nil {
 		return nil
 	}
-	return u.Quote
+	return u.Prescreen
 }
 
 func (u *UpdateVerificationsRequestBodyPersonalAddress) GetRequestedInformation() []*UpdateVerificationsRequestBodyPersonalAddressRequestedInformationItem {
@@ -13306,11 +13306,11 @@ func (u *UpdateVerificationsRequestBodyPersonalAddress) SetPhone(phone *string) 
 	u.require(updateVerificationsRequestBodyPersonalAddressFieldPhone)
 }
 
-// SetQuote sets the Quote field and marks it as non-optional;
+// SetPrescreen sets the Prescreen field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (u *UpdateVerificationsRequestBodyPersonalAddress) SetQuote(quote *bool) {
-	u.Quote = quote
-	u.require(updateVerificationsRequestBodyPersonalAddressFieldQuote)
+func (u *UpdateVerificationsRequestBodyPersonalAddress) SetPrescreen(prescreen *bool) {
+	u.Prescreen = prescreen
+	u.require(updateVerificationsRequestBodyPersonalAddressFieldPrescreen)
 }
 
 // SetRequestedInformation sets the RequestedInformation field and marks it as non-optional;
@@ -15595,7 +15595,7 @@ var (
 	updateVerificationsResponseRequestedInformationItemFieldLabel                             = big.NewInt(1 << 7)
 	updateVerificationsResponseRequestedInformationItemFieldOptional                          = big.NewInt(1 << 8)
 	updateVerificationsResponseRequestedInformationItemFieldOptions                           = big.NewInt(1 << 9)
-	updateVerificationsResponseRequestedInformationItemFieldQuote                             = big.NewInt(1 << 10)
+	updateVerificationsResponseRequestedInformationItemFieldPrescreen                         = big.NewInt(1 << 10)
 	updateVerificationsResponseRequestedInformationItemFieldRequirement                       = big.NewInt(1 << 11)
 	updateVerificationsResponseRequestedInformationItemFieldResponseType                      = big.NewInt(1 << 12)
 	updateVerificationsResponseRequestedInformationItemFieldSelectionMode                     = big.NewInt(1 << 13)
@@ -15627,8 +15627,8 @@ type UpdateVerificationsResponseRequestedInformationItem struct {
 	Optional *bool `json:"optional,omitempty" url:"optional,omitempty"`
 	// The values `value` may take on a `select` item. On an `id_document` item these are the ID types accepted, and the chosen one decides which `documents` slots to send. Absent when the item has no choice to make.
 	Options []string `json:"options,omitempty" url:"options,omitempty"`
-	// How likely review is to accept the answer sent for this item. Present only in the response to an Update Verification request with `quote` set to `true`.
-	Quote *UpdateVerificationsResponseRequestedInformationItemQuote `json:"quote,omitempty" url:"quote,omitempty"`
+	// How likely review is to accept the answer sent for this item. Present only in the response to an Update Verification request with `prescreen` set to `true`.
+	Prescreen *UpdateVerificationsResponseRequestedInformationItemPrescreen `json:"prescreen,omitempty" url:"prescreen,omitempty"`
 	// What is needed: a document name such as `bank_statement`, or a field key such as `ssn` or `identity_document`. Handle unrecognized values by `type`.
 	Requirement string `json:"requirement" url:"requirement"`
 	// Optional native input format for a text response.
@@ -15723,11 +15723,11 @@ func (u *UpdateVerificationsResponseRequestedInformationItem) GetOptions() []str
 	return u.Options
 }
 
-func (u *UpdateVerificationsResponseRequestedInformationItem) GetQuote() *UpdateVerificationsResponseRequestedInformationItemQuote {
+func (u *UpdateVerificationsResponseRequestedInformationItem) GetPrescreen() *UpdateVerificationsResponseRequestedInformationItemPrescreen {
 	if u == nil {
 		return nil
 	}
-	return u.Quote
+	return u.Prescreen
 }
 
 func (u *UpdateVerificationsResponseRequestedInformationItem) GetRequirement() string {
@@ -15872,11 +15872,11 @@ func (u *UpdateVerificationsResponseRequestedInformationItem) SetOptions(options
 	u.require(updateVerificationsResponseRequestedInformationItemFieldOptions)
 }
 
-// SetQuote sets the Quote field and marks it as non-optional;
+// SetPrescreen sets the Prescreen field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (u *UpdateVerificationsResponseRequestedInformationItem) SetQuote(quote *UpdateVerificationsResponseRequestedInformationItemQuote) {
-	u.Quote = quote
-	u.require(updateVerificationsResponseRequestedInformationItemFieldQuote)
+func (u *UpdateVerificationsResponseRequestedInformationItem) SetPrescreen(prescreen *UpdateVerificationsResponseRequestedInformationItemPrescreen) {
+	u.Prescreen = prescreen
+	u.require(updateVerificationsResponseRequestedInformationItemFieldPrescreen)
 }
 
 // SetRequirement sets the Requirement field and marks it as non-optional;
@@ -16082,14 +16082,14 @@ func (u *UpdateVerificationsResponseRequestedInformationItemErrorsItem) String()
 }
 
 var (
-	updateVerificationsResponseRequestedInformationItemQuoteFieldApprovalLikelihood = big.NewInt(1 << 0)
-	updateVerificationsResponseRequestedInformationItemQuoteFieldDescription        = big.NewInt(1 << 1)
+	updateVerificationsResponseRequestedInformationItemPrescreenFieldApprovalLikelihood = big.NewInt(1 << 0)
+	updateVerificationsResponseRequestedInformationItemPrescreenFieldDescription        = big.NewInt(1 << 1)
 )
 
-// How likely review is to accept the answer sent for this item. Present only in the response to an Update Verification request with `quote` set to `true`.
-type UpdateVerificationsResponseRequestedInformationItemQuote struct {
+// How likely review is to accept the answer sent for this item. Present only in the response to an Update Verification request with `prescreen` set to `true`.
+type UpdateVerificationsResponseRequestedInformationItemPrescreen struct {
 	// How likely review is to accept the answer. `low` means review will probably refuse it.
-	ApprovalLikelihood UpdateVerificationsResponseRequestedInformationItemQuoteApprovalLikelihood `json:"approval_likelihood" url:"approval_likelihood"`
+	ApprovalLikelihood UpdateVerificationsResponseRequestedInformationItemPrescreenApprovalLikelihood `json:"approval_likelihood" url:"approval_likelihood"`
 	// Why the answer got this likelihood, and what to change before you submit it.
 	Description string `json:"description" url:"description"`
 
@@ -16100,28 +16100,28 @@ type UpdateVerificationsResponseRequestedInformationItemQuote struct {
 	rawJSON         json.RawMessage
 }
 
-func (u *UpdateVerificationsResponseRequestedInformationItemQuote) GetApprovalLikelihood() UpdateVerificationsResponseRequestedInformationItemQuoteApprovalLikelihood {
+func (u *UpdateVerificationsResponseRequestedInformationItemPrescreen) GetApprovalLikelihood() UpdateVerificationsResponseRequestedInformationItemPrescreenApprovalLikelihood {
 	if u == nil {
 		return ""
 	}
 	return u.ApprovalLikelihood
 }
 
-func (u *UpdateVerificationsResponseRequestedInformationItemQuote) GetDescription() string {
+func (u *UpdateVerificationsResponseRequestedInformationItemPrescreen) GetDescription() string {
 	if u == nil {
 		return ""
 	}
 	return u.Description
 }
 
-func (u *UpdateVerificationsResponseRequestedInformationItemQuote) GetExtraProperties() map[string]interface{} {
+func (u *UpdateVerificationsResponseRequestedInformationItemPrescreen) GetExtraProperties() map[string]interface{} {
 	if u == nil {
 		return nil
 	}
 	return u.extraProperties
 }
 
-func (u *UpdateVerificationsResponseRequestedInformationItemQuote) require(field *big.Int) {
+func (u *UpdateVerificationsResponseRequestedInformationItemPrescreen) require(field *big.Int) {
 	next := new(big.Int)
 	if u.explicitFields != nil {
 		next.Set(u.explicitFields)
@@ -16132,25 +16132,25 @@ func (u *UpdateVerificationsResponseRequestedInformationItemQuote) require(field
 
 // SetApprovalLikelihood sets the ApprovalLikelihood field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (u *UpdateVerificationsResponseRequestedInformationItemQuote) SetApprovalLikelihood(approvalLikelihood UpdateVerificationsResponseRequestedInformationItemQuoteApprovalLikelihood) {
+func (u *UpdateVerificationsResponseRequestedInformationItemPrescreen) SetApprovalLikelihood(approvalLikelihood UpdateVerificationsResponseRequestedInformationItemPrescreenApprovalLikelihood) {
 	u.ApprovalLikelihood = approvalLikelihood
-	u.require(updateVerificationsResponseRequestedInformationItemQuoteFieldApprovalLikelihood)
+	u.require(updateVerificationsResponseRequestedInformationItemPrescreenFieldApprovalLikelihood)
 }
 
 // SetDescription sets the Description field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (u *UpdateVerificationsResponseRequestedInformationItemQuote) SetDescription(description string) {
+func (u *UpdateVerificationsResponseRequestedInformationItemPrescreen) SetDescription(description string) {
 	u.Description = description
-	u.require(updateVerificationsResponseRequestedInformationItemQuoteFieldDescription)
+	u.require(updateVerificationsResponseRequestedInformationItemPrescreenFieldDescription)
 }
 
-func (u *UpdateVerificationsResponseRequestedInformationItemQuote) UnmarshalJSON(data []byte) error {
-	type unmarshaler UpdateVerificationsResponseRequestedInformationItemQuote
+func (u *UpdateVerificationsResponseRequestedInformationItemPrescreen) UnmarshalJSON(data []byte) error {
+	type unmarshaler UpdateVerificationsResponseRequestedInformationItemPrescreen
 	var value unmarshaler
 	if err := json.Unmarshal(data, &value); err != nil {
 		return err
 	}
-	*u = UpdateVerificationsResponseRequestedInformationItemQuote(value)
+	*u = UpdateVerificationsResponseRequestedInformationItemPrescreen(value)
 	extraProperties, err := internal.ExtractExtraProperties(data, *u)
 	if err != nil {
 		return err
@@ -16160,8 +16160,8 @@ func (u *UpdateVerificationsResponseRequestedInformationItemQuote) UnmarshalJSON
 	return nil
 }
 
-func (u *UpdateVerificationsResponseRequestedInformationItemQuote) MarshalJSON() ([]byte, error) {
-	type embed UpdateVerificationsResponseRequestedInformationItemQuote
+func (u *UpdateVerificationsResponseRequestedInformationItemPrescreen) MarshalJSON() ([]byte, error) {
+	type embed UpdateVerificationsResponseRequestedInformationItemPrescreen
 	var marshaler = struct {
 		embed
 	}{
@@ -16171,7 +16171,7 @@ func (u *UpdateVerificationsResponseRequestedInformationItemQuote) MarshalJSON()
 	return json.Marshal(explicitMarshaler)
 }
 
-func (u *UpdateVerificationsResponseRequestedInformationItemQuote) String() string {
+func (u *UpdateVerificationsResponseRequestedInformationItemPrescreen) String() string {
 	if u == nil {
 		return "<nil>"
 	}
@@ -16187,28 +16187,28 @@ func (u *UpdateVerificationsResponseRequestedInformationItemQuote) String() stri
 }
 
 // How likely review is to accept the answer. `low` means review will probably refuse it.
-type UpdateVerificationsResponseRequestedInformationItemQuoteApprovalLikelihood string
+type UpdateVerificationsResponseRequestedInformationItemPrescreenApprovalLikelihood string
 
 const (
-	UpdateVerificationsResponseRequestedInformationItemQuoteApprovalLikelihoodLow    UpdateVerificationsResponseRequestedInformationItemQuoteApprovalLikelihood = "low"
-	UpdateVerificationsResponseRequestedInformationItemQuoteApprovalLikelihoodMedium UpdateVerificationsResponseRequestedInformationItemQuoteApprovalLikelihood = "medium"
-	UpdateVerificationsResponseRequestedInformationItemQuoteApprovalLikelihoodHigh   UpdateVerificationsResponseRequestedInformationItemQuoteApprovalLikelihood = "high"
+	UpdateVerificationsResponseRequestedInformationItemPrescreenApprovalLikelihoodLow    UpdateVerificationsResponseRequestedInformationItemPrescreenApprovalLikelihood = "low"
+	UpdateVerificationsResponseRequestedInformationItemPrescreenApprovalLikelihoodMedium UpdateVerificationsResponseRequestedInformationItemPrescreenApprovalLikelihood = "medium"
+	UpdateVerificationsResponseRequestedInformationItemPrescreenApprovalLikelihoodHigh   UpdateVerificationsResponseRequestedInformationItemPrescreenApprovalLikelihood = "high"
 )
 
-func NewUpdateVerificationsResponseRequestedInformationItemQuoteApprovalLikelihoodFromString(s string) (UpdateVerificationsResponseRequestedInformationItemQuoteApprovalLikelihood, error) {
+func NewUpdateVerificationsResponseRequestedInformationItemPrescreenApprovalLikelihoodFromString(s string) (UpdateVerificationsResponseRequestedInformationItemPrescreenApprovalLikelihood, error) {
 	switch s {
 	case "low":
-		return UpdateVerificationsResponseRequestedInformationItemQuoteApprovalLikelihoodLow, nil
+		return UpdateVerificationsResponseRequestedInformationItemPrescreenApprovalLikelihoodLow, nil
 	case "medium":
-		return UpdateVerificationsResponseRequestedInformationItemQuoteApprovalLikelihoodMedium, nil
+		return UpdateVerificationsResponseRequestedInformationItemPrescreenApprovalLikelihoodMedium, nil
 	case "high":
-		return UpdateVerificationsResponseRequestedInformationItemQuoteApprovalLikelihoodHigh, nil
+		return UpdateVerificationsResponseRequestedInformationItemPrescreenApprovalLikelihoodHigh, nil
 	}
-	var t UpdateVerificationsResponseRequestedInformationItemQuoteApprovalLikelihood
+	var t UpdateVerificationsResponseRequestedInformationItemPrescreenApprovalLikelihood
 	return "", fmt.Errorf("%s is not a valid %T", s, t)
 }
 
-func (u UpdateVerificationsResponseRequestedInformationItemQuoteApprovalLikelihood) Ptr() *UpdateVerificationsResponseRequestedInformationItemQuoteApprovalLikelihood {
+func (u UpdateVerificationsResponseRequestedInformationItemPrescreenApprovalLikelihood) Ptr() *UpdateVerificationsResponseRequestedInformationItemPrescreenApprovalLikelihood {
 	return &u
 }
 

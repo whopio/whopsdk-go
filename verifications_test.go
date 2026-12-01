@@ -9983,11 +9983,11 @@ func TestSettersCreateVerificationsResponseRequestedInformationItem(t *testing.T
 		assert.NotNil(t, obj.explicitFields)
 	})
 
-	t.Run("SetQuote", func(t *testing.T) {
+	t.Run("SetPrescreen", func(t *testing.T) {
 		obj := &CreateVerificationsResponseRequestedInformationItem{}
-		var fernTestValueQuote *CreateVerificationsResponseRequestedInformationItemQuote
-		obj.SetQuote(fernTestValueQuote)
-		assert.Equal(t, fernTestValueQuote, obj.Quote)
+		var fernTestValuePrescreen *CreateVerificationsResponseRequestedInformationItemPrescreen
+		obj.SetPrescreen(fernTestValuePrescreen)
+		assert.Equal(t, fernTestValuePrescreen, obj.Prescreen)
 		assert.NotNil(t, obj.explicitFields)
 	})
 
@@ -10368,28 +10368,28 @@ func TestGettersCreateVerificationsResponseRequestedInformationItem(t *testing.T
 		_ = obj.GetOptions() // Should return zero value
 	})
 
-	t.Run("GetQuote", func(t *testing.T) {
+	t.Run("GetPrescreen", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
 		obj := &CreateVerificationsResponseRequestedInformationItem{}
-		var expected *CreateVerificationsResponseRequestedInformationItemQuote
-		obj.Quote = expected
+		var expected *CreateVerificationsResponseRequestedInformationItemPrescreen
+		obj.Prescreen = expected
 
 		// Act & Assert
-		assert.Equal(t, expected, obj.GetQuote(), "getter should return the property value")
+		assert.Equal(t, expected, obj.GetPrescreen(), "getter should return the property value")
 	})
 
-	t.Run("GetQuote_NilValue", func(t *testing.T) {
+	t.Run("GetPrescreen_NilValue", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
 		obj := &CreateVerificationsResponseRequestedInformationItem{}
-		obj.Quote = nil
+		obj.Prescreen = nil
 
 		// Act & Assert
-		assert.Nil(t, obj.GetQuote(), "getter should return nil when property is nil")
+		assert.Nil(t, obj.GetPrescreen(), "getter should return nil when property is nil")
 	})
 
-	t.Run("GetQuote_NilReceiver", func(t *testing.T) {
+	t.Run("GetPrescreen_NilReceiver", func(t *testing.T) {
 		t.Parallel()
 		var obj *CreateVerificationsResponseRequestedInformationItem
 		// Should not panic - getters should handle nil receiver gracefully
@@ -10398,7 +10398,7 @@ func TestGettersCreateVerificationsResponseRequestedInformationItem(t *testing.T
 				t.Errorf("Getter panicked on nil receiver: %v", r)
 			}
 		}()
-		_ = obj.GetQuote() // Should return zero value
+		_ = obj.GetPrescreen() // Should return zero value
 	})
 
 	t.Run("GetRequirement", func(t *testing.T) {
@@ -10958,14 +10958,14 @@ func TestSettersMarkExplicitCreateVerificationsResponseRequestedInformationItem(
 		// It verifies that setting a field via setter allows successful JSON round-trip
 	})
 
-	t.Run("SetQuote_MarksExplicit", func(t *testing.T) {
+	t.Run("SetPrescreen_MarksExplicit", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
 		obj := &CreateVerificationsResponseRequestedInformationItem{}
-		var fernTestValueQuote *CreateVerificationsResponseRequestedInformationItemQuote
+		var fernTestValuePrescreen *CreateVerificationsResponseRequestedInformationItemPrescreen
 
 		// Act
-		obj.SetQuote(fernTestValueQuote)
+		obj.SetPrescreen(fernTestValuePrescreen)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -11392,17 +11392,17 @@ func TestSettersMarkExplicitCreateVerificationsResponseRequestedInformationItemE
 
 }
 
-func TestSettersCreateVerificationsResponseRequestedInformationItemQuote(t *testing.T) {
+func TestSettersCreateVerificationsResponseRequestedInformationItemPrescreen(t *testing.T) {
 	t.Run("SetApprovalLikelihood", func(t *testing.T) {
-		obj := &CreateVerificationsResponseRequestedInformationItemQuote{}
-		var fernTestValueApprovalLikelihood CreateVerificationsResponseRequestedInformationItemQuoteApprovalLikelihood
+		obj := &CreateVerificationsResponseRequestedInformationItemPrescreen{}
+		var fernTestValueApprovalLikelihood CreateVerificationsResponseRequestedInformationItemPrescreenApprovalLikelihood
 		obj.SetApprovalLikelihood(fernTestValueApprovalLikelihood)
 		assert.Equal(t, fernTestValueApprovalLikelihood, obj.ApprovalLikelihood)
 		assert.NotNil(t, obj.explicitFields)
 	})
 
 	t.Run("SetDescription", func(t *testing.T) {
-		obj := &CreateVerificationsResponseRequestedInformationItemQuote{}
+		obj := &CreateVerificationsResponseRequestedInformationItemPrescreen{}
 		var fernTestValueDescription string
 		obj.SetDescription(fernTestValueDescription)
 		assert.Equal(t, fernTestValueDescription, obj.Description)
@@ -11411,12 +11411,12 @@ func TestSettersCreateVerificationsResponseRequestedInformationItemQuote(t *test
 
 }
 
-func TestGettersCreateVerificationsResponseRequestedInformationItemQuote(t *testing.T) {
+func TestGettersCreateVerificationsResponseRequestedInformationItemPrescreen(t *testing.T) {
 	t.Run("GetApprovalLikelihood", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &CreateVerificationsResponseRequestedInformationItemQuote{}
-		var expected CreateVerificationsResponseRequestedInformationItemQuoteApprovalLikelihood
+		obj := &CreateVerificationsResponseRequestedInformationItemPrescreen{}
+		var expected CreateVerificationsResponseRequestedInformationItemPrescreenApprovalLikelihood
 		obj.ApprovalLikelihood = expected
 
 		// Act & Assert
@@ -11425,7 +11425,7 @@ func TestGettersCreateVerificationsResponseRequestedInformationItemQuote(t *test
 
 	t.Run("GetApprovalLikelihood_NilReceiver", func(t *testing.T) {
 		t.Parallel()
-		var obj *CreateVerificationsResponseRequestedInformationItemQuote
+		var obj *CreateVerificationsResponseRequestedInformationItemPrescreen
 		// Should not panic - getters should handle nil receiver gracefully
 		defer func() {
 			if r := recover(); r != nil {
@@ -11438,7 +11438,7 @@ func TestGettersCreateVerificationsResponseRequestedInformationItemQuote(t *test
 	t.Run("GetDescription", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &CreateVerificationsResponseRequestedInformationItemQuote{}
+		obj := &CreateVerificationsResponseRequestedInformationItemPrescreen{}
 		var expected string
 		obj.Description = expected
 
@@ -11448,7 +11448,7 @@ func TestGettersCreateVerificationsResponseRequestedInformationItemQuote(t *test
 
 	t.Run("GetDescription_NilReceiver", func(t *testing.T) {
 		t.Parallel()
-		var obj *CreateVerificationsResponseRequestedInformationItemQuote
+		var obj *CreateVerificationsResponseRequestedInformationItemPrescreen
 		// Should not panic - getters should handle nil receiver gracefully
 		defer func() {
 			if r := recover(); r != nil {
@@ -11460,12 +11460,12 @@ func TestGettersCreateVerificationsResponseRequestedInformationItemQuote(t *test
 
 }
 
-func TestSettersMarkExplicitCreateVerificationsResponseRequestedInformationItemQuote(t *testing.T) {
+func TestSettersMarkExplicitCreateVerificationsResponseRequestedInformationItemPrescreen(t *testing.T) {
 	t.Run("SetApprovalLikelihood_MarksExplicit", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &CreateVerificationsResponseRequestedInformationItemQuote{}
-		var fernTestValueApprovalLikelihood CreateVerificationsResponseRequestedInformationItemQuoteApprovalLikelihood
+		obj := &CreateVerificationsResponseRequestedInformationItemPrescreen{}
+		var fernTestValueApprovalLikelihood CreateVerificationsResponseRequestedInformationItemPrescreenApprovalLikelihood
 
 		// Act
 		obj.SetApprovalLikelihood(fernTestValueApprovalLikelihood)
@@ -11495,7 +11495,7 @@ func TestSettersMarkExplicitCreateVerificationsResponseRequestedInformationItemQ
 	t.Run("SetDescription_MarksExplicit", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &CreateVerificationsResponseRequestedInformationItemQuote{}
+		obj := &CreateVerificationsResponseRequestedInformationItemPrescreen{}
 		var fernTestValueDescription string
 
 		// Act
@@ -15629,11 +15629,11 @@ func TestSettersListVerificationsResponseDataItemRequestedInformationItem(t *tes
 		assert.NotNil(t, obj.explicitFields)
 	})
 
-	t.Run("SetQuote", func(t *testing.T) {
+	t.Run("SetPrescreen", func(t *testing.T) {
 		obj := &ListVerificationsResponseDataItemRequestedInformationItem{}
-		var fernTestValueQuote *ListVerificationsResponseDataItemRequestedInformationItemQuote
-		obj.SetQuote(fernTestValueQuote)
-		assert.Equal(t, fernTestValueQuote, obj.Quote)
+		var fernTestValuePrescreen *ListVerificationsResponseDataItemRequestedInformationItemPrescreen
+		obj.SetPrescreen(fernTestValuePrescreen)
+		assert.Equal(t, fernTestValuePrescreen, obj.Prescreen)
 		assert.NotNil(t, obj.explicitFields)
 	})
 
@@ -16014,28 +16014,28 @@ func TestGettersListVerificationsResponseDataItemRequestedInformationItem(t *tes
 		_ = obj.GetOptions() // Should return zero value
 	})
 
-	t.Run("GetQuote", func(t *testing.T) {
+	t.Run("GetPrescreen", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
 		obj := &ListVerificationsResponseDataItemRequestedInformationItem{}
-		var expected *ListVerificationsResponseDataItemRequestedInformationItemQuote
-		obj.Quote = expected
+		var expected *ListVerificationsResponseDataItemRequestedInformationItemPrescreen
+		obj.Prescreen = expected
 
 		// Act & Assert
-		assert.Equal(t, expected, obj.GetQuote(), "getter should return the property value")
+		assert.Equal(t, expected, obj.GetPrescreen(), "getter should return the property value")
 	})
 
-	t.Run("GetQuote_NilValue", func(t *testing.T) {
+	t.Run("GetPrescreen_NilValue", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
 		obj := &ListVerificationsResponseDataItemRequestedInformationItem{}
-		obj.Quote = nil
+		obj.Prescreen = nil
 
 		// Act & Assert
-		assert.Nil(t, obj.GetQuote(), "getter should return nil when property is nil")
+		assert.Nil(t, obj.GetPrescreen(), "getter should return nil when property is nil")
 	})
 
-	t.Run("GetQuote_NilReceiver", func(t *testing.T) {
+	t.Run("GetPrescreen_NilReceiver", func(t *testing.T) {
 		t.Parallel()
 		var obj *ListVerificationsResponseDataItemRequestedInformationItem
 		// Should not panic - getters should handle nil receiver gracefully
@@ -16044,7 +16044,7 @@ func TestGettersListVerificationsResponseDataItemRequestedInformationItem(t *tes
 				t.Errorf("Getter panicked on nil receiver: %v", r)
 			}
 		}()
-		_ = obj.GetQuote() // Should return zero value
+		_ = obj.GetPrescreen() // Should return zero value
 	})
 
 	t.Run("GetRequirement", func(t *testing.T) {
@@ -16604,14 +16604,14 @@ func TestSettersMarkExplicitListVerificationsResponseDataItemRequestedInformatio
 		// It verifies that setting a field via setter allows successful JSON round-trip
 	})
 
-	t.Run("SetQuote_MarksExplicit", func(t *testing.T) {
+	t.Run("SetPrescreen_MarksExplicit", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
 		obj := &ListVerificationsResponseDataItemRequestedInformationItem{}
-		var fernTestValueQuote *ListVerificationsResponseDataItemRequestedInformationItemQuote
+		var fernTestValuePrescreen *ListVerificationsResponseDataItemRequestedInformationItemPrescreen
 
 		// Act
-		obj.SetQuote(fernTestValueQuote)
+		obj.SetPrescreen(fernTestValuePrescreen)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -17038,17 +17038,17 @@ func TestSettersMarkExplicitListVerificationsResponseDataItemRequestedInformatio
 
 }
 
-func TestSettersListVerificationsResponseDataItemRequestedInformationItemQuote(t *testing.T) {
+func TestSettersListVerificationsResponseDataItemRequestedInformationItemPrescreen(t *testing.T) {
 	t.Run("SetApprovalLikelihood", func(t *testing.T) {
-		obj := &ListVerificationsResponseDataItemRequestedInformationItemQuote{}
-		var fernTestValueApprovalLikelihood ListVerificationsResponseDataItemRequestedInformationItemQuoteApprovalLikelihood
+		obj := &ListVerificationsResponseDataItemRequestedInformationItemPrescreen{}
+		var fernTestValueApprovalLikelihood ListVerificationsResponseDataItemRequestedInformationItemPrescreenApprovalLikelihood
 		obj.SetApprovalLikelihood(fernTestValueApprovalLikelihood)
 		assert.Equal(t, fernTestValueApprovalLikelihood, obj.ApprovalLikelihood)
 		assert.NotNil(t, obj.explicitFields)
 	})
 
 	t.Run("SetDescription", func(t *testing.T) {
-		obj := &ListVerificationsResponseDataItemRequestedInformationItemQuote{}
+		obj := &ListVerificationsResponseDataItemRequestedInformationItemPrescreen{}
 		var fernTestValueDescription string
 		obj.SetDescription(fernTestValueDescription)
 		assert.Equal(t, fernTestValueDescription, obj.Description)
@@ -17057,12 +17057,12 @@ func TestSettersListVerificationsResponseDataItemRequestedInformationItemQuote(t
 
 }
 
-func TestGettersListVerificationsResponseDataItemRequestedInformationItemQuote(t *testing.T) {
+func TestGettersListVerificationsResponseDataItemRequestedInformationItemPrescreen(t *testing.T) {
 	t.Run("GetApprovalLikelihood", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &ListVerificationsResponseDataItemRequestedInformationItemQuote{}
-		var expected ListVerificationsResponseDataItemRequestedInformationItemQuoteApprovalLikelihood
+		obj := &ListVerificationsResponseDataItemRequestedInformationItemPrescreen{}
+		var expected ListVerificationsResponseDataItemRequestedInformationItemPrescreenApprovalLikelihood
 		obj.ApprovalLikelihood = expected
 
 		// Act & Assert
@@ -17071,7 +17071,7 @@ func TestGettersListVerificationsResponseDataItemRequestedInformationItemQuote(t
 
 	t.Run("GetApprovalLikelihood_NilReceiver", func(t *testing.T) {
 		t.Parallel()
-		var obj *ListVerificationsResponseDataItemRequestedInformationItemQuote
+		var obj *ListVerificationsResponseDataItemRequestedInformationItemPrescreen
 		// Should not panic - getters should handle nil receiver gracefully
 		defer func() {
 			if r := recover(); r != nil {
@@ -17084,7 +17084,7 @@ func TestGettersListVerificationsResponseDataItemRequestedInformationItemQuote(t
 	t.Run("GetDescription", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &ListVerificationsResponseDataItemRequestedInformationItemQuote{}
+		obj := &ListVerificationsResponseDataItemRequestedInformationItemPrescreen{}
 		var expected string
 		obj.Description = expected
 
@@ -17094,7 +17094,7 @@ func TestGettersListVerificationsResponseDataItemRequestedInformationItemQuote(t
 
 	t.Run("GetDescription_NilReceiver", func(t *testing.T) {
 		t.Parallel()
-		var obj *ListVerificationsResponseDataItemRequestedInformationItemQuote
+		var obj *ListVerificationsResponseDataItemRequestedInformationItemPrescreen
 		// Should not panic - getters should handle nil receiver gracefully
 		defer func() {
 			if r := recover(); r != nil {
@@ -17106,12 +17106,12 @@ func TestGettersListVerificationsResponseDataItemRequestedInformationItemQuote(t
 
 }
 
-func TestSettersMarkExplicitListVerificationsResponseDataItemRequestedInformationItemQuote(t *testing.T) {
+func TestSettersMarkExplicitListVerificationsResponseDataItemRequestedInformationItemPrescreen(t *testing.T) {
 	t.Run("SetApprovalLikelihood_MarksExplicit", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &ListVerificationsResponseDataItemRequestedInformationItemQuote{}
-		var fernTestValueApprovalLikelihood ListVerificationsResponseDataItemRequestedInformationItemQuoteApprovalLikelihood
+		obj := &ListVerificationsResponseDataItemRequestedInformationItemPrescreen{}
+		var fernTestValueApprovalLikelihood ListVerificationsResponseDataItemRequestedInformationItemPrescreenApprovalLikelihood
 
 		// Act
 		obj.SetApprovalLikelihood(fernTestValueApprovalLikelihood)
@@ -17141,7 +17141,7 @@ func TestSettersMarkExplicitListVerificationsResponseDataItemRequestedInformatio
 	t.Run("SetDescription_MarksExplicit", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &ListVerificationsResponseDataItemRequestedInformationItemQuote{}
+		obj := &ListVerificationsResponseDataItemRequestedInformationItemPrescreen{}
 		var fernTestValueDescription string
 
 		// Act
@@ -22365,11 +22365,11 @@ func TestSettersRetrieveVerificationsResponseRequestedInformationItem(t *testing
 		assert.NotNil(t, obj.explicitFields)
 	})
 
-	t.Run("SetQuote", func(t *testing.T) {
+	t.Run("SetPrescreen", func(t *testing.T) {
 		obj := &RetrieveVerificationsResponseRequestedInformationItem{}
-		var fernTestValueQuote *RetrieveVerificationsResponseRequestedInformationItemQuote
-		obj.SetQuote(fernTestValueQuote)
-		assert.Equal(t, fernTestValueQuote, obj.Quote)
+		var fernTestValuePrescreen *RetrieveVerificationsResponseRequestedInformationItemPrescreen
+		obj.SetPrescreen(fernTestValuePrescreen)
+		assert.Equal(t, fernTestValuePrescreen, obj.Prescreen)
 		assert.NotNil(t, obj.explicitFields)
 	})
 
@@ -22750,28 +22750,28 @@ func TestGettersRetrieveVerificationsResponseRequestedInformationItem(t *testing
 		_ = obj.GetOptions() // Should return zero value
 	})
 
-	t.Run("GetQuote", func(t *testing.T) {
+	t.Run("GetPrescreen", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
 		obj := &RetrieveVerificationsResponseRequestedInformationItem{}
-		var expected *RetrieveVerificationsResponseRequestedInformationItemQuote
-		obj.Quote = expected
+		var expected *RetrieveVerificationsResponseRequestedInformationItemPrescreen
+		obj.Prescreen = expected
 
 		// Act & Assert
-		assert.Equal(t, expected, obj.GetQuote(), "getter should return the property value")
+		assert.Equal(t, expected, obj.GetPrescreen(), "getter should return the property value")
 	})
 
-	t.Run("GetQuote_NilValue", func(t *testing.T) {
+	t.Run("GetPrescreen_NilValue", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
 		obj := &RetrieveVerificationsResponseRequestedInformationItem{}
-		obj.Quote = nil
+		obj.Prescreen = nil
 
 		// Act & Assert
-		assert.Nil(t, obj.GetQuote(), "getter should return nil when property is nil")
+		assert.Nil(t, obj.GetPrescreen(), "getter should return nil when property is nil")
 	})
 
-	t.Run("GetQuote_NilReceiver", func(t *testing.T) {
+	t.Run("GetPrescreen_NilReceiver", func(t *testing.T) {
 		t.Parallel()
 		var obj *RetrieveVerificationsResponseRequestedInformationItem
 		// Should not panic - getters should handle nil receiver gracefully
@@ -22780,7 +22780,7 @@ func TestGettersRetrieveVerificationsResponseRequestedInformationItem(t *testing
 				t.Errorf("Getter panicked on nil receiver: %v", r)
 			}
 		}()
-		_ = obj.GetQuote() // Should return zero value
+		_ = obj.GetPrescreen() // Should return zero value
 	})
 
 	t.Run("GetRequirement", func(t *testing.T) {
@@ -23340,14 +23340,14 @@ func TestSettersMarkExplicitRetrieveVerificationsResponseRequestedInformationIte
 		// It verifies that setting a field via setter allows successful JSON round-trip
 	})
 
-	t.Run("SetQuote_MarksExplicit", func(t *testing.T) {
+	t.Run("SetPrescreen_MarksExplicit", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
 		obj := &RetrieveVerificationsResponseRequestedInformationItem{}
-		var fernTestValueQuote *RetrieveVerificationsResponseRequestedInformationItemQuote
+		var fernTestValuePrescreen *RetrieveVerificationsResponseRequestedInformationItemPrescreen
 
 		// Act
-		obj.SetQuote(fernTestValueQuote)
+		obj.SetPrescreen(fernTestValuePrescreen)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -23774,17 +23774,17 @@ func TestSettersMarkExplicitRetrieveVerificationsResponseRequestedInformationIte
 
 }
 
-func TestSettersRetrieveVerificationsResponseRequestedInformationItemQuote(t *testing.T) {
+func TestSettersRetrieveVerificationsResponseRequestedInformationItemPrescreen(t *testing.T) {
 	t.Run("SetApprovalLikelihood", func(t *testing.T) {
-		obj := &RetrieveVerificationsResponseRequestedInformationItemQuote{}
-		var fernTestValueApprovalLikelihood RetrieveVerificationsResponseRequestedInformationItemQuoteApprovalLikelihood
+		obj := &RetrieveVerificationsResponseRequestedInformationItemPrescreen{}
+		var fernTestValueApprovalLikelihood RetrieveVerificationsResponseRequestedInformationItemPrescreenApprovalLikelihood
 		obj.SetApprovalLikelihood(fernTestValueApprovalLikelihood)
 		assert.Equal(t, fernTestValueApprovalLikelihood, obj.ApprovalLikelihood)
 		assert.NotNil(t, obj.explicitFields)
 	})
 
 	t.Run("SetDescription", func(t *testing.T) {
-		obj := &RetrieveVerificationsResponseRequestedInformationItemQuote{}
+		obj := &RetrieveVerificationsResponseRequestedInformationItemPrescreen{}
 		var fernTestValueDescription string
 		obj.SetDescription(fernTestValueDescription)
 		assert.Equal(t, fernTestValueDescription, obj.Description)
@@ -23793,12 +23793,12 @@ func TestSettersRetrieveVerificationsResponseRequestedInformationItemQuote(t *te
 
 }
 
-func TestGettersRetrieveVerificationsResponseRequestedInformationItemQuote(t *testing.T) {
+func TestGettersRetrieveVerificationsResponseRequestedInformationItemPrescreen(t *testing.T) {
 	t.Run("GetApprovalLikelihood", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &RetrieveVerificationsResponseRequestedInformationItemQuote{}
-		var expected RetrieveVerificationsResponseRequestedInformationItemQuoteApprovalLikelihood
+		obj := &RetrieveVerificationsResponseRequestedInformationItemPrescreen{}
+		var expected RetrieveVerificationsResponseRequestedInformationItemPrescreenApprovalLikelihood
 		obj.ApprovalLikelihood = expected
 
 		// Act & Assert
@@ -23807,7 +23807,7 @@ func TestGettersRetrieveVerificationsResponseRequestedInformationItemQuote(t *te
 
 	t.Run("GetApprovalLikelihood_NilReceiver", func(t *testing.T) {
 		t.Parallel()
-		var obj *RetrieveVerificationsResponseRequestedInformationItemQuote
+		var obj *RetrieveVerificationsResponseRequestedInformationItemPrescreen
 		// Should not panic - getters should handle nil receiver gracefully
 		defer func() {
 			if r := recover(); r != nil {
@@ -23820,7 +23820,7 @@ func TestGettersRetrieveVerificationsResponseRequestedInformationItemQuote(t *te
 	t.Run("GetDescription", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &RetrieveVerificationsResponseRequestedInformationItemQuote{}
+		obj := &RetrieveVerificationsResponseRequestedInformationItemPrescreen{}
 		var expected string
 		obj.Description = expected
 
@@ -23830,7 +23830,7 @@ func TestGettersRetrieveVerificationsResponseRequestedInformationItemQuote(t *te
 
 	t.Run("GetDescription_NilReceiver", func(t *testing.T) {
 		t.Parallel()
-		var obj *RetrieveVerificationsResponseRequestedInformationItemQuote
+		var obj *RetrieveVerificationsResponseRequestedInformationItemPrescreen
 		// Should not panic - getters should handle nil receiver gracefully
 		defer func() {
 			if r := recover(); r != nil {
@@ -23842,12 +23842,12 @@ func TestGettersRetrieveVerificationsResponseRequestedInformationItemQuote(t *te
 
 }
 
-func TestSettersMarkExplicitRetrieveVerificationsResponseRequestedInformationItemQuote(t *testing.T) {
+func TestSettersMarkExplicitRetrieveVerificationsResponseRequestedInformationItemPrescreen(t *testing.T) {
 	t.Run("SetApprovalLikelihood_MarksExplicit", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &RetrieveVerificationsResponseRequestedInformationItemQuote{}
-		var fernTestValueApprovalLikelihood RetrieveVerificationsResponseRequestedInformationItemQuoteApprovalLikelihood
+		obj := &RetrieveVerificationsResponseRequestedInformationItemPrescreen{}
+		var fernTestValueApprovalLikelihood RetrieveVerificationsResponseRequestedInformationItemPrescreenApprovalLikelihood
 
 		// Act
 		obj.SetApprovalLikelihood(fernTestValueApprovalLikelihood)
@@ -23877,7 +23877,7 @@ func TestSettersMarkExplicitRetrieveVerificationsResponseRequestedInformationIte
 	t.Run("SetDescription_MarksExplicit", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &RetrieveVerificationsResponseRequestedInformationItemQuote{}
+		obj := &RetrieveVerificationsResponseRequestedInformationItemPrescreen{}
 		var fernTestValueDescription string
 
 		// Act
@@ -24439,11 +24439,11 @@ func TestSettersUpdateVerificationsRequestBodyBusinessAddress(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
-	t.Run("SetQuote", func(t *testing.T) {
+	t.Run("SetPrescreen", func(t *testing.T) {
 		obj := &UpdateVerificationsRequestBodyBusinessAddress{}
-		var fernTestValueQuote *bool
-		obj.SetQuote(fernTestValueQuote)
-		assert.Equal(t, fernTestValueQuote, obj.Quote)
+		var fernTestValuePrescreen *bool
+		obj.SetPrescreen(fernTestValuePrescreen)
+		assert.Equal(t, fernTestValuePrescreen, obj.Prescreen)
 		assert.NotNil(t, obj.explicitFields)
 	})
 
@@ -24903,28 +24903,28 @@ func TestGettersUpdateVerificationsRequestBodyBusinessAddress(t *testing.T) {
 		_ = obj.GetPlaceOfIncorporation() // Should return zero value
 	})
 
-	t.Run("GetQuote", func(t *testing.T) {
+	t.Run("GetPrescreen", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
 		obj := &UpdateVerificationsRequestBodyBusinessAddress{}
 		var expected *bool
-		obj.Quote = expected
+		obj.Prescreen = expected
 
 		// Act & Assert
-		assert.Equal(t, expected, obj.GetQuote(), "getter should return the property value")
+		assert.Equal(t, expected, obj.GetPrescreen(), "getter should return the property value")
 	})
 
-	t.Run("GetQuote_NilValue", func(t *testing.T) {
+	t.Run("GetPrescreen_NilValue", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
 		obj := &UpdateVerificationsRequestBodyBusinessAddress{}
-		obj.Quote = nil
+		obj.Prescreen = nil
 
 		// Act & Assert
-		assert.Nil(t, obj.GetQuote(), "getter should return nil when property is nil")
+		assert.Nil(t, obj.GetPrescreen(), "getter should return nil when property is nil")
 	})
 
-	t.Run("GetQuote_NilReceiver", func(t *testing.T) {
+	t.Run("GetPrescreen_NilReceiver", func(t *testing.T) {
 		t.Parallel()
 		var obj *UpdateVerificationsRequestBodyBusinessAddress
 		// Should not panic - getters should handle nil receiver gracefully
@@ -24933,7 +24933,7 @@ func TestGettersUpdateVerificationsRequestBodyBusinessAddress(t *testing.T) {
 				t.Errorf("Getter panicked on nil receiver: %v", r)
 			}
 		}()
-		_ = obj.GetQuote() // Should return zero value
+		_ = obj.GetPrescreen() // Should return zero value
 	})
 
 	t.Run("GetRegistrationNumber", func(t *testing.T) {
@@ -25441,14 +25441,14 @@ func TestSettersMarkExplicitUpdateVerificationsRequestBodyBusinessAddress(t *tes
 		// It verifies that setting a field via setter allows successful JSON round-trip
 	})
 
-	t.Run("SetQuote_MarksExplicit", func(t *testing.T) {
+	t.Run("SetPrescreen_MarksExplicit", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
 		obj := &UpdateVerificationsRequestBodyBusinessAddress{}
-		var fernTestValueQuote *bool
+		var fernTestValuePrescreen *bool
 
 		// Act
-		obj.SetQuote(fernTestValueQuote)
+		obj.SetPrescreen(fernTestValuePrescreen)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -29950,11 +29950,11 @@ func TestSettersUpdateVerificationsRequestBodyPersonalAddress(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
-	t.Run("SetQuote", func(t *testing.T) {
+	t.Run("SetPrescreen", func(t *testing.T) {
 		obj := &UpdateVerificationsRequestBodyPersonalAddress{}
-		var fernTestValueQuote *bool
-		obj.SetQuote(fernTestValueQuote)
-		assert.Equal(t, fernTestValueQuote, obj.Quote)
+		var fernTestValuePrescreen *bool
+		obj.SetPrescreen(fernTestValuePrescreen)
+		assert.Equal(t, fernTestValuePrescreen, obj.Prescreen)
 		assert.NotNil(t, obj.explicitFields)
 	})
 
@@ -30274,28 +30274,28 @@ func TestGettersUpdateVerificationsRequestBodyPersonalAddress(t *testing.T) {
 		_ = obj.GetPhone() // Should return zero value
 	})
 
-	t.Run("GetQuote", func(t *testing.T) {
+	t.Run("GetPrescreen", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
 		obj := &UpdateVerificationsRequestBodyPersonalAddress{}
 		var expected *bool
-		obj.Quote = expected
+		obj.Prescreen = expected
 
 		// Act & Assert
-		assert.Equal(t, expected, obj.GetQuote(), "getter should return the property value")
+		assert.Equal(t, expected, obj.GetPrescreen(), "getter should return the property value")
 	})
 
-	t.Run("GetQuote_NilValue", func(t *testing.T) {
+	t.Run("GetPrescreen_NilValue", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
 		obj := &UpdateVerificationsRequestBodyPersonalAddress{}
-		obj.Quote = nil
+		obj.Prescreen = nil
 
 		// Act & Assert
-		assert.Nil(t, obj.GetQuote(), "getter should return nil when property is nil")
+		assert.Nil(t, obj.GetPrescreen(), "getter should return nil when property is nil")
 	})
 
-	t.Run("GetQuote_NilReceiver", func(t *testing.T) {
+	t.Run("GetPrescreen_NilReceiver", func(t *testing.T) {
 		t.Parallel()
 		var obj *UpdateVerificationsRequestBodyPersonalAddress
 		// Should not panic - getters should handle nil receiver gracefully
@@ -30304,7 +30304,7 @@ func TestGettersUpdateVerificationsRequestBodyPersonalAddress(t *testing.T) {
 				t.Errorf("Getter panicked on nil receiver: %v", r)
 			}
 		}()
-		_ = obj.GetQuote() // Should return zero value
+		_ = obj.GetPrescreen() // Should return zero value
 	})
 
 	t.Run("GetRequestedInformation", func(t *testing.T) {
@@ -30655,14 +30655,14 @@ func TestSettersMarkExplicitUpdateVerificationsRequestBodyPersonalAddress(t *tes
 		// It verifies that setting a field via setter allows successful JSON round-trip
 	})
 
-	t.Run("SetQuote_MarksExplicit", func(t *testing.T) {
+	t.Run("SetPrescreen_MarksExplicit", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
 		obj := &UpdateVerificationsRequestBodyPersonalAddress{}
-		var fernTestValueQuote *bool
+		var fernTestValuePrescreen *bool
 
 		// Act
-		obj.SetQuote(fernTestValueQuote)
+		obj.SetPrescreen(fernTestValuePrescreen)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -36190,11 +36190,11 @@ func TestSettersUpdateVerificationsResponseRequestedInformationItem(t *testing.T
 		assert.NotNil(t, obj.explicitFields)
 	})
 
-	t.Run("SetQuote", func(t *testing.T) {
+	t.Run("SetPrescreen", func(t *testing.T) {
 		obj := &UpdateVerificationsResponseRequestedInformationItem{}
-		var fernTestValueQuote *UpdateVerificationsResponseRequestedInformationItemQuote
-		obj.SetQuote(fernTestValueQuote)
-		assert.Equal(t, fernTestValueQuote, obj.Quote)
+		var fernTestValuePrescreen *UpdateVerificationsResponseRequestedInformationItemPrescreen
+		obj.SetPrescreen(fernTestValuePrescreen)
+		assert.Equal(t, fernTestValuePrescreen, obj.Prescreen)
 		assert.NotNil(t, obj.explicitFields)
 	})
 
@@ -36575,28 +36575,28 @@ func TestGettersUpdateVerificationsResponseRequestedInformationItem(t *testing.T
 		_ = obj.GetOptions() // Should return zero value
 	})
 
-	t.Run("GetQuote", func(t *testing.T) {
+	t.Run("GetPrescreen", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
 		obj := &UpdateVerificationsResponseRequestedInformationItem{}
-		var expected *UpdateVerificationsResponseRequestedInformationItemQuote
-		obj.Quote = expected
+		var expected *UpdateVerificationsResponseRequestedInformationItemPrescreen
+		obj.Prescreen = expected
 
 		// Act & Assert
-		assert.Equal(t, expected, obj.GetQuote(), "getter should return the property value")
+		assert.Equal(t, expected, obj.GetPrescreen(), "getter should return the property value")
 	})
 
-	t.Run("GetQuote_NilValue", func(t *testing.T) {
+	t.Run("GetPrescreen_NilValue", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
 		obj := &UpdateVerificationsResponseRequestedInformationItem{}
-		obj.Quote = nil
+		obj.Prescreen = nil
 
 		// Act & Assert
-		assert.Nil(t, obj.GetQuote(), "getter should return nil when property is nil")
+		assert.Nil(t, obj.GetPrescreen(), "getter should return nil when property is nil")
 	})
 
-	t.Run("GetQuote_NilReceiver", func(t *testing.T) {
+	t.Run("GetPrescreen_NilReceiver", func(t *testing.T) {
 		t.Parallel()
 		var obj *UpdateVerificationsResponseRequestedInformationItem
 		// Should not panic - getters should handle nil receiver gracefully
@@ -36605,7 +36605,7 @@ func TestGettersUpdateVerificationsResponseRequestedInformationItem(t *testing.T
 				t.Errorf("Getter panicked on nil receiver: %v", r)
 			}
 		}()
-		_ = obj.GetQuote() // Should return zero value
+		_ = obj.GetPrescreen() // Should return zero value
 	})
 
 	t.Run("GetRequirement", func(t *testing.T) {
@@ -37165,14 +37165,14 @@ func TestSettersMarkExplicitUpdateVerificationsResponseRequestedInformationItem(
 		// It verifies that setting a field via setter allows successful JSON round-trip
 	})
 
-	t.Run("SetQuote_MarksExplicit", func(t *testing.T) {
+	t.Run("SetPrescreen_MarksExplicit", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
 		obj := &UpdateVerificationsResponseRequestedInformationItem{}
-		var fernTestValueQuote *UpdateVerificationsResponseRequestedInformationItemQuote
+		var fernTestValuePrescreen *UpdateVerificationsResponseRequestedInformationItemPrescreen
 
 		// Act
-		obj.SetQuote(fernTestValueQuote)
+		obj.SetPrescreen(fernTestValuePrescreen)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -37599,17 +37599,17 @@ func TestSettersMarkExplicitUpdateVerificationsResponseRequestedInformationItemE
 
 }
 
-func TestSettersUpdateVerificationsResponseRequestedInformationItemQuote(t *testing.T) {
+func TestSettersUpdateVerificationsResponseRequestedInformationItemPrescreen(t *testing.T) {
 	t.Run("SetApprovalLikelihood", func(t *testing.T) {
-		obj := &UpdateVerificationsResponseRequestedInformationItemQuote{}
-		var fernTestValueApprovalLikelihood UpdateVerificationsResponseRequestedInformationItemQuoteApprovalLikelihood
+		obj := &UpdateVerificationsResponseRequestedInformationItemPrescreen{}
+		var fernTestValueApprovalLikelihood UpdateVerificationsResponseRequestedInformationItemPrescreenApprovalLikelihood
 		obj.SetApprovalLikelihood(fernTestValueApprovalLikelihood)
 		assert.Equal(t, fernTestValueApprovalLikelihood, obj.ApprovalLikelihood)
 		assert.NotNil(t, obj.explicitFields)
 	})
 
 	t.Run("SetDescription", func(t *testing.T) {
-		obj := &UpdateVerificationsResponseRequestedInformationItemQuote{}
+		obj := &UpdateVerificationsResponseRequestedInformationItemPrescreen{}
 		var fernTestValueDescription string
 		obj.SetDescription(fernTestValueDescription)
 		assert.Equal(t, fernTestValueDescription, obj.Description)
@@ -37618,12 +37618,12 @@ func TestSettersUpdateVerificationsResponseRequestedInformationItemQuote(t *test
 
 }
 
-func TestGettersUpdateVerificationsResponseRequestedInformationItemQuote(t *testing.T) {
+func TestGettersUpdateVerificationsResponseRequestedInformationItemPrescreen(t *testing.T) {
 	t.Run("GetApprovalLikelihood", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &UpdateVerificationsResponseRequestedInformationItemQuote{}
-		var expected UpdateVerificationsResponseRequestedInformationItemQuoteApprovalLikelihood
+		obj := &UpdateVerificationsResponseRequestedInformationItemPrescreen{}
+		var expected UpdateVerificationsResponseRequestedInformationItemPrescreenApprovalLikelihood
 		obj.ApprovalLikelihood = expected
 
 		// Act & Assert
@@ -37632,7 +37632,7 @@ func TestGettersUpdateVerificationsResponseRequestedInformationItemQuote(t *test
 
 	t.Run("GetApprovalLikelihood_NilReceiver", func(t *testing.T) {
 		t.Parallel()
-		var obj *UpdateVerificationsResponseRequestedInformationItemQuote
+		var obj *UpdateVerificationsResponseRequestedInformationItemPrescreen
 		// Should not panic - getters should handle nil receiver gracefully
 		defer func() {
 			if r := recover(); r != nil {
@@ -37645,7 +37645,7 @@ func TestGettersUpdateVerificationsResponseRequestedInformationItemQuote(t *test
 	t.Run("GetDescription", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &UpdateVerificationsResponseRequestedInformationItemQuote{}
+		obj := &UpdateVerificationsResponseRequestedInformationItemPrescreen{}
 		var expected string
 		obj.Description = expected
 
@@ -37655,7 +37655,7 @@ func TestGettersUpdateVerificationsResponseRequestedInformationItemQuote(t *test
 
 	t.Run("GetDescription_NilReceiver", func(t *testing.T) {
 		t.Parallel()
-		var obj *UpdateVerificationsResponseRequestedInformationItemQuote
+		var obj *UpdateVerificationsResponseRequestedInformationItemPrescreen
 		// Should not panic - getters should handle nil receiver gracefully
 		defer func() {
 			if r := recover(); r != nil {
@@ -37667,12 +37667,12 @@ func TestGettersUpdateVerificationsResponseRequestedInformationItemQuote(t *test
 
 }
 
-func TestSettersMarkExplicitUpdateVerificationsResponseRequestedInformationItemQuote(t *testing.T) {
+func TestSettersMarkExplicitUpdateVerificationsResponseRequestedInformationItemPrescreen(t *testing.T) {
 	t.Run("SetApprovalLikelihood_MarksExplicit", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &UpdateVerificationsResponseRequestedInformationItemQuote{}
-		var fernTestValueApprovalLikelihood UpdateVerificationsResponseRequestedInformationItemQuoteApprovalLikelihood
+		obj := &UpdateVerificationsResponseRequestedInformationItemPrescreen{}
+		var fernTestValueApprovalLikelihood UpdateVerificationsResponseRequestedInformationItemPrescreenApprovalLikelihood
 
 		// Act
 		obj.SetApprovalLikelihood(fernTestValueApprovalLikelihood)
@@ -37702,7 +37702,7 @@ func TestSettersMarkExplicitUpdateVerificationsResponseRequestedInformationItemQ
 	t.Run("SetDescription_MarksExplicit", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &UpdateVerificationsResponseRequestedInformationItemQuote{}
+		obj := &UpdateVerificationsResponseRequestedInformationItemPrescreen{}
 		var fernTestValueDescription string
 
 		// Act
@@ -38663,11 +38663,11 @@ func TestJSONMarshalingCreateVerificationsResponseRequestedInformationItemErrors
 	})
 }
 
-func TestJSONMarshalingCreateVerificationsResponseRequestedInformationItemQuote(t *testing.T) {
+func TestJSONMarshalingCreateVerificationsResponseRequestedInformationItemPrescreen(t *testing.T) {
 	t.Run("MarshalUnmarshal", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &CreateVerificationsResponseRequestedInformationItemQuote{}
+		obj := &CreateVerificationsResponseRequestedInformationItemPrescreen{}
 
 		// Act - Marshal to JSON
 		data, err := json.Marshal(obj)
@@ -38676,21 +38676,21 @@ func TestJSONMarshalingCreateVerificationsResponseRequestedInformationItemQuote(
 		assert.NotEmpty(t, data, "marshaled data should not be empty")
 
 		// Unmarshal back and verify round-trip
-		var unmarshaled CreateVerificationsResponseRequestedInformationItemQuote
+		var unmarshaled CreateVerificationsResponseRequestedInformationItemPrescreen
 		err = json.Unmarshal(data, &unmarshaled)
 		assert.NoError(t, err, "round-trip unmarshal should succeed")
 	})
 
 	t.Run("UnmarshalInvalidJSON", func(t *testing.T) {
 		t.Parallel()
-		var obj CreateVerificationsResponseRequestedInformationItemQuote
+		var obj CreateVerificationsResponseRequestedInformationItemPrescreen
 		err := json.Unmarshal([]byte(`{invalid json}`), &obj)
 		assert.Error(t, err, "unmarshaling invalid JSON should return an error")
 	})
 
 	t.Run("UnmarshalEmptyObject", func(t *testing.T) {
 		t.Parallel()
-		var obj CreateVerificationsResponseRequestedInformationItemQuote
+		var obj CreateVerificationsResponseRequestedInformationItemPrescreen
 		err := json.Unmarshal([]byte(`{}`), &obj)
 		assert.NoError(t, err, "unmarshaling empty object should succeed")
 	})
@@ -39059,11 +39059,11 @@ func TestJSONMarshalingListVerificationsResponseDataItemRequestedInformationItem
 	})
 }
 
-func TestJSONMarshalingListVerificationsResponseDataItemRequestedInformationItemQuote(t *testing.T) {
+func TestJSONMarshalingListVerificationsResponseDataItemRequestedInformationItemPrescreen(t *testing.T) {
 	t.Run("MarshalUnmarshal", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &ListVerificationsResponseDataItemRequestedInformationItemQuote{}
+		obj := &ListVerificationsResponseDataItemRequestedInformationItemPrescreen{}
 
 		// Act - Marshal to JSON
 		data, err := json.Marshal(obj)
@@ -39072,21 +39072,21 @@ func TestJSONMarshalingListVerificationsResponseDataItemRequestedInformationItem
 		assert.NotEmpty(t, data, "marshaled data should not be empty")
 
 		// Unmarshal back and verify round-trip
-		var unmarshaled ListVerificationsResponseDataItemRequestedInformationItemQuote
+		var unmarshaled ListVerificationsResponseDataItemRequestedInformationItemPrescreen
 		err = json.Unmarshal(data, &unmarshaled)
 		assert.NoError(t, err, "round-trip unmarshal should succeed")
 	})
 
 	t.Run("UnmarshalInvalidJSON", func(t *testing.T) {
 		t.Parallel()
-		var obj ListVerificationsResponseDataItemRequestedInformationItemQuote
+		var obj ListVerificationsResponseDataItemRequestedInformationItemPrescreen
 		err := json.Unmarshal([]byte(`{invalid json}`), &obj)
 		assert.Error(t, err, "unmarshaling invalid JSON should return an error")
 	})
 
 	t.Run("UnmarshalEmptyObject", func(t *testing.T) {
 		t.Parallel()
-		var obj ListVerificationsResponseDataItemRequestedInformationItemQuote
+		var obj ListVerificationsResponseDataItemRequestedInformationItemPrescreen
 		err := json.Unmarshal([]byte(`{}`), &obj)
 		assert.NoError(t, err, "unmarshaling empty object should succeed")
 	})
@@ -39521,11 +39521,11 @@ func TestJSONMarshalingRetrieveVerificationsResponseRequestedInformationItemErro
 	})
 }
 
-func TestJSONMarshalingRetrieveVerificationsResponseRequestedInformationItemQuote(t *testing.T) {
+func TestJSONMarshalingRetrieveVerificationsResponseRequestedInformationItemPrescreen(t *testing.T) {
 	t.Run("MarshalUnmarshal", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &RetrieveVerificationsResponseRequestedInformationItemQuote{}
+		obj := &RetrieveVerificationsResponseRequestedInformationItemPrescreen{}
 
 		// Act - Marshal to JSON
 		data, err := json.Marshal(obj)
@@ -39534,21 +39534,21 @@ func TestJSONMarshalingRetrieveVerificationsResponseRequestedInformationItemQuot
 		assert.NotEmpty(t, data, "marshaled data should not be empty")
 
 		// Unmarshal back and verify round-trip
-		var unmarshaled RetrieveVerificationsResponseRequestedInformationItemQuote
+		var unmarshaled RetrieveVerificationsResponseRequestedInformationItemPrescreen
 		err = json.Unmarshal(data, &unmarshaled)
 		assert.NoError(t, err, "round-trip unmarshal should succeed")
 	})
 
 	t.Run("UnmarshalInvalidJSON", func(t *testing.T) {
 		t.Parallel()
-		var obj RetrieveVerificationsResponseRequestedInformationItemQuote
+		var obj RetrieveVerificationsResponseRequestedInformationItemPrescreen
 		err := json.Unmarshal([]byte(`{invalid json}`), &obj)
 		assert.Error(t, err, "unmarshaling invalid JSON should return an error")
 	})
 
 	t.Run("UnmarshalEmptyObject", func(t *testing.T) {
 		t.Parallel()
-		var obj RetrieveVerificationsResponseRequestedInformationItemQuote
+		var obj RetrieveVerificationsResponseRequestedInformationItemPrescreen
 		err := json.Unmarshal([]byte(`{}`), &obj)
 		assert.NoError(t, err, "unmarshaling empty object should succeed")
 	})
@@ -40313,11 +40313,11 @@ func TestJSONMarshalingUpdateVerificationsResponseRequestedInformationItemErrors
 	})
 }
 
-func TestJSONMarshalingUpdateVerificationsResponseRequestedInformationItemQuote(t *testing.T) {
+func TestJSONMarshalingUpdateVerificationsResponseRequestedInformationItemPrescreen(t *testing.T) {
 	t.Run("MarshalUnmarshal", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &UpdateVerificationsResponseRequestedInformationItemQuote{}
+		obj := &UpdateVerificationsResponseRequestedInformationItemPrescreen{}
 
 		// Act - Marshal to JSON
 		data, err := json.Marshal(obj)
@@ -40326,21 +40326,21 @@ func TestJSONMarshalingUpdateVerificationsResponseRequestedInformationItemQuote(
 		assert.NotEmpty(t, data, "marshaled data should not be empty")
 
 		// Unmarshal back and verify round-trip
-		var unmarshaled UpdateVerificationsResponseRequestedInformationItemQuote
+		var unmarshaled UpdateVerificationsResponseRequestedInformationItemPrescreen
 		err = json.Unmarshal(data, &unmarshaled)
 		assert.NoError(t, err, "round-trip unmarshal should succeed")
 	})
 
 	t.Run("UnmarshalInvalidJSON", func(t *testing.T) {
 		t.Parallel()
-		var obj UpdateVerificationsResponseRequestedInformationItemQuote
+		var obj UpdateVerificationsResponseRequestedInformationItemPrescreen
 		err := json.Unmarshal([]byte(`{invalid json}`), &obj)
 		assert.Error(t, err, "unmarshaling invalid JSON should return an error")
 	})
 
 	t.Run("UnmarshalEmptyObject", func(t *testing.T) {
 		t.Parallel()
-		var obj UpdateVerificationsResponseRequestedInformationItemQuote
+		var obj UpdateVerificationsResponseRequestedInformationItemPrescreen
 		err := json.Unmarshal([]byte(`{}`), &obj)
 		assert.NoError(t, err, "unmarshaling empty object should succeed")
 	})
@@ -42388,17 +42388,17 @@ func TestStringCreateVerificationsResponseRequestedInformationItemErrorsItem(t *
 	})
 }
 
-func TestStringCreateVerificationsResponseRequestedInformationItemQuote(t *testing.T) {
+func TestStringCreateVerificationsResponseRequestedInformationItemPrescreen(t *testing.T) {
 	t.Run("StringMethod", func(t *testing.T) {
 		t.Parallel()
-		obj := &CreateVerificationsResponseRequestedInformationItemQuote{}
+		obj := &CreateVerificationsResponseRequestedInformationItemPrescreen{}
 		result := obj.String()
 		assert.NotEmpty(t, result, "String() should return a non-empty representation")
 	})
 
 	t.Run("StringMethod_NilReceiver", func(t *testing.T) {
 		t.Parallel()
-		var obj *CreateVerificationsResponseRequestedInformationItemQuote
+		var obj *CreateVerificationsResponseRequestedInformationItemPrescreen
 		result := obj.String()
 		assert.Equal(t, "<nil>", result, "String() should return <nil> for nil receiver")
 	})
@@ -42580,17 +42580,17 @@ func TestStringListVerificationsResponseDataItemRequestedInformationItemErrorsIt
 	})
 }
 
-func TestStringListVerificationsResponseDataItemRequestedInformationItemQuote(t *testing.T) {
+func TestStringListVerificationsResponseDataItemRequestedInformationItemPrescreen(t *testing.T) {
 	t.Run("StringMethod", func(t *testing.T) {
 		t.Parallel()
-		obj := &ListVerificationsResponseDataItemRequestedInformationItemQuote{}
+		obj := &ListVerificationsResponseDataItemRequestedInformationItemPrescreen{}
 		result := obj.String()
 		assert.NotEmpty(t, result, "String() should return a non-empty representation")
 	})
 
 	t.Run("StringMethod_NilReceiver", func(t *testing.T) {
 		t.Parallel()
-		var obj *ListVerificationsResponseDataItemRequestedInformationItemQuote
+		var obj *ListVerificationsResponseDataItemRequestedInformationItemPrescreen
 		result := obj.String()
 		assert.Equal(t, "<nil>", result, "String() should return <nil> for nil receiver")
 	})
@@ -42804,17 +42804,17 @@ func TestStringRetrieveVerificationsResponseRequestedInformationItemErrorsItem(t
 	})
 }
 
-func TestStringRetrieveVerificationsResponseRequestedInformationItemQuote(t *testing.T) {
+func TestStringRetrieveVerificationsResponseRequestedInformationItemPrescreen(t *testing.T) {
 	t.Run("StringMethod", func(t *testing.T) {
 		t.Parallel()
-		obj := &RetrieveVerificationsResponseRequestedInformationItemQuote{}
+		obj := &RetrieveVerificationsResponseRequestedInformationItemPrescreen{}
 		result := obj.String()
 		assert.NotEmpty(t, result, "String() should return a non-empty representation")
 	})
 
 	t.Run("StringMethod_NilReceiver", func(t *testing.T) {
 		t.Parallel()
-		var obj *RetrieveVerificationsResponseRequestedInformationItemQuote
+		var obj *RetrieveVerificationsResponseRequestedInformationItemPrescreen
 		result := obj.String()
 		assert.Equal(t, "<nil>", result, "String() should return <nil> for nil receiver")
 	})
@@ -43188,17 +43188,17 @@ func TestStringUpdateVerificationsResponseRequestedInformationItemErrorsItem(t *
 	})
 }
 
-func TestStringUpdateVerificationsResponseRequestedInformationItemQuote(t *testing.T) {
+func TestStringUpdateVerificationsResponseRequestedInformationItemPrescreen(t *testing.T) {
 	t.Run("StringMethod", func(t *testing.T) {
 		t.Parallel()
-		obj := &UpdateVerificationsResponseRequestedInformationItemQuote{}
+		obj := &UpdateVerificationsResponseRequestedInformationItemPrescreen{}
 		result := obj.String()
 		assert.NotEmpty(t, result, "String() should return a non-empty representation")
 	})
 
 	t.Run("StringMethod_NilReceiver", func(t *testing.T) {
 		t.Parallel()
-		var obj *UpdateVerificationsResponseRequestedInformationItemQuote
+		var obj *UpdateVerificationsResponseRequestedInformationItemPrescreen
 		result := obj.String()
 		assert.Equal(t, "<nil>", result, "String() should return <nil> for nil receiver")
 	})
@@ -43645,35 +43645,35 @@ func TestEnumCreateVerificationsResponseOwnersItemStatus(t *testing.T) {
 	})
 }
 
-func TestEnumCreateVerificationsResponseRequestedInformationItemQuoteApprovalLikelihood(t *testing.T) {
+func TestEnumCreateVerificationsResponseRequestedInformationItemPrescreenApprovalLikelihood(t *testing.T) {
 	t.Run("NewFromString_low", func(t *testing.T) {
 		t.Parallel()
-		val, err := NewCreateVerificationsResponseRequestedInformationItemQuoteApprovalLikelihoodFromString("low")
+		val, err := NewCreateVerificationsResponseRequestedInformationItemPrescreenApprovalLikelihoodFromString("low")
 		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, CreateVerificationsResponseRequestedInformationItemQuoteApprovalLikelihood("low"), val, "enum value should match expected wire value")
+		assert.Equal(t, CreateVerificationsResponseRequestedInformationItemPrescreenApprovalLikelihood("low"), val, "enum value should match expected wire value")
 	})
 
 	t.Run("NewFromString_medium", func(t *testing.T) {
 		t.Parallel()
-		val, err := NewCreateVerificationsResponseRequestedInformationItemQuoteApprovalLikelihoodFromString("medium")
+		val, err := NewCreateVerificationsResponseRequestedInformationItemPrescreenApprovalLikelihoodFromString("medium")
 		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, CreateVerificationsResponseRequestedInformationItemQuoteApprovalLikelihood("medium"), val, "enum value should match expected wire value")
+		assert.Equal(t, CreateVerificationsResponseRequestedInformationItemPrescreenApprovalLikelihood("medium"), val, "enum value should match expected wire value")
 	})
 
 	t.Run("NewFromString_high", func(t *testing.T) {
 		t.Parallel()
-		val, err := NewCreateVerificationsResponseRequestedInformationItemQuoteApprovalLikelihoodFromString("high")
+		val, err := NewCreateVerificationsResponseRequestedInformationItemPrescreenApprovalLikelihoodFromString("high")
 		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, CreateVerificationsResponseRequestedInformationItemQuoteApprovalLikelihood("high"), val, "enum value should match expected wire value")
+		assert.Equal(t, CreateVerificationsResponseRequestedInformationItemPrescreenApprovalLikelihood("high"), val, "enum value should match expected wire value")
 	})
 
 	t.Run("NewFromString_Invalid", func(t *testing.T) {
-		_, err := NewCreateVerificationsResponseRequestedInformationItemQuoteApprovalLikelihoodFromString("invalid_value_that_does_not_exist")
+		_, err := NewCreateVerificationsResponseRequestedInformationItemPrescreenApprovalLikelihoodFromString("invalid_value_that_does_not_exist")
 		assert.Error(t, err)
 	})
 
 	t.Run("Ptr", func(t *testing.T) {
-		val, err := NewCreateVerificationsResponseRequestedInformationItemQuoteApprovalLikelihoodFromString("low")
+		val, err := NewCreateVerificationsResponseRequestedInformationItemPrescreenApprovalLikelihoodFromString("low")
 		assert.NoError(t, err)
 		ptr := val.Ptr()
 		assert.NotNil(t, ptr)
@@ -44335,35 +44335,35 @@ func TestEnumListVerificationsResponseDataItemOwnersItemStatus(t *testing.T) {
 	})
 }
 
-func TestEnumListVerificationsResponseDataItemRequestedInformationItemQuoteApprovalLikelihood(t *testing.T) {
+func TestEnumListVerificationsResponseDataItemRequestedInformationItemPrescreenApprovalLikelihood(t *testing.T) {
 	t.Run("NewFromString_low", func(t *testing.T) {
 		t.Parallel()
-		val, err := NewListVerificationsResponseDataItemRequestedInformationItemQuoteApprovalLikelihoodFromString("low")
+		val, err := NewListVerificationsResponseDataItemRequestedInformationItemPrescreenApprovalLikelihoodFromString("low")
 		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, ListVerificationsResponseDataItemRequestedInformationItemQuoteApprovalLikelihood("low"), val, "enum value should match expected wire value")
+		assert.Equal(t, ListVerificationsResponseDataItemRequestedInformationItemPrescreenApprovalLikelihood("low"), val, "enum value should match expected wire value")
 	})
 
 	t.Run("NewFromString_medium", func(t *testing.T) {
 		t.Parallel()
-		val, err := NewListVerificationsResponseDataItemRequestedInformationItemQuoteApprovalLikelihoodFromString("medium")
+		val, err := NewListVerificationsResponseDataItemRequestedInformationItemPrescreenApprovalLikelihoodFromString("medium")
 		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, ListVerificationsResponseDataItemRequestedInformationItemQuoteApprovalLikelihood("medium"), val, "enum value should match expected wire value")
+		assert.Equal(t, ListVerificationsResponseDataItemRequestedInformationItemPrescreenApprovalLikelihood("medium"), val, "enum value should match expected wire value")
 	})
 
 	t.Run("NewFromString_high", func(t *testing.T) {
 		t.Parallel()
-		val, err := NewListVerificationsResponseDataItemRequestedInformationItemQuoteApprovalLikelihoodFromString("high")
+		val, err := NewListVerificationsResponseDataItemRequestedInformationItemPrescreenApprovalLikelihoodFromString("high")
 		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, ListVerificationsResponseDataItemRequestedInformationItemQuoteApprovalLikelihood("high"), val, "enum value should match expected wire value")
+		assert.Equal(t, ListVerificationsResponseDataItemRequestedInformationItemPrescreenApprovalLikelihood("high"), val, "enum value should match expected wire value")
 	})
 
 	t.Run("NewFromString_Invalid", func(t *testing.T) {
-		_, err := NewListVerificationsResponseDataItemRequestedInformationItemQuoteApprovalLikelihoodFromString("invalid_value_that_does_not_exist")
+		_, err := NewListVerificationsResponseDataItemRequestedInformationItemPrescreenApprovalLikelihoodFromString("invalid_value_that_does_not_exist")
 		assert.Error(t, err)
 	})
 
 	t.Run("Ptr", func(t *testing.T) {
-		val, err := NewListVerificationsResponseDataItemRequestedInformationItemQuoteApprovalLikelihoodFromString("low")
+		val, err := NewListVerificationsResponseDataItemRequestedInformationItemPrescreenApprovalLikelihoodFromString("low")
 		assert.NoError(t, err)
 		ptr := val.Ptr()
 		assert.NotNil(t, ptr)
@@ -44983,35 +44983,35 @@ func TestEnumRetrieveVerificationsResponseOwnersItemStatus(t *testing.T) {
 	})
 }
 
-func TestEnumRetrieveVerificationsResponseRequestedInformationItemQuoteApprovalLikelihood(t *testing.T) {
+func TestEnumRetrieveVerificationsResponseRequestedInformationItemPrescreenApprovalLikelihood(t *testing.T) {
 	t.Run("NewFromString_low", func(t *testing.T) {
 		t.Parallel()
-		val, err := NewRetrieveVerificationsResponseRequestedInformationItemQuoteApprovalLikelihoodFromString("low")
+		val, err := NewRetrieveVerificationsResponseRequestedInformationItemPrescreenApprovalLikelihoodFromString("low")
 		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, RetrieveVerificationsResponseRequestedInformationItemQuoteApprovalLikelihood("low"), val, "enum value should match expected wire value")
+		assert.Equal(t, RetrieveVerificationsResponseRequestedInformationItemPrescreenApprovalLikelihood("low"), val, "enum value should match expected wire value")
 	})
 
 	t.Run("NewFromString_medium", func(t *testing.T) {
 		t.Parallel()
-		val, err := NewRetrieveVerificationsResponseRequestedInformationItemQuoteApprovalLikelihoodFromString("medium")
+		val, err := NewRetrieveVerificationsResponseRequestedInformationItemPrescreenApprovalLikelihoodFromString("medium")
 		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, RetrieveVerificationsResponseRequestedInformationItemQuoteApprovalLikelihood("medium"), val, "enum value should match expected wire value")
+		assert.Equal(t, RetrieveVerificationsResponseRequestedInformationItemPrescreenApprovalLikelihood("medium"), val, "enum value should match expected wire value")
 	})
 
 	t.Run("NewFromString_high", func(t *testing.T) {
 		t.Parallel()
-		val, err := NewRetrieveVerificationsResponseRequestedInformationItemQuoteApprovalLikelihoodFromString("high")
+		val, err := NewRetrieveVerificationsResponseRequestedInformationItemPrescreenApprovalLikelihoodFromString("high")
 		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, RetrieveVerificationsResponseRequestedInformationItemQuoteApprovalLikelihood("high"), val, "enum value should match expected wire value")
+		assert.Equal(t, RetrieveVerificationsResponseRequestedInformationItemPrescreenApprovalLikelihood("high"), val, "enum value should match expected wire value")
 	})
 
 	t.Run("NewFromString_Invalid", func(t *testing.T) {
-		_, err := NewRetrieveVerificationsResponseRequestedInformationItemQuoteApprovalLikelihoodFromString("invalid_value_that_does_not_exist")
+		_, err := NewRetrieveVerificationsResponseRequestedInformationItemPrescreenApprovalLikelihoodFromString("invalid_value_that_does_not_exist")
 		assert.Error(t, err)
 	})
 
 	t.Run("Ptr", func(t *testing.T) {
-		val, err := NewRetrieveVerificationsResponseRequestedInformationItemQuoteApprovalLikelihoodFromString("low")
+		val, err := NewRetrieveVerificationsResponseRequestedInformationItemPrescreenApprovalLikelihoodFromString("low")
 		assert.NoError(t, err)
 		ptr := val.Ptr()
 		assert.NotNil(t, ptr)
@@ -45687,35 +45687,35 @@ func TestEnumUpdateVerificationsResponseOwnersItemStatus(t *testing.T) {
 	})
 }
 
-func TestEnumUpdateVerificationsResponseRequestedInformationItemQuoteApprovalLikelihood(t *testing.T) {
+func TestEnumUpdateVerificationsResponseRequestedInformationItemPrescreenApprovalLikelihood(t *testing.T) {
 	t.Run("NewFromString_low", func(t *testing.T) {
 		t.Parallel()
-		val, err := NewUpdateVerificationsResponseRequestedInformationItemQuoteApprovalLikelihoodFromString("low")
+		val, err := NewUpdateVerificationsResponseRequestedInformationItemPrescreenApprovalLikelihoodFromString("low")
 		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, UpdateVerificationsResponseRequestedInformationItemQuoteApprovalLikelihood("low"), val, "enum value should match expected wire value")
+		assert.Equal(t, UpdateVerificationsResponseRequestedInformationItemPrescreenApprovalLikelihood("low"), val, "enum value should match expected wire value")
 	})
 
 	t.Run("NewFromString_medium", func(t *testing.T) {
 		t.Parallel()
-		val, err := NewUpdateVerificationsResponseRequestedInformationItemQuoteApprovalLikelihoodFromString("medium")
+		val, err := NewUpdateVerificationsResponseRequestedInformationItemPrescreenApprovalLikelihoodFromString("medium")
 		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, UpdateVerificationsResponseRequestedInformationItemQuoteApprovalLikelihood("medium"), val, "enum value should match expected wire value")
+		assert.Equal(t, UpdateVerificationsResponseRequestedInformationItemPrescreenApprovalLikelihood("medium"), val, "enum value should match expected wire value")
 	})
 
 	t.Run("NewFromString_high", func(t *testing.T) {
 		t.Parallel()
-		val, err := NewUpdateVerificationsResponseRequestedInformationItemQuoteApprovalLikelihoodFromString("high")
+		val, err := NewUpdateVerificationsResponseRequestedInformationItemPrescreenApprovalLikelihoodFromString("high")
 		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, UpdateVerificationsResponseRequestedInformationItemQuoteApprovalLikelihood("high"), val, "enum value should match expected wire value")
+		assert.Equal(t, UpdateVerificationsResponseRequestedInformationItemPrescreenApprovalLikelihood("high"), val, "enum value should match expected wire value")
 	})
 
 	t.Run("NewFromString_Invalid", func(t *testing.T) {
-		_, err := NewUpdateVerificationsResponseRequestedInformationItemQuoteApprovalLikelihoodFromString("invalid_value_that_does_not_exist")
+		_, err := NewUpdateVerificationsResponseRequestedInformationItemPrescreenApprovalLikelihoodFromString("invalid_value_that_does_not_exist")
 		assert.Error(t, err)
 	})
 
 	t.Run("Ptr", func(t *testing.T) {
-		val, err := NewUpdateVerificationsResponseRequestedInformationItemQuoteApprovalLikelihoodFromString("low")
+		val, err := NewUpdateVerificationsResponseRequestedInformationItemPrescreenApprovalLikelihoodFromString("low")
 		assert.NoError(t, err)
 		ptr := val.Ptr()
 		assert.NotNil(t, ptr)
@@ -46335,10 +46335,10 @@ func TestExtraPropertiesCreateVerificationsResponseRequestedInformationItemError
 	})
 }
 
-func TestExtraPropertiesCreateVerificationsResponseRequestedInformationItemQuote(t *testing.T) {
+func TestExtraPropertiesCreateVerificationsResponseRequestedInformationItemPrescreen(t *testing.T) {
 	t.Run("GetExtraProperties", func(t *testing.T) {
 		t.Parallel()
-		obj := &CreateVerificationsResponseRequestedInformationItemQuote{}
+		obj := &CreateVerificationsResponseRequestedInformationItemPrescreen{}
 		// Should not panic when calling GetExtraProperties()
 		defer func() {
 			if r := recover(); r != nil {
@@ -46352,7 +46352,7 @@ func TestExtraPropertiesCreateVerificationsResponseRequestedInformationItemQuote
 
 	t.Run("GetExtraProperties_NilReceiver", func(t *testing.T) {
 		t.Parallel()
-		var obj *CreateVerificationsResponseRequestedInformationItemQuote
+		var obj *CreateVerificationsResponseRequestedInformationItemPrescreen
 		extraProps := obj.GetExtraProperties()
 		assert.Nil(t, extraProps, "nil receiver should return nil without panicking")
 	})
@@ -46611,10 +46611,10 @@ func TestExtraPropertiesListVerificationsResponseDataItemRequestedInformationIte
 	})
 }
 
-func TestExtraPropertiesListVerificationsResponseDataItemRequestedInformationItemQuote(t *testing.T) {
+func TestExtraPropertiesListVerificationsResponseDataItemRequestedInformationItemPrescreen(t *testing.T) {
 	t.Run("GetExtraProperties", func(t *testing.T) {
 		t.Parallel()
-		obj := &ListVerificationsResponseDataItemRequestedInformationItemQuote{}
+		obj := &ListVerificationsResponseDataItemRequestedInformationItemPrescreen{}
 		// Should not panic when calling GetExtraProperties()
 		defer func() {
 			if r := recover(); r != nil {
@@ -46628,7 +46628,7 @@ func TestExtraPropertiesListVerificationsResponseDataItemRequestedInformationIte
 
 	t.Run("GetExtraProperties_NilReceiver", func(t *testing.T) {
 		t.Parallel()
-		var obj *ListVerificationsResponseDataItemRequestedInformationItemQuote
+		var obj *ListVerificationsResponseDataItemRequestedInformationItemPrescreen
 		extraProps := obj.GetExtraProperties()
 		assert.Nil(t, extraProps, "nil receiver should return nil without panicking")
 	})
@@ -46933,10 +46933,10 @@ func TestExtraPropertiesRetrieveVerificationsResponseRequestedInformationItemErr
 	})
 }
 
-func TestExtraPropertiesRetrieveVerificationsResponseRequestedInformationItemQuote(t *testing.T) {
+func TestExtraPropertiesRetrieveVerificationsResponseRequestedInformationItemPrescreen(t *testing.T) {
 	t.Run("GetExtraProperties", func(t *testing.T) {
 		t.Parallel()
-		obj := &RetrieveVerificationsResponseRequestedInformationItemQuote{}
+		obj := &RetrieveVerificationsResponseRequestedInformationItemPrescreen{}
 		// Should not panic when calling GetExtraProperties()
 		defer func() {
 			if r := recover(); r != nil {
@@ -46950,7 +46950,7 @@ func TestExtraPropertiesRetrieveVerificationsResponseRequestedInformationItemQuo
 
 	t.Run("GetExtraProperties_NilReceiver", func(t *testing.T) {
 		t.Parallel()
-		var obj *RetrieveVerificationsResponseRequestedInformationItemQuote
+		var obj *RetrieveVerificationsResponseRequestedInformationItemPrescreen
 		extraProps := obj.GetExtraProperties()
 		assert.Nil(t, extraProps, "nil receiver should return nil without panicking")
 	})
@@ -47485,10 +47485,10 @@ func TestExtraPropertiesUpdateVerificationsResponseRequestedInformationItemError
 	})
 }
 
-func TestExtraPropertiesUpdateVerificationsResponseRequestedInformationItemQuote(t *testing.T) {
+func TestExtraPropertiesUpdateVerificationsResponseRequestedInformationItemPrescreen(t *testing.T) {
 	t.Run("GetExtraProperties", func(t *testing.T) {
 		t.Parallel()
-		obj := &UpdateVerificationsResponseRequestedInformationItemQuote{}
+		obj := &UpdateVerificationsResponseRequestedInformationItemPrescreen{}
 		// Should not panic when calling GetExtraProperties()
 		defer func() {
 			if r := recover(); r != nil {
@@ -47502,7 +47502,7 @@ func TestExtraPropertiesUpdateVerificationsResponseRequestedInformationItemQuote
 
 	t.Run("GetExtraProperties_NilReceiver", func(t *testing.T) {
 		t.Parallel()
-		var obj *UpdateVerificationsResponseRequestedInformationItemQuote
+		var obj *UpdateVerificationsResponseRequestedInformationItemPrescreen
 		extraProps := obj.GetExtraProperties()
 		assert.Nil(t, extraProps, "nil receiver should return nil without panicking")
 	})
