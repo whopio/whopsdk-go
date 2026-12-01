@@ -40,37 +40,38 @@ func (r *RetrievePreferencesRequest) SetAccountID(accountID string) {
 
 var (
 	retrievePreferencesResponseFieldAdsAgreement                            = big.NewInt(1 << 0)
-	retrievePreferencesResponseFieldAdsPaymentMethods                       = big.NewInt(1 << 1)
-	retrievePreferencesResponseFieldAdsReportingCurrency                    = big.NewInt(1 << 2)
-	retrievePreferencesResponseFieldAdsSchedulingTimezone                   = big.NewInt(1 << 3)
-	retrievePreferencesResponseFieldAdsTripleWhaleIntegration               = big.NewInt(1 << 4)
-	retrievePreferencesResponseFieldAffiliateProgram                        = big.NewInt(1 << 5)
-	retrievePreferencesResponseFieldAppleIapFeePayer                        = big.NewInt(1 << 6)
-	retrievePreferencesResponseFieldCancellationEmails                      = big.NewInt(1 << 7)
-	retrievePreferencesResponseFieldCardSurcharge                           = big.NewInt(1 << 8)
-	retrievePreferencesResponseFieldCardsAutoTopUp                          = big.NewInt(1 << 9)
-	retrievePreferencesResponseFieldCardsNotifications                      = big.NewInt(1 << 10)
-	retrievePreferencesResponseFieldCoversSubaccountNegativeBalances        = big.NewInt(1 << 11)
-	retrievePreferencesResponseFieldCustomerTracking                        = big.NewInt(1 << 12)
-	retrievePreferencesResponseFieldDisputeFighterEnabled                   = big.NewInt(1 << 13)
-	retrievePreferencesResponseFieldEconomicIntelligence                    = big.NewInt(1 << 14)
-	retrievePreferencesResponseFieldEconomicIntelligenceAutoRenew           = big.NewInt(1 << 15)
-	retrievePreferencesResponseFieldEconomicIntelligenceEndsAt              = big.NewInt(1 << 16)
-	retrievePreferencesResponseFieldEconomicIntelligenceFeePercentage       = big.NewInt(1 << 17)
-	retrievePreferencesResponseFieldEconomicIntelligenceFirstRenewalAt      = big.NewInt(1 << 18)
-	retrievePreferencesResponseFieldEconomicIntelligenceOffers              = big.NewInt(1 << 19)
-	retrievePreferencesResponseFieldEconomicIntelligencePreviousPeriod      = big.NewInt(1 << 20)
-	retrievePreferencesResponseFieldFailedPaymentEmails                     = big.NewInt(1 << 21)
-	retrievePreferencesResponseFieldFeedbackOptions                         = big.NewInt(1 << 22)
-	retrievePreferencesResponseFieldMerchantOfRecord                        = big.NewInt(1 << 23)
-	retrievePreferencesResponseFieldOffSessionPaymentRules                  = big.NewInt(1 << 24)
-	retrievePreferencesResponseFieldPreferredSettlementCurrency             = big.NewInt(1 << 25)
-	retrievePreferencesResponseFieldPreferredSettlementCurrencyChangeableAt = big.NewInt(1 << 26)
-	retrievePreferencesResponseFieldRenewalReminderEmails                   = big.NewInt(1 << 27)
-	retrievePreferencesResponseFieldReviewRequestEmails                     = big.NewInt(1 << 28)
-	retrievePreferencesResponseFieldSubaccountNotifications                 = big.NewInt(1 << 29)
-	retrievePreferencesResponseFieldSubaccountTeamViewOnly                  = big.NewInt(1 << 30)
-	retrievePreferencesResponseFieldSubscriptionFailureBehavior             = big.NewInt(1 << 31)
+	retrievePreferencesResponseFieldAdsCertifications                       = big.NewInt(1 << 1)
+	retrievePreferencesResponseFieldAdsPaymentMethods                       = big.NewInt(1 << 2)
+	retrievePreferencesResponseFieldAdsReportingCurrency                    = big.NewInt(1 << 3)
+	retrievePreferencesResponseFieldAdsSchedulingTimezone                   = big.NewInt(1 << 4)
+	retrievePreferencesResponseFieldAdsTripleWhaleIntegration               = big.NewInt(1 << 5)
+	retrievePreferencesResponseFieldAffiliateProgram                        = big.NewInt(1 << 6)
+	retrievePreferencesResponseFieldAppleIapFeePayer                        = big.NewInt(1 << 7)
+	retrievePreferencesResponseFieldCancellationEmails                      = big.NewInt(1 << 8)
+	retrievePreferencesResponseFieldCardSurcharge                           = big.NewInt(1 << 9)
+	retrievePreferencesResponseFieldCardsAutoTopUp                          = big.NewInt(1 << 10)
+	retrievePreferencesResponseFieldCardsNotifications                      = big.NewInt(1 << 11)
+	retrievePreferencesResponseFieldCoversSubaccountNegativeBalances        = big.NewInt(1 << 12)
+	retrievePreferencesResponseFieldCustomerTracking                        = big.NewInt(1 << 13)
+	retrievePreferencesResponseFieldDisputeFighterEnabled                   = big.NewInt(1 << 14)
+	retrievePreferencesResponseFieldEconomicIntelligence                    = big.NewInt(1 << 15)
+	retrievePreferencesResponseFieldEconomicIntelligenceAutoRenew           = big.NewInt(1 << 16)
+	retrievePreferencesResponseFieldEconomicIntelligenceEndsAt              = big.NewInt(1 << 17)
+	retrievePreferencesResponseFieldEconomicIntelligenceFeePercentage       = big.NewInt(1 << 18)
+	retrievePreferencesResponseFieldEconomicIntelligenceFirstRenewalAt      = big.NewInt(1 << 19)
+	retrievePreferencesResponseFieldEconomicIntelligenceOffers              = big.NewInt(1 << 20)
+	retrievePreferencesResponseFieldEconomicIntelligencePreviousPeriod      = big.NewInt(1 << 21)
+	retrievePreferencesResponseFieldFailedPaymentEmails                     = big.NewInt(1 << 22)
+	retrievePreferencesResponseFieldFeedbackOptions                         = big.NewInt(1 << 23)
+	retrievePreferencesResponseFieldMerchantOfRecord                        = big.NewInt(1 << 24)
+	retrievePreferencesResponseFieldOffSessionPaymentRules                  = big.NewInt(1 << 25)
+	retrievePreferencesResponseFieldPreferredSettlementCurrency             = big.NewInt(1 << 26)
+	retrievePreferencesResponseFieldPreferredSettlementCurrencyChangeableAt = big.NewInt(1 << 27)
+	retrievePreferencesResponseFieldRenewalReminderEmails                   = big.NewInt(1 << 28)
+	retrievePreferencesResponseFieldReviewRequestEmails                     = big.NewInt(1 << 29)
+	retrievePreferencesResponseFieldSubaccountNotifications                 = big.NewInt(1 << 30)
+	retrievePreferencesResponseFieldSubaccountTeamViewOnly                  = big.NewInt(1 << 31)
+	retrievePreferencesResponseFieldSubscriptionFailureBehavior             = big.NewInt(1 << 32)
 )
 
 // retrievePreferencesResponseNullableFields maps the wire names of RetrievePreferencesResponse's nullable fields (required or optional) to their field bits.
@@ -92,6 +93,8 @@ var retrievePreferencesResponseNullableFields = map[string]*big.Int{
 type RetrievePreferencesResponse struct {
 	// The account's Whop Ads services and payment authorization agreement. While `pending_signature`, campaign launch is blocked; sign by answering `requested_information` via `PATCH /verifications/{id}`.
 	AdsAgreement *RetrievePreferencesResponseAdsAgreement `json:"ads_agreement" url:"ads_agreement"`
+	// The account's advertising certifications, one entry per certification type Whop offers. Start an application by setting a type's `status` to `pending_information` via `PATCH`, then answer the fields it requests via `GET`/`PATCH /verifications/{id}`. The application is approved when every field is answered.
+	AdsCertifications []*RetrievePreferencesResponseAdsCertificationsItem `json:"ads_certifications" url:"ads_certifications"`
 	// How the account pays for Whop Ads spend. `primary` is charged first; `backup` covers the charge when the primary fails. `null` until ads billing has been configured.
 	AdsPaymentMethods *RetrievePreferencesResponseAdsPaymentMethods `json:"ads_payment_methods,omitempty" url:"ads_payment_methods,omitempty"`
 	// Lowercase ISO currency code, such as `usd` or `eur`, used to display ad spend and stats. Defaults to `usd`.
@@ -167,6 +170,13 @@ func (r *RetrievePreferencesResponse) GetAdsAgreement() *RetrievePreferencesResp
 		return nil
 	}
 	return r.AdsAgreement
+}
+
+func (r *RetrievePreferencesResponse) GetAdsCertifications() []*RetrievePreferencesResponseAdsCertificationsItem {
+	if r == nil {
+		return nil
+	}
+	return r.AdsCertifications
 }
 
 func (r *RetrievePreferencesResponse) GetAdsPaymentMethods() *RetrievePreferencesResponseAdsPaymentMethods {
@@ -407,6 +417,13 @@ func (r *RetrievePreferencesResponse) require(field *big.Int) {
 func (r *RetrievePreferencesResponse) SetAdsAgreement(adsAgreement *RetrievePreferencesResponseAdsAgreement) {
 	r.AdsAgreement = adsAgreement
 	r.require(retrievePreferencesResponseFieldAdsAgreement)
+}
+
+// SetAdsCertifications sets the AdsCertifications field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (r *RetrievePreferencesResponse) SetAdsCertifications(adsCertifications []*RetrievePreferencesResponseAdsCertificationsItem) {
+	r.AdsCertifications = adsCertifications
+	r.require(retrievePreferencesResponseFieldAdsCertifications)
 }
 
 // SetAdsPaymentMethods sets the AdsPaymentMethods field and marks it as non-optional;
@@ -851,6 +868,303 @@ func NewRetrievePreferencesResponseAdsAgreementStatusFromString(s string) (Retri
 }
 
 func (r RetrievePreferencesResponseAdsAgreementStatus) Ptr() *RetrievePreferencesResponseAdsAgreementStatus {
+	return &r
+}
+
+var (
+	retrievePreferencesResponseAdsCertificationsItemFieldBusinessName      = big.NewInt(1 << 0)
+	retrievePreferencesResponseAdsCertificationsItemFieldBusinessType      = big.NewInt(1 << 1)
+	retrievePreferencesResponseAdsCertificationsItemFieldCertificationType = big.NewInt(1 << 2)
+	retrievePreferencesResponseAdsCertificationsItemFieldCountries         = big.NewInt(1 << 3)
+	retrievePreferencesResponseAdsCertificationsItemFieldDenialReason      = big.NewInt(1 << 4)
+	retrievePreferencesResponseAdsCertificationsItemFieldRequestID         = big.NewInt(1 << 5)
+	retrievePreferencesResponseAdsCertificationsItemFieldStatus            = big.NewInt(1 << 6)
+	retrievePreferencesResponseAdsCertificationsItemFieldURL               = big.NewInt(1 << 7)
+)
+
+// retrievePreferencesResponseAdsCertificationsItemNullableFields maps the wire names of RetrievePreferencesResponseAdsCertificationsItem's nullable fields (required or optional) to their field bits.
+var retrievePreferencesResponseAdsCertificationsItemNullableFields = map[string]*big.Int{
+	"business_name": retrievePreferencesResponseAdsCertificationsItemFieldBusinessName,
+	"business_type": retrievePreferencesResponseAdsCertificationsItemFieldBusinessType,
+	"denial_reason": retrievePreferencesResponseAdsCertificationsItemFieldDenialReason,
+	"request_id":    retrievePreferencesResponseAdsCertificationsItemFieldRequestID,
+	"url":           retrievePreferencesResponseAdsCertificationsItemFieldURL,
+}
+
+type RetrievePreferencesResponseAdsCertificationsItem struct {
+	// The business name on the latest application.
+	BusinessName *string `json:"business_name,omitempty" url:"business_name,omitempty"`
+	// The kind of business on the latest application. `null` until the account applies.
+	BusinessType *RetrievePreferencesResponseAdsCertificationsItemBusinessType `json:"business_type,omitempty" url:"business_type,omitempty"`
+	// The certification this entry describes.
+	CertificationType RetrievePreferencesResponseAdsCertificationsItemCertificationType `json:"certification_type" url:"certification_type"`
+	// Countries the latest application covers, as ISO 3166-1 alpha-2 codes.
+	Countries []string `json:"countries" url:"countries"`
+	// Why the latest application was denied. `null` unless `status` is `denied`.
+	DenialReason *string `json:"denial_reason,omitempty" url:"denial_reason,omitempty"`
+	// The latest application's request ID, prefixed `inrq_`. `null` until the account applies.
+	RequestID *string `json:"request_id,omitempty" url:"request_id,omitempty"`
+	// `not_started` until the account applies, `pending_information` while an application waits for answers, and `approved` once every field is answered. `denied` appears only on applications Whop closed.
+	Status RetrievePreferencesResponseAdsCertificationsItemStatus `json:"status" url:"status"`
+	// The LegitScript-certified website on the latest application. While the certification is approved, every ad on the account must link to this domain.
+	URL *string `json:"url,omitempty" url:"url,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (r *RetrievePreferencesResponseAdsCertificationsItem) GetBusinessName() *string {
+	if r == nil {
+		return nil
+	}
+	return r.BusinessName
+}
+
+func (r *RetrievePreferencesResponseAdsCertificationsItem) GetBusinessType() *RetrievePreferencesResponseAdsCertificationsItemBusinessType {
+	if r == nil {
+		return nil
+	}
+	return r.BusinessType
+}
+
+func (r *RetrievePreferencesResponseAdsCertificationsItem) GetCertificationType() RetrievePreferencesResponseAdsCertificationsItemCertificationType {
+	if r == nil {
+		return ""
+	}
+	return r.CertificationType
+}
+
+func (r *RetrievePreferencesResponseAdsCertificationsItem) GetCountries() []string {
+	if r == nil {
+		return nil
+	}
+	return r.Countries
+}
+
+func (r *RetrievePreferencesResponseAdsCertificationsItem) GetDenialReason() *string {
+	if r == nil {
+		return nil
+	}
+	return r.DenialReason
+}
+
+func (r *RetrievePreferencesResponseAdsCertificationsItem) GetRequestID() *string {
+	if r == nil {
+		return nil
+	}
+	return r.RequestID
+}
+
+func (r *RetrievePreferencesResponseAdsCertificationsItem) GetStatus() RetrievePreferencesResponseAdsCertificationsItemStatus {
+	if r == nil {
+		return ""
+	}
+	return r.Status
+}
+
+func (r *RetrievePreferencesResponseAdsCertificationsItem) GetURL() *string {
+	if r == nil {
+		return nil
+	}
+	return r.URL
+}
+
+func (r *RetrievePreferencesResponseAdsCertificationsItem) GetExtraProperties() map[string]interface{} {
+	if r == nil {
+		return nil
+	}
+	return r.extraProperties
+}
+
+func (r *RetrievePreferencesResponseAdsCertificationsItem) require(field *big.Int) {
+	next := new(big.Int)
+	if r.explicitFields != nil {
+		next.Set(r.explicitFields)
+	}
+	next.Or(next, field)
+	r.explicitFields = next
+}
+
+// SetBusinessName sets the BusinessName field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (r *RetrievePreferencesResponseAdsCertificationsItem) SetBusinessName(businessName *string) {
+	r.BusinessName = businessName
+	r.require(retrievePreferencesResponseAdsCertificationsItemFieldBusinessName)
+}
+
+// SetBusinessType sets the BusinessType field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (r *RetrievePreferencesResponseAdsCertificationsItem) SetBusinessType(businessType *RetrievePreferencesResponseAdsCertificationsItemBusinessType) {
+	r.BusinessType = businessType
+	r.require(retrievePreferencesResponseAdsCertificationsItemFieldBusinessType)
+}
+
+// SetCertificationType sets the CertificationType field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (r *RetrievePreferencesResponseAdsCertificationsItem) SetCertificationType(certificationType RetrievePreferencesResponseAdsCertificationsItemCertificationType) {
+	r.CertificationType = certificationType
+	r.require(retrievePreferencesResponseAdsCertificationsItemFieldCertificationType)
+}
+
+// SetCountries sets the Countries field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (r *RetrievePreferencesResponseAdsCertificationsItem) SetCountries(countries []string) {
+	r.Countries = countries
+	r.require(retrievePreferencesResponseAdsCertificationsItemFieldCountries)
+}
+
+// SetDenialReason sets the DenialReason field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (r *RetrievePreferencesResponseAdsCertificationsItem) SetDenialReason(denialReason *string) {
+	r.DenialReason = denialReason
+	r.require(retrievePreferencesResponseAdsCertificationsItemFieldDenialReason)
+}
+
+// SetRequestID sets the RequestID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (r *RetrievePreferencesResponseAdsCertificationsItem) SetRequestID(requestID *string) {
+	r.RequestID = requestID
+	r.require(retrievePreferencesResponseAdsCertificationsItemFieldRequestID)
+}
+
+// SetStatus sets the Status field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (r *RetrievePreferencesResponseAdsCertificationsItem) SetStatus(status RetrievePreferencesResponseAdsCertificationsItemStatus) {
+	r.Status = status
+	r.require(retrievePreferencesResponseAdsCertificationsItemFieldStatus)
+}
+
+// SetURL sets the URL field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (r *RetrievePreferencesResponseAdsCertificationsItem) SetURL(url *string) {
+	r.URL = url
+	r.require(retrievePreferencesResponseAdsCertificationsItemFieldURL)
+}
+
+func (r *RetrievePreferencesResponseAdsCertificationsItem) UnmarshalJSON(data []byte) error {
+	type unmarshaler RetrievePreferencesResponseAdsCertificationsItem
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*r = RetrievePreferencesResponseAdsCertificationsItem(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *r)
+	if err != nil {
+		return err
+	}
+	r.extraProperties = extraProperties
+	presentFields, err := internal.ExplicitFieldsFromJSON(data, retrievePreferencesResponseAdsCertificationsItemNullableFields)
+	if err != nil {
+		return err
+	}
+	if presentFields != nil {
+		r.require(presentFields)
+	}
+	r.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (r *RetrievePreferencesResponseAdsCertificationsItem) MarshalJSON() ([]byte, error) {
+	type embed RetrievePreferencesResponseAdsCertificationsItem
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*r),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, r.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (r *RetrievePreferencesResponseAdsCertificationsItem) String() string {
+	if r == nil {
+		return "<nil>"
+	}
+	if len(r.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(r.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(r); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", r)
+}
+
+// The kind of business on the latest application. `null` until the account applies.
+type RetrievePreferencesResponseAdsCertificationsItemBusinessType string
+
+const (
+	RetrievePreferencesResponseAdsCertificationsItemBusinessTypeOnlinePharmacy             RetrievePreferencesResponseAdsCertificationsItemBusinessType = "online_pharmacy"
+	RetrievePreferencesResponseAdsCertificationsItemBusinessTypePharmaceuticalManufacturer RetrievePreferencesResponseAdsCertificationsItemBusinessType = "pharmaceutical_manufacturer"
+	RetrievePreferencesResponseAdsCertificationsItemBusinessTypeTelehealthProvider         RetrievePreferencesResponseAdsCertificationsItemBusinessType = "telehealth_provider"
+)
+
+func NewRetrievePreferencesResponseAdsCertificationsItemBusinessTypeFromString(s string) (RetrievePreferencesResponseAdsCertificationsItemBusinessType, error) {
+	switch s {
+	case "online_pharmacy":
+		return RetrievePreferencesResponseAdsCertificationsItemBusinessTypeOnlinePharmacy, nil
+	case "pharmaceutical_manufacturer":
+		return RetrievePreferencesResponseAdsCertificationsItemBusinessTypePharmaceuticalManufacturer, nil
+	case "telehealth_provider":
+		return RetrievePreferencesResponseAdsCertificationsItemBusinessTypeTelehealthProvider, nil
+	}
+	var t RetrievePreferencesResponseAdsCertificationsItemBusinessType
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (r RetrievePreferencesResponseAdsCertificationsItemBusinessType) Ptr() *RetrievePreferencesResponseAdsCertificationsItemBusinessType {
+	return &r
+}
+
+// The certification this entry describes.
+type RetrievePreferencesResponseAdsCertificationsItemCertificationType string
+
+const (
+	RetrievePreferencesResponseAdsCertificationsItemCertificationTypePrescriptionDrugAds RetrievePreferencesResponseAdsCertificationsItemCertificationType = "prescription_drug_ads"
+)
+
+func NewRetrievePreferencesResponseAdsCertificationsItemCertificationTypeFromString(s string) (RetrievePreferencesResponseAdsCertificationsItemCertificationType, error) {
+	switch s {
+	case "prescription_drug_ads":
+		return RetrievePreferencesResponseAdsCertificationsItemCertificationTypePrescriptionDrugAds, nil
+	}
+	var t RetrievePreferencesResponseAdsCertificationsItemCertificationType
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (r RetrievePreferencesResponseAdsCertificationsItemCertificationType) Ptr() *RetrievePreferencesResponseAdsCertificationsItemCertificationType {
+	return &r
+}
+
+// `not_started` until the account applies, `pending_information` while an application waits for answers, and `approved` once every field is answered. `denied` appears only on applications Whop closed.
+type RetrievePreferencesResponseAdsCertificationsItemStatus string
+
+const (
+	RetrievePreferencesResponseAdsCertificationsItemStatusNotStarted         RetrievePreferencesResponseAdsCertificationsItemStatus = "not_started"
+	RetrievePreferencesResponseAdsCertificationsItemStatusPendingInformation RetrievePreferencesResponseAdsCertificationsItemStatus = "pending_information"
+	RetrievePreferencesResponseAdsCertificationsItemStatusApproved           RetrievePreferencesResponseAdsCertificationsItemStatus = "approved"
+	RetrievePreferencesResponseAdsCertificationsItemStatusDenied             RetrievePreferencesResponseAdsCertificationsItemStatus = "denied"
+)
+
+func NewRetrievePreferencesResponseAdsCertificationsItemStatusFromString(s string) (RetrievePreferencesResponseAdsCertificationsItemStatus, error) {
+	switch s {
+	case "not_started":
+		return RetrievePreferencesResponseAdsCertificationsItemStatusNotStarted, nil
+	case "pending_information":
+		return RetrievePreferencesResponseAdsCertificationsItemStatusPendingInformation, nil
+	case "approved":
+		return RetrievePreferencesResponseAdsCertificationsItemStatusApproved, nil
+	case "denied":
+		return RetrievePreferencesResponseAdsCertificationsItemStatusDenied, nil
+	}
+	var t RetrievePreferencesResponseAdsCertificationsItemStatus
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (r RetrievePreferencesResponseAdsCertificationsItemStatus) Ptr() *RetrievePreferencesResponseAdsCertificationsItemStatus {
 	return &r
 }
 
@@ -2216,6 +2530,113 @@ func NewRetrievePreferencesResponseSubscriptionFailureBehaviorFromString(s strin
 
 func (r RetrievePreferencesResponseSubscriptionFailureBehavior) Ptr() *RetrievePreferencesResponseSubscriptionFailureBehavior {
 	return &r
+}
+
+var (
+	updatePreferencesRequestAdsCertificationsValueFieldStatus = big.NewInt(1 << 0)
+)
+
+type UpdatePreferencesRequestAdsCertificationsValue struct {
+	// Must be `pending_information`.
+	Status UpdatePreferencesRequestAdsCertificationsValueStatus `json:"status" url:"status"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (u *UpdatePreferencesRequestAdsCertificationsValue) GetStatus() UpdatePreferencesRequestAdsCertificationsValueStatus {
+	if u == nil {
+		return ""
+	}
+	return u.Status
+}
+
+func (u *UpdatePreferencesRequestAdsCertificationsValue) GetExtraProperties() map[string]interface{} {
+	if u == nil {
+		return nil
+	}
+	return u.extraProperties
+}
+
+func (u *UpdatePreferencesRequestAdsCertificationsValue) require(field *big.Int) {
+	next := new(big.Int)
+	if u.explicitFields != nil {
+		next.Set(u.explicitFields)
+	}
+	next.Or(next, field)
+	u.explicitFields = next
+}
+
+// SetStatus sets the Status field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdatePreferencesRequestAdsCertificationsValue) SetStatus(status UpdatePreferencesRequestAdsCertificationsValueStatus) {
+	u.Status = status
+	u.require(updatePreferencesRequestAdsCertificationsValueFieldStatus)
+}
+
+func (u *UpdatePreferencesRequestAdsCertificationsValue) UnmarshalJSON(data []byte) error {
+	type unmarshaler UpdatePreferencesRequestAdsCertificationsValue
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*u = UpdatePreferencesRequestAdsCertificationsValue(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *u)
+	if err != nil {
+		return err
+	}
+	u.extraProperties = extraProperties
+	u.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (u *UpdatePreferencesRequestAdsCertificationsValue) MarshalJSON() ([]byte, error) {
+	type embed UpdatePreferencesRequestAdsCertificationsValue
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*u),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, u.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (u *UpdatePreferencesRequestAdsCertificationsValue) String() string {
+	if u == nil {
+		return "<nil>"
+	}
+	if len(u.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(u.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(u); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", u)
+}
+
+// Must be `pending_information`.
+type UpdatePreferencesRequestAdsCertificationsValueStatus string
+
+const (
+	UpdatePreferencesRequestAdsCertificationsValueStatusPendingInformation UpdatePreferencesRequestAdsCertificationsValueStatus = "pending_information"
+)
+
+func NewUpdatePreferencesRequestAdsCertificationsValueStatusFromString(s string) (UpdatePreferencesRequestAdsCertificationsValueStatus, error) {
+	switch s {
+	case "pending_information":
+		return UpdatePreferencesRequestAdsCertificationsValueStatusPendingInformation, nil
+	}
+	var t UpdatePreferencesRequestAdsCertificationsValueStatus
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (u UpdatePreferencesRequestAdsCertificationsValueStatus) Ptr() *UpdatePreferencesRequestAdsCertificationsValueStatus {
+	return &u
 }
 
 var (
@@ -3633,37 +4054,38 @@ func (u UpdatePreferencesRequestSubscriptionFailureBehavior) Ptr() *UpdatePrefer
 
 var (
 	updatePreferencesResponseFieldAdsAgreement                            = big.NewInt(1 << 0)
-	updatePreferencesResponseFieldAdsPaymentMethods                       = big.NewInt(1 << 1)
-	updatePreferencesResponseFieldAdsReportingCurrency                    = big.NewInt(1 << 2)
-	updatePreferencesResponseFieldAdsSchedulingTimezone                   = big.NewInt(1 << 3)
-	updatePreferencesResponseFieldAdsTripleWhaleIntegration               = big.NewInt(1 << 4)
-	updatePreferencesResponseFieldAffiliateProgram                        = big.NewInt(1 << 5)
-	updatePreferencesResponseFieldAppleIapFeePayer                        = big.NewInt(1 << 6)
-	updatePreferencesResponseFieldCancellationEmails                      = big.NewInt(1 << 7)
-	updatePreferencesResponseFieldCardSurcharge                           = big.NewInt(1 << 8)
-	updatePreferencesResponseFieldCardsAutoTopUp                          = big.NewInt(1 << 9)
-	updatePreferencesResponseFieldCardsNotifications                      = big.NewInt(1 << 10)
-	updatePreferencesResponseFieldCoversSubaccountNegativeBalances        = big.NewInt(1 << 11)
-	updatePreferencesResponseFieldCustomerTracking                        = big.NewInt(1 << 12)
-	updatePreferencesResponseFieldDisputeFighterEnabled                   = big.NewInt(1 << 13)
-	updatePreferencesResponseFieldEconomicIntelligence                    = big.NewInt(1 << 14)
-	updatePreferencesResponseFieldEconomicIntelligenceAutoRenew           = big.NewInt(1 << 15)
-	updatePreferencesResponseFieldEconomicIntelligenceEndsAt              = big.NewInt(1 << 16)
-	updatePreferencesResponseFieldEconomicIntelligenceFeePercentage       = big.NewInt(1 << 17)
-	updatePreferencesResponseFieldEconomicIntelligenceFirstRenewalAt      = big.NewInt(1 << 18)
-	updatePreferencesResponseFieldEconomicIntelligenceOffers              = big.NewInt(1 << 19)
-	updatePreferencesResponseFieldEconomicIntelligencePreviousPeriod      = big.NewInt(1 << 20)
-	updatePreferencesResponseFieldFailedPaymentEmails                     = big.NewInt(1 << 21)
-	updatePreferencesResponseFieldFeedbackOptions                         = big.NewInt(1 << 22)
-	updatePreferencesResponseFieldMerchantOfRecord                        = big.NewInt(1 << 23)
-	updatePreferencesResponseFieldOffSessionPaymentRules                  = big.NewInt(1 << 24)
-	updatePreferencesResponseFieldPreferredSettlementCurrency             = big.NewInt(1 << 25)
-	updatePreferencesResponseFieldPreferredSettlementCurrencyChangeableAt = big.NewInt(1 << 26)
-	updatePreferencesResponseFieldRenewalReminderEmails                   = big.NewInt(1 << 27)
-	updatePreferencesResponseFieldReviewRequestEmails                     = big.NewInt(1 << 28)
-	updatePreferencesResponseFieldSubaccountNotifications                 = big.NewInt(1 << 29)
-	updatePreferencesResponseFieldSubaccountTeamViewOnly                  = big.NewInt(1 << 30)
-	updatePreferencesResponseFieldSubscriptionFailureBehavior             = big.NewInt(1 << 31)
+	updatePreferencesResponseFieldAdsCertifications                       = big.NewInt(1 << 1)
+	updatePreferencesResponseFieldAdsPaymentMethods                       = big.NewInt(1 << 2)
+	updatePreferencesResponseFieldAdsReportingCurrency                    = big.NewInt(1 << 3)
+	updatePreferencesResponseFieldAdsSchedulingTimezone                   = big.NewInt(1 << 4)
+	updatePreferencesResponseFieldAdsTripleWhaleIntegration               = big.NewInt(1 << 5)
+	updatePreferencesResponseFieldAffiliateProgram                        = big.NewInt(1 << 6)
+	updatePreferencesResponseFieldAppleIapFeePayer                        = big.NewInt(1 << 7)
+	updatePreferencesResponseFieldCancellationEmails                      = big.NewInt(1 << 8)
+	updatePreferencesResponseFieldCardSurcharge                           = big.NewInt(1 << 9)
+	updatePreferencesResponseFieldCardsAutoTopUp                          = big.NewInt(1 << 10)
+	updatePreferencesResponseFieldCardsNotifications                      = big.NewInt(1 << 11)
+	updatePreferencesResponseFieldCoversSubaccountNegativeBalances        = big.NewInt(1 << 12)
+	updatePreferencesResponseFieldCustomerTracking                        = big.NewInt(1 << 13)
+	updatePreferencesResponseFieldDisputeFighterEnabled                   = big.NewInt(1 << 14)
+	updatePreferencesResponseFieldEconomicIntelligence                    = big.NewInt(1 << 15)
+	updatePreferencesResponseFieldEconomicIntelligenceAutoRenew           = big.NewInt(1 << 16)
+	updatePreferencesResponseFieldEconomicIntelligenceEndsAt              = big.NewInt(1 << 17)
+	updatePreferencesResponseFieldEconomicIntelligenceFeePercentage       = big.NewInt(1 << 18)
+	updatePreferencesResponseFieldEconomicIntelligenceFirstRenewalAt      = big.NewInt(1 << 19)
+	updatePreferencesResponseFieldEconomicIntelligenceOffers              = big.NewInt(1 << 20)
+	updatePreferencesResponseFieldEconomicIntelligencePreviousPeriod      = big.NewInt(1 << 21)
+	updatePreferencesResponseFieldFailedPaymentEmails                     = big.NewInt(1 << 22)
+	updatePreferencesResponseFieldFeedbackOptions                         = big.NewInt(1 << 23)
+	updatePreferencesResponseFieldMerchantOfRecord                        = big.NewInt(1 << 24)
+	updatePreferencesResponseFieldOffSessionPaymentRules                  = big.NewInt(1 << 25)
+	updatePreferencesResponseFieldPreferredSettlementCurrency             = big.NewInt(1 << 26)
+	updatePreferencesResponseFieldPreferredSettlementCurrencyChangeableAt = big.NewInt(1 << 27)
+	updatePreferencesResponseFieldRenewalReminderEmails                   = big.NewInt(1 << 28)
+	updatePreferencesResponseFieldReviewRequestEmails                     = big.NewInt(1 << 29)
+	updatePreferencesResponseFieldSubaccountNotifications                 = big.NewInt(1 << 30)
+	updatePreferencesResponseFieldSubaccountTeamViewOnly                  = big.NewInt(1 << 31)
+	updatePreferencesResponseFieldSubscriptionFailureBehavior             = big.NewInt(1 << 32)
 )
 
 // updatePreferencesResponseNullableFields maps the wire names of UpdatePreferencesResponse's nullable fields (required or optional) to their field bits.
@@ -3685,6 +4107,8 @@ var updatePreferencesResponseNullableFields = map[string]*big.Int{
 type UpdatePreferencesResponse struct {
 	// The account's Whop Ads services and payment authorization agreement. While `pending_signature`, campaign launch is blocked; sign by answering `requested_information` via `PATCH /verifications/{id}`.
 	AdsAgreement *UpdatePreferencesResponseAdsAgreement `json:"ads_agreement" url:"ads_agreement"`
+	// The account's advertising certifications, one entry per certification type Whop offers. Start an application by setting a type's `status` to `pending_information` via `PATCH`, then answer the fields it requests via `GET`/`PATCH /verifications/{id}`. The application is approved when every field is answered.
+	AdsCertifications []*UpdatePreferencesResponseAdsCertificationsItem `json:"ads_certifications" url:"ads_certifications"`
 	// How the account pays for Whop Ads spend. `primary` is charged first; `backup` covers the charge when the primary fails. `null` until ads billing has been configured.
 	AdsPaymentMethods *UpdatePreferencesResponseAdsPaymentMethods `json:"ads_payment_methods,omitempty" url:"ads_payment_methods,omitempty"`
 	// Lowercase ISO currency code, such as `usd` or `eur`, used to display ad spend and stats. Defaults to `usd`.
@@ -3760,6 +4184,13 @@ func (u *UpdatePreferencesResponse) GetAdsAgreement() *UpdatePreferencesResponse
 		return nil
 	}
 	return u.AdsAgreement
+}
+
+func (u *UpdatePreferencesResponse) GetAdsCertifications() []*UpdatePreferencesResponseAdsCertificationsItem {
+	if u == nil {
+		return nil
+	}
+	return u.AdsCertifications
 }
 
 func (u *UpdatePreferencesResponse) GetAdsPaymentMethods() *UpdatePreferencesResponseAdsPaymentMethods {
@@ -4000,6 +4431,13 @@ func (u *UpdatePreferencesResponse) require(field *big.Int) {
 func (u *UpdatePreferencesResponse) SetAdsAgreement(adsAgreement *UpdatePreferencesResponseAdsAgreement) {
 	u.AdsAgreement = adsAgreement
 	u.require(updatePreferencesResponseFieldAdsAgreement)
+}
+
+// SetAdsCertifications sets the AdsCertifications field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdatePreferencesResponse) SetAdsCertifications(adsCertifications []*UpdatePreferencesResponseAdsCertificationsItem) {
+	u.AdsCertifications = adsCertifications
+	u.require(updatePreferencesResponseFieldAdsCertifications)
 }
 
 // SetAdsPaymentMethods sets the AdsPaymentMethods field and marks it as non-optional;
@@ -4444,6 +4882,303 @@ func NewUpdatePreferencesResponseAdsAgreementStatusFromString(s string) (UpdateP
 }
 
 func (u UpdatePreferencesResponseAdsAgreementStatus) Ptr() *UpdatePreferencesResponseAdsAgreementStatus {
+	return &u
+}
+
+var (
+	updatePreferencesResponseAdsCertificationsItemFieldBusinessName      = big.NewInt(1 << 0)
+	updatePreferencesResponseAdsCertificationsItemFieldBusinessType      = big.NewInt(1 << 1)
+	updatePreferencesResponseAdsCertificationsItemFieldCertificationType = big.NewInt(1 << 2)
+	updatePreferencesResponseAdsCertificationsItemFieldCountries         = big.NewInt(1 << 3)
+	updatePreferencesResponseAdsCertificationsItemFieldDenialReason      = big.NewInt(1 << 4)
+	updatePreferencesResponseAdsCertificationsItemFieldRequestID         = big.NewInt(1 << 5)
+	updatePreferencesResponseAdsCertificationsItemFieldStatus            = big.NewInt(1 << 6)
+	updatePreferencesResponseAdsCertificationsItemFieldURL               = big.NewInt(1 << 7)
+)
+
+// updatePreferencesResponseAdsCertificationsItemNullableFields maps the wire names of UpdatePreferencesResponseAdsCertificationsItem's nullable fields (required or optional) to their field bits.
+var updatePreferencesResponseAdsCertificationsItemNullableFields = map[string]*big.Int{
+	"business_name": updatePreferencesResponseAdsCertificationsItemFieldBusinessName,
+	"business_type": updatePreferencesResponseAdsCertificationsItemFieldBusinessType,
+	"denial_reason": updatePreferencesResponseAdsCertificationsItemFieldDenialReason,
+	"request_id":    updatePreferencesResponseAdsCertificationsItemFieldRequestID,
+	"url":           updatePreferencesResponseAdsCertificationsItemFieldURL,
+}
+
+type UpdatePreferencesResponseAdsCertificationsItem struct {
+	// The business name on the latest application.
+	BusinessName *string `json:"business_name,omitempty" url:"business_name,omitempty"`
+	// The kind of business on the latest application. `null` until the account applies.
+	BusinessType *UpdatePreferencesResponseAdsCertificationsItemBusinessType `json:"business_type,omitempty" url:"business_type,omitempty"`
+	// The certification this entry describes.
+	CertificationType UpdatePreferencesResponseAdsCertificationsItemCertificationType `json:"certification_type" url:"certification_type"`
+	// Countries the latest application covers, as ISO 3166-1 alpha-2 codes.
+	Countries []string `json:"countries" url:"countries"`
+	// Why the latest application was denied. `null` unless `status` is `denied`.
+	DenialReason *string `json:"denial_reason,omitempty" url:"denial_reason,omitempty"`
+	// The latest application's request ID, prefixed `inrq_`. `null` until the account applies.
+	RequestID *string `json:"request_id,omitempty" url:"request_id,omitempty"`
+	// `not_started` until the account applies, `pending_information` while an application waits for answers, and `approved` once every field is answered. `denied` appears only on applications Whop closed.
+	Status UpdatePreferencesResponseAdsCertificationsItemStatus `json:"status" url:"status"`
+	// The LegitScript-certified website on the latest application. While the certification is approved, every ad on the account must link to this domain.
+	URL *string `json:"url,omitempty" url:"url,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (u *UpdatePreferencesResponseAdsCertificationsItem) GetBusinessName() *string {
+	if u == nil {
+		return nil
+	}
+	return u.BusinessName
+}
+
+func (u *UpdatePreferencesResponseAdsCertificationsItem) GetBusinessType() *UpdatePreferencesResponseAdsCertificationsItemBusinessType {
+	if u == nil {
+		return nil
+	}
+	return u.BusinessType
+}
+
+func (u *UpdatePreferencesResponseAdsCertificationsItem) GetCertificationType() UpdatePreferencesResponseAdsCertificationsItemCertificationType {
+	if u == nil {
+		return ""
+	}
+	return u.CertificationType
+}
+
+func (u *UpdatePreferencesResponseAdsCertificationsItem) GetCountries() []string {
+	if u == nil {
+		return nil
+	}
+	return u.Countries
+}
+
+func (u *UpdatePreferencesResponseAdsCertificationsItem) GetDenialReason() *string {
+	if u == nil {
+		return nil
+	}
+	return u.DenialReason
+}
+
+func (u *UpdatePreferencesResponseAdsCertificationsItem) GetRequestID() *string {
+	if u == nil {
+		return nil
+	}
+	return u.RequestID
+}
+
+func (u *UpdatePreferencesResponseAdsCertificationsItem) GetStatus() UpdatePreferencesResponseAdsCertificationsItemStatus {
+	if u == nil {
+		return ""
+	}
+	return u.Status
+}
+
+func (u *UpdatePreferencesResponseAdsCertificationsItem) GetURL() *string {
+	if u == nil {
+		return nil
+	}
+	return u.URL
+}
+
+func (u *UpdatePreferencesResponseAdsCertificationsItem) GetExtraProperties() map[string]interface{} {
+	if u == nil {
+		return nil
+	}
+	return u.extraProperties
+}
+
+func (u *UpdatePreferencesResponseAdsCertificationsItem) require(field *big.Int) {
+	next := new(big.Int)
+	if u.explicitFields != nil {
+		next.Set(u.explicitFields)
+	}
+	next.Or(next, field)
+	u.explicitFields = next
+}
+
+// SetBusinessName sets the BusinessName field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdatePreferencesResponseAdsCertificationsItem) SetBusinessName(businessName *string) {
+	u.BusinessName = businessName
+	u.require(updatePreferencesResponseAdsCertificationsItemFieldBusinessName)
+}
+
+// SetBusinessType sets the BusinessType field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdatePreferencesResponseAdsCertificationsItem) SetBusinessType(businessType *UpdatePreferencesResponseAdsCertificationsItemBusinessType) {
+	u.BusinessType = businessType
+	u.require(updatePreferencesResponseAdsCertificationsItemFieldBusinessType)
+}
+
+// SetCertificationType sets the CertificationType field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdatePreferencesResponseAdsCertificationsItem) SetCertificationType(certificationType UpdatePreferencesResponseAdsCertificationsItemCertificationType) {
+	u.CertificationType = certificationType
+	u.require(updatePreferencesResponseAdsCertificationsItemFieldCertificationType)
+}
+
+// SetCountries sets the Countries field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdatePreferencesResponseAdsCertificationsItem) SetCountries(countries []string) {
+	u.Countries = countries
+	u.require(updatePreferencesResponseAdsCertificationsItemFieldCountries)
+}
+
+// SetDenialReason sets the DenialReason field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdatePreferencesResponseAdsCertificationsItem) SetDenialReason(denialReason *string) {
+	u.DenialReason = denialReason
+	u.require(updatePreferencesResponseAdsCertificationsItemFieldDenialReason)
+}
+
+// SetRequestID sets the RequestID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdatePreferencesResponseAdsCertificationsItem) SetRequestID(requestID *string) {
+	u.RequestID = requestID
+	u.require(updatePreferencesResponseAdsCertificationsItemFieldRequestID)
+}
+
+// SetStatus sets the Status field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdatePreferencesResponseAdsCertificationsItem) SetStatus(status UpdatePreferencesResponseAdsCertificationsItemStatus) {
+	u.Status = status
+	u.require(updatePreferencesResponseAdsCertificationsItemFieldStatus)
+}
+
+// SetURL sets the URL field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdatePreferencesResponseAdsCertificationsItem) SetURL(url *string) {
+	u.URL = url
+	u.require(updatePreferencesResponseAdsCertificationsItemFieldURL)
+}
+
+func (u *UpdatePreferencesResponseAdsCertificationsItem) UnmarshalJSON(data []byte) error {
+	type unmarshaler UpdatePreferencesResponseAdsCertificationsItem
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*u = UpdatePreferencesResponseAdsCertificationsItem(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *u)
+	if err != nil {
+		return err
+	}
+	u.extraProperties = extraProperties
+	presentFields, err := internal.ExplicitFieldsFromJSON(data, updatePreferencesResponseAdsCertificationsItemNullableFields)
+	if err != nil {
+		return err
+	}
+	if presentFields != nil {
+		u.require(presentFields)
+	}
+	u.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (u *UpdatePreferencesResponseAdsCertificationsItem) MarshalJSON() ([]byte, error) {
+	type embed UpdatePreferencesResponseAdsCertificationsItem
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*u),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, u.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (u *UpdatePreferencesResponseAdsCertificationsItem) String() string {
+	if u == nil {
+		return "<nil>"
+	}
+	if len(u.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(u.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(u); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", u)
+}
+
+// The kind of business on the latest application. `null` until the account applies.
+type UpdatePreferencesResponseAdsCertificationsItemBusinessType string
+
+const (
+	UpdatePreferencesResponseAdsCertificationsItemBusinessTypeOnlinePharmacy             UpdatePreferencesResponseAdsCertificationsItemBusinessType = "online_pharmacy"
+	UpdatePreferencesResponseAdsCertificationsItemBusinessTypePharmaceuticalManufacturer UpdatePreferencesResponseAdsCertificationsItemBusinessType = "pharmaceutical_manufacturer"
+	UpdatePreferencesResponseAdsCertificationsItemBusinessTypeTelehealthProvider         UpdatePreferencesResponseAdsCertificationsItemBusinessType = "telehealth_provider"
+)
+
+func NewUpdatePreferencesResponseAdsCertificationsItemBusinessTypeFromString(s string) (UpdatePreferencesResponseAdsCertificationsItemBusinessType, error) {
+	switch s {
+	case "online_pharmacy":
+		return UpdatePreferencesResponseAdsCertificationsItemBusinessTypeOnlinePharmacy, nil
+	case "pharmaceutical_manufacturer":
+		return UpdatePreferencesResponseAdsCertificationsItemBusinessTypePharmaceuticalManufacturer, nil
+	case "telehealth_provider":
+		return UpdatePreferencesResponseAdsCertificationsItemBusinessTypeTelehealthProvider, nil
+	}
+	var t UpdatePreferencesResponseAdsCertificationsItemBusinessType
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (u UpdatePreferencesResponseAdsCertificationsItemBusinessType) Ptr() *UpdatePreferencesResponseAdsCertificationsItemBusinessType {
+	return &u
+}
+
+// The certification this entry describes.
+type UpdatePreferencesResponseAdsCertificationsItemCertificationType string
+
+const (
+	UpdatePreferencesResponseAdsCertificationsItemCertificationTypePrescriptionDrugAds UpdatePreferencesResponseAdsCertificationsItemCertificationType = "prescription_drug_ads"
+)
+
+func NewUpdatePreferencesResponseAdsCertificationsItemCertificationTypeFromString(s string) (UpdatePreferencesResponseAdsCertificationsItemCertificationType, error) {
+	switch s {
+	case "prescription_drug_ads":
+		return UpdatePreferencesResponseAdsCertificationsItemCertificationTypePrescriptionDrugAds, nil
+	}
+	var t UpdatePreferencesResponseAdsCertificationsItemCertificationType
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (u UpdatePreferencesResponseAdsCertificationsItemCertificationType) Ptr() *UpdatePreferencesResponseAdsCertificationsItemCertificationType {
+	return &u
+}
+
+// `not_started` until the account applies, `pending_information` while an application waits for answers, and `approved` once every field is answered. `denied` appears only on applications Whop closed.
+type UpdatePreferencesResponseAdsCertificationsItemStatus string
+
+const (
+	UpdatePreferencesResponseAdsCertificationsItemStatusNotStarted         UpdatePreferencesResponseAdsCertificationsItemStatus = "not_started"
+	UpdatePreferencesResponseAdsCertificationsItemStatusPendingInformation UpdatePreferencesResponseAdsCertificationsItemStatus = "pending_information"
+	UpdatePreferencesResponseAdsCertificationsItemStatusApproved           UpdatePreferencesResponseAdsCertificationsItemStatus = "approved"
+	UpdatePreferencesResponseAdsCertificationsItemStatusDenied             UpdatePreferencesResponseAdsCertificationsItemStatus = "denied"
+)
+
+func NewUpdatePreferencesResponseAdsCertificationsItemStatusFromString(s string) (UpdatePreferencesResponseAdsCertificationsItemStatus, error) {
+	switch s {
+	case "not_started":
+		return UpdatePreferencesResponseAdsCertificationsItemStatusNotStarted, nil
+	case "pending_information":
+		return UpdatePreferencesResponseAdsCertificationsItemStatusPendingInformation, nil
+	case "approved":
+		return UpdatePreferencesResponseAdsCertificationsItemStatusApproved, nil
+	case "denied":
+		return UpdatePreferencesResponseAdsCertificationsItemStatusDenied, nil
+	}
+	var t UpdatePreferencesResponseAdsCertificationsItemStatus
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (u UpdatePreferencesResponseAdsCertificationsItemStatus) Ptr() *UpdatePreferencesResponseAdsCertificationsItemStatus {
 	return &u
 }
 
@@ -5813,36 +6548,39 @@ func (u UpdatePreferencesResponseSubscriptionFailureBehavior) Ptr() *UpdatePrefe
 
 var (
 	updatePreferencesRequestFieldAccountID                        = big.NewInt(1 << 0)
-	updatePreferencesRequestFieldAdsPaymentMethods                = big.NewInt(1 << 1)
-	updatePreferencesRequestFieldAdsReportingCurrency             = big.NewInt(1 << 2)
-	updatePreferencesRequestFieldAdsSchedulingTimezone            = big.NewInt(1 << 3)
-	updatePreferencesRequestFieldAdsTripleWhaleIntegration        = big.NewInt(1 << 4)
-	updatePreferencesRequestFieldAffiliateProgram                 = big.NewInt(1 << 5)
-	updatePreferencesRequestFieldAppleIapFeePayer                 = big.NewInt(1 << 6)
-	updatePreferencesRequestFieldCancellationEmails               = big.NewInt(1 << 7)
-	updatePreferencesRequestFieldCardSurcharge                    = big.NewInt(1 << 8)
-	updatePreferencesRequestFieldCardsAutoTopUp                   = big.NewInt(1 << 9)
-	updatePreferencesRequestFieldCardsNotifications               = big.NewInt(1 << 10)
-	updatePreferencesRequestFieldCoversSubaccountNegativeBalances = big.NewInt(1 << 11)
-	updatePreferencesRequestFieldCustomerTracking                 = big.NewInt(1 << 12)
-	updatePreferencesRequestFieldDisputeFighterEnabled            = big.NewInt(1 << 13)
-	updatePreferencesRequestFieldEconomicIntelligenceAutoRenew    = big.NewInt(1 << 14)
-	updatePreferencesRequestFieldEconomicIntelligenceDurationKey  = big.NewInt(1 << 15)
-	updatePreferencesRequestFieldFailedPaymentEmails              = big.NewInt(1 << 16)
-	updatePreferencesRequestFieldFeedbackOptions                  = big.NewInt(1 << 17)
-	updatePreferencesRequestFieldMerchantOfRecord                 = big.NewInt(1 << 18)
-	updatePreferencesRequestFieldOffSessionPaymentRules           = big.NewInt(1 << 19)
-	updatePreferencesRequestFieldPreferredSettlementCurrency      = big.NewInt(1 << 20)
-	updatePreferencesRequestFieldRenewalReminderEmails            = big.NewInt(1 << 21)
-	updatePreferencesRequestFieldReviewRequestEmails              = big.NewInt(1 << 22)
-	updatePreferencesRequestFieldSubaccountNotifications          = big.NewInt(1 << 23)
-	updatePreferencesRequestFieldSubaccountTeamViewOnly           = big.NewInt(1 << 24)
-	updatePreferencesRequestFieldSubscriptionFailureBehavior      = big.NewInt(1 << 25)
+	updatePreferencesRequestFieldAdsCertifications                = big.NewInt(1 << 1)
+	updatePreferencesRequestFieldAdsPaymentMethods                = big.NewInt(1 << 2)
+	updatePreferencesRequestFieldAdsReportingCurrency             = big.NewInt(1 << 3)
+	updatePreferencesRequestFieldAdsSchedulingTimezone            = big.NewInt(1 << 4)
+	updatePreferencesRequestFieldAdsTripleWhaleIntegration        = big.NewInt(1 << 5)
+	updatePreferencesRequestFieldAffiliateProgram                 = big.NewInt(1 << 6)
+	updatePreferencesRequestFieldAppleIapFeePayer                 = big.NewInt(1 << 7)
+	updatePreferencesRequestFieldCancellationEmails               = big.NewInt(1 << 8)
+	updatePreferencesRequestFieldCardSurcharge                    = big.NewInt(1 << 9)
+	updatePreferencesRequestFieldCardsAutoTopUp                   = big.NewInt(1 << 10)
+	updatePreferencesRequestFieldCardsNotifications               = big.NewInt(1 << 11)
+	updatePreferencesRequestFieldCoversSubaccountNegativeBalances = big.NewInt(1 << 12)
+	updatePreferencesRequestFieldCustomerTracking                 = big.NewInt(1 << 13)
+	updatePreferencesRequestFieldDisputeFighterEnabled            = big.NewInt(1 << 14)
+	updatePreferencesRequestFieldEconomicIntelligenceAutoRenew    = big.NewInt(1 << 15)
+	updatePreferencesRequestFieldEconomicIntelligenceDurationKey  = big.NewInt(1 << 16)
+	updatePreferencesRequestFieldFailedPaymentEmails              = big.NewInt(1 << 17)
+	updatePreferencesRequestFieldFeedbackOptions                  = big.NewInt(1 << 18)
+	updatePreferencesRequestFieldMerchantOfRecord                 = big.NewInt(1 << 19)
+	updatePreferencesRequestFieldOffSessionPaymentRules           = big.NewInt(1 << 20)
+	updatePreferencesRequestFieldPreferredSettlementCurrency      = big.NewInt(1 << 21)
+	updatePreferencesRequestFieldRenewalReminderEmails            = big.NewInt(1 << 22)
+	updatePreferencesRequestFieldReviewRequestEmails              = big.NewInt(1 << 23)
+	updatePreferencesRequestFieldSubaccountNotifications          = big.NewInt(1 << 24)
+	updatePreferencesRequestFieldSubaccountTeamViewOnly           = big.NewInt(1 << 25)
+	updatePreferencesRequestFieldSubscriptionFailureBehavior      = big.NewInt(1 << 26)
 )
 
 type UpdatePreferencesRequest struct {
 	// Account ID, prefixed `biz_`.
 	AccountID string `json:"-" url:"-"`
+	// Opens an advertising certification application, keyed by certification type (`prescription_drug_ads`). Set the entry's `status` to `pending_information` to start, then answer the requested fields with `PATCH /verifications/{id}`. The application is approved when every field is answered. Only one application per type can be open at a time. Requires the `ad_campaign:create` scope on your API key.
+	AdsCertifications map[string]*UpdatePreferencesRequestAdsCertificationsValue `json:"ads_certifications,omitempty" url:"-"`
 	// How the account pays for Whop Ads spend. Requires `primary`; `backup` is optional and covers the charge when the primary fails. Requires the `ad_campaign:create` scope on your API key. Configuring a `card` requires a user token; account API keys can configure only `platform_balance` sources.
 	AdsPaymentMethods *UpdatePreferencesRequestAdsPaymentMethods `json:"ads_payment_methods,omitempty" url:"-"`
 	// Lowercase ISO currency code, such as `usd` or `eur`, used to display ad spend and stats. Defaults to `usd`. Requires the `ad_campaign:create` scope on your API key.
@@ -5912,6 +6650,13 @@ func (u *UpdatePreferencesRequest) require(field *big.Int) {
 func (u *UpdatePreferencesRequest) SetAccountID(accountID string) {
 	u.AccountID = accountID
 	u.require(updatePreferencesRequestFieldAccountID)
+}
+
+// SetAdsCertifications sets the AdsCertifications field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdatePreferencesRequest) SetAdsCertifications(adsCertifications map[string]*UpdatePreferencesRequestAdsCertificationsValue) {
+	u.AdsCertifications = adsCertifications
+	u.require(updatePreferencesRequestFieldAdsCertifications)
 }
 
 // SetAdsPaymentMethods sets the AdsPaymentMethods field and marks it as non-optional;

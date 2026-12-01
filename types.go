@@ -4757,37 +4757,38 @@ func (a *AccountParentFeesValue) String() string {
 
 var (
 	accountPreferencesFieldAdsAgreement                            = big.NewInt(1 << 0)
-	accountPreferencesFieldAdsPaymentMethods                       = big.NewInt(1 << 1)
-	accountPreferencesFieldAdsReportingCurrency                    = big.NewInt(1 << 2)
-	accountPreferencesFieldAdsSchedulingTimezone                   = big.NewInt(1 << 3)
-	accountPreferencesFieldAdsTripleWhaleIntegration               = big.NewInt(1 << 4)
-	accountPreferencesFieldAffiliateProgram                        = big.NewInt(1 << 5)
-	accountPreferencesFieldAppleIapFeePayer                        = big.NewInt(1 << 6)
-	accountPreferencesFieldCancellationEmails                      = big.NewInt(1 << 7)
-	accountPreferencesFieldCardSurcharge                           = big.NewInt(1 << 8)
-	accountPreferencesFieldCardsAutoTopUp                          = big.NewInt(1 << 9)
-	accountPreferencesFieldCardsNotifications                      = big.NewInt(1 << 10)
-	accountPreferencesFieldCoversSubaccountNegativeBalances        = big.NewInt(1 << 11)
-	accountPreferencesFieldCustomerTracking                        = big.NewInt(1 << 12)
-	accountPreferencesFieldDisputeFighterEnabled                   = big.NewInt(1 << 13)
-	accountPreferencesFieldEconomicIntelligence                    = big.NewInt(1 << 14)
-	accountPreferencesFieldEconomicIntelligenceAutoRenew           = big.NewInt(1 << 15)
-	accountPreferencesFieldEconomicIntelligenceEndsAt              = big.NewInt(1 << 16)
-	accountPreferencesFieldEconomicIntelligenceFeePercentage       = big.NewInt(1 << 17)
-	accountPreferencesFieldEconomicIntelligenceFirstRenewalAt      = big.NewInt(1 << 18)
-	accountPreferencesFieldEconomicIntelligenceOffers              = big.NewInt(1 << 19)
-	accountPreferencesFieldEconomicIntelligencePreviousPeriod      = big.NewInt(1 << 20)
-	accountPreferencesFieldFailedPaymentEmails                     = big.NewInt(1 << 21)
-	accountPreferencesFieldFeedbackOptions                         = big.NewInt(1 << 22)
-	accountPreferencesFieldMerchantOfRecord                        = big.NewInt(1 << 23)
-	accountPreferencesFieldOffSessionPaymentRules                  = big.NewInt(1 << 24)
-	accountPreferencesFieldPreferredSettlementCurrency             = big.NewInt(1 << 25)
-	accountPreferencesFieldPreferredSettlementCurrencyChangeableAt = big.NewInt(1 << 26)
-	accountPreferencesFieldRenewalReminderEmails                   = big.NewInt(1 << 27)
-	accountPreferencesFieldReviewRequestEmails                     = big.NewInt(1 << 28)
-	accountPreferencesFieldSubaccountNotifications                 = big.NewInt(1 << 29)
-	accountPreferencesFieldSubaccountTeamViewOnly                  = big.NewInt(1 << 30)
-	accountPreferencesFieldSubscriptionFailureBehavior             = big.NewInt(1 << 31)
+	accountPreferencesFieldAdsCertifications                       = big.NewInt(1 << 1)
+	accountPreferencesFieldAdsPaymentMethods                       = big.NewInt(1 << 2)
+	accountPreferencesFieldAdsReportingCurrency                    = big.NewInt(1 << 3)
+	accountPreferencesFieldAdsSchedulingTimezone                   = big.NewInt(1 << 4)
+	accountPreferencesFieldAdsTripleWhaleIntegration               = big.NewInt(1 << 5)
+	accountPreferencesFieldAffiliateProgram                        = big.NewInt(1 << 6)
+	accountPreferencesFieldAppleIapFeePayer                        = big.NewInt(1 << 7)
+	accountPreferencesFieldCancellationEmails                      = big.NewInt(1 << 8)
+	accountPreferencesFieldCardSurcharge                           = big.NewInt(1 << 9)
+	accountPreferencesFieldCardsAutoTopUp                          = big.NewInt(1 << 10)
+	accountPreferencesFieldCardsNotifications                      = big.NewInt(1 << 11)
+	accountPreferencesFieldCoversSubaccountNegativeBalances        = big.NewInt(1 << 12)
+	accountPreferencesFieldCustomerTracking                        = big.NewInt(1 << 13)
+	accountPreferencesFieldDisputeFighterEnabled                   = big.NewInt(1 << 14)
+	accountPreferencesFieldEconomicIntelligence                    = big.NewInt(1 << 15)
+	accountPreferencesFieldEconomicIntelligenceAutoRenew           = big.NewInt(1 << 16)
+	accountPreferencesFieldEconomicIntelligenceEndsAt              = big.NewInt(1 << 17)
+	accountPreferencesFieldEconomicIntelligenceFeePercentage       = big.NewInt(1 << 18)
+	accountPreferencesFieldEconomicIntelligenceFirstRenewalAt      = big.NewInt(1 << 19)
+	accountPreferencesFieldEconomicIntelligenceOffers              = big.NewInt(1 << 20)
+	accountPreferencesFieldEconomicIntelligencePreviousPeriod      = big.NewInt(1 << 21)
+	accountPreferencesFieldFailedPaymentEmails                     = big.NewInt(1 << 22)
+	accountPreferencesFieldFeedbackOptions                         = big.NewInt(1 << 23)
+	accountPreferencesFieldMerchantOfRecord                        = big.NewInt(1 << 24)
+	accountPreferencesFieldOffSessionPaymentRules                  = big.NewInt(1 << 25)
+	accountPreferencesFieldPreferredSettlementCurrency             = big.NewInt(1 << 26)
+	accountPreferencesFieldPreferredSettlementCurrencyChangeableAt = big.NewInt(1 << 27)
+	accountPreferencesFieldRenewalReminderEmails                   = big.NewInt(1 << 28)
+	accountPreferencesFieldReviewRequestEmails                     = big.NewInt(1 << 29)
+	accountPreferencesFieldSubaccountNotifications                 = big.NewInt(1 << 30)
+	accountPreferencesFieldSubaccountTeamViewOnly                  = big.NewInt(1 << 31)
+	accountPreferencesFieldSubscriptionFailureBehavior             = big.NewInt(1 << 32)
 )
 
 // accountPreferencesNullableFields maps the wire names of AccountPreferences's nullable fields (required or optional) to their field bits.
@@ -4808,7 +4809,8 @@ var accountPreferencesNullableFields = map[string]*big.Int{
 
 type AccountPreferences struct {
 	// The account's Whop Ads services and payment authorization agreement. `status` is `not_required`, `pending_signature` (a signature has been requested and campaign launch is blocked until it is provided), or `signed`. While pending, read the fields to answer from `GET /verifications/{id}` and sign by submitting them via `PATCH /verifications/{id}`.
-	AdsAgreement map[string]any `json:"ads_agreement" url:"ads_agreement"`
+	AdsAgreement      map[string]any   `json:"ads_agreement" url:"ads_agreement"`
+	AdsCertifications []map[string]any `json:"ads_certifications" url:"ads_certifications"`
 	// How the account pays for Whop Ads spend. `primary` is charged first; `backup` covers the charge when it fails. Each entry has a `type` of `platform_balance` (id `ldgr_`) or `card` (id `payt_`), plus display fields so the configured source renders even for a viewer who doesn't own it. `backup` is `null` when only one method is configured. `null` until ads billing has been configured.
 	AdsPaymentMethods map[string]any `json:"ads_payment_methods,omitempty" url:"ads_payment_methods,omitempty"`
 	// Lowercase ISO currency code, such as `usd` or `eur`, used to display ad spend and stats. Defaults to `usd`.
@@ -4882,6 +4884,13 @@ func (a *AccountPreferences) GetAdsAgreement() map[string]any {
 		return nil
 	}
 	return a.AdsAgreement
+}
+
+func (a *AccountPreferences) GetAdsCertifications() []map[string]any {
+	if a == nil {
+		return nil
+	}
+	return a.AdsCertifications
 }
 
 func (a *AccountPreferences) GetAdsPaymentMethods() map[string]any {
@@ -5122,6 +5131,13 @@ func (a *AccountPreferences) require(field *big.Int) {
 func (a *AccountPreferences) SetAdsAgreement(adsAgreement map[string]any) {
 	a.AdsAgreement = adsAgreement
 	a.require(accountPreferencesFieldAdsAgreement)
+}
+
+// SetAdsCertifications sets the AdsCertifications field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AccountPreferences) SetAdsCertifications(adsCertifications []map[string]any) {
+	a.AdsCertifications = adsCertifications
+	a.require(accountPreferencesFieldAdsCertifications)
 }
 
 // SetAdsPaymentMethods sets the AdsPaymentMethods field and marks it as non-optional;
