@@ -845,6 +845,14 @@ func TestSettersAutomationStep(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetPurpose", func(t *testing.T) {
+		obj := &AutomationStep{}
+		var fernTestValuePurpose *AutomationStepPurpose
+		obj.SetPurpose(fernTestValuePurpose)
+		assert.Equal(t, fernTestValuePurpose, obj.Purpose)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 	t.Run("SetSender", func(t *testing.T) {
 		obj := &AutomationStep{}
 		var fernTestValueSender *AutomationStepSender
@@ -1100,6 +1108,39 @@ func TestGettersAutomationStep(t *testing.T) {
 			}
 		}()
 		_ = obj.GetPreviousStepID() // Should return zero value
+	})
+
+	t.Run("GetPurpose", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AutomationStep{}
+		var expected *AutomationStepPurpose
+		obj.Purpose = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetPurpose(), "getter should return the property value")
+	})
+
+	t.Run("GetPurpose_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AutomationStep{}
+		obj.Purpose = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetPurpose(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetPurpose_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AutomationStep
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetPurpose() // Should return zero value
 	})
 
 	t.Run("GetSender", func(t *testing.T) {
@@ -1465,6 +1506,37 @@ func TestSettersMarkExplicitAutomationStep(t *testing.T) {
 
 		// Act
 		obj.SetPreviousStepID(fernTestValuePreviousStepID)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetPurpose_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AutomationStep{}
+		var fernTestValuePurpose *AutomationStepPurpose
+
+		// Act
+		obj.SetPurpose(fernTestValuePurpose)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -3939,6 +4011,7 @@ func TestJSONMarshalingListAutomationStepsResponsePageInfo(t *testing.T) {
 func TestRequiredNullableRoundTripAutomationStep(t *testing.T) {
 	requiredNullableKeys := []string{
 		"previous_step_id",
+		"purpose",
 		"sender",
 		"source_code",
 	}
@@ -3953,7 +4026,7 @@ func TestRequiredNullableRoundTripAutomationStep(t *testing.T) {
 	t.Run("NullPreserved", func(t *testing.T) {
 		t.Parallel()
 		var obj AutomationStep
-		require.NoError(t, json.Unmarshal([]byte(`{"previous_step_id":null,"sender":null,"source_code":null}`), &obj))
+		require.NoError(t, json.Unmarshal([]byte(`{"previous_step_id":null,"purpose":null,"sender":null,"source_code":null}`), &obj))
 		result := marshalToMap(t, &obj)
 		for _, key := range requiredNullableKeys {
 			value, ok := result[key]
@@ -4439,6 +4512,35 @@ func TestEnumAutomationStepPreviewOutcome(t *testing.T) {
 
 	t.Run("Ptr", func(t *testing.T) {
 		val, err := NewAutomationStepPreviewOutcomeFromString("sent")
+		assert.NoError(t, err)
+		ptr := val.Ptr()
+		assert.NotNil(t, ptr)
+		assert.Equal(t, val, *ptr)
+	})
+}
+
+func TestEnumAutomationStepPurpose(t *testing.T) {
+	t.Run("NewFromString_transactional", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAutomationStepPurposeFromString("transactional")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AutomationStepPurpose("transactional"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_marketing", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAutomationStepPurposeFromString("marketing")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AutomationStepPurpose("marketing"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_Invalid", func(t *testing.T) {
+		_, err := NewAutomationStepPurposeFromString("invalid_value_that_does_not_exist")
+		assert.Error(t, err)
+	})
+
+	t.Run("Ptr", func(t *testing.T) {
+		val, err := NewAutomationStepPurposeFromString("transactional")
 		assert.NoError(t, err)
 		ptr := val.Ptr()
 		assert.NotNil(t, ptr)

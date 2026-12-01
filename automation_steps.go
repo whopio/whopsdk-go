@@ -339,16 +339,18 @@ var (
 	automationStepFieldIssues                  = big.NewInt(1 << 5)
 	automationStepFieldKey                     = big.NewInt(1 << 6)
 	automationStepFieldPreviousStepID          = big.NewInt(1 << 7)
-	automationStepFieldSender                  = big.NewInt(1 << 8)
-	automationStepFieldSourceCode              = big.NewInt(1 << 9)
-	automationStepFieldUpdatedAt               = big.NewInt(1 << 10)
-	automationStepFieldVersion                 = big.NewInt(1 << 11)
-	automationStepFieldWaitingEnrollmentsCount = big.NewInt(1 << 12)
+	automationStepFieldPurpose                 = big.NewInt(1 << 8)
+	automationStepFieldSender                  = big.NewInt(1 << 9)
+	automationStepFieldSourceCode              = big.NewInt(1 << 10)
+	automationStepFieldUpdatedAt               = big.NewInt(1 << 11)
+	automationStepFieldVersion                 = big.NewInt(1 << 12)
+	automationStepFieldWaitingEnrollmentsCount = big.NewInt(1 << 13)
 )
 
 // automationStepNullableFields maps the wire names of AutomationStep's nullable fields (required or optional) to their field bits.
 var automationStepNullableFields = map[string]*big.Int{
 	"previous_step_id": automationStepFieldPreviousStepID,
+	"purpose":          automationStepFieldPurpose,
 	"sender":           automationStepFieldSender,
 	"source_code":      automationStepFieldSourceCode,
 }
@@ -369,6 +371,8 @@ type AutomationStep struct {
 	Key int `json:"key" url:"key"`
 	// ID of the step this one runs after, prefixed `atos_`. `null` when it runs first, directly after the member enrolls.
 	PreviousStepID *string `json:"previous_step_id,omitempty" url:"previous_step_id,omitempty"`
+	// Whether this step's message is `transactional` or `marketing`. `null` when its code is being classified.
+	Purpose *AutomationStepPurpose `json:"purpose,omitempty" url:"purpose,omitempty"`
 	// The sender `config.sender_id` names. `null` on a `wait`, and when the step sends from the default sender.
 	Sender *AutomationStepSender `json:"sender,omitempty" url:"sender,omitempty"`
 	// An `email` or `message` step's code: a TSX module whose default export gets the member and returns `message.send()`, `message.skip()` or `message.exit()` from `whop:message`. An `email` step sends its `subject`, its `react` element as the body and its `text` as the plain-text part. A `message` step sends its `text`. The code can import `react` and `@react-email/components`. It reads the account through the `whop` client from `whop:message`, which can only read. That client holds every account-level `:read` permission that both the admin role and Whop AI hold, except `payout:account:read`, as listed for previewing a step. Setting it, or previewing the step, needs every one of those permissions. Up to 64,000 characters. `null` on a `wait`, and until it is written.
@@ -441,6 +445,13 @@ func (a *AutomationStep) GetPreviousStepID() *string {
 		return nil
 	}
 	return a.PreviousStepID
+}
+
+func (a *AutomationStep) GetPurpose() *AutomationStepPurpose {
+	if a == nil {
+		return nil
+	}
+	return a.Purpose
 }
 
 func (a *AutomationStep) GetSender() *AutomationStepSender {
@@ -548,6 +559,13 @@ func (a *AutomationStep) SetKey(key int) {
 func (a *AutomationStep) SetPreviousStepID(previousStepID *string) {
 	a.PreviousStepID = previousStepID
 	a.require(automationStepFieldPreviousStepID)
+}
+
+// SetPurpose sets the Purpose field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AutomationStep) SetPurpose(purpose *AutomationStepPurpose) {
+	a.Purpose = purpose
+	a.require(automationStepFieldPurpose)
 }
 
 // SetSender sets the Sender field and marks it as non-optional;
@@ -1361,6 +1379,29 @@ func NewAutomationStepPreviewOutcomeFromString(s string) (AutomationStepPreviewO
 }
 
 func (a AutomationStepPreviewOutcome) Ptr() *AutomationStepPreviewOutcome {
+	return &a
+}
+
+// Whether this step's message is `transactional` or `marketing`. `null` when its code is being classified.
+type AutomationStepPurpose string
+
+const (
+	AutomationStepPurposeTransactional AutomationStepPurpose = "transactional"
+	AutomationStepPurposeMarketing     AutomationStepPurpose = "marketing"
+)
+
+func NewAutomationStepPurposeFromString(s string) (AutomationStepPurpose, error) {
+	switch s {
+	case "transactional":
+		return AutomationStepPurposeTransactional, nil
+	case "marketing":
+		return AutomationStepPurposeMarketing, nil
+	}
+	var t AutomationStepPurpose
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (a AutomationStepPurpose) Ptr() *AutomationStepPurpose {
 	return &a
 }
 
