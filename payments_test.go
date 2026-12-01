@@ -9131,6 +9131,14 @@ func TestSettersCreatePaymentsRequestPaymentMethodCardPresent(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetReader", func(t *testing.T) {
+		obj := &CreatePaymentsRequestPaymentMethodCardPresent{}
+		var fernTestValueReader *CreatePaymentsRequestPaymentMethodCardPresentReader
+		obj.SetReader(fernTestValueReader)
+		assert.Equal(t, fernTestValueReader, obj.Reader)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 }
 
 func TestGettersCreatePaymentsRequestPaymentMethodCardPresent(t *testing.T) {
@@ -9157,6 +9165,39 @@ func TestGettersCreatePaymentsRequestPaymentMethodCardPresent(t *testing.T) {
 		_ = obj.GetPlatform() // Should return zero value
 	})
 
+	t.Run("GetReader", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreatePaymentsRequestPaymentMethodCardPresent{}
+		var expected *CreatePaymentsRequestPaymentMethodCardPresentReader
+		obj.Reader = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetReader(), "getter should return the property value")
+	})
+
+	t.Run("GetReader_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreatePaymentsRequestPaymentMethodCardPresent{}
+		obj.Reader = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetReader(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetReader_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CreatePaymentsRequestPaymentMethodCardPresent
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetReader() // Should return zero value
+	})
+
 }
 
 func TestSettersMarkExplicitCreatePaymentsRequestPaymentMethodCardPresent(t *testing.T) {
@@ -9168,6 +9209,37 @@ func TestSettersMarkExplicitCreatePaymentsRequestPaymentMethodCardPresent(t *tes
 
 		// Act
 		obj.SetPlatform(fernTestValuePlatform)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetReader_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreatePaymentsRequestPaymentMethodCardPresent{}
+		var fernTestValueReader *CreatePaymentsRequestPaymentMethodCardPresentReader
+
+		// Act
+		obj.SetReader(fernTestValueReader)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -22472,6 +22544,42 @@ func TestEnumCreatePaymentsRequestPaymentMethodCardPresentPlatform(t *testing.T)
 
 	t.Run("Ptr", func(t *testing.T) {
 		val, err := NewCreatePaymentsRequestPaymentMethodCardPresentPlatformFromString("ios")
+		assert.NoError(t, err)
+		ptr := val.Ptr()
+		assert.NotNil(t, ptr)
+		assert.Equal(t, val, *ptr)
+	})
+}
+
+func TestEnumCreatePaymentsRequestPaymentMethodCardPresentReader(t *testing.T) {
+	t.Run("NewFromString_tap_to_pay", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewCreatePaymentsRequestPaymentMethodCardPresentReaderFromString("tap_to_pay")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, CreatePaymentsRequestPaymentMethodCardPresentReader("tap_to_pay"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_bluetooth_reader", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewCreatePaymentsRequestPaymentMethodCardPresentReaderFromString("bluetooth_reader")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, CreatePaymentsRequestPaymentMethodCardPresentReader("bluetooth_reader"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_smart_reader", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewCreatePaymentsRequestPaymentMethodCardPresentReaderFromString("smart_reader")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, CreatePaymentsRequestPaymentMethodCardPresentReader("smart_reader"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_Invalid", func(t *testing.T) {
+		_, err := NewCreatePaymentsRequestPaymentMethodCardPresentReaderFromString("invalid_value_that_does_not_exist")
+		assert.Error(t, err)
+	})
+
+	t.Run("Ptr", func(t *testing.T) {
+		val, err := NewCreatePaymentsRequestPaymentMethodCardPresentReaderFromString("tap_to_pay")
 		assert.NoError(t, err)
 		ptr := val.Ptr()
 		assert.NotNil(t, ptr)

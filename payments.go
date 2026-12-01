@@ -4621,12 +4621,15 @@ func (c *CreatePaymentsRequestPaymentMethod) String() string {
 
 var (
 	createPaymentsRequestPaymentMethodCardPresentFieldPlatform = big.NewInt(1 << 0)
+	createPaymentsRequestPaymentMethodCardPresentFieldReader   = big.NewInt(1 << 1)
 )
 
 // Required when `type` is `card_present`.
 type CreatePaymentsRequestPaymentMethodCardPresent struct {
 	// The platform the reader runs on. Tap to Pay is offered in different countries on each platform, so Whop checks the account against the named one, as the card_present session does.
 	Platform CreatePaymentsRequestPaymentMethodCardPresentPlatform `json:"platform" url:"platform"`
+	// The reader that collects the payment. Use `tap_to_pay` for the phone or tablet itself. Use `bluetooth_reader` for a card reader paired over Bluetooth. Use `smart_reader` for an internet-connected reader paired with a code. Omit it when the point of sale doesn't know.
+	Reader *CreatePaymentsRequestPaymentMethodCardPresentReader `json:"reader,omitempty" url:"reader,omitempty"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -4640,6 +4643,13 @@ func (c *CreatePaymentsRequestPaymentMethodCardPresent) GetPlatform() CreatePaym
 		return ""
 	}
 	return c.Platform
+}
+
+func (c *CreatePaymentsRequestPaymentMethodCardPresent) GetReader() *CreatePaymentsRequestPaymentMethodCardPresentReader {
+	if c == nil {
+		return nil
+	}
+	return c.Reader
 }
 
 func (c *CreatePaymentsRequestPaymentMethodCardPresent) GetExtraProperties() map[string]interface{} {
@@ -4663,6 +4673,13 @@ func (c *CreatePaymentsRequestPaymentMethodCardPresent) require(field *big.Int) 
 func (c *CreatePaymentsRequestPaymentMethodCardPresent) SetPlatform(platform CreatePaymentsRequestPaymentMethodCardPresentPlatform) {
 	c.Platform = platform
 	c.require(createPaymentsRequestPaymentMethodCardPresentFieldPlatform)
+}
+
+// SetReader sets the Reader field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreatePaymentsRequestPaymentMethodCardPresent) SetReader(reader *CreatePaymentsRequestPaymentMethodCardPresentReader) {
+	c.Reader = reader
+	c.require(createPaymentsRequestPaymentMethodCardPresentFieldReader)
 }
 
 func (c *CreatePaymentsRequestPaymentMethodCardPresent) UnmarshalJSON(data []byte) error {
@@ -4727,6 +4744,32 @@ func NewCreatePaymentsRequestPaymentMethodCardPresentPlatformFromString(s string
 }
 
 func (c CreatePaymentsRequestPaymentMethodCardPresentPlatform) Ptr() *CreatePaymentsRequestPaymentMethodCardPresentPlatform {
+	return &c
+}
+
+// The reader that collects the payment. Use `tap_to_pay` for the phone or tablet itself. Use `bluetooth_reader` for a card reader paired over Bluetooth. Use `smart_reader` for an internet-connected reader paired with a code. Omit it when the point of sale doesn't know.
+type CreatePaymentsRequestPaymentMethodCardPresentReader string
+
+const (
+	CreatePaymentsRequestPaymentMethodCardPresentReaderTapToPay        CreatePaymentsRequestPaymentMethodCardPresentReader = "tap_to_pay"
+	CreatePaymentsRequestPaymentMethodCardPresentReaderBluetoothReader CreatePaymentsRequestPaymentMethodCardPresentReader = "bluetooth_reader"
+	CreatePaymentsRequestPaymentMethodCardPresentReaderSmartReader     CreatePaymentsRequestPaymentMethodCardPresentReader = "smart_reader"
+)
+
+func NewCreatePaymentsRequestPaymentMethodCardPresentReaderFromString(s string) (CreatePaymentsRequestPaymentMethodCardPresentReader, error) {
+	switch s {
+	case "tap_to_pay":
+		return CreatePaymentsRequestPaymentMethodCardPresentReaderTapToPay, nil
+	case "bluetooth_reader":
+		return CreatePaymentsRequestPaymentMethodCardPresentReaderBluetoothReader, nil
+	case "smart_reader":
+		return CreatePaymentsRequestPaymentMethodCardPresentReaderSmartReader, nil
+	}
+	var t CreatePaymentsRequestPaymentMethodCardPresentReader
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (c CreatePaymentsRequestPaymentMethodCardPresentReader) Ptr() *CreatePaymentsRequestPaymentMethodCardPresentReader {
 	return &c
 }
 
