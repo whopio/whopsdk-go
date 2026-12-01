@@ -4855,7 +4855,7 @@ type UpdateAdCampaignsRequest struct {
 	EndsAt *string `json:"ends_at,omitempty" url:"-"`
 	// Regulated categories the campaign falls under. Editable on any campaign, draft or launched; pass an empty array to clear.
 	SpecialAdCategories []UpdateAdCampaignsRequestSpecialAdCategoriesItem `json:"special_ad_categories,omitempty" url:"-"`
-	// When the campaign starts delivering, as an ISO 8601 timestamp. Only for campaigns that own the budget.
+	// When the campaign starts delivering, as an ISO 8601 timestamp. Only for campaigns that own the budget. Once the campaign has started, it can only move earlier.
 	StartsAt *string `json:"starts_at,omitempty" url:"-"`
 	// Set to active to launch a draft campaign (moderates and pushes it live). Live-campaign pause and resume use the pause and unpause actions.
 	Status *UpdateAdCampaignsRequestStatus `json:"status,omitempty" url:"-"`

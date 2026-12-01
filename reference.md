@@ -2331,7 +2331,7 @@ client.AdCampaigns.Update(
 <dl>
 <dd>
 
-**startsAt:** `*string` — When the campaign starts delivering, as an ISO 8601 timestamp. Only for campaigns that own the budget.
+**startsAt:** `*string` — When the campaign starts delivering, as an ISO 8601 timestamp. Only for campaigns that own the budget. Once the campaign has started, it can only move earlier.
     
 </dd>
 </dl>
@@ -3332,7 +3332,7 @@ client.AdGroups.Update(
 <dl>
 <dd>
 
-**startsAt:** `*string` — When the ad group starts delivering, as an ISO 8601 timestamp. Omit to start as soon as it's active.
+**startsAt:** `*string` — When the ad group starts delivering, as an ISO 8601 timestamp. Once the ad group and its campaign have started, it can only move earlier.
     
 </dd>
 </dl>

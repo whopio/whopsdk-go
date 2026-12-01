@@ -9122,7 +9122,7 @@ type UpdateAdGroupsRequest struct {
 	Medium *UpdateAdGroupsRequestMedium `json:"medium,omitempty" url:"-"`
 	// Locations to target and exclude.
 	Regions *AdGroupRegionsBody `json:"regions,omitempty" url:"-"`
-	// When the ad group starts delivering, as an ISO 8601 timestamp. Omit to start as soon as it's active.
+	// When the ad group starts delivering, as an ISO 8601 timestamp. Once the ad group and its campaign have started, it can only move earlier.
 	StartsAt *string `json:"starts_at,omitempty" url:"-"`
 	// Initial status (default: `active`).
 	Status *UpdateAdGroupsRequestStatus `json:"status,omitempty" url:"-"`
