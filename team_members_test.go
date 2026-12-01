@@ -1152,6 +1152,14 @@ func TestSettersTeamMember(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetTeamName", func(t *testing.T) {
+		obj := &TeamMember{}
+		var fernTestValueTeamName *string
+		obj.SetTeamName(fernTestValueTeamName)
+		assert.Equal(t, fernTestValueTeamName, obj.TeamName)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 	t.Run("SetUpdatedAt", func(t *testing.T) {
 		obj := &TeamMember{}
 		var fernTestValueUpdatedAt string
@@ -1538,6 +1546,39 @@ func TestGettersTeamMember(t *testing.T) {
 			}
 		}()
 		_ = obj.GetStatus() // Should return zero value
+	})
+
+	t.Run("GetTeamName", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &TeamMember{}
+		var expected *string
+		obj.TeamName = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetTeamName(), "getter should return the property value")
+	})
+
+	t.Run("GetTeamName_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &TeamMember{}
+		obj.TeamName = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetTeamName(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetTeamName_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *TeamMember
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetTeamName() // Should return zero value
 	})
 
 	t.Run("GetUpdatedAt", func(t *testing.T) {
@@ -2002,6 +2043,37 @@ func TestSettersMarkExplicitTeamMember(t *testing.T) {
 		// It verifies that setting a field via setter allows successful JSON round-trip
 	})
 
+	t.Run("SetTeamName_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &TeamMember{}
+		var fernTestValueTeamName *string
+
+		// Act
+		obj.SetTeamName(fernTestValueTeamName)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
 	t.Run("SetUpdatedAt_MarksExplicit", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
@@ -2216,6 +2288,14 @@ func TestSettersTeamMemberManager(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetTeamName", func(t *testing.T) {
+		obj := &TeamMemberManager{}
+		var fernTestValueTeamName *string
+		obj.SetTeamName(fernTestValueTeamName)
+		assert.Equal(t, fernTestValueTeamName, obj.TeamName)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 	t.Run("SetUser", func(t *testing.T) {
 		obj := &TeamMemberManager{}
 		var fernTestValueUser *UserSummary
@@ -2281,6 +2361,39 @@ func TestGettersTeamMemberManager(t *testing.T) {
 			}
 		}()
 		_ = obj.GetLegalName() // Should return zero value
+	})
+
+	t.Run("GetTeamName", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &TeamMemberManager{}
+		var expected *string
+		obj.TeamName = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetTeamName(), "getter should return the property value")
+	})
+
+	t.Run("GetTeamName_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &TeamMemberManager{}
+		obj.TeamName = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetTeamName(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetTeamName_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *TeamMemberManager
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetTeamName() // Should return zero value
 	})
 
 	t.Run("GetUser", func(t *testing.T) {
@@ -2358,6 +2471,37 @@ func TestSettersMarkExplicitTeamMemberManager(t *testing.T) {
 
 		// Act
 		obj.SetLegalName(fernTestValueLegalName)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetTeamName_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &TeamMemberManager{}
+		var fernTestValueTeamName *string
+
+		// Act
+		obj.SetTeamName(fernTestValueTeamName)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -3249,6 +3393,7 @@ func TestRequiredNullableRoundTripTeamMember(t *testing.T) {
 		"legal_name",
 		"reports_to_chain",
 		"reports_to_id",
+		"team_name",
 		"user",
 	}
 	marshalToMap := func(t *testing.T, obj *TeamMember) map[string]json.RawMessage {
@@ -3262,7 +3407,7 @@ func TestRequiredNullableRoundTripTeamMember(t *testing.T) {
 	t.Run("NullPreserved", func(t *testing.T) {
 		t.Parallel()
 		var obj TeamMember
-		require.NoError(t, json.Unmarshal([]byte(`{"authorized_role":null,"direct_reports_count":null,"email":null,"legal_name":null,"reports_to_chain":null,"reports_to_id":null,"user":null}`), &obj))
+		require.NoError(t, json.Unmarshal([]byte(`{"authorized_role":null,"direct_reports_count":null,"email":null,"legal_name":null,"reports_to_chain":null,"reports_to_id":null,"team_name":null,"user":null}`), &obj))
 		result := marshalToMap(t, &obj)
 		for _, key := range requiredNullableKeys {
 			value, ok := result[key]
@@ -3293,6 +3438,7 @@ func TestRequiredNullableRoundTripTeamMember(t *testing.T) {
 func TestRequiredNullableRoundTripTeamMemberManager(t *testing.T) {
 	requiredNullableKeys := []string{
 		"legal_name",
+		"team_name",
 	}
 	marshalToMap := func(t *testing.T, obj *TeamMemberManager) map[string]json.RawMessage {
 		data, err := json.Marshal(obj)
@@ -3305,7 +3451,7 @@ func TestRequiredNullableRoundTripTeamMemberManager(t *testing.T) {
 	t.Run("NullPreserved", func(t *testing.T) {
 		t.Parallel()
 		var obj TeamMemberManager
-		require.NoError(t, json.Unmarshal([]byte(`{"legal_name":null}`), &obj))
+		require.NoError(t, json.Unmarshal([]byte(`{"legal_name":null,"team_name":null}`), &obj))
 		result := marshalToMap(t, &obj)
 		for _, key := range requiredNullableKeys {
 			value, ok := result[key]

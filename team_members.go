@@ -376,8 +376,9 @@ var (
 	teamMemberFieldReportsToID        = big.NewInt(1 << 10)
 	teamMemberFieldRole               = big.NewInt(1 << 11)
 	teamMemberFieldStatus             = big.NewInt(1 << 12)
-	teamMemberFieldUpdatedAt          = big.NewInt(1 << 13)
-	teamMemberFieldUser               = big.NewInt(1 << 14)
+	teamMemberFieldTeamName           = big.NewInt(1 << 13)
+	teamMemberFieldUpdatedAt          = big.NewInt(1 << 14)
+	teamMemberFieldUser               = big.NewInt(1 << 15)
 )
 
 // teamMemberNullableFields maps the wire names of TeamMember's nullable fields (required or optional) to their field bits.
@@ -388,6 +389,7 @@ var teamMemberNullableFields = map[string]*big.Int{
 	"legal_name":           teamMemberFieldLegalName,
 	"reports_to_chain":     teamMemberFieldReportsToChain,
 	"reports_to_id":        teamMemberFieldReportsToID,
+	"team_name":            teamMemberFieldTeamName,
 	"user":                 teamMemberFieldUser,
 }
 
@@ -417,6 +419,8 @@ type TeamMember struct {
 	Role TeamMemberRole `json:"role" url:"role"`
 	// `joined` for accepted members, `pending` while the invite is pending.
 	Status TeamMemberStatus `json:"status" url:"status"`
+	// The name of the team this member leads, up to 64 characters. `null` when the team has no name, and for invites.
+	TeamName *string `json:"team_name,omitempty" url:"team_name,omitempty"`
 	// When the membership was last updated, as an ISO 8601 timestamp.
 	UpdatedAt string `json:"updated_at" url:"updated_at"`
 	// The user behind this team membership. `null` for an invite sent to an email with no Whop account yet.
@@ -518,6 +522,13 @@ func (t *TeamMember) GetStatus() TeamMemberStatus {
 		return ""
 	}
 	return t.Status
+}
+
+func (t *TeamMember) GetTeamName() *string {
+	if t == nil {
+		return nil
+	}
+	return t.TeamName
 }
 
 func (t *TeamMember) GetUpdatedAt() string {
@@ -639,6 +650,13 @@ func (t *TeamMember) SetRole(role TeamMemberRole) {
 func (t *TeamMember) SetStatus(status TeamMemberStatus) {
 	t.Status = status
 	t.require(teamMemberFieldStatus)
+}
+
+// SetTeamName sets the TeamName field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (t *TeamMember) SetTeamName(teamName *string) {
+	t.TeamName = teamName
+	t.require(teamMemberFieldTeamName)
 }
 
 // SetUpdatedAt sets the UpdatedAt field and marks it as non-optional;
@@ -811,12 +829,14 @@ func (t *TeamMemberAuthorizedRole) String() string {
 var (
 	teamMemberManagerFieldID        = big.NewInt(1 << 0)
 	teamMemberManagerFieldLegalName = big.NewInt(1 << 1)
-	teamMemberManagerFieldUser      = big.NewInt(1 << 2)
+	teamMemberManagerFieldTeamName  = big.NewInt(1 << 2)
+	teamMemberManagerFieldUser      = big.NewInt(1 << 3)
 )
 
 // teamMemberManagerNullableFields maps the wire names of TeamMemberManager's nullable fields (required or optional) to their field bits.
 var teamMemberManagerNullableFields = map[string]*big.Int{
 	"legal_name": teamMemberManagerFieldLegalName,
+	"team_name":  teamMemberManagerFieldTeamName,
 }
 
 type TeamMemberManager struct {
@@ -824,6 +844,8 @@ type TeamMemberManager struct {
 	ID string `json:"id" url:"id"`
 	// The first and last name on the manager's approved identity verification, set only when the manager has no profile name. Returned to the account's own API key when listing a partner account's team. `null` when the manager has a profile name or no approved verification, and for other callers.
 	LegalName *string `json:"legal_name,omitempty" url:"legal_name,omitempty"`
+	// The name of the team this manager leads, up to 64 characters. `null` when the team has no name.
+	TeamName *string `json:"team_name,omitempty" url:"team_name,omitempty"`
 	// The user behind the manager's team membership.
 	User *UserSummary `json:"user" url:"user"`
 
@@ -846,6 +868,13 @@ func (t *TeamMemberManager) GetLegalName() *string {
 		return nil
 	}
 	return t.LegalName
+}
+
+func (t *TeamMemberManager) GetTeamName() *string {
+	if t == nil {
+		return nil
+	}
+	return t.TeamName
 }
 
 func (t *TeamMemberManager) GetUser() *UserSummary {
@@ -883,6 +912,13 @@ func (t *TeamMemberManager) SetID(id string) {
 func (t *TeamMemberManager) SetLegalName(legalName *string) {
 	t.LegalName = legalName
 	t.require(teamMemberManagerFieldLegalName)
+}
+
+// SetTeamName sets the TeamName field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (t *TeamMemberManager) SetTeamName(teamName *string) {
+	t.TeamName = teamName
+	t.require(teamMemberManagerFieldTeamName)
 }
 
 // SetUser sets the User field and marks it as non-optional;
