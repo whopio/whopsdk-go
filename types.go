@@ -44356,14 +44356,15 @@ func (n NotificationPreferenceStateType) Ptr() *NotificationPreferenceStateType 
 var (
 	notificationTopicFieldDefaultPreferenceValue  = big.NewInt(1 << 0)
 	notificationTopicFieldDescription             = big.NewInt(1 << 1)
-	notificationTopicFieldEmailDelivery           = big.NewInt(1 << 2)
-	notificationTopicFieldEveryChannelCoversEmail = big.NewInt(1 << 3)
-	notificationTopicFieldID                      = big.NewInt(1 << 4)
-	notificationTopicFieldIdentifier              = big.NewInt(1 << 5)
-	notificationTopicFieldIsMention               = big.NewInt(1 << 6)
-	notificationTopicFieldName                    = big.NewInt(1 << 7)
-	notificationTopicFieldPushDelivery            = big.NewInt(1 << 8)
-	notificationTopicFieldTopicType               = big.NewInt(1 << 9)
+	notificationTopicFieldEmailDefaultValue       = big.NewInt(1 << 2)
+	notificationTopicFieldEmailDelivery           = big.NewInt(1 << 3)
+	notificationTopicFieldEveryChannelCoversEmail = big.NewInt(1 << 4)
+	notificationTopicFieldID                      = big.NewInt(1 << 5)
+	notificationTopicFieldIdentifier              = big.NewInt(1 << 6)
+	notificationTopicFieldIsMention               = big.NewInt(1 << 7)
+	notificationTopicFieldName                    = big.NewInt(1 << 8)
+	notificationTopicFieldPushDelivery            = big.NewInt(1 << 9)
+	notificationTopicFieldTopicType               = big.NewInt(1 << 10)
 )
 
 // notificationTopicNullableFields maps the wire names of NotificationTopic's nullable fields (required or optional) to their field bits.
@@ -44376,6 +44377,8 @@ type NotificationTopic struct {
 	DefaultPreferenceValue bool `json:"default_preference_value" url:"default_preference_value"`
 	// Human-readable explanation of what notifications in this topic are about. `null` when no description has been set.
 	Description *string `json:"description,omitempty" url:"description,omitempty"`
+	// Whether this topic's email is on by default when the user has not set an `email` preference. Usually equals `default_preference_value`; topics that would send an email per payment default off.
+	EmailDefaultValue bool `json:"email_default_value" url:"email_default_value"`
 	// How the topic sends email. `optional` means a preference with channel `email` turns its emails on or off. `always` means its emails are sent whatever the preferences say. `unavailable` means the topic sends no email.
 	EmailDelivery NotificationTopicEmailDelivery `json:"email_delivery" url:"email_delivery"`
 	// Whether a preference with no channel also turns this topic's email on or off. When `false`, only a preference with channel `email` changes its email.
@@ -44412,6 +44415,13 @@ func (n *NotificationTopic) GetDescription() *string {
 		return nil
 	}
 	return n.Description
+}
+
+func (n *NotificationTopic) GetEmailDefaultValue() bool {
+	if n == nil {
+		return false
+	}
+	return n.EmailDefaultValue
 }
 
 func (n *NotificationTopic) GetEmailDelivery() NotificationTopicEmailDelivery {
@@ -44498,6 +44508,13 @@ func (n *NotificationTopic) SetDefaultPreferenceValue(defaultPreferenceValue boo
 func (n *NotificationTopic) SetDescription(description *string) {
 	n.Description = description
 	n.require(notificationTopicFieldDescription)
+}
+
+// SetEmailDefaultValue sets the EmailDefaultValue field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (n *NotificationTopic) SetEmailDefaultValue(emailDefaultValue bool) {
+	n.EmailDefaultValue = emailDefaultValue
+	n.require(notificationTopicFieldEmailDefaultValue)
 }
 
 // SetEmailDelivery sets the EmailDelivery field and marks it as non-optional;

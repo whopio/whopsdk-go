@@ -18159,7 +18159,7 @@
       },
       "response": {
         "status": 200,
-        "body": "{\n  \"data\": [\n    {\n      \"default_preference_value\": false,\n      \"description\": \"A customer books and pays for a detail\",\n      \"email_delivery\": \"optional\",\n      \"every_channel_covers_email\": false,\n      \"id\": \"topic_xxxxxxxxxxxxxx\",\n      \"identifier\": \"notification_topic1_xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx\",\n      \"is_mention\": true,\n      \"name\": \"New sales\",\n      \"push_delivery\": \"optional\",\n      \"topic_type\": \"account\"\n    }\n  ],\n  \"page_info\": {\n    \"end_cursor\": \"end_cursor\",\n    \"has_next_page\": false,\n    \"has_previous_page\": false,\n    \"start_cursor\": \"WyJjdXJzb3IiLDFd\"\n  }\n}",
+        "body": "{\n  \"data\": [\n    {\n      \"default_preference_value\": false,\n      \"description\": \"A customer books and pays for a detail\",\n      \"email_default_value\": false,\n      \"email_delivery\": \"optional\",\n      \"every_channel_covers_email\": false,\n      \"id\": \"topic_xxxxxxxxxxxxxx\",\n      \"identifier\": \"notification_topic1_xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx\",\n      \"is_mention\": true,\n      \"name\": \"New sales\",\n      \"push_delivery\": \"optional\",\n      \"topic_type\": \"account\"\n    }\n  ],\n  \"page_info\": {\n    \"end_cursor\": \"end_cursor\",\n    \"has_next_page\": false,\n    \"has_previous_page\": false,\n    \"start_cursor\": \"WyJjdXJzb3IiLDFd\"\n  }\n}",
         "headers": {
           "Content-Type": "application/json"
         }

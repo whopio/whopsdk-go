@@ -80,26 +80,27 @@ func (c *CapturePaymentsRequest) MarshalJSON() ([]byte, error) {
 }
 
 var (
-	createPaymentsRequestFieldAffiliateCode           = big.NewInt(1 << 0)
-	createPaymentsRequestFieldApplySurcharge          = big.NewInt(1 << 1)
-	createPaymentsRequestFieldAutoCaptureAfterMinutes = big.NewInt(1 << 2)
-	createPaymentsRequestFieldBillingAddress          = big.NewInt(1 << 3)
-	createPaymentsRequestFieldCapture                 = big.NewInt(1 << 4)
-	createPaymentsRequestFieldConfirmationToken       = big.NewInt(1 << 5)
-	createPaymentsRequestFieldDiscount                = big.NewInt(1 << 6)
-	createPaymentsRequestFieldEmail                   = big.NewInt(1 << 7)
-	createPaymentsRequestFieldIPAddress               = big.NewInt(1 << 8)
-	createPaymentsRequestFieldLineItems               = big.NewInt(1 << 9)
-	createPaymentsRequestFieldMemberID                = big.NewInt(1 << 10)
-	createPaymentsRequestFieldMetadata                = big.NewInt(1 << 11)
-	createPaymentsRequestFieldOffSession              = big.NewInt(1 << 12)
-	createPaymentsRequestFieldPaymentMethod           = big.NewInt(1 << 13)
-	createPaymentsRequestFieldPaymentMethodID         = big.NewInt(1 << 14)
-	createPaymentsRequestFieldQuoteID                 = big.NewInt(1 << 15)
-	createPaymentsRequestFieldReturnURL               = big.NewInt(1 << 16)
-	createPaymentsRequestFieldSetupFutureUsage        = big.NewInt(1 << 17)
-	createPaymentsRequestFieldShippingAddress         = big.NewInt(1 << 18)
-	createPaymentsRequestFieldStatementDescriptor     = big.NewInt(1 << 19)
+	createPaymentsRequestFieldAffiliateCode                = big.NewInt(1 << 0)
+	createPaymentsRequestFieldAllowMultipleFreeMemberships = big.NewInt(1 << 1)
+	createPaymentsRequestFieldApplySurcharge               = big.NewInt(1 << 2)
+	createPaymentsRequestFieldAutoCaptureAfterMinutes      = big.NewInt(1 << 3)
+	createPaymentsRequestFieldBillingAddress               = big.NewInt(1 << 4)
+	createPaymentsRequestFieldCapture                      = big.NewInt(1 << 5)
+	createPaymentsRequestFieldConfirmationToken            = big.NewInt(1 << 6)
+	createPaymentsRequestFieldDiscount                     = big.NewInt(1 << 7)
+	createPaymentsRequestFieldEmail                        = big.NewInt(1 << 8)
+	createPaymentsRequestFieldIPAddress                    = big.NewInt(1 << 9)
+	createPaymentsRequestFieldLineItems                    = big.NewInt(1 << 10)
+	createPaymentsRequestFieldMemberID                     = big.NewInt(1 << 11)
+	createPaymentsRequestFieldMetadata                     = big.NewInt(1 << 12)
+	createPaymentsRequestFieldOffSession                   = big.NewInt(1 << 13)
+	createPaymentsRequestFieldPaymentMethod                = big.NewInt(1 << 14)
+	createPaymentsRequestFieldPaymentMethodID              = big.NewInt(1 << 15)
+	createPaymentsRequestFieldQuoteID                      = big.NewInt(1 << 16)
+	createPaymentsRequestFieldReturnURL                    = big.NewInt(1 << 17)
+	createPaymentsRequestFieldSetupFutureUsage             = big.NewInt(1 << 18)
+	createPaymentsRequestFieldShippingAddress              = big.NewInt(1 << 19)
+	createPaymentsRequestFieldStatementDescriptor          = big.NewInt(1 << 20)
 )
 
 type CreatePaymentsRequest struct {
@@ -115,6 +116,8 @@ type CreatePaymentsRequest struct {
 	VariantID *string `json:"variant_id,omitempty" url:"-"`
 	// The code an affiliate link carries, which is the affiliate's username. The affiliate is credited for this payment as on a checkout session. A code naming no one eligible to earn on the product is ignored, and the payment goes ahead. A promo code with its own affiliate takes precedence. No affiliate is credited on a variant without a product or on a purchase of several variants. At most 255 characters. Not supported with a `card_present` `payment_method`.
 	AffiliateCode *string `json:"affiliate_code,omitempty" url:"-"`
+	// Lets you charge a free plan to a member who already owns it. Free plans allow one membership per user per product by default. Applies only to REST charges of `member_id` and `payment_method_id`. Defaults to false.
+	AllowMultipleFreeMemberships *bool `json:"allow_multiple_free_memberships,omitempty" url:"-"`
 	// Adds the account's card surcharge, set in `card_surcharge` on the account's preferences, when the card is a credit card. Send it only after you have shown the buyer the surcharge. Whop calculates the amount. You cannot send an amount. With a `confirmation_token`, the surcharge is a line of its own, calculated on the purchase after discounts and before tax. With a `card_present` `payment_method`, the surcharge is added after the reader reads the card, with `POST /payments/{id}/apply_surcharge`. A debit or prepaid card, or an account that cannot surcharge, pays no surcharge. The payment still goes ahead. Only for a one-time purchase, and not with `quote_id`. Defaults to false.
 	ApplySurcharge *bool `json:"apply_surcharge,omitempty" url:"-"`
 	// Minutes after authorization at which Whop captures the hold automatically unless it has been voided. Requires `capture: false`. Between 5 and 5760 (4 days), or 5 and 1440 (1 day) for `card_present`.
@@ -172,6 +175,13 @@ func (c *CreatePaymentsRequest) require(field *big.Int) {
 func (c *CreatePaymentsRequest) SetAffiliateCode(affiliateCode *string) {
 	c.AffiliateCode = affiliateCode
 	c.require(createPaymentsRequestFieldAffiliateCode)
+}
+
+// SetAllowMultipleFreeMemberships sets the AllowMultipleFreeMemberships field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreatePaymentsRequest) SetAllowMultipleFreeMemberships(allowMultipleFreeMemberships *bool) {
+	c.AllowMultipleFreeMemberships = allowMultipleFreeMemberships
+	c.require(createPaymentsRequestFieldAllowMultipleFreeMemberships)
 }
 
 // SetApplySurcharge sets the ApplySurcharge field and marks it as non-optional;
