@@ -88,10 +88,14 @@ var (
 	retrieveTimeSeriesRequestFieldReferringAccountID  = big.NewInt(0).Lsh(big.NewInt(1), 73)
 	retrieveTimeSeriesRequestFieldTeamLeadID          = big.NewInt(0).Lsh(big.NewInt(1), 74)
 	retrieveTimeSeriesRequestFieldActivity            = big.NewInt(0).Lsh(big.NewInt(1), 75)
-	retrieveTimeSeriesRequestFieldBreakdownLimit      = big.NewInt(0).Lsh(big.NewInt(1), 76)
-	retrieveTimeSeriesRequestFieldMode                = big.NewInt(0).Lsh(big.NewInt(1), 77)
-	retrieveTimeSeriesRequestFieldAccountIDs          = big.NewInt(0).Lsh(big.NewInt(1), 78)
-	retrieveTimeSeriesRequestFieldRunnerIDs           = big.NewInt(0).Lsh(big.NewInt(1), 79)
+	retrieveTimeSeriesRequestFieldEarningPartnerID    = big.NewInt(0).Lsh(big.NewInt(1), 76)
+	retrieveTimeSeriesRequestFieldFirstSaleAfter      = big.NewInt(0).Lsh(big.NewInt(1), 77)
+	retrieveTimeSeriesRequestFieldFirstSaleBefore     = big.NewInt(0).Lsh(big.NewInt(1), 78)
+	retrieveTimeSeriesRequestFieldIncomeSource        = big.NewInt(0).Lsh(big.NewInt(1), 79)
+	retrieveTimeSeriesRequestFieldBreakdownLimit      = big.NewInt(0).Lsh(big.NewInt(1), 80)
+	retrieveTimeSeriesRequestFieldMode                = big.NewInt(0).Lsh(big.NewInt(1), 81)
+	retrieveTimeSeriesRequestFieldAccountIDs          = big.NewInt(0).Lsh(big.NewInt(1), 82)
+	retrieveTimeSeriesRequestFieldRunnerIDs           = big.NewInt(0).Lsh(big.NewInt(1), 83)
 )
 
 type RetrieveTimeSeriesRequest struct {
@@ -247,6 +251,14 @@ type RetrieveTimeSeriesRequest struct {
 	TeamLeadID *string `json:"-" url:"team_lead_id,omitempty"`
 	// On partner_reps, all counts the period's roster, earning counts those who earned in the period, and not_earning counts the roster minus them. On the other partner metrics, earning keeps the figures of the people partner_reps counts as earning over the whole range and not_earning keeps the figures of everyone else; those need referring_account_id or a global query. Defaults to all. Available on metrics that list activity.
 	Activity *RetrieveTimeSeriesRequestActivity `json:"-" url:"activity,omitempty"`
+	// User ID of one partner, prefixed `user_`. The metric keeps only the figures credited to that partner. On payout metrics, it also keeps the payouts of deals they were added to. Use it with `referring_account_id` on metrics that list both. Available on metrics that list `earning_partner_id`.
+	EarningPartnerID *string `json:"-" url:"earning_partner_id,omitempty"`
+	// Start of a range for the first paid sale of a referred business, as an ISO 8601 timestamp, for example `2026-01-01T00:00:00Z`. The metric keeps only the figures of referred businesses whose first paid sale is after this time. A paid sale counts only when its amount is above zero. Available on metrics that list `first_sale_after`.
+	FirstSaleAfter *string `json:"-" url:"first_sale_after,omitempty"`
+	// End of a range for the first paid sale of a referred business, as an ISO 8601 timestamp, for example `2026-02-01T00:00:00Z`. The metric keeps only the figures of referred businesses whose first paid sale is before this time. Available on metrics that list `first_sale_before`.
+	FirstSaleBefore *string `json:"-" url:"first_sale_before,omitempty"`
+	// Comma-separated list of income sources to keep, for example `sales,ad_spend`. The metric counts only payouts from the listed sources. Available on metrics that list `income_source`.
+	IncomeSource *string `json:"-" url:"income_source,omitempty"`
 	// With a single breakdown_by, keep this many groups with the highest whole-range values. Every other group folds into one entry named other. A rate or an average ranks its groups by the deals it divides by. The other entry is measured from the underlying rows, so a distinct count or a rate stays exact rather than being added up from groups.
 	BreakdownLimit *int `json:"-" url:"breakdown_limit,omitempty"`
 	// Whose figures the metric reads, one of the modes the metric lists. `global` reads all of Whop and takes no account_id. `public` reads the figures of Whop that are shown in public, and takes no account_id. Without it, the metric reads the account or user named.
@@ -799,6 +811,34 @@ func (r *RetrieveTimeSeriesRequest) SetTeamLeadID(teamLeadID *string) {
 func (r *RetrieveTimeSeriesRequest) SetActivity(activity *RetrieveTimeSeriesRequestActivity) {
 	r.Activity = activity
 	r.require(retrieveTimeSeriesRequestFieldActivity)
+}
+
+// SetEarningPartnerID sets the EarningPartnerID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (r *RetrieveTimeSeriesRequest) SetEarningPartnerID(earningPartnerID *string) {
+	r.EarningPartnerID = earningPartnerID
+	r.require(retrieveTimeSeriesRequestFieldEarningPartnerID)
+}
+
+// SetFirstSaleAfter sets the FirstSaleAfter field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (r *RetrieveTimeSeriesRequest) SetFirstSaleAfter(firstSaleAfter *string) {
+	r.FirstSaleAfter = firstSaleAfter
+	r.require(retrieveTimeSeriesRequestFieldFirstSaleAfter)
+}
+
+// SetFirstSaleBefore sets the FirstSaleBefore field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (r *RetrieveTimeSeriesRequest) SetFirstSaleBefore(firstSaleBefore *string) {
+	r.FirstSaleBefore = firstSaleBefore
+	r.require(retrieveTimeSeriesRequestFieldFirstSaleBefore)
+}
+
+// SetIncomeSource sets the IncomeSource field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (r *RetrieveTimeSeriesRequest) SetIncomeSource(incomeSource *string) {
+	r.IncomeSource = incomeSource
+	r.require(retrieveTimeSeriesRequestFieldIncomeSource)
 }
 
 // SetBreakdownLimit sets the BreakdownLimit field and marks it as non-optional;
