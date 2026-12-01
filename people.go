@@ -54,8 +54,9 @@ var (
 	listPeopleRequestFieldFirst               = big.NewInt(1 << 40)
 	listPeopleRequestFieldAfter               = big.NewInt(1 << 41)
 	listPeopleRequestFieldBefore              = big.NewInt(1 << 42)
-	listPeopleRequestFieldOrder               = big.NewInt(1 << 43)
-	listPeopleRequestFieldDirection           = big.NewInt(1 << 44)
+	listPeopleRequestFieldIncludeTotalCount   = big.NewInt(1 << 43)
+	listPeopleRequestFieldOrder               = big.NewInt(1 << 44)
+	listPeopleRequestFieldDirection           = big.NewInt(1 << 45)
 )
 
 type ListPeopleRequest struct {
@@ -145,6 +146,8 @@ type ListPeopleRequest struct {
 	After *string `json:"-" url:"after,omitempty"`
 	// Return results before this cursor. Use `page_info.start_cursor` from the previous response to fetch the previous page.
 	Before *string `json:"-" url:"before,omitempty"`
+	// Set to `true` to return the number of matching results in `page_info.total_count`. Send `first=0` as well to return the count without any results.
+	IncludeTotalCount *bool `json:"-" url:"include_total_count,omitempty"`
 	// Column to sort by. Defaults to last_seen_at.
 	Order *ListPeopleRequestOrder `json:"-" url:"order,omitempty"`
 	// Sort direction. Defaults to desc.
@@ -462,6 +465,13 @@ func (l *ListPeopleRequest) SetAfter(after *string) {
 func (l *ListPeopleRequest) SetBefore(before *string) {
 	l.Before = before
 	l.require(listPeopleRequestFieldBefore)
+}
+
+// SetIncludeTotalCount sets the IncludeTotalCount field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *ListPeopleRequest) SetIncludeTotalCount(includeTotalCount *bool) {
+	l.IncludeTotalCount = includeTotalCount
+	l.require(listPeopleRequestFieldIncludeTotalCount)
 }
 
 // SetOrder sets the Order field and marks it as non-optional;
@@ -3046,16 +3056,19 @@ func (l *ListPeopleResponseDataItemUser) String() string {
 }
 
 var (
-	listPeopleResponsePageInfoFieldEndCursor       = big.NewInt(1 << 0)
-	listPeopleResponsePageInfoFieldHasNextPage     = big.NewInt(1 << 1)
-	listPeopleResponsePageInfoFieldHasPreviousPage = big.NewInt(1 << 2)
-	listPeopleResponsePageInfoFieldStartCursor     = big.NewInt(1 << 3)
+	listPeopleResponsePageInfoFieldEndCursor        = big.NewInt(1 << 0)
+	listPeopleResponsePageInfoFieldHasNextPage      = big.NewInt(1 << 1)
+	listPeopleResponsePageInfoFieldHasPreviousPage  = big.NewInt(1 << 2)
+	listPeopleResponsePageInfoFieldStartCursor      = big.NewInt(1 << 3)
+	listPeopleResponsePageInfoFieldTotalCount       = big.NewInt(1 << 4)
+	listPeopleResponsePageInfoFieldTotalCountCapped = big.NewInt(1 << 5)
 )
 
 // listPeopleResponsePageInfoNullableFields maps the wire names of ListPeopleResponsePageInfo's nullable fields (required or optional) to their field bits.
 var listPeopleResponsePageInfoNullableFields = map[string]*big.Int{
 	"end_cursor":   listPeopleResponsePageInfoFieldEndCursor,
 	"start_cursor": listPeopleResponsePageInfoFieldStartCursor,
+	"total_count":  listPeopleResponsePageInfoFieldTotalCount,
 }
 
 type ListPeopleResponsePageInfo struct {
@@ -3063,6 +3076,10 @@ type ListPeopleResponsePageInfo struct {
 	HasNextPage     bool    `json:"has_next_page" url:"has_next_page"`
 	HasPreviousPage bool    `json:"has_previous_page" url:"has_previous_page"`
 	StartCursor     *string `json:"start_cursor,omitempty" url:"start_cursor,omitempty"`
+	// Number of results matching the filters, across every page. Counting stops at 10,000. `null` when `include_total_count` isn't `true`, or when the count ran out of time.
+	TotalCount *int `json:"total_count,omitempty" url:"total_count,omitempty"`
+	// Whether counting stopped at the limit. `true` means `total_count` is 10,000 or more.
+	TotalCountCapped bool `json:"total_count_capped" url:"total_count_capped"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -3097,6 +3114,20 @@ func (l *ListPeopleResponsePageInfo) GetStartCursor() *string {
 		return nil
 	}
 	return l.StartCursor
+}
+
+func (l *ListPeopleResponsePageInfo) GetTotalCount() *int {
+	if l == nil {
+		return nil
+	}
+	return l.TotalCount
+}
+
+func (l *ListPeopleResponsePageInfo) GetTotalCountCapped() bool {
+	if l == nil {
+		return false
+	}
+	return l.TotalCountCapped
 }
 
 func (l *ListPeopleResponsePageInfo) GetExtraProperties() map[string]interface{} {
@@ -3141,6 +3172,20 @@ func (l *ListPeopleResponsePageInfo) SetHasPreviousPage(hasPreviousPage bool) {
 func (l *ListPeopleResponsePageInfo) SetStartCursor(startCursor *string) {
 	l.StartCursor = startCursor
 	l.require(listPeopleResponsePageInfoFieldStartCursor)
+}
+
+// SetTotalCount sets the TotalCount field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *ListPeopleResponsePageInfo) SetTotalCount(totalCount *int) {
+	l.TotalCount = totalCount
+	l.require(listPeopleResponsePageInfoFieldTotalCount)
+}
+
+// SetTotalCountCapped sets the TotalCountCapped field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *ListPeopleResponsePageInfo) SetTotalCountCapped(totalCountCapped bool) {
+	l.TotalCountCapped = totalCountCapped
+	l.require(listPeopleResponsePageInfoFieldTotalCountCapped)
 }
 
 func (l *ListPeopleResponsePageInfo) UnmarshalJSON(data []byte) error {
