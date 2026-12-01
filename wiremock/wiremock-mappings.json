@@ -18246,6 +18246,42 @@
       }
     },
     {
+      "id": "799ec9db-d811-434e-8cb7-9bf62d96cc90",
+      "name": "Delete a partner business - default",
+      "request": {
+        "urlPathTemplate": "/partners/businesses/{id}",
+        "method": "DELETE",
+        "headers": {
+          "Authorization": {
+            "matches": "Bearer .+"
+          }
+        },
+        "pathParameters": {
+          "id": {
+            "equalTo": "id"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "{\n  \"deleted\": true,\n  \"id\": \"coma_xxxxxxxxxxxxxx\"\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "799ec9db-d811-434e-8cb7-9bf62d96cc90",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
       "id": "da5d9fc4-44b5-487f-933c-af4ec0fb7645",
       "name": "Save CPA projections - default",
       "request": {
@@ -19351,6 +19387,6 @@
     }
   ],
   "meta": {
-    "total": 540
+    "total": 541
   }
 }

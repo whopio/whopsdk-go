@@ -127,6 +127,32 @@ func TestPartnersBusinessesRetrieveWithWireMock(
 	VerifyRequestCount(t, "TestPartnersBusinessesRetrieveWithWireMock", "GET", "/partners/businesses/id", nil, 1)
 }
 
+func TestPartnersBusinessesDeleteWithWireMock(
+	t *testing.T,
+) {
+	WireMockBaseURL := os.Getenv("WIREMOCK_URL")
+	if WireMockBaseURL == "" {
+		WireMockBaseURL = "http://localhost:8080"
+	}
+	client := client.NewWhop(
+		option.WithBaseURL(WireMockBaseURL),
+		option.WithToken("test-token"),
+	)
+	request := &partners.DeleteBusinessesRequest{
+		ID: "id",
+	}
+	_, invocationErr := client.Partners.Businesses.Delete(
+		context.TODO(),
+		request,
+		option.WithHTTPHeader(
+			http.Header{"X-Test-Id": []string{"TestPartnersBusinessesDeleteWithWireMock"}},
+		),
+	)
+
+	require.NoError(t, invocationErr, "Client method call should succeed")
+	VerifyRequestCount(t, "TestPartnersBusinessesDeleteWithWireMock", "DELETE", "/partners/businesses/id", nil, 1)
+}
+
 func TestPartnersBusinessesUpdateWithWireMock(
 	t *testing.T,
 ) {

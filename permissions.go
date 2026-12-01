@@ -225,6 +225,7 @@ const (
 	PermissionActionOauthTokenExchange                PermissionAction = "oauth:token_exchange"
 	PermissionActionOpenid                            PermissionAction = "openid"
 	PermissionActionPartnerBasicRead                  PermissionAction = "partner:basic:read"
+	PermissionActionPartnerBusinessDelete             PermissionAction = "partner:business:delete"
 	PermissionActionPartnerCommissionAdvanceAccept    PermissionAction = "partner:commission_advance:accept"
 	PermissionActionPartnerCommissionAdvanceUpdate    PermissionAction = "partner:commission_advance:update"
 	PermissionActionPartnerCreate                     PermissionAction = "partner:create"
@@ -703,6 +704,8 @@ func NewPermissionActionFromString(s string) (PermissionAction, error) {
 		return PermissionActionOpenid, nil
 	case "partner:basic:read":
 		return PermissionActionPartnerBasicRead, nil
+	case "partner:business:delete":
+		return PermissionActionPartnerBusinessDelete, nil
 	case "partner:commission_advance:accept":
 		return PermissionActionPartnerCommissionAdvanceAccept, nil
 	case "partner:commission_advance:update":

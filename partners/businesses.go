@@ -100,6 +100,34 @@ func (a *AcceptCommissionAdvanceBusinessesRequest) MarshalJSON() ([]byte, error)
 }
 
 var (
+	deleteBusinessesRequestFieldID = big.NewInt(1 << 0)
+)
+
+type DeleteBusinessesRequest struct {
+	// The partner business ID (a coma_ identifier).
+	ID string `json:"-" url:"-"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+}
+
+func (d *DeleteBusinessesRequest) require(field *big.Int) {
+	next := new(big.Int)
+	if d.explicitFields != nil {
+		next.Set(d.explicitFields)
+	}
+	next.Or(next, field)
+	d.explicitFields = next
+}
+
+// SetID sets the ID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (d *DeleteBusinessesRequest) SetID(id string) {
+	d.ID = id
+	d.require(deleteBusinessesRequestFieldID)
+}
+
+var (
 	listBusinessesRequestFieldReferringAccountID     = big.NewInt(1 << 0)
 	listBusinessesRequestFieldAdvanceStatus          = big.NewInt(1 << 1)
 	listBusinessesRequestFieldStatus                 = big.NewInt(1 << 2)
@@ -540,6 +568,110 @@ func (a *AcceptCommissionAdvanceBusinessesResponse) String() string {
 		return value
 	}
 	return fmt.Sprintf("%#v", a)
+}
+
+var (
+	deleteBusinessesResponseFieldDeleted = big.NewInt(1 << 0)
+	deleteBusinessesResponseFieldID      = big.NewInt(1 << 1)
+)
+
+type DeleteBusinessesResponse struct {
+	// Always true.
+	Deleted bool `json:"deleted" url:"deleted"`
+	// ID of the deleted partner business.
+	ID string `json:"id" url:"id"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (d *DeleteBusinessesResponse) GetDeleted() bool {
+	if d == nil {
+		return false
+	}
+	return d.Deleted
+}
+
+func (d *DeleteBusinessesResponse) GetID() string {
+	if d == nil {
+		return ""
+	}
+	return d.ID
+}
+
+func (d *DeleteBusinessesResponse) GetExtraProperties() map[string]interface{} {
+	if d == nil {
+		return nil
+	}
+	return d.extraProperties
+}
+
+func (d *DeleteBusinessesResponse) require(field *big.Int) {
+	next := new(big.Int)
+	if d.explicitFields != nil {
+		next.Set(d.explicitFields)
+	}
+	next.Or(next, field)
+	d.explicitFields = next
+}
+
+// SetDeleted sets the Deleted field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (d *DeleteBusinessesResponse) SetDeleted(deleted bool) {
+	d.Deleted = deleted
+	d.require(deleteBusinessesResponseFieldDeleted)
+}
+
+// SetID sets the ID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (d *DeleteBusinessesResponse) SetID(id string) {
+	d.ID = id
+	d.require(deleteBusinessesResponseFieldID)
+}
+
+func (d *DeleteBusinessesResponse) UnmarshalJSON(data []byte) error {
+	type unmarshaler DeleteBusinessesResponse
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*d = DeleteBusinessesResponse(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *d)
+	if err != nil {
+		return err
+	}
+	d.extraProperties = extraProperties
+	d.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (d *DeleteBusinessesResponse) MarshalJSON() ([]byte, error) {
+	type embed DeleteBusinessesResponse
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*d),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, d.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (d *DeleteBusinessesResponse) String() string {
+	if d == nil {
+		return "<nil>"
+	}
+	if len(d.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(d.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(d); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", d)
 }
 
 type ListBusinessesRequestAdvanceStatus string
