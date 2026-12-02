@@ -560,71 +560,72 @@ func (r *RetrieveAdCampaignsRequest) SetAttributionModel(attributionModel *Retri
 
 var (
 	adCampaignFieldAccount                      = big.NewInt(1 << 0)
-	adCampaignFieldAddedToCartValue             = big.NewInt(1 << 1)
-	adCampaignFieldAddedToCarts                 = big.NewInt(1 << 2)
-	adCampaignFieldBudgetAmount                 = big.NewInt(1 << 3)
-	adCampaignFieldBudgetAmountLocal            = big.NewInt(1 << 4)
-	adCampaignFieldBudgetCurrency               = big.NewInt(1 << 5)
-	adCampaignFieldBudgetOptimization           = big.NewInt(1 << 6)
-	adCampaignFieldBudgetType                   = big.NewInt(1 << 7)
-	adCampaignFieldCampaignType                 = big.NewInt(1 << 8)
-	adCampaignFieldClickThroughRate             = big.NewInt(1 << 9)
-	adCampaignFieldClicks                       = big.NewInt(1 << 10)
-	adCampaignFieldCompletedRegistrationValue   = big.NewInt(1 << 11)
-	adCampaignFieldCompletedRegistrations       = big.NewInt(1 << 12)
-	adCampaignFieldContactValue                 = big.NewInt(1 << 13)
-	adCampaignFieldContacts                     = big.NewInt(1 << 14)
-	adCampaignFieldCostPerAddedToCart           = big.NewInt(1 << 15)
-	adCampaignFieldCostPerClick                 = big.NewInt(1 << 16)
-	adCampaignFieldCostPerCompletedRegistration = big.NewInt(1 << 17)
-	adCampaignFieldCostPerContact               = big.NewInt(1 << 18)
-	adCampaignFieldCostPerLead                  = big.NewInt(1 << 19)
-	adCampaignFieldCostPerMille                 = big.NewInt(1 << 20)
-	adCampaignFieldCostPerPurchase              = big.NewInt(1 << 21)
-	adCampaignFieldCostPerResult                = big.NewInt(1 << 22)
-	adCampaignFieldCostPerSchedule              = big.NewInt(1 << 23)
-	adCampaignFieldCostPerSubmittedApplication  = big.NewInt(1 << 24)
-	adCampaignFieldCostPerUniqueClick           = big.NewInt(1 << 25)
-	adCampaignFieldCostPerViewedContent         = big.NewInt(1 << 26)
-	adCampaignFieldCreatedAt                    = big.NewInt(1 << 27)
-	adCampaignFieldCustomConversions            = big.NewInt(1 << 28)
-	adCampaignFieldCustomEventCounts            = big.NewInt(1 << 29)
-	adCampaignFieldCustomEventValues            = big.NewInt(1 << 30)
-	adCampaignFieldDeliveryStatus               = big.NewInt(1 << 31)
-	adCampaignFieldDesiredCostPerResult         = big.NewInt(1 << 32)
-	adCampaignFieldEndsAt                       = big.NewInt(1 << 33)
-	adCampaignFieldFrequency                    = big.NewInt(1 << 34)
-	adCampaignFieldID                           = big.NewInt(1 << 35)
-	adCampaignFieldImpressions                  = big.NewInt(1 << 36)
-	adCampaignFieldIssues                       = big.NewInt(1 << 37)
-	adCampaignFieldLeadValue                    = big.NewInt(1 << 38)
-	adCampaignFieldLeads                        = big.NewInt(1 << 39)
-	adCampaignFieldLinkClicks                   = big.NewInt(1 << 40)
-	adCampaignFieldObjective                    = big.NewInt(1 << 41)
-	adCampaignFieldPurchaseValue                = big.NewInt(1 << 42)
-	adCampaignFieldPurchases                    = big.NewInt(1 << 43)
-	adCampaignFieldReach                        = big.NewInt(1 << 44)
-	adCampaignFieldResultEvent                  = big.NewInt(1 << 45)
-	adCampaignFieldResultEventName              = big.NewInt(1 << 46)
-	adCampaignFieldResults                      = big.NewInt(1 << 47)
-	adCampaignFieldReturnOnAdSpend              = big.NewInt(1 << 48)
-	adCampaignFieldScheduleValue                = big.NewInt(1 << 49)
-	adCampaignFieldSchedules                    = big.NewInt(1 << 50)
-	adCampaignFieldSpecialAdCategories          = big.NewInt(1 << 51)
-	adCampaignFieldSpend                        = big.NewInt(1 << 52)
-	adCampaignFieldSpendCurrency                = big.NewInt(1 << 53)
-	adCampaignFieldStartsAt                     = big.NewInt(1 << 54)
-	adCampaignFieldStatus                       = big.NewInt(1 << 55)
-	adCampaignFieldSubmittedApplicationValue    = big.NewInt(1 << 56)
-	adCampaignFieldSubmittedApplications        = big.NewInt(1 << 57)
-	adCampaignFieldTargetCostPerResult          = big.NewInt(1 << 58)
-	adCampaignFieldTargetResultEvent            = big.NewInt(1 << 59)
-	adCampaignFieldTitle                        = big.NewInt(1 << 60)
-	adCampaignFieldUniqueClickThroughRate       = big.NewInt(1 << 61)
-	adCampaignFieldUniqueClicks                 = big.NewInt(1 << 62)
-	adCampaignFieldUpdatedAt                    = big.NewInt(0).Lsh(big.NewInt(1), 63)
-	adCampaignFieldViewedContentValue           = big.NewInt(0).Lsh(big.NewInt(1), 64)
-	adCampaignFieldViewedContents               = big.NewInt(0).Lsh(big.NewInt(1), 65)
+	adCampaignFieldAccountAdsCertifications     = big.NewInt(1 << 1)
+	adCampaignFieldAddedToCartValue             = big.NewInt(1 << 2)
+	adCampaignFieldAddedToCarts                 = big.NewInt(1 << 3)
+	adCampaignFieldBudgetAmount                 = big.NewInt(1 << 4)
+	adCampaignFieldBudgetAmountLocal            = big.NewInt(1 << 5)
+	adCampaignFieldBudgetCurrency               = big.NewInt(1 << 6)
+	adCampaignFieldBudgetOptimization           = big.NewInt(1 << 7)
+	adCampaignFieldBudgetType                   = big.NewInt(1 << 8)
+	adCampaignFieldCampaignType                 = big.NewInt(1 << 9)
+	adCampaignFieldClickThroughRate             = big.NewInt(1 << 10)
+	adCampaignFieldClicks                       = big.NewInt(1 << 11)
+	adCampaignFieldCompletedRegistrationValue   = big.NewInt(1 << 12)
+	adCampaignFieldCompletedRegistrations       = big.NewInt(1 << 13)
+	adCampaignFieldContactValue                 = big.NewInt(1 << 14)
+	adCampaignFieldContacts                     = big.NewInt(1 << 15)
+	adCampaignFieldCostPerAddedToCart           = big.NewInt(1 << 16)
+	adCampaignFieldCostPerClick                 = big.NewInt(1 << 17)
+	adCampaignFieldCostPerCompletedRegistration = big.NewInt(1 << 18)
+	adCampaignFieldCostPerContact               = big.NewInt(1 << 19)
+	adCampaignFieldCostPerLead                  = big.NewInt(1 << 20)
+	adCampaignFieldCostPerMille                 = big.NewInt(1 << 21)
+	adCampaignFieldCostPerPurchase              = big.NewInt(1 << 22)
+	adCampaignFieldCostPerResult                = big.NewInt(1 << 23)
+	adCampaignFieldCostPerSchedule              = big.NewInt(1 << 24)
+	adCampaignFieldCostPerSubmittedApplication  = big.NewInt(1 << 25)
+	adCampaignFieldCostPerUniqueClick           = big.NewInt(1 << 26)
+	adCampaignFieldCostPerViewedContent         = big.NewInt(1 << 27)
+	adCampaignFieldCreatedAt                    = big.NewInt(1 << 28)
+	adCampaignFieldCustomConversions            = big.NewInt(1 << 29)
+	adCampaignFieldCustomEventCounts            = big.NewInt(1 << 30)
+	adCampaignFieldCustomEventValues            = big.NewInt(1 << 31)
+	adCampaignFieldDeliveryStatus               = big.NewInt(1 << 32)
+	adCampaignFieldDesiredCostPerResult         = big.NewInt(1 << 33)
+	adCampaignFieldEndsAt                       = big.NewInt(1 << 34)
+	adCampaignFieldFrequency                    = big.NewInt(1 << 35)
+	adCampaignFieldID                           = big.NewInt(1 << 36)
+	adCampaignFieldImpressions                  = big.NewInt(1 << 37)
+	adCampaignFieldIssues                       = big.NewInt(1 << 38)
+	adCampaignFieldLeadValue                    = big.NewInt(1 << 39)
+	adCampaignFieldLeads                        = big.NewInt(1 << 40)
+	adCampaignFieldLinkClicks                   = big.NewInt(1 << 41)
+	adCampaignFieldObjective                    = big.NewInt(1 << 42)
+	adCampaignFieldPurchaseValue                = big.NewInt(1 << 43)
+	adCampaignFieldPurchases                    = big.NewInt(1 << 44)
+	adCampaignFieldReach                        = big.NewInt(1 << 45)
+	adCampaignFieldResultEvent                  = big.NewInt(1 << 46)
+	adCampaignFieldResultEventName              = big.NewInt(1 << 47)
+	adCampaignFieldResults                      = big.NewInt(1 << 48)
+	adCampaignFieldReturnOnAdSpend              = big.NewInt(1 << 49)
+	adCampaignFieldScheduleValue                = big.NewInt(1 << 50)
+	adCampaignFieldSchedules                    = big.NewInt(1 << 51)
+	adCampaignFieldSpecialAdCategories          = big.NewInt(1 << 52)
+	adCampaignFieldSpend                        = big.NewInt(1 << 53)
+	adCampaignFieldSpendCurrency                = big.NewInt(1 << 54)
+	adCampaignFieldStartsAt                     = big.NewInt(1 << 55)
+	adCampaignFieldStatus                       = big.NewInt(1 << 56)
+	adCampaignFieldSubmittedApplicationValue    = big.NewInt(1 << 57)
+	adCampaignFieldSubmittedApplications        = big.NewInt(1 << 58)
+	adCampaignFieldTargetCostPerResult          = big.NewInt(1 << 59)
+	adCampaignFieldTargetResultEvent            = big.NewInt(1 << 60)
+	adCampaignFieldTitle                        = big.NewInt(1 << 61)
+	adCampaignFieldUniqueClickThroughRate       = big.NewInt(1 << 62)
+	adCampaignFieldUniqueClicks                 = big.NewInt(0).Lsh(big.NewInt(1), 63)
+	adCampaignFieldUpdatedAt                    = big.NewInt(0).Lsh(big.NewInt(1), 64)
+	adCampaignFieldViewedContentValue           = big.NewInt(0).Lsh(big.NewInt(1), 65)
+	adCampaignFieldViewedContents               = big.NewInt(0).Lsh(big.NewInt(1), 66)
 )
 
 // adCampaignNullableFields maps the wire names of AdCampaign's nullable fields (required or optional) to their field bits.
@@ -660,7 +661,8 @@ var adCampaignNullableFields = map[string]*big.Int{
 
 type AdCampaign struct {
 	// The business running this campaign, with the name and logo its ads show.
-	Account *StorefrontAccount `json:"account,omitempty" url:"account,omitempty"`
+	Account                  *StorefrontAccount  `json:"account,omitempty" url:"account,omitempty"`
+	AccountAdsCertifications []*AdsCertification `json:"account_ads_certifications" url:"account_ads_certifications"`
 	// USD value attributed to add-to-cart events. Sums the value sent with each event, normalized to USD; events without a value contribute 0.
 	AddedToCartValue float64 `json:"added_to_cart_value" url:"added_to_cart_value"`
 	// Whop pixel-attributed add-to-cart events, last-click.
@@ -802,6 +804,13 @@ func (a *AdCampaign) GetAccount() *StorefrontAccount {
 		return nil
 	}
 	return a.Account
+}
+
+func (a *AdCampaign) GetAccountAdsCertifications() []*AdsCertification {
+	if a == nil {
+		return nil
+	}
+	return a.AccountAdsCertifications
 }
 
 func (a *AdCampaign) GetAddedToCartValue() float64 {
@@ -1280,6 +1289,13 @@ func (a *AdCampaign) require(field *big.Int) {
 func (a *AdCampaign) SetAccount(account *StorefrontAccount) {
 	a.Account = account
 	a.require(adCampaignFieldAccount)
+}
+
+// SetAccountAdsCertifications sets the AccountAdsCertifications field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AdCampaign) SetAccountAdsCertifications(accountAdsCertifications []*AdsCertification) {
+	a.AccountAdsCertifications = accountAdsCertifications
+	a.require(adCampaignFieldAccountAdsCertifications)
 }
 
 // SetAddedToCartValue sets the AddedToCartValue field and marks it as non-optional;
@@ -2054,6 +2070,220 @@ func NewAdCampaignStatusFromString(s string) (AdCampaignStatus, error) {
 }
 
 func (a AdCampaignStatus) Ptr() *AdCampaignStatus {
+	return &a
+}
+
+var (
+	adsCertificationFieldBusinessName      = big.NewInt(1 << 0)
+	adsCertificationFieldBusinessType      = big.NewInt(1 << 1)
+	adsCertificationFieldCertificationType = big.NewInt(1 << 2)
+	adsCertificationFieldCountries         = big.NewInt(1 << 3)
+	adsCertificationFieldURL               = big.NewInt(1 << 4)
+)
+
+// adsCertificationNullableFields maps the wire names of AdsCertification's nullable fields (required or optional) to their field bits.
+var adsCertificationNullableFields = map[string]*big.Int{
+	"business_name": adsCertificationFieldBusinessName,
+	"business_type": adsCertificationFieldBusinessType,
+	"url":           adsCertificationFieldURL,
+}
+
+type AdsCertification struct {
+	// The business name on the certification.
+	BusinessName *string `json:"business_name,omitempty" url:"business_name,omitempty"`
+	// The kind of certified business.
+	BusinessType *AdsCertificationBusinessType `json:"business_type,omitempty" url:"business_type,omitempty"`
+	// The certification, such as `prescription_drug_ads` for a LegitScript certification.
+	CertificationType AdsCertificationCertificationType `json:"certification_type" url:"certification_type"`
+	Countries         []string                          `json:"countries" url:"countries"`
+	// The LegitScript-certified website. Every ad on the account links to this domain.
+	URL *string `json:"url,omitempty" url:"url,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (a *AdsCertification) GetBusinessName() *string {
+	if a == nil {
+		return nil
+	}
+	return a.BusinessName
+}
+
+func (a *AdsCertification) GetBusinessType() *AdsCertificationBusinessType {
+	if a == nil {
+		return nil
+	}
+	return a.BusinessType
+}
+
+func (a *AdsCertification) GetCertificationType() AdsCertificationCertificationType {
+	if a == nil {
+		return ""
+	}
+	return a.CertificationType
+}
+
+func (a *AdsCertification) GetCountries() []string {
+	if a == nil {
+		return nil
+	}
+	return a.Countries
+}
+
+func (a *AdsCertification) GetURL() *string {
+	if a == nil {
+		return nil
+	}
+	return a.URL
+}
+
+func (a *AdsCertification) GetExtraProperties() map[string]interface{} {
+	if a == nil {
+		return nil
+	}
+	return a.extraProperties
+}
+
+func (a *AdsCertification) require(field *big.Int) {
+	next := new(big.Int)
+	if a.explicitFields != nil {
+		next.Set(a.explicitFields)
+	}
+	next.Or(next, field)
+	a.explicitFields = next
+}
+
+// SetBusinessName sets the BusinessName field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AdsCertification) SetBusinessName(businessName *string) {
+	a.BusinessName = businessName
+	a.require(adsCertificationFieldBusinessName)
+}
+
+// SetBusinessType sets the BusinessType field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AdsCertification) SetBusinessType(businessType *AdsCertificationBusinessType) {
+	a.BusinessType = businessType
+	a.require(adsCertificationFieldBusinessType)
+}
+
+// SetCertificationType sets the CertificationType field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AdsCertification) SetCertificationType(certificationType AdsCertificationCertificationType) {
+	a.CertificationType = certificationType
+	a.require(adsCertificationFieldCertificationType)
+}
+
+// SetCountries sets the Countries field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AdsCertification) SetCountries(countries []string) {
+	a.Countries = countries
+	a.require(adsCertificationFieldCountries)
+}
+
+// SetURL sets the URL field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AdsCertification) SetURL(url *string) {
+	a.URL = url
+	a.require(adsCertificationFieldURL)
+}
+
+func (a *AdsCertification) UnmarshalJSON(data []byte) error {
+	type unmarshaler AdsCertification
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*a = AdsCertification(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *a)
+	if err != nil {
+		return err
+	}
+	a.extraProperties = extraProperties
+	presentFields, err := internal.ExplicitFieldsFromJSON(data, adsCertificationNullableFields)
+	if err != nil {
+		return err
+	}
+	if presentFields != nil {
+		a.require(presentFields)
+	}
+	a.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (a *AdsCertification) MarshalJSON() ([]byte, error) {
+	type embed AdsCertification
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*a),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, a.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (a *AdsCertification) String() string {
+	if a == nil {
+		return "<nil>"
+	}
+	if len(a.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(a.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(a); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", a)
+}
+
+// The kind of certified business.
+type AdsCertificationBusinessType string
+
+const (
+	AdsCertificationBusinessTypeOnlinePharmacy             AdsCertificationBusinessType = "online_pharmacy"
+	AdsCertificationBusinessTypePharmaceuticalManufacturer AdsCertificationBusinessType = "pharmaceutical_manufacturer"
+	AdsCertificationBusinessTypeTelehealthProvider         AdsCertificationBusinessType = "telehealth_provider"
+)
+
+func NewAdsCertificationBusinessTypeFromString(s string) (AdsCertificationBusinessType, error) {
+	switch s {
+	case "online_pharmacy":
+		return AdsCertificationBusinessTypeOnlinePharmacy, nil
+	case "pharmaceutical_manufacturer":
+		return AdsCertificationBusinessTypePharmaceuticalManufacturer, nil
+	case "telehealth_provider":
+		return AdsCertificationBusinessTypeTelehealthProvider, nil
+	}
+	var t AdsCertificationBusinessType
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (a AdsCertificationBusinessType) Ptr() *AdsCertificationBusinessType {
+	return &a
+}
+
+// The certification, such as `prescription_drug_ads` for a LegitScript certification.
+type AdsCertificationCertificationType string
+
+const (
+	AdsCertificationCertificationTypePrescriptionDrugAds AdsCertificationCertificationType = "prescription_drug_ads"
+)
+
+func NewAdsCertificationCertificationTypeFromString(s string) (AdsCertificationCertificationType, error) {
+	switch s {
+	case "prescription_drug_ads":
+		return AdsCertificationCertificationTypePrescriptionDrugAds, nil
+	}
+	var t AdsCertificationCertificationType
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (a AdsCertificationCertificationType) Ptr() *AdsCertificationCertificationType {
 	return &a
 }
 
@@ -3030,27 +3260,28 @@ func (p PostAdCampaignPaymentFailedPayloadAPIVersion) Ptr() *PostAdCampaignPayme
 }
 
 var (
-	postAdCampaignPaymentFailedPayloadDataFieldAccount              = big.NewInt(1 << 0)
-	postAdCampaignPaymentFailedPayloadDataFieldBudgetAmount         = big.NewInt(1 << 1)
-	postAdCampaignPaymentFailedPayloadDataFieldBudgetAmountLocal    = big.NewInt(1 << 2)
-	postAdCampaignPaymentFailedPayloadDataFieldBudgetCurrency       = big.NewInt(1 << 3)
-	postAdCampaignPaymentFailedPayloadDataFieldBudgetOptimization   = big.NewInt(1 << 4)
-	postAdCampaignPaymentFailedPayloadDataFieldBudgetType           = big.NewInt(1 << 5)
-	postAdCampaignPaymentFailedPayloadDataFieldCampaignType         = big.NewInt(1 << 6)
-	postAdCampaignPaymentFailedPayloadDataFieldCreatedAt            = big.NewInt(1 << 7)
-	postAdCampaignPaymentFailedPayloadDataFieldDeliveryStatus       = big.NewInt(1 << 8)
-	postAdCampaignPaymentFailedPayloadDataFieldDesiredCostPerResult = big.NewInt(1 << 9)
-	postAdCampaignPaymentFailedPayloadDataFieldEndsAt               = big.NewInt(1 << 10)
-	postAdCampaignPaymentFailedPayloadDataFieldID                   = big.NewInt(1 << 11)
-	postAdCampaignPaymentFailedPayloadDataFieldIssues               = big.NewInt(1 << 12)
-	postAdCampaignPaymentFailedPayloadDataFieldObjective            = big.NewInt(1 << 13)
-	postAdCampaignPaymentFailedPayloadDataFieldSpecialAdCategories  = big.NewInt(1 << 14)
-	postAdCampaignPaymentFailedPayloadDataFieldStartsAt             = big.NewInt(1 << 15)
-	postAdCampaignPaymentFailedPayloadDataFieldStatus               = big.NewInt(1 << 16)
-	postAdCampaignPaymentFailedPayloadDataFieldTargetCostPerResult  = big.NewInt(1 << 17)
-	postAdCampaignPaymentFailedPayloadDataFieldTargetResultEvent    = big.NewInt(1 << 18)
-	postAdCampaignPaymentFailedPayloadDataFieldTitle                = big.NewInt(1 << 19)
-	postAdCampaignPaymentFailedPayloadDataFieldUpdatedAt            = big.NewInt(1 << 20)
+	postAdCampaignPaymentFailedPayloadDataFieldAccount                  = big.NewInt(1 << 0)
+	postAdCampaignPaymentFailedPayloadDataFieldAccountAdsCertifications = big.NewInt(1 << 1)
+	postAdCampaignPaymentFailedPayloadDataFieldBudgetAmount             = big.NewInt(1 << 2)
+	postAdCampaignPaymentFailedPayloadDataFieldBudgetAmountLocal        = big.NewInt(1 << 3)
+	postAdCampaignPaymentFailedPayloadDataFieldBudgetCurrency           = big.NewInt(1 << 4)
+	postAdCampaignPaymentFailedPayloadDataFieldBudgetOptimization       = big.NewInt(1 << 5)
+	postAdCampaignPaymentFailedPayloadDataFieldBudgetType               = big.NewInt(1 << 6)
+	postAdCampaignPaymentFailedPayloadDataFieldCampaignType             = big.NewInt(1 << 7)
+	postAdCampaignPaymentFailedPayloadDataFieldCreatedAt                = big.NewInt(1 << 8)
+	postAdCampaignPaymentFailedPayloadDataFieldDeliveryStatus           = big.NewInt(1 << 9)
+	postAdCampaignPaymentFailedPayloadDataFieldDesiredCostPerResult     = big.NewInt(1 << 10)
+	postAdCampaignPaymentFailedPayloadDataFieldEndsAt                   = big.NewInt(1 << 11)
+	postAdCampaignPaymentFailedPayloadDataFieldID                       = big.NewInt(1 << 12)
+	postAdCampaignPaymentFailedPayloadDataFieldIssues                   = big.NewInt(1 << 13)
+	postAdCampaignPaymentFailedPayloadDataFieldObjective                = big.NewInt(1 << 14)
+	postAdCampaignPaymentFailedPayloadDataFieldSpecialAdCategories      = big.NewInt(1 << 15)
+	postAdCampaignPaymentFailedPayloadDataFieldStartsAt                 = big.NewInt(1 << 16)
+	postAdCampaignPaymentFailedPayloadDataFieldStatus                   = big.NewInt(1 << 17)
+	postAdCampaignPaymentFailedPayloadDataFieldTargetCostPerResult      = big.NewInt(1 << 18)
+	postAdCampaignPaymentFailedPayloadDataFieldTargetResultEvent        = big.NewInt(1 << 19)
+	postAdCampaignPaymentFailedPayloadDataFieldTitle                    = big.NewInt(1 << 20)
+	postAdCampaignPaymentFailedPayloadDataFieldUpdatedAt                = big.NewInt(1 << 21)
 )
 
 // postAdCampaignPaymentFailedPayloadDataNullableFields maps the wire names of PostAdCampaignPaymentFailedPayloadData's nullable fields (required or optional) to their field bits.
@@ -3070,7 +3301,8 @@ var postAdCampaignPaymentFailedPayloadDataNullableFields = map[string]*big.Int{
 
 type PostAdCampaignPaymentFailedPayloadData struct {
 	// The business running this campaign, with the name and logo its ads show.
-	Account *StorefrontAccount `json:"account,omitempty" url:"account,omitempty"`
+	Account                  *StorefrontAccount  `json:"account,omitempty" url:"account,omitempty"`
+	AccountAdsCertifications []*AdsCertification `json:"account_ads_certifications" url:"account_ads_certifications"`
 	// The campaign's budget in USD, which is what it is stored and billed in. `null` when each ad group sets its own budget instead.
 	BudgetAmount *float64 `json:"budget_amount,omitempty" url:"budget_amount,omitempty"`
 	// The same budget stated in `budget_currency` at today's exchange rate, for display in the account's ads reporting currency. `null` when `budget_amount` is.
@@ -3122,6 +3354,13 @@ func (p *PostAdCampaignPaymentFailedPayloadData) GetAccount() *StorefrontAccount
 		return nil
 	}
 	return p.Account
+}
+
+func (p *PostAdCampaignPaymentFailedPayloadData) GetAccountAdsCertifications() []*AdsCertification {
+	if p == nil {
+		return nil
+	}
+	return p.AccountAdsCertifications
 }
 
 func (p *PostAdCampaignPaymentFailedPayloadData) GetBudgetAmount() *float64 {
@@ -3285,6 +3524,13 @@ func (p *PostAdCampaignPaymentFailedPayloadData) require(field *big.Int) {
 func (p *PostAdCampaignPaymentFailedPayloadData) SetAccount(account *StorefrontAccount) {
 	p.Account = account
 	p.require(postAdCampaignPaymentFailedPayloadDataFieldAccount)
+}
+
+// SetAccountAdsCertifications sets the AccountAdsCertifications field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PostAdCampaignPaymentFailedPayloadData) SetAccountAdsCertifications(accountAdsCertifications []*AdsCertification) {
+	p.AccountAdsCertifications = accountAdsCertifications
+	p.require(postAdCampaignPaymentFailedPayloadDataFieldAccountAdsCertifications)
 }
 
 // SetBudgetAmount sets the BudgetAmount field and marks it as non-optional;
@@ -3964,27 +4210,28 @@ func (p PostAdCampaignUpdatedPayloadAPIVersion) Ptr() *PostAdCampaignUpdatedPayl
 }
 
 var (
-	postAdCampaignUpdatedPayloadDataFieldAccount              = big.NewInt(1 << 0)
-	postAdCampaignUpdatedPayloadDataFieldBudgetAmount         = big.NewInt(1 << 1)
-	postAdCampaignUpdatedPayloadDataFieldBudgetAmountLocal    = big.NewInt(1 << 2)
-	postAdCampaignUpdatedPayloadDataFieldBudgetCurrency       = big.NewInt(1 << 3)
-	postAdCampaignUpdatedPayloadDataFieldBudgetOptimization   = big.NewInt(1 << 4)
-	postAdCampaignUpdatedPayloadDataFieldBudgetType           = big.NewInt(1 << 5)
-	postAdCampaignUpdatedPayloadDataFieldCampaignType         = big.NewInt(1 << 6)
-	postAdCampaignUpdatedPayloadDataFieldCreatedAt            = big.NewInt(1 << 7)
-	postAdCampaignUpdatedPayloadDataFieldDeliveryStatus       = big.NewInt(1 << 8)
-	postAdCampaignUpdatedPayloadDataFieldDesiredCostPerResult = big.NewInt(1 << 9)
-	postAdCampaignUpdatedPayloadDataFieldEndsAt               = big.NewInt(1 << 10)
-	postAdCampaignUpdatedPayloadDataFieldID                   = big.NewInt(1 << 11)
-	postAdCampaignUpdatedPayloadDataFieldIssues               = big.NewInt(1 << 12)
-	postAdCampaignUpdatedPayloadDataFieldObjective            = big.NewInt(1 << 13)
-	postAdCampaignUpdatedPayloadDataFieldSpecialAdCategories  = big.NewInt(1 << 14)
-	postAdCampaignUpdatedPayloadDataFieldStartsAt             = big.NewInt(1 << 15)
-	postAdCampaignUpdatedPayloadDataFieldStatus               = big.NewInt(1 << 16)
-	postAdCampaignUpdatedPayloadDataFieldTargetCostPerResult  = big.NewInt(1 << 17)
-	postAdCampaignUpdatedPayloadDataFieldTargetResultEvent    = big.NewInt(1 << 18)
-	postAdCampaignUpdatedPayloadDataFieldTitle                = big.NewInt(1 << 19)
-	postAdCampaignUpdatedPayloadDataFieldUpdatedAt            = big.NewInt(1 << 20)
+	postAdCampaignUpdatedPayloadDataFieldAccount                  = big.NewInt(1 << 0)
+	postAdCampaignUpdatedPayloadDataFieldAccountAdsCertifications = big.NewInt(1 << 1)
+	postAdCampaignUpdatedPayloadDataFieldBudgetAmount             = big.NewInt(1 << 2)
+	postAdCampaignUpdatedPayloadDataFieldBudgetAmountLocal        = big.NewInt(1 << 3)
+	postAdCampaignUpdatedPayloadDataFieldBudgetCurrency           = big.NewInt(1 << 4)
+	postAdCampaignUpdatedPayloadDataFieldBudgetOptimization       = big.NewInt(1 << 5)
+	postAdCampaignUpdatedPayloadDataFieldBudgetType               = big.NewInt(1 << 6)
+	postAdCampaignUpdatedPayloadDataFieldCampaignType             = big.NewInt(1 << 7)
+	postAdCampaignUpdatedPayloadDataFieldCreatedAt                = big.NewInt(1 << 8)
+	postAdCampaignUpdatedPayloadDataFieldDeliveryStatus           = big.NewInt(1 << 9)
+	postAdCampaignUpdatedPayloadDataFieldDesiredCostPerResult     = big.NewInt(1 << 10)
+	postAdCampaignUpdatedPayloadDataFieldEndsAt                   = big.NewInt(1 << 11)
+	postAdCampaignUpdatedPayloadDataFieldID                       = big.NewInt(1 << 12)
+	postAdCampaignUpdatedPayloadDataFieldIssues                   = big.NewInt(1 << 13)
+	postAdCampaignUpdatedPayloadDataFieldObjective                = big.NewInt(1 << 14)
+	postAdCampaignUpdatedPayloadDataFieldSpecialAdCategories      = big.NewInt(1 << 15)
+	postAdCampaignUpdatedPayloadDataFieldStartsAt                 = big.NewInt(1 << 16)
+	postAdCampaignUpdatedPayloadDataFieldStatus                   = big.NewInt(1 << 17)
+	postAdCampaignUpdatedPayloadDataFieldTargetCostPerResult      = big.NewInt(1 << 18)
+	postAdCampaignUpdatedPayloadDataFieldTargetResultEvent        = big.NewInt(1 << 19)
+	postAdCampaignUpdatedPayloadDataFieldTitle                    = big.NewInt(1 << 20)
+	postAdCampaignUpdatedPayloadDataFieldUpdatedAt                = big.NewInt(1 << 21)
 )
 
 // postAdCampaignUpdatedPayloadDataNullableFields maps the wire names of PostAdCampaignUpdatedPayloadData's nullable fields (required or optional) to their field bits.
@@ -4004,7 +4251,8 @@ var postAdCampaignUpdatedPayloadDataNullableFields = map[string]*big.Int{
 
 type PostAdCampaignUpdatedPayloadData struct {
 	// The business running this campaign, with the name and logo its ads show.
-	Account *StorefrontAccount `json:"account,omitempty" url:"account,omitempty"`
+	Account                  *StorefrontAccount  `json:"account,omitempty" url:"account,omitempty"`
+	AccountAdsCertifications []*AdsCertification `json:"account_ads_certifications" url:"account_ads_certifications"`
 	// The campaign's budget in USD, which is what it is stored and billed in. `null` when each ad group sets its own budget instead.
 	BudgetAmount *float64 `json:"budget_amount,omitempty" url:"budget_amount,omitempty"`
 	// The same budget stated in `budget_currency` at today's exchange rate, for display in the account's ads reporting currency. `null` when `budget_amount` is.
@@ -4056,6 +4304,13 @@ func (p *PostAdCampaignUpdatedPayloadData) GetAccount() *StorefrontAccount {
 		return nil
 	}
 	return p.Account
+}
+
+func (p *PostAdCampaignUpdatedPayloadData) GetAccountAdsCertifications() []*AdsCertification {
+	if p == nil {
+		return nil
+	}
+	return p.AccountAdsCertifications
 }
 
 func (p *PostAdCampaignUpdatedPayloadData) GetBudgetAmount() *float64 {
@@ -4219,6 +4474,13 @@ func (p *PostAdCampaignUpdatedPayloadData) require(field *big.Int) {
 func (p *PostAdCampaignUpdatedPayloadData) SetAccount(account *StorefrontAccount) {
 	p.Account = account
 	p.require(postAdCampaignUpdatedPayloadDataFieldAccount)
+}
+
+// SetAccountAdsCertifications sets the AccountAdsCertifications field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PostAdCampaignUpdatedPayloadData) SetAccountAdsCertifications(accountAdsCertifications []*AdsCertification) {
+	p.AccountAdsCertifications = accountAdsCertifications
+	p.require(postAdCampaignUpdatedPayloadDataFieldAccountAdsCertifications)
 }
 
 // SetBudgetAmount sets the BudgetAmount field and marks it as non-optional;
