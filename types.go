@@ -4782,13 +4782,14 @@ var (
 	accountPreferencesFieldFeedbackOptions                         = big.NewInt(1 << 23)
 	accountPreferencesFieldMerchantOfRecord                        = big.NewInt(1 << 24)
 	accountPreferencesFieldOffSessionPaymentRules                  = big.NewInt(1 << 25)
-	accountPreferencesFieldPreferredSettlementCurrency             = big.NewInt(1 << 26)
-	accountPreferencesFieldPreferredSettlementCurrencyChangeableAt = big.NewInt(1 << 27)
-	accountPreferencesFieldRenewalReminderEmails                   = big.NewInt(1 << 28)
-	accountPreferencesFieldReviewRequestEmails                     = big.NewInt(1 << 29)
-	accountPreferencesFieldSubaccountNotifications                 = big.NewInt(1 << 30)
-	accountPreferencesFieldSubaccountTeamViewOnly                  = big.NewInt(1 << 31)
-	accountPreferencesFieldSubscriptionFailureBehavior             = big.NewInt(1 << 32)
+	accountPreferencesFieldPosReceipt                              = big.NewInt(1 << 26)
+	accountPreferencesFieldPreferredSettlementCurrency             = big.NewInt(1 << 27)
+	accountPreferencesFieldPreferredSettlementCurrencyChangeableAt = big.NewInt(1 << 28)
+	accountPreferencesFieldRenewalReminderEmails                   = big.NewInt(1 << 29)
+	accountPreferencesFieldReviewRequestEmails                     = big.NewInt(1 << 30)
+	accountPreferencesFieldSubaccountNotifications                 = big.NewInt(1 << 31)
+	accountPreferencesFieldSubaccountTeamViewOnly                  = big.NewInt(1 << 32)
+	accountPreferencesFieldSubscriptionFailureBehavior             = big.NewInt(1 << 33)
 )
 
 // accountPreferencesNullableFields maps the wire names of AccountPreferences's nullable fields (required or optional) to their field bits.
@@ -4857,6 +4858,8 @@ type AccountPreferences struct {
 	MerchantOfRecord *AccountPreferencesMerchantOfRecord `json:"merchant_of_record,omitempty" url:"merchant_of_record,omitempty"`
 	// Whether all of this account's payment rules apply to off-session charges, including subscription renewals. Off by default, when renewals skip the rules and other off-session charges use only block and allow rules. Off-session payments still skip 3D Secure rule actions, and review requires an eligible card payment.
 	OffSessionPaymentRules bool `json:"off_session_payment_rules" url:"off_session_payment_rules"`
+	// The receipt that every register of the account's point of sale prints. Defaults apply to each field the account has not set.
+	PosReceipt *PosReceiptPreferences `json:"pos_receipt" url:"pos_receipt"`
 	// Lowercase ISO currency code every new sale settles into, regardless of the plan's currency or what the buyer paid in. Sales converted this way carry an additional 0.5% FX fee. `null` when the account settles each sale in its plan's currency.
 	PreferredSettlementCurrency *AccountPreferencesPreferredSettlementCurrency `json:"preferred_settlement_currency,omitempty" url:"preferred_settlement_currency,omitempty"`
 	// When `preferred_settlement_currency` may next be changed or turned off, as an ISO 8601 timestamp. It can change at most once a day. `null` when it may change now.
@@ -5059,6 +5062,13 @@ func (a *AccountPreferences) GetOffSessionPaymentRules() bool {
 		return false
 	}
 	return a.OffSessionPaymentRules
+}
+
+func (a *AccountPreferences) GetPosReceipt() *PosReceiptPreferences {
+	if a == nil {
+		return nil
+	}
+	return a.PosReceipt
 }
 
 func (a *AccountPreferences) GetPreferredSettlementCurrency() *AccountPreferencesPreferredSettlementCurrency {
@@ -5306,6 +5316,13 @@ func (a *AccountPreferences) SetMerchantOfRecord(merchantOfRecord *AccountPrefer
 func (a *AccountPreferences) SetOffSessionPaymentRules(offSessionPaymentRules bool) {
 	a.OffSessionPaymentRules = offSessionPaymentRules
 	a.require(accountPreferencesFieldOffSessionPaymentRules)
+}
+
+// SetPosReceipt sets the PosReceipt field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AccountPreferences) SetPosReceipt(posReceipt *PosReceiptPreferences) {
+	a.PosReceipt = posReceipt
+	a.require(accountPreferencesFieldPosReceipt)
 }
 
 // SetPreferredSettlementCurrency sets the PreferredSettlementCurrency field and marks it as non-optional;
@@ -65959,6 +65976,603 @@ func NewPlanTypesFromString(s string) (PlanTypes, error) {
 }
 
 func (p PlanTypes) Ptr() *PlanTypes {
+	return &p
+}
+
+var (
+	posReceiptLogoFieldFileID  = big.NewInt(1 << 0)
+	posReceiptLogoFieldFileURL = big.NewInt(1 << 1)
+	posReceiptLogoFieldSize    = big.NewInt(1 << 2)
+	posReceiptLogoFieldStyle   = big.NewInt(1 << 3)
+)
+
+// posReceiptLogoNullableFields maps the wire names of PosReceiptLogo's nullable fields (required or optional) to their field bits.
+var posReceiptLogoNullableFields = map[string]*big.Int{
+	"file_id":  posReceiptLogoFieldFileID,
+	"file_url": posReceiptLogoFieldFileURL,
+}
+
+type PosReceiptLogo struct {
+	// File ID of the uploaded logo, prefixed `file_`. `null` when the receipt prints the account logo.
+	FileID *string `json:"file_id,omitempty" url:"file_id,omitempty"`
+	// Link to download the uploaded logo. `null` when the receipt prints the account logo.
+	FileURL *string `json:"file_url,omitempty" url:"file_url,omitempty"`
+	// Size of the printed logo.
+	Size PosReceiptLogoSize `json:"size" url:"size"`
+	// Black and white conversion of the logo. `shaded` keeps gray tones as dots. `sharp` prints each pixel black or white.
+	Style PosReceiptLogoStyle `json:"style" url:"style"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (p *PosReceiptLogo) GetFileID() *string {
+	if p == nil {
+		return nil
+	}
+	return p.FileID
+}
+
+func (p *PosReceiptLogo) GetFileURL() *string {
+	if p == nil {
+		return nil
+	}
+	return p.FileURL
+}
+
+func (p *PosReceiptLogo) GetSize() PosReceiptLogoSize {
+	if p == nil {
+		return ""
+	}
+	return p.Size
+}
+
+func (p *PosReceiptLogo) GetStyle() PosReceiptLogoStyle {
+	if p == nil {
+		return ""
+	}
+	return p.Style
+}
+
+func (p *PosReceiptLogo) GetExtraProperties() map[string]interface{} {
+	if p == nil {
+		return nil
+	}
+	return p.extraProperties
+}
+
+func (p *PosReceiptLogo) require(field *big.Int) {
+	next := new(big.Int)
+	if p.explicitFields != nil {
+		next.Set(p.explicitFields)
+	}
+	next.Or(next, field)
+	p.explicitFields = next
+}
+
+// SetFileID sets the FileID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PosReceiptLogo) SetFileID(fileID *string) {
+	p.FileID = fileID
+	p.require(posReceiptLogoFieldFileID)
+}
+
+// SetFileURL sets the FileURL field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PosReceiptLogo) SetFileURL(fileURL *string) {
+	p.FileURL = fileURL
+	p.require(posReceiptLogoFieldFileURL)
+}
+
+// SetSize sets the Size field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PosReceiptLogo) SetSize(size PosReceiptLogoSize) {
+	p.Size = size
+	p.require(posReceiptLogoFieldSize)
+}
+
+// SetStyle sets the Style field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PosReceiptLogo) SetStyle(style PosReceiptLogoStyle) {
+	p.Style = style
+	p.require(posReceiptLogoFieldStyle)
+}
+
+func (p *PosReceiptLogo) UnmarshalJSON(data []byte) error {
+	type unmarshaler PosReceiptLogo
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*p = PosReceiptLogo(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *p)
+	if err != nil {
+		return err
+	}
+	p.extraProperties = extraProperties
+	presentFields, err := internal.ExplicitFieldsFromJSON(data, posReceiptLogoNullableFields)
+	if err != nil {
+		return err
+	}
+	if presentFields != nil {
+		p.require(presentFields)
+	}
+	p.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (p *PosReceiptLogo) MarshalJSON() ([]byte, error) {
+	type embed PosReceiptLogo
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*p),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, p.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (p *PosReceiptLogo) String() string {
+	if p == nil {
+		return "<nil>"
+	}
+	if len(p.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(p.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(p); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", p)
+}
+
+// Size of the printed logo.
+type PosReceiptLogoSize string
+
+const (
+	PosReceiptLogoSizeSmall  PosReceiptLogoSize = "small"
+	PosReceiptLogoSizeMedium PosReceiptLogoSize = "medium"
+	PosReceiptLogoSizeLarge  PosReceiptLogoSize = "large"
+)
+
+func NewPosReceiptLogoSizeFromString(s string) (PosReceiptLogoSize, error) {
+	switch s {
+	case "small":
+		return PosReceiptLogoSizeSmall, nil
+	case "medium":
+		return PosReceiptLogoSizeMedium, nil
+	case "large":
+		return PosReceiptLogoSizeLarge, nil
+	}
+	var t PosReceiptLogoSize
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (p PosReceiptLogoSize) Ptr() *PosReceiptLogoSize {
+	return &p
+}
+
+// Black and white conversion of the logo. `shaded` keeps gray tones as dots. `sharp` prints each pixel black or white.
+type PosReceiptLogoStyle string
+
+const (
+	PosReceiptLogoStyleShaded PosReceiptLogoStyle = "shaded"
+	PosReceiptLogoStyleSharp  PosReceiptLogoStyle = "sharp"
+)
+
+func NewPosReceiptLogoStyleFromString(s string) (PosReceiptLogoStyle, error) {
+	switch s {
+	case "shaded":
+		return PosReceiptLogoStyleShaded, nil
+	case "sharp":
+		return PosReceiptLogoStyleSharp, nil
+	}
+	var t PosReceiptLogoStyle
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (p PosReceiptLogoStyle) Ptr() *PosReceiptLogoStyle {
+	return &p
+}
+
+var (
+	posReceiptPreferencesFieldFooterMessage   = big.NewInt(1 << 0)
+	posReceiptPreferencesFieldHeaderMessage   = big.NewInt(1 << 1)
+	posReceiptPreferencesFieldLogo            = big.NewInt(1 << 2)
+	posReceiptPreferencesFieldPaperWidth      = big.NewInt(1 << 3)
+	posReceiptPreferencesFieldPrintAfterSales = big.NewInt(1 << 4)
+	posReceiptPreferencesFieldQrCodes         = big.NewInt(1 << 5)
+	posReceiptPreferencesFieldReturnPolicy    = big.NewInt(1 << 6)
+	posReceiptPreferencesFieldShowAddress     = big.NewInt(1 << 7)
+)
+
+// posReceiptPreferencesNullableFields maps the wire names of PosReceiptPreferences's nullable fields (required or optional) to their field bits.
+var posReceiptPreferencesNullableFields = map[string]*big.Int{
+	"logo":        posReceiptPreferencesFieldLogo,
+	"paper_width": posReceiptPreferencesFieldPaperWidth,
+}
+
+type PosReceiptPreferences struct {
+	// Message printed at the bottom of the receipt, up to 300 characters. An empty string prints no message.
+	FooterMessage string `json:"footer_message" url:"footer_message"`
+	// Message printed under the business name, up to 120 characters. An empty string prints no message.
+	HeaderMessage string `json:"header_message" url:"header_message"`
+	// Logo printed at the top of the receipt. `null` when the receipt prints no logo.
+	Logo *PosReceiptLogo `json:"logo,omitempty" url:"logo,omitempty"`
+	// Width of the receipt paper. `null` when each register uses the width of its own printer.
+	PaperWidth *PosReceiptPreferencesPaperWidth `json:"paper_width,omitempty" url:"paper_width,omitempty"`
+	// Whether each register prints a receipt when a sale completes. `false` by default.
+	PrintAfterSales bool                `json:"print_after_sales" url:"print_after_sales"`
+	QrCodes         []*PosReceiptQrCode `json:"qr_codes" url:"qr_codes"`
+	// Return policy printed at the bottom of the receipt, up to 500 characters. An empty string prints no policy.
+	ReturnPolicy string `json:"return_policy" url:"return_policy"`
+	// Whether the receipt prints the business address. `false` by default.
+	ShowAddress bool `json:"show_address" url:"show_address"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (p *PosReceiptPreferences) GetFooterMessage() string {
+	if p == nil {
+		return ""
+	}
+	return p.FooterMessage
+}
+
+func (p *PosReceiptPreferences) GetHeaderMessage() string {
+	if p == nil {
+		return ""
+	}
+	return p.HeaderMessage
+}
+
+func (p *PosReceiptPreferences) GetLogo() *PosReceiptLogo {
+	if p == nil {
+		return nil
+	}
+	return p.Logo
+}
+
+func (p *PosReceiptPreferences) GetPaperWidth() *PosReceiptPreferencesPaperWidth {
+	if p == nil {
+		return nil
+	}
+	return p.PaperWidth
+}
+
+func (p *PosReceiptPreferences) GetPrintAfterSales() bool {
+	if p == nil {
+		return false
+	}
+	return p.PrintAfterSales
+}
+
+func (p *PosReceiptPreferences) GetQrCodes() []*PosReceiptQrCode {
+	if p == nil {
+		return nil
+	}
+	return p.QrCodes
+}
+
+func (p *PosReceiptPreferences) GetReturnPolicy() string {
+	if p == nil {
+		return ""
+	}
+	return p.ReturnPolicy
+}
+
+func (p *PosReceiptPreferences) GetShowAddress() bool {
+	if p == nil {
+		return false
+	}
+	return p.ShowAddress
+}
+
+func (p *PosReceiptPreferences) GetExtraProperties() map[string]interface{} {
+	if p == nil {
+		return nil
+	}
+	return p.extraProperties
+}
+
+func (p *PosReceiptPreferences) require(field *big.Int) {
+	next := new(big.Int)
+	if p.explicitFields != nil {
+		next.Set(p.explicitFields)
+	}
+	next.Or(next, field)
+	p.explicitFields = next
+}
+
+// SetFooterMessage sets the FooterMessage field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PosReceiptPreferences) SetFooterMessage(footerMessage string) {
+	p.FooterMessage = footerMessage
+	p.require(posReceiptPreferencesFieldFooterMessage)
+}
+
+// SetHeaderMessage sets the HeaderMessage field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PosReceiptPreferences) SetHeaderMessage(headerMessage string) {
+	p.HeaderMessage = headerMessage
+	p.require(posReceiptPreferencesFieldHeaderMessage)
+}
+
+// SetLogo sets the Logo field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PosReceiptPreferences) SetLogo(logo *PosReceiptLogo) {
+	p.Logo = logo
+	p.require(posReceiptPreferencesFieldLogo)
+}
+
+// SetPaperWidth sets the PaperWidth field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PosReceiptPreferences) SetPaperWidth(paperWidth *PosReceiptPreferencesPaperWidth) {
+	p.PaperWidth = paperWidth
+	p.require(posReceiptPreferencesFieldPaperWidth)
+}
+
+// SetPrintAfterSales sets the PrintAfterSales field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PosReceiptPreferences) SetPrintAfterSales(printAfterSales bool) {
+	p.PrintAfterSales = printAfterSales
+	p.require(posReceiptPreferencesFieldPrintAfterSales)
+}
+
+// SetQrCodes sets the QrCodes field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PosReceiptPreferences) SetQrCodes(qrCodes []*PosReceiptQrCode) {
+	p.QrCodes = qrCodes
+	p.require(posReceiptPreferencesFieldQrCodes)
+}
+
+// SetReturnPolicy sets the ReturnPolicy field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PosReceiptPreferences) SetReturnPolicy(returnPolicy string) {
+	p.ReturnPolicy = returnPolicy
+	p.require(posReceiptPreferencesFieldReturnPolicy)
+}
+
+// SetShowAddress sets the ShowAddress field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PosReceiptPreferences) SetShowAddress(showAddress bool) {
+	p.ShowAddress = showAddress
+	p.require(posReceiptPreferencesFieldShowAddress)
+}
+
+func (p *PosReceiptPreferences) UnmarshalJSON(data []byte) error {
+	type unmarshaler PosReceiptPreferences
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*p = PosReceiptPreferences(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *p)
+	if err != nil {
+		return err
+	}
+	p.extraProperties = extraProperties
+	presentFields, err := internal.ExplicitFieldsFromJSON(data, posReceiptPreferencesNullableFields)
+	if err != nil {
+		return err
+	}
+	if presentFields != nil {
+		p.require(presentFields)
+	}
+	p.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (p *PosReceiptPreferences) MarshalJSON() ([]byte, error) {
+	type embed PosReceiptPreferences
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*p),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, p.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (p *PosReceiptPreferences) String() string {
+	if p == nil {
+		return "<nil>"
+	}
+	if len(p.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(p.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(p); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", p)
+}
+
+// Width of the receipt paper. `null` when each register uses the width of its own printer.
+type PosReceiptPreferencesPaperWidth string
+
+const (
+	PosReceiptPreferencesPaperWidthMm58 PosReceiptPreferencesPaperWidth = "mm58"
+	PosReceiptPreferencesPaperWidthMm80 PosReceiptPreferencesPaperWidth = "mm80"
+)
+
+func NewPosReceiptPreferencesPaperWidthFromString(s string) (PosReceiptPreferencesPaperWidth, error) {
+	switch s {
+	case "mm58":
+		return PosReceiptPreferencesPaperWidthMm58, nil
+	case "mm80":
+		return PosReceiptPreferencesPaperWidthMm80, nil
+	}
+	var t PosReceiptPreferencesPaperWidth
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (p PosReceiptPreferencesPaperWidth) Ptr() *PosReceiptPreferencesPaperWidth {
+	return &p
+}
+
+var (
+	posReceiptQrCodeFieldLabel = big.NewInt(1 << 0)
+	posReceiptQrCodeFieldType  = big.NewInt(1 << 1)
+	posReceiptQrCodeFieldValue = big.NewInt(1 << 2)
+)
+
+type PosReceiptQrCode struct {
+	// Text printed under the QR code, up to 40 characters. An empty string prints a default label for the `type`.
+	Label string `json:"label" url:"label"`
+	// Destination of the QR code. `reviews` and `website` open the account's store page. `instagram`, `tiktok` and `x` open the profile in `value`. `custom` opens the HTTPS link in `value`.
+	Type PosReceiptQrCodeType `json:"type" url:"type"`
+	// Social handle or HTTPS link that the QR code opens, up to 200 characters. Empty for `reviews` and `website`.
+	Value string `json:"value" url:"value"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (p *PosReceiptQrCode) GetLabel() string {
+	if p == nil {
+		return ""
+	}
+	return p.Label
+}
+
+func (p *PosReceiptQrCode) GetType() PosReceiptQrCodeType {
+	if p == nil {
+		return ""
+	}
+	return p.Type
+}
+
+func (p *PosReceiptQrCode) GetValue() string {
+	if p == nil {
+		return ""
+	}
+	return p.Value
+}
+
+func (p *PosReceiptQrCode) GetExtraProperties() map[string]interface{} {
+	if p == nil {
+		return nil
+	}
+	return p.extraProperties
+}
+
+func (p *PosReceiptQrCode) require(field *big.Int) {
+	next := new(big.Int)
+	if p.explicitFields != nil {
+		next.Set(p.explicitFields)
+	}
+	next.Or(next, field)
+	p.explicitFields = next
+}
+
+// SetLabel sets the Label field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PosReceiptQrCode) SetLabel(label string) {
+	p.Label = label
+	p.require(posReceiptQrCodeFieldLabel)
+}
+
+// SetType sets the Type field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PosReceiptQrCode) SetType(type_ PosReceiptQrCodeType) {
+	p.Type = type_
+	p.require(posReceiptQrCodeFieldType)
+}
+
+// SetValue sets the Value field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PosReceiptQrCode) SetValue(value string) {
+	p.Value = value
+	p.require(posReceiptQrCodeFieldValue)
+}
+
+func (p *PosReceiptQrCode) UnmarshalJSON(data []byte) error {
+	type unmarshaler PosReceiptQrCode
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*p = PosReceiptQrCode(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *p)
+	if err != nil {
+		return err
+	}
+	p.extraProperties = extraProperties
+	p.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (p *PosReceiptQrCode) MarshalJSON() ([]byte, error) {
+	type embed PosReceiptQrCode
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*p),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, p.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (p *PosReceiptQrCode) String() string {
+	if p == nil {
+		return "<nil>"
+	}
+	if len(p.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(p.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(p); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", p)
+}
+
+// Destination of the QR code. `reviews` and `website` open the account's store page. `instagram`, `tiktok` and `x` open the profile in `value`. `custom` opens the HTTPS link in `value`.
+type PosReceiptQrCodeType string
+
+const (
+	PosReceiptQrCodeTypeReviews   PosReceiptQrCodeType = "reviews"
+	PosReceiptQrCodeTypeWebsite   PosReceiptQrCodeType = "website"
+	PosReceiptQrCodeTypeInstagram PosReceiptQrCodeType = "instagram"
+	PosReceiptQrCodeTypeTiktok    PosReceiptQrCodeType = "tiktok"
+	PosReceiptQrCodeTypeX         PosReceiptQrCodeType = "x"
+	PosReceiptQrCodeTypeCustom    PosReceiptQrCodeType = "custom"
+)
+
+func NewPosReceiptQrCodeTypeFromString(s string) (PosReceiptQrCodeType, error) {
+	switch s {
+	case "reviews":
+		return PosReceiptQrCodeTypeReviews, nil
+	case "website":
+		return PosReceiptQrCodeTypeWebsite, nil
+	case "instagram":
+		return PosReceiptQrCodeTypeInstagram, nil
+	case "tiktok":
+		return PosReceiptQrCodeTypeTiktok, nil
+	case "x":
+		return PosReceiptQrCodeTypeX, nil
+	case "custom":
+		return PosReceiptQrCodeTypeCustom, nil
+	}
+	var t PosReceiptQrCodeType
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (p PosReceiptQrCodeType) Ptr() *PosReceiptQrCodeType {
 	return &p
 }
 

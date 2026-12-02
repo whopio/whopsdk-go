@@ -65,13 +65,14 @@ var (
 	retrievePreferencesResponseFieldFeedbackOptions                         = big.NewInt(1 << 23)
 	retrievePreferencesResponseFieldMerchantOfRecord                        = big.NewInt(1 << 24)
 	retrievePreferencesResponseFieldOffSessionPaymentRules                  = big.NewInt(1 << 25)
-	retrievePreferencesResponseFieldPreferredSettlementCurrency             = big.NewInt(1 << 26)
-	retrievePreferencesResponseFieldPreferredSettlementCurrencyChangeableAt = big.NewInt(1 << 27)
-	retrievePreferencesResponseFieldRenewalReminderEmails                   = big.NewInt(1 << 28)
-	retrievePreferencesResponseFieldReviewRequestEmails                     = big.NewInt(1 << 29)
-	retrievePreferencesResponseFieldSubaccountNotifications                 = big.NewInt(1 << 30)
-	retrievePreferencesResponseFieldSubaccountTeamViewOnly                  = big.NewInt(1 << 31)
-	retrievePreferencesResponseFieldSubscriptionFailureBehavior             = big.NewInt(1 << 32)
+	retrievePreferencesResponseFieldPosReceipt                              = big.NewInt(1 << 26)
+	retrievePreferencesResponseFieldPreferredSettlementCurrency             = big.NewInt(1 << 27)
+	retrievePreferencesResponseFieldPreferredSettlementCurrencyChangeableAt = big.NewInt(1 << 28)
+	retrievePreferencesResponseFieldRenewalReminderEmails                   = big.NewInt(1 << 29)
+	retrievePreferencesResponseFieldReviewRequestEmails                     = big.NewInt(1 << 30)
+	retrievePreferencesResponseFieldSubaccountNotifications                 = big.NewInt(1 << 31)
+	retrievePreferencesResponseFieldSubaccountTeamViewOnly                  = big.NewInt(1 << 32)
+	retrievePreferencesResponseFieldSubscriptionFailureBehavior             = big.NewInt(1 << 33)
 )
 
 // retrievePreferencesResponseNullableFields maps the wire names of RetrievePreferencesResponse's nullable fields (required or optional) to their field bits.
@@ -143,6 +144,8 @@ type RetrievePreferencesResponse struct {
 	MerchantOfRecord *RetrievePreferencesResponseMerchantOfRecord `json:"merchant_of_record,omitempty" url:"merchant_of_record,omitempty"`
 	// Whether all active account payment rules apply to future off-session charges, including renewals. Off by default. Requires the payment:manage scope to change.
 	OffSessionPaymentRules bool `json:"off_session_payment_rules" url:"off_session_payment_rules"`
+	// The receipt that every register of the account's point of sale prints. Defaults apply to each field the account has not set.
+	PosReceipt *v2.PosReceiptPreferences `json:"pos_receipt" url:"pos_receipt"`
 	// Lowercase ISO currency code every new sale settles into, regardless of the plan's currency or what the buyer paid in. Sales converted this way carry an additional 0.5% FX fee. `null` when the account settles each sale in its plan's currency.
 	PreferredSettlementCurrency *RetrievePreferencesResponsePreferredSettlementCurrency `json:"preferred_settlement_currency,omitempty" url:"preferred_settlement_currency,omitempty"`
 	// When `preferred_settlement_currency` may next be changed or turned off, as an ISO 8601 timestamp. It can change at most once a day. `null` when it may change now.
@@ -345,6 +348,13 @@ func (r *RetrievePreferencesResponse) GetOffSessionPaymentRules() bool {
 		return false
 	}
 	return r.OffSessionPaymentRules
+}
+
+func (r *RetrievePreferencesResponse) GetPosReceipt() *v2.PosReceiptPreferences {
+	if r == nil {
+		return nil
+	}
+	return r.PosReceipt
 }
 
 func (r *RetrievePreferencesResponse) GetPreferredSettlementCurrency() *RetrievePreferencesResponsePreferredSettlementCurrency {
@@ -592,6 +602,13 @@ func (r *RetrievePreferencesResponse) SetMerchantOfRecord(merchantOfRecord *Retr
 func (r *RetrievePreferencesResponse) SetOffSessionPaymentRules(offSessionPaymentRules bool) {
 	r.OffSessionPaymentRules = offSessionPaymentRules
 	r.require(retrievePreferencesResponseFieldOffSessionPaymentRules)
+}
+
+// SetPosReceipt sets the PosReceipt field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (r *RetrievePreferencesResponse) SetPosReceipt(posReceipt *v2.PosReceiptPreferences) {
+	r.PosReceipt = posReceipt
+	r.require(retrievePreferencesResponseFieldPosReceipt)
 }
 
 // SetPreferredSettlementCurrency sets the PreferredSettlementCurrency field and marks it as non-optional;
@@ -3997,6 +4014,605 @@ func (u UpdatePreferencesRequestMerchantOfRecord) Ptr() *UpdatePreferencesReques
 	return &u
 }
 
+var (
+	updatePreferencesRequestPosReceiptFieldFooterMessage   = big.NewInt(1 << 0)
+	updatePreferencesRequestPosReceiptFieldHeaderMessage   = big.NewInt(1 << 1)
+	updatePreferencesRequestPosReceiptFieldLogo            = big.NewInt(1 << 2)
+	updatePreferencesRequestPosReceiptFieldPaperWidth      = big.NewInt(1 << 3)
+	updatePreferencesRequestPosReceiptFieldPrintAfterSales = big.NewInt(1 << 4)
+	updatePreferencesRequestPosReceiptFieldQrCodes         = big.NewInt(1 << 5)
+	updatePreferencesRequestPosReceiptFieldReturnPolicy    = big.NewInt(1 << 6)
+	updatePreferencesRequestPosReceiptFieldShowAddress     = big.NewInt(1 << 7)
+)
+
+// updatePreferencesRequestPosReceiptNullableFields maps the wire names of UpdatePreferencesRequestPosReceipt's nullable fields (required or optional) to their field bits.
+var updatePreferencesRequestPosReceiptNullableFields = map[string]*big.Int{
+	"footer_message": updatePreferencesRequestPosReceiptFieldFooterMessage,
+	"header_message": updatePreferencesRequestPosReceiptFieldHeaderMessage,
+	"logo":           updatePreferencesRequestPosReceiptFieldLogo,
+	"paper_width":    updatePreferencesRequestPosReceiptFieldPaperWidth,
+	"qr_codes":       updatePreferencesRequestPosReceiptFieldQrCodes,
+	"return_policy":  updatePreferencesRequestPosReceiptFieldReturnPolicy,
+}
+
+// Receipt that every register of the account's point of sale prints. Requires the `company:manage_checkout` scope on your API key.
+type UpdatePreferencesRequestPosReceipt struct {
+	// Message printed at the bottom of the receipt. Pass `null` or an empty string to print no message.
+	FooterMessage *string `json:"footer_message,omitempty" url:"footer_message,omitempty"`
+	// Message printed under the business name. Pass `null` or an empty string to print no message.
+	HeaderMessage *string `json:"header_message,omitempty" url:"header_message,omitempty"`
+	// Logo printed at the top of the receipt. Its fields merge with the saved logo. Pass `null` to print no logo.
+	Logo *UpdatePreferencesRequestPosReceiptLogo `json:"logo,omitempty" url:"logo,omitempty"`
+	// Width of the receipt paper. Pass `null` to use the width of each register's printer.
+	PaperWidth *UpdatePreferencesRequestPosReceiptPaperWidth `json:"paper_width,omitempty" url:"paper_width,omitempty"`
+	// Whether each register prints a receipt when a sale completes.
+	PrintAfterSales *bool `json:"print_after_sales,omitempty" url:"print_after_sales,omitempty"`
+	// QR codes printed at the bottom of the receipt, in order. The list is replaced as a whole. Pass `null` or an empty list to print no codes.
+	QrCodes []*UpdatePreferencesRequestPosReceiptQrCodesItem `json:"qr_codes,omitempty" url:"qr_codes,omitempty"`
+	// Return policy printed at the bottom of the receipt. Pass `null` or an empty string to print no policy.
+	ReturnPolicy *string `json:"return_policy,omitempty" url:"return_policy,omitempty"`
+	// Whether the receipt prints the business address.
+	ShowAddress *bool `json:"show_address,omitempty" url:"show_address,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (u *UpdatePreferencesRequestPosReceipt) GetFooterMessage() *string {
+	if u == nil {
+		return nil
+	}
+	return u.FooterMessage
+}
+
+func (u *UpdatePreferencesRequestPosReceipt) GetHeaderMessage() *string {
+	if u == nil {
+		return nil
+	}
+	return u.HeaderMessage
+}
+
+func (u *UpdatePreferencesRequestPosReceipt) GetLogo() *UpdatePreferencesRequestPosReceiptLogo {
+	if u == nil {
+		return nil
+	}
+	return u.Logo
+}
+
+func (u *UpdatePreferencesRequestPosReceipt) GetPaperWidth() *UpdatePreferencesRequestPosReceiptPaperWidth {
+	if u == nil {
+		return nil
+	}
+	return u.PaperWidth
+}
+
+func (u *UpdatePreferencesRequestPosReceipt) GetPrintAfterSales() *bool {
+	if u == nil {
+		return nil
+	}
+	return u.PrintAfterSales
+}
+
+func (u *UpdatePreferencesRequestPosReceipt) GetQrCodes() []*UpdatePreferencesRequestPosReceiptQrCodesItem {
+	if u == nil {
+		return nil
+	}
+	return u.QrCodes
+}
+
+func (u *UpdatePreferencesRequestPosReceipt) GetReturnPolicy() *string {
+	if u == nil {
+		return nil
+	}
+	return u.ReturnPolicy
+}
+
+func (u *UpdatePreferencesRequestPosReceipt) GetShowAddress() *bool {
+	if u == nil {
+		return nil
+	}
+	return u.ShowAddress
+}
+
+func (u *UpdatePreferencesRequestPosReceipt) GetExtraProperties() map[string]interface{} {
+	if u == nil {
+		return nil
+	}
+	return u.extraProperties
+}
+
+func (u *UpdatePreferencesRequestPosReceipt) require(field *big.Int) {
+	next := new(big.Int)
+	if u.explicitFields != nil {
+		next.Set(u.explicitFields)
+	}
+	next.Or(next, field)
+	u.explicitFields = next
+}
+
+// SetFooterMessage sets the FooterMessage field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdatePreferencesRequestPosReceipt) SetFooterMessage(footerMessage *string) {
+	u.FooterMessage = footerMessage
+	u.require(updatePreferencesRequestPosReceiptFieldFooterMessage)
+}
+
+// SetHeaderMessage sets the HeaderMessage field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdatePreferencesRequestPosReceipt) SetHeaderMessage(headerMessage *string) {
+	u.HeaderMessage = headerMessage
+	u.require(updatePreferencesRequestPosReceiptFieldHeaderMessage)
+}
+
+// SetLogo sets the Logo field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdatePreferencesRequestPosReceipt) SetLogo(logo *UpdatePreferencesRequestPosReceiptLogo) {
+	u.Logo = logo
+	u.require(updatePreferencesRequestPosReceiptFieldLogo)
+}
+
+// SetPaperWidth sets the PaperWidth field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdatePreferencesRequestPosReceipt) SetPaperWidth(paperWidth *UpdatePreferencesRequestPosReceiptPaperWidth) {
+	u.PaperWidth = paperWidth
+	u.require(updatePreferencesRequestPosReceiptFieldPaperWidth)
+}
+
+// SetPrintAfterSales sets the PrintAfterSales field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdatePreferencesRequestPosReceipt) SetPrintAfterSales(printAfterSales *bool) {
+	u.PrintAfterSales = printAfterSales
+	u.require(updatePreferencesRequestPosReceiptFieldPrintAfterSales)
+}
+
+// SetQrCodes sets the QrCodes field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdatePreferencesRequestPosReceipt) SetQrCodes(qrCodes []*UpdatePreferencesRequestPosReceiptQrCodesItem) {
+	u.QrCodes = qrCodes
+	u.require(updatePreferencesRequestPosReceiptFieldQrCodes)
+}
+
+// SetReturnPolicy sets the ReturnPolicy field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdatePreferencesRequestPosReceipt) SetReturnPolicy(returnPolicy *string) {
+	u.ReturnPolicy = returnPolicy
+	u.require(updatePreferencesRequestPosReceiptFieldReturnPolicy)
+}
+
+// SetShowAddress sets the ShowAddress field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdatePreferencesRequestPosReceipt) SetShowAddress(showAddress *bool) {
+	u.ShowAddress = showAddress
+	u.require(updatePreferencesRequestPosReceiptFieldShowAddress)
+}
+
+func (u *UpdatePreferencesRequestPosReceipt) UnmarshalJSON(data []byte) error {
+	type unmarshaler UpdatePreferencesRequestPosReceipt
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*u = UpdatePreferencesRequestPosReceipt(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *u)
+	if err != nil {
+		return err
+	}
+	u.extraProperties = extraProperties
+	presentFields, err := internal.ExplicitFieldsFromJSON(data, updatePreferencesRequestPosReceiptNullableFields)
+	if err != nil {
+		return err
+	}
+	if presentFields != nil {
+		u.require(presentFields)
+	}
+	u.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (u *UpdatePreferencesRequestPosReceipt) MarshalJSON() ([]byte, error) {
+	type embed UpdatePreferencesRequestPosReceipt
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*u),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, u.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (u *UpdatePreferencesRequestPosReceipt) String() string {
+	if u == nil {
+		return "<nil>"
+	}
+	if len(u.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(u.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(u); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", u)
+}
+
+var (
+	updatePreferencesRequestPosReceiptLogoFieldFileID = big.NewInt(1 << 0)
+	updatePreferencesRequestPosReceiptLogoFieldSize   = big.NewInt(1 << 1)
+	updatePreferencesRequestPosReceiptLogoFieldStyle  = big.NewInt(1 << 2)
+)
+
+// updatePreferencesRequestPosReceiptLogoNullableFields maps the wire names of UpdatePreferencesRequestPosReceiptLogo's nullable fields (required or optional) to their field bits.
+var updatePreferencesRequestPosReceiptLogoNullableFields = map[string]*big.Int{
+	"file_id": updatePreferencesRequestPosReceiptLogoFieldFileID,
+}
+
+// Logo printed at the top of the receipt. Its fields merge with the saved logo. Pass `null` to print no logo.
+type UpdatePreferencesRequestPosReceiptLogo struct {
+	// File ID of a PNG or JPEG of at most 5 MB, prefixed `file_`. Upload it with [Create File](/api-reference/files/create-file). Pass `null` to print the account logo.
+	FileID *string `json:"file_id,omitempty" url:"file_id,omitempty"`
+	// Size of the printed logo.
+	Size *UpdatePreferencesRequestPosReceiptLogoSize `json:"size,omitempty" url:"size,omitempty"`
+	// Black and white conversion of the logo.
+	Style *UpdatePreferencesRequestPosReceiptLogoStyle `json:"style,omitempty" url:"style,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (u *UpdatePreferencesRequestPosReceiptLogo) GetFileID() *string {
+	if u == nil {
+		return nil
+	}
+	return u.FileID
+}
+
+func (u *UpdatePreferencesRequestPosReceiptLogo) GetSize() *UpdatePreferencesRequestPosReceiptLogoSize {
+	if u == nil {
+		return nil
+	}
+	return u.Size
+}
+
+func (u *UpdatePreferencesRequestPosReceiptLogo) GetStyle() *UpdatePreferencesRequestPosReceiptLogoStyle {
+	if u == nil {
+		return nil
+	}
+	return u.Style
+}
+
+func (u *UpdatePreferencesRequestPosReceiptLogo) GetExtraProperties() map[string]interface{} {
+	if u == nil {
+		return nil
+	}
+	return u.extraProperties
+}
+
+func (u *UpdatePreferencesRequestPosReceiptLogo) require(field *big.Int) {
+	next := new(big.Int)
+	if u.explicitFields != nil {
+		next.Set(u.explicitFields)
+	}
+	next.Or(next, field)
+	u.explicitFields = next
+}
+
+// SetFileID sets the FileID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdatePreferencesRequestPosReceiptLogo) SetFileID(fileID *string) {
+	u.FileID = fileID
+	u.require(updatePreferencesRequestPosReceiptLogoFieldFileID)
+}
+
+// SetSize sets the Size field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdatePreferencesRequestPosReceiptLogo) SetSize(size *UpdatePreferencesRequestPosReceiptLogoSize) {
+	u.Size = size
+	u.require(updatePreferencesRequestPosReceiptLogoFieldSize)
+}
+
+// SetStyle sets the Style field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdatePreferencesRequestPosReceiptLogo) SetStyle(style *UpdatePreferencesRequestPosReceiptLogoStyle) {
+	u.Style = style
+	u.require(updatePreferencesRequestPosReceiptLogoFieldStyle)
+}
+
+func (u *UpdatePreferencesRequestPosReceiptLogo) UnmarshalJSON(data []byte) error {
+	type unmarshaler UpdatePreferencesRequestPosReceiptLogo
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*u = UpdatePreferencesRequestPosReceiptLogo(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *u)
+	if err != nil {
+		return err
+	}
+	u.extraProperties = extraProperties
+	presentFields, err := internal.ExplicitFieldsFromJSON(data, updatePreferencesRequestPosReceiptLogoNullableFields)
+	if err != nil {
+		return err
+	}
+	if presentFields != nil {
+		u.require(presentFields)
+	}
+	u.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (u *UpdatePreferencesRequestPosReceiptLogo) MarshalJSON() ([]byte, error) {
+	type embed UpdatePreferencesRequestPosReceiptLogo
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*u),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, u.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (u *UpdatePreferencesRequestPosReceiptLogo) String() string {
+	if u == nil {
+		return "<nil>"
+	}
+	if len(u.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(u.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(u); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", u)
+}
+
+// Size of the printed logo.
+type UpdatePreferencesRequestPosReceiptLogoSize string
+
+const (
+	UpdatePreferencesRequestPosReceiptLogoSizeSmall  UpdatePreferencesRequestPosReceiptLogoSize = "small"
+	UpdatePreferencesRequestPosReceiptLogoSizeMedium UpdatePreferencesRequestPosReceiptLogoSize = "medium"
+	UpdatePreferencesRequestPosReceiptLogoSizeLarge  UpdatePreferencesRequestPosReceiptLogoSize = "large"
+)
+
+func NewUpdatePreferencesRequestPosReceiptLogoSizeFromString(s string) (UpdatePreferencesRequestPosReceiptLogoSize, error) {
+	switch s {
+	case "small":
+		return UpdatePreferencesRequestPosReceiptLogoSizeSmall, nil
+	case "medium":
+		return UpdatePreferencesRequestPosReceiptLogoSizeMedium, nil
+	case "large":
+		return UpdatePreferencesRequestPosReceiptLogoSizeLarge, nil
+	}
+	var t UpdatePreferencesRequestPosReceiptLogoSize
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (u UpdatePreferencesRequestPosReceiptLogoSize) Ptr() *UpdatePreferencesRequestPosReceiptLogoSize {
+	return &u
+}
+
+// Black and white conversion of the logo.
+type UpdatePreferencesRequestPosReceiptLogoStyle string
+
+const (
+	UpdatePreferencesRequestPosReceiptLogoStyleShaded UpdatePreferencesRequestPosReceiptLogoStyle = "shaded"
+	UpdatePreferencesRequestPosReceiptLogoStyleSharp  UpdatePreferencesRequestPosReceiptLogoStyle = "sharp"
+)
+
+func NewUpdatePreferencesRequestPosReceiptLogoStyleFromString(s string) (UpdatePreferencesRequestPosReceiptLogoStyle, error) {
+	switch s {
+	case "shaded":
+		return UpdatePreferencesRequestPosReceiptLogoStyleShaded, nil
+	case "sharp":
+		return UpdatePreferencesRequestPosReceiptLogoStyleSharp, nil
+	}
+	var t UpdatePreferencesRequestPosReceiptLogoStyle
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (u UpdatePreferencesRequestPosReceiptLogoStyle) Ptr() *UpdatePreferencesRequestPosReceiptLogoStyle {
+	return &u
+}
+
+// Width of the receipt paper. Pass `null` to use the width of each register's printer.
+type UpdatePreferencesRequestPosReceiptPaperWidth string
+
+const (
+	UpdatePreferencesRequestPosReceiptPaperWidthMm58 UpdatePreferencesRequestPosReceiptPaperWidth = "mm58"
+	UpdatePreferencesRequestPosReceiptPaperWidthMm80 UpdatePreferencesRequestPosReceiptPaperWidth = "mm80"
+)
+
+func NewUpdatePreferencesRequestPosReceiptPaperWidthFromString(s string) (UpdatePreferencesRequestPosReceiptPaperWidth, error) {
+	switch s {
+	case "mm58":
+		return UpdatePreferencesRequestPosReceiptPaperWidthMm58, nil
+	case "mm80":
+		return UpdatePreferencesRequestPosReceiptPaperWidthMm80, nil
+	}
+	var t UpdatePreferencesRequestPosReceiptPaperWidth
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (u UpdatePreferencesRequestPosReceiptPaperWidth) Ptr() *UpdatePreferencesRequestPosReceiptPaperWidth {
+	return &u
+}
+
+var (
+	updatePreferencesRequestPosReceiptQrCodesItemFieldLabel = big.NewInt(1 << 0)
+	updatePreferencesRequestPosReceiptQrCodesItemFieldType  = big.NewInt(1 << 1)
+	updatePreferencesRequestPosReceiptQrCodesItemFieldValue = big.NewInt(1 << 2)
+)
+
+// updatePreferencesRequestPosReceiptQrCodesItemNullableFields maps the wire names of UpdatePreferencesRequestPosReceiptQrCodesItem's nullable fields (required or optional) to their field bits.
+var updatePreferencesRequestPosReceiptQrCodesItemNullableFields = map[string]*big.Int{
+	"label": updatePreferencesRequestPosReceiptQrCodesItemFieldLabel,
+	"value": updatePreferencesRequestPosReceiptQrCodesItemFieldValue,
+}
+
+type UpdatePreferencesRequestPosReceiptQrCodesItem struct {
+	// Text printed under the QR code. An empty string prints a default label for the `type`.
+	Label *string `json:"label,omitempty" url:"label,omitempty"`
+	// Destination of the QR code.
+	Type UpdatePreferencesRequestPosReceiptQrCodesItemType `json:"type" url:"type"`
+	// Social handle or HTTPS link that the QR code opens.
+	Value *string `json:"value,omitempty" url:"value,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (u *UpdatePreferencesRequestPosReceiptQrCodesItem) GetLabel() *string {
+	if u == nil {
+		return nil
+	}
+	return u.Label
+}
+
+func (u *UpdatePreferencesRequestPosReceiptQrCodesItem) GetType() UpdatePreferencesRequestPosReceiptQrCodesItemType {
+	if u == nil {
+		return ""
+	}
+	return u.Type
+}
+
+func (u *UpdatePreferencesRequestPosReceiptQrCodesItem) GetValue() *string {
+	if u == nil {
+		return nil
+	}
+	return u.Value
+}
+
+func (u *UpdatePreferencesRequestPosReceiptQrCodesItem) GetExtraProperties() map[string]interface{} {
+	if u == nil {
+		return nil
+	}
+	return u.extraProperties
+}
+
+func (u *UpdatePreferencesRequestPosReceiptQrCodesItem) require(field *big.Int) {
+	next := new(big.Int)
+	if u.explicitFields != nil {
+		next.Set(u.explicitFields)
+	}
+	next.Or(next, field)
+	u.explicitFields = next
+}
+
+// SetLabel sets the Label field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdatePreferencesRequestPosReceiptQrCodesItem) SetLabel(label *string) {
+	u.Label = label
+	u.require(updatePreferencesRequestPosReceiptQrCodesItemFieldLabel)
+}
+
+// SetType sets the Type field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdatePreferencesRequestPosReceiptQrCodesItem) SetType(type_ UpdatePreferencesRequestPosReceiptQrCodesItemType) {
+	u.Type = type_
+	u.require(updatePreferencesRequestPosReceiptQrCodesItemFieldType)
+}
+
+// SetValue sets the Value field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdatePreferencesRequestPosReceiptQrCodesItem) SetValue(value *string) {
+	u.Value = value
+	u.require(updatePreferencesRequestPosReceiptQrCodesItemFieldValue)
+}
+
+func (u *UpdatePreferencesRequestPosReceiptQrCodesItem) UnmarshalJSON(data []byte) error {
+	type unmarshaler UpdatePreferencesRequestPosReceiptQrCodesItem
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*u = UpdatePreferencesRequestPosReceiptQrCodesItem(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *u)
+	if err != nil {
+		return err
+	}
+	u.extraProperties = extraProperties
+	presentFields, err := internal.ExplicitFieldsFromJSON(data, updatePreferencesRequestPosReceiptQrCodesItemNullableFields)
+	if err != nil {
+		return err
+	}
+	if presentFields != nil {
+		u.require(presentFields)
+	}
+	u.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (u *UpdatePreferencesRequestPosReceiptQrCodesItem) MarshalJSON() ([]byte, error) {
+	type embed UpdatePreferencesRequestPosReceiptQrCodesItem
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*u),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, u.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (u *UpdatePreferencesRequestPosReceiptQrCodesItem) String() string {
+	if u == nil {
+		return "<nil>"
+	}
+	if len(u.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(u.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(u); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", u)
+}
+
+// Destination of the QR code.
+type UpdatePreferencesRequestPosReceiptQrCodesItemType string
+
+const (
+	UpdatePreferencesRequestPosReceiptQrCodesItemTypeReviews   UpdatePreferencesRequestPosReceiptQrCodesItemType = "reviews"
+	UpdatePreferencesRequestPosReceiptQrCodesItemTypeWebsite   UpdatePreferencesRequestPosReceiptQrCodesItemType = "website"
+	UpdatePreferencesRequestPosReceiptQrCodesItemTypeInstagram UpdatePreferencesRequestPosReceiptQrCodesItemType = "instagram"
+	UpdatePreferencesRequestPosReceiptQrCodesItemTypeTiktok    UpdatePreferencesRequestPosReceiptQrCodesItemType = "tiktok"
+	UpdatePreferencesRequestPosReceiptQrCodesItemTypeX         UpdatePreferencesRequestPosReceiptQrCodesItemType = "x"
+	UpdatePreferencesRequestPosReceiptQrCodesItemTypeCustom    UpdatePreferencesRequestPosReceiptQrCodesItemType = "custom"
+)
+
+func NewUpdatePreferencesRequestPosReceiptQrCodesItemTypeFromString(s string) (UpdatePreferencesRequestPosReceiptQrCodesItemType, error) {
+	switch s {
+	case "reviews":
+		return UpdatePreferencesRequestPosReceiptQrCodesItemTypeReviews, nil
+	case "website":
+		return UpdatePreferencesRequestPosReceiptQrCodesItemTypeWebsite, nil
+	case "instagram":
+		return UpdatePreferencesRequestPosReceiptQrCodesItemTypeInstagram, nil
+	case "tiktok":
+		return UpdatePreferencesRequestPosReceiptQrCodesItemTypeTiktok, nil
+	case "x":
+		return UpdatePreferencesRequestPosReceiptQrCodesItemTypeX, nil
+	case "custom":
+		return UpdatePreferencesRequestPosReceiptQrCodesItemTypeCustom, nil
+	}
+	var t UpdatePreferencesRequestPosReceiptQrCodesItemType
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (u UpdatePreferencesRequestPosReceiptQrCodesItemType) Ptr() *UpdatePreferencesRequestPosReceiptQrCodesItemType {
+	return &u
+}
+
 // Settle every new sale into this currency, regardless of the plan's currency or what the buyer paid in; sales converted this way carry an additional 0.5% FX fee. Pass `null` to go back to settling each sale in its plan's currency. Changing it never converts money already in your balances, and it can change at most once a day (see `preferred_settlement_currency_changeable_at`). Requires the `payout:account:update` scope on your API key.
 type UpdatePreferencesRequestPreferredSettlementCurrency string
 
@@ -4079,13 +4695,14 @@ var (
 	updatePreferencesResponseFieldFeedbackOptions                         = big.NewInt(1 << 23)
 	updatePreferencesResponseFieldMerchantOfRecord                        = big.NewInt(1 << 24)
 	updatePreferencesResponseFieldOffSessionPaymentRules                  = big.NewInt(1 << 25)
-	updatePreferencesResponseFieldPreferredSettlementCurrency             = big.NewInt(1 << 26)
-	updatePreferencesResponseFieldPreferredSettlementCurrencyChangeableAt = big.NewInt(1 << 27)
-	updatePreferencesResponseFieldRenewalReminderEmails                   = big.NewInt(1 << 28)
-	updatePreferencesResponseFieldReviewRequestEmails                     = big.NewInt(1 << 29)
-	updatePreferencesResponseFieldSubaccountNotifications                 = big.NewInt(1 << 30)
-	updatePreferencesResponseFieldSubaccountTeamViewOnly                  = big.NewInt(1 << 31)
-	updatePreferencesResponseFieldSubscriptionFailureBehavior             = big.NewInt(1 << 32)
+	updatePreferencesResponseFieldPosReceipt                              = big.NewInt(1 << 26)
+	updatePreferencesResponseFieldPreferredSettlementCurrency             = big.NewInt(1 << 27)
+	updatePreferencesResponseFieldPreferredSettlementCurrencyChangeableAt = big.NewInt(1 << 28)
+	updatePreferencesResponseFieldRenewalReminderEmails                   = big.NewInt(1 << 29)
+	updatePreferencesResponseFieldReviewRequestEmails                     = big.NewInt(1 << 30)
+	updatePreferencesResponseFieldSubaccountNotifications                 = big.NewInt(1 << 31)
+	updatePreferencesResponseFieldSubaccountTeamViewOnly                  = big.NewInt(1 << 32)
+	updatePreferencesResponseFieldSubscriptionFailureBehavior             = big.NewInt(1 << 33)
 )
 
 // updatePreferencesResponseNullableFields maps the wire names of UpdatePreferencesResponse's nullable fields (required or optional) to their field bits.
@@ -4157,6 +4774,8 @@ type UpdatePreferencesResponse struct {
 	MerchantOfRecord *UpdatePreferencesResponseMerchantOfRecord `json:"merchant_of_record,omitempty" url:"merchant_of_record,omitempty"`
 	// Whether all active account payment rules apply to future off-session charges, including renewals. Off by default. Requires the payment:manage scope to change.
 	OffSessionPaymentRules bool `json:"off_session_payment_rules" url:"off_session_payment_rules"`
+	// The receipt that every register of the account's point of sale prints. Defaults apply to each field the account has not set.
+	PosReceipt *v2.PosReceiptPreferences `json:"pos_receipt" url:"pos_receipt"`
 	// Lowercase ISO currency code every new sale settles into, regardless of the plan's currency or what the buyer paid in. Sales converted this way carry an additional 0.5% FX fee. `null` when the account settles each sale in its plan's currency.
 	PreferredSettlementCurrency *UpdatePreferencesResponsePreferredSettlementCurrency `json:"preferred_settlement_currency,omitempty" url:"preferred_settlement_currency,omitempty"`
 	// When `preferred_settlement_currency` may next be changed or turned off, as an ISO 8601 timestamp. It can change at most once a day. `null` when it may change now.
@@ -4359,6 +4978,13 @@ func (u *UpdatePreferencesResponse) GetOffSessionPaymentRules() bool {
 		return false
 	}
 	return u.OffSessionPaymentRules
+}
+
+func (u *UpdatePreferencesResponse) GetPosReceipt() *v2.PosReceiptPreferences {
+	if u == nil {
+		return nil
+	}
+	return u.PosReceipt
 }
 
 func (u *UpdatePreferencesResponse) GetPreferredSettlementCurrency() *UpdatePreferencesResponsePreferredSettlementCurrency {
@@ -4606,6 +5232,13 @@ func (u *UpdatePreferencesResponse) SetMerchantOfRecord(merchantOfRecord *Update
 func (u *UpdatePreferencesResponse) SetOffSessionPaymentRules(offSessionPaymentRules bool) {
 	u.OffSessionPaymentRules = offSessionPaymentRules
 	u.require(updatePreferencesResponseFieldOffSessionPaymentRules)
+}
+
+// SetPosReceipt sets the PosReceipt field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdatePreferencesResponse) SetPosReceipt(posReceipt *v2.PosReceiptPreferences) {
+	u.PosReceipt = posReceipt
+	u.require(updatePreferencesResponseFieldPosReceipt)
 }
 
 // SetPreferredSettlementCurrency sets the PreferredSettlementCurrency field and marks it as non-optional;
@@ -6568,12 +7201,13 @@ var (
 	updatePreferencesRequestFieldFeedbackOptions                  = big.NewInt(1 << 18)
 	updatePreferencesRequestFieldMerchantOfRecord                 = big.NewInt(1 << 19)
 	updatePreferencesRequestFieldOffSessionPaymentRules           = big.NewInt(1 << 20)
-	updatePreferencesRequestFieldPreferredSettlementCurrency      = big.NewInt(1 << 21)
-	updatePreferencesRequestFieldRenewalReminderEmails            = big.NewInt(1 << 22)
-	updatePreferencesRequestFieldReviewRequestEmails              = big.NewInt(1 << 23)
-	updatePreferencesRequestFieldSubaccountNotifications          = big.NewInt(1 << 24)
-	updatePreferencesRequestFieldSubaccountTeamViewOnly           = big.NewInt(1 << 25)
-	updatePreferencesRequestFieldSubscriptionFailureBehavior      = big.NewInt(1 << 26)
+	updatePreferencesRequestFieldPosReceipt                       = big.NewInt(1 << 21)
+	updatePreferencesRequestFieldPreferredSettlementCurrency      = big.NewInt(1 << 22)
+	updatePreferencesRequestFieldRenewalReminderEmails            = big.NewInt(1 << 23)
+	updatePreferencesRequestFieldReviewRequestEmails              = big.NewInt(1 << 24)
+	updatePreferencesRequestFieldSubaccountNotifications          = big.NewInt(1 << 25)
+	updatePreferencesRequestFieldSubaccountTeamViewOnly           = big.NewInt(1 << 26)
+	updatePreferencesRequestFieldSubscriptionFailureBehavior      = big.NewInt(1 << 27)
 )
 
 type UpdatePreferencesRequest struct {
@@ -6619,6 +7253,8 @@ type UpdatePreferencesRequest struct {
 	MerchantOfRecord *UpdatePreferencesRequestMerchantOfRecord `json:"merchant_of_record,omitempty" url:"-"`
 	// Whether this account's active payment rules apply to future off-session charges, including renewals. Off by default. Requires the payment:manage scope on your API key.
 	OffSessionPaymentRules *bool `json:"off_session_payment_rules,omitempty" url:"-"`
+	// Receipt that every register of the account's point of sale prints. Requires the `company:manage_checkout` scope on your API key.
+	PosReceipt *UpdatePreferencesRequestPosReceipt `json:"pos_receipt,omitempty" url:"-"`
 	// Settle every new sale into this currency, regardless of the plan's currency or what the buyer paid in; sales converted this way carry an additional 0.5% FX fee. Pass `null` to go back to settling each sale in its plan's currency. Changing it never converts money already in your balances, and it can change at most once a day (see `preferred_settlement_currency_changeable_at`). Requires the `payout:account:update` scope on your API key.
 	PreferredSettlementCurrency *UpdatePreferencesRequestPreferredSettlementCurrency `json:"preferred_settlement_currency,omitempty" url:"-"`
 	// Whether Whop emails members the day before their membership renews or their free trial converts. Set it to `false` to stop that reminder. Members still get the reminders card networks require. Requires the `company:update` scope on your API key.
@@ -6790,6 +7426,13 @@ func (u *UpdatePreferencesRequest) SetMerchantOfRecord(merchantOfRecord *UpdateP
 func (u *UpdatePreferencesRequest) SetOffSessionPaymentRules(offSessionPaymentRules *bool) {
 	u.OffSessionPaymentRules = offSessionPaymentRules
 	u.require(updatePreferencesRequestFieldOffSessionPaymentRules)
+}
+
+// SetPosReceipt sets the PosReceipt field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdatePreferencesRequest) SetPosReceipt(posReceipt *UpdatePreferencesRequestPosReceipt) {
+	u.PosReceipt = posReceipt
+	u.require(updatePreferencesRequestFieldPosReceipt)
 }
 
 // SetPreferredSettlementCurrency sets the PreferredSettlementCurrency field and marks it as non-optional;
