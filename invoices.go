@@ -701,14 +701,13 @@ func (r *RetrieveInvoicesRequest) SetID(id string) {
 }
 
 var (
-	sendInvoicesRequestFieldID                     = big.NewInt(1 << 0)
-	sendInvoicesRequestFieldChargeAt               = big.NewInt(1 << 1)
-	sendInvoicesRequestFieldCollectionMethod       = big.NewInt(1 << 2)
-	sendInvoicesRequestFieldMessage                = big.NewInt(1 << 3)
-	sendInvoicesRequestFieldQuoteDepositAmount     = big.NewInt(1 << 4)
-	sendInvoicesRequestFieldQuoteDepositPercentage = big.NewInt(1 << 5)
-	sendInvoicesRequestFieldSendAs                 = big.NewInt(1 << 6)
-	sendInvoicesRequestFieldSendAt                 = big.NewInt(1 << 7)
+	sendInvoicesRequestFieldID               = big.NewInt(1 << 0)
+	sendInvoicesRequestFieldChargeAt         = big.NewInt(1 << 1)
+	sendInvoicesRequestFieldCollectionMethod = big.NewInt(1 << 2)
+	sendInvoicesRequestFieldMessage          = big.NewInt(1 << 3)
+	sendInvoicesRequestFieldQuote            = big.NewInt(1 << 4)
+	sendInvoicesRequestFieldSendAs           = big.NewInt(1 << 5)
+	sendInvoicesRequestFieldSendAt           = big.NewInt(1 << 6)
 )
 
 type SendInvoicesRequest struct {
@@ -720,10 +719,8 @@ type SendInvoicesRequest struct {
 	CollectionMethod *SendInvoicesRequestCollectionMethod `json:"collection_method,omitempty" url:"-"`
 	// A note to the customer in the quote email. It is not stored. Only with `send_as` set to `quote`. Defaults to "Please review and accept this quote" when it is blank or left out.
 	Message *string `json:"message,omitempty" url:"-"`
-	// A fixed amount in the invoice's currency to bill as a deposit when the customer signs, such as `200` for $200.00. It must be less than the quote total. Mutually exclusive with `quote_deposit_percentage`. Only with `send_as` set to `quote`.
-	QuoteDepositAmount *float64 `json:"quote_deposit_amount,omitempty" url:"-"`
-	// The share of the quote to bill as a deposit when the customer signs, such as `30` for 30%. The customer is then taken to pay it. Only with `send_as` set to `quote`.
-	QuoteDepositPercentage *float64 `json:"quote_deposit_percentage,omitempty" url:"-"`
+	// The quote's deposit. Only with `send_as` set to `quote`. Left out or `null`, a quote sent again keeps its deposit.
+	Quote *SendInvoicesRequestQuote `json:"quote,omitempty" url:"-"`
 	// How to send the draft. `invoice` issues it and emails it to be paid. `quote` emails it as a quote and keeps it a draft. Defaults to `invoice`.
 	SendAs *SendInvoicesRequestSendAs `json:"send_as,omitempty" url:"-"`
 	// When to send the draft, as an ISO 8601 timestamp in the future. Omit to send now.
@@ -770,18 +767,11 @@ func (s *SendInvoicesRequest) SetMessage(message *string) {
 	s.require(sendInvoicesRequestFieldMessage)
 }
 
-// SetQuoteDepositAmount sets the QuoteDepositAmount field and marks it as non-optional;
+// SetQuote sets the Quote field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (s *SendInvoicesRequest) SetQuoteDepositAmount(quoteDepositAmount *float64) {
-	s.QuoteDepositAmount = quoteDepositAmount
-	s.require(sendInvoicesRequestFieldQuoteDepositAmount)
-}
-
-// SetQuoteDepositPercentage sets the QuoteDepositPercentage field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (s *SendInvoicesRequest) SetQuoteDepositPercentage(quoteDepositPercentage *float64) {
-	s.QuoteDepositPercentage = quoteDepositPercentage
-	s.require(sendInvoicesRequestFieldQuoteDepositPercentage)
+func (s *SendInvoicesRequest) SetQuote(quote *SendInvoicesRequestQuote) {
+	s.Quote = quote
+	s.require(sendInvoicesRequestFieldQuote)
 }
 
 // SetSendAs sets the SendAs field and marks it as non-optional;
@@ -860,30 +850,20 @@ var (
 	invoiceFieldPaidAt                     = big.NewInt(1 << 25)
 	invoiceFieldPaymentMethodConfiguration = big.NewInt(1 << 26)
 	invoiceFieldPaymentMethodID            = big.NewInt(1 << 27)
-	invoiceFieldQuoteAcceptedAt            = big.NewInt(1 << 28)
-	invoiceFieldQuoteAmountPaid            = big.NewInt(1 << 29)
-	invoiceFieldQuoteAmountRemaining       = big.NewInt(1 << 30)
-	invoiceFieldQuoteDepositAmount         = big.NewInt(1 << 31)
-	invoiceFieldQuoteDepositPercentage     = big.NewInt(1 << 32)
-	invoiceFieldQuoteInvoiceIDs            = big.NewInt(1 << 33)
-	invoiceFieldQuotePaymentURL            = big.NewInt(1 << 34)
-	invoiceFieldQuoteSentAt                = big.NewInt(1 << 35)
-	invoiceFieldQuoteSignatureURL          = big.NewInt(1 << 36)
-	invoiceFieldQuoteSignerEmail           = big.NewInt(1 << 37)
-	invoiceFieldQuoteSignerName            = big.NewInt(1 << 38)
-	invoiceFieldRecipientEmails            = big.NewInt(1 << 39)
-	invoiceFieldScheduledChargeAt          = big.NewInt(1 << 40)
-	invoiceFieldScheduledCollectionMethod  = big.NewInt(1 << 41)
-	invoiceFieldScheduledSendAt            = big.NewInt(1 << 42)
-	invoiceFieldSendsOnDueDate             = big.NewInt(1 << 43)
-	invoiceFieldStatus                     = big.NewInt(1 << 44)
-	invoiceFieldSubscriptionStartsAt       = big.NewInt(1 << 45)
-	invoiceFieldSubtotal                   = big.NewInt(1 << 46)
-	invoiceFieldTaxAmount                  = big.NewInt(1 << 47)
-	invoiceFieldTimeZone                   = big.NewInt(1 << 48)
-	invoiceFieldTotal                      = big.NewInt(1 << 49)
-	invoiceFieldTotalsStatus               = big.NewInt(1 << 50)
-	invoiceFieldUpdatedAt                  = big.NewInt(1 << 51)
+	invoiceFieldQuote                      = big.NewInt(1 << 28)
+	invoiceFieldRecipientEmails            = big.NewInt(1 << 29)
+	invoiceFieldScheduledChargeAt          = big.NewInt(1 << 30)
+	invoiceFieldScheduledCollectionMethod  = big.NewInt(1 << 31)
+	invoiceFieldScheduledSendAt            = big.NewInt(1 << 32)
+	invoiceFieldSendsOnDueDate             = big.NewInt(1 << 33)
+	invoiceFieldStatus                     = big.NewInt(1 << 34)
+	invoiceFieldSubscriptionStartsAt       = big.NewInt(1 << 35)
+	invoiceFieldSubtotal                   = big.NewInt(1 << 36)
+	invoiceFieldTaxAmount                  = big.NewInt(1 << 37)
+	invoiceFieldTimeZone                   = big.NewInt(1 << 38)
+	invoiceFieldTotal                      = big.NewInt(1 << 39)
+	invoiceFieldTotalsStatus               = big.NewInt(1 << 40)
+	invoiceFieldUpdatedAt                  = big.NewInt(1 << 41)
 )
 
 // invoiceNullableFields maps the wire names of Invoice's nullable fields (required or optional) to their field bits.
@@ -902,16 +882,7 @@ var invoiceNullableFields = map[string]*big.Int{
 	"paid_at":                      invoiceFieldPaidAt,
 	"payment_method_configuration": invoiceFieldPaymentMethodConfiguration,
 	"payment_method_id":            invoiceFieldPaymentMethodID,
-	"quote_accepted_at":            invoiceFieldQuoteAcceptedAt,
-	"quote_amount_paid":            invoiceFieldQuoteAmountPaid,
-	"quote_amount_remaining":       invoiceFieldQuoteAmountRemaining,
-	"quote_deposit_amount":         invoiceFieldQuoteDepositAmount,
-	"quote_deposit_percentage":     invoiceFieldQuoteDepositPercentage,
-	"quote_payment_url":            invoiceFieldQuotePaymentURL,
-	"quote_sent_at":                invoiceFieldQuoteSentAt,
-	"quote_signature_url":          invoiceFieldQuoteSignatureURL,
-	"quote_signer_email":           invoiceFieldQuoteSignerEmail,
-	"quote_signer_name":            invoiceFieldQuoteSignerName,
+	"quote":                        invoiceFieldQuote,
 	"scheduled_charge_at":          invoiceFieldScheduledChargeAt,
 	"scheduled_collection_method":  invoiceFieldScheduledCollectionMethod,
 	"scheduled_send_at":            invoiceFieldScheduledSendAt,
@@ -957,28 +928,9 @@ type Invoice struct {
 	// The payment methods the customer can choose from when paying through the invoice's checkout link. It takes precedence over the invoice's variants and the account. `null` when the invoice uses its variants' payment methods.
 	PaymentMethodConfiguration *CheckoutSessionPaymentMethodConfiguration `json:"payment_method_configuration,omitempty" url:"payment_method_configuration,omitempty"`
 	PaymentMethodID            *string                                    `json:"payment_method_id,omitempty" url:"payment_method_id,omitempty"`
-	// When the customer accepted and signed the quote, as an ISO 8601 timestamp. An edit to the draft clears it, unless the edit changes only `recipient_emails`. `null` when the quote was not accepted.
-	QuoteAcceptedAt *string `json:"quote_accepted_at,omitempty" url:"quote_accepted_at,omitempty"`
-	// How much of the quote its paid invoices in `quote_invoice_ids` cover, before tax. `null` when the invoice was never sent as a quote.
-	QuoteAmountPaid *Money `json:"quote_amount_paid,omitempty" url:"quote_amount_paid,omitempty"`
-	// How much of the quote is not yet billed: its line items before tax, minus every invoice in `quote_invoice_ids`. `null` when the invoice was never sent as a quote.
-	QuoteAmountRemaining *Money `json:"quote_amount_remaining,omitempty" url:"quote_amount_remaining,omitempty"`
-	// How much is billed as a deposit when the customer signs, before tax. `null` when the quote has no deposit.
-	QuoteDepositAmount *Money `json:"quote_deposit_amount,omitempty" url:"quote_deposit_amount,omitempty"`
-	// The share of the quote billed as a deposit when the customer signs, such as `30` for 30%. `null` when the deposit is a fixed amount or there is none.
-	QuoteDepositPercentage *float64 `json:"quote_deposit_percentage,omitempty" url:"quote_deposit_percentage,omitempty"`
-	QuoteInvoiceIDs        []string `json:"quote_invoice_ids" url:"quote_invoice_ids"`
-	// Where the customer pays the next unpaid invoice in `quote_invoice_ids`. Only returned when the quote is read with its customer `token`. `null` otherwise, and when nothing is waiting to be paid.
-	QuotePaymentURL *string `json:"quote_payment_url,omitempty" url:"quote_payment_url,omitempty"`
-	// When the draft was last emailed to its recipients as a quote, as an ISO 8601 timestamp. A quote stays a draft and cannot be paid. It is not issued on its `due_at`. `null` when the invoice was never sent as a quote.
-	QuoteSentAt *string `json:"quote_sent_at,omitempty" url:"quote_sent_at,omitempty"`
-	// A link to the signature the customer drew, as a PNG image with a transparent background. The link expires after a short time. `null` when the quote was not accepted, and for a credential without the member:basic:read permission.
-	QuoteSignatureURL *string `json:"quote_signature_url,omitempty" url:"quote_signature_url,omitempty"`
-	// The email address of the Whop user who signed the quote. `null` when the quote was not accepted, when the signer was not signed in to Whop, and without the member:email:read permission.
-	QuoteSignerEmail *string `json:"quote_signer_email,omitempty" url:"quote_signer_email,omitempty"`
-	// The full name the customer typed to sign the quote. `null` when the quote was not accepted, and for a credential without the member:basic:read permission.
-	QuoteSignerName *string  `json:"quote_signer_name,omitempty" url:"quote_signer_name,omitempty"`
-	RecipientEmails []string `json:"recipient_emails" url:"recipient_emails"`
+	// The quote this draft was emailed as: when it was sent and signed, its deposit, and the invoices that bill it. `null` until the draft is first sent with `send_as` set to `quote`. That send also sets the deposit, so an invoice without a quote has no deposit.
+	Quote           *InvoiceQuote `json:"quote,omitempty" url:"quote,omitempty"`
+	RecipientEmails []string      `json:"recipient_emails" url:"recipient_emails"`
 	// When the invoice's saved payment method will be charged, as an ISO 8601 timestamp. It is the `charge_at` the invoice was sent or issued with. Without one, it is `due_at` when an invoice with a `payment_method_id` is sent or issued before it is due. On a draft, it is the `charge_at` of its scheduled send. `null` otherwise, once the charge starts, and once the invoice is paid, void, or uncollectible.
 	ScheduledChargeAt *string `json:"scheduled_charge_at,omitempty" url:"scheduled_charge_at,omitempty"`
 	// The `collection_method` a draft's scheduled send applies when it fires. `null` when the draft has no scheduled send or it was scheduled without one, and once the invoice is issued.
@@ -1202,81 +1154,11 @@ func (i *Invoice) GetPaymentMethodID() *string {
 	return i.PaymentMethodID
 }
 
-func (i *Invoice) GetQuoteAcceptedAt() *string {
+func (i *Invoice) GetQuote() *InvoiceQuote {
 	if i == nil {
 		return nil
 	}
-	return i.QuoteAcceptedAt
-}
-
-func (i *Invoice) GetQuoteAmountPaid() *Money {
-	if i == nil {
-		return nil
-	}
-	return i.QuoteAmountPaid
-}
-
-func (i *Invoice) GetQuoteAmountRemaining() *Money {
-	if i == nil {
-		return nil
-	}
-	return i.QuoteAmountRemaining
-}
-
-func (i *Invoice) GetQuoteDepositAmount() *Money {
-	if i == nil {
-		return nil
-	}
-	return i.QuoteDepositAmount
-}
-
-func (i *Invoice) GetQuoteDepositPercentage() *float64 {
-	if i == nil {
-		return nil
-	}
-	return i.QuoteDepositPercentage
-}
-
-func (i *Invoice) GetQuoteInvoiceIDs() []string {
-	if i == nil {
-		return nil
-	}
-	return i.QuoteInvoiceIDs
-}
-
-func (i *Invoice) GetQuotePaymentURL() *string {
-	if i == nil {
-		return nil
-	}
-	return i.QuotePaymentURL
-}
-
-func (i *Invoice) GetQuoteSentAt() *string {
-	if i == nil {
-		return nil
-	}
-	return i.QuoteSentAt
-}
-
-func (i *Invoice) GetQuoteSignatureURL() *string {
-	if i == nil {
-		return nil
-	}
-	return i.QuoteSignatureURL
-}
-
-func (i *Invoice) GetQuoteSignerEmail() *string {
-	if i == nil {
-		return nil
-	}
-	return i.QuoteSignerEmail
-}
-
-func (i *Invoice) GetQuoteSignerName() *string {
-	if i == nil {
-		return nil
-	}
-	return i.QuoteSignerName
+	return i.Quote
 }
 
 func (i *Invoice) GetRecipientEmails() []string {
@@ -1582,81 +1464,11 @@ func (i *Invoice) SetPaymentMethodID(paymentMethodID *string) {
 	i.require(invoiceFieldPaymentMethodID)
 }
 
-// SetQuoteAcceptedAt sets the QuoteAcceptedAt field and marks it as non-optional;
+// SetQuote sets the Quote field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (i *Invoice) SetQuoteAcceptedAt(quoteAcceptedAt *string) {
-	i.QuoteAcceptedAt = quoteAcceptedAt
-	i.require(invoiceFieldQuoteAcceptedAt)
-}
-
-// SetQuoteAmountPaid sets the QuoteAmountPaid field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (i *Invoice) SetQuoteAmountPaid(quoteAmountPaid *Money) {
-	i.QuoteAmountPaid = quoteAmountPaid
-	i.require(invoiceFieldQuoteAmountPaid)
-}
-
-// SetQuoteAmountRemaining sets the QuoteAmountRemaining field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (i *Invoice) SetQuoteAmountRemaining(quoteAmountRemaining *Money) {
-	i.QuoteAmountRemaining = quoteAmountRemaining
-	i.require(invoiceFieldQuoteAmountRemaining)
-}
-
-// SetQuoteDepositAmount sets the QuoteDepositAmount field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (i *Invoice) SetQuoteDepositAmount(quoteDepositAmount *Money) {
-	i.QuoteDepositAmount = quoteDepositAmount
-	i.require(invoiceFieldQuoteDepositAmount)
-}
-
-// SetQuoteDepositPercentage sets the QuoteDepositPercentage field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (i *Invoice) SetQuoteDepositPercentage(quoteDepositPercentage *float64) {
-	i.QuoteDepositPercentage = quoteDepositPercentage
-	i.require(invoiceFieldQuoteDepositPercentage)
-}
-
-// SetQuoteInvoiceIDs sets the QuoteInvoiceIDs field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (i *Invoice) SetQuoteInvoiceIDs(quoteInvoiceIDs []string) {
-	i.QuoteInvoiceIDs = quoteInvoiceIDs
-	i.require(invoiceFieldQuoteInvoiceIDs)
-}
-
-// SetQuotePaymentURL sets the QuotePaymentURL field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (i *Invoice) SetQuotePaymentURL(quotePaymentURL *string) {
-	i.QuotePaymentURL = quotePaymentURL
-	i.require(invoiceFieldQuotePaymentURL)
-}
-
-// SetQuoteSentAt sets the QuoteSentAt field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (i *Invoice) SetQuoteSentAt(quoteSentAt *string) {
-	i.QuoteSentAt = quoteSentAt
-	i.require(invoiceFieldQuoteSentAt)
-}
-
-// SetQuoteSignatureURL sets the QuoteSignatureURL field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (i *Invoice) SetQuoteSignatureURL(quoteSignatureURL *string) {
-	i.QuoteSignatureURL = quoteSignatureURL
-	i.require(invoiceFieldQuoteSignatureURL)
-}
-
-// SetQuoteSignerEmail sets the QuoteSignerEmail field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (i *Invoice) SetQuoteSignerEmail(quoteSignerEmail *string) {
-	i.QuoteSignerEmail = quoteSignerEmail
-	i.require(invoiceFieldQuoteSignerEmail)
-}
-
-// SetQuoteSignerName sets the QuoteSignerName field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (i *Invoice) SetQuoteSignerName(quoteSignerName *string) {
-	i.QuoteSignerName = quoteSignerName
-	i.require(invoiceFieldQuoteSignerName)
+func (i *Invoice) SetQuote(quote *InvoiceQuote) {
+	i.Quote = quote
+	i.require(invoiceFieldQuote)
 }
 
 // SetRecipientEmails sets the RecipientEmails field and marks it as non-optional;
@@ -2204,6 +2016,280 @@ func (i *InvoicePdf) MarshalJSON() ([]byte, error) {
 }
 
 func (i *InvoicePdf) String() string {
+	if i == nil {
+		return "<nil>"
+	}
+	if len(i.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(i.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(i); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", i)
+}
+
+var (
+	invoiceQuoteFieldAcceptedAt        = big.NewInt(1 << 0)
+	invoiceQuoteFieldAmountPaid        = big.NewInt(1 << 1)
+	invoiceQuoteFieldAmountRemaining   = big.NewInt(1 << 2)
+	invoiceQuoteFieldDepositAmount     = big.NewInt(1 << 3)
+	invoiceQuoteFieldDepositPercentage = big.NewInt(1 << 4)
+	invoiceQuoteFieldInvoiceIDs        = big.NewInt(1 << 5)
+	invoiceQuoteFieldPaymentURL        = big.NewInt(1 << 6)
+	invoiceQuoteFieldSentAt            = big.NewInt(1 << 7)
+	invoiceQuoteFieldSignatureURL      = big.NewInt(1 << 8)
+	invoiceQuoteFieldSignerEmail       = big.NewInt(1 << 9)
+	invoiceQuoteFieldSignerName        = big.NewInt(1 << 10)
+)
+
+// invoiceQuoteNullableFields maps the wire names of InvoiceQuote's nullable fields (required or optional) to their field bits.
+var invoiceQuoteNullableFields = map[string]*big.Int{
+	"accepted_at":        invoiceQuoteFieldAcceptedAt,
+	"deposit_amount":     invoiceQuoteFieldDepositAmount,
+	"deposit_percentage": invoiceQuoteFieldDepositPercentage,
+	"payment_url":        invoiceQuoteFieldPaymentURL,
+	"signature_url":      invoiceQuoteFieldSignatureURL,
+	"signer_email":       invoiceQuoteFieldSignerEmail,
+	"signer_name":        invoiceQuoteFieldSignerName,
+}
+
+type InvoiceQuote struct {
+	// When the customer accepted and signed the quote, as an ISO 8601 timestamp. An edit to the draft clears it, unless the edit changes only `recipient_emails`. `null` when the quote was not accepted.
+	AcceptedAt *string `json:"accepted_at,omitempty" url:"accepted_at,omitempty"`
+	// How much of the quote its paid invoices in `invoice_ids` cover, before tax.
+	AmountPaid *Money `json:"amount_paid" url:"amount_paid"`
+	// How much of the quote is not yet billed: its line items before tax, minus every invoice in `invoice_ids`.
+	AmountRemaining *Money `json:"amount_remaining" url:"amount_remaining"`
+	// How much is billed as a deposit when the customer signs, before tax. `null` when the quote has no deposit.
+	DepositAmount *Money `json:"deposit_amount,omitempty" url:"deposit_amount,omitempty"`
+	// The share of the quote billed as a deposit when the customer signs, such as `30` for 30%. `null` when the deposit is a fixed amount or there is none.
+	DepositPercentage *float64 `json:"deposit_percentage,omitempty" url:"deposit_percentage,omitempty"`
+	InvoiceIDs        []string `json:"invoice_ids" url:"invoice_ids"`
+	// Where the customer pays the next unpaid invoice in `invoice_ids`. Only returned when the quote is read with its customer `token`. `null` otherwise, and when nothing is waiting to be paid.
+	PaymentURL *string `json:"payment_url,omitempty" url:"payment_url,omitempty"`
+	// When the draft was last emailed to its recipients as a quote, as an ISO 8601 timestamp. A quote stays a draft and cannot be paid. It is not issued on its `due_at`.
+	SentAt string `json:"sent_at" url:"sent_at"`
+	// A link to the signature the customer drew, as a PNG image with a transparent background. The link expires after a short time. `null` when the quote was not accepted, and for a credential without the member:basic:read permission.
+	SignatureURL *string `json:"signature_url,omitempty" url:"signature_url,omitempty"`
+	// The email address of the Whop user who signed the quote. `null` when the quote was not accepted, when the signer was not signed in to Whop, and without the member:email:read permission.
+	SignerEmail *string `json:"signer_email,omitempty" url:"signer_email,omitempty"`
+	// The full name the customer typed to sign the quote. `null` when the quote was not accepted, and for a credential without the member:basic:read permission.
+	SignerName *string `json:"signer_name,omitempty" url:"signer_name,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (i *InvoiceQuote) GetAcceptedAt() *string {
+	if i == nil {
+		return nil
+	}
+	return i.AcceptedAt
+}
+
+func (i *InvoiceQuote) GetAmountPaid() *Money {
+	if i == nil {
+		return nil
+	}
+	return i.AmountPaid
+}
+
+func (i *InvoiceQuote) GetAmountRemaining() *Money {
+	if i == nil {
+		return nil
+	}
+	return i.AmountRemaining
+}
+
+func (i *InvoiceQuote) GetDepositAmount() *Money {
+	if i == nil {
+		return nil
+	}
+	return i.DepositAmount
+}
+
+func (i *InvoiceQuote) GetDepositPercentage() *float64 {
+	if i == nil {
+		return nil
+	}
+	return i.DepositPercentage
+}
+
+func (i *InvoiceQuote) GetInvoiceIDs() []string {
+	if i == nil {
+		return nil
+	}
+	return i.InvoiceIDs
+}
+
+func (i *InvoiceQuote) GetPaymentURL() *string {
+	if i == nil {
+		return nil
+	}
+	return i.PaymentURL
+}
+
+func (i *InvoiceQuote) GetSentAt() string {
+	if i == nil {
+		return ""
+	}
+	return i.SentAt
+}
+
+func (i *InvoiceQuote) GetSignatureURL() *string {
+	if i == nil {
+		return nil
+	}
+	return i.SignatureURL
+}
+
+func (i *InvoiceQuote) GetSignerEmail() *string {
+	if i == nil {
+		return nil
+	}
+	return i.SignerEmail
+}
+
+func (i *InvoiceQuote) GetSignerName() *string {
+	if i == nil {
+		return nil
+	}
+	return i.SignerName
+}
+
+func (i *InvoiceQuote) GetExtraProperties() map[string]interface{} {
+	if i == nil {
+		return nil
+	}
+	return i.extraProperties
+}
+
+func (i *InvoiceQuote) require(field *big.Int) {
+	next := new(big.Int)
+	if i.explicitFields != nil {
+		next.Set(i.explicitFields)
+	}
+	next.Or(next, field)
+	i.explicitFields = next
+}
+
+// SetAcceptedAt sets the AcceptedAt field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *InvoiceQuote) SetAcceptedAt(acceptedAt *string) {
+	i.AcceptedAt = acceptedAt
+	i.require(invoiceQuoteFieldAcceptedAt)
+}
+
+// SetAmountPaid sets the AmountPaid field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *InvoiceQuote) SetAmountPaid(amountPaid *Money) {
+	i.AmountPaid = amountPaid
+	i.require(invoiceQuoteFieldAmountPaid)
+}
+
+// SetAmountRemaining sets the AmountRemaining field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *InvoiceQuote) SetAmountRemaining(amountRemaining *Money) {
+	i.AmountRemaining = amountRemaining
+	i.require(invoiceQuoteFieldAmountRemaining)
+}
+
+// SetDepositAmount sets the DepositAmount field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *InvoiceQuote) SetDepositAmount(depositAmount *Money) {
+	i.DepositAmount = depositAmount
+	i.require(invoiceQuoteFieldDepositAmount)
+}
+
+// SetDepositPercentage sets the DepositPercentage field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *InvoiceQuote) SetDepositPercentage(depositPercentage *float64) {
+	i.DepositPercentage = depositPercentage
+	i.require(invoiceQuoteFieldDepositPercentage)
+}
+
+// SetInvoiceIDs sets the InvoiceIDs field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *InvoiceQuote) SetInvoiceIDs(invoiceIDs []string) {
+	i.InvoiceIDs = invoiceIDs
+	i.require(invoiceQuoteFieldInvoiceIDs)
+}
+
+// SetPaymentURL sets the PaymentURL field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *InvoiceQuote) SetPaymentURL(paymentURL *string) {
+	i.PaymentURL = paymentURL
+	i.require(invoiceQuoteFieldPaymentURL)
+}
+
+// SetSentAt sets the SentAt field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *InvoiceQuote) SetSentAt(sentAt string) {
+	i.SentAt = sentAt
+	i.require(invoiceQuoteFieldSentAt)
+}
+
+// SetSignatureURL sets the SignatureURL field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *InvoiceQuote) SetSignatureURL(signatureURL *string) {
+	i.SignatureURL = signatureURL
+	i.require(invoiceQuoteFieldSignatureURL)
+}
+
+// SetSignerEmail sets the SignerEmail field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *InvoiceQuote) SetSignerEmail(signerEmail *string) {
+	i.SignerEmail = signerEmail
+	i.require(invoiceQuoteFieldSignerEmail)
+}
+
+// SetSignerName sets the SignerName field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *InvoiceQuote) SetSignerName(signerName *string) {
+	i.SignerName = signerName
+	i.require(invoiceQuoteFieldSignerName)
+}
+
+func (i *InvoiceQuote) UnmarshalJSON(data []byte) error {
+	type unmarshaler InvoiceQuote
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*i = InvoiceQuote(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *i)
+	if err != nil {
+		return err
+	}
+	i.extraProperties = extraProperties
+	presentFields, err := internal.ExplicitFieldsFromJSON(data, invoiceQuoteNullableFields)
+	if err != nil {
+		return err
+	}
+	if presentFields != nil {
+		i.require(presentFields)
+	}
+	i.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (i *InvoiceQuote) MarshalJSON() ([]byte, error) {
+	type embed InvoiceQuote
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*i),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, i.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (i *InvoiceQuote) String() string {
 	if i == nil {
 		return "<nil>"
 	}
@@ -5819,6 +5905,124 @@ func NewSendInvoicesRequestCollectionMethodFromString(s string) (SendInvoicesReq
 
 func (s SendInvoicesRequestCollectionMethod) Ptr() *SendInvoicesRequestCollectionMethod {
 	return &s
+}
+
+var (
+	sendInvoicesRequestQuoteFieldDepositAmount     = big.NewInt(1 << 0)
+	sendInvoicesRequestQuoteFieldDepositPercentage = big.NewInt(1 << 1)
+)
+
+// sendInvoicesRequestQuoteNullableFields maps the wire names of SendInvoicesRequestQuote's nullable fields (required or optional) to their field bits.
+var sendInvoicesRequestQuoteNullableFields = map[string]*big.Int{
+	"deposit_amount":     sendInvoicesRequestQuoteFieldDepositAmount,
+	"deposit_percentage": sendInvoicesRequestQuoteFieldDepositPercentage,
+}
+
+// The quote's deposit. Only with `send_as` set to `quote`. Left out or `null`, a quote sent again keeps its deposit.
+type SendInvoicesRequestQuote struct {
+	// A fixed amount in the invoice's currency to bill as a deposit when the customer signs, such as `200` for $200.00. It must be less than the quote total. Mutually exclusive with `deposit_percentage`.
+	DepositAmount *float64 `json:"deposit_amount,omitempty" url:"deposit_amount,omitempty"`
+	// The share of the quote to bill as a deposit when the customer signs, such as `30` for 30%. The customer is then taken to pay it.
+	DepositPercentage *float64 `json:"deposit_percentage,omitempty" url:"deposit_percentage,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (s *SendInvoicesRequestQuote) GetDepositAmount() *float64 {
+	if s == nil {
+		return nil
+	}
+	return s.DepositAmount
+}
+
+func (s *SendInvoicesRequestQuote) GetDepositPercentage() *float64 {
+	if s == nil {
+		return nil
+	}
+	return s.DepositPercentage
+}
+
+func (s *SendInvoicesRequestQuote) GetExtraProperties() map[string]interface{} {
+	if s == nil {
+		return nil
+	}
+	return s.extraProperties
+}
+
+func (s *SendInvoicesRequestQuote) require(field *big.Int) {
+	next := new(big.Int)
+	if s.explicitFields != nil {
+		next.Set(s.explicitFields)
+	}
+	next.Or(next, field)
+	s.explicitFields = next
+}
+
+// SetDepositAmount sets the DepositAmount field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SendInvoicesRequestQuote) SetDepositAmount(depositAmount *float64) {
+	s.DepositAmount = depositAmount
+	s.require(sendInvoicesRequestQuoteFieldDepositAmount)
+}
+
+// SetDepositPercentage sets the DepositPercentage field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SendInvoicesRequestQuote) SetDepositPercentage(depositPercentage *float64) {
+	s.DepositPercentage = depositPercentage
+	s.require(sendInvoicesRequestQuoteFieldDepositPercentage)
+}
+
+func (s *SendInvoicesRequestQuote) UnmarshalJSON(data []byte) error {
+	type unmarshaler SendInvoicesRequestQuote
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*s = SendInvoicesRequestQuote(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *s)
+	if err != nil {
+		return err
+	}
+	s.extraProperties = extraProperties
+	presentFields, err := internal.ExplicitFieldsFromJSON(data, sendInvoicesRequestQuoteNullableFields)
+	if err != nil {
+		return err
+	}
+	if presentFields != nil {
+		s.require(presentFields)
+	}
+	s.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (s *SendInvoicesRequestQuote) MarshalJSON() ([]byte, error) {
+	type embed SendInvoicesRequestQuote
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*s),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, s.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (s *SendInvoicesRequestQuote) String() string {
+	if s == nil {
+		return "<nil>"
+	}
+	if len(s.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(s.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(s); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", s)
 }
 
 // How to send the draft. `invoice` issues it and emails it to be paid. `quote` emails it as a quote and keeps it a draft. Defaults to `invoice`.
