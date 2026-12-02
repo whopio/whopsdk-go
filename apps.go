@@ -264,7 +264,7 @@ type ListAppsRequest struct {
 	Query *string `json:"-" url:"query,omitempty"`
 	// Only return apps whose `product_category` is this product category, such as `pressure_washing`. An unknown product category is rejected.
 	ProductCategory *string `json:"-" url:"product_category,omitempty"`
-	// Only return apps whose `product_category` sits under this business type in Whop's business taxonomy, such as `services`. An unknown business type is rejected.
+	// Only return apps whose `product_category` sits under this business type in Whop's business taxonomy, such as `services`. A blueprint whose `product_category` sits under several is returned under its account's `business_type` when that is one of them. An unknown business type is rejected.
 	BusinessType *string `json:"-" url:"business_type,omitempty"`
 	// Only return apps whose `product_category` sits under this industry type of `business_type`, such as `exterior_cleaning`. Requires `business_type`. An industry type outside it is rejected.
 	IndustryType *string `json:"-" url:"industry_type,omitempty"`
