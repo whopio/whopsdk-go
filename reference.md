@@ -49643,6 +49643,14 @@ client.Partners.Businesses.List(
     
 </dd>
 </dl>
+
+<dl>
+<dd>
+
+**earningPartnerIDs:** `*string` — Only the referrals these team members made, plus the ones they were added to as deal participants. User IDs, prefixed `user_`. Repeat the parameter for each one. Combines with `earning_partner_id`, up to 20 in all. With more than one, each referral's earnings read at the caller's own share, not a team member's cut. Requires `referring_account_id`.
+    
+</dd>
+</dl>
 </dd>
 </dl>
 

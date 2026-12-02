@@ -149,6 +149,7 @@ var (
 	listBusinessesRequestFieldTier                   = big.NewInt(1 << 18)
 	listBusinessesRequestFieldBusinessPrefixQuery    = big.NewInt(1 << 19)
 	listBusinessesRequestFieldEarningPartnerID       = big.NewInt(1 << 20)
+	listBusinessesRequestFieldEarningPartnerIDs      = big.NewInt(1 << 21)
 )
 
 type ListBusinessesRequest struct {
@@ -194,6 +195,8 @@ type ListBusinessesRequest struct {
 	BusinessPrefixQuery *string `json:"-" url:"business_prefix_query,omitempty"`
 	// Only the referrals this team member made, plus the ones they were added to as a deal participant. User ID, prefixed `user_`. Requires `referring_account_id`.
 	EarningPartnerID *string `json:"-" url:"earning_partner_id,omitempty"`
+	// Only the referrals these team members made, plus the ones they were added to as deal participants. User IDs, prefixed `user_`. Repeat the parameter for each one. Combines with `earning_partner_id`, up to 20 in all. With more than one, each referral's earnings read at the caller's own share, not a team member's cut. Requires `referring_account_id`.
+	EarningPartnerIDs []*string `json:"-" url:"earning_partner_ids,omitempty"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -353,6 +356,13 @@ func (l *ListBusinessesRequest) SetBusinessPrefixQuery(businessPrefixQuery *stri
 func (l *ListBusinessesRequest) SetEarningPartnerID(earningPartnerID *string) {
 	l.EarningPartnerID = earningPartnerID
 	l.require(listBusinessesRequestFieldEarningPartnerID)
+}
+
+// SetEarningPartnerIDs sets the EarningPartnerIDs field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *ListBusinessesRequest) SetEarningPartnerIDs(earningPartnerIDs []*string) {
+	l.EarningPartnerIDs = earningPartnerIDs
+	l.require(listBusinessesRequestFieldEarningPartnerIDs)
 }
 
 var (
