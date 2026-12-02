@@ -12,14 +12,15 @@ import (
 var (
 	createCheckoutConfigurationsRequestFieldAccountID                  = big.NewInt(1 << 0)
 	createCheckoutConfigurationsRequestFieldAffiliateCode              = big.NewInt(1 << 1)
-	createCheckoutConfigurationsRequestFieldCurrency                   = big.NewInt(1 << 2)
-	createCheckoutConfigurationsRequestFieldMetadata                   = big.NewInt(1 << 3)
-	createCheckoutConfigurationsRequestFieldMode                       = big.NewInt(1 << 4)
-	createCheckoutConfigurationsRequestFieldPaymentMethodConfiguration = big.NewInt(1 << 5)
-	createCheckoutConfigurationsRequestFieldRedirectURL                = big.NewInt(1 << 6)
-	createCheckoutConfigurationsRequestFieldThreeDsLevel               = big.NewInt(1 << 7)
-	createCheckoutConfigurationsRequestFieldVariant                    = big.NewInt(1 << 8)
-	createCheckoutConfigurationsRequestFieldVariantID                  = big.NewInt(1 << 9)
+	createCheckoutConfigurationsRequestFieldCheckoutStyling            = big.NewInt(1 << 2)
+	createCheckoutConfigurationsRequestFieldCurrency                   = big.NewInt(1 << 3)
+	createCheckoutConfigurationsRequestFieldMetadata                   = big.NewInt(1 << 4)
+	createCheckoutConfigurationsRequestFieldMode                       = big.NewInt(1 << 5)
+	createCheckoutConfigurationsRequestFieldPaymentMethodConfiguration = big.NewInt(1 << 6)
+	createCheckoutConfigurationsRequestFieldRedirectURL                = big.NewInt(1 << 7)
+	createCheckoutConfigurationsRequestFieldThreeDsLevel               = big.NewInt(1 << 8)
+	createCheckoutConfigurationsRequestFieldVariant                    = big.NewInt(1 << 9)
+	createCheckoutConfigurationsRequestFieldVariantID                  = big.NewInt(1 << 10)
 )
 
 type CreateCheckoutConfigurationsRequest struct {
@@ -27,6 +28,8 @@ type CreateCheckoutConfigurationsRequest struct {
 	AccountID *string `json:"account_id,omitempty" url:"-"`
 	// Affiliate code to apply to the checkout.
 	AffiliateCode *string `json:"affiliate_code,omitempty" url:"-"`
+	// Checkout appearance over the variant's and account's: hex colors, a font key and a corner shape.
+	CheckoutStyling *CreateCheckoutConfigurationsRequestCheckoutStyling `json:"checkout_styling,omitempty" url:"-"`
 	// Currency used for setup-mode payment method availability.
 	Currency *string `json:"currency,omitempty" url:"-"`
 	// Custom key-value metadata copied to payments and memberships.
@@ -69,6 +72,13 @@ func (c *CreateCheckoutConfigurationsRequest) SetAccountID(accountID *string) {
 func (c *CreateCheckoutConfigurationsRequest) SetAffiliateCode(affiliateCode *string) {
 	c.AffiliateCode = affiliateCode
 	c.require(createCheckoutConfigurationsRequestFieldAffiliateCode)
+}
+
+// SetCheckoutStyling sets the CheckoutStyling field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateCheckoutConfigurationsRequest) SetCheckoutStyling(checkoutStyling *CreateCheckoutConfigurationsRequestCheckoutStyling) {
+	c.CheckoutStyling = checkoutStyling
+	c.require(createCheckoutConfigurationsRequestFieldCheckoutStyling)
 }
 
 // SetCurrency sets the Currency field and marks it as non-optional;
@@ -300,6 +310,181 @@ func (r *RetrieveCheckoutConfigurationsRequest) require(field *big.Int) {
 func (r *RetrieveCheckoutConfigurationsRequest) SetID(id string) {
 	r.ID = id
 	r.require(retrieveCheckoutConfigurationsRequestFieldID)
+}
+
+var (
+	createCheckoutConfigurationsRequestCheckoutStylingFieldBackgroundColor = big.NewInt(1 << 0)
+	createCheckoutConfigurationsRequestCheckoutStylingFieldBorderStyle     = big.NewInt(1 << 1)
+	createCheckoutConfigurationsRequestCheckoutStylingFieldButtonColor     = big.NewInt(1 << 2)
+	createCheckoutConfigurationsRequestCheckoutStylingFieldFontFamily      = big.NewInt(1 << 3)
+)
+
+// createCheckoutConfigurationsRequestCheckoutStylingNullableFields maps the wire names of CreateCheckoutConfigurationsRequestCheckoutStyling's nullable fields (required or optional) to their field bits.
+var createCheckoutConfigurationsRequestCheckoutStylingNullableFields = map[string]*big.Int{
+	"background_color": createCheckoutConfigurationsRequestCheckoutStylingFieldBackgroundColor,
+	"border_style":     createCheckoutConfigurationsRequestCheckoutStylingFieldBorderStyle,
+	"button_color":     createCheckoutConfigurationsRequestCheckoutStylingFieldButtonColor,
+	"font_family":      createCheckoutConfigurationsRequestCheckoutStylingFieldFontFamily,
+}
+
+// Checkout appearance over the variant's and account's: hex colors, a font key and a corner shape.
+type CreateCheckoutConfigurationsRequestCheckoutStyling struct {
+	BackgroundColor *string                                                        `json:"background_color,omitempty" url:"background_color,omitempty"`
+	BorderStyle     *CreateCheckoutConfigurationsRequestCheckoutStylingBorderStyle `json:"border_style,omitempty" url:"border_style,omitempty"`
+	ButtonColor     *string                                                        `json:"button_color,omitempty" url:"button_color,omitempty"`
+	FontFamily      *string                                                        `json:"font_family,omitempty" url:"font_family,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (c *CreateCheckoutConfigurationsRequestCheckoutStyling) GetBackgroundColor() *string {
+	if c == nil {
+		return nil
+	}
+	return c.BackgroundColor
+}
+
+func (c *CreateCheckoutConfigurationsRequestCheckoutStyling) GetBorderStyle() *CreateCheckoutConfigurationsRequestCheckoutStylingBorderStyle {
+	if c == nil {
+		return nil
+	}
+	return c.BorderStyle
+}
+
+func (c *CreateCheckoutConfigurationsRequestCheckoutStyling) GetButtonColor() *string {
+	if c == nil {
+		return nil
+	}
+	return c.ButtonColor
+}
+
+func (c *CreateCheckoutConfigurationsRequestCheckoutStyling) GetFontFamily() *string {
+	if c == nil {
+		return nil
+	}
+	return c.FontFamily
+}
+
+func (c *CreateCheckoutConfigurationsRequestCheckoutStyling) GetExtraProperties() map[string]interface{} {
+	if c == nil {
+		return nil
+	}
+	return c.extraProperties
+}
+
+func (c *CreateCheckoutConfigurationsRequestCheckoutStyling) require(field *big.Int) {
+	next := new(big.Int)
+	if c.explicitFields != nil {
+		next.Set(c.explicitFields)
+	}
+	next.Or(next, field)
+	c.explicitFields = next
+}
+
+// SetBackgroundColor sets the BackgroundColor field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateCheckoutConfigurationsRequestCheckoutStyling) SetBackgroundColor(backgroundColor *string) {
+	c.BackgroundColor = backgroundColor
+	c.require(createCheckoutConfigurationsRequestCheckoutStylingFieldBackgroundColor)
+}
+
+// SetBorderStyle sets the BorderStyle field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateCheckoutConfigurationsRequestCheckoutStyling) SetBorderStyle(borderStyle *CreateCheckoutConfigurationsRequestCheckoutStylingBorderStyle) {
+	c.BorderStyle = borderStyle
+	c.require(createCheckoutConfigurationsRequestCheckoutStylingFieldBorderStyle)
+}
+
+// SetButtonColor sets the ButtonColor field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateCheckoutConfigurationsRequestCheckoutStyling) SetButtonColor(buttonColor *string) {
+	c.ButtonColor = buttonColor
+	c.require(createCheckoutConfigurationsRequestCheckoutStylingFieldButtonColor)
+}
+
+// SetFontFamily sets the FontFamily field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateCheckoutConfigurationsRequestCheckoutStyling) SetFontFamily(fontFamily *string) {
+	c.FontFamily = fontFamily
+	c.require(createCheckoutConfigurationsRequestCheckoutStylingFieldFontFamily)
+}
+
+func (c *CreateCheckoutConfigurationsRequestCheckoutStyling) UnmarshalJSON(data []byte) error {
+	type unmarshaler CreateCheckoutConfigurationsRequestCheckoutStyling
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*c = CreateCheckoutConfigurationsRequestCheckoutStyling(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *c)
+	if err != nil {
+		return err
+	}
+	c.extraProperties = extraProperties
+	presentFields, err := internal.ExplicitFieldsFromJSON(data, createCheckoutConfigurationsRequestCheckoutStylingNullableFields)
+	if err != nil {
+		return err
+	}
+	if presentFields != nil {
+		c.require(presentFields)
+	}
+	c.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (c *CreateCheckoutConfigurationsRequestCheckoutStyling) MarshalJSON() ([]byte, error) {
+	type embed CreateCheckoutConfigurationsRequestCheckoutStyling
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*c),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, c.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (c *CreateCheckoutConfigurationsRequestCheckoutStyling) String() string {
+	if c == nil {
+		return "<nil>"
+	}
+	if len(c.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(c.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(c); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", c)
+}
+
+type CreateCheckoutConfigurationsRequestCheckoutStylingBorderStyle string
+
+const (
+	CreateCheckoutConfigurationsRequestCheckoutStylingBorderStyleRounded     CreateCheckoutConfigurationsRequestCheckoutStylingBorderStyle = "rounded"
+	CreateCheckoutConfigurationsRequestCheckoutStylingBorderStylePill        CreateCheckoutConfigurationsRequestCheckoutStylingBorderStyle = "pill"
+	CreateCheckoutConfigurationsRequestCheckoutStylingBorderStyleRectangular CreateCheckoutConfigurationsRequestCheckoutStylingBorderStyle = "rectangular"
+)
+
+func NewCreateCheckoutConfigurationsRequestCheckoutStylingBorderStyleFromString(s string) (CreateCheckoutConfigurationsRequestCheckoutStylingBorderStyle, error) {
+	switch s {
+	case "rounded":
+		return CreateCheckoutConfigurationsRequestCheckoutStylingBorderStyleRounded, nil
+	case "pill":
+		return CreateCheckoutConfigurationsRequestCheckoutStylingBorderStylePill, nil
+	case "rectangular":
+		return CreateCheckoutConfigurationsRequestCheckoutStylingBorderStyleRectangular, nil
+	}
+	var t CreateCheckoutConfigurationsRequestCheckoutStylingBorderStyle
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (c CreateCheckoutConfigurationsRequestCheckoutStylingBorderStyle) Ptr() *CreateCheckoutConfigurationsRequestCheckoutStylingBorderStyle {
+	return &c
 }
 
 // Controls whether checkout charges the buyer immediately or saves payment details for later. Defaults to `payment`.

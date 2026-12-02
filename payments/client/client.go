@@ -275,6 +275,33 @@ func (c *Client) Update(
 	return response.Body, nil
 }
 
+// Attaches the buyer's email address to an in-person payment after the card was tapped. When the payment is `paid`, Whop sends its order confirmation email to the buyer. When the email belongs to a Whop account, the payment and any membership move to that account. Otherwise the anonymous in-person customer takes the email, and a membership sends its `membership.activated` webhook again. The request is refused for a payment taken online, and for a payment that the buyer's card already linked to their Whop account. A retry with the same `Idempotency-Key` returns the first response. A retry with a new key sends the email again.
+//
+// Example:
+//
+//	request := &whopsdk.AttachBuyerPaymentsRequest{
+//	    ID: "id",
+//	}
+//	client.Payments.AttachBuyer(
+//	    context.TODO(),
+//	    request,
+//	)
+func (c *Client) AttachBuyer(
+	ctx context.Context,
+	request *whopsdk.AttachBuyerPaymentsRequest,
+	opts ...option.RequestOption,
+) (*whopsdk.PaymentStatus, error) {
+	response, err := c.WithRawResponse.AttachBuyer(
+		ctx,
+		request,
+		opts...,
+	)
+	if err != nil {
+		return nil, err
+	}
+	return response.Body, nil
+}
+
 // Captures a card payment created with `capture: false` for its `total`. The payment must still be in `requires_capture` before `capture_expires_at`. An in-person payment's total can move away from its authorized amount when its line items change after the card was authorized. Above it, Whop captures the difference where the payment processor allows it for the merchant's category. Otherwise Whop raises the authorization first, and the card can decline that. Capturing more or less than the authorized amount is off by default. Contact Whop support to turn it on for your account. Multiple captures are not supported.
 //
 // Example:

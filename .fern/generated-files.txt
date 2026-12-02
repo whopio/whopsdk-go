@@ -495,6 +495,8 @@ partners/partners_test/partners_test.go
 partners_test.go
 payment_method_domains.go
 payment_method_domains_test.go
+payment_method_types.go
+payment_method_types_test.go
 payment_methods.go
 payment_methods_test.go
 payment_quotes.go
@@ -508,6 +510,10 @@ paymentmethoddomains/raw_client.go
 paymentmethods/client.go
 paymentmethods/payment_methods_test/payment_methods_test.go
 paymentmethods/raw_client.go
+paymentmethodtypes/client.go
+paymentmethodtypes/doc.go
+paymentmethodtypes/payment_method_types_test/payment_method_types_test.go
+paymentmethodtypes/raw_client.go
 paymentquotes/client.go
 paymentquotes/doc.go
 paymentquotes/payment_quotes_test/payment_quotes_test.go

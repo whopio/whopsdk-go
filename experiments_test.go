@@ -9356,6 +9356,20 @@ func TestEnumExperimentResourceReferenceObject(t *testing.T) {
 		assert.Equal(t, ExperimentResourceReferenceObject("plan"), val, "enum value should match expected wire value")
 	})
 
+	t.Run("NewFromString_account", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewExperimentResourceReferenceObjectFromString("account")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ExperimentResourceReferenceObject("account"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_checkout_configuration", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewExperimentResourceReferenceObjectFromString("checkout_configuration")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ExperimentResourceReferenceObject("checkout_configuration"), val, "enum value should match expected wire value")
+	})
+
 	t.Run("NewFromString_Invalid", func(t *testing.T) {
 		_, err := NewExperimentResourceReferenceObjectFromString("invalid_value_that_does_not_exist")
 		assert.Error(t, err)

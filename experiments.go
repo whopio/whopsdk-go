@@ -2093,10 +2093,12 @@ func (e *ExperimentResourceReference) String() string {
 type ExperimentResourceReferenceObject string
 
 const (
-	ExperimentResourceReferenceObjectApp      ExperimentResourceReferenceObject = "app"
-	ExperimentResourceReferenceObjectAppBuild ExperimentResourceReferenceObject = "app_build"
-	ExperimentResourceReferenceObjectProduct  ExperimentResourceReferenceObject = "product"
-	ExperimentResourceReferenceObjectPlan     ExperimentResourceReferenceObject = "plan"
+	ExperimentResourceReferenceObjectApp                   ExperimentResourceReferenceObject = "app"
+	ExperimentResourceReferenceObjectAppBuild              ExperimentResourceReferenceObject = "app_build"
+	ExperimentResourceReferenceObjectProduct               ExperimentResourceReferenceObject = "product"
+	ExperimentResourceReferenceObjectPlan                  ExperimentResourceReferenceObject = "plan"
+	ExperimentResourceReferenceObjectAccount               ExperimentResourceReferenceObject = "account"
+	ExperimentResourceReferenceObjectCheckoutConfiguration ExperimentResourceReferenceObject = "checkout_configuration"
 )
 
 func NewExperimentResourceReferenceObjectFromString(s string) (ExperimentResourceReferenceObject, error) {
@@ -2109,6 +2111,10 @@ func NewExperimentResourceReferenceObjectFromString(s string) (ExperimentResourc
 		return ExperimentResourceReferenceObjectProduct, nil
 	case "plan":
 		return ExperimentResourceReferenceObjectPlan, nil
+	case "account":
+		return ExperimentResourceReferenceObjectAccount, nil
+	case "checkout_configuration":
+		return ExperimentResourceReferenceObjectCheckoutConfiguration, nil
 	}
 	var t ExperimentResourceReferenceObject
 	return "", fmt.Errorf("%s is not a valid %T", s, t)

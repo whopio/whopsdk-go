@@ -11,6 +11,65 @@ import (
 )
 
 var (
+	attachBuyerPaymentsRequestFieldID    = big.NewInt(1 << 0)
+	attachBuyerPaymentsRequestFieldEmail = big.NewInt(1 << 1)
+)
+
+type AttachBuyerPaymentsRequest struct {
+	// The unique identifier of the payment.
+	ID string `json:"-" url:"-"`
+	// The buyer's email address, as the buyer gave it at the point of sale.
+	Email *string `json:"email,omitempty" url:"-"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+}
+
+func (a *AttachBuyerPaymentsRequest) require(field *big.Int) {
+	next := new(big.Int)
+	if a.explicitFields != nil {
+		next.Set(a.explicitFields)
+	}
+	next.Or(next, field)
+	a.explicitFields = next
+}
+
+// SetID sets the ID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AttachBuyerPaymentsRequest) SetID(id string) {
+	a.ID = id
+	a.require(attachBuyerPaymentsRequestFieldID)
+}
+
+// SetEmail sets the Email field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AttachBuyerPaymentsRequest) SetEmail(email *string) {
+	a.Email = email
+	a.require(attachBuyerPaymentsRequestFieldEmail)
+}
+
+func (a *AttachBuyerPaymentsRequest) UnmarshalJSON(data []byte) error {
+	type unmarshaler AttachBuyerPaymentsRequest
+	var body unmarshaler
+	if err := json.Unmarshal(data, &body); err != nil {
+		return err
+	}
+	*a = AttachBuyerPaymentsRequest(body)
+	return nil
+}
+
+func (a *AttachBuyerPaymentsRequest) MarshalJSON() ([]byte, error) {
+	type embed AttachBuyerPaymentsRequest
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*a),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, a.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+var (
 	capturePaymentsRequestFieldID       = big.NewInt(1 << 0)
 	capturePaymentsRequestFieldAmount   = big.NewInt(1 << 1)
 	capturePaymentsRequestFieldMetadata = big.NewInt(1 << 2)

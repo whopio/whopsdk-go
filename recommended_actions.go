@@ -192,6 +192,337 @@ func (r *RetrieveRecommendedActionsRequest) SetID(id string) {
 }
 
 var (
+	checkoutSessionBrandingFieldBackgroundColor     = big.NewInt(1 << 0)
+	checkoutSessionBrandingFieldBackgroundTextColor = big.NewInt(1 << 1)
+	checkoutSessionBrandingFieldBorderStyle         = big.NewInt(1 << 2)
+	checkoutSessionBrandingFieldButtonColor         = big.NewInt(1 << 3)
+	checkoutSessionBrandingFieldButtonRadius        = big.NewInt(1 << 4)
+	checkoutSessionBrandingFieldButtonTextColor     = big.NewInt(1 << 5)
+	checkoutSessionBrandingFieldContainerRadius     = big.NewInt(1 << 6)
+	checkoutSessionBrandingFieldFontFamily          = big.NewInt(1 << 7)
+	checkoutSessionBrandingFieldFontURL             = big.NewInt(1 << 8)
+	checkoutSessionBrandingFieldInputRadius         = big.NewInt(1 << 9)
+	checkoutSessionBrandingFieldResolvedFontFamily  = big.NewInt(1 << 10)
+)
+
+// checkoutSessionBrandingNullableFields maps the wire names of CheckoutSessionBranding's nullable fields (required or optional) to their field bits.
+var checkoutSessionBrandingNullableFields = map[string]*big.Int{
+	"background_color":      checkoutSessionBrandingFieldBackgroundColor,
+	"background_text_color": checkoutSessionBrandingFieldBackgroundTextColor,
+	"border_style":          checkoutSessionBrandingFieldBorderStyle,
+	"button_color":          checkoutSessionBrandingFieldButtonColor,
+	"button_radius":         checkoutSessionBrandingFieldButtonRadius,
+	"button_text_color":     checkoutSessionBrandingFieldButtonTextColor,
+	"container_radius":      checkoutSessionBrandingFieldContainerRadius,
+	"font_family":           checkoutSessionBrandingFieldFontFamily,
+	"font_url":              checkoutSessionBrandingFieldFontURL,
+	"input_radius":          checkoutSessionBrandingFieldInputRadius,
+	"resolved_font_family":  checkoutSessionBrandingFieldResolvedFontFamily,
+}
+
+type CheckoutSessionBranding struct {
+	// Page background, as a `#rrggbb` hex color.
+	BackgroundColor *string `json:"background_color,omitempty" url:"background_color,omitempty"`
+	// `black` or `white`, whichever reads against the background.
+	BackgroundTextColor *string `json:"background_text_color,omitempty" url:"background_text_color,omitempty"`
+	// The corner style the seller chose.
+	BorderStyle *CheckoutSessionBrandingBorderStyle `json:"border_style,omitempty" url:"border_style,omitempty"`
+	// Pay button fill, as a `#rrggbb` hex color.
+	ButtonColor *string `json:"button_color,omitempty" url:"button_color,omitempty"`
+	// The CSS `border-radius` for buttons at that border style.
+	ButtonRadius *string `json:"button_radius,omitempty" url:"button_radius,omitempty"`
+	// `black` or `white`, whichever reads against the button.
+	ButtonTextColor *string `json:"button_text_color,omitempty" url:"button_text_color,omitempty"`
+	// The CSS `border-radius` for containers at that border style.
+	ContainerRadius *string `json:"container_radius,omitempty" url:"container_radius,omitempty"`
+	// The font the seller chose.
+	FontFamily *CheckoutSessionBrandingFontFamily `json:"font_family,omitempty" url:"font_family,omitempty"`
+	// The stylesheet to load for that font, or `null` for the system font.
+	FontURL *string `json:"font_url,omitempty" url:"font_url,omitempty"`
+	// The CSS `border-radius` for inputs at that border style.
+	InputRadius *string `json:"input_radius,omitempty" url:"input_radius,omitempty"`
+	// The CSS `font-family` value for that font, or `null` for the system font.
+	ResolvedFontFamily *string `json:"resolved_font_family,omitempty" url:"resolved_font_family,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (c *CheckoutSessionBranding) GetBackgroundColor() *string {
+	if c == nil {
+		return nil
+	}
+	return c.BackgroundColor
+}
+
+func (c *CheckoutSessionBranding) GetBackgroundTextColor() *string {
+	if c == nil {
+		return nil
+	}
+	return c.BackgroundTextColor
+}
+
+func (c *CheckoutSessionBranding) GetBorderStyle() *CheckoutSessionBrandingBorderStyle {
+	if c == nil {
+		return nil
+	}
+	return c.BorderStyle
+}
+
+func (c *CheckoutSessionBranding) GetButtonColor() *string {
+	if c == nil {
+		return nil
+	}
+	return c.ButtonColor
+}
+
+func (c *CheckoutSessionBranding) GetButtonRadius() *string {
+	if c == nil {
+		return nil
+	}
+	return c.ButtonRadius
+}
+
+func (c *CheckoutSessionBranding) GetButtonTextColor() *string {
+	if c == nil {
+		return nil
+	}
+	return c.ButtonTextColor
+}
+
+func (c *CheckoutSessionBranding) GetContainerRadius() *string {
+	if c == nil {
+		return nil
+	}
+	return c.ContainerRadius
+}
+
+func (c *CheckoutSessionBranding) GetFontFamily() *CheckoutSessionBrandingFontFamily {
+	if c == nil {
+		return nil
+	}
+	return c.FontFamily
+}
+
+func (c *CheckoutSessionBranding) GetFontURL() *string {
+	if c == nil {
+		return nil
+	}
+	return c.FontURL
+}
+
+func (c *CheckoutSessionBranding) GetInputRadius() *string {
+	if c == nil {
+		return nil
+	}
+	return c.InputRadius
+}
+
+func (c *CheckoutSessionBranding) GetResolvedFontFamily() *string {
+	if c == nil {
+		return nil
+	}
+	return c.ResolvedFontFamily
+}
+
+func (c *CheckoutSessionBranding) GetExtraProperties() map[string]interface{} {
+	if c == nil {
+		return nil
+	}
+	return c.extraProperties
+}
+
+func (c *CheckoutSessionBranding) require(field *big.Int) {
+	next := new(big.Int)
+	if c.explicitFields != nil {
+		next.Set(c.explicitFields)
+	}
+	next.Or(next, field)
+	c.explicitFields = next
+}
+
+// SetBackgroundColor sets the BackgroundColor field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CheckoutSessionBranding) SetBackgroundColor(backgroundColor *string) {
+	c.BackgroundColor = backgroundColor
+	c.require(checkoutSessionBrandingFieldBackgroundColor)
+}
+
+// SetBackgroundTextColor sets the BackgroundTextColor field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CheckoutSessionBranding) SetBackgroundTextColor(backgroundTextColor *string) {
+	c.BackgroundTextColor = backgroundTextColor
+	c.require(checkoutSessionBrandingFieldBackgroundTextColor)
+}
+
+// SetBorderStyle sets the BorderStyle field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CheckoutSessionBranding) SetBorderStyle(borderStyle *CheckoutSessionBrandingBorderStyle) {
+	c.BorderStyle = borderStyle
+	c.require(checkoutSessionBrandingFieldBorderStyle)
+}
+
+// SetButtonColor sets the ButtonColor field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CheckoutSessionBranding) SetButtonColor(buttonColor *string) {
+	c.ButtonColor = buttonColor
+	c.require(checkoutSessionBrandingFieldButtonColor)
+}
+
+// SetButtonRadius sets the ButtonRadius field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CheckoutSessionBranding) SetButtonRadius(buttonRadius *string) {
+	c.ButtonRadius = buttonRadius
+	c.require(checkoutSessionBrandingFieldButtonRadius)
+}
+
+// SetButtonTextColor sets the ButtonTextColor field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CheckoutSessionBranding) SetButtonTextColor(buttonTextColor *string) {
+	c.ButtonTextColor = buttonTextColor
+	c.require(checkoutSessionBrandingFieldButtonTextColor)
+}
+
+// SetContainerRadius sets the ContainerRadius field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CheckoutSessionBranding) SetContainerRadius(containerRadius *string) {
+	c.ContainerRadius = containerRadius
+	c.require(checkoutSessionBrandingFieldContainerRadius)
+}
+
+// SetFontFamily sets the FontFamily field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CheckoutSessionBranding) SetFontFamily(fontFamily *CheckoutSessionBrandingFontFamily) {
+	c.FontFamily = fontFamily
+	c.require(checkoutSessionBrandingFieldFontFamily)
+}
+
+// SetFontURL sets the FontURL field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CheckoutSessionBranding) SetFontURL(fontURL *string) {
+	c.FontURL = fontURL
+	c.require(checkoutSessionBrandingFieldFontURL)
+}
+
+// SetInputRadius sets the InputRadius field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CheckoutSessionBranding) SetInputRadius(inputRadius *string) {
+	c.InputRadius = inputRadius
+	c.require(checkoutSessionBrandingFieldInputRadius)
+}
+
+// SetResolvedFontFamily sets the ResolvedFontFamily field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CheckoutSessionBranding) SetResolvedFontFamily(resolvedFontFamily *string) {
+	c.ResolvedFontFamily = resolvedFontFamily
+	c.require(checkoutSessionBrandingFieldResolvedFontFamily)
+}
+
+func (c *CheckoutSessionBranding) UnmarshalJSON(data []byte) error {
+	type unmarshaler CheckoutSessionBranding
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*c = CheckoutSessionBranding(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *c)
+	if err != nil {
+		return err
+	}
+	c.extraProperties = extraProperties
+	presentFields, err := internal.ExplicitFieldsFromJSON(data, checkoutSessionBrandingNullableFields)
+	if err != nil {
+		return err
+	}
+	if presentFields != nil {
+		c.require(presentFields)
+	}
+	c.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (c *CheckoutSessionBranding) MarshalJSON() ([]byte, error) {
+	type embed CheckoutSessionBranding
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*c),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, c.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (c *CheckoutSessionBranding) String() string {
+	if c == nil {
+		return "<nil>"
+	}
+	if len(c.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(c.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(c); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", c)
+}
+
+// The corner style the seller chose.
+type CheckoutSessionBrandingBorderStyle string
+
+const (
+	CheckoutSessionBrandingBorderStyleRounded     CheckoutSessionBrandingBorderStyle = "rounded"
+	CheckoutSessionBrandingBorderStylePill        CheckoutSessionBrandingBorderStyle = "pill"
+	CheckoutSessionBrandingBorderStyleRectangular CheckoutSessionBrandingBorderStyle = "rectangular"
+)
+
+func NewCheckoutSessionBrandingBorderStyleFromString(s string) (CheckoutSessionBrandingBorderStyle, error) {
+	switch s {
+	case "rounded":
+		return CheckoutSessionBrandingBorderStyleRounded, nil
+	case "pill":
+		return CheckoutSessionBrandingBorderStylePill, nil
+	case "rectangular":
+		return CheckoutSessionBrandingBorderStyleRectangular, nil
+	}
+	var t CheckoutSessionBrandingBorderStyle
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (c CheckoutSessionBrandingBorderStyle) Ptr() *CheckoutSessionBrandingBorderStyle {
+	return &c
+}
+
+// The font the seller chose.
+type CheckoutSessionBrandingFontFamily string
+
+const (
+	CheckoutSessionBrandingFontFamilySystem   CheckoutSessionBrandingFontFamily = "system"
+	CheckoutSessionBrandingFontFamilyRoboto   CheckoutSessionBrandingFontFamily = "roboto"
+	CheckoutSessionBrandingFontFamilyOpenSans CheckoutSessionBrandingFontFamily = "open_sans"
+)
+
+func NewCheckoutSessionBrandingFontFamilyFromString(s string) (CheckoutSessionBrandingFontFamily, error) {
+	switch s {
+	case "system":
+		return CheckoutSessionBrandingFontFamilySystem, nil
+	case "roboto":
+		return CheckoutSessionBrandingFontFamilyRoboto, nil
+	case "open_sans":
+		return CheckoutSessionBrandingFontFamilyOpenSans, nil
+	}
+	var t CheckoutSessionBrandingFontFamily
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (c CheckoutSessionBrandingFontFamily) Ptr() *CheckoutSessionBrandingFontFamily {
+	return &c
+}
+
+var (
 	recommendedActionFieldAccountID    = big.NewInt(1 << 0)
 	recommendedActionFieldCreatedAt    = big.NewInt(1 << 1)
 	recommendedActionFieldExperimentID = big.NewInt(1 << 2)
@@ -228,7 +559,7 @@ type RecommendedAction struct {
 	ExperimentID *string `json:"experiment_id,omitempty" url:"experiment_id,omitempty"`
 	// Recommended action ID, prefixed `reca_`.
 	ID string `json:"id" url:"id"`
-	// The website change the action makes when it runs. `type` picks the shape. New types can be added, so skip a preview whose `type` you do not know. `null` while the action is `preparing`, or when the action does not change a website.
+	// The change the action makes when it runs, to show before running it. `type` picks the shape. New types can be added, so skip a preview whose `type` you do not know. `null` while the action is `preparing`, or when the action has nothing to show.
 	Preview *RecommendedActionPreview `json:"preview,omitempty" url:"preview,omitempty"`
 	// Why Whop recommends the action, written for the account owner.
 	Reasoning string `json:"reasoning" url:"reasoning"`
@@ -659,11 +990,250 @@ func (r RecommendedActionChangedResourceResourceType) Ptr() *RecommendedActionCh
 	return &r
 }
 
-// The website change a recommended action makes when it runs. `type` picks the shape. New types can be added, so skip a preview whose `type` you do not know.
+var (
+	recommendedActionCheckoutChangePreviewFieldControl   = big.NewInt(1 << 0)
+	recommendedActionCheckoutChangePreviewFieldPlanID    = big.NewInt(1 << 1)
+	recommendedActionCheckoutChangePreviewFieldTreatment = big.NewInt(1 << 2)
+)
+
+type RecommendedActionCheckoutChangePreview struct {
+	// The checkout as it stands.
+	Control *RecommendedActionCheckoutPreviewSide `json:"control" url:"control"`
+	// Plan the two checkouts are previewed on, prefixed `plan_`.
+	PlanID string `json:"plan_id" url:"plan_id"`
+	// The checkout with the change.
+	Treatment *RecommendedActionCheckoutPreviewSide `json:"treatment" url:"treatment"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (r *RecommendedActionCheckoutChangePreview) GetControl() *RecommendedActionCheckoutPreviewSide {
+	if r == nil {
+		return nil
+	}
+	return r.Control
+}
+
+func (r *RecommendedActionCheckoutChangePreview) GetPlanID() string {
+	if r == nil {
+		return ""
+	}
+	return r.PlanID
+}
+
+func (r *RecommendedActionCheckoutChangePreview) GetTreatment() *RecommendedActionCheckoutPreviewSide {
+	if r == nil {
+		return nil
+	}
+	return r.Treatment
+}
+
+func (r *RecommendedActionCheckoutChangePreview) GetExtraProperties() map[string]interface{} {
+	if r == nil {
+		return nil
+	}
+	return r.extraProperties
+}
+
+func (r *RecommendedActionCheckoutChangePreview) require(field *big.Int) {
+	next := new(big.Int)
+	if r.explicitFields != nil {
+		next.Set(r.explicitFields)
+	}
+	next.Or(next, field)
+	r.explicitFields = next
+}
+
+// SetControl sets the Control field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (r *RecommendedActionCheckoutChangePreview) SetControl(control *RecommendedActionCheckoutPreviewSide) {
+	r.Control = control
+	r.require(recommendedActionCheckoutChangePreviewFieldControl)
+}
+
+// SetPlanID sets the PlanID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (r *RecommendedActionCheckoutChangePreview) SetPlanID(planID string) {
+	r.PlanID = planID
+	r.require(recommendedActionCheckoutChangePreviewFieldPlanID)
+}
+
+// SetTreatment sets the Treatment field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (r *RecommendedActionCheckoutChangePreview) SetTreatment(treatment *RecommendedActionCheckoutPreviewSide) {
+	r.Treatment = treatment
+	r.require(recommendedActionCheckoutChangePreviewFieldTreatment)
+}
+
+func (r *RecommendedActionCheckoutChangePreview) UnmarshalJSON(data []byte) error {
+	type unmarshaler RecommendedActionCheckoutChangePreview
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*r = RecommendedActionCheckoutChangePreview(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *r)
+	if err != nil {
+		return err
+	}
+	r.extraProperties = extraProperties
+	r.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (r *RecommendedActionCheckoutChangePreview) MarshalJSON() ([]byte, error) {
+	type embed RecommendedActionCheckoutChangePreview
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*r),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, r.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (r *RecommendedActionCheckoutChangePreview) String() string {
+	if r == nil {
+		return "<nil>"
+	}
+	if len(r.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(r.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(r); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", r)
+}
+
+var (
+	recommendedActionCheckoutPreviewSideFieldBranding                   = big.NewInt(1 << 0)
+	recommendedActionCheckoutPreviewSideFieldPaymentMethodConfiguration = big.NewInt(1 << 1)
+)
+
+// recommendedActionCheckoutPreviewSideNullableFields maps the wire names of RecommendedActionCheckoutPreviewSide's nullable fields (required or optional) to their field bits.
+var recommendedActionCheckoutPreviewSideNullableFields = map[string]*big.Int{
+	"branding":                     recommendedActionCheckoutPreviewSideFieldBranding,
+	"payment_method_configuration": recommendedActionCheckoutPreviewSideFieldPaymentMethodConfiguration,
+}
+
+type RecommendedActionCheckoutPreviewSide struct {
+	// The checkout's appearance, resolved plan first, then account. `null` when nobody set any.
+	Branding *CheckoutSessionBranding `json:"branding,omitempty" url:"branding,omitempty"`
+	// The configuration governing the checkout's payment methods, resolved plan first, then account. Apply it over the payment method types catalogue for the offerable set. `null` means platform defaults apply.
+	PaymentMethodConfiguration *CheckoutSessionPaymentMethodConfiguration `json:"payment_method_configuration,omitempty" url:"payment_method_configuration,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (r *RecommendedActionCheckoutPreviewSide) GetBranding() *CheckoutSessionBranding {
+	if r == nil {
+		return nil
+	}
+	return r.Branding
+}
+
+func (r *RecommendedActionCheckoutPreviewSide) GetPaymentMethodConfiguration() *CheckoutSessionPaymentMethodConfiguration {
+	if r == nil {
+		return nil
+	}
+	return r.PaymentMethodConfiguration
+}
+
+func (r *RecommendedActionCheckoutPreviewSide) GetExtraProperties() map[string]interface{} {
+	if r == nil {
+		return nil
+	}
+	return r.extraProperties
+}
+
+func (r *RecommendedActionCheckoutPreviewSide) require(field *big.Int) {
+	next := new(big.Int)
+	if r.explicitFields != nil {
+		next.Set(r.explicitFields)
+	}
+	next.Or(next, field)
+	r.explicitFields = next
+}
+
+// SetBranding sets the Branding field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (r *RecommendedActionCheckoutPreviewSide) SetBranding(branding *CheckoutSessionBranding) {
+	r.Branding = branding
+	r.require(recommendedActionCheckoutPreviewSideFieldBranding)
+}
+
+// SetPaymentMethodConfiguration sets the PaymentMethodConfiguration field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (r *RecommendedActionCheckoutPreviewSide) SetPaymentMethodConfiguration(paymentMethodConfiguration *CheckoutSessionPaymentMethodConfiguration) {
+	r.PaymentMethodConfiguration = paymentMethodConfiguration
+	r.require(recommendedActionCheckoutPreviewSideFieldPaymentMethodConfiguration)
+}
+
+func (r *RecommendedActionCheckoutPreviewSide) UnmarshalJSON(data []byte) error {
+	type unmarshaler RecommendedActionCheckoutPreviewSide
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*r = RecommendedActionCheckoutPreviewSide(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *r)
+	if err != nil {
+		return err
+	}
+	r.extraProperties = extraProperties
+	presentFields, err := internal.ExplicitFieldsFromJSON(data, recommendedActionCheckoutPreviewSideNullableFields)
+	if err != nil {
+		return err
+	}
+	if presentFields != nil {
+		r.require(presentFields)
+	}
+	r.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (r *RecommendedActionCheckoutPreviewSide) MarshalJSON() ([]byte, error) {
+	type embed RecommendedActionCheckoutPreviewSide
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*r),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, r.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (r *RecommendedActionCheckoutPreviewSide) String() string {
+	if r == nil {
+		return "<nil>"
+	}
+	if len(r.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(r.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(r); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", r)
+}
+
+// The change a recommended action makes when it runs, to show before running it. `type` picks the shape. New types can be added, so skip a preview whose `type` you do not know.
 type RecommendedActionPreview struct {
-	Type          string
-	WebsiteAbTest *RecommendedActionWebsiteAbTestPreview
-	WebsiteChange *RecommendedActionWebsiteChangePreview
+	Type           string
+	CheckoutChange *RecommendedActionCheckoutChangePreview
+	WebsiteAbTest  *RecommendedActionWebsiteAbTestPreview
+	WebsiteChange  *RecommendedActionWebsiteChangePreview
 
 	rawJSON json.RawMessage
 }
@@ -673,6 +1243,13 @@ func (r *RecommendedActionPreview) GetType() string {
 		return ""
 	}
 	return r.Type
+}
+
+func (r *RecommendedActionPreview) GetCheckoutChange() *RecommendedActionCheckoutChangePreview {
+	if r == nil {
+		return nil
+	}
+	return r.CheckoutChange
 }
 
 func (r *RecommendedActionPreview) GetWebsiteAbTest() *RecommendedActionWebsiteAbTestPreview {
@@ -701,6 +1278,12 @@ func (r *RecommendedActionPreview) UnmarshalJSON(data []byte) error {
 		return fmt.Errorf("%T did not include discriminant type", r)
 	}
 	switch unmarshaler.Type {
+	case "checkout_change":
+		value := new(RecommendedActionCheckoutChangePreview)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		r.CheckoutChange = value
 	case "website_ab_test":
 		value := new(RecommendedActionWebsiteAbTestPreview)
 		if err := json.Unmarshal(data, &value); err != nil {
@@ -722,6 +1305,9 @@ func (r RecommendedActionPreview) MarshalJSON() ([]byte, error) {
 	if err := r.validate(); err != nil {
 		return nil, err
 	}
+	if r.CheckoutChange != nil {
+		return internal.MarshalJSONWithExtraProperty(r.CheckoutChange, "type", "checkout_change")
+	}
 	if r.WebsiteAbTest != nil {
 		return internal.MarshalJSONWithExtraProperty(r.WebsiteAbTest, "type", "website_ab_test")
 	}
@@ -735,11 +1321,15 @@ func (r RecommendedActionPreview) MarshalJSON() ([]byte, error) {
 }
 
 type RecommendedActionPreviewVisitor interface {
+	VisitCheckoutChange(*RecommendedActionCheckoutChangePreview) error
 	VisitWebsiteAbTest(*RecommendedActionWebsiteAbTestPreview) error
 	VisitWebsiteChange(*RecommendedActionWebsiteChangePreview) error
 }
 
 func (r *RecommendedActionPreview) Accept(visitor RecommendedActionPreviewVisitor) error {
+	if r.CheckoutChange != nil {
+		return visitor.VisitCheckoutChange(r.CheckoutChange)
+	}
 	if r.WebsiteAbTest != nil {
 		return visitor.VisitWebsiteAbTest(r.WebsiteAbTest)
 	}
@@ -754,6 +1344,9 @@ func (r *RecommendedActionPreview) validate() error {
 		return fmt.Errorf("type %T is nil", r)
 	}
 	var fields []string
+	if r.CheckoutChange != nil {
+		fields = append(fields, "checkout_change")
+	}
 	if r.WebsiteAbTest != nil {
 		fields = append(fields, "website_ab_test")
 	}
@@ -1006,6 +1599,7 @@ const (
 	RecommendedActionTypeImproveLandingPage      RecommendedActionType = "improve_landing_page"
 	RecommendedActionTypeFixBrokenWebsite        RecommendedActionType = "fix_broken_website"
 	RecommendedActionTypeCloneAndAbTestSite      RecommendedActionType = "clone_and_ab_test_site"
+	RecommendedActionTypeOptimizeCheckout        RecommendedActionType = "optimize_checkout"
 )
 
 func NewRecommendedActionTypeFromString(s string) (RecommendedActionType, error) {
@@ -1020,6 +1614,8 @@ func NewRecommendedActionTypeFromString(s string) (RecommendedActionType, error)
 		return RecommendedActionTypeFixBrokenWebsite, nil
 	case "clone_and_ab_test_site":
 		return RecommendedActionTypeCloneAndAbTestSite, nil
+	case "optimize_checkout":
+		return RecommendedActionTypeOptimizeCheckout, nil
 	}
 	var t RecommendedActionType
 	return "", fmt.Errorf("%s is not a valid %T", s, t)

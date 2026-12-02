@@ -73,6 +73,7 @@ import (
 	partnersclient "github.com/whopio/whopsdk-go/v2/partners/client"
 	paymentmethoddomains "github.com/whopio/whopsdk-go/v2/paymentmethoddomains"
 	paymentmethods "github.com/whopio/whopsdk-go/v2/paymentmethods"
+	paymentmethodtypes "github.com/whopio/whopsdk-go/v2/paymentmethodtypes"
 	paymentquotes "github.com/whopio/whopsdk-go/v2/paymentquotes"
 	paymentrules "github.com/whopio/whopsdk-go/v2/paymentrules"
 	paymentsclient "github.com/whopio/whopsdk-go/v2/payments/client"
@@ -175,6 +176,7 @@ type Whop struct {
 	PartnerReferralRequests  *partnerreferralrequests.Client
 	Partners                 *partnersclient.Client
 	PaymentMethodDomains     *paymentmethoddomains.Client
+	PaymentMethodTypes       *paymentmethodtypes.Client
 	PaymentMethods           *paymentmethods.Client
 	PaymentQuotes            *paymentquotes.Client
 	PaymentRules             *paymentrules.Client
@@ -288,6 +290,7 @@ func NewWhop(opts ...option.RequestOption) *Whop {
 		PartnerReferralRequests:  partnerreferralrequests.NewClient(options),
 		Partners:                 partnersclient.NewClient(options),
 		PaymentMethodDomains:     paymentmethoddomains.NewClient(options),
+		PaymentMethodTypes:       paymentmethodtypes.NewClient(options),
 		PaymentMethods:           paymentmethods.NewClient(options),
 		PaymentQuotes:            paymentquotes.NewClient(options),
 		PaymentRules:             paymentrules.NewClient(options),

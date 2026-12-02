@@ -11638,6 +11638,74 @@
       }
     },
     {
+      "id": "85a525e5-306b-4e92-aa45-14778f8a1825",
+      "name": "Retrieve Card Present onboarding - default",
+      "request": {
+        "urlPathTemplate": "/payment_method_types/card_present/onboarding",
+        "method": "GET",
+        "headers": {
+          "Authorization": {
+            "matches": "Bearer .+"
+          }
+        },
+        "queryParameters": {
+          "platform": {
+            "equalTo": "ios"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "{\n  \"object\": \"card_present_onboarding\",\n  \"status\": \"unsupported\",\n  \"supported_countries\": [\n    \"GB\"\n  ],\n  \"platform\": \"android\"\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "85a525e5-306b-4e92-aa45-14778f8a1825",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      },
+      "postServeActions": []
+    },
+    {
+      "id": "b60da7b8-5dac-4d05-9e29-4d3f9c534781",
+      "name": "Create Card Present Session - default",
+      "request": {
+        "urlPathTemplate": "/payment_method_types/card_present/session",
+        "method": "POST",
+        "headers": {
+          "Authorization": {
+            "matches": "Bearer .+"
+          }
+        }
+      },
+      "response": {
+        "status": 201,
+        "body": "{\n  \"object\": \"payment_method_type_session\",\n  \"session\": {\n    \"location_id\": \"tml_abc\",\n    \"on_behalf_of_account\": \"on_behalf_of_account\",\n    \"platform\": \"ios\",\n    \"secret\": \"pst_test_abc\"\n  },\n  \"type\": \"card_present\"\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "b60da7b8-5dac-4d05-9e29-4d3f9c534781",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
       "id": "da067605-072c-4232-8498-9eb407288d9d",
       "name": "List payment methods - default",
       "request": {
@@ -12369,6 +12437,42 @@
         }
       },
       "uuid": "ce00a5d9-55ea-4ce5-a83f-c483749a56ea",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
+      "id": "c650b20d-06e7-4d2a-95b2-4ec2e9f6588c",
+      "name": "Attach a buyer to an in-person payment - default",
+      "request": {
+        "urlPathTemplate": "/payments/{id}/attach_buyer",
+        "method": "POST",
+        "headers": {
+          "Authorization": {
+            "matches": "Bearer .+"
+          }
+        },
+        "pathParameters": {
+          "id": {
+            "equalTo": "id"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "{\n  \"account\": {\n    \"id\": \"biz_xxxxxxxxxxxxxx\",\n    \"title\": \"Shine Time Auto Detailing\"\n  },\n  \"auto_capture_at\": \"auto_capture_at\",\n  \"capture_expires_at\": \"2026-01-01T12:00:00.000Z\",\n  \"id\": \"pay_xxxxxxxxxxxxxx\",\n  \"last_payment_error\": {\n    \"code\": \"processing_error\",\n    \"decline_code\": \"insufficient_funds\",\n    \"message\": \"Your card was declined.\"\n  },\n  \"next_action\": {\n    \"data\": {\n      \"expires_at\": \"2026-01-01T12:00:00.000Z\"\n    },\n    \"render\": [\n      \"inline\"\n    ],\n    \"type\": \"await_confirmation\"\n  },\n  \"object\": \"payment_status\",\n  \"processing_details\": {\n    \"expected_by\": \"2026-01-01T12:00:00.000Z\"\n  },\n  \"return_url\": \"https://shinetime.example/checkout/done\",\n  \"status\": \"requires_confirmation\"\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "c650b20d-06e7-4d2a-95b2-4ec2e9f6588c",
       "persistent": true,
       "priority": 3,
       "metadata": {
@@ -14070,7 +14174,7 @@
       },
       "response": {
         "status": 200,
-        "body": "{\n  \"account_id\": \"biz_xxxxxxxxxxxxxx\",\n  \"created_at\": \"2026-01-01T12:00:00.000Z\",\n  \"experiment_id\": \"experiment_id\",\n  \"id\": \"reca_xxxxxxxxxxxxxx\",\n  \"preview\": {\n    \"app_id\": \"app_xxxxxxxxxxxxxx\",\n    \"base_build_id\": \"apbu_xxxxxxxxxxxxxx\",\n    \"changed_resources\": [\n      {\n        \"id\": \"plan_xxxxxxxxxxxxxx\",\n        \"resource_type\": \"variant\"\n      }\n    ],\n    \"draft_build_id\": \"apbu_xxxxxxxxxxxxxx\",\n    \"page_paths\": [\n      \"/\"\n    ],\n    \"traffic_percent\": 50,\n    \"type\": \"website_ab_test\"\n  },\n  \"reasoning\": \"Visitors who reach your pricing section buy, but most leave the home page before they scroll to it.\",\n  \"run_by_user_id\": \"user_xxxxxxxxxxxxxx\",\n  \"run_ended_at\": \"run_ended_at\",\n  \"run_started_at\": \"2026-01-01T12:00:00.000Z\",\n  \"status\": \"preparing\",\n  \"target_stats\": [\n    {\n      \"direction\": \"up\",\n      \"estimate\": 1240,\n      \"metric\": \"gross_revenue\",\n      \"params\": {\n        \"from\": \"2026-01-01\",\n        \"product\": \"prod_xxxxxxxxxxxxxx\",\n        \"to\": \"2026-01-01\"\n      }\n    }\n  ],\n  \"title\": \"Lead your home page with before and after detailing photos\",\n  \"type\": \"add_cancel_offer\",\n  \"updated_at\": \"2026-01-01T12:00:00.000Z\",\n  \"workflow\": {\n    \"api_version\": \"2026-01-01\",\n    \"steps\": [\n      {\n        \"arguments\": {\n          \"id\": \"plan_xxxxxxxxxxxxxx\",\n          \"visibility\": \"hidden\"\n        },\n        \"error\": null,\n        \"operation\": \"updatePlan\",\n        \"status\": \"pending\",\n        \"title\": \"Offer the Ceramic Coating Package on the website\"\n      }\n    ]\n  }\n}",
+        "body": "{\n  \"account_id\": \"biz_xxxxxxxxxxxxxx\",\n  \"created_at\": \"2026-01-01T12:00:00.000Z\",\n  \"experiment_id\": \"experiment_id\",\n  \"id\": \"reca_xxxxxxxxxxxxxx\",\n  \"preview\": {\n    \"control\": {\n      \"branding\": {\n        \"background_color\": null,\n        \"background_text_color\": null,\n        \"border_style\": null,\n        \"button_color\": null,\n        \"button_radius\": null,\n        \"button_text_color\": null,\n        \"container_radius\": null,\n        \"font_family\": null,\n        \"font_url\": null,\n        \"input_radius\": null,\n        \"resolved_font_family\": null\n      },\n      \"payment_method_configuration\": {\n        \"disabled\": [\n          \"card\"\n        ],\n        \"enabled\": [\n          \"card\"\n        ],\n        \"include_platform_defaults\": true\n      }\n    },\n    \"plan_id\": \"plan_id\",\n    \"treatment\": {\n      \"branding\": {\n        \"background_color\": null,\n        \"background_text_color\": null,\n        \"border_style\": null,\n        \"button_color\": null,\n        \"button_radius\": null,\n        \"button_text_color\": null,\n        \"container_radius\": null,\n        \"font_family\": null,\n        \"font_url\": null,\n        \"input_radius\": null,\n        \"resolved_font_family\": null\n      },\n      \"payment_method_configuration\": {\n        \"disabled\": [\n          \"card\"\n        ],\n        \"enabled\": [\n          \"card\"\n        ],\n        \"include_platform_defaults\": true\n      }\n    },\n    \"type\": \"checkout_change\"\n  },\n  \"reasoning\": \"Visitors who reach your pricing section buy, but most leave the home page before they scroll to it.\",\n  \"run_by_user_id\": \"user_xxxxxxxxxxxxxx\",\n  \"run_ended_at\": \"run_ended_at\",\n  \"run_started_at\": \"2026-01-01T12:00:00.000Z\",\n  \"status\": \"preparing\",\n  \"target_stats\": [\n    {\n      \"direction\": \"up\",\n      \"estimate\": 1240,\n      \"metric\": \"gross_revenue\",\n      \"params\": {\n        \"from\": \"2026-01-01\",\n        \"product\": \"prod_xxxxxxxxxxxxxx\",\n        \"to\": \"2026-01-01\"\n      }\n    }\n  ],\n  \"title\": \"Lead your home page with before and after detailing photos\",\n  \"type\": \"add_cancel_offer\",\n  \"updated_at\": \"2026-01-01T12:00:00.000Z\",\n  \"workflow\": {\n    \"api_version\": \"2026-01-01\",\n    \"steps\": [\n      {\n        \"arguments\": {\n          \"id\": \"plan_xxxxxxxxxxxxxx\",\n          \"visibility\": \"hidden\"\n        },\n        \"error\": null,\n        \"operation\": \"updatePlan\",\n        \"status\": \"pending\",\n        \"title\": \"Offer the Ceramic Coating Package on the website\"\n      }\n    ]\n  }\n}",
         "headers": {
           "Content-Type": "application/json"
         }
@@ -19387,6 +19491,6 @@
     }
   ],
   "meta": {
-    "total": 541
+    "total": 544
   }
 }

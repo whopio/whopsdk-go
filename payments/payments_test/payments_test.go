@@ -247,6 +247,32 @@ func TestPaymentsUpdateWithWireMock(
 	VerifyRequestCount(t, "TestPaymentsUpdateWithWireMock", "PATCH", "/payments/id", nil, 1)
 }
 
+func TestPaymentsAttachBuyerWithWireMock(
+	t *testing.T,
+) {
+	WireMockBaseURL := os.Getenv("WIREMOCK_URL")
+	if WireMockBaseURL == "" {
+		WireMockBaseURL = "http://localhost:8080"
+	}
+	client := client.NewWhop(
+		option.WithBaseURL(WireMockBaseURL),
+		option.WithToken("test-token"),
+	)
+	request := &whopsdk.AttachBuyerPaymentsRequest{
+		ID: "id",
+	}
+	_, invocationErr := client.Payments.AttachBuyer(
+		context.TODO(),
+		request,
+		option.WithHTTPHeader(
+			http.Header{"X-Test-Id": []string{"TestPaymentsAttachBuyerWithWireMock"}},
+		),
+	)
+
+	require.NoError(t, invocationErr, "Client method call should succeed")
+	VerifyRequestCount(t, "TestPaymentsAttachBuyerWithWireMock", "POST", "/payments/id/attach_buyer", nil, 1)
+}
+
 func TestPaymentsCaptureWithWireMock(
 	t *testing.T,
 ) {
