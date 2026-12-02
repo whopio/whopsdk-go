@@ -36676,10 +36676,7 @@ Creates a promo code for an account.
 request := &whopsdk.CreatePromoCodesRequest{
     AccountID: "biz_xxxxxxxxxxxxxx",
     AmountOff: 25,
-    BaseCurrency: whopsdk.CreatePromoCodesRequestBaseCurrencyUsd,
     Code: "AFFILIATE25",
-    NewUsersOnly: true,
-    PromoDurationMonths: 3,
     PromoType: whopsdk.CreatePromoCodesRequestPromoTypePercentage,
 }
 client.PromoCodes.Create(
@@ -36708,7 +36705,7 @@ client.PromoCodes.Create(
 <dl>
 <dd>
 
-**amountOff:** `float64` — The discount. For `percentage`, a whole percent from 0.01 to 100 (25 means 25% off). Responses return it as a fraction, 0.25. For `flat_amount`, an amount in `base_currency` units, such as dollars (5 means $5.00).
+**amountOff:** `float64` — The discount. For `percentage`, a whole percent from 1 to 100 (25 means 25% off). Responses return it as a fraction, 0.25. For `flat_amount`, an amount in `base_currency` units, such as dollars (5 means $5.00).
     
 </dd>
 </dl>
@@ -36716,7 +36713,7 @@ client.PromoCodes.Create(
 <dl>
 <dd>
 
-**baseCurrency:** `whopsdk.CreatePromoCodesRequestBaseCurrency` 
+**baseCurrency:** `*whopsdk.CreatePromoCodesRequestBaseCurrency` — Defaults to the currency of the account's country, or `usd`.
     
 </dd>
 </dl>
@@ -36756,7 +36753,7 @@ client.PromoCodes.Create(
 <dl>
 <dd>
 
-**newUsersOnly:** `bool` 
+**newUsersOnly:** `*bool` — Defaults to false.
     
 </dd>
 </dl>
@@ -36780,7 +36777,7 @@ client.PromoCodes.Create(
 <dl>
 <dd>
 
-**promoDurationMonths:** `int` — How many billing cycles the discount applies to: 0 for every payment, 1 for the first payment only, N to cover the first N payments.
+**promoDurationMonths:** `*int` — How many billing cycles the discount applies to: 0 for every payment, 1 for the first payment only, N to cover the first N payments. Defaults to 0.
     
 </dd>
 </dl>

@@ -58,19 +58,21 @@ var (
 
 type CreatePromoCodesRequest struct {
 	AccountID string `json:"account_id" url:"-"`
-	// The discount. For `percentage`, a whole percent from 0.01 to 100 (25 means 25% off). Responses return it as a fraction, 0.25. For `flat_amount`, an amount in `base_currency` units, such as dollars (5 means $5.00).
-	AmountOff        float64                             `json:"amount_off" url:"-"`
-	BaseCurrency     CreatePromoCodesRequestBaseCurrency `json:"base_currency" url:"-"`
-	ChurnedUsersOnly *bool                               `json:"churned_users_only,omitempty" url:"-"`
+	// The discount. For `percentage`, a whole percent from 1 to 100 (25 means 25% off). Responses return it as a fraction, 0.25. For `flat_amount`, an amount in `base_currency` units, such as dollars (5 means $5.00).
+	AmountOff float64 `json:"amount_off" url:"-"`
+	// Defaults to the currency of the account's country, or `usd`.
+	BaseCurrency     *CreatePromoCodesRequestBaseCurrency `json:"base_currency,omitempty" url:"-"`
+	ChurnedUsersOnly *bool                                `json:"churned_users_only,omitempty" url:"-"`
 	// The code customers enter at checkout. Stored lowercase.
 	Code                    string  `json:"code" url:"-"`
 	ExistingMembershipsOnly *bool   `json:"existing_memberships_only,omitempty" url:"-"`
 	ExpiresAt               *string `json:"expires_at,omitempty" url:"-"`
-	NewUsersOnly            bool    `json:"new_users_only" url:"-"`
-	OnePerCustomer          *bool   `json:"one_per_customer,omitempty" url:"-"`
-	ProductID               *string `json:"product_id,omitempty" url:"-"`
-	// How many billing cycles the discount applies to: 0 for every payment, 1 for the first payment only, N to cover the first N payments.
-	PromoDurationMonths int                              `json:"promo_duration_months" url:"-"`
+	// Defaults to false.
+	NewUsersOnly   *bool   `json:"new_users_only,omitempty" url:"-"`
+	OnePerCustomer *bool   `json:"one_per_customer,omitempty" url:"-"`
+	ProductID      *string `json:"product_id,omitempty" url:"-"`
+	// How many billing cycles the discount applies to: 0 for every payment, 1 for the first payment only, N to cover the first N payments. Defaults to 0.
+	PromoDurationMonths *int                             `json:"promo_duration_months,omitempty" url:"-"`
 	PromoType           CreatePromoCodesRequestPromoType `json:"promo_type" url:"-"`
 	// How many times the code can be used. Required unless `unlimited_stock` is true.
 	Stock *int `json:"stock,omitempty" url:"-"`
@@ -107,7 +109,7 @@ func (c *CreatePromoCodesRequest) SetAmountOff(amountOff float64) {
 
 // SetBaseCurrency sets the BaseCurrency field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (c *CreatePromoCodesRequest) SetBaseCurrency(baseCurrency CreatePromoCodesRequestBaseCurrency) {
+func (c *CreatePromoCodesRequest) SetBaseCurrency(baseCurrency *CreatePromoCodesRequestBaseCurrency) {
 	c.BaseCurrency = baseCurrency
 	c.require(createPromoCodesRequestFieldBaseCurrency)
 }
@@ -142,7 +144,7 @@ func (c *CreatePromoCodesRequest) SetExpiresAt(expiresAt *string) {
 
 // SetNewUsersOnly sets the NewUsersOnly field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (c *CreatePromoCodesRequest) SetNewUsersOnly(newUsersOnly bool) {
+func (c *CreatePromoCodesRequest) SetNewUsersOnly(newUsersOnly *bool) {
 	c.NewUsersOnly = newUsersOnly
 	c.require(createPromoCodesRequestFieldNewUsersOnly)
 }
@@ -163,7 +165,7 @@ func (c *CreatePromoCodesRequest) SetProductID(productID *string) {
 
 // SetPromoDurationMonths sets the PromoDurationMonths field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (c *CreatePromoCodesRequest) SetPromoDurationMonths(promoDurationMonths int) {
+func (c *CreatePromoCodesRequest) SetPromoDurationMonths(promoDurationMonths *int) {
 	c.PromoDurationMonths = promoDurationMonths
 	c.require(createPromoCodesRequestFieldPromoDurationMonths)
 }
@@ -2337,6 +2339,7 @@ func (p PromoCodeStatus) Ptr() *PromoCodeStatus {
 	return &p
 }
 
+// Defaults to the currency of the account's country, or `usd`.
 type CreatePromoCodesRequestBaseCurrency string
 
 const (

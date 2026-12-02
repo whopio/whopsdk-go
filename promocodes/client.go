@@ -138,10 +138,7 @@ func (c *Client) List(
 //	request := &whopsdk.CreatePromoCodesRequest{
 //	    AccountID: "biz_xxxxxxxxxxxxxx",
 //	    AmountOff: 25,
-//	    BaseCurrency: whopsdk.CreatePromoCodesRequestBaseCurrencyUsd,
 //	    Code: "AFFILIATE25",
-//	    NewUsersOnly: true,
-//	    PromoDurationMonths: 3,
 //	    PromoType: whopsdk.CreatePromoCodesRequestPromoTypePercentage,
 //	}
 //	client.PromoCodes.Create(

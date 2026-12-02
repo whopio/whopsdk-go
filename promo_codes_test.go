@@ -74,7 +74,7 @@ func TestSettersCreatePromoCodesRequest(t *testing.T) {
 
 	t.Run("SetBaseCurrency", func(t *testing.T) {
 		obj := &CreatePromoCodesRequest{}
-		var fernTestValueBaseCurrency CreatePromoCodesRequestBaseCurrency
+		var fernTestValueBaseCurrency *CreatePromoCodesRequestBaseCurrency
 		obj.SetBaseCurrency(fernTestValueBaseCurrency)
 		assert.Equal(t, fernTestValueBaseCurrency, obj.BaseCurrency)
 		assert.NotNil(t, obj.explicitFields)
@@ -114,7 +114,7 @@ func TestSettersCreatePromoCodesRequest(t *testing.T) {
 
 	t.Run("SetNewUsersOnly", func(t *testing.T) {
 		obj := &CreatePromoCodesRequest{}
-		var fernTestValueNewUsersOnly bool
+		var fernTestValueNewUsersOnly *bool
 		obj.SetNewUsersOnly(fernTestValueNewUsersOnly)
 		assert.Equal(t, fernTestValueNewUsersOnly, obj.NewUsersOnly)
 		assert.NotNil(t, obj.explicitFields)
@@ -138,7 +138,7 @@ func TestSettersCreatePromoCodesRequest(t *testing.T) {
 
 	t.Run("SetPromoDurationMonths", func(t *testing.T) {
 		obj := &CreatePromoCodesRequest{}
-		var fernTestValuePromoDurationMonths int
+		var fernTestValuePromoDurationMonths *int
 		obj.SetPromoDurationMonths(fernTestValuePromoDurationMonths)
 		assert.Equal(t, fernTestValuePromoDurationMonths, obj.PromoDurationMonths)
 		assert.NotNil(t, obj.explicitFields)
@@ -245,7 +245,7 @@ func TestSettersMarkExplicitCreatePromoCodesRequest(t *testing.T) {
 		t.Parallel()
 		// Arrange
 		obj := &CreatePromoCodesRequest{}
-		var fernTestValueBaseCurrency CreatePromoCodesRequestBaseCurrency
+		var fernTestValueBaseCurrency *CreatePromoCodesRequestBaseCurrency
 
 		// Act
 		obj.SetBaseCurrency(fernTestValueBaseCurrency)
@@ -400,7 +400,7 @@ func TestSettersMarkExplicitCreatePromoCodesRequest(t *testing.T) {
 		t.Parallel()
 		// Arrange
 		obj := &CreatePromoCodesRequest{}
-		var fernTestValueNewUsersOnly bool
+		var fernTestValueNewUsersOnly *bool
 
 		// Act
 		obj.SetNewUsersOnly(fernTestValueNewUsersOnly)
@@ -493,7 +493,7 @@ func TestSettersMarkExplicitCreatePromoCodesRequest(t *testing.T) {
 		t.Parallel()
 		// Arrange
 		obj := &CreatePromoCodesRequest{}
-		var fernTestValuePromoDurationMonths int
+		var fernTestValuePromoDurationMonths *int
 
 		// Act
 		obj.SetPromoDurationMonths(fernTestValuePromoDurationMonths)

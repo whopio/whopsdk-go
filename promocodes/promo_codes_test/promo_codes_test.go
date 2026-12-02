@@ -125,13 +125,10 @@ func TestPromoCodesCreateWithWireMock(
 		option.WithToken("test-token"),
 	)
 	request := &whopsdk.CreatePromoCodesRequest{
-		AccountID:           "biz_xxxxxxxxxxxxxx",
-		AmountOff:           25,
-		BaseCurrency:        whopsdk.CreatePromoCodesRequestBaseCurrencyUsd,
-		Code:                "AFFILIATE25",
-		NewUsersOnly:        true,
-		PromoDurationMonths: 3,
-		PromoType:           whopsdk.CreatePromoCodesRequestPromoTypePercentage,
+		AccountID: "biz_xxxxxxxxxxxxxx",
+		AmountOff: 25,
+		Code:      "AFFILIATE25",
+		PromoType: whopsdk.CreatePromoCodesRequestPromoTypePercentage,
 	}
 	_, invocationErr := client.PromoCodes.Create(
 		context.TODO(),
