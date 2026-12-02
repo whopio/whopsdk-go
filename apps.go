@@ -589,27 +589,28 @@ var (
 	appFieldIsAppStoreListed               = big.NewInt(1 << 25)
 	appFieldIsWhopApp                      = big.NewInt(1 << 26)
 	appFieldMarketplaceStatus              = big.NewInt(1 << 27)
-	appFieldName                           = big.NewInt(1 << 28)
-	appFieldOauthClientType                = big.NewInt(1 << 29)
-	appFieldOpenapiPath                    = big.NewInt(1 << 30)
-	appFieldOrigin                         = big.NewInt(1 << 31)
-	appFieldPerInstallSchedule             = big.NewInt(1 << 32)
-	appFieldPreviewToken                   = big.NewInt(1 << 33)
-	appFieldProductCategory                = big.NewInt(1 << 34)
-	appFieldProductID                      = big.NewInt(1 << 35)
-	appFieldProductionAndroidBuild         = big.NewInt(1 << 36)
-	appFieldProductionIosBuild             = big.NewInt(1 << 37)
-	appFieldProductionWebBuild             = big.NewInt(1 << 38)
-	appFieldPublishedReviewsCount          = big.NewInt(1 << 39)
-	appFieldRedirectURIs                   = big.NewInt(1 << 40)
-	appFieldRequestedPermissions           = big.NewInt(1 << 41)
-	appFieldRequiredScopes                 = big.NewInt(1 << 42)
-	appFieldRoute                          = big.NewInt(1 << 43)
-	appFieldSchedule                       = big.NewInt(1 << 44)
-	appFieldSecrets                        = big.NewInt(1 << 45)
-	appFieldSkillsPath                     = big.NewInt(1 << 46)
-	appFieldStatus                         = big.NewInt(1 << 47)
-	appFieldVerified                       = big.NewInt(1 << 48)
+	appFieldMigratedFromWebsite            = big.NewInt(1 << 28)
+	appFieldName                           = big.NewInt(1 << 29)
+	appFieldOauthClientType                = big.NewInt(1 << 30)
+	appFieldOpenapiPath                    = big.NewInt(1 << 31)
+	appFieldOrigin                         = big.NewInt(1 << 32)
+	appFieldPerInstallSchedule             = big.NewInt(1 << 33)
+	appFieldPreviewToken                   = big.NewInt(1 << 34)
+	appFieldProductCategory                = big.NewInt(1 << 35)
+	appFieldProductID                      = big.NewInt(1 << 36)
+	appFieldProductionAndroidBuild         = big.NewInt(1 << 37)
+	appFieldProductionIosBuild             = big.NewInt(1 << 38)
+	appFieldProductionWebBuild             = big.NewInt(1 << 39)
+	appFieldPublishedReviewsCount          = big.NewInt(1 << 40)
+	appFieldRedirectURIs                   = big.NewInt(1 << 41)
+	appFieldRequestedPermissions           = big.NewInt(1 << 42)
+	appFieldRequiredScopes                 = big.NewInt(1 << 43)
+	appFieldRoute                          = big.NewInt(1 << 44)
+	appFieldSchedule                       = big.NewInt(1 << 45)
+	appFieldSecrets                        = big.NewInt(1 << 46)
+	appFieldSkillsPath                     = big.NewInt(1 << 47)
+	appFieldStatus                         = big.NewInt(1 << 48)
+	appFieldVerified                       = big.NewInt(1 << 49)
 )
 
 // appNullableFields maps the wire names of App's nullable fields (required or optional) to their field bits.
@@ -628,6 +629,7 @@ var appNullableFields = map[string]*big.Int{
 	"hosted_url":               appFieldHostedURL,
 	"imported_from_url":        appFieldImportedFromURL,
 	"marketplace_status":       appFieldMarketplaceStatus,
+	"migrated_from_website":    appFieldMigratedFromWebsite,
 	"openapi_path":             appFieldOpenapiPath,
 	"origin":                   appFieldOrigin,
 	"per_install_schedule":     appFieldPerInstallSchedule,
@@ -698,6 +700,8 @@ type App struct {
 	IsWhopApp bool `json:"is_whop_app" url:"is_whop_app"`
 	// Approval status of the app's product listing on the Whop app store, or `null` when the app has no associated product.
 	MarketplaceStatus *AppMarketplaceStatus `json:"marketplace_status,omitempty" url:"marketplace_status,omitempty"`
+	// The owner's own website that Whop is rebuilding, or rebuilt, as this website for the owner to publish, with how fast each loads. `null` when there is none, once the website has a published build, or when the caller lacks the `developer:manage_builds` permission on the app's account.
+	MigratedFromWebsite *AppMigratedFromWebsite `json:"migrated_from_website,omitempty" url:"migrated_from_website,omitempty"`
 	// Display name shown on the app store and in experience navigation.
 	Name string `json:"name" url:"name"`
 	// How the app authenticates at the OAuth token endpoint.
@@ -940,6 +944,13 @@ func (a *App) GetMarketplaceStatus() *AppMarketplaceStatus {
 		return nil
 	}
 	return a.MarketplaceStatus
+}
+
+func (a *App) GetMigratedFromWebsite() *AppMigratedFromWebsite {
+	if a == nil {
+		return nil
+	}
+	return a.MigratedFromWebsite
 }
 
 func (a *App) GetName() string {
@@ -1299,6 +1310,13 @@ func (a *App) SetIsWhopApp(isWhopApp bool) {
 func (a *App) SetMarketplaceStatus(marketplaceStatus *AppMarketplaceStatus) {
 	a.MarketplaceStatus = marketplaceStatus
 	a.require(appFieldMarketplaceStatus)
+}
+
+// SetMigratedFromWebsite sets the MigratedFromWebsite field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *App) SetMigratedFromWebsite(migratedFromWebsite *AppMigratedFromWebsite) {
+	a.MigratedFromWebsite = migratedFromWebsite
+	a.require(appFieldMigratedFromWebsite)
 }
 
 // SetName sets the Name field and marks it as non-optional;
@@ -2684,32 +2702,34 @@ var (
 	appListItemFieldIcon                           = big.NewInt(1 << 17)
 	appListItemFieldID                             = big.NewInt(1 << 18)
 	appListItemFieldIsWhopApp                      = big.NewInt(1 << 19)
-	appListItemFieldName                           = big.NewInt(1 << 20)
-	appListItemFieldOpenapiPath                    = big.NewInt(1 << 21)
-	appListItemFieldOrigin                         = big.NewInt(1 << 22)
-	appListItemFieldProductCategory                = big.NewInt(1 << 23)
-	appListItemFieldPublishedReviewsCount          = big.NewInt(1 << 24)
-	appListItemFieldRoute                          = big.NewInt(1 << 25)
-	appListItemFieldSkillsPath                     = big.NewInt(1 << 26)
-	appListItemFieldStatus                         = big.NewInt(1 << 27)
-	appListItemFieldVerified                       = big.NewInt(1 << 28)
+	appListItemFieldMigratedFromWebsite            = big.NewInt(1 << 20)
+	appListItemFieldName                           = big.NewInt(1 << 21)
+	appListItemFieldOpenapiPath                    = big.NewInt(1 << 22)
+	appListItemFieldOrigin                         = big.NewInt(1 << 23)
+	appListItemFieldProductCategory                = big.NewInt(1 << 24)
+	appListItemFieldPublishedReviewsCount          = big.NewInt(1 << 25)
+	appListItemFieldRoute                          = big.NewInt(1 << 26)
+	appListItemFieldSkillsPath                     = big.NewInt(1 << 27)
+	appListItemFieldStatus                         = big.NewInt(1 << 28)
+	appListItemFieldVerified                       = big.NewInt(1 << 29)
 )
 
 // appListItemNullableFields maps the wire names of AppListItem's nullable fields (required or optional) to their field bits.
 var appListItemNullableFields = map[string]*big.Int{
-	"banner_image":     appListItemFieldBannerImage,
-	"base_url":         appListItemFieldBaseURL,
-	"category":         appListItemFieldCategory,
-	"dashboard_path":   appListItemFieldDashboardPath,
-	"description":      appListItemFieldDescription,
-	"discover_path":    appListItemFieldDiscoverPath,
-	"experience_path":  appListItemFieldExperiencePath,
-	"hosted_url":       appListItemFieldHostedURL,
-	"openapi_path":     appListItemFieldOpenapiPath,
-	"origin":           appListItemFieldOrigin,
-	"product_category": appListItemFieldProductCategory,
-	"route":            appListItemFieldRoute,
-	"skills_path":      appListItemFieldSkillsPath,
+	"banner_image":          appListItemFieldBannerImage,
+	"base_url":              appListItemFieldBaseURL,
+	"category":              appListItemFieldCategory,
+	"dashboard_path":        appListItemFieldDashboardPath,
+	"description":           appListItemFieldDescription,
+	"discover_path":         appListItemFieldDiscoverPath,
+	"experience_path":       appListItemFieldExperiencePath,
+	"hosted_url":            appListItemFieldHostedURL,
+	"migrated_from_website": appListItemFieldMigratedFromWebsite,
+	"openapi_path":          appListItemFieldOpenapiPath,
+	"origin":                appListItemFieldOrigin,
+	"product_category":      appListItemFieldProductCategory,
+	"route":                 appListItemFieldRoute,
+	"skills_path":           appListItemFieldSkillsPath,
 }
 
 type AppListItem struct {
@@ -2752,6 +2772,8 @@ type AppListItem struct {
 	ID string `json:"id" url:"id"`
 	// Whether Whop publishes this app.
 	IsWhopApp bool `json:"is_whop_app" url:"is_whop_app"`
+	// The owner's own website that Whop is rebuilding, or rebuilt, as this website for the owner to publish, with how fast each loads. `null` when there is none, once the website has a published build, or when the caller lacks the `developer:manage_builds` permission on the app's account.
+	MigratedFromWebsite *AppMigratedFromWebsite `json:"migrated_from_website,omitempty" url:"migrated_from_website,omitempty"`
 	// Display name shown on the app store and in experience navigation.
 	Name string `json:"name" url:"name"`
 	// URL path to the app's OpenAPI spec file, or `null` when not configured.
@@ -2917,6 +2939,13 @@ func (a *AppListItem) GetIsWhopApp() bool {
 		return false
 	}
 	return a.IsWhopApp
+}
+
+func (a *AppListItem) GetMigratedFromWebsite() *AppMigratedFromWebsite {
+	if a == nil {
+		return nil
+	}
+	return a.MigratedFromWebsite
 }
 
 func (a *AppListItem) GetName() string {
@@ -3138,6 +3167,13 @@ func (a *AppListItem) SetIsWhopApp(isWhopApp bool) {
 	a.require(appListItemFieldIsWhopApp)
 }
 
+// SetMigratedFromWebsite sets the MigratedFromWebsite field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AppListItem) SetMigratedFromWebsite(migratedFromWebsite *AppMigratedFromWebsite) {
+	a.MigratedFromWebsite = migratedFromWebsite
+	a.require(appListItemFieldMigratedFromWebsite)
+}
+
 // SetName sets the Name field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
 func (a *AppListItem) SetName(name string) {
@@ -3331,6 +3367,180 @@ func NewAppMarketplaceStatusFromString(s string) (AppMarketplaceStatus, error) {
 }
 
 func (a AppMarketplaceStatus) Ptr() *AppMarketplaceStatus {
+	return &a
+}
+
+var (
+	appMigratedFromWebsiteFieldLoadMs       = big.NewInt(1 << 0)
+	appMigratedFromWebsiteFieldSourceLoadMs = big.NewInt(1 << 1)
+	appMigratedFromWebsiteFieldSourceURL    = big.NewInt(1 << 2)
+	appMigratedFromWebsiteFieldStatus       = big.NewInt(1 << 3)
+)
+
+// appMigratedFromWebsiteNullableFields maps the wire names of AppMigratedFromWebsite's nullable fields (required or optional) to their field bits.
+var appMigratedFromWebsiteNullableFields = map[string]*big.Int{
+	"load_ms":        appMigratedFromWebsiteFieldLoadMs,
+	"source_load_ms": appMigratedFromWebsiteFieldSourceLoadMs,
+}
+
+type AppMigratedFromWebsite struct {
+	// Milliseconds this website's draft took to send its home page from Whop's servers, timed alongside `source_load_ms`. `null` while `building` or when it could not be timed.
+	LoadMs *int `json:"load_ms,omitempty" url:"load_ms,omitempty"`
+	// Milliseconds the owner's own website took to send its home page from Whop's servers, the middle of three timings. `null` while `building` or when it could not be timed.
+	SourceLoadMs *int `json:"source_load_ms,omitempty" url:"source_load_ms,omitempty"`
+	// The address of the owner's own website that Whop rebuilt this website from, such as `https://shop.example.com`.
+	SourceURL string `json:"source_url" url:"source_url"`
+	// `building` while Whop is still rebuilding the site, `ready` once the rebuilt site is drafted and waiting for the owner to publish it.
+	Status AppMigratedFromWebsiteStatus `json:"status" url:"status"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (a *AppMigratedFromWebsite) GetLoadMs() *int {
+	if a == nil {
+		return nil
+	}
+	return a.LoadMs
+}
+
+func (a *AppMigratedFromWebsite) GetSourceLoadMs() *int {
+	if a == nil {
+		return nil
+	}
+	return a.SourceLoadMs
+}
+
+func (a *AppMigratedFromWebsite) GetSourceURL() string {
+	if a == nil {
+		return ""
+	}
+	return a.SourceURL
+}
+
+func (a *AppMigratedFromWebsite) GetStatus() AppMigratedFromWebsiteStatus {
+	if a == nil {
+		return ""
+	}
+	return a.Status
+}
+
+func (a *AppMigratedFromWebsite) GetExtraProperties() map[string]interface{} {
+	if a == nil {
+		return nil
+	}
+	return a.extraProperties
+}
+
+func (a *AppMigratedFromWebsite) require(field *big.Int) {
+	next := new(big.Int)
+	if a.explicitFields != nil {
+		next.Set(a.explicitFields)
+	}
+	next.Or(next, field)
+	a.explicitFields = next
+}
+
+// SetLoadMs sets the LoadMs field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AppMigratedFromWebsite) SetLoadMs(loadMs *int) {
+	a.LoadMs = loadMs
+	a.require(appMigratedFromWebsiteFieldLoadMs)
+}
+
+// SetSourceLoadMs sets the SourceLoadMs field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AppMigratedFromWebsite) SetSourceLoadMs(sourceLoadMs *int) {
+	a.SourceLoadMs = sourceLoadMs
+	a.require(appMigratedFromWebsiteFieldSourceLoadMs)
+}
+
+// SetSourceURL sets the SourceURL field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AppMigratedFromWebsite) SetSourceURL(sourceURL string) {
+	a.SourceURL = sourceURL
+	a.require(appMigratedFromWebsiteFieldSourceURL)
+}
+
+// SetStatus sets the Status field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AppMigratedFromWebsite) SetStatus(status AppMigratedFromWebsiteStatus) {
+	a.Status = status
+	a.require(appMigratedFromWebsiteFieldStatus)
+}
+
+func (a *AppMigratedFromWebsite) UnmarshalJSON(data []byte) error {
+	type unmarshaler AppMigratedFromWebsite
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*a = AppMigratedFromWebsite(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *a)
+	if err != nil {
+		return err
+	}
+	a.extraProperties = extraProperties
+	presentFields, err := internal.ExplicitFieldsFromJSON(data, appMigratedFromWebsiteNullableFields)
+	if err != nil {
+		return err
+	}
+	if presentFields != nil {
+		a.require(presentFields)
+	}
+	a.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (a *AppMigratedFromWebsite) MarshalJSON() ([]byte, error) {
+	type embed AppMigratedFromWebsite
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*a),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, a.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (a *AppMigratedFromWebsite) String() string {
+	if a == nil {
+		return "<nil>"
+	}
+	if len(a.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(a.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(a); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", a)
+}
+
+// `building` while Whop is still rebuilding the site, `ready` once the rebuilt site is drafted and waiting for the owner to publish it.
+type AppMigratedFromWebsiteStatus string
+
+const (
+	AppMigratedFromWebsiteStatusBuilding AppMigratedFromWebsiteStatus = "building"
+	AppMigratedFromWebsiteStatusReady    AppMigratedFromWebsiteStatus = "ready"
+)
+
+func NewAppMigratedFromWebsiteStatusFromString(s string) (AppMigratedFromWebsiteStatus, error) {
+	switch s {
+	case "building":
+		return AppMigratedFromWebsiteStatusBuilding, nil
+	case "ready":
+		return AppMigratedFromWebsiteStatusReady, nil
+	}
+	var t AppMigratedFromWebsiteStatus
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (a AppMigratedFromWebsiteStatus) Ptr() *AppMigratedFromWebsiteStatus {
 	return &a
 }
 

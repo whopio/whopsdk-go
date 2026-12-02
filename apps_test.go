@@ -1831,6 +1831,14 @@ func TestSettersApp(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetMigratedFromWebsite", func(t *testing.T) {
+		obj := &App{}
+		var fernTestValueMigratedFromWebsite *AppMigratedFromWebsite
+		obj.SetMigratedFromWebsite(fernTestValueMigratedFromWebsite)
+		assert.Equal(t, fernTestValueMigratedFromWebsite, obj.MigratedFromWebsite)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 	t.Run("SetName", func(t *testing.T) {
 		obj := &App{}
 		var fernTestValueName string
@@ -2844,6 +2852,39 @@ func TestGettersApp(t *testing.T) {
 			}
 		}()
 		_ = obj.GetMarketplaceStatus() // Should return zero value
+	})
+
+	t.Run("GetMigratedFromWebsite", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &App{}
+		var expected *AppMigratedFromWebsite
+		obj.MigratedFromWebsite = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetMigratedFromWebsite(), "getter should return the property value")
+	})
+
+	t.Run("GetMigratedFromWebsite_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &App{}
+		obj.MigratedFromWebsite = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetMigratedFromWebsite(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetMigratedFromWebsite_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *App
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetMigratedFromWebsite() // Should return zero value
 	})
 
 	t.Run("GetName", func(t *testing.T) {
@@ -4337,6 +4378,37 @@ func TestSettersMarkExplicitApp(t *testing.T) {
 
 		// Act
 		obj.SetMarketplaceStatus(fernTestValueMarketplaceStatus)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetMigratedFromWebsite_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &App{}
+		var fernTestValueMigratedFromWebsite *AppMigratedFromWebsite
+
+		// Act
+		obj.SetMigratedFromWebsite(fernTestValueMigratedFromWebsite)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -6960,6 +7032,14 @@ func TestSettersAppListItem(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetMigratedFromWebsite", func(t *testing.T) {
+		obj := &AppListItem{}
+		var fernTestValueMigratedFromWebsite *AppMigratedFromWebsite
+		obj.SetMigratedFromWebsite(fernTestValueMigratedFromWebsite)
+		assert.Equal(t, fernTestValueMigratedFromWebsite, obj.MigratedFromWebsite)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 	t.Run("SetName", func(t *testing.T) {
 		obj := &AppListItem{}
 		var fernTestValueName string
@@ -7623,6 +7703,39 @@ func TestGettersAppListItem(t *testing.T) {
 			}
 		}()
 		_ = obj.GetIsWhopApp() // Should return zero value
+	})
+
+	t.Run("GetMigratedFromWebsite", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AppListItem{}
+		var expected *AppMigratedFromWebsite
+		obj.MigratedFromWebsite = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetMigratedFromWebsite(), "getter should return the property value")
+	})
+
+	t.Run("GetMigratedFromWebsite_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AppListItem{}
+		obj.MigratedFromWebsite = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetMigratedFromWebsite(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetMigratedFromWebsite_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AppListItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetMigratedFromWebsite() // Should return zero value
 	})
 
 	t.Run("GetName", func(t *testing.T) {
@@ -8505,6 +8618,37 @@ func TestSettersMarkExplicitAppListItem(t *testing.T) {
 		// It verifies that setting a field via setter allows successful JSON round-trip
 	})
 
+	t.Run("SetMigratedFromWebsite_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AppListItem{}
+		var fernTestValueMigratedFromWebsite *AppMigratedFromWebsite
+
+		// Act
+		obj.SetMigratedFromWebsite(fernTestValueMigratedFromWebsite)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
 	t.Run("SetName_MarksExplicit", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
@@ -8761,6 +8905,283 @@ func TestSettersMarkExplicitAppListItem(t *testing.T) {
 
 		// Act
 		obj.SetVerified(fernTestValueVerified)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+}
+
+func TestSettersAppMigratedFromWebsite(t *testing.T) {
+	t.Run("SetLoadMs", func(t *testing.T) {
+		obj := &AppMigratedFromWebsite{}
+		var fernTestValueLoadMs *int
+		obj.SetLoadMs(fernTestValueLoadMs)
+		assert.Equal(t, fernTestValueLoadMs, obj.LoadMs)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetSourceLoadMs", func(t *testing.T) {
+		obj := &AppMigratedFromWebsite{}
+		var fernTestValueSourceLoadMs *int
+		obj.SetSourceLoadMs(fernTestValueSourceLoadMs)
+		assert.Equal(t, fernTestValueSourceLoadMs, obj.SourceLoadMs)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetSourceURL", func(t *testing.T) {
+		obj := &AppMigratedFromWebsite{}
+		var fernTestValueSourceURL string
+		obj.SetSourceURL(fernTestValueSourceURL)
+		assert.Equal(t, fernTestValueSourceURL, obj.SourceURL)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetStatus", func(t *testing.T) {
+		obj := &AppMigratedFromWebsite{}
+		var fernTestValueStatus AppMigratedFromWebsiteStatus
+		obj.SetStatus(fernTestValueStatus)
+		assert.Equal(t, fernTestValueStatus, obj.Status)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+}
+
+func TestGettersAppMigratedFromWebsite(t *testing.T) {
+	t.Run("GetLoadMs", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AppMigratedFromWebsite{}
+		var expected *int
+		obj.LoadMs = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetLoadMs(), "getter should return the property value")
+	})
+
+	t.Run("GetLoadMs_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AppMigratedFromWebsite{}
+		obj.LoadMs = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetLoadMs(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetLoadMs_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AppMigratedFromWebsite
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetLoadMs() // Should return zero value
+	})
+
+	t.Run("GetSourceLoadMs", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AppMigratedFromWebsite{}
+		var expected *int
+		obj.SourceLoadMs = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetSourceLoadMs(), "getter should return the property value")
+	})
+
+	t.Run("GetSourceLoadMs_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AppMigratedFromWebsite{}
+		obj.SourceLoadMs = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetSourceLoadMs(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetSourceLoadMs_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AppMigratedFromWebsite
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetSourceLoadMs() // Should return zero value
+	})
+
+	t.Run("GetSourceURL", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AppMigratedFromWebsite{}
+		var expected string
+		obj.SourceURL = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetSourceURL(), "getter should return the property value")
+	})
+
+	t.Run("GetSourceURL_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AppMigratedFromWebsite
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetSourceURL() // Should return zero value
+	})
+
+	t.Run("GetStatus", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AppMigratedFromWebsite{}
+		var expected AppMigratedFromWebsiteStatus
+		obj.Status = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetStatus(), "getter should return the property value")
+	})
+
+	t.Run("GetStatus_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AppMigratedFromWebsite
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetStatus() // Should return zero value
+	})
+
+}
+
+func TestSettersMarkExplicitAppMigratedFromWebsite(t *testing.T) {
+	t.Run("SetLoadMs_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AppMigratedFromWebsite{}
+		var fernTestValueLoadMs *int
+
+		// Act
+		obj.SetLoadMs(fernTestValueLoadMs)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetSourceLoadMs_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AppMigratedFromWebsite{}
+		var fernTestValueSourceLoadMs *int
+
+		// Act
+		obj.SetSourceLoadMs(fernTestValueSourceLoadMs)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetSourceURL_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AppMigratedFromWebsite{}
+		var fernTestValueSourceURL string
+
+		// Act
+		obj.SetSourceURL(fernTestValueSourceURL)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetStatus_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AppMigratedFromWebsite{}
+		var fernTestValueStatus AppMigratedFromWebsiteStatus
+
+		// Act
+		obj.SetStatus(fernTestValueStatus)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -13459,6 +13880,39 @@ func TestJSONMarshalingAppListItem(t *testing.T) {
 	})
 }
 
+func TestJSONMarshalingAppMigratedFromWebsite(t *testing.T) {
+	t.Run("MarshalUnmarshal", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AppMigratedFromWebsite{}
+
+		// Act - Marshal to JSON
+		data, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed")
+		assert.NotNil(t, data, "marshaled data should not be nil")
+		assert.NotEmpty(t, data, "marshaled data should not be empty")
+
+		// Unmarshal back and verify round-trip
+		var unmarshaled AppMigratedFromWebsite
+		err = json.Unmarshal(data, &unmarshaled)
+		assert.NoError(t, err, "round-trip unmarshal should succeed")
+	})
+
+	t.Run("UnmarshalInvalidJSON", func(t *testing.T) {
+		t.Parallel()
+		var obj AppMigratedFromWebsite
+		err := json.Unmarshal([]byte(`{invalid json}`), &obj)
+		assert.Error(t, err, "unmarshaling invalid JSON should return an error")
+	})
+
+	t.Run("UnmarshalEmptyObject", func(t *testing.T) {
+		t.Parallel()
+		var obj AppMigratedFromWebsite
+		err := json.Unmarshal([]byte(`{}`), &obj)
+		assert.NoError(t, err, "unmarshaling empty object should succeed")
+	})
+}
+
 func TestJSONMarshalingAppProductionBuild(t *testing.T) {
 	t.Run("MarshalUnmarshal", func(t *testing.T) {
 		t.Parallel()
@@ -13871,6 +14325,7 @@ func TestRequiredNullableRoundTripApp(t *testing.T) {
 		"hosted_url",
 		"imported_from_url",
 		"marketplace_status",
+		"migrated_from_website",
 		"openapi_path",
 		"origin",
 		"per_install_schedule",
@@ -13896,7 +14351,7 @@ func TestRequiredNullableRoundTripApp(t *testing.T) {
 	t.Run("NullPreserved", func(t *testing.T) {
 		t.Parallel()
 		var obj App
-		require.NoError(t, json.Unmarshal([]byte(`{"api_key":null,"app_store_description":null,"banner_image":null,"base_url":null,"category":null,"dashboard_path":null,"default_api_key":null,"deployment":null,"description":null,"discover_path":null,"experience_path":null,"hosted_url":null,"imported_from_url":null,"marketplace_status":null,"openapi_path":null,"origin":null,"per_install_schedule":null,"preview_token":null,"product_category":null,"product_id":null,"production_android_build":null,"production_ios_build":null,"production_web_build":null,"route":null,"schedule":null,"secrets":null,"skills_path":null}`), &obj))
+		require.NoError(t, json.Unmarshal([]byte(`{"api_key":null,"app_store_description":null,"banner_image":null,"base_url":null,"category":null,"dashboard_path":null,"default_api_key":null,"deployment":null,"description":null,"discover_path":null,"experience_path":null,"hosted_url":null,"imported_from_url":null,"marketplace_status":null,"migrated_from_website":null,"openapi_path":null,"origin":null,"per_install_schedule":null,"preview_token":null,"product_category":null,"product_id":null,"production_android_build":null,"production_ios_build":null,"production_web_build":null,"route":null,"schedule":null,"secrets":null,"skills_path":null}`), &obj))
 		result := marshalToMap(t, &obj)
 		for _, key := range requiredNullableKeys {
 			value, ok := result[key]
@@ -14072,6 +14527,7 @@ func TestRequiredNullableRoundTripAppListItem(t *testing.T) {
 		"discover_path",
 		"experience_path",
 		"hosted_url",
+		"migrated_from_website",
 		"openapi_path",
 		"origin",
 		"product_category",
@@ -14089,7 +14545,7 @@ func TestRequiredNullableRoundTripAppListItem(t *testing.T) {
 	t.Run("NullPreserved", func(t *testing.T) {
 		t.Parallel()
 		var obj AppListItem
-		require.NoError(t, json.Unmarshal([]byte(`{"banner_image":null,"base_url":null,"category":null,"dashboard_path":null,"description":null,"discover_path":null,"experience_path":null,"hosted_url":null,"openapi_path":null,"origin":null,"product_category":null,"route":null,"skills_path":null}`), &obj))
+		require.NoError(t, json.Unmarshal([]byte(`{"banner_image":null,"base_url":null,"category":null,"dashboard_path":null,"description":null,"discover_path":null,"experience_path":null,"hosted_url":null,"migrated_from_website":null,"openapi_path":null,"origin":null,"product_category":null,"route":null,"skills_path":null}`), &obj))
 		result := marshalToMap(t, &obj)
 		for _, key := range requiredNullableKeys {
 			value, ok := result[key]
@@ -14111,6 +14567,50 @@ func TestRequiredNullableRoundTripAppListItem(t *testing.T) {
 	t.Run("FreshValueOmits", func(t *testing.T) {
 		t.Parallel()
 		result := marshalToMap(t, &AppListItem{})
+		for _, key := range requiredNullableKeys {
+			assert.NotContains(t, result, key, "required nullable field %q should be omitted from a freshly constructed value", key)
+		}
+	})
+}
+
+func TestRequiredNullableRoundTripAppMigratedFromWebsite(t *testing.T) {
+	requiredNullableKeys := []string{
+		"load_ms",
+		"source_load_ms",
+	}
+	marshalToMap := func(t *testing.T, obj *AppMigratedFromWebsite) map[string]json.RawMessage {
+		data, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed")
+		var result map[string]json.RawMessage
+		require.NoError(t, json.Unmarshal(data, &result), "marshaled data should be a JSON object")
+		return result
+	}
+
+	t.Run("NullPreserved", func(t *testing.T) {
+		t.Parallel()
+		var obj AppMigratedFromWebsite
+		require.NoError(t, json.Unmarshal([]byte(`{"load_ms":null,"source_load_ms":null}`), &obj))
+		result := marshalToMap(t, &obj)
+		for _, key := range requiredNullableKeys {
+			value, ok := result[key]
+			require.True(t, ok, "required nullable field %q received as null should be present in the output", key)
+			assert.Equal(t, "null", string(value), "required nullable field %q received as null should be null in the output", key)
+		}
+	})
+
+	t.Run("AbsentStaysAbsent", func(t *testing.T) {
+		t.Parallel()
+		var obj AppMigratedFromWebsite
+		require.NoError(t, json.Unmarshal([]byte(`{}`), &obj))
+		result := marshalToMap(t, &obj)
+		for _, key := range requiredNullableKeys {
+			assert.NotContains(t, result, key, "required nullable field %q absent from the input should be absent from the output", key)
+		}
+	})
+
+	t.Run("FreshValueOmits", func(t *testing.T) {
+		t.Parallel()
+		result := marshalToMap(t, &AppMigratedFromWebsite{})
 		for _, key := range requiredNullableKeys {
 			assert.NotContains(t, result, key, "required nullable field %q should be omitted from a freshly constructed value", key)
 		}
@@ -14464,6 +14964,22 @@ func TestStringAppListItem(t *testing.T) {
 	t.Run("StringMethod_NilReceiver", func(t *testing.T) {
 		t.Parallel()
 		var obj *AppListItem
+		result := obj.String()
+		assert.Equal(t, "<nil>", result, "String() should return <nil> for nil receiver")
+	})
+}
+
+func TestStringAppMigratedFromWebsite(t *testing.T) {
+	t.Run("StringMethod", func(t *testing.T) {
+		t.Parallel()
+		obj := &AppMigratedFromWebsite{}
+		result := obj.String()
+		assert.NotEmpty(t, result, "String() should return a non-empty representation")
+	})
+
+	t.Run("StringMethod_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AppMigratedFromWebsite
 		result := obj.String()
 		assert.Equal(t, "<nil>", result, "String() should return <nil> for nil receiver")
 	})
@@ -15257,6 +15773,35 @@ func TestEnumAppMarketplaceStatus(t *testing.T) {
 
 	t.Run("Ptr", func(t *testing.T) {
 		val, err := NewAppMarketplaceStatusFromString("not_available")
+		assert.NoError(t, err)
+		ptr := val.Ptr()
+		assert.NotNil(t, ptr)
+		assert.Equal(t, val, *ptr)
+	})
+}
+
+func TestEnumAppMigratedFromWebsiteStatus(t *testing.T) {
+	t.Run("NewFromString_building", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAppMigratedFromWebsiteStatusFromString("building")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AppMigratedFromWebsiteStatus("building"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_ready", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAppMigratedFromWebsiteStatusFromString("ready")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AppMigratedFromWebsiteStatus("ready"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_Invalid", func(t *testing.T) {
+		_, err := NewAppMigratedFromWebsiteStatusFromString("invalid_value_that_does_not_exist")
+		assert.Error(t, err)
+	})
+
+	t.Run("Ptr", func(t *testing.T) {
+		val, err := NewAppMigratedFromWebsiteStatusFromString("building")
 		assert.NoError(t, err)
 		ptr := val.Ptr()
 		assert.NotNil(t, ptr)
@@ -16074,6 +16619,29 @@ func TestExtraPropertiesAppListItem(t *testing.T) {
 	t.Run("GetExtraProperties_NilReceiver", func(t *testing.T) {
 		t.Parallel()
 		var obj *AppListItem
+		extraProps := obj.GetExtraProperties()
+		assert.Nil(t, extraProps, "nil receiver should return nil without panicking")
+	})
+}
+
+func TestExtraPropertiesAppMigratedFromWebsite(t *testing.T) {
+	t.Run("GetExtraProperties", func(t *testing.T) {
+		t.Parallel()
+		obj := &AppMigratedFromWebsite{}
+		// Should not panic when calling GetExtraProperties()
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("GetExtraProperties() panicked: %v", r)
+			}
+		}()
+		extraProps := obj.GetExtraProperties()
+		// Result can be nil or an empty/non-empty map
+		_ = extraProps
+	})
+
+	t.Run("GetExtraProperties_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AppMigratedFromWebsite
 		extraProps := obj.GetExtraProperties()
 		assert.Nil(t, extraProps, "nil receiver should return nil without panicking")
 	})
