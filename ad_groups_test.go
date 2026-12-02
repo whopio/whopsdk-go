@@ -21687,18 +21687,46 @@ func TestEnumAdGroupKeywordMatchType(t *testing.T) {
 }
 
 func TestEnumAdGroupMedium(t *testing.T) {
-	t.Run("NewFromString_blimp", func(t *testing.T) {
-		t.Parallel()
-		val, err := NewAdGroupMediumFromString("blimp")
-		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, AdGroupMedium("blimp"), val, "enum value should match expected wire value")
-	})
-
 	t.Run("NewFromString_billboard", func(t *testing.T) {
 		t.Parallel()
 		val, err := NewAdGroupMediumFromString("billboard")
 		assert.NoError(t, err, "valid enum value should not return error")
 		assert.Equal(t, AdGroupMedium("billboard"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_screen", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAdGroupMediumFromString("screen")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AdGroupMedium("screen"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_poster", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAdGroupMediumFromString("poster")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AdGroupMedium("poster"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_bus", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAdGroupMediumFromString("bus")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AdGroupMedium("bus"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_truck", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAdGroupMediumFromString("truck")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AdGroupMedium("truck"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_blimp", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAdGroupMediumFromString("blimp")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AdGroupMedium("blimp"), val, "enum value should match expected wire value")
 	})
 
 	t.Run("NewFromString_Invalid", func(t *testing.T) {
@@ -21707,7 +21735,7 @@ func TestEnumAdGroupMedium(t *testing.T) {
 	})
 
 	t.Run("Ptr", func(t *testing.T) {
-		val, err := NewAdGroupMediumFromString("blimp")
+		val, err := NewAdGroupMediumFromString("billboard")
 		assert.NoError(t, err)
 		ptr := val.Ptr()
 		assert.NotNil(t, ptr)
@@ -22108,18 +22136,39 @@ func TestEnumCreateAdGroupsRequestKeywordsItemMatchType(t *testing.T) {
 }
 
 func TestEnumCreateAdGroupsRequestMedium(t *testing.T) {
-	t.Run("NewFromString_blimp", func(t *testing.T) {
-		t.Parallel()
-		val, err := NewCreateAdGroupsRequestMediumFromString("blimp")
-		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, CreateAdGroupsRequestMedium("blimp"), val, "enum value should match expected wire value")
-	})
-
 	t.Run("NewFromString_billboard", func(t *testing.T) {
 		t.Parallel()
 		val, err := NewCreateAdGroupsRequestMediumFromString("billboard")
 		assert.NoError(t, err, "valid enum value should not return error")
 		assert.Equal(t, CreateAdGroupsRequestMedium("billboard"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_screen", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewCreateAdGroupsRequestMediumFromString("screen")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, CreateAdGroupsRequestMedium("screen"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_poster", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewCreateAdGroupsRequestMediumFromString("poster")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, CreateAdGroupsRequestMedium("poster"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_bus", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewCreateAdGroupsRequestMediumFromString("bus")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, CreateAdGroupsRequestMedium("bus"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_truck", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewCreateAdGroupsRequestMediumFromString("truck")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, CreateAdGroupsRequestMedium("truck"), val, "enum value should match expected wire value")
 	})
 
 	t.Run("NewFromString_Invalid", func(t *testing.T) {
@@ -22128,7 +22177,7 @@ func TestEnumCreateAdGroupsRequestMedium(t *testing.T) {
 	})
 
 	t.Run("Ptr", func(t *testing.T) {
-		val, err := NewCreateAdGroupsRequestMediumFromString("blimp")
+		val, err := NewCreateAdGroupsRequestMediumFromString("billboard")
 		assert.NoError(t, err)
 		ptr := val.Ptr()
 		assert.NotNil(t, ptr)
@@ -22566,18 +22615,46 @@ func TestEnumPostAdGroupUpdatedPayloadDataDeliveryStatus(t *testing.T) {
 }
 
 func TestEnumPostAdGroupUpdatedPayloadDataMedium(t *testing.T) {
-	t.Run("NewFromString_blimp", func(t *testing.T) {
-		t.Parallel()
-		val, err := NewPostAdGroupUpdatedPayloadDataMediumFromString("blimp")
-		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, PostAdGroupUpdatedPayloadDataMedium("blimp"), val, "enum value should match expected wire value")
-	})
-
 	t.Run("NewFromString_billboard", func(t *testing.T) {
 		t.Parallel()
 		val, err := NewPostAdGroupUpdatedPayloadDataMediumFromString("billboard")
 		assert.NoError(t, err, "valid enum value should not return error")
 		assert.Equal(t, PostAdGroupUpdatedPayloadDataMedium("billboard"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_screen", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewPostAdGroupUpdatedPayloadDataMediumFromString("screen")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, PostAdGroupUpdatedPayloadDataMedium("screen"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_poster", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewPostAdGroupUpdatedPayloadDataMediumFromString("poster")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, PostAdGroupUpdatedPayloadDataMedium("poster"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_bus", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewPostAdGroupUpdatedPayloadDataMediumFromString("bus")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, PostAdGroupUpdatedPayloadDataMedium("bus"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_truck", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewPostAdGroupUpdatedPayloadDataMediumFromString("truck")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, PostAdGroupUpdatedPayloadDataMedium("truck"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_blimp", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewPostAdGroupUpdatedPayloadDataMediumFromString("blimp")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, PostAdGroupUpdatedPayloadDataMedium("blimp"), val, "enum value should match expected wire value")
 	})
 
 	t.Run("NewFromString_Invalid", func(t *testing.T) {
@@ -22586,7 +22663,7 @@ func TestEnumPostAdGroupUpdatedPayloadDataMedium(t *testing.T) {
 	})
 
 	t.Run("Ptr", func(t *testing.T) {
-		val, err := NewPostAdGroupUpdatedPayloadDataMediumFromString("blimp")
+		val, err := NewPostAdGroupUpdatedPayloadDataMediumFromString("billboard")
 		assert.NoError(t, err)
 		ptr := val.Ptr()
 		assert.NotNil(t, ptr)
@@ -22790,18 +22867,39 @@ func TestEnumUpdateAdGroupsRequestKeywordsItemMatchType(t *testing.T) {
 }
 
 func TestEnumUpdateAdGroupsRequestMedium(t *testing.T) {
-	t.Run("NewFromString_blimp", func(t *testing.T) {
-		t.Parallel()
-		val, err := NewUpdateAdGroupsRequestMediumFromString("blimp")
-		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, UpdateAdGroupsRequestMedium("blimp"), val, "enum value should match expected wire value")
-	})
-
 	t.Run("NewFromString_billboard", func(t *testing.T) {
 		t.Parallel()
 		val, err := NewUpdateAdGroupsRequestMediumFromString("billboard")
 		assert.NoError(t, err, "valid enum value should not return error")
 		assert.Equal(t, UpdateAdGroupsRequestMedium("billboard"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_screen", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewUpdateAdGroupsRequestMediumFromString("screen")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, UpdateAdGroupsRequestMedium("screen"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_poster", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewUpdateAdGroupsRequestMediumFromString("poster")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, UpdateAdGroupsRequestMedium("poster"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_bus", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewUpdateAdGroupsRequestMediumFromString("bus")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, UpdateAdGroupsRequestMedium("bus"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_truck", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewUpdateAdGroupsRequestMediumFromString("truck")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, UpdateAdGroupsRequestMedium("truck"), val, "enum value should match expected wire value")
 	})
 
 	t.Run("NewFromString_Invalid", func(t *testing.T) {
@@ -22810,7 +22908,7 @@ func TestEnumUpdateAdGroupsRequestMedium(t *testing.T) {
 	})
 
 	t.Run("Ptr", func(t *testing.T) {
-		val, err := NewUpdateAdGroupsRequestMediumFromString("blimp")
+		val, err := NewUpdateAdGroupsRequestMediumFromString("billboard")
 		assert.NoError(t, err)
 		ptr := val.Ptr()
 		assert.NotNil(t, ptr)

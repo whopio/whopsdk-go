@@ -4617,16 +4617,28 @@ func (a *AdGroupLearningProgress) String() string {
 type AdGroupMedium string
 
 const (
-	AdGroupMediumBlimp     AdGroupMedium = "blimp"
 	AdGroupMediumBillboard AdGroupMedium = "billboard"
+	AdGroupMediumScreen    AdGroupMedium = "screen"
+	AdGroupMediumPoster    AdGroupMedium = "poster"
+	AdGroupMediumBus       AdGroupMedium = "bus"
+	AdGroupMediumTruck     AdGroupMedium = "truck"
+	AdGroupMediumBlimp     AdGroupMedium = "blimp"
 )
 
 func NewAdGroupMediumFromString(s string) (AdGroupMedium, error) {
 	switch s {
-	case "blimp":
-		return AdGroupMediumBlimp, nil
 	case "billboard":
 		return AdGroupMediumBillboard, nil
+	case "screen":
+		return AdGroupMediumScreen, nil
+	case "poster":
+		return AdGroupMediumPoster, nil
+	case "bus":
+		return AdGroupMediumBus, nil
+	case "truck":
+		return AdGroupMediumTruck, nil
+	case "blimp":
+		return AdGroupMediumBlimp, nil
 	}
 	var t AdGroupMedium
 	return "", fmt.Errorf("%s is not a valid %T", s, t)
@@ -6296,16 +6308,25 @@ func (c CreateAdGroupsRequestKeywordsItemMatchType) Ptr() *CreateAdGroupsRequest
 type CreateAdGroupsRequestMedium string
 
 const (
-	CreateAdGroupsRequestMediumBlimp     CreateAdGroupsRequestMedium = "blimp"
 	CreateAdGroupsRequestMediumBillboard CreateAdGroupsRequestMedium = "billboard"
+	CreateAdGroupsRequestMediumScreen    CreateAdGroupsRequestMedium = "screen"
+	CreateAdGroupsRequestMediumPoster    CreateAdGroupsRequestMedium = "poster"
+	CreateAdGroupsRequestMediumBus       CreateAdGroupsRequestMedium = "bus"
+	CreateAdGroupsRequestMediumTruck     CreateAdGroupsRequestMedium = "truck"
 )
 
 func NewCreateAdGroupsRequestMediumFromString(s string) (CreateAdGroupsRequestMedium, error) {
 	switch s {
-	case "blimp":
-		return CreateAdGroupsRequestMediumBlimp, nil
 	case "billboard":
 		return CreateAdGroupsRequestMediumBillboard, nil
+	case "screen":
+		return CreateAdGroupsRequestMediumScreen, nil
+	case "poster":
+		return CreateAdGroupsRequestMediumPoster, nil
+	case "bus":
+		return CreateAdGroupsRequestMediumBus, nil
+	case "truck":
+		return CreateAdGroupsRequestMediumTruck, nil
 	}
 	var t CreateAdGroupsRequestMedium
 	return "", fmt.Errorf("%s is not a valid %T", s, t)
@@ -7790,16 +7811,28 @@ func (p PostAdGroupUpdatedPayloadDataDeliveryStatus) Ptr() *PostAdGroupUpdatedPa
 type PostAdGroupUpdatedPayloadDataMedium string
 
 const (
-	PostAdGroupUpdatedPayloadDataMediumBlimp     PostAdGroupUpdatedPayloadDataMedium = "blimp"
 	PostAdGroupUpdatedPayloadDataMediumBillboard PostAdGroupUpdatedPayloadDataMedium = "billboard"
+	PostAdGroupUpdatedPayloadDataMediumScreen    PostAdGroupUpdatedPayloadDataMedium = "screen"
+	PostAdGroupUpdatedPayloadDataMediumPoster    PostAdGroupUpdatedPayloadDataMedium = "poster"
+	PostAdGroupUpdatedPayloadDataMediumBus       PostAdGroupUpdatedPayloadDataMedium = "bus"
+	PostAdGroupUpdatedPayloadDataMediumTruck     PostAdGroupUpdatedPayloadDataMedium = "truck"
+	PostAdGroupUpdatedPayloadDataMediumBlimp     PostAdGroupUpdatedPayloadDataMedium = "blimp"
 )
 
 func NewPostAdGroupUpdatedPayloadDataMediumFromString(s string) (PostAdGroupUpdatedPayloadDataMedium, error) {
 	switch s {
-	case "blimp":
-		return PostAdGroupUpdatedPayloadDataMediumBlimp, nil
 	case "billboard":
 		return PostAdGroupUpdatedPayloadDataMediumBillboard, nil
+	case "screen":
+		return PostAdGroupUpdatedPayloadDataMediumScreen, nil
+	case "poster":
+		return PostAdGroupUpdatedPayloadDataMediumPoster, nil
+	case "bus":
+		return PostAdGroupUpdatedPayloadDataMediumBus, nil
+	case "truck":
+		return PostAdGroupUpdatedPayloadDataMediumTruck, nil
+	case "blimp":
+		return PostAdGroupUpdatedPayloadDataMediumBlimp, nil
 	}
 	var t PostAdGroupUpdatedPayloadDataMedium
 	return "", fmt.Errorf("%s is not a valid %T", s, t)
@@ -8998,16 +9031,25 @@ func (u UpdateAdGroupsRequestKeywordsItemMatchType) Ptr() *UpdateAdGroupsRequest
 type UpdateAdGroupsRequestMedium string
 
 const (
-	UpdateAdGroupsRequestMediumBlimp     UpdateAdGroupsRequestMedium = "blimp"
 	UpdateAdGroupsRequestMediumBillboard UpdateAdGroupsRequestMedium = "billboard"
+	UpdateAdGroupsRequestMediumScreen    UpdateAdGroupsRequestMedium = "screen"
+	UpdateAdGroupsRequestMediumPoster    UpdateAdGroupsRequestMedium = "poster"
+	UpdateAdGroupsRequestMediumBus       UpdateAdGroupsRequestMedium = "bus"
+	UpdateAdGroupsRequestMediumTruck     UpdateAdGroupsRequestMedium = "truck"
 )
 
 func NewUpdateAdGroupsRequestMediumFromString(s string) (UpdateAdGroupsRequestMedium, error) {
 	switch s {
-	case "blimp":
-		return UpdateAdGroupsRequestMediumBlimp, nil
 	case "billboard":
 		return UpdateAdGroupsRequestMediumBillboard, nil
+	case "screen":
+		return UpdateAdGroupsRequestMediumScreen, nil
+	case "poster":
+		return UpdateAdGroupsRequestMediumPoster, nil
+	case "bus":
+		return UpdateAdGroupsRequestMediumBus, nil
+	case "truck":
+		return UpdateAdGroupsRequestMediumTruck, nil
 	}
 	var t UpdateAdGroupsRequestMedium
 	return "", fmt.Errorf("%s is not a valid %T", s, t)
