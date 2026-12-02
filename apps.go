@@ -3386,7 +3386,7 @@ var appMigratedFromWebsiteNullableFields = map[string]*big.Int{
 type AppMigratedFromWebsite struct {
 	// Milliseconds this website's draft took to send its home page from Whop's servers, timed alongside `source_load_ms`. `null` while `building` or when it could not be timed.
 	LoadMs *int `json:"load_ms,omitempty" url:"load_ms,omitempty"`
-	// Milliseconds the owner's own website took to send its home page from Whop's servers, the middle of three timings. `null` while `building` or when it could not be timed.
+	// Milliseconds the owner's own website took to send its home page from Whop's servers, the middle of five timings taken after two warm-up loads. `null` while `building` or when it could not be timed.
 	SourceLoadMs *int `json:"source_load_ms,omitempty" url:"source_load_ms,omitempty"`
 	// The address of the owner's own website that Whop rebuilt this website from, such as `https://shop.example.com`.
 	SourceURL string `json:"source_url" url:"source_url"`
