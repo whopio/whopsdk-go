@@ -92,15 +92,16 @@ var (
 	createPaymentsRequestFieldIPAddress                    = big.NewInt(1 << 9)
 	createPaymentsRequestFieldLineItems                    = big.NewInt(1 << 10)
 	createPaymentsRequestFieldMemberID                     = big.NewInt(1 << 11)
-	createPaymentsRequestFieldMetadata                     = big.NewInt(1 << 12)
-	createPaymentsRequestFieldOffSession                   = big.NewInt(1 << 13)
-	createPaymentsRequestFieldPaymentMethod                = big.NewInt(1 << 14)
-	createPaymentsRequestFieldPaymentMethodID              = big.NewInt(1 << 15)
-	createPaymentsRequestFieldQuoteID                      = big.NewInt(1 << 16)
-	createPaymentsRequestFieldReturnURL                    = big.NewInt(1 << 17)
-	createPaymentsRequestFieldSetupFutureUsage             = big.NewInt(1 << 18)
-	createPaymentsRequestFieldShippingAddress              = big.NewInt(1 << 19)
-	createPaymentsRequestFieldStatementDescriptor          = big.NewInt(1 << 20)
+	createPaymentsRequestFieldMembershipID                 = big.NewInt(1 << 12)
+	createPaymentsRequestFieldMetadata                     = big.NewInt(1 << 13)
+	createPaymentsRequestFieldOffSession                   = big.NewInt(1 << 14)
+	createPaymentsRequestFieldPaymentMethod                = big.NewInt(1 << 15)
+	createPaymentsRequestFieldPaymentMethodID              = big.NewInt(1 << 16)
+	createPaymentsRequestFieldQuoteID                      = big.NewInt(1 << 17)
+	createPaymentsRequestFieldReturnURL                    = big.NewInt(1 << 18)
+	createPaymentsRequestFieldSetupFutureUsage             = big.NewInt(1 << 19)
+	createPaymentsRequestFieldShippingAddress              = big.NewInt(1 << 20)
+	createPaymentsRequestFieldStatementDescriptor          = big.NewInt(1 << 21)
 )
 
 type CreatePaymentsRequest struct {
@@ -138,6 +139,8 @@ type CreatePaymentsRequest struct {
 	LineItems []*CreatePaymentsRequestLineItemsItem `json:"line_items,omitempty" url:"-"`
 	// The member to charge, prefixed `mber_`. Required with `payment_method_id` unless `confirmation_token` is provided. With a `paypal` `payment_method` it names the buyer instead of `email`, and must belong to a user; omit both to take the buyer from the PayPal account that approves.
 	MemberID *string `json:"member_id,omitempty" url:"-"`
+	// The order to add this payment to as a one-time add-on, prefixed `mem_`. Only with `member_id` and `payment_method_id`. The membership must belong to the member and be `active`, `trialing` or `completed`. A membership that renews, expires or has no items is not supported yet. Every variant must be one-time, in stock, not free, without `expiration_days`, and priced in the membership's currency. The membership's first paid payment must be less than 24 hours old. Once the payment is paid, each item becomes a line on the membership. An item whose variant the membership already has adds to that line's quantity. The membership's status, renewal dates and payment method do not change. When `shipping_address` is left out, the payment ships to the address of the membership's last paid payment. Cannot be combined with `promo_code`, `promo_code_id`, `affiliate_code` or `quote_id`.
+	MembershipID *string `json:"membership_id,omitempty" url:"-"`
 	// Custom metadata to attach to the payment.
 	Metadata map[string]*string `json:"metadata,omitempty" url:"-"`
 	// Whether the buyer is absent from your checkout and can't authenticate. Pass true when you charge the card without the buyer, such as a renewal on your own schedule. Pass false when the buyer is present, such as a one-click upsell right after checkout: the charge is processed as a customer-initiated card-on-file payment, and if the issuer asks the buyer to authenticate, the payment's status is `requires_action` with a `next_action` to send them to, after which they return to `return_url`. From API version 2026-10-07-1 it defaults to false when `return_url` is provided and to true otherwise; before that version it defaults to true. A saved Apple Pay, Google Pay or PayPal payment method is always charged with `off_session` true. Ignored unless `member_id` and `payment_method_id` are provided.
@@ -252,6 +255,13 @@ func (c *CreatePaymentsRequest) SetLineItems(lineItems []*CreatePaymentsRequestL
 func (c *CreatePaymentsRequest) SetMemberID(memberID *string) {
 	c.MemberID = memberID
 	c.require(createPaymentsRequestFieldMemberID)
+}
+
+// SetMembershipID sets the MembershipID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreatePaymentsRequest) SetMembershipID(membershipID *string) {
+	c.MembershipID = membershipID
+	c.require(createPaymentsRequestFieldMembershipID)
 }
 
 // SetMetadata sets the Metadata field and marks it as non-optional;
@@ -5383,6 +5393,7 @@ const (
 	ListPaymentsRequestBillingReasonOneTime            ListPaymentsRequestBillingReason = "one_time"
 	ListPaymentsRequestBillingReasonManual             ListPaymentsRequestBillingReason = "manual"
 	ListPaymentsRequestBillingReasonSubscription       ListPaymentsRequestBillingReason = "subscription"
+	ListPaymentsRequestBillingReasonAddOn              ListPaymentsRequestBillingReason = "add_on"
 )
 
 func NewListPaymentsRequestBillingReasonFromString(s string) (ListPaymentsRequestBillingReason, error) {
@@ -5399,6 +5410,8 @@ func NewListPaymentsRequestBillingReasonFromString(s string) (ListPaymentsReques
 		return ListPaymentsRequestBillingReasonManual, nil
 	case "subscription":
 		return ListPaymentsRequestBillingReasonSubscription, nil
+	case "add_on":
+		return ListPaymentsRequestBillingReasonAddOn, nil
 	}
 	var t ListPaymentsRequestBillingReason
 	return "", fmt.Errorf("%s is not a valid %T", s, t)
@@ -5417,6 +5430,7 @@ const (
 	ListPaymentsRequestBillingReasonsItemOneTime            ListPaymentsRequestBillingReasonsItem = "one_time"
 	ListPaymentsRequestBillingReasonsItemManual             ListPaymentsRequestBillingReasonsItem = "manual"
 	ListPaymentsRequestBillingReasonsItemSubscription       ListPaymentsRequestBillingReasonsItem = "subscription"
+	ListPaymentsRequestBillingReasonsItemAddOn              ListPaymentsRequestBillingReasonsItem = "add_on"
 )
 
 func NewListPaymentsRequestBillingReasonsItemFromString(s string) (ListPaymentsRequestBillingReasonsItem, error) {
@@ -5433,6 +5447,8 @@ func NewListPaymentsRequestBillingReasonsItemFromString(s string) (ListPaymentsR
 		return ListPaymentsRequestBillingReasonsItemManual, nil
 	case "subscription":
 		return ListPaymentsRequestBillingReasonsItemSubscription, nil
+	case "add_on":
+		return ListPaymentsRequestBillingReasonsItemAddOn, nil
 	}
 	var t ListPaymentsRequestBillingReasonsItem
 	return "", fmt.Errorf("%s is not a valid %T", s, t)
@@ -8983,6 +8999,7 @@ const (
 	SummaryPaymentsRequestBillingReasonsItemOneTime            SummaryPaymentsRequestBillingReasonsItem = "one_time"
 	SummaryPaymentsRequestBillingReasonsItemManual             SummaryPaymentsRequestBillingReasonsItem = "manual"
 	SummaryPaymentsRequestBillingReasonsItemSubscription       SummaryPaymentsRequestBillingReasonsItem = "subscription"
+	SummaryPaymentsRequestBillingReasonsItemAddOn              SummaryPaymentsRequestBillingReasonsItem = "add_on"
 )
 
 func NewSummaryPaymentsRequestBillingReasonsItemFromString(s string) (SummaryPaymentsRequestBillingReasonsItem, error) {
@@ -8999,6 +9016,8 @@ func NewSummaryPaymentsRequestBillingReasonsItemFromString(s string) (SummaryPay
 		return SummaryPaymentsRequestBillingReasonsItemManual, nil
 	case "subscription":
 		return SummaryPaymentsRequestBillingReasonsItemSubscription, nil
+	case "add_on":
+		return SummaryPaymentsRequestBillingReasonsItemAddOn, nil
 	}
 	var t SummaryPaymentsRequestBillingReasonsItem
 	return "", fmt.Errorf("%s is not a valid %T", s, t)

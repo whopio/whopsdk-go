@@ -230,6 +230,14 @@ func TestSettersCreatePaymentsRequest(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetMembershipID", func(t *testing.T) {
+		obj := &CreatePaymentsRequest{}
+		var fernTestValueMembershipID *string
+		obj.SetMembershipID(fernTestValueMembershipID)
+		assert.Equal(t, fernTestValueMembershipID, obj.MembershipID)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 	t.Run("SetMetadata", func(t *testing.T) {
 		obj := &CreatePaymentsRequest{}
 		var fernTestValueMetadata map[string]*string
@@ -654,6 +662,37 @@ func TestSettersMarkExplicitCreatePaymentsRequest(t *testing.T) {
 
 		// Act
 		obj.SetMemberID(fernTestValueMemberID)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetMembershipID_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreatePaymentsRequest{}
+		var fernTestValueMembershipID *string
+
+		// Act
+		obj.SetMembershipID(fernTestValueMembershipID)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -22720,6 +22759,13 @@ func TestEnumListPaymentsRequestBillingReason(t *testing.T) {
 		assert.Equal(t, ListPaymentsRequestBillingReason("subscription"), val, "enum value should match expected wire value")
 	})
 
+	t.Run("NewFromString_add_on", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewListPaymentsRequestBillingReasonFromString("add_on")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ListPaymentsRequestBillingReason("add_on"), val, "enum value should match expected wire value")
+	})
+
 	t.Run("NewFromString_Invalid", func(t *testing.T) {
 		_, err := NewListPaymentsRequestBillingReasonFromString("invalid_value_that_does_not_exist")
 		assert.Error(t, err)
@@ -22775,6 +22821,13 @@ func TestEnumListPaymentsRequestBillingReasonsItem(t *testing.T) {
 		val, err := NewListPaymentsRequestBillingReasonsItemFromString("subscription")
 		assert.NoError(t, err, "valid enum value should not return error")
 		assert.Equal(t, ListPaymentsRequestBillingReasonsItem("subscription"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_add_on", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewListPaymentsRequestBillingReasonsItemFromString("add_on")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ListPaymentsRequestBillingReasonsItem("add_on"), val, "enum value should match expected wire value")
 	})
 
 	t.Run("NewFromString_Invalid", func(t *testing.T) {
@@ -26179,6 +26232,13 @@ func TestEnumSummaryPaymentsRequestBillingReasonsItem(t *testing.T) {
 		val, err := NewSummaryPaymentsRequestBillingReasonsItemFromString("subscription")
 		assert.NoError(t, err, "valid enum value should not return error")
 		assert.Equal(t, SummaryPaymentsRequestBillingReasonsItem("subscription"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_add_on", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewSummaryPaymentsRequestBillingReasonsItemFromString("add_on")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, SummaryPaymentsRequestBillingReasonsItem("add_on"), val, "enum value should match expected wire value")
 	})
 
 	t.Run("NewFromString_Invalid", func(t *testing.T) {

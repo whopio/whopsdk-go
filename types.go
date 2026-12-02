@@ -8671,6 +8671,7 @@ const (
 	BillingReasonsOneTime            BillingReasons = "one_time"
 	BillingReasonsManual             BillingReasons = "manual"
 	BillingReasonsSubscription       BillingReasons = "subscription"
+	BillingReasonsAddOn              BillingReasons = "add_on"
 )
 
 func NewBillingReasonsFromString(s string) (BillingReasons, error) {
@@ -8687,6 +8688,8 @@ func NewBillingReasonsFromString(s string) (BillingReasons, error) {
 		return BillingReasonsManual, nil
 	case "subscription":
 		return BillingReasonsSubscription, nil
+	case "add_on":
+		return BillingReasonsAddOn, nil
 	}
 	var t BillingReasons
 	return "", fmt.Errorf("%s is not a valid %T", s, t)
@@ -47630,7 +47633,7 @@ type Payment struct {
 	AutoRefunded bool `json:"auto_refunded" url:"auto_refunded"`
 	// The billing address the buyer entered, or null.
 	BillingAddress *PaymentAddress `json:"billing_address,omitempty" url:"billing_address,omitempty"`
-	// Why the charge was created: a first purchase, a renewal, a one-time payment, or a manual charge.
+	// Why the charge was created: a first purchase, a renewal, a one-time payment, or a manual charge. `add_on` is a one-time charge that added items to an existing membership.
 	BillingReason *BillingReasons `json:"billing_reason,omitempty" url:"billing_reason,omitempty"`
 	// When the hold on this authorized card payment expires if it is not captured first, as an ISO 8601 timestamp. Null when the payment was not created for later capture.
 	CaptureExpiresAt *string `json:"capture_expires_at,omitempty" url:"capture_expires_at,omitempty"`
