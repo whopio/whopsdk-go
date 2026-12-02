@@ -859,71 +859,72 @@ var (
 	accountFieldCountry                             = big.NewInt(1 << 12)
 	accountFieldCreatedAt                           = big.NewInt(1 << 13)
 	accountFieldCustomersL30D                       = big.NewInt(1 << 14)
-	accountFieldDescription                         = big.NewInt(1 << 15)
-	accountFieldDirectReportsCount                  = big.NewInt(1 << 16)
-	accountFieldDisputeFighterEnabled               = big.NewInt(1 << 17)
-	accountFieldEconomicIntelligence                = big.NewInt(1 << 18)
-	accountFieldEmail                               = big.NewInt(1 << 19)
-	accountFieldEula                                = big.NewInt(1 << 20)
-	accountFieldExternalID                          = big.NewInt(1 << 21)
-	accountFieldFinancing                           = big.NewInt(1 << 22)
-	accountFieldFundsReleaseAt                      = big.NewInt(1 << 23)
-	accountFieldHomePreferences                     = big.NewInt(1 << 24)
-	accountFieldID                                  = big.NewInt(1 << 25)
-	accountFieldIndustryType                        = big.NewInt(1 << 26)
-	accountFieldInvoicePrefix                       = big.NewInt(1 << 27)
-	accountFieldLevel                               = big.NewInt(1 << 28)
-	accountFieldLogoURL                             = big.NewInt(1 << 29)
-	accountFieldMerchantOfRecord                    = big.NewInt(1 << 30)
-	accountFieldMetadata                            = big.NewInt(1 << 31)
-	accountFieldOnboardingType                      = big.NewInt(1 << 32)
-	accountFieldOpengraphImageURL                   = big.NewInt(1 << 33)
-	accountFieldOpengraphImageVariant               = big.NewInt(1 << 34)
-	accountFieldOrchestrationEnabled                = big.NewInt(1 << 35)
-	accountFieldOtherBusinessDescription            = big.NewInt(1 << 36)
-	accountFieldOtherIndustryDescription            = big.NewInt(1 << 37)
-	accountFieldOwner                               = big.NewInt(1 << 38)
-	accountFieldParentAccount                       = big.NewInt(1 << 39)
-	accountFieldPartner                             = big.NewInt(1 << 40)
-	accountFieldPaymentControls                     = big.NewInt(1 << 41)
-	accountFieldPaymentMethodConfiguration          = big.NewInt(1 << 42)
-	accountFieldPlatformCredits                     = big.NewInt(1 << 43)
-	accountFieldPrivacyPolicy                       = big.NewInt(1 << 44)
-	accountFieldProductTaxCode                      = big.NewInt(1 << 45)
-	accountFieldRecommendedActions                  = big.NewInt(1 << 46)
-	accountFieldRequire2Fa                          = big.NewInt(1 << 47)
-	accountFieldRequiredActions                     = big.NewInt(1 << 48)
-	accountFieldReturnPolicy                        = big.NewInt(1 << 49)
-	accountFieldRewards                             = big.NewInt(1 << 50)
-	accountFieldRoute                               = big.NewInt(1 << 51)
-	accountFieldSendCustomerEmails                  = big.NewInt(1 << 52)
-	accountFieldShippingPolicy                      = big.NewInt(1 << 53)
-	accountFieldShowJoinedWhops                     = big.NewInt(1 << 54)
-	accountFieldShowReviewsDtc                      = big.NewInt(1 << 55)
-	accountFieldShowUserDirectory                   = big.NewInt(1 << 56)
-	accountFieldSocialLinks                         = big.NewInt(1 << 57)
-	accountFieldStatementDescriptor                 = big.NewInt(1 << 58)
-	accountFieldStatus                              = big.NewInt(1 << 59)
-	accountFieldStatusReason                        = big.NewInt(1 << 60)
-	accountFieldStorePageConfig                     = big.NewInt(1 << 61)
-	accountFieldTargetAudience                      = big.NewInt(1 << 62)
-	accountFieldTaxCollectionEnabledStates          = big.NewInt(0).Lsh(big.NewInt(1), 63)
-	accountFieldTaxIdentifiers                      = big.NewInt(0).Lsh(big.NewInt(1), 64)
-	accountFieldTaxRemittedBy                       = big.NewInt(0).Lsh(big.NewInt(1), 65)
-	accountFieldTaxType                             = big.NewInt(0).Lsh(big.NewInt(1), 66)
-	accountFieldTermsOfService                      = big.NewInt(0).Lsh(big.NewInt(1), 67)
-	accountFieldThreeDsLevel                        = big.NewInt(0).Lsh(big.NewInt(1), 68)
-	accountFieldTitle                               = big.NewInt(0).Lsh(big.NewInt(1), 69)
-	accountFieldTotalEarnedUsd                      = big.NewInt(0).Lsh(big.NewInt(1), 70)
-	accountFieldTotalUsd                            = big.NewInt(0).Lsh(big.NewInt(1), 71)
-	accountFieldTrading                             = big.NewInt(0).Lsh(big.NewInt(1), 72)
-	accountFieldUseLogoAsOpengraphImageFallback     = big.NewInt(0).Lsh(big.NewInt(1), 73)
-	accountFieldVerification                        = big.NewInt(0).Lsh(big.NewInt(1), 74)
-	accountFieldVolumeL30DUsd                       = big.NewInt(0).Lsh(big.NewInt(1), 75)
-	accountFieldVolumeUsd                           = big.NewInt(0).Lsh(big.NewInt(1), 76)
-	accountFieldWallet                              = big.NewInt(0).Lsh(big.NewInt(1), 77)
-	accountFieldWebsite                             = big.NewInt(0).Lsh(big.NewInt(1), 78)
-	accountFieldWhopPartnerEnabledAt                = big.NewInt(0).Lsh(big.NewInt(1), 79)
+	accountFieldDeletedAt                           = big.NewInt(1 << 15)
+	accountFieldDescription                         = big.NewInt(1 << 16)
+	accountFieldDirectReportsCount                  = big.NewInt(1 << 17)
+	accountFieldDisputeFighterEnabled               = big.NewInt(1 << 18)
+	accountFieldEconomicIntelligence                = big.NewInt(1 << 19)
+	accountFieldEmail                               = big.NewInt(1 << 20)
+	accountFieldEula                                = big.NewInt(1 << 21)
+	accountFieldExternalID                          = big.NewInt(1 << 22)
+	accountFieldFinancing                           = big.NewInt(1 << 23)
+	accountFieldFundsReleaseAt                      = big.NewInt(1 << 24)
+	accountFieldHomePreferences                     = big.NewInt(1 << 25)
+	accountFieldID                                  = big.NewInt(1 << 26)
+	accountFieldIndustryType                        = big.NewInt(1 << 27)
+	accountFieldInvoicePrefix                       = big.NewInt(1 << 28)
+	accountFieldLevel                               = big.NewInt(1 << 29)
+	accountFieldLogoURL                             = big.NewInt(1 << 30)
+	accountFieldMerchantOfRecord                    = big.NewInt(1 << 31)
+	accountFieldMetadata                            = big.NewInt(1 << 32)
+	accountFieldOnboardingType                      = big.NewInt(1 << 33)
+	accountFieldOpengraphImageURL                   = big.NewInt(1 << 34)
+	accountFieldOpengraphImageVariant               = big.NewInt(1 << 35)
+	accountFieldOrchestrationEnabled                = big.NewInt(1 << 36)
+	accountFieldOtherBusinessDescription            = big.NewInt(1 << 37)
+	accountFieldOtherIndustryDescription            = big.NewInt(1 << 38)
+	accountFieldOwner                               = big.NewInt(1 << 39)
+	accountFieldParentAccount                       = big.NewInt(1 << 40)
+	accountFieldPartner                             = big.NewInt(1 << 41)
+	accountFieldPaymentControls                     = big.NewInt(1 << 42)
+	accountFieldPaymentMethodConfiguration          = big.NewInt(1 << 43)
+	accountFieldPlatformCredits                     = big.NewInt(1 << 44)
+	accountFieldPrivacyPolicy                       = big.NewInt(1 << 45)
+	accountFieldProductTaxCode                      = big.NewInt(1 << 46)
+	accountFieldRecommendedActions                  = big.NewInt(1 << 47)
+	accountFieldRequire2Fa                          = big.NewInt(1 << 48)
+	accountFieldRequiredActions                     = big.NewInt(1 << 49)
+	accountFieldReturnPolicy                        = big.NewInt(1 << 50)
+	accountFieldRewards                             = big.NewInt(1 << 51)
+	accountFieldRoute                               = big.NewInt(1 << 52)
+	accountFieldSendCustomerEmails                  = big.NewInt(1 << 53)
+	accountFieldShippingPolicy                      = big.NewInt(1 << 54)
+	accountFieldShowJoinedWhops                     = big.NewInt(1 << 55)
+	accountFieldShowReviewsDtc                      = big.NewInt(1 << 56)
+	accountFieldShowUserDirectory                   = big.NewInt(1 << 57)
+	accountFieldSocialLinks                         = big.NewInt(1 << 58)
+	accountFieldStatementDescriptor                 = big.NewInt(1 << 59)
+	accountFieldStatus                              = big.NewInt(1 << 60)
+	accountFieldStatusReason                        = big.NewInt(1 << 61)
+	accountFieldStorePageConfig                     = big.NewInt(1 << 62)
+	accountFieldTargetAudience                      = big.NewInt(0).Lsh(big.NewInt(1), 63)
+	accountFieldTaxCollectionEnabledStates          = big.NewInt(0).Lsh(big.NewInt(1), 64)
+	accountFieldTaxIdentifiers                      = big.NewInt(0).Lsh(big.NewInt(1), 65)
+	accountFieldTaxRemittedBy                       = big.NewInt(0).Lsh(big.NewInt(1), 66)
+	accountFieldTaxType                             = big.NewInt(0).Lsh(big.NewInt(1), 67)
+	accountFieldTermsOfService                      = big.NewInt(0).Lsh(big.NewInt(1), 68)
+	accountFieldThreeDsLevel                        = big.NewInt(0).Lsh(big.NewInt(1), 69)
+	accountFieldTitle                               = big.NewInt(0).Lsh(big.NewInt(1), 70)
+	accountFieldTotalEarnedUsd                      = big.NewInt(0).Lsh(big.NewInt(1), 71)
+	accountFieldTotalUsd                            = big.NewInt(0).Lsh(big.NewInt(1), 72)
+	accountFieldTrading                             = big.NewInt(0).Lsh(big.NewInt(1), 73)
+	accountFieldUseLogoAsOpengraphImageFallback     = big.NewInt(0).Lsh(big.NewInt(1), 74)
+	accountFieldVerification                        = big.NewInt(0).Lsh(big.NewInt(1), 75)
+	accountFieldVolumeL30DUsd                       = big.NewInt(0).Lsh(big.NewInt(1), 76)
+	accountFieldVolumeUsd                           = big.NewInt(0).Lsh(big.NewInt(1), 77)
+	accountFieldWallet                              = big.NewInt(0).Lsh(big.NewInt(1), 78)
+	accountFieldWebsite                             = big.NewInt(0).Lsh(big.NewInt(1), 79)
+	accountFieldWhopPartnerEnabledAt                = big.NewInt(0).Lsh(big.NewInt(1), 80)
 )
 
 // accountNullableFields maps the wire names of Account's nullable fields (required or optional) to their field bits.
@@ -938,6 +939,7 @@ var accountNullableFields = map[string]*big.Int{
 	"cards":                        accountFieldCards,
 	"country":                      accountFieldCountry,
 	"customers_l30d":               accountFieldCustomersL30D,
+	"deleted_at":                   accountFieldDeletedAt,
 	"description":                  accountFieldDescription,
 	"email":                        accountFieldEmail,
 	"eula":                         accountFieldEula,
@@ -1012,6 +1014,8 @@ type Account struct {
 	CreatedAt string `json:"created_at" url:"created_at"`
 	// Distinct customers with a paid receipt at the account in the last 30 days, refreshed every few hours. Computed only on `retrieve` for callers with `stats:read` on the account; `null` otherwise, and when the count is unavailable.
 	CustomersL30D *int `json:"customers_l30d,omitempty" url:"customers_l30d,omitempty"`
+	// When the account was deleted, as an ISO 8601 timestamp. `null` when the account is not deleted.
+	DeletedAt *string `json:"deleted_at,omitempty" url:"deleted_at,omitempty"`
 	// Account promotional description.
 	Description *string `json:"description,omitempty" url:"description,omitempty"`
 	// How many team members report to the business directly, with no manager above them. Present on single-account reads.
@@ -1246,6 +1250,13 @@ func (a *Account) GetCustomersL30D() *int {
 		return nil
 	}
 	return a.CustomersL30D
+}
+
+func (a *Account) GetDeletedAt() *string {
+	if a == nil {
+		return nil
+	}
+	return a.DeletedAt
 }
 
 func (a *Account) GetDescription() *string {
@@ -1822,6 +1833,13 @@ func (a *Account) SetCreatedAt(createdAt string) {
 func (a *Account) SetCustomersL30D(customersL30D *int) {
 	a.CustomersL30D = customersL30D
 	a.require(accountFieldCustomersL30D)
+}
+
+// SetDeletedAt sets the DeletedAt field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *Account) SetDeletedAt(deletedAt *string) {
+	a.DeletedAt = deletedAt
+	a.require(accountFieldDeletedAt)
 }
 
 // SetDescription sets the Description field and marks it as non-optional;
