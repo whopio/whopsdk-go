@@ -2901,6 +2901,13 @@ func TestEnumAiChatAgentIdentifiers(t *testing.T) {
 		assert.Equal(t, AiChatAgentIdentifiers("support"), val, "enum value should match expected wire value")
 	})
 
+	t.Run("NewFromString_automation_editor", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAiChatAgentIdentifiersFromString("automation_editor")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AiChatAgentIdentifiers("automation_editor"), val, "enum value should match expected wire value")
+	})
+
 	t.Run("NewFromString_Invalid", func(t *testing.T) {
 		_, err := NewAiChatAgentIdentifiersFromString("invalid_value_that_does_not_exist")
 		assert.Error(t, err)

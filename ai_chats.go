@@ -536,8 +536,9 @@ func (a *AiChat) String() string {
 type AiChatAgentIdentifiers string
 
 const (
-	AiChatAgentIdentifiersGeneral AiChatAgentIdentifiers = "general"
-	AiChatAgentIdentifiersSupport AiChatAgentIdentifiers = "support"
+	AiChatAgentIdentifiersGeneral          AiChatAgentIdentifiers = "general"
+	AiChatAgentIdentifiersSupport          AiChatAgentIdentifiers = "support"
+	AiChatAgentIdentifiersAutomationEditor AiChatAgentIdentifiers = "automation_editor"
 )
 
 func NewAiChatAgentIdentifiersFromString(s string) (AiChatAgentIdentifiers, error) {
@@ -546,6 +547,8 @@ func NewAiChatAgentIdentifiersFromString(s string) (AiChatAgentIdentifiers, erro
 		return AiChatAgentIdentifiersGeneral, nil
 	case "support":
 		return AiChatAgentIdentifiersSupport, nil
+	case "automation_editor":
+		return AiChatAgentIdentifiersAutomationEditor, nil
 	}
 	var t AiChatAgentIdentifiers
 	return "", fmt.Errorf("%s is not a valid %T", s, t)
