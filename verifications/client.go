@@ -204,31 +204,3 @@ func (c *Client) Update(
 	}
 	return response.Body, nil
 }
-
-// Generates a short-lived link to download one image that a person sent for an individual verification. Ask for `front`, `back`, or `selfie`. The link always downloads the document that passed the check, whatever its type.
-//
-// Example:
-//
-//	request := &whopsdk.GenerateDocumentURLVerificationsRequest{
-//	    ID: "id",
-//	    Document: whopsdk.GenerateDocumentURLVerificationsRequestDocumentFront,
-//	}
-//	client.Verifications.GenerateDocumentURL(
-//	    context.TODO(),
-//	    request,
-//	)
-func (c *Client) GenerateDocumentURL(
-	ctx context.Context,
-	request *whopsdk.GenerateDocumentURLVerificationsRequest,
-	opts ...option.RequestOption,
-) (*whopsdk.GenerateDocumentURLVerificationsResponse, error) {
-	response, err := c.WithRawResponse.GenerateDocumentURL(
-		ctx,
-		request,
-		opts...,
-	)
-	if err != nil {
-		return nil, err
-	}
-	return response.Body, nil
-}
