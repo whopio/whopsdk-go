@@ -1542,6 +1542,20 @@ func TestEnumListFinancialActivityRequestLineTypesItem(t *testing.T) {
 		assert.Equal(t, ListFinancialActivityRequestLineTypesItem("buyer_fee"), val, "enum value should match expected wire value")
 	})
 
+	t.Run("NewFromString_capital_funding", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewListFinancialActivityRequestLineTypesItemFromString("capital_funding")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ListFinancialActivityRequestLineTypesItem("capital_funding"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_capital_funding_reversal", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewListFinancialActivityRequestLineTypesItemFromString("capital_funding_reversal")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ListFinancialActivityRequestLineTypesItem("capital_funding_reversal"), val, "enum value should match expected wire value")
+	})
+
 	t.Run("NewFromString_capital_withholding", func(t *testing.T) {
 		t.Parallel()
 		val, err := NewListFinancialActivityRequestLineTypesItemFromString("capital_withholding")

@@ -205046,6 +205046,34 @@ func TestEnumLedgerActivityLineType(t *testing.T) {
 		assert.Equal(t, LedgerActivityLineType("capital_remittance_reversal"), val, "enum value should match expected wire value")
 	})
 
+	t.Run("NewFromString_capital_funding", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewLedgerActivityLineTypeFromString("capital_funding")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, LedgerActivityLineType("capital_funding"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_capital_funding_reversal", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewLedgerActivityLineTypeFromString("capital_funding_reversal")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, LedgerActivityLineType("capital_funding_reversal"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_capital_loan_receivable", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewLedgerActivityLineTypeFromString("capital_loan_receivable")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, LedgerActivityLineType("capital_loan_receivable"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_capital_loan_receivable_reversal", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewLedgerActivityLineTypeFromString("capital_loan_receivable_reversal")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, LedgerActivityLineType("capital_loan_receivable_reversal"), val, "enum value should match expected wire value")
+	})
+
 	t.Run("NewFromString_treasury_payin", func(t *testing.T) {
 		t.Parallel()
 		val, err := NewLedgerActivityLineTypeFromString("treasury_payin")

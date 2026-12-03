@@ -223,6 +223,8 @@ const (
 	RetrieveFinancialReportsRequestLineTypesItemBalanceReservationReversal                RetrieveFinancialReportsRequestLineTypesItem = "balance_reservation_reversal"
 	RetrieveFinancialReportsRequestLineTypesItemBillingPercentageFee                      RetrieveFinancialReportsRequestLineTypesItem = "billing_percentage_fee"
 	RetrieveFinancialReportsRequestLineTypesItemBuyerFee                                  RetrieveFinancialReportsRequestLineTypesItem = "buyer_fee"
+	RetrieveFinancialReportsRequestLineTypesItemCapitalFunding                            RetrieveFinancialReportsRequestLineTypesItem = "capital_funding"
+	RetrieveFinancialReportsRequestLineTypesItemCapitalFundingReversal                    RetrieveFinancialReportsRequestLineTypesItem = "capital_funding_reversal"
 	RetrieveFinancialReportsRequestLineTypesItemCapitalWithholding                        RetrieveFinancialReportsRequestLineTypesItem = "capital_withholding"
 	RetrieveFinancialReportsRequestLineTypesItemCapitalWithholdingReversal                RetrieveFinancialReportsRequestLineTypesItem = "capital_withholding_reversal"
 	RetrieveFinancialReportsRequestLineTypesItemCardInterchange                           RetrieveFinancialReportsRequestLineTypesItem = "card_interchange"
@@ -408,6 +410,10 @@ func NewRetrieveFinancialReportsRequestLineTypesItemFromString(s string) (Retrie
 		return RetrieveFinancialReportsRequestLineTypesItemBillingPercentageFee, nil
 	case "buyer_fee":
 		return RetrieveFinancialReportsRequestLineTypesItemBuyerFee, nil
+	case "capital_funding":
+		return RetrieveFinancialReportsRequestLineTypesItemCapitalFunding, nil
+	case "capital_funding_reversal":
+		return RetrieveFinancialReportsRequestLineTypesItemCapitalFundingReversal, nil
 	case "capital_withholding":
 		return RetrieveFinancialReportsRequestLineTypesItemCapitalWithholding, nil
 	case "capital_withholding_reversal":
@@ -1965,8 +1971,12 @@ const (
 	RetrieveFinancialReportsResponseRowsItemLineCategoryBalanceReservationReversal                RetrieveFinancialReportsResponseRowsItemLineCategory = "balance_reservation_reversal"
 	RetrieveFinancialReportsResponseRowsItemLineCategoryBillingPercentageFee                      RetrieveFinancialReportsResponseRowsItemLineCategory = "billing_percentage_fee"
 	RetrieveFinancialReportsResponseRowsItemLineCategoryBuyerFee                                  RetrieveFinancialReportsResponseRowsItemLineCategory = "buyer_fee"
+	RetrieveFinancialReportsResponseRowsItemLineCategoryCapitalFunding                            RetrieveFinancialReportsResponseRowsItemLineCategory = "capital_funding"
+	RetrieveFinancialReportsResponseRowsItemLineCategoryCapitalFundingReversal                    RetrieveFinancialReportsResponseRowsItemLineCategory = "capital_funding_reversal"
 	RetrieveFinancialReportsResponseRowsItemLineCategoryCapitalHold                               RetrieveFinancialReportsResponseRowsItemLineCategory = "capital_hold"
 	RetrieveFinancialReportsResponseRowsItemLineCategoryCapitalHoldRelease                        RetrieveFinancialReportsResponseRowsItemLineCategory = "capital_hold_release"
+	RetrieveFinancialReportsResponseRowsItemLineCategoryCapitalLoanReceivable                     RetrieveFinancialReportsResponseRowsItemLineCategory = "capital_loan_receivable"
+	RetrieveFinancialReportsResponseRowsItemLineCategoryCapitalLoanReceivableReversal             RetrieveFinancialReportsResponseRowsItemLineCategory = "capital_loan_receivable_reversal"
 	RetrieveFinancialReportsResponseRowsItemLineCategoryCapitalRemittance                         RetrieveFinancialReportsResponseRowsItemLineCategory = "capital_remittance"
 	RetrieveFinancialReportsResponseRowsItemLineCategoryCapitalRemittanceReversal                 RetrieveFinancialReportsResponseRowsItemLineCategory = "capital_remittance_reversal"
 	RetrieveFinancialReportsResponseRowsItemLineCategoryCapitalWithholding                        RetrieveFinancialReportsResponseRowsItemLineCategory = "capital_withholding"
@@ -2362,10 +2372,18 @@ func NewRetrieveFinancialReportsResponseRowsItemLineCategoryFromString(s string)
 		return RetrieveFinancialReportsResponseRowsItemLineCategoryBillingPercentageFee, nil
 	case "buyer_fee":
 		return RetrieveFinancialReportsResponseRowsItemLineCategoryBuyerFee, nil
+	case "capital_funding":
+		return RetrieveFinancialReportsResponseRowsItemLineCategoryCapitalFunding, nil
+	case "capital_funding_reversal":
+		return RetrieveFinancialReportsResponseRowsItemLineCategoryCapitalFundingReversal, nil
 	case "capital_hold":
 		return RetrieveFinancialReportsResponseRowsItemLineCategoryCapitalHold, nil
 	case "capital_hold_release":
 		return RetrieveFinancialReportsResponseRowsItemLineCategoryCapitalHoldRelease, nil
+	case "capital_loan_receivable":
+		return RetrieveFinancialReportsResponseRowsItemLineCategoryCapitalLoanReceivable, nil
+	case "capital_loan_receivable_reversal":
+		return RetrieveFinancialReportsResponseRowsItemLineCategoryCapitalLoanReceivableReversal, nil
 	case "capital_remittance":
 		return RetrieveFinancialReportsResponseRowsItemLineCategoryCapitalRemittance, nil
 	case "capital_remittance_reversal":

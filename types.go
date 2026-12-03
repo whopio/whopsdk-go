@@ -27506,7 +27506,7 @@ type LedgerActivity struct {
 	Currency *LedgerActivityCurrency `json:"currency" url:"currency"`
 	// Ledger activity ID.
 	ID string `json:"id" url:"id"`
-	// The ledger account (a ldgr_ identifier) this row belongs to. Present only when the response aggregates owned accounts (include_owned_accounts=true); omitted otherwise. Pair it with `account` to scope drawers and dashboard links to the owning business.
+	// The ledger account (a `ldgr_` identifier) this row belongs to. Present only when the response aggregates owned accounts (include_owned_accounts=true). Pair it with `account` to scope drawers and dashboard links to the owning business.
 	LedgerAccountID *string `json:"ledger_account_id,omitempty" url:"ledger_account_id,omitempty"`
 	// The ledger line category this activity was posted under.
 	LineType LedgerActivityLineType `json:"line_type" url:"line_type"`
@@ -27527,7 +27527,7 @@ type LedgerActivity struct {
 	ProductName *string `json:"product_name,omitempty" url:"product_name,omitempty"`
 	// Resource associated with this ledger activity.
 	Resource *LedgerActivityResource `json:"resource,omitempty" url:"resource,omitempty"`
-	// Source of this ledger activity. Platform markup fees use object platform_fee and the ledger activity ID. Treasury pay-ins use object `crypto_offramp` and an ID prefixed `cofr_`. With `include_resource=false`, a treasury pay-in's source and a deposit's `bank_deposit_id` can be null.
+	// Source of this ledger activity. Platform markup fees use object `platform_fee` and the ledger activity ID. Treasury pay-ins use object `crypto_offramp` and an ID prefixed `cofr_`. With `include_resource=false`, a treasury pay-in's source and a deposit's `bank_deposit_id` can be null.
 	Source *LedgerActivitySource `json:"source,omitempty" url:"source,omitempty"`
 	// Dollar value of this movement as a decimal string, signed like `amount`. Converted from the posted amount at the rate that was live when the line posted — the same pricing the wallet balance chart and the financial reports use — so a crypto row carries its dollar value too. `null` for a currency Whop holds no exchange rate for.
 	UsdAmount *string `json:"usd_amount,omitempty" url:"usd_amount,omitempty"`
@@ -28533,6 +28533,10 @@ const (
 	LedgerActivityLineTypeCapitalHoldRelease                        LedgerActivityLineType = "capital_hold_release"
 	LedgerActivityLineTypeCapitalRemittance                         LedgerActivityLineType = "capital_remittance"
 	LedgerActivityLineTypeCapitalRemittanceReversal                 LedgerActivityLineType = "capital_remittance_reversal"
+	LedgerActivityLineTypeCapitalFunding                            LedgerActivityLineType = "capital_funding"
+	LedgerActivityLineTypeCapitalFundingReversal                    LedgerActivityLineType = "capital_funding_reversal"
+	LedgerActivityLineTypeCapitalLoanReceivable                     LedgerActivityLineType = "capital_loan_receivable"
+	LedgerActivityLineTypeCapitalLoanReceivableReversal             LedgerActivityLineType = "capital_loan_receivable_reversal"
 	LedgerActivityLineTypeTreasuryPayin                             LedgerActivityLineType = "treasury_payin"
 	LedgerActivityLineTypeTreasuryPayinReceivable                   LedgerActivityLineType = "treasury_payin_receivable"
 	LedgerActivityLineTypeOnchainDeposit                            LedgerActivityLineType = "onchain_deposit"
@@ -28965,6 +28969,14 @@ func NewLedgerActivityLineTypeFromString(s string) (LedgerActivityLineType, erro
 		return LedgerActivityLineTypeCapitalRemittance, nil
 	case "capital_remittance_reversal":
 		return LedgerActivityLineTypeCapitalRemittanceReversal, nil
+	case "capital_funding":
+		return LedgerActivityLineTypeCapitalFunding, nil
+	case "capital_funding_reversal":
+		return LedgerActivityLineTypeCapitalFundingReversal, nil
+	case "capital_loan_receivable":
+		return LedgerActivityLineTypeCapitalLoanReceivable, nil
+	case "capital_loan_receivable_reversal":
+		return LedgerActivityLineTypeCapitalLoanReceivableReversal, nil
 	case "treasury_payin":
 		return LedgerActivityLineTypeTreasuryPayin, nil
 	case "treasury_payin_receivable":
@@ -32826,7 +32838,7 @@ var ledgerActivitySourceNullableFields = map[string]*big.Int{
 	"tx_hash":               ledgerActivitySourceFieldTxHash,
 }
 
-// Source of this ledger activity. Platform markup fees use object platform_fee and the ledger activity ID. Treasury pay-ins use object `crypto_offramp` and an ID prefixed `cofr_`. With `include_resource=false`, a treasury pay-in's source and a deposit's `bank_deposit_id` can be null.
+// Source of this ledger activity. Platform markup fees use object `platform_fee` and the ledger activity ID. Treasury pay-ins use object `crypto_offramp` and an ID prefixed `cofr_`. With `include_resource=false`, a treasury pay-in's source and a deposit's `bank_deposit_id` can be null.
 type LedgerActivitySource struct {
 	// ID of the account that runs the ad campaign (ad_campaign sources only).
 	AccountID *string `json:"account_id,omitempty" url:"account_id,omitempty"`

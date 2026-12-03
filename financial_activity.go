@@ -287,6 +287,8 @@ const (
 	ListFinancialActivityRequestLineTypesItemBalanceReservationReversal                ListFinancialActivityRequestLineTypesItem = "balance_reservation_reversal"
 	ListFinancialActivityRequestLineTypesItemBillingPercentageFee                      ListFinancialActivityRequestLineTypesItem = "billing_percentage_fee"
 	ListFinancialActivityRequestLineTypesItemBuyerFee                                  ListFinancialActivityRequestLineTypesItem = "buyer_fee"
+	ListFinancialActivityRequestLineTypesItemCapitalFunding                            ListFinancialActivityRequestLineTypesItem = "capital_funding"
+	ListFinancialActivityRequestLineTypesItemCapitalFundingReversal                    ListFinancialActivityRequestLineTypesItem = "capital_funding_reversal"
 	ListFinancialActivityRequestLineTypesItemCapitalWithholding                        ListFinancialActivityRequestLineTypesItem = "capital_withholding"
 	ListFinancialActivityRequestLineTypesItemCapitalWithholdingReversal                ListFinancialActivityRequestLineTypesItem = "capital_withholding_reversal"
 	ListFinancialActivityRequestLineTypesItemCardInterchange                           ListFinancialActivityRequestLineTypesItem = "card_interchange"
@@ -472,6 +474,10 @@ func NewListFinancialActivityRequestLineTypesItemFromString(s string) (ListFinan
 		return ListFinancialActivityRequestLineTypesItemBillingPercentageFee, nil
 	case "buyer_fee":
 		return ListFinancialActivityRequestLineTypesItemBuyerFee, nil
+	case "capital_funding":
+		return ListFinancialActivityRequestLineTypesItemCapitalFunding, nil
+	case "capital_funding_reversal":
+		return ListFinancialActivityRequestLineTypesItemCapitalFundingReversal, nil
 	case "capital_withholding":
 		return ListFinancialActivityRequestLineTypesItemCapitalWithholding, nil
 	case "capital_withholding_reversal":
