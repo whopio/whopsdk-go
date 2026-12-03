@@ -421,7 +421,7 @@ type ListExperimentsRequest struct {
 	Last *int `json:"-" url:"last,omitempty"`
 	// Return results before this cursor. Use `page_info.start_cursor` from the previous response to fetch the previous page.
 	Before *string `json:"-" url:"before,omitempty"`
-	// The field to sort experiments by. `lift` puts the experiment whose primary measure moved the most first. With `account_id=global` it is the only order allowed.
+	// The field to sort experiments by. `lift` puts the experiment whose primary measure moved the most first. With `account_id=global` only `lift` and `created_at` are allowed.
 	Order *ListExperimentsRequestOrder `json:"-" url:"order,omitempty"`
 	// Sort direction.
 	Direction *ListExperimentsRequestDirection `json:"-" url:"direction,omitempty"`
