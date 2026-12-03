@@ -3295,10 +3295,11 @@ var (
 	listEventsResponseDataItemRelatedFieldAdGroup    = big.NewInt(1 << 3)
 	listEventsResponseDataItemRelatedFieldApp        = big.NewInt(1 << 4)
 	listEventsResponseDataItemRelatedFieldAudience   = big.NewInt(1 << 5)
-	listEventsResponseDataItemRelatedFieldPayment    = big.NewInt(1 << 6)
-	listEventsResponseDataItemRelatedFieldProduct    = big.NewInt(1 << 7)
-	listEventsResponseDataItemRelatedFieldUser       = big.NewInt(1 << 8)
-	listEventsResponseDataItemRelatedFieldVariant    = big.NewInt(1 << 9)
+	listEventsResponseDataItemRelatedFieldLineItems  = big.NewInt(1 << 6)
+	listEventsResponseDataItemRelatedFieldPayment    = big.NewInt(1 << 7)
+	listEventsResponseDataItemRelatedFieldProduct    = big.NewInt(1 << 8)
+	listEventsResponseDataItemRelatedFieldUser       = big.NewInt(1 << 9)
+	listEventsResponseDataItemRelatedFieldVariant    = big.NewInt(1 << 10)
 )
 
 // listEventsResponseDataItemRelatedNullableFields maps the wire names of ListEventsResponseDataItemRelated's nullable fields (required or optional) to their field bits.
@@ -3327,10 +3328,12 @@ type ListEventsResponseDataItemRelated struct {
 	App     *ListEventsResponseDataItemRelatedApp     `json:"app,omitempty" url:"app,omitempty"`
 	// The saved audience this event came from. Present on the identify events an audience ingest writes for each of its members.
 	Audience *ListEventsResponseDataItemRelatedAudience `json:"audience,omitempty" url:"audience,omitempty"`
-	Payment  *ListEventsResponseDataItemRelatedPayment  `json:"payment,omitempty" url:"payment,omitempty"`
-	Product  *ListEventsResponseDataItemRelatedProduct  `json:"product,omitempty" url:"product,omitempty"`
-	User     *ListEventsResponseDataItemRelatedUser     `json:"user,omitempty" url:"user,omitempty"`
-	Variant  *ListEventsResponseDataItemRelatedVariant  `json:"variant,omitempty" url:"variant,omitempty"`
+	// On a `checkout_started` event, the cart: one entry per item, shaped like a payment's line items. Amounts are before tax and fees.
+	LineItems []*ReceiptLineItem                        `json:"line_items,omitempty" url:"line_items,omitempty"`
+	Payment   *ListEventsResponseDataItemRelatedPayment `json:"payment,omitempty" url:"payment,omitempty"`
+	Product   *ListEventsResponseDataItemRelatedProduct `json:"product,omitempty" url:"product,omitempty"`
+	User      *ListEventsResponseDataItemRelatedUser    `json:"user,omitempty" url:"user,omitempty"`
+	Variant   *ListEventsResponseDataItemRelatedVariant `json:"variant,omitempty" url:"variant,omitempty"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -3379,6 +3382,13 @@ func (l *ListEventsResponseDataItemRelated) GetAudience() *ListEventsResponseDat
 		return nil
 	}
 	return l.Audience
+}
+
+func (l *ListEventsResponseDataItemRelated) GetLineItems() []*ReceiptLineItem {
+	if l == nil {
+		return nil
+	}
+	return l.LineItems
 }
 
 func (l *ListEventsResponseDataItemRelated) GetPayment() *ListEventsResponseDataItemRelatedPayment {
@@ -3465,6 +3475,13 @@ func (l *ListEventsResponseDataItemRelated) SetApp(app *ListEventsResponseDataIt
 func (l *ListEventsResponseDataItemRelated) SetAudience(audience *ListEventsResponseDataItemRelatedAudience) {
 	l.Audience = audience
 	l.require(listEventsResponseDataItemRelatedFieldAudience)
+}
+
+// SetLineItems sets the LineItems field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *ListEventsResponseDataItemRelated) SetLineItems(lineItems []*ReceiptLineItem) {
+	l.LineItems = lineItems
+	l.require(listEventsResponseDataItemRelatedFieldLineItems)
 }
 
 // SetPayment sets the Payment field and marks it as non-optional;
@@ -5763,12 +5780,13 @@ var (
 	postEventsCreatedPayloadDataEventsItemFieldID          = big.NewInt(1 << 4)
 	postEventsCreatedPayloadDataEventsItemFieldProductID   = big.NewInt(1 << 5)
 	postEventsCreatedPayloadDataEventsItemFieldReferrerURL = big.NewInt(1 << 6)
-	postEventsCreatedPayloadDataEventsItemFieldTitle       = big.NewInt(1 << 7)
-	postEventsCreatedPayloadDataEventsItemFieldURL         = big.NewInt(1 << 8)
-	postEventsCreatedPayloadDataEventsItemFieldUser        = big.NewInt(1 << 9)
-	postEventsCreatedPayloadDataEventsItemFieldValue       = big.NewInt(1 << 10)
-	postEventsCreatedPayloadDataEventsItemFieldVariantID   = big.NewInt(1 << 11)
-	postEventsCreatedPayloadDataEventsItemFieldWuid        = big.NewInt(1 << 12)
+	postEventsCreatedPayloadDataEventsItemFieldRelated     = big.NewInt(1 << 7)
+	postEventsCreatedPayloadDataEventsItemFieldTitle       = big.NewInt(1 << 8)
+	postEventsCreatedPayloadDataEventsItemFieldURL         = big.NewInt(1 << 9)
+	postEventsCreatedPayloadDataEventsItemFieldUser        = big.NewInt(1 << 10)
+	postEventsCreatedPayloadDataEventsItemFieldValue       = big.NewInt(1 << 11)
+	postEventsCreatedPayloadDataEventsItemFieldVariantID   = big.NewInt(1 << 12)
+	postEventsCreatedPayloadDataEventsItemFieldWuid        = big.NewInt(1 << 13)
 )
 
 // postEventsCreatedPayloadDataEventsItemNullableFields maps the wire names of PostEventsCreatedPayloadDataEventsItem's nullable fields (required or optional) to their field bits.
@@ -5798,6 +5816,8 @@ type PostEventsCreatedPayloadDataEventsItem struct {
 	ProductID *string `json:"product_id,omitempty" url:"product_id,omitempty"`
 	// The page that linked to `url`.
 	ReferrerURL *string `json:"referrer_url,omitempty" url:"referrer_url,omitempty"`
+	// Records the event relates to. Left out when the event has none.
+	Related *PostEventsCreatedPayloadDataEventsItemRelated `json:"related,omitempty" url:"related,omitempty"`
 	// The page title.
 	Title *string `json:"title,omitempty" url:"title,omitempty"`
 	// The page the event happened on.
@@ -5865,6 +5885,13 @@ func (p *PostEventsCreatedPayloadDataEventsItem) GetReferrerURL() *string {
 		return nil
 	}
 	return p.ReferrerURL
+}
+
+func (p *PostEventsCreatedPayloadDataEventsItem) GetRelated() *PostEventsCreatedPayloadDataEventsItemRelated {
+	if p == nil {
+		return nil
+	}
+	return p.Related
 }
 
 func (p *PostEventsCreatedPayloadDataEventsItem) GetTitle() *string {
@@ -5972,6 +5999,13 @@ func (p *PostEventsCreatedPayloadDataEventsItem) SetProductID(productID *string)
 func (p *PostEventsCreatedPayloadDataEventsItem) SetReferrerURL(referrerURL *string) {
 	p.ReferrerURL = referrerURL
 	p.require(postEventsCreatedPayloadDataEventsItemFieldReferrerURL)
+}
+
+// SetRelated sets the Related field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PostEventsCreatedPayloadDataEventsItem) SetRelated(related *PostEventsCreatedPayloadDataEventsItemRelated) {
+	p.Related = related
+	p.require(postEventsCreatedPayloadDataEventsItemFieldRelated)
 }
 
 // SetTitle sets the Title field and marks it as non-optional;
@@ -6481,6 +6515,94 @@ func (p *PostEventsCreatedPayloadDataEventsItemContext) MarshalJSON() ([]byte, e
 }
 
 func (p *PostEventsCreatedPayloadDataEventsItemContext) String() string {
+	if p == nil {
+		return "<nil>"
+	}
+	if len(p.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(p.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(p); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", p)
+}
+
+var (
+	postEventsCreatedPayloadDataEventsItemRelatedFieldLineItems = big.NewInt(1 << 0)
+)
+
+// Records the event relates to. Left out when the event has none.
+type PostEventsCreatedPayloadDataEventsItemRelated struct {
+	// On `checkout_started`, the cart: one entry per item, shaped like a payment's line items. Amounts are before tax and fees.
+	LineItems []*ReceiptLineItem `json:"line_items,omitempty" url:"line_items,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (p *PostEventsCreatedPayloadDataEventsItemRelated) GetLineItems() []*ReceiptLineItem {
+	if p == nil {
+		return nil
+	}
+	return p.LineItems
+}
+
+func (p *PostEventsCreatedPayloadDataEventsItemRelated) GetExtraProperties() map[string]interface{} {
+	if p == nil {
+		return nil
+	}
+	return p.extraProperties
+}
+
+func (p *PostEventsCreatedPayloadDataEventsItemRelated) require(field *big.Int) {
+	next := new(big.Int)
+	if p.explicitFields != nil {
+		next.Set(p.explicitFields)
+	}
+	next.Or(next, field)
+	p.explicitFields = next
+}
+
+// SetLineItems sets the LineItems field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PostEventsCreatedPayloadDataEventsItemRelated) SetLineItems(lineItems []*ReceiptLineItem) {
+	p.LineItems = lineItems
+	p.require(postEventsCreatedPayloadDataEventsItemRelatedFieldLineItems)
+}
+
+func (p *PostEventsCreatedPayloadDataEventsItemRelated) UnmarshalJSON(data []byte) error {
+	type unmarshaler PostEventsCreatedPayloadDataEventsItemRelated
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*p = PostEventsCreatedPayloadDataEventsItemRelated(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *p)
+	if err != nil {
+		return err
+	}
+	p.extraProperties = extraProperties
+	p.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (p *PostEventsCreatedPayloadDataEventsItemRelated) MarshalJSON() ([]byte, error) {
+	type embed PostEventsCreatedPayloadDataEventsItemRelated
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*p),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, p.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (p *PostEventsCreatedPayloadDataEventsItemRelated) String() string {
 	if p == nil {
 		return "<nil>"
 	}
