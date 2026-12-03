@@ -588,29 +588,31 @@ var (
 	appFieldImportedFromURL                = big.NewInt(1 << 24)
 	appFieldIsAppStoreListed               = big.NewInt(1 << 25)
 	appFieldIsWhopApp                      = big.NewInt(1 << 26)
-	appFieldMarketplaceStatus              = big.NewInt(1 << 27)
-	appFieldMigratedFromWebsite            = big.NewInt(1 << 28)
-	appFieldName                           = big.NewInt(1 << 29)
-	appFieldOauthClientType                = big.NewInt(1 << 30)
-	appFieldOpenapiPath                    = big.NewInt(1 << 31)
-	appFieldOrigin                         = big.NewInt(1 << 32)
-	appFieldPerInstallSchedule             = big.NewInt(1 << 33)
-	appFieldPreviewToken                   = big.NewInt(1 << 34)
-	appFieldProductCategory                = big.NewInt(1 << 35)
-	appFieldProductID                      = big.NewInt(1 << 36)
-	appFieldProductionAndroidBuild         = big.NewInt(1 << 37)
-	appFieldProductionIosBuild             = big.NewInt(1 << 38)
-	appFieldProductionWebBuild             = big.NewInt(1 << 39)
-	appFieldPublishedReviewsCount          = big.NewInt(1 << 40)
-	appFieldRedirectURIs                   = big.NewInt(1 << 41)
-	appFieldRequestedPermissions           = big.NewInt(1 << 42)
-	appFieldRequiredScopes                 = big.NewInt(1 << 43)
-	appFieldRoute                          = big.NewInt(1 << 44)
-	appFieldSchedule                       = big.NewInt(1 << 45)
-	appFieldSecrets                        = big.NewInt(1 << 46)
-	appFieldSkillsPath                     = big.NewInt(1 << 47)
-	appFieldStatus                         = big.NewInt(1 << 48)
-	appFieldVerified                       = big.NewInt(1 << 49)
+	appFieldLocalizedDescription           = big.NewInt(1 << 27)
+	appFieldLocalizedName                  = big.NewInt(1 << 28)
+	appFieldMarketplaceStatus              = big.NewInt(1 << 29)
+	appFieldMigratedFromWebsite            = big.NewInt(1 << 30)
+	appFieldName                           = big.NewInt(1 << 31)
+	appFieldOauthClientType                = big.NewInt(1 << 32)
+	appFieldOpenapiPath                    = big.NewInt(1 << 33)
+	appFieldOrigin                         = big.NewInt(1 << 34)
+	appFieldPerInstallSchedule             = big.NewInt(1 << 35)
+	appFieldPreviewToken                   = big.NewInt(1 << 36)
+	appFieldProductCategory                = big.NewInt(1 << 37)
+	appFieldProductID                      = big.NewInt(1 << 38)
+	appFieldProductionAndroidBuild         = big.NewInt(1 << 39)
+	appFieldProductionIosBuild             = big.NewInt(1 << 40)
+	appFieldProductionWebBuild             = big.NewInt(1 << 41)
+	appFieldPublishedReviewsCount          = big.NewInt(1 << 42)
+	appFieldRedirectURIs                   = big.NewInt(1 << 43)
+	appFieldRequestedPermissions           = big.NewInt(1 << 44)
+	appFieldRequiredScopes                 = big.NewInt(1 << 45)
+	appFieldRoute                          = big.NewInt(1 << 46)
+	appFieldSchedule                       = big.NewInt(1 << 47)
+	appFieldSecrets                        = big.NewInt(1 << 48)
+	appFieldSkillsPath                     = big.NewInt(1 << 49)
+	appFieldStatus                         = big.NewInt(1 << 50)
+	appFieldVerified                       = big.NewInt(1 << 51)
 )
 
 // appNullableFields maps the wire names of App's nullable fields (required or optional) to their field bits.
@@ -628,6 +630,7 @@ var appNullableFields = map[string]*big.Int{
 	"experience_path":          appFieldExperiencePath,
 	"hosted_url":               appFieldHostedURL,
 	"imported_from_url":        appFieldImportedFromURL,
+	"localized_description":    appFieldLocalizedDescription,
 	"marketplace_status":       appFieldMarketplaceStatus,
 	"migrated_from_website":    appFieldMigratedFromWebsite,
 	"openapi_path":             appFieldOpenapiPath,
@@ -698,6 +701,10 @@ type App struct {
 	IsAppStoreListed bool `json:"is_app_store_listed" url:"is_app_store_listed"`
 	// Whether Whop publishes this app.
 	IsWhopApp bool `json:"is_whop_app" url:"is_whop_app"`
+	// The description to show a reader, in the language of the request when Whop has a current translation of `description` in that language. Otherwise the same as `description`.
+	LocalizedDescription *string `json:"localized_description,omitempty" url:"localized_description,omitempty"`
+	// The name to show a reader, in the language of the request when Whop has a current translation of `name` in that language. Otherwise the same as `name`.
+	LocalizedName string `json:"localized_name" url:"localized_name"`
 	// Approval status of the app's product listing on the Whop app store, or `null` when the app has no associated product.
 	MarketplaceStatus *AppMarketplaceStatus `json:"marketplace_status,omitempty" url:"marketplace_status,omitempty"`
 	// The owner's own website that Whop is rebuilding, or rebuilt, as this website for the owner to publish, with how fast each loads. `null` when there is none, once the website has a published build, or when the caller lacks the `developer:manage_builds` permission on the app's account.
@@ -937,6 +944,20 @@ func (a *App) GetIsWhopApp() bool {
 		return false
 	}
 	return a.IsWhopApp
+}
+
+func (a *App) GetLocalizedDescription() *string {
+	if a == nil {
+		return nil
+	}
+	return a.LocalizedDescription
+}
+
+func (a *App) GetLocalizedName() string {
+	if a == nil {
+		return ""
+	}
+	return a.LocalizedName
 }
 
 func (a *App) GetMarketplaceStatus() *AppMarketplaceStatus {
@@ -1303,6 +1324,20 @@ func (a *App) SetIsAppStoreListed(isAppStoreListed bool) {
 func (a *App) SetIsWhopApp(isWhopApp bool) {
 	a.IsWhopApp = isWhopApp
 	a.require(appFieldIsWhopApp)
+}
+
+// SetLocalizedDescription sets the LocalizedDescription field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *App) SetLocalizedDescription(localizedDescription *string) {
+	a.LocalizedDescription = localizedDescription
+	a.require(appFieldLocalizedDescription)
+}
+
+// SetLocalizedName sets the LocalizedName field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *App) SetLocalizedName(localizedName string) {
+	a.LocalizedName = localizedName
+	a.require(appFieldLocalizedName)
 }
 
 // SetMarketplaceStatus sets the MarketplaceStatus field and marks it as non-optional;
@@ -2702,16 +2737,18 @@ var (
 	appListItemFieldIcon                           = big.NewInt(1 << 17)
 	appListItemFieldID                             = big.NewInt(1 << 18)
 	appListItemFieldIsWhopApp                      = big.NewInt(1 << 19)
-	appListItemFieldMigratedFromWebsite            = big.NewInt(1 << 20)
-	appListItemFieldName                           = big.NewInt(1 << 21)
-	appListItemFieldOpenapiPath                    = big.NewInt(1 << 22)
-	appListItemFieldOrigin                         = big.NewInt(1 << 23)
-	appListItemFieldProductCategory                = big.NewInt(1 << 24)
-	appListItemFieldPublishedReviewsCount          = big.NewInt(1 << 25)
-	appListItemFieldRoute                          = big.NewInt(1 << 26)
-	appListItemFieldSkillsPath                     = big.NewInt(1 << 27)
-	appListItemFieldStatus                         = big.NewInt(1 << 28)
-	appListItemFieldVerified                       = big.NewInt(1 << 29)
+	appListItemFieldLocalizedDescription           = big.NewInt(1 << 20)
+	appListItemFieldLocalizedName                  = big.NewInt(1 << 21)
+	appListItemFieldMigratedFromWebsite            = big.NewInt(1 << 22)
+	appListItemFieldName                           = big.NewInt(1 << 23)
+	appListItemFieldOpenapiPath                    = big.NewInt(1 << 24)
+	appListItemFieldOrigin                         = big.NewInt(1 << 25)
+	appListItemFieldProductCategory                = big.NewInt(1 << 26)
+	appListItemFieldPublishedReviewsCount          = big.NewInt(1 << 27)
+	appListItemFieldRoute                          = big.NewInt(1 << 28)
+	appListItemFieldSkillsPath                     = big.NewInt(1 << 29)
+	appListItemFieldStatus                         = big.NewInt(1 << 30)
+	appListItemFieldVerified                       = big.NewInt(1 << 31)
 )
 
 // appListItemNullableFields maps the wire names of AppListItem's nullable fields (required or optional) to their field bits.
@@ -2724,6 +2761,7 @@ var appListItemNullableFields = map[string]*big.Int{
 	"discover_path":         appListItemFieldDiscoverPath,
 	"experience_path":       appListItemFieldExperiencePath,
 	"hosted_url":            appListItemFieldHostedURL,
+	"localized_description": appListItemFieldLocalizedDescription,
 	"migrated_from_website": appListItemFieldMigratedFromWebsite,
 	"openapi_path":          appListItemFieldOpenapiPath,
 	"origin":                appListItemFieldOrigin,
@@ -2772,6 +2810,10 @@ type AppListItem struct {
 	ID string `json:"id" url:"id"`
 	// Whether Whop publishes this app.
 	IsWhopApp bool `json:"is_whop_app" url:"is_whop_app"`
+	// The description to show a reader, in the language of the request when Whop has a current translation of `description` in that language. Otherwise the same as `description`.
+	LocalizedDescription *string `json:"localized_description,omitempty" url:"localized_description,omitempty"`
+	// The name to show a reader, in the language of the request when Whop has a current translation of `name` in that language. Otherwise the same as `name`.
+	LocalizedName string `json:"localized_name" url:"localized_name"`
 	// The owner's own website that Whop is rebuilding, or rebuilt, as this website for the owner to publish, with how fast each loads. `null` when there is none, once the website has a published build, or when the caller lacks the `developer:manage_builds` permission on the app's account.
 	MigratedFromWebsite *AppMigratedFromWebsite `json:"migrated_from_website,omitempty" url:"migrated_from_website,omitempty"`
 	// Display name shown on the app store and in experience navigation.
@@ -2939,6 +2981,20 @@ func (a *AppListItem) GetIsWhopApp() bool {
 		return false
 	}
 	return a.IsWhopApp
+}
+
+func (a *AppListItem) GetLocalizedDescription() *string {
+	if a == nil {
+		return nil
+	}
+	return a.LocalizedDescription
+}
+
+func (a *AppListItem) GetLocalizedName() string {
+	if a == nil {
+		return ""
+	}
+	return a.LocalizedName
 }
 
 func (a *AppListItem) GetMigratedFromWebsite() *AppMigratedFromWebsite {
@@ -3165,6 +3221,20 @@ func (a *AppListItem) SetID(id string) {
 func (a *AppListItem) SetIsWhopApp(isWhopApp bool) {
 	a.IsWhopApp = isWhopApp
 	a.require(appListItemFieldIsWhopApp)
+}
+
+// SetLocalizedDescription sets the LocalizedDescription field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AppListItem) SetLocalizedDescription(localizedDescription *string) {
+	a.LocalizedDescription = localizedDescription
+	a.require(appListItemFieldLocalizedDescription)
+}
+
+// SetLocalizedName sets the LocalizedName field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AppListItem) SetLocalizedName(localizedName string) {
+	a.LocalizedName = localizedName
+	a.require(appListItemFieldLocalizedName)
 }
 
 // SetMigratedFromWebsite sets the MigratedFromWebsite field and marks it as non-optional;
