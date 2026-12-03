@@ -124,7 +124,17 @@ func TestProductsCreateWithWireMock(
 		option.WithToken("test-token"),
 	)
 	request := &whopsdk.CreateProductsRequest{
-		Title: "Interior Deep Clean",
+		Dimensions: &whopsdk.CreateProductsRequestDimensions{
+			Height: 2,
+			Length: 6.5,
+			Unit:   whopsdk.CreateProductsRequestDimensionsUnitIn,
+			Width:  4,
+		},
+		Title: "Detailing brush",
+		Weight: &whopsdk.CreateProductsRequestWeight{
+			Unit:  whopsdk.CreateProductsRequestWeightUnitOz,
+			Value: 8,
+		},
 	}
 	_, invocationErr := client.Products.Create(
 		context.TODO(),
@@ -202,6 +212,10 @@ func TestProductsUpdateWithWireMock(
 	)
 	request := &whopsdk.UpdateProductsRequest{
 		ID: "id",
+		Weight: &whopsdk.UpdateProductsRequestWeight{
+			Unit:  whopsdk.UpdateProductsRequestWeightUnitKg,
+			Value: 0.25,
+		},
 	}
 	_, invocationErr := client.Products.Update(
 		context.TODO(),

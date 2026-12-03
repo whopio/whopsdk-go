@@ -36415,7 +36415,17 @@ Creates a new product for an account.
 
 ```go
 request := &whopsdk.CreateProductsRequest{
-    Title: "Interior Deep Clean",
+    Dimensions: &whopsdk.CreateProductsRequestDimensions{
+        Height: 2,
+        Length: 6.5,
+        Unit: whopsdk.CreateProductsRequestDimensionsUnitIn,
+        Width: 4,
+    },
+    Title: "Detailing brush",
+    Weight: &whopsdk.CreateProductsRequestWeight{
+        Unit: whopsdk.CreateProductsRequestWeightUnitOz,
+        Value: 8,
+    },
 }
 client.Products.Create(
     context.TODO(),
@@ -36476,6 +36486,14 @@ client.Products.Create(
 <dd>
 
 **description:** `*string` — A written description displayed on the product page. Maximum 1,500 characters.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**dimensions:** `*whopsdk.CreateProductsRequestDimensions` — Dimensions of one item, excluding packaging. Replaces all dimensions. Send `null` to clear them.
     
 </dd>
 </dl>
@@ -36588,6 +36606,14 @@ client.Products.Create(
 <dd>
 
 **visibility:** `*string` — Whether the product is visible to customers.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**weight:** `*whopsdk.CreateProductsRequestWeight` — Weight of one item, excluding packaging. Replaces the whole weight. Send `null` to clear it.
     
 </dd>
 </dl>
@@ -36748,6 +36774,10 @@ Updates an existing product.
 ```go
 request := &whopsdk.UpdateProductsRequest{
     ID: "id",
+    Weight: &whopsdk.UpdateProductsRequestWeight{
+        Unit: whopsdk.UpdateProductsRequestWeightUnitKg,
+        Value: 0.25,
+    },
 }
 client.Products.Update(
     context.TODO(),
@@ -36784,6 +36814,14 @@ client.Products.Update(
 <dd>
 
 **description:** `*string` — A written description displayed on the product page. Maximum 1,500 characters.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**dimensions:** `*whopsdk.UpdateProductsRequestDimensions` — Dimensions of one item, excluding packaging. Replaces all dimensions. Send `null` to clear them.
     
 </dd>
 </dl>
@@ -36848,6 +36886,14 @@ client.Products.Update(
 <dd>
 
 **visibility:** `*string` — Whether the product is visible to customers.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**weight:** `*whopsdk.UpdateProductsRequestWeight` — Weight of one item, excluding packaging. Replaces the whole weight. Send `null` to clear it.
     
 </dd>
 </dl>

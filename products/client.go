@@ -135,7 +135,17 @@ func (c *Client) List(
 // Example:
 //
 //	request := &whopsdk.CreateProductsRequest{
-//	    Title: "Interior Deep Clean",
+//	    Dimensions: &whopsdk.CreateProductsRequestDimensions{
+//	        Height: 2,
+//	        Length: 6.5,
+//	        Unit: whopsdk.CreateProductsRequestDimensionsUnitIn,
+//	        Width: 4,
+//	    },
+//	    Title: "Detailing brush",
+//	    Weight: &whopsdk.CreateProductsRequestWeight{
+//	        Unit: whopsdk.CreateProductsRequestWeightUnitOz,
+//	        Value: 8,
+//	    },
 //	}
 //	client.Products.Create(
 //	    context.TODO(),
@@ -217,6 +227,10 @@ func (c *Client) Delete(
 //
 //	request := &whopsdk.UpdateProductsRequest{
 //	    ID: "id",
+//	    Weight: &whopsdk.UpdateProductsRequestWeight{
+//	        Unit: whopsdk.UpdateProductsRequestWeightUnitKg,
+//	        Value: 0.25,
+//	    },
 //	}
 //	client.Products.Update(
 //	    context.TODO(),

@@ -17,20 +17,22 @@ var (
 	createProductsRequestFieldCustomCtaURL              = big.NewInt(1 << 3)
 	createProductsRequestFieldCustomStatementDescriptor = big.NewInt(1 << 4)
 	createProductsRequestFieldDescription               = big.NewInt(1 << 5)
-	createProductsRequestFieldGalleryImages             = big.NewInt(1 << 6)
-	createProductsRequestFieldGlobalAffiliatePercentage = big.NewInt(1 << 7)
-	createProductsRequestFieldGlobalAffiliateStatus     = big.NewInt(1 << 8)
-	createProductsRequestFieldHeadline                  = big.NewInt(1 << 9)
-	createProductsRequestFieldLabels                    = big.NewInt(1 << 10)
-	createProductsRequestFieldMemberAffiliatePercentage = big.NewInt(1 << 11)
-	createProductsRequestFieldMemberAffiliateStatus     = big.NewInt(1 << 12)
-	createProductsRequestFieldMetadata                  = big.NewInt(1 << 13)
-	createProductsRequestFieldProductTaxCodeID          = big.NewInt(1 << 14)
-	createProductsRequestFieldRedirectPurchaseURL       = big.NewInt(1 << 15)
-	createProductsRequestFieldRoute                     = big.NewInt(1 << 16)
-	createProductsRequestFieldSendWelcomeMessage        = big.NewInt(1 << 17)
-	createProductsRequestFieldTitle                     = big.NewInt(1 << 18)
-	createProductsRequestFieldVisibility                = big.NewInt(1 << 19)
+	createProductsRequestFieldDimensions                = big.NewInt(1 << 6)
+	createProductsRequestFieldGalleryImages             = big.NewInt(1 << 7)
+	createProductsRequestFieldGlobalAffiliatePercentage = big.NewInt(1 << 8)
+	createProductsRequestFieldGlobalAffiliateStatus     = big.NewInt(1 << 9)
+	createProductsRequestFieldHeadline                  = big.NewInt(1 << 10)
+	createProductsRequestFieldLabels                    = big.NewInt(1 << 11)
+	createProductsRequestFieldMemberAffiliatePercentage = big.NewInt(1 << 12)
+	createProductsRequestFieldMemberAffiliateStatus     = big.NewInt(1 << 13)
+	createProductsRequestFieldMetadata                  = big.NewInt(1 << 14)
+	createProductsRequestFieldProductTaxCodeID          = big.NewInt(1 << 15)
+	createProductsRequestFieldRedirectPurchaseURL       = big.NewInt(1 << 16)
+	createProductsRequestFieldRoute                     = big.NewInt(1 << 17)
+	createProductsRequestFieldSendWelcomeMessage        = big.NewInt(1 << 18)
+	createProductsRequestFieldTitle                     = big.NewInt(1 << 19)
+	createProductsRequestFieldVisibility                = big.NewInt(1 << 20)
+	createProductsRequestFieldWeight                    = big.NewInt(1 << 21)
 )
 
 type CreateProductsRequest struct {
@@ -46,6 +48,8 @@ type CreateProductsRequest struct {
 	CustomStatementDescriptor *string `json:"custom_statement_descriptor,omitempty" url:"-"`
 	// A written description displayed on the product page. Maximum 1,500 characters.
 	Description *string `json:"description,omitempty" url:"-"`
+	// Dimensions of one item, excluding packaging. Replaces all dimensions. Send `null` to clear them.
+	Dimensions *CreateProductsRequestDimensions `json:"dimensions,omitempty" url:"-"`
 	// Images or videos displayed in the product gallery, in display order. Replaces the existing gallery. Send an empty array to clear it; omit or pass null to leave it unchanged. A banner image does not populate the gallery.
 	GalleryImages []*CreateProductsRequestGalleryImagesItem `json:"gallery_images,omitempty" url:"-"`
 	// The commission rate affiliates earn.
@@ -74,6 +78,8 @@ type CreateProductsRequest struct {
 	Title string `json:"title" url:"-"`
 	// Whether the product is visible to customers.
 	Visibility *string `json:"visibility,omitempty" url:"-"`
+	// Weight of one item, excluding packaging. Replaces the whole weight. Send `null` to clear it.
+	Weight *CreateProductsRequestWeight `json:"weight,omitempty" url:"-"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -128,6 +134,13 @@ func (c *CreateProductsRequest) SetCustomStatementDescriptor(customStatementDesc
 func (c *CreateProductsRequest) SetDescription(description *string) {
 	c.Description = description
 	c.require(createProductsRequestFieldDescription)
+}
+
+// SetDimensions sets the Dimensions field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateProductsRequest) SetDimensions(dimensions *CreateProductsRequestDimensions) {
+	c.Dimensions = dimensions
+	c.require(createProductsRequestFieldDimensions)
 }
 
 // SetGalleryImages sets the GalleryImages field and marks it as non-optional;
@@ -226,6 +239,13 @@ func (c *CreateProductsRequest) SetTitle(title string) {
 func (c *CreateProductsRequest) SetVisibility(visibility *string) {
 	c.Visibility = visibility
 	c.require(createProductsRequestFieldVisibility)
+}
+
+// SetWeight sets the Weight field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateProductsRequest) SetWeight(weight *CreateProductsRequestWeight) {
+	c.Weight = weight
+	c.require(createProductsRequestFieldWeight)
 }
 
 func (c *CreateProductsRequest) UnmarshalJSON(data []byte) error {
@@ -534,36 +554,39 @@ func (r *RetrieveProductsRequest) SetID(id string) {
 var (
 	productFieldAccount                   = big.NewInt(1 << 0)
 	productFieldAverageReviewRating       = big.NewInt(1 << 1)
-	productFieldCreatedAt                 = big.NewInt(1 << 2)
-	productFieldCustomCta                 = big.NewInt(1 << 3)
-	productFieldCustomCtaURL              = big.NewInt(1 << 4)
-	productFieldCustomStatementDescriptor = big.NewInt(1 << 5)
-	productFieldDefaultVariant            = big.NewInt(1 << 6)
-	productFieldDescription               = big.NewInt(1 << 7)
-	productFieldExperiences               = big.NewInt(1 << 8)
-	productFieldExternalIdentifier        = big.NewInt(1 << 9)
-	productFieldGalleryImages             = big.NewInt(1 << 10)
-	productFieldGlobalAffiliatePercentage = big.NewInt(1 << 11)
-	productFieldGlobalAffiliateStatus     = big.NewInt(1 << 12)
-	productFieldHeadline                  = big.NewInt(1 << 13)
-	productFieldID                        = big.NewInt(1 << 14)
-	productFieldLabels                    = big.NewInt(1 << 15)
-	productFieldLogoURL                   = big.NewInt(1 << 16)
-	productFieldMarketplaceStatus         = big.NewInt(1 << 17)
-	productFieldMemberAffiliatePercentage = big.NewInt(1 << 18)
-	productFieldMemberAffiliateStatus     = big.NewInt(1 << 19)
-	productFieldMemberCount               = big.NewInt(1 << 20)
-	productFieldMetadata                  = big.NewInt(1 << 21)
-	productFieldOwnerUser                 = big.NewInt(1 << 22)
-	productFieldProductTaxCode            = big.NewInt(1 << 23)
-	productFieldPublishedReviewsCount     = big.NewInt(1 << 24)
-	productFieldRoute                     = big.NewInt(1 << 25)
-	productFieldTitle                     = big.NewInt(1 << 26)
-	productFieldUpdatedAt                 = big.NewInt(1 << 27)
-	productFieldVariantAttributes         = big.NewInt(1 << 28)
-	productFieldVariants                  = big.NewInt(1 << 29)
-	productFieldVerified                  = big.NewInt(1 << 30)
-	productFieldVisibility                = big.NewInt(1 << 31)
+	productFieldCollectShippingAddress    = big.NewInt(1 << 2)
+	productFieldCreatedAt                 = big.NewInt(1 << 3)
+	productFieldCustomCta                 = big.NewInt(1 << 4)
+	productFieldCustomCtaURL              = big.NewInt(1 << 5)
+	productFieldCustomStatementDescriptor = big.NewInt(1 << 6)
+	productFieldDefaultVariant            = big.NewInt(1 << 7)
+	productFieldDescription               = big.NewInt(1 << 8)
+	productFieldDimensions                = big.NewInt(1 << 9)
+	productFieldExperiences               = big.NewInt(1 << 10)
+	productFieldExternalIdentifier        = big.NewInt(1 << 11)
+	productFieldGalleryImages             = big.NewInt(1 << 12)
+	productFieldGlobalAffiliatePercentage = big.NewInt(1 << 13)
+	productFieldGlobalAffiliateStatus     = big.NewInt(1 << 14)
+	productFieldHeadline                  = big.NewInt(1 << 15)
+	productFieldID                        = big.NewInt(1 << 16)
+	productFieldLabels                    = big.NewInt(1 << 17)
+	productFieldLogoURL                   = big.NewInt(1 << 18)
+	productFieldMarketplaceStatus         = big.NewInt(1 << 19)
+	productFieldMemberAffiliatePercentage = big.NewInt(1 << 20)
+	productFieldMemberAffiliateStatus     = big.NewInt(1 << 21)
+	productFieldMemberCount               = big.NewInt(1 << 22)
+	productFieldMetadata                  = big.NewInt(1 << 23)
+	productFieldOwnerUser                 = big.NewInt(1 << 24)
+	productFieldProductTaxCode            = big.NewInt(1 << 25)
+	productFieldPublishedReviewsCount     = big.NewInt(1 << 26)
+	productFieldRoute                     = big.NewInt(1 << 27)
+	productFieldTitle                     = big.NewInt(1 << 28)
+	productFieldUpdatedAt                 = big.NewInt(1 << 29)
+	productFieldVariantAttributes         = big.NewInt(1 << 30)
+	productFieldVariants                  = big.NewInt(1 << 31)
+	productFieldVerified                  = big.NewInt(1 << 32)
+	productFieldVisibility                = big.NewInt(1 << 33)
+	productFieldWeight                    = big.NewInt(1 << 34)
 )
 
 // productNullableFields maps the wire names of Product's nullable fields (required or optional) to their field bits.
@@ -574,6 +597,7 @@ var productNullableFields = map[string]*big.Int{
 	"custom_statement_descriptor": productFieldCustomStatementDescriptor,
 	"default_variant":             productFieldDefaultVariant,
 	"description":                 productFieldDescription,
+	"dimensions":                  productFieldDimensions,
 	"external_identifier":         productFieldExternalIdentifier,
 	"global_affiliate_percentage": productFieldGlobalAffiliatePercentage,
 	"global_affiliate_status":     productFieldGlobalAffiliateStatus,
@@ -587,6 +611,7 @@ var productNullableFields = map[string]*big.Int{
 	"variant_attributes":          productFieldVariantAttributes,
 	"variants":                    productFieldVariants,
 	"visibility":                  productFieldVisibility,
+	"weight":                      productFieldWeight,
 }
 
 type Product struct {
@@ -594,6 +619,8 @@ type Product struct {
 	Account map[string]any `json:"account,omitempty" url:"account,omitempty"`
 	// Average star rating across published reviews for this product, from `1.0` to `5.0`. Returns `0.0` when no published-review rating is available.
 	AverageReviewRating float64 `json:"average_review_rating" url:"average_review_rating"`
+	// Whether checkout collects a shipping address, so the product ships physically. Fulfillment apps use it to skip digital items in mixed carts.
+	CollectShippingAddress bool `json:"collect_shipping_address" url:"collect_shipping_address"`
 	// When the product was created, as an ISO 8601 timestamp.
 	CreatedAt string `json:"created_at" url:"created_at"`
 	// Call-to-action button label shown on the product purchase page.
@@ -605,7 +632,9 @@ type Product struct {
 	// Buyable variant to show and check out with. The configured default when that variant is buyable, otherwise the first buyable variant in product-page order. `null` when none is buyable.
 	DefaultVariant *ProductPublicVariant `json:"default_variant,omitempty" url:"default_variant,omitempty"`
 	// Written description displayed on the product page. `null` if none is set.
-	Description *string              `json:"description,omitempty" url:"description,omitempty"`
+	Description *string `json:"description,omitempty" url:"description,omitempty"`
+	// Dimensions of one item, excluding packaging, in the supplied unit. `null` if no dimensions are set.
+	Dimensions  *ProductDimensions   `json:"dimensions,omitempty" url:"dimensions,omitempty"`
 	Experiences []*ProductExperience `json:"experiences" url:"experiences"`
 	// External identifier stored on the product for your own reference.
 	ExternalIdentifier *string                `json:"external_identifier,omitempty" url:"external_identifier,omitempty"`
@@ -650,6 +679,8 @@ type Product struct {
 	Verified bool `json:"verified" url:"verified"`
 	// Whether the product is publicly visible, hidden, or archived.
 	Visibility *string `json:"visibility,omitempty" url:"visibility,omitempty"`
+	// Weight of one item, excluding packaging, in the supplied unit. `null` if no weight is set.
+	Weight *ProductWeight `json:"weight,omitempty" url:"weight,omitempty"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -670,6 +701,13 @@ func (p *Product) GetAverageReviewRating() float64 {
 		return 0
 	}
 	return p.AverageReviewRating
+}
+
+func (p *Product) GetCollectShippingAddress() bool {
+	if p == nil {
+		return false
+	}
+	return p.CollectShippingAddress
 }
 
 func (p *Product) GetCreatedAt() string {
@@ -712,6 +750,13 @@ func (p *Product) GetDescription() *string {
 		return nil
 	}
 	return p.Description
+}
+
+func (p *Product) GetDimensions() *ProductDimensions {
+	if p == nil {
+		return nil
+	}
+	return p.Dimensions
 }
 
 func (p *Product) GetExperiences() []*ProductExperience {
@@ -882,6 +927,13 @@ func (p *Product) GetVisibility() *string {
 	return p.Visibility
 }
 
+func (p *Product) GetWeight() *ProductWeight {
+	if p == nil {
+		return nil
+	}
+	return p.Weight
+}
+
 func (p *Product) GetExtraProperties() map[string]interface{} {
 	if p == nil {
 		return nil
@@ -910,6 +962,13 @@ func (p *Product) SetAccount(account map[string]any) {
 func (p *Product) SetAverageReviewRating(averageReviewRating float64) {
 	p.AverageReviewRating = averageReviewRating
 	p.require(productFieldAverageReviewRating)
+}
+
+// SetCollectShippingAddress sets the CollectShippingAddress field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *Product) SetCollectShippingAddress(collectShippingAddress bool) {
+	p.CollectShippingAddress = collectShippingAddress
+	p.require(productFieldCollectShippingAddress)
 }
 
 // SetCreatedAt sets the CreatedAt field and marks it as non-optional;
@@ -952,6 +1011,13 @@ func (p *Product) SetDefaultVariant(defaultVariant *ProductPublicVariant) {
 func (p *Product) SetDescription(description *string) {
 	p.Description = description
 	p.require(productFieldDescription)
+}
+
+// SetDimensions sets the Dimensions field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *Product) SetDimensions(dimensions *ProductDimensions) {
+	p.Dimensions = dimensions
+	p.require(productFieldDimensions)
 }
 
 // SetExperiences sets the Experiences field and marks it as non-optional;
@@ -1122,6 +1188,13 @@ func (p *Product) SetVisibility(visibility *string) {
 	p.require(productFieldVisibility)
 }
 
+// SetWeight sets the Weight field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *Product) SetWeight(weight *ProductWeight) {
+	p.Weight = weight
+	p.require(productFieldWeight)
+}
+
 func (p *Product) UnmarshalJSON(data []byte) error {
 	type unmarshaler Product
 	var value unmarshaler
@@ -1224,6 +1297,176 @@ func NewProductCustomCtaFromString(s string) (ProductCustomCta, error) {
 }
 
 func (p ProductCustomCta) Ptr() *ProductCustomCta {
+	return &p
+}
+
+var (
+	productDimensionsFieldHeight = big.NewInt(1 << 0)
+	productDimensionsFieldLength = big.NewInt(1 << 1)
+	productDimensionsFieldUnit   = big.NewInt(1 << 2)
+	productDimensionsFieldWidth  = big.NewInt(1 << 3)
+)
+
+type ProductDimensions struct {
+	// Height in the specified unit.
+	Height float64 `json:"height" url:"height"`
+	// Length in the specified unit.
+	Length float64 `json:"length" url:"length"`
+	// Unit of length, width, and height.
+	Unit ProductDimensionsUnit `json:"unit" url:"unit"`
+	// Width in the specified unit.
+	Width float64 `json:"width" url:"width"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (p *ProductDimensions) GetHeight() float64 {
+	if p == nil {
+		return 0
+	}
+	return p.Height
+}
+
+func (p *ProductDimensions) GetLength() float64 {
+	if p == nil {
+		return 0
+	}
+	return p.Length
+}
+
+func (p *ProductDimensions) GetUnit() ProductDimensionsUnit {
+	if p == nil {
+		return ""
+	}
+	return p.Unit
+}
+
+func (p *ProductDimensions) GetWidth() float64 {
+	if p == nil {
+		return 0
+	}
+	return p.Width
+}
+
+func (p *ProductDimensions) GetExtraProperties() map[string]interface{} {
+	if p == nil {
+		return nil
+	}
+	return p.extraProperties
+}
+
+func (p *ProductDimensions) require(field *big.Int) {
+	next := new(big.Int)
+	if p.explicitFields != nil {
+		next.Set(p.explicitFields)
+	}
+	next.Or(next, field)
+	p.explicitFields = next
+}
+
+// SetHeight sets the Height field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *ProductDimensions) SetHeight(height float64) {
+	p.Height = height
+	p.require(productDimensionsFieldHeight)
+}
+
+// SetLength sets the Length field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *ProductDimensions) SetLength(length float64) {
+	p.Length = length
+	p.require(productDimensionsFieldLength)
+}
+
+// SetUnit sets the Unit field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *ProductDimensions) SetUnit(unit ProductDimensionsUnit) {
+	p.Unit = unit
+	p.require(productDimensionsFieldUnit)
+}
+
+// SetWidth sets the Width field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *ProductDimensions) SetWidth(width float64) {
+	p.Width = width
+	p.require(productDimensionsFieldWidth)
+}
+
+func (p *ProductDimensions) UnmarshalJSON(data []byte) error {
+	type unmarshaler ProductDimensions
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*p = ProductDimensions(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *p)
+	if err != nil {
+		return err
+	}
+	p.extraProperties = extraProperties
+	p.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (p *ProductDimensions) MarshalJSON() ([]byte, error) {
+	type embed ProductDimensions
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*p),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, p.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (p *ProductDimensions) String() string {
+	if p == nil {
+		return "<nil>"
+	}
+	if len(p.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(p.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(p); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", p)
+}
+
+// Unit of length, width, and height.
+type ProductDimensionsUnit string
+
+const (
+	ProductDimensionsUnitMm ProductDimensionsUnit = "mm"
+	ProductDimensionsUnitCm ProductDimensionsUnit = "cm"
+	ProductDimensionsUnitM  ProductDimensionsUnit = "m"
+	ProductDimensionsUnitIn ProductDimensionsUnit = "in"
+	ProductDimensionsUnitFt ProductDimensionsUnit = "ft"
+)
+
+func NewProductDimensionsUnitFromString(s string) (ProductDimensionsUnit, error) {
+	switch s {
+	case "mm":
+		return ProductDimensionsUnitMm, nil
+	case "cm":
+		return ProductDimensionsUnitCm, nil
+	case "m":
+		return ProductDimensionsUnitM, nil
+	case "in":
+		return ProductDimensionsUnitIn, nil
+	case "ft":
+		return ProductDimensionsUnitFt, nil
+	}
+	var t ProductDimensionsUnit
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (p ProductDimensionsUnit) Ptr() *ProductDimensionsUnit {
 	return &p
 }
 
@@ -1656,27 +1899,30 @@ func (p ProductGlobalAffiliateStatus) Ptr() *ProductGlobalAffiliateStatus {
 }
 
 var (
-	productListItemFieldAccount               = big.NewInt(1 << 0)
-	productListItemFieldAverageReviewRating   = big.NewInt(1 << 1)
-	productListItemFieldCreatedAt             = big.NewInt(1 << 2)
-	productListItemFieldDefaultVariant        = big.NewInt(1 << 3)
-	productListItemFieldDescription           = big.NewInt(1 << 4)
-	productListItemFieldExperiences           = big.NewInt(1 << 5)
-	productListItemFieldExternalIdentifier    = big.NewInt(1 << 6)
-	productListItemFieldGalleryImages         = big.NewInt(1 << 7)
-	productListItemFieldHeadline              = big.NewInt(1 << 8)
-	productListItemFieldID                    = big.NewInt(1 << 9)
-	productListItemFieldLabels                = big.NewInt(1 << 10)
-	productListItemFieldLogoURL               = big.NewInt(1 << 11)
-	productListItemFieldMemberCount           = big.NewInt(1 << 12)
-	productListItemFieldMetadata              = big.NewInt(1 << 13)
-	productListItemFieldPublishedReviewsCount = big.NewInt(1 << 14)
-	productListItemFieldRoute                 = big.NewInt(1 << 15)
-	productListItemFieldTitle                 = big.NewInt(1 << 16)
-	productListItemFieldUpdatedAt             = big.NewInt(1 << 17)
-	productListItemFieldVariantAttributes     = big.NewInt(1 << 18)
-	productListItemFieldVerified              = big.NewInt(1 << 19)
-	productListItemFieldVisibility            = big.NewInt(1 << 20)
+	productListItemFieldAccount                = big.NewInt(1 << 0)
+	productListItemFieldAverageReviewRating    = big.NewInt(1 << 1)
+	productListItemFieldCollectShippingAddress = big.NewInt(1 << 2)
+	productListItemFieldCreatedAt              = big.NewInt(1 << 3)
+	productListItemFieldDefaultVariant         = big.NewInt(1 << 4)
+	productListItemFieldDescription            = big.NewInt(1 << 5)
+	productListItemFieldDimensions             = big.NewInt(1 << 6)
+	productListItemFieldExperiences            = big.NewInt(1 << 7)
+	productListItemFieldExternalIdentifier     = big.NewInt(1 << 8)
+	productListItemFieldGalleryImages          = big.NewInt(1 << 9)
+	productListItemFieldHeadline               = big.NewInt(1 << 10)
+	productListItemFieldID                     = big.NewInt(1 << 11)
+	productListItemFieldLabels                 = big.NewInt(1 << 12)
+	productListItemFieldLogoURL                = big.NewInt(1 << 13)
+	productListItemFieldMemberCount            = big.NewInt(1 << 14)
+	productListItemFieldMetadata               = big.NewInt(1 << 15)
+	productListItemFieldPublishedReviewsCount  = big.NewInt(1 << 16)
+	productListItemFieldRoute                  = big.NewInt(1 << 17)
+	productListItemFieldTitle                  = big.NewInt(1 << 18)
+	productListItemFieldUpdatedAt              = big.NewInt(1 << 19)
+	productListItemFieldVariantAttributes      = big.NewInt(1 << 20)
+	productListItemFieldVerified               = big.NewInt(1 << 21)
+	productListItemFieldVisibility             = big.NewInt(1 << 22)
+	productListItemFieldWeight                 = big.NewInt(1 << 23)
 )
 
 // productListItemNullableFields maps the wire names of ProductListItem's nullable fields (required or optional) to their field bits.
@@ -1684,12 +1930,14 @@ var productListItemNullableFields = map[string]*big.Int{
 	"account":             productListItemFieldAccount,
 	"default_variant":     productListItemFieldDefaultVariant,
 	"description":         productListItemFieldDescription,
+	"dimensions":          productListItemFieldDimensions,
 	"external_identifier": productListItemFieldExternalIdentifier,
 	"headline":            productListItemFieldHeadline,
 	"logo_url":            productListItemFieldLogoURL,
 	"metadata":            productListItemFieldMetadata,
 	"variant_attributes":  productListItemFieldVariantAttributes,
 	"visibility":          productListItemFieldVisibility,
+	"weight":              productListItemFieldWeight,
 }
 
 type ProductListItem struct {
@@ -1697,12 +1945,16 @@ type ProductListItem struct {
 	Account map[string]any `json:"account,omitempty" url:"account,omitempty"`
 	// Average star rating across published reviews for this product, from `1.0` to `5.0`. Returns `0.0` when no published-review rating is available.
 	AverageReviewRating float64 `json:"average_review_rating" url:"average_review_rating"`
+	// Whether checkout collects a shipping address, so the product ships physically. Fulfillment apps use it to skip digital items in mixed carts.
+	CollectShippingAddress bool `json:"collect_shipping_address" url:"collect_shipping_address"`
 	// When the product was created, as an ISO 8601 timestamp.
 	CreatedAt string `json:"created_at" url:"created_at"`
 	// Buyable variant to show and check out with. The configured default when that variant is buyable, otherwise the first buyable variant in product-page order. `null` when none is buyable.
 	DefaultVariant *ProductPublicVariant `json:"default_variant,omitempty" url:"default_variant,omitempty"`
 	// Written description displayed on the product page. `null` if none is set.
-	Description *string              `json:"description,omitempty" url:"description,omitempty"`
+	Description *string `json:"description,omitempty" url:"description,omitempty"`
+	// Dimensions of one item, excluding packaging, in the supplied unit. `null` if no dimensions are set.
+	Dimensions  *ProductDimensions   `json:"dimensions,omitempty" url:"dimensions,omitempty"`
 	Experiences []*ProductExperience `json:"experiences" url:"experiences"`
 	// External identifier stored on the product for your own reference.
 	ExternalIdentifier *string                `json:"external_identifier,omitempty" url:"external_identifier,omitempty"`
@@ -1732,6 +1984,8 @@ type ProductListItem struct {
 	Verified bool `json:"verified" url:"verified"`
 	// Whether the product is publicly visible, hidden, or archived.
 	Visibility *string `json:"visibility,omitempty" url:"visibility,omitempty"`
+	// Weight of one item, excluding packaging, in the supplied unit. `null` if no weight is set.
+	Weight *ProductWeight `json:"weight,omitempty" url:"weight,omitempty"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -1754,6 +2008,13 @@ func (p *ProductListItem) GetAverageReviewRating() float64 {
 	return p.AverageReviewRating
 }
 
+func (p *ProductListItem) GetCollectShippingAddress() bool {
+	if p == nil {
+		return false
+	}
+	return p.CollectShippingAddress
+}
+
 func (p *ProductListItem) GetCreatedAt() string {
 	if p == nil {
 		return ""
@@ -1773,6 +2034,13 @@ func (p *ProductListItem) GetDescription() *string {
 		return nil
 	}
 	return p.Description
+}
+
+func (p *ProductListItem) GetDimensions() *ProductDimensions {
+	if p == nil {
+		return nil
+	}
+	return p.Dimensions
 }
 
 func (p *ProductListItem) GetExperiences() []*ProductExperience {
@@ -1887,6 +2155,13 @@ func (p *ProductListItem) GetVisibility() *string {
 	return p.Visibility
 }
 
+func (p *ProductListItem) GetWeight() *ProductWeight {
+	if p == nil {
+		return nil
+	}
+	return p.Weight
+}
+
 func (p *ProductListItem) GetExtraProperties() map[string]interface{} {
 	if p == nil {
 		return nil
@@ -1917,6 +2192,13 @@ func (p *ProductListItem) SetAverageReviewRating(averageReviewRating float64) {
 	p.require(productListItemFieldAverageReviewRating)
 }
 
+// SetCollectShippingAddress sets the CollectShippingAddress field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *ProductListItem) SetCollectShippingAddress(collectShippingAddress bool) {
+	p.CollectShippingAddress = collectShippingAddress
+	p.require(productListItemFieldCollectShippingAddress)
+}
+
 // SetCreatedAt sets the CreatedAt field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
 func (p *ProductListItem) SetCreatedAt(createdAt string) {
@@ -1936,6 +2218,13 @@ func (p *ProductListItem) SetDefaultVariant(defaultVariant *ProductPublicVariant
 func (p *ProductListItem) SetDescription(description *string) {
 	p.Description = description
 	p.require(productListItemFieldDescription)
+}
+
+// SetDimensions sets the Dimensions field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *ProductListItem) SetDimensions(dimensions *ProductDimensions) {
+	p.Dimensions = dimensions
+	p.require(productListItemFieldDimensions)
 }
 
 // SetExperiences sets the Experiences field and marks it as non-optional;
@@ -2048,6 +2337,13 @@ func (p *ProductListItem) SetVerified(verified bool) {
 func (p *ProductListItem) SetVisibility(visibility *string) {
 	p.Visibility = visibility
 	p.require(productListItemFieldVisibility)
+}
+
+// SetWeight sets the Weight field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *ProductListItem) SetWeight(weight *ProductWeight) {
+	p.Weight = weight
+	p.require(productListItemFieldWeight)
 }
 
 func (p *ProductListItem) UnmarshalJSON(data []byte) error {
@@ -2455,6 +2751,139 @@ func (p ProductPublicVariantVisibility) Ptr() *ProductPublicVariantVisibility {
 	return &p
 }
 
+var (
+	productWeightFieldUnit  = big.NewInt(1 << 0)
+	productWeightFieldValue = big.NewInt(1 << 1)
+)
+
+type ProductWeight struct {
+	// Unit of weight.
+	Unit ProductWeightUnit `json:"unit" url:"unit"`
+	// Weight in the specified unit.
+	Value float64 `json:"value" url:"value"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (p *ProductWeight) GetUnit() ProductWeightUnit {
+	if p == nil {
+		return ""
+	}
+	return p.Unit
+}
+
+func (p *ProductWeight) GetValue() float64 {
+	if p == nil {
+		return 0
+	}
+	return p.Value
+}
+
+func (p *ProductWeight) GetExtraProperties() map[string]interface{} {
+	if p == nil {
+		return nil
+	}
+	return p.extraProperties
+}
+
+func (p *ProductWeight) require(field *big.Int) {
+	next := new(big.Int)
+	if p.explicitFields != nil {
+		next.Set(p.explicitFields)
+	}
+	next.Or(next, field)
+	p.explicitFields = next
+}
+
+// SetUnit sets the Unit field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *ProductWeight) SetUnit(unit ProductWeightUnit) {
+	p.Unit = unit
+	p.require(productWeightFieldUnit)
+}
+
+// SetValue sets the Value field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *ProductWeight) SetValue(value float64) {
+	p.Value = value
+	p.require(productWeightFieldValue)
+}
+
+func (p *ProductWeight) UnmarshalJSON(data []byte) error {
+	type unmarshaler ProductWeight
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*p = ProductWeight(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *p)
+	if err != nil {
+		return err
+	}
+	p.extraProperties = extraProperties
+	p.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (p *ProductWeight) MarshalJSON() ([]byte, error) {
+	type embed ProductWeight
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*p),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, p.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (p *ProductWeight) String() string {
+	if p == nil {
+		return "<nil>"
+	}
+	if len(p.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(p.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(p); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", p)
+}
+
+// Unit of weight.
+type ProductWeightUnit string
+
+const (
+	ProductWeightUnitG  ProductWeightUnit = "g"
+	ProductWeightUnitKg ProductWeightUnit = "kg"
+	ProductWeightUnitOz ProductWeightUnit = "oz"
+	ProductWeightUnitLb ProductWeightUnit = "lb"
+)
+
+func NewProductWeightUnitFromString(s string) (ProductWeightUnit, error) {
+	switch s {
+	case "g":
+		return ProductWeightUnitG, nil
+	case "kg":
+		return ProductWeightUnitKg, nil
+	case "oz":
+		return ProductWeightUnitOz, nil
+	case "lb":
+		return ProductWeightUnitLb, nil
+	}
+	var t ProductWeightUnit
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (p ProductWeightUnit) Ptr() *ProductWeightUnit {
+	return &p
+}
+
 // The call-to-action button label.
 type CreateProductsRequestCustomCta string
 
@@ -2508,6 +2937,177 @@ func NewCreateProductsRequestCustomCtaFromString(s string) (CreateProductsReques
 }
 
 func (c CreateProductsRequestCustomCta) Ptr() *CreateProductsRequestCustomCta {
+	return &c
+}
+
+var (
+	createProductsRequestDimensionsFieldHeight = big.NewInt(1 << 0)
+	createProductsRequestDimensionsFieldLength = big.NewInt(1 << 1)
+	createProductsRequestDimensionsFieldUnit   = big.NewInt(1 << 2)
+	createProductsRequestDimensionsFieldWidth  = big.NewInt(1 << 3)
+)
+
+// Dimensions of one item, excluding packaging. Replaces all dimensions. Send `null` to clear them.
+type CreateProductsRequestDimensions struct {
+	// Item height in the specified unit.
+	Height float64 `json:"height" url:"height"`
+	// Item length in the specified unit.
+	Length float64 `json:"length" url:"length"`
+	// Unit for length, width, and height.
+	Unit CreateProductsRequestDimensionsUnit `json:"unit" url:"unit"`
+	// Item width in the specified unit.
+	Width float64 `json:"width" url:"width"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (c *CreateProductsRequestDimensions) GetHeight() float64 {
+	if c == nil {
+		return 0
+	}
+	return c.Height
+}
+
+func (c *CreateProductsRequestDimensions) GetLength() float64 {
+	if c == nil {
+		return 0
+	}
+	return c.Length
+}
+
+func (c *CreateProductsRequestDimensions) GetUnit() CreateProductsRequestDimensionsUnit {
+	if c == nil {
+		return ""
+	}
+	return c.Unit
+}
+
+func (c *CreateProductsRequestDimensions) GetWidth() float64 {
+	if c == nil {
+		return 0
+	}
+	return c.Width
+}
+
+func (c *CreateProductsRequestDimensions) GetExtraProperties() map[string]interface{} {
+	if c == nil {
+		return nil
+	}
+	return c.extraProperties
+}
+
+func (c *CreateProductsRequestDimensions) require(field *big.Int) {
+	next := new(big.Int)
+	if c.explicitFields != nil {
+		next.Set(c.explicitFields)
+	}
+	next.Or(next, field)
+	c.explicitFields = next
+}
+
+// SetHeight sets the Height field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateProductsRequestDimensions) SetHeight(height float64) {
+	c.Height = height
+	c.require(createProductsRequestDimensionsFieldHeight)
+}
+
+// SetLength sets the Length field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateProductsRequestDimensions) SetLength(length float64) {
+	c.Length = length
+	c.require(createProductsRequestDimensionsFieldLength)
+}
+
+// SetUnit sets the Unit field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateProductsRequestDimensions) SetUnit(unit CreateProductsRequestDimensionsUnit) {
+	c.Unit = unit
+	c.require(createProductsRequestDimensionsFieldUnit)
+}
+
+// SetWidth sets the Width field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateProductsRequestDimensions) SetWidth(width float64) {
+	c.Width = width
+	c.require(createProductsRequestDimensionsFieldWidth)
+}
+
+func (c *CreateProductsRequestDimensions) UnmarshalJSON(data []byte) error {
+	type unmarshaler CreateProductsRequestDimensions
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*c = CreateProductsRequestDimensions(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *c)
+	if err != nil {
+		return err
+	}
+	c.extraProperties = extraProperties
+	c.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (c *CreateProductsRequestDimensions) MarshalJSON() ([]byte, error) {
+	type embed CreateProductsRequestDimensions
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*c),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, c.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (c *CreateProductsRequestDimensions) String() string {
+	if c == nil {
+		return "<nil>"
+	}
+	if len(c.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(c.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(c); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", c)
+}
+
+// Unit for length, width, and height.
+type CreateProductsRequestDimensionsUnit string
+
+const (
+	CreateProductsRequestDimensionsUnitMm CreateProductsRequestDimensionsUnit = "mm"
+	CreateProductsRequestDimensionsUnitCm CreateProductsRequestDimensionsUnit = "cm"
+	CreateProductsRequestDimensionsUnitM  CreateProductsRequestDimensionsUnit = "m"
+	CreateProductsRequestDimensionsUnitIn CreateProductsRequestDimensionsUnit = "in"
+	CreateProductsRequestDimensionsUnitFt CreateProductsRequestDimensionsUnit = "ft"
+)
+
+func NewCreateProductsRequestDimensionsUnitFromString(s string) (CreateProductsRequestDimensionsUnit, error) {
+	switch s {
+	case "mm":
+		return CreateProductsRequestDimensionsUnitMm, nil
+	case "cm":
+		return CreateProductsRequestDimensionsUnitCm, nil
+	case "m":
+		return CreateProductsRequestDimensionsUnitM, nil
+	case "in":
+		return CreateProductsRequestDimensionsUnitIn, nil
+	case "ft":
+		return CreateProductsRequestDimensionsUnitFt, nil
+	}
+	var t CreateProductsRequestDimensionsUnit
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (c CreateProductsRequestDimensionsUnit) Ptr() *CreateProductsRequestDimensionsUnit {
 	return &c
 }
 
@@ -2658,6 +3258,140 @@ func NewCreateProductsRequestMemberAffiliateStatusFromString(s string) (CreatePr
 }
 
 func (c CreateProductsRequestMemberAffiliateStatus) Ptr() *CreateProductsRequestMemberAffiliateStatus {
+	return &c
+}
+
+var (
+	createProductsRequestWeightFieldUnit  = big.NewInt(1 << 0)
+	createProductsRequestWeightFieldValue = big.NewInt(1 << 1)
+)
+
+// Weight of one item, excluding packaging. Replaces the whole weight. Send `null` to clear it.
+type CreateProductsRequestWeight struct {
+	// Unit of weight.
+	Unit CreateProductsRequestWeightUnit `json:"unit" url:"unit"`
+	// Weight in the specified unit, with up to six decimal places.
+	Value float64 `json:"value" url:"value"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (c *CreateProductsRequestWeight) GetUnit() CreateProductsRequestWeightUnit {
+	if c == nil {
+		return ""
+	}
+	return c.Unit
+}
+
+func (c *CreateProductsRequestWeight) GetValue() float64 {
+	if c == nil {
+		return 0
+	}
+	return c.Value
+}
+
+func (c *CreateProductsRequestWeight) GetExtraProperties() map[string]interface{} {
+	if c == nil {
+		return nil
+	}
+	return c.extraProperties
+}
+
+func (c *CreateProductsRequestWeight) require(field *big.Int) {
+	next := new(big.Int)
+	if c.explicitFields != nil {
+		next.Set(c.explicitFields)
+	}
+	next.Or(next, field)
+	c.explicitFields = next
+}
+
+// SetUnit sets the Unit field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateProductsRequestWeight) SetUnit(unit CreateProductsRequestWeightUnit) {
+	c.Unit = unit
+	c.require(createProductsRequestWeightFieldUnit)
+}
+
+// SetValue sets the Value field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateProductsRequestWeight) SetValue(value float64) {
+	c.Value = value
+	c.require(createProductsRequestWeightFieldValue)
+}
+
+func (c *CreateProductsRequestWeight) UnmarshalJSON(data []byte) error {
+	type unmarshaler CreateProductsRequestWeight
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*c = CreateProductsRequestWeight(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *c)
+	if err != nil {
+		return err
+	}
+	c.extraProperties = extraProperties
+	c.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (c *CreateProductsRequestWeight) MarshalJSON() ([]byte, error) {
+	type embed CreateProductsRequestWeight
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*c),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, c.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (c *CreateProductsRequestWeight) String() string {
+	if c == nil {
+		return "<nil>"
+	}
+	if len(c.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(c.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(c); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", c)
+}
+
+// Unit of weight.
+type CreateProductsRequestWeightUnit string
+
+const (
+	CreateProductsRequestWeightUnitG  CreateProductsRequestWeightUnit = "g"
+	CreateProductsRequestWeightUnitKg CreateProductsRequestWeightUnit = "kg"
+	CreateProductsRequestWeightUnitOz CreateProductsRequestWeightUnit = "oz"
+	CreateProductsRequestWeightUnitLb CreateProductsRequestWeightUnit = "lb"
+)
+
+func NewCreateProductsRequestWeightUnitFromString(s string) (CreateProductsRequestWeightUnit, error) {
+	switch s {
+	case "g":
+		return CreateProductsRequestWeightUnitG, nil
+	case "kg":
+		return CreateProductsRequestWeightUnitKg, nil
+	case "oz":
+		return CreateProductsRequestWeightUnitOz, nil
+	case "lb":
+		return CreateProductsRequestWeightUnitLb, nil
+	}
+	var t CreateProductsRequestWeightUnit
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (c CreateProductsRequestWeightUnit) Ptr() *CreateProductsRequestWeightUnit {
 	return &c
 }
 
@@ -4563,6 +5297,177 @@ func (u *UpdateProductsRequestBannerImage) String() string {
 }
 
 var (
+	updateProductsRequestDimensionsFieldHeight = big.NewInt(1 << 0)
+	updateProductsRequestDimensionsFieldLength = big.NewInt(1 << 1)
+	updateProductsRequestDimensionsFieldUnit   = big.NewInt(1 << 2)
+	updateProductsRequestDimensionsFieldWidth  = big.NewInt(1 << 3)
+)
+
+// Dimensions of one item, excluding packaging. Replaces all dimensions. Send `null` to clear them.
+type UpdateProductsRequestDimensions struct {
+	// Item height in the specified unit.
+	Height float64 `json:"height" url:"height"`
+	// Item length in the specified unit.
+	Length float64 `json:"length" url:"length"`
+	// Unit for length, width, and height.
+	Unit UpdateProductsRequestDimensionsUnit `json:"unit" url:"unit"`
+	// Item width in the specified unit.
+	Width float64 `json:"width" url:"width"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (u *UpdateProductsRequestDimensions) GetHeight() float64 {
+	if u == nil {
+		return 0
+	}
+	return u.Height
+}
+
+func (u *UpdateProductsRequestDimensions) GetLength() float64 {
+	if u == nil {
+		return 0
+	}
+	return u.Length
+}
+
+func (u *UpdateProductsRequestDimensions) GetUnit() UpdateProductsRequestDimensionsUnit {
+	if u == nil {
+		return ""
+	}
+	return u.Unit
+}
+
+func (u *UpdateProductsRequestDimensions) GetWidth() float64 {
+	if u == nil {
+		return 0
+	}
+	return u.Width
+}
+
+func (u *UpdateProductsRequestDimensions) GetExtraProperties() map[string]interface{} {
+	if u == nil {
+		return nil
+	}
+	return u.extraProperties
+}
+
+func (u *UpdateProductsRequestDimensions) require(field *big.Int) {
+	next := new(big.Int)
+	if u.explicitFields != nil {
+		next.Set(u.explicitFields)
+	}
+	next.Or(next, field)
+	u.explicitFields = next
+}
+
+// SetHeight sets the Height field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateProductsRequestDimensions) SetHeight(height float64) {
+	u.Height = height
+	u.require(updateProductsRequestDimensionsFieldHeight)
+}
+
+// SetLength sets the Length field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateProductsRequestDimensions) SetLength(length float64) {
+	u.Length = length
+	u.require(updateProductsRequestDimensionsFieldLength)
+}
+
+// SetUnit sets the Unit field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateProductsRequestDimensions) SetUnit(unit UpdateProductsRequestDimensionsUnit) {
+	u.Unit = unit
+	u.require(updateProductsRequestDimensionsFieldUnit)
+}
+
+// SetWidth sets the Width field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateProductsRequestDimensions) SetWidth(width float64) {
+	u.Width = width
+	u.require(updateProductsRequestDimensionsFieldWidth)
+}
+
+func (u *UpdateProductsRequestDimensions) UnmarshalJSON(data []byte) error {
+	type unmarshaler UpdateProductsRequestDimensions
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*u = UpdateProductsRequestDimensions(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *u)
+	if err != nil {
+		return err
+	}
+	u.extraProperties = extraProperties
+	u.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (u *UpdateProductsRequestDimensions) MarshalJSON() ([]byte, error) {
+	type embed UpdateProductsRequestDimensions
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*u),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, u.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (u *UpdateProductsRequestDimensions) String() string {
+	if u == nil {
+		return "<nil>"
+	}
+	if len(u.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(u.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(u); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", u)
+}
+
+// Unit for length, width, and height.
+type UpdateProductsRequestDimensionsUnit string
+
+const (
+	UpdateProductsRequestDimensionsUnitMm UpdateProductsRequestDimensionsUnit = "mm"
+	UpdateProductsRequestDimensionsUnitCm UpdateProductsRequestDimensionsUnit = "cm"
+	UpdateProductsRequestDimensionsUnitM  UpdateProductsRequestDimensionsUnit = "m"
+	UpdateProductsRequestDimensionsUnitIn UpdateProductsRequestDimensionsUnit = "in"
+	UpdateProductsRequestDimensionsUnitFt UpdateProductsRequestDimensionsUnit = "ft"
+)
+
+func NewUpdateProductsRequestDimensionsUnitFromString(s string) (UpdateProductsRequestDimensionsUnit, error) {
+	switch s {
+	case "mm":
+		return UpdateProductsRequestDimensionsUnitMm, nil
+	case "cm":
+		return UpdateProductsRequestDimensionsUnitCm, nil
+	case "m":
+		return UpdateProductsRequestDimensionsUnitM, nil
+	case "in":
+		return UpdateProductsRequestDimensionsUnitIn, nil
+	case "ft":
+		return UpdateProductsRequestDimensionsUnitFt, nil
+	}
+	var t UpdateProductsRequestDimensionsUnit
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (u UpdateProductsRequestDimensionsUnit) Ptr() *UpdateProductsRequestDimensionsUnit {
+	return &u
+}
+
+var (
 	updateProductsRequestGalleryImagesItemFieldDirectUploadID = big.NewInt(1 << 0)
 	updateProductsRequestGalleryImagesItemFieldID             = big.NewInt(1 << 1)
 )
@@ -4667,6 +5572,140 @@ func (u *UpdateProductsRequestGalleryImagesItem) String() string {
 }
 
 var (
+	updateProductsRequestWeightFieldUnit  = big.NewInt(1 << 0)
+	updateProductsRequestWeightFieldValue = big.NewInt(1 << 1)
+)
+
+// Weight of one item, excluding packaging. Replaces the whole weight. Send `null` to clear it.
+type UpdateProductsRequestWeight struct {
+	// Unit of weight.
+	Unit UpdateProductsRequestWeightUnit `json:"unit" url:"unit"`
+	// Weight in the specified unit, with up to six decimal places.
+	Value float64 `json:"value" url:"value"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (u *UpdateProductsRequestWeight) GetUnit() UpdateProductsRequestWeightUnit {
+	if u == nil {
+		return ""
+	}
+	return u.Unit
+}
+
+func (u *UpdateProductsRequestWeight) GetValue() float64 {
+	if u == nil {
+		return 0
+	}
+	return u.Value
+}
+
+func (u *UpdateProductsRequestWeight) GetExtraProperties() map[string]interface{} {
+	if u == nil {
+		return nil
+	}
+	return u.extraProperties
+}
+
+func (u *UpdateProductsRequestWeight) require(field *big.Int) {
+	next := new(big.Int)
+	if u.explicitFields != nil {
+		next.Set(u.explicitFields)
+	}
+	next.Or(next, field)
+	u.explicitFields = next
+}
+
+// SetUnit sets the Unit field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateProductsRequestWeight) SetUnit(unit UpdateProductsRequestWeightUnit) {
+	u.Unit = unit
+	u.require(updateProductsRequestWeightFieldUnit)
+}
+
+// SetValue sets the Value field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateProductsRequestWeight) SetValue(value float64) {
+	u.Value = value
+	u.require(updateProductsRequestWeightFieldValue)
+}
+
+func (u *UpdateProductsRequestWeight) UnmarshalJSON(data []byte) error {
+	type unmarshaler UpdateProductsRequestWeight
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*u = UpdateProductsRequestWeight(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *u)
+	if err != nil {
+		return err
+	}
+	u.extraProperties = extraProperties
+	u.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (u *UpdateProductsRequestWeight) MarshalJSON() ([]byte, error) {
+	type embed UpdateProductsRequestWeight
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*u),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, u.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (u *UpdateProductsRequestWeight) String() string {
+	if u == nil {
+		return "<nil>"
+	}
+	if len(u.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(u.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(u); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", u)
+}
+
+// Unit of weight.
+type UpdateProductsRequestWeightUnit string
+
+const (
+	UpdateProductsRequestWeightUnitG  UpdateProductsRequestWeightUnit = "g"
+	UpdateProductsRequestWeightUnitKg UpdateProductsRequestWeightUnit = "kg"
+	UpdateProductsRequestWeightUnitOz UpdateProductsRequestWeightUnit = "oz"
+	UpdateProductsRequestWeightUnitLb UpdateProductsRequestWeightUnit = "lb"
+)
+
+func NewUpdateProductsRequestWeightUnitFromString(s string) (UpdateProductsRequestWeightUnit, error) {
+	switch s {
+	case "g":
+		return UpdateProductsRequestWeightUnitG, nil
+	case "kg":
+		return UpdateProductsRequestWeightUnitKg, nil
+	case "oz":
+		return UpdateProductsRequestWeightUnitOz, nil
+	case "lb":
+		return UpdateProductsRequestWeightUnitLb, nil
+	}
+	var t UpdateProductsRequestWeightUnit
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (u UpdateProductsRequestWeightUnit) Ptr() *UpdateProductsRequestWeightUnit {
+	return &u
+}
+
+var (
 	unpublishProductsRequestFieldID = big.NewInt(1 << 0)
 )
 
@@ -4698,14 +5737,16 @@ var (
 	updateProductsRequestFieldID                 = big.NewInt(1 << 0)
 	updateProductsRequestFieldBannerImage        = big.NewInt(1 << 1)
 	updateProductsRequestFieldDescription        = big.NewInt(1 << 2)
-	updateProductsRequestFieldGalleryImages      = big.NewInt(1 << 3)
-	updateProductsRequestFieldHeadline           = big.NewInt(1 << 4)
-	updateProductsRequestFieldLabels             = big.NewInt(1 << 5)
-	updateProductsRequestFieldMetadata           = big.NewInt(1 << 6)
-	updateProductsRequestFieldProductTaxCodeID   = big.NewInt(1 << 7)
-	updateProductsRequestFieldSendWelcomeMessage = big.NewInt(1 << 8)
-	updateProductsRequestFieldTitle              = big.NewInt(1 << 9)
-	updateProductsRequestFieldVisibility         = big.NewInt(1 << 10)
+	updateProductsRequestFieldDimensions         = big.NewInt(1 << 3)
+	updateProductsRequestFieldGalleryImages      = big.NewInt(1 << 4)
+	updateProductsRequestFieldHeadline           = big.NewInt(1 << 5)
+	updateProductsRequestFieldLabels             = big.NewInt(1 << 6)
+	updateProductsRequestFieldMetadata           = big.NewInt(1 << 7)
+	updateProductsRequestFieldProductTaxCodeID   = big.NewInt(1 << 8)
+	updateProductsRequestFieldSendWelcomeMessage = big.NewInt(1 << 9)
+	updateProductsRequestFieldTitle              = big.NewInt(1 << 10)
+	updateProductsRequestFieldVisibility         = big.NewInt(1 << 11)
+	updateProductsRequestFieldWeight             = big.NewInt(1 << 12)
 )
 
 type UpdateProductsRequest struct {
@@ -4715,6 +5756,8 @@ type UpdateProductsRequest struct {
 	BannerImage *UpdateProductsRequestBannerImage `json:"banner_image,omitempty" url:"-"`
 	// A written description displayed on the product page. Maximum 1,500 characters.
 	Description *string `json:"description,omitempty" url:"-"`
+	// Dimensions of one item, excluding packaging. Replaces all dimensions. Send `null` to clear them.
+	Dimensions *UpdateProductsRequestDimensions `json:"dimensions,omitempty" url:"-"`
 	// Images or videos displayed in the product gallery, in display order. Replaces the existing gallery. Send an empty array to clear it; omit or pass null to leave it unchanged. A banner image does not populate the gallery.
 	GalleryImages []*UpdateProductsRequestGalleryImagesItem `json:"gallery_images,omitempty" url:"-"`
 	// A short marketing headline for the product page. Maximum 80 characters.
@@ -4731,6 +5774,8 @@ type UpdateProductsRequest struct {
 	Title *string `json:"title,omitempty" url:"-"`
 	// Whether the product is visible to customers.
 	Visibility *string `json:"visibility,omitempty" url:"-"`
+	// Weight of one item, excluding packaging. Replaces the whole weight. Send `null` to clear it.
+	Weight *UpdateProductsRequestWeight `json:"weight,omitempty" url:"-"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -4764,6 +5809,13 @@ func (u *UpdateProductsRequest) SetBannerImage(bannerImage *UpdateProductsReques
 func (u *UpdateProductsRequest) SetDescription(description *string) {
 	u.Description = description
 	u.require(updateProductsRequestFieldDescription)
+}
+
+// SetDimensions sets the Dimensions field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateProductsRequest) SetDimensions(dimensions *UpdateProductsRequestDimensions) {
+	u.Dimensions = dimensions
+	u.require(updateProductsRequestFieldDimensions)
 }
 
 // SetGalleryImages sets the GalleryImages field and marks it as non-optional;
@@ -4820,6 +5872,13 @@ func (u *UpdateProductsRequest) SetTitle(title *string) {
 func (u *UpdateProductsRequest) SetVisibility(visibility *string) {
 	u.Visibility = visibility
 	u.require(updateProductsRequestFieldVisibility)
+}
+
+// SetWeight sets the Weight field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateProductsRequest) SetWeight(weight *UpdateProductsRequestWeight) {
+	u.Weight = weight
+	u.require(updateProductsRequestFieldWeight)
 }
 
 func (u *UpdateProductsRequest) UnmarshalJSON(data []byte) error {
