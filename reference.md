@@ -28204,6 +28204,184 @@ client.Messages.Create(
 </dl>
 </details>
 
+<details><summary><code>client.Messages.Search() -> *whopsdk.SearchMessagesResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Search messages in chats and direct messages accessible to the authenticated user. Select the channel kinds to search with the kind filter. Results use the same message fields as channel history. An account filter includes only chat messages and direct messages belonging to that account. Use a channel filter to search within one chat. Support chats are not included. Search indexes can take time to reflect changes. Changes to chat membership can take up to 60 seconds to affect search access. Pages can contain fewer than `first` messages, or no messages, even when `has_next_page` is `true`. Continue with `end_cursor` and the same filters while `has_next_page` is `true`.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```go
+request := &whopsdk.SearchMessagesRequest{}
+client.Messages.Search(
+    context.TODO(),
+    request,
+)
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**kind:** `*whopsdk.SearchMessagesRequestKindItem` — Channel kinds to search. Required unless `channel_id` or `experience_id` identifies the kind. `private` includes direct messages and groups. `community` includes chats.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**query:** `*string` — Text to search for. Omit to filter accessible messages.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**accountID:** `*string` — Account ID, prefixed `biz_`. Limits chat messages and direct messages to this account.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**experienceID:** `*string` — Experience ID, prefixed `exp_`. Limits messages to this experience and excludes direct messages.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**channelID:** `*string` — Channel ID. Search messages in this channel only.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**authorUserID:** `*string` — User ID of the message author, prefixed `user_`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**mentionedUserIDs:** `*string` — Return messages that mention any of these user IDs.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**contentTypes:** `*whopsdk.SearchMessagesRequestContentTypesItem` — Return messages with any of these attachment or content types.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**pinned:** `*bool` — Filter messages by whether they are pinned.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**messageType:** `*whopsdk.SearchMessagesRequestMessageType` — Message type to search. System messages are excluded from search.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**createdAfter:** `*string` — Return messages created after this ISO 8601 timestamp.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**createdBefore:** `*string` — Return messages created before this ISO 8601 timestamp.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**order:** `*whopsdk.SearchMessagesRequestOrder` — How to sort messages.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**direction:** `*whopsdk.SearchMessagesRequestDirection` — Sort direction.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**first:** `*int` — Number of results to return from the start of the range.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**after:** `*string` — Return results after this cursor. Use `page_info.end_cursor` from the previous response to fetch the next page.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 <details><summary><code>client.Messages.Retrieve(ID) -> *whopsdk.ChatMessage</code></summary>
 <dl>
 <dd>

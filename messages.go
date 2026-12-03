@@ -578,6 +578,184 @@ func (r *RetrieveMessagesRequest) SetIncludeReplyingToMessage(includeReplyingToM
 }
 
 var (
+	searchMessagesRequestFieldKind             = big.NewInt(1 << 0)
+	searchMessagesRequestFieldQuery            = big.NewInt(1 << 1)
+	searchMessagesRequestFieldAccountID        = big.NewInt(1 << 2)
+	searchMessagesRequestFieldExperienceID     = big.NewInt(1 << 3)
+	searchMessagesRequestFieldChannelID        = big.NewInt(1 << 4)
+	searchMessagesRequestFieldAuthorUserID     = big.NewInt(1 << 5)
+	searchMessagesRequestFieldMentionedUserIDs = big.NewInt(1 << 6)
+	searchMessagesRequestFieldContentTypes     = big.NewInt(1 << 7)
+	searchMessagesRequestFieldPinned           = big.NewInt(1 << 8)
+	searchMessagesRequestFieldMessageType      = big.NewInt(1 << 9)
+	searchMessagesRequestFieldCreatedAfter     = big.NewInt(1 << 10)
+	searchMessagesRequestFieldCreatedBefore    = big.NewInt(1 << 11)
+	searchMessagesRequestFieldOrder            = big.NewInt(1 << 12)
+	searchMessagesRequestFieldDirection        = big.NewInt(1 << 13)
+	searchMessagesRequestFieldFirst            = big.NewInt(1 << 14)
+	searchMessagesRequestFieldAfter            = big.NewInt(1 << 15)
+)
+
+type SearchMessagesRequest struct {
+	// Channel kinds to search. Required unless `channel_id` or `experience_id` identifies the kind. `private` includes direct messages and groups. `community` includes chats.
+	Kind []*SearchMessagesRequestKindItem `json:"-" url:"kind,omitempty"`
+	// Text to search for. Omit to filter accessible messages.
+	Query *string `json:"-" url:"query,omitempty"`
+	// Account ID, prefixed `biz_`. Limits chat messages and direct messages to this account.
+	AccountID *string `json:"-" url:"account_id,omitempty"`
+	// Experience ID, prefixed `exp_`. Limits messages to this experience and excludes direct messages.
+	ExperienceID *string `json:"-" url:"experience_id,omitempty"`
+	// Channel ID. Search messages in this channel only.
+	ChannelID *string `json:"-" url:"channel_id,omitempty"`
+	// User ID of the message author, prefixed `user_`.
+	AuthorUserID *string `json:"-" url:"author_user_id,omitempty"`
+	// Return messages that mention any of these user IDs.
+	MentionedUserIDs []*string `json:"-" url:"mentioned_user_ids,omitempty"`
+	// Return messages with any of these attachment or content types.
+	ContentTypes []*SearchMessagesRequestContentTypesItem `json:"-" url:"content_types,omitempty"`
+	// Filter messages by whether they are pinned.
+	Pinned *bool `json:"-" url:"pinned,omitempty"`
+	// Message type to search. System messages are excluded from search.
+	MessageType *SearchMessagesRequestMessageType `json:"-" url:"message_type,omitempty"`
+	// Return messages created after this ISO 8601 timestamp.
+	CreatedAfter *string `json:"-" url:"created_after,omitempty"`
+	// Return messages created before this ISO 8601 timestamp.
+	CreatedBefore *string `json:"-" url:"created_before,omitempty"`
+	// How to sort messages.
+	Order *SearchMessagesRequestOrder `json:"-" url:"order,omitempty"`
+	// Sort direction.
+	Direction *SearchMessagesRequestDirection `json:"-" url:"direction,omitempty"`
+	// Number of results to return from the start of the range.
+	First *int `json:"-" url:"first,omitempty"`
+	// Return results after this cursor. Use `page_info.end_cursor` from the previous response to fetch the next page.
+	After *string `json:"-" url:"after,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+}
+
+func (s *SearchMessagesRequest) require(field *big.Int) {
+	next := new(big.Int)
+	if s.explicitFields != nil {
+		next.Set(s.explicitFields)
+	}
+	next.Or(next, field)
+	s.explicitFields = next
+}
+
+// SetKind sets the Kind field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SearchMessagesRequest) SetKind(kind []*SearchMessagesRequestKindItem) {
+	s.Kind = kind
+	s.require(searchMessagesRequestFieldKind)
+}
+
+// SetQuery sets the Query field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SearchMessagesRequest) SetQuery(query *string) {
+	s.Query = query
+	s.require(searchMessagesRequestFieldQuery)
+}
+
+// SetAccountID sets the AccountID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SearchMessagesRequest) SetAccountID(accountID *string) {
+	s.AccountID = accountID
+	s.require(searchMessagesRequestFieldAccountID)
+}
+
+// SetExperienceID sets the ExperienceID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SearchMessagesRequest) SetExperienceID(experienceID *string) {
+	s.ExperienceID = experienceID
+	s.require(searchMessagesRequestFieldExperienceID)
+}
+
+// SetChannelID sets the ChannelID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SearchMessagesRequest) SetChannelID(channelID *string) {
+	s.ChannelID = channelID
+	s.require(searchMessagesRequestFieldChannelID)
+}
+
+// SetAuthorUserID sets the AuthorUserID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SearchMessagesRequest) SetAuthorUserID(authorUserID *string) {
+	s.AuthorUserID = authorUserID
+	s.require(searchMessagesRequestFieldAuthorUserID)
+}
+
+// SetMentionedUserIDs sets the MentionedUserIDs field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SearchMessagesRequest) SetMentionedUserIDs(mentionedUserIDs []*string) {
+	s.MentionedUserIDs = mentionedUserIDs
+	s.require(searchMessagesRequestFieldMentionedUserIDs)
+}
+
+// SetContentTypes sets the ContentTypes field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SearchMessagesRequest) SetContentTypes(contentTypes []*SearchMessagesRequestContentTypesItem) {
+	s.ContentTypes = contentTypes
+	s.require(searchMessagesRequestFieldContentTypes)
+}
+
+// SetPinned sets the Pinned field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SearchMessagesRequest) SetPinned(pinned *bool) {
+	s.Pinned = pinned
+	s.require(searchMessagesRequestFieldPinned)
+}
+
+// SetMessageType sets the MessageType field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SearchMessagesRequest) SetMessageType(messageType *SearchMessagesRequestMessageType) {
+	s.MessageType = messageType
+	s.require(searchMessagesRequestFieldMessageType)
+}
+
+// SetCreatedAfter sets the CreatedAfter field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SearchMessagesRequest) SetCreatedAfter(createdAfter *string) {
+	s.CreatedAfter = createdAfter
+	s.require(searchMessagesRequestFieldCreatedAfter)
+}
+
+// SetCreatedBefore sets the CreatedBefore field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SearchMessagesRequest) SetCreatedBefore(createdBefore *string) {
+	s.CreatedBefore = createdBefore
+	s.require(searchMessagesRequestFieldCreatedBefore)
+}
+
+// SetOrder sets the Order field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SearchMessagesRequest) SetOrder(order *SearchMessagesRequestOrder) {
+	s.Order = order
+	s.require(searchMessagesRequestFieldOrder)
+}
+
+// SetDirection sets the Direction field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SearchMessagesRequest) SetDirection(direction *SearchMessagesRequestDirection) {
+	s.Direction = direction
+	s.require(searchMessagesRequestFieldDirection)
+}
+
+// SetFirst sets the First field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SearchMessagesRequest) SetFirst(first *int) {
+	s.First = first
+	s.require(searchMessagesRequestFieldFirst)
+}
+
+// SetAfter sets the After field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SearchMessagesRequest) SetAfter(after *string) {
+	s.After = after
+	s.require(searchMessagesRequestFieldAfter)
+}
+
+var (
 	chatReactionFieldCreatedAt = big.NewInt(1 << 0)
 	chatReactionFieldEmoji     = big.NewInt(1 << 1)
 	chatReactionFieldUser      = big.NewInt(1 << 2)
@@ -2497,6 +2675,380 @@ func NewPostChatMessageCreatedPayloadTypeFromString(s string) (PostChatMessageCr
 
 func (p PostChatMessageCreatedPayloadType) Ptr() *PostChatMessageCreatedPayloadType {
 	return &p
+}
+
+type SearchMessagesRequestContentTypesItem string
+
+const (
+	SearchMessagesRequestContentTypesItemImage SearchMessagesRequestContentTypesItem = "image"
+	SearchMessagesRequestContentTypesItemVideo SearchMessagesRequestContentTypesItem = "video"
+	SearchMessagesRequestContentTypesItemAudio SearchMessagesRequestContentTypesItem = "audio"
+	SearchMessagesRequestContentTypesItemFile  SearchMessagesRequestContentTypesItem = "file"
+	SearchMessagesRequestContentTypesItemPoll  SearchMessagesRequestContentTypesItem = "poll"
+	SearchMessagesRequestContentTypesItemLink  SearchMessagesRequestContentTypesItem = "link"
+	SearchMessagesRequestContentTypesItemEmbed SearchMessagesRequestContentTypesItem = "embed"
+)
+
+func NewSearchMessagesRequestContentTypesItemFromString(s string) (SearchMessagesRequestContentTypesItem, error) {
+	switch s {
+	case "image":
+		return SearchMessagesRequestContentTypesItemImage, nil
+	case "video":
+		return SearchMessagesRequestContentTypesItemVideo, nil
+	case "audio":
+		return SearchMessagesRequestContentTypesItemAudio, nil
+	case "file":
+		return SearchMessagesRequestContentTypesItemFile, nil
+	case "poll":
+		return SearchMessagesRequestContentTypesItemPoll, nil
+	case "link":
+		return SearchMessagesRequestContentTypesItemLink, nil
+	case "embed":
+		return SearchMessagesRequestContentTypesItemEmbed, nil
+	}
+	var t SearchMessagesRequestContentTypesItem
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (s SearchMessagesRequestContentTypesItem) Ptr() *SearchMessagesRequestContentTypesItem {
+	return &s
+}
+
+type SearchMessagesRequestDirection string
+
+const (
+	SearchMessagesRequestDirectionAsc  SearchMessagesRequestDirection = "asc"
+	SearchMessagesRequestDirectionDesc SearchMessagesRequestDirection = "desc"
+)
+
+func NewSearchMessagesRequestDirectionFromString(s string) (SearchMessagesRequestDirection, error) {
+	switch s {
+	case "asc":
+		return SearchMessagesRequestDirectionAsc, nil
+	case "desc":
+		return SearchMessagesRequestDirectionDesc, nil
+	}
+	var t SearchMessagesRequestDirection
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (s SearchMessagesRequestDirection) Ptr() *SearchMessagesRequestDirection {
+	return &s
+}
+
+type SearchMessagesRequestKindItem string
+
+const (
+	SearchMessagesRequestKindItemPrivate   SearchMessagesRequestKindItem = "private"
+	SearchMessagesRequestKindItemCommunity SearchMessagesRequestKindItem = "community"
+)
+
+func NewSearchMessagesRequestKindItemFromString(s string) (SearchMessagesRequestKindItem, error) {
+	switch s {
+	case "private":
+		return SearchMessagesRequestKindItemPrivate, nil
+	case "community":
+		return SearchMessagesRequestKindItemCommunity, nil
+	}
+	var t SearchMessagesRequestKindItem
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (s SearchMessagesRequestKindItem) Ptr() *SearchMessagesRequestKindItem {
+	return &s
+}
+
+type SearchMessagesRequestMessageType string
+
+const (
+	SearchMessagesRequestMessageTypeRegular   SearchMessagesRequestMessageType = "regular"
+	SearchMessagesRequestMessageTypeSystem    SearchMessagesRequestMessageType = "system"
+	SearchMessagesRequestMessageTypeAutomated SearchMessagesRequestMessageType = "automated"
+)
+
+func NewSearchMessagesRequestMessageTypeFromString(s string) (SearchMessagesRequestMessageType, error) {
+	switch s {
+	case "regular":
+		return SearchMessagesRequestMessageTypeRegular, nil
+	case "system":
+		return SearchMessagesRequestMessageTypeSystem, nil
+	case "automated":
+		return SearchMessagesRequestMessageTypeAutomated, nil
+	}
+	var t SearchMessagesRequestMessageType
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (s SearchMessagesRequestMessageType) Ptr() *SearchMessagesRequestMessageType {
+	return &s
+}
+
+type SearchMessagesRequestOrder string
+
+const (
+	SearchMessagesRequestOrderCreatedAt SearchMessagesRequestOrder = "created_at"
+)
+
+func NewSearchMessagesRequestOrderFromString(s string) (SearchMessagesRequestOrder, error) {
+	switch s {
+	case "created_at":
+		return SearchMessagesRequestOrderCreatedAt, nil
+	}
+	var t SearchMessagesRequestOrder
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (s SearchMessagesRequestOrder) Ptr() *SearchMessagesRequestOrder {
+	return &s
+}
+
+var (
+	searchMessagesResponseFieldData     = big.NewInt(1 << 0)
+	searchMessagesResponseFieldPageInfo = big.NewInt(1 << 1)
+)
+
+type SearchMessagesResponse struct {
+	Data     []*ChatMessage                  `json:"data" url:"data"`
+	PageInfo *SearchMessagesResponsePageInfo `json:"page_info" url:"page_info"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (s *SearchMessagesResponse) GetData() []*ChatMessage {
+	if s == nil {
+		return nil
+	}
+	return s.Data
+}
+
+func (s *SearchMessagesResponse) GetPageInfo() *SearchMessagesResponsePageInfo {
+	if s == nil {
+		return nil
+	}
+	return s.PageInfo
+}
+
+func (s *SearchMessagesResponse) GetExtraProperties() map[string]interface{} {
+	if s == nil {
+		return nil
+	}
+	return s.extraProperties
+}
+
+func (s *SearchMessagesResponse) require(field *big.Int) {
+	next := new(big.Int)
+	if s.explicitFields != nil {
+		next.Set(s.explicitFields)
+	}
+	next.Or(next, field)
+	s.explicitFields = next
+}
+
+// SetData sets the Data field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SearchMessagesResponse) SetData(data []*ChatMessage) {
+	s.Data = data
+	s.require(searchMessagesResponseFieldData)
+}
+
+// SetPageInfo sets the PageInfo field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SearchMessagesResponse) SetPageInfo(pageInfo *SearchMessagesResponsePageInfo) {
+	s.PageInfo = pageInfo
+	s.require(searchMessagesResponseFieldPageInfo)
+}
+
+func (s *SearchMessagesResponse) UnmarshalJSON(data []byte) error {
+	type unmarshaler SearchMessagesResponse
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*s = SearchMessagesResponse(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *s)
+	if err != nil {
+		return err
+	}
+	s.extraProperties = extraProperties
+	s.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (s *SearchMessagesResponse) MarshalJSON() ([]byte, error) {
+	type embed SearchMessagesResponse
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*s),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, s.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (s *SearchMessagesResponse) String() string {
+	if s == nil {
+		return "<nil>"
+	}
+	if len(s.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(s.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(s); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", s)
+}
+
+var (
+	searchMessagesResponsePageInfoFieldEndCursor       = big.NewInt(1 << 0)
+	searchMessagesResponsePageInfoFieldHasNextPage     = big.NewInt(1 << 1)
+	searchMessagesResponsePageInfoFieldHasPreviousPage = big.NewInt(1 << 2)
+	searchMessagesResponsePageInfoFieldStartCursor     = big.NewInt(1 << 3)
+)
+
+// searchMessagesResponsePageInfoNullableFields maps the wire names of SearchMessagesResponsePageInfo's nullable fields (required or optional) to their field bits.
+var searchMessagesResponsePageInfoNullableFields = map[string]*big.Int{
+	"end_cursor":   searchMessagesResponsePageInfoFieldEndCursor,
+	"start_cursor": searchMessagesResponsePageInfoFieldStartCursor,
+}
+
+type SearchMessagesResponsePageInfo struct {
+	EndCursor       *string `json:"end_cursor,omitempty" url:"end_cursor,omitempty"`
+	HasNextPage     bool    `json:"has_next_page" url:"has_next_page"`
+	HasPreviousPage bool    `json:"has_previous_page" url:"has_previous_page"`
+	StartCursor     *string `json:"start_cursor,omitempty" url:"start_cursor,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (s *SearchMessagesResponsePageInfo) GetEndCursor() *string {
+	if s == nil {
+		return nil
+	}
+	return s.EndCursor
+}
+
+func (s *SearchMessagesResponsePageInfo) GetHasNextPage() bool {
+	if s == nil {
+		return false
+	}
+	return s.HasNextPage
+}
+
+func (s *SearchMessagesResponsePageInfo) GetHasPreviousPage() bool {
+	if s == nil {
+		return false
+	}
+	return s.HasPreviousPage
+}
+
+func (s *SearchMessagesResponsePageInfo) GetStartCursor() *string {
+	if s == nil {
+		return nil
+	}
+	return s.StartCursor
+}
+
+func (s *SearchMessagesResponsePageInfo) GetExtraProperties() map[string]interface{} {
+	if s == nil {
+		return nil
+	}
+	return s.extraProperties
+}
+
+func (s *SearchMessagesResponsePageInfo) require(field *big.Int) {
+	next := new(big.Int)
+	if s.explicitFields != nil {
+		next.Set(s.explicitFields)
+	}
+	next.Or(next, field)
+	s.explicitFields = next
+}
+
+// SetEndCursor sets the EndCursor field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SearchMessagesResponsePageInfo) SetEndCursor(endCursor *string) {
+	s.EndCursor = endCursor
+	s.require(searchMessagesResponsePageInfoFieldEndCursor)
+}
+
+// SetHasNextPage sets the HasNextPage field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SearchMessagesResponsePageInfo) SetHasNextPage(hasNextPage bool) {
+	s.HasNextPage = hasNextPage
+	s.require(searchMessagesResponsePageInfoFieldHasNextPage)
+}
+
+// SetHasPreviousPage sets the HasPreviousPage field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SearchMessagesResponsePageInfo) SetHasPreviousPage(hasPreviousPage bool) {
+	s.HasPreviousPage = hasPreviousPage
+	s.require(searchMessagesResponsePageInfoFieldHasPreviousPage)
+}
+
+// SetStartCursor sets the StartCursor field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SearchMessagesResponsePageInfo) SetStartCursor(startCursor *string) {
+	s.StartCursor = startCursor
+	s.require(searchMessagesResponsePageInfoFieldStartCursor)
+}
+
+func (s *SearchMessagesResponsePageInfo) UnmarshalJSON(data []byte) error {
+	type unmarshaler SearchMessagesResponsePageInfo
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*s = SearchMessagesResponsePageInfo(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *s)
+	if err != nil {
+		return err
+	}
+	s.extraProperties = extraProperties
+	presentFields, err := internal.ExplicitFieldsFromJSON(data, searchMessagesResponsePageInfoNullableFields)
+	if err != nil {
+		return err
+	}
+	if presentFields != nil {
+		s.require(presentFields)
+	}
+	s.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (s *SearchMessagesResponsePageInfo) MarshalJSON() ([]byte, error) {
+	type embed SearchMessagesResponsePageInfo
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*s),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, s.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (s *SearchMessagesResponsePageInfo) String() string {
+	if s == nil {
+		return "<nil>"
+	}
+	if len(s.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(s.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(s); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", s)
 }
 
 var (

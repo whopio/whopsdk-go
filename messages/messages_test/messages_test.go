@@ -130,6 +130,30 @@ func TestMessagesCreateWithWireMock(
 	VerifyRequestCount(t, "TestMessagesCreateWithWireMock", "POST", "/messages", nil, 1)
 }
 
+func TestMessagesSearchWithWireMock(
+	t *testing.T,
+) {
+	WireMockBaseURL := os.Getenv("WIREMOCK_URL")
+	if WireMockBaseURL == "" {
+		WireMockBaseURL = "http://localhost:8080"
+	}
+	client := client.NewWhop(
+		option.WithBaseURL(WireMockBaseURL),
+		option.WithToken("test-token"),
+	)
+	request := &whopsdk.SearchMessagesRequest{}
+	_, invocationErr := client.Messages.Search(
+		context.TODO(),
+		request,
+		option.WithHTTPHeader(
+			http.Header{"X-Test-Id": []string{"TestMessagesSearchWithWireMock"}},
+		),
+	)
+
+	require.NoError(t, invocationErr, "Client method call should succeed")
+	VerifyRequestCount(t, "TestMessagesSearchWithWireMock", "GET", "/messages/search", nil, 1)
+}
+
 func TestMessagesRetrieveWithWireMock(
 	t *testing.T,
 ) {

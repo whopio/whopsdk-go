@@ -3,4 +3,6 @@
 // A Message is one post in a channel. It holds Markdown content and can carry attachments, a poll, or a reply to another message.
 //
 // Use the Messages API to [send](/api-reference/messages/send-message), [edit](/api-reference/messages/update-message), [delete](/api-reference/messages/delete-message) and [pin](/api-reference/messages/pin-message) messages. [List a channel's messages](/api-reference/messages/list-messages) to read its history and to sync edits and deletions. You can also [react](/api-reference/messages/react-to-message) with an emoji, [list who reacted](/api-reference/messages/list-message-reactions), and [vote](/api-reference/messages/vote-on-message) once on a poll. Each message shows its reaction and vote counts and whether you reacted or voted, but not who else voted.
+//
+// [Search messages](/api-reference/messages/search-messages) across your chats and direct messages with optional account, experience, or channel filters. An account filter includes only chat messages and direct messages belonging to that account.
 package messages
