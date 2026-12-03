@@ -10599,11 +10599,12 @@ var (
 	chatMessageFieldPlainContent        = big.NewInt(1 << 19)
 	chatMessageFieldPoll                = big.NewInt(1 << 20)
 	chatMessageFieldReactionCounts      = big.NewInt(1 << 21)
-	chatMessageFieldReplyingToMessage   = big.NewInt(1 << 22)
-	chatMessageFieldReplyingToMessageID = big.NewInt(1 << 23)
-	chatMessageFieldReplyingToUserID    = big.NewInt(1 << 24)
-	chatMessageFieldUpdatedAt           = big.NewInt(1 << 25)
-	chatMessageFieldViewCount           = big.NewInt(1 << 26)
+	chatMessageFieldReplyCount          = big.NewInt(1 << 22)
+	chatMessageFieldReplyingToMessage   = big.NewInt(1 << 23)
+	chatMessageFieldReplyingToMessageID = big.NewInt(1 << 24)
+	chatMessageFieldReplyingToUserID    = big.NewInt(1 << 25)
+	chatMessageFieldUpdatedAt           = big.NewInt(1 << 26)
+	chatMessageFieldViewCount           = big.NewInt(1 << 27)
 )
 
 // chatMessageNullableFields maps the wire names of ChatMessage's nullable fields (required or optional) to their field bits.
@@ -10654,6 +10655,8 @@ type ChatMessage struct {
 	PlainContent   *string                 `json:"plain_content,omitempty" url:"plain_content,omitempty"`
 	Poll           *ChatMessagePoll        `json:"poll,omitempty" url:"poll,omitempty"`
 	ReactionCounts []*MessageReactionCount `json:"reaction_counts" url:"reaction_counts"`
+	// Number of direct replies in the same channel, excluding deleted replies. Zero for a deleted message.
+	ReplyCount int `json:"reply_count" url:"reply_count"`
 	// The replied-to message. Omitted unless `include_replying_to_message=true`. Includes all message fields except `replying_to_message`. `null` when this message is deleted or no same-channel target exists.
 	ReplyingToMessage   *ChatMessage `json:"replying_to_message,omitempty" url:"replying_to_message,omitempty"`
 	ReplyingToMessageID *string      `json:"replying_to_message_id,omitempty" url:"replying_to_message_id,omitempty"`
@@ -10823,6 +10826,13 @@ func (c *ChatMessage) GetReactionCounts() []*MessageReactionCount {
 		return nil
 	}
 	return c.ReactionCounts
+}
+
+func (c *ChatMessage) GetReplyCount() int {
+	if c == nil {
+		return 0
+	}
+	return c.ReplyCount
 }
 
 func (c *ChatMessage) GetReplyingToMessage() *ChatMessage {
@@ -11028,6 +11038,13 @@ func (c *ChatMessage) SetPoll(poll *ChatMessagePoll) {
 func (c *ChatMessage) SetReactionCounts(reactionCounts []*MessageReactionCount) {
 	c.ReactionCounts = reactionCounts
 	c.require(chatMessageFieldReactionCounts)
+}
+
+// SetReplyCount sets the ReplyCount field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *ChatMessage) SetReplyCount(replyCount int) {
+	c.ReplyCount = replyCount
+	c.require(chatMessageFieldReplyCount)
 }
 
 // SetReplyingToMessage sets the ReplyingToMessage field and marks it as non-optional;
