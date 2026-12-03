@@ -717,15 +717,16 @@ func (r RetrieveFinancialReportsRequestReportType) Ptr() *RetrieveFinancialRepor
 }
 
 var (
-	retrieveFinancialReportsResponseFieldBeginningBalance     = big.NewInt(1 << 0)
-	retrieveFinancialReportsResponseFieldCurrencies           = big.NewInt(1 << 1)
-	retrieveFinancialReportsResponseFieldEndingBalance        = big.NewInt(1 << 2)
-	retrieveFinancialReportsResponseFieldFxExcludedCurrencies = big.NewInt(1 << 3)
-	retrieveFinancialReportsResponseFieldPaymentFeeBreakdown  = big.NewInt(1 << 4)
-	retrieveFinancialReportsResponseFieldReportType           = big.NewInt(1 << 5)
-	retrieveFinancialReportsResponseFieldRows                 = big.NewInt(1 << 6)
-	retrieveFinancialReportsResponseFieldSavings              = big.NewInt(1 << 7)
-	retrieveFinancialReportsResponseFieldTotal                = big.NewInt(1 << 8)
+	retrieveFinancialReportsResponseFieldBalances             = big.NewInt(1 << 0)
+	retrieveFinancialReportsResponseFieldBeginningBalance     = big.NewInt(1 << 1)
+	retrieveFinancialReportsResponseFieldCurrencies           = big.NewInt(1 << 2)
+	retrieveFinancialReportsResponseFieldEndingBalance        = big.NewInt(1 << 3)
+	retrieveFinancialReportsResponseFieldFxExcludedCurrencies = big.NewInt(1 << 4)
+	retrieveFinancialReportsResponseFieldPaymentFeeBreakdown  = big.NewInt(1 << 5)
+	retrieveFinancialReportsResponseFieldReportType           = big.NewInt(1 << 6)
+	retrieveFinancialReportsResponseFieldRows                 = big.NewInt(1 << 7)
+	retrieveFinancialReportsResponseFieldSavings              = big.NewInt(1 << 8)
+	retrieveFinancialReportsResponseFieldTotal                = big.NewInt(1 << 9)
 )
 
 // retrieveFinancialReportsResponseNullableFields maps the wire names of RetrieveFinancialReportsResponse's nullable fields (required or optional) to their field bits.
@@ -735,7 +736,9 @@ var retrieveFinancialReportsResponseNullableFields = map[string]*big.Int{
 }
 
 type RetrieveFinancialReportsResponse struct {
-	BeginningBalance *float64 `json:"beginning_balance,omitempty" url:"beginning_balance,omitempty"`
+	// Balances that make up the account total, each with its opening value, movements and closing value in USD. Set only on `balance_activity` reports in USD with no `line_types` or `direction` filter. The opening and closing values add up to `beginning_balance` and `ending_balance`. A balance with no value and no movement in the report is left out.
+	Balances         []*RetrieveFinancialReportsResponseBalancesItem `json:"balances,omitempty" url:"balances,omitempty"`
+	BeginningBalance *float64                                        `json:"beginning_balance,omitempty" url:"beginning_balance,omitempty"`
 	// Cashflow currencies ordered by volume in the requested period. Includes lifetime currencies unless `period_only_currencies` is true.
 	Currencies           []string `json:"currencies,omitempty" url:"currencies,omitempty"`
 	EndingBalance        *float64 `json:"ending_balance,omitempty" url:"ending_balance,omitempty"`
@@ -754,6 +757,13 @@ type RetrieveFinancialReportsResponse struct {
 
 	extraProperties map[string]interface{}
 	rawJSON         json.RawMessage
+}
+
+func (r *RetrieveFinancialReportsResponse) GetBalances() []*RetrieveFinancialReportsResponseBalancesItem {
+	if r == nil {
+		return nil
+	}
+	return r.Balances
 }
 
 func (r *RetrieveFinancialReportsResponse) GetBeginningBalance() *float64 {
@@ -833,6 +843,13 @@ func (r *RetrieveFinancialReportsResponse) require(field *big.Int) {
 	}
 	next.Or(next, field)
 	r.explicitFields = next
+}
+
+// SetBalances sets the Balances field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (r *RetrieveFinancialReportsResponse) SetBalances(balances []*RetrieveFinancialReportsResponseBalancesItem) {
+	r.Balances = balances
+	r.require(retrieveFinancialReportsResponseFieldBalances)
 }
 
 // SetBeginningBalance sets the BeginningBalance field and marks it as non-optional;
@@ -945,6 +962,403 @@ func (r *RetrieveFinancialReportsResponse) String() string {
 		return value
 	}
 	return fmt.Sprintf("%#v", r)
+}
+
+var (
+	retrieveFinancialReportsResponseBalancesItemFieldBalance        = big.NewInt(1 << 0)
+	retrieveFinancialReportsResponseBalancesItemFieldClosingBalance = big.NewInt(1 << 1)
+	retrieveFinancialReportsResponseBalancesItemFieldClosingUnits   = big.NewInt(1 << 2)
+	retrieveFinancialReportsResponseBalancesItemFieldCurrency       = big.NewInt(1 << 3)
+	retrieveFinancialReportsResponseBalancesItemFieldMovements      = big.NewInt(1 << 4)
+	retrieveFinancialReportsResponseBalancesItemFieldOpeningBalance = big.NewInt(1 << 5)
+	retrieveFinancialReportsResponseBalancesItemFieldOpeningUnits   = big.NewInt(1 << 6)
+)
+
+type RetrieveFinancialReportsResponseBalancesItem struct {
+	// Name of the balance. `treasury` holds USDT, `savings` holds whopUSD shares, and `card_collateral` funds the card.
+	Balance RetrieveFinancialReportsResponseBalancesItemBalance `json:"balance" url:"balance"`
+	// Value of the balance at the end of the report, in USD. Savings shares use the share price at that time.
+	ClosingBalance *Money `json:"closing_balance" url:"closing_balance"`
+	// Units in the balance at the end of the report, in the balance's currency.
+	ClosingUnits *Money `json:"closing_units" url:"closing_units"`
+	// Currency code of the units in the balance. `whop_usd` units are savings shares.
+	Currency string `json:"currency" url:"currency"`
+	// Money that came into or went out of the balance during the report. Each item adds up one category in one direction.
+	Movements []*RetrieveFinancialReportsResponseBalancesItemMovementsItem `json:"movements" url:"movements"`
+	// Value of the balance at the start of the report, in USD. Savings shares use the share price at that time.
+	OpeningBalance *Money `json:"opening_balance" url:"opening_balance"`
+	// Units in the balance at the start of the report, in the balance's currency.
+	OpeningUnits *Money `json:"opening_units" url:"opening_units"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (r *RetrieveFinancialReportsResponseBalancesItem) GetBalance() RetrieveFinancialReportsResponseBalancesItemBalance {
+	if r == nil {
+		return ""
+	}
+	return r.Balance
+}
+
+func (r *RetrieveFinancialReportsResponseBalancesItem) GetClosingBalance() *Money {
+	if r == nil {
+		return nil
+	}
+	return r.ClosingBalance
+}
+
+func (r *RetrieveFinancialReportsResponseBalancesItem) GetClosingUnits() *Money {
+	if r == nil {
+		return nil
+	}
+	return r.ClosingUnits
+}
+
+func (r *RetrieveFinancialReportsResponseBalancesItem) GetCurrency() string {
+	if r == nil {
+		return ""
+	}
+	return r.Currency
+}
+
+func (r *RetrieveFinancialReportsResponseBalancesItem) GetMovements() []*RetrieveFinancialReportsResponseBalancesItemMovementsItem {
+	if r == nil {
+		return nil
+	}
+	return r.Movements
+}
+
+func (r *RetrieveFinancialReportsResponseBalancesItem) GetOpeningBalance() *Money {
+	if r == nil {
+		return nil
+	}
+	return r.OpeningBalance
+}
+
+func (r *RetrieveFinancialReportsResponseBalancesItem) GetOpeningUnits() *Money {
+	if r == nil {
+		return nil
+	}
+	return r.OpeningUnits
+}
+
+func (r *RetrieveFinancialReportsResponseBalancesItem) GetExtraProperties() map[string]interface{} {
+	if r == nil {
+		return nil
+	}
+	return r.extraProperties
+}
+
+func (r *RetrieveFinancialReportsResponseBalancesItem) require(field *big.Int) {
+	next := new(big.Int)
+	if r.explicitFields != nil {
+		next.Set(r.explicitFields)
+	}
+	next.Or(next, field)
+	r.explicitFields = next
+}
+
+// SetBalance sets the Balance field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (r *RetrieveFinancialReportsResponseBalancesItem) SetBalance(balance RetrieveFinancialReportsResponseBalancesItemBalance) {
+	r.Balance = balance
+	r.require(retrieveFinancialReportsResponseBalancesItemFieldBalance)
+}
+
+// SetClosingBalance sets the ClosingBalance field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (r *RetrieveFinancialReportsResponseBalancesItem) SetClosingBalance(closingBalance *Money) {
+	r.ClosingBalance = closingBalance
+	r.require(retrieveFinancialReportsResponseBalancesItemFieldClosingBalance)
+}
+
+// SetClosingUnits sets the ClosingUnits field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (r *RetrieveFinancialReportsResponseBalancesItem) SetClosingUnits(closingUnits *Money) {
+	r.ClosingUnits = closingUnits
+	r.require(retrieveFinancialReportsResponseBalancesItemFieldClosingUnits)
+}
+
+// SetCurrency sets the Currency field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (r *RetrieveFinancialReportsResponseBalancesItem) SetCurrency(currency string) {
+	r.Currency = currency
+	r.require(retrieveFinancialReportsResponseBalancesItemFieldCurrency)
+}
+
+// SetMovements sets the Movements field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (r *RetrieveFinancialReportsResponseBalancesItem) SetMovements(movements []*RetrieveFinancialReportsResponseBalancesItemMovementsItem) {
+	r.Movements = movements
+	r.require(retrieveFinancialReportsResponseBalancesItemFieldMovements)
+}
+
+// SetOpeningBalance sets the OpeningBalance field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (r *RetrieveFinancialReportsResponseBalancesItem) SetOpeningBalance(openingBalance *Money) {
+	r.OpeningBalance = openingBalance
+	r.require(retrieveFinancialReportsResponseBalancesItemFieldOpeningBalance)
+}
+
+// SetOpeningUnits sets the OpeningUnits field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (r *RetrieveFinancialReportsResponseBalancesItem) SetOpeningUnits(openingUnits *Money) {
+	r.OpeningUnits = openingUnits
+	r.require(retrieveFinancialReportsResponseBalancesItemFieldOpeningUnits)
+}
+
+func (r *RetrieveFinancialReportsResponseBalancesItem) UnmarshalJSON(data []byte) error {
+	type unmarshaler RetrieveFinancialReportsResponseBalancesItem
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*r = RetrieveFinancialReportsResponseBalancesItem(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *r)
+	if err != nil {
+		return err
+	}
+	r.extraProperties = extraProperties
+	r.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (r *RetrieveFinancialReportsResponseBalancesItem) MarshalJSON() ([]byte, error) {
+	type embed RetrieveFinancialReportsResponseBalancesItem
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*r),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, r.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (r *RetrieveFinancialReportsResponseBalancesItem) String() string {
+	if r == nil {
+		return "<nil>"
+	}
+	if len(r.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(r.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(r); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", r)
+}
+
+// Name of the balance. `treasury` holds USDT, `savings` holds whopUSD shares, and `card_collateral` funds the card.
+type RetrieveFinancialReportsResponseBalancesItemBalance string
+
+const (
+	RetrieveFinancialReportsResponseBalancesItemBalanceMain           RetrieveFinancialReportsResponseBalancesItemBalance = "main"
+	RetrieveFinancialReportsResponseBalancesItemBalanceTreasury       RetrieveFinancialReportsResponseBalancesItemBalance = "treasury"
+	RetrieveFinancialReportsResponseBalancesItemBalanceSavings        RetrieveFinancialReportsResponseBalancesItemBalance = "savings"
+	RetrieveFinancialReportsResponseBalancesItemBalanceCardCollateral RetrieveFinancialReportsResponseBalancesItemBalance = "card_collateral"
+)
+
+func NewRetrieveFinancialReportsResponseBalancesItemBalanceFromString(s string) (RetrieveFinancialReportsResponseBalancesItemBalance, error) {
+	switch s {
+	case "main":
+		return RetrieveFinancialReportsResponseBalancesItemBalanceMain, nil
+	case "treasury":
+		return RetrieveFinancialReportsResponseBalancesItemBalanceTreasury, nil
+	case "savings":
+		return RetrieveFinancialReportsResponseBalancesItemBalanceSavings, nil
+	case "card_collateral":
+		return RetrieveFinancialReportsResponseBalancesItemBalanceCardCollateral, nil
+	}
+	var t RetrieveFinancialReportsResponseBalancesItemBalance
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (r RetrieveFinancialReportsResponseBalancesItemBalance) Ptr() *RetrieveFinancialReportsResponseBalancesItemBalance {
+	return &r
+}
+
+var (
+	retrieveFinancialReportsResponseBalancesItemMovementsItemFieldAmount             = big.NewInt(1 << 0)
+	retrieveFinancialReportsResponseBalancesItemMovementsItemFieldCounterpartBalance = big.NewInt(1 << 1)
+	retrieveFinancialReportsResponseBalancesItemMovementsItemFieldLineCategory       = big.NewInt(1 << 2)
+	retrieveFinancialReportsResponseBalancesItemMovementsItemFieldUnits              = big.NewInt(1 << 3)
+)
+
+// retrieveFinancialReportsResponseBalancesItemMovementsItemNullableFields maps the wire names of RetrieveFinancialReportsResponseBalancesItemMovementsItem's nullable fields (required or optional) to their field bits.
+var retrieveFinancialReportsResponseBalancesItemMovementsItemNullableFields = map[string]*big.Int{
+	"counterpart_balance": retrieveFinancialReportsResponseBalancesItemMovementsItemFieldCounterpartBalance,
+}
+
+type RetrieveFinancialReportsResponseBalancesItemMovementsItem struct {
+	// Signed movement in USD. A savings movement uses the share price when it posted.
+	Amount *Money `json:"amount" url:"amount"`
+	// Other balance in a move between balances. `null` for all other movements.
+	CounterpartBalance *RetrieveFinancialReportsResponseBalancesItemMovementsItemCounterpartBalance `json:"counterpart_balance,omitempty" url:"counterpart_balance,omitempty"`
+	// Line category of the movement. `balance_transfer_in` and `balance_transfer_out` are moves between the account's balances.
+	LineCategory string `json:"line_category" url:"line_category"`
+	// Signed movement in the balance's currency. `savings_revaluation` has zero units.
+	Units *Money `json:"units" url:"units"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (r *RetrieveFinancialReportsResponseBalancesItemMovementsItem) GetAmount() *Money {
+	if r == nil {
+		return nil
+	}
+	return r.Amount
+}
+
+func (r *RetrieveFinancialReportsResponseBalancesItemMovementsItem) GetCounterpartBalance() *RetrieveFinancialReportsResponseBalancesItemMovementsItemCounterpartBalance {
+	if r == nil {
+		return nil
+	}
+	return r.CounterpartBalance
+}
+
+func (r *RetrieveFinancialReportsResponseBalancesItemMovementsItem) GetLineCategory() string {
+	if r == nil {
+		return ""
+	}
+	return r.LineCategory
+}
+
+func (r *RetrieveFinancialReportsResponseBalancesItemMovementsItem) GetUnits() *Money {
+	if r == nil {
+		return nil
+	}
+	return r.Units
+}
+
+func (r *RetrieveFinancialReportsResponseBalancesItemMovementsItem) GetExtraProperties() map[string]interface{} {
+	if r == nil {
+		return nil
+	}
+	return r.extraProperties
+}
+
+func (r *RetrieveFinancialReportsResponseBalancesItemMovementsItem) require(field *big.Int) {
+	next := new(big.Int)
+	if r.explicitFields != nil {
+		next.Set(r.explicitFields)
+	}
+	next.Or(next, field)
+	r.explicitFields = next
+}
+
+// SetAmount sets the Amount field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (r *RetrieveFinancialReportsResponseBalancesItemMovementsItem) SetAmount(amount *Money) {
+	r.Amount = amount
+	r.require(retrieveFinancialReportsResponseBalancesItemMovementsItemFieldAmount)
+}
+
+// SetCounterpartBalance sets the CounterpartBalance field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (r *RetrieveFinancialReportsResponseBalancesItemMovementsItem) SetCounterpartBalance(counterpartBalance *RetrieveFinancialReportsResponseBalancesItemMovementsItemCounterpartBalance) {
+	r.CounterpartBalance = counterpartBalance
+	r.require(retrieveFinancialReportsResponseBalancesItemMovementsItemFieldCounterpartBalance)
+}
+
+// SetLineCategory sets the LineCategory field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (r *RetrieveFinancialReportsResponseBalancesItemMovementsItem) SetLineCategory(lineCategory string) {
+	r.LineCategory = lineCategory
+	r.require(retrieveFinancialReportsResponseBalancesItemMovementsItemFieldLineCategory)
+}
+
+// SetUnits sets the Units field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (r *RetrieveFinancialReportsResponseBalancesItemMovementsItem) SetUnits(units *Money) {
+	r.Units = units
+	r.require(retrieveFinancialReportsResponseBalancesItemMovementsItemFieldUnits)
+}
+
+func (r *RetrieveFinancialReportsResponseBalancesItemMovementsItem) UnmarshalJSON(data []byte) error {
+	type unmarshaler RetrieveFinancialReportsResponseBalancesItemMovementsItem
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*r = RetrieveFinancialReportsResponseBalancesItemMovementsItem(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *r)
+	if err != nil {
+		return err
+	}
+	r.extraProperties = extraProperties
+	presentFields, err := internal.ExplicitFieldsFromJSON(data, retrieveFinancialReportsResponseBalancesItemMovementsItemNullableFields)
+	if err != nil {
+		return err
+	}
+	if presentFields != nil {
+		r.require(presentFields)
+	}
+	r.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (r *RetrieveFinancialReportsResponseBalancesItemMovementsItem) MarshalJSON() ([]byte, error) {
+	type embed RetrieveFinancialReportsResponseBalancesItemMovementsItem
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*r),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, r.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (r *RetrieveFinancialReportsResponseBalancesItemMovementsItem) String() string {
+	if r == nil {
+		return "<nil>"
+	}
+	if len(r.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(r.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(r); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", r)
+}
+
+// Other balance in a move between balances. `null` for all other movements.
+type RetrieveFinancialReportsResponseBalancesItemMovementsItemCounterpartBalance string
+
+const (
+	RetrieveFinancialReportsResponseBalancesItemMovementsItemCounterpartBalanceMain           RetrieveFinancialReportsResponseBalancesItemMovementsItemCounterpartBalance = "main"
+	RetrieveFinancialReportsResponseBalancesItemMovementsItemCounterpartBalanceTreasury       RetrieveFinancialReportsResponseBalancesItemMovementsItemCounterpartBalance = "treasury"
+	RetrieveFinancialReportsResponseBalancesItemMovementsItemCounterpartBalanceSavings        RetrieveFinancialReportsResponseBalancesItemMovementsItemCounterpartBalance = "savings"
+	RetrieveFinancialReportsResponseBalancesItemMovementsItemCounterpartBalanceCardCollateral RetrieveFinancialReportsResponseBalancesItemMovementsItemCounterpartBalance = "card_collateral"
+)
+
+func NewRetrieveFinancialReportsResponseBalancesItemMovementsItemCounterpartBalanceFromString(s string) (RetrieveFinancialReportsResponseBalancesItemMovementsItemCounterpartBalance, error) {
+	switch s {
+	case "main":
+		return RetrieveFinancialReportsResponseBalancesItemMovementsItemCounterpartBalanceMain, nil
+	case "treasury":
+		return RetrieveFinancialReportsResponseBalancesItemMovementsItemCounterpartBalanceTreasury, nil
+	case "savings":
+		return RetrieveFinancialReportsResponseBalancesItemMovementsItemCounterpartBalanceSavings, nil
+	case "card_collateral":
+		return RetrieveFinancialReportsResponseBalancesItemMovementsItemCounterpartBalanceCardCollateral, nil
+	}
+	var t RetrieveFinancialReportsResponseBalancesItemMovementsItemCounterpartBalance
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (r RetrieveFinancialReportsResponseBalancesItemMovementsItemCounterpartBalance) Ptr() *RetrieveFinancialReportsResponseBalancesItemMovementsItemCounterpartBalance {
+	return &r
 }
 
 var (

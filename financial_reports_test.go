@@ -485,6 +485,14 @@ func TestSettersMarkExplicitRetrieveFinancialReportsRequest(t *testing.T) {
 }
 
 func TestSettersRetrieveFinancialReportsResponse(t *testing.T) {
+	t.Run("SetBalances", func(t *testing.T) {
+		obj := &RetrieveFinancialReportsResponse{}
+		var fernTestValueBalances []*RetrieveFinancialReportsResponseBalancesItem
+		obj.SetBalances(fernTestValueBalances)
+		assert.Equal(t, fernTestValueBalances, obj.Balances)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 	t.Run("SetBeginningBalance", func(t *testing.T) {
 		obj := &RetrieveFinancialReportsResponse{}
 		var fernTestValueBeginningBalance *float64
@@ -560,6 +568,39 @@ func TestSettersRetrieveFinancialReportsResponse(t *testing.T) {
 }
 
 func TestGettersRetrieveFinancialReportsResponse(t *testing.T) {
+	t.Run("GetBalances", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &RetrieveFinancialReportsResponse{}
+		var expected []*RetrieveFinancialReportsResponseBalancesItem
+		obj.Balances = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetBalances(), "getter should return the property value")
+	})
+
+	t.Run("GetBalances_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &RetrieveFinancialReportsResponse{}
+		obj.Balances = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetBalances(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetBalances_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *RetrieveFinancialReportsResponse
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetBalances() // Should return zero value
+	})
+
 	t.Run("GetBeginningBalance", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
@@ -840,6 +881,37 @@ func TestGettersRetrieveFinancialReportsResponse(t *testing.T) {
 }
 
 func TestSettersMarkExplicitRetrieveFinancialReportsResponse(t *testing.T) {
+	t.Run("SetBalances_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &RetrieveFinancialReportsResponse{}
+		var fernTestValueBalances []*RetrieveFinancialReportsResponseBalancesItem
+
+		// Act
+		obj.SetBalances(fernTestValueBalances)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
 	t.Run("SetBeginningBalance_MarksExplicit", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
@@ -1096,6 +1168,786 @@ func TestSettersMarkExplicitRetrieveFinancialReportsResponse(t *testing.T) {
 
 		// Act
 		obj.SetTotal(fernTestValueTotal)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+}
+
+func TestSettersRetrieveFinancialReportsResponseBalancesItem(t *testing.T) {
+	t.Run("SetBalance", func(t *testing.T) {
+		obj := &RetrieveFinancialReportsResponseBalancesItem{}
+		var fernTestValueBalance RetrieveFinancialReportsResponseBalancesItemBalance
+		obj.SetBalance(fernTestValueBalance)
+		assert.Equal(t, fernTestValueBalance, obj.Balance)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetClosingBalance", func(t *testing.T) {
+		obj := &RetrieveFinancialReportsResponseBalancesItem{}
+		var fernTestValueClosingBalance *Money
+		obj.SetClosingBalance(fernTestValueClosingBalance)
+		assert.Equal(t, fernTestValueClosingBalance, obj.ClosingBalance)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetClosingUnits", func(t *testing.T) {
+		obj := &RetrieveFinancialReportsResponseBalancesItem{}
+		var fernTestValueClosingUnits *Money
+		obj.SetClosingUnits(fernTestValueClosingUnits)
+		assert.Equal(t, fernTestValueClosingUnits, obj.ClosingUnits)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetCurrency", func(t *testing.T) {
+		obj := &RetrieveFinancialReportsResponseBalancesItem{}
+		var fernTestValueCurrency string
+		obj.SetCurrency(fernTestValueCurrency)
+		assert.Equal(t, fernTestValueCurrency, obj.Currency)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetMovements", func(t *testing.T) {
+		obj := &RetrieveFinancialReportsResponseBalancesItem{}
+		var fernTestValueMovements []*RetrieveFinancialReportsResponseBalancesItemMovementsItem
+		obj.SetMovements(fernTestValueMovements)
+		assert.Equal(t, fernTestValueMovements, obj.Movements)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetOpeningBalance", func(t *testing.T) {
+		obj := &RetrieveFinancialReportsResponseBalancesItem{}
+		var fernTestValueOpeningBalance *Money
+		obj.SetOpeningBalance(fernTestValueOpeningBalance)
+		assert.Equal(t, fernTestValueOpeningBalance, obj.OpeningBalance)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetOpeningUnits", func(t *testing.T) {
+		obj := &RetrieveFinancialReportsResponseBalancesItem{}
+		var fernTestValueOpeningUnits *Money
+		obj.SetOpeningUnits(fernTestValueOpeningUnits)
+		assert.Equal(t, fernTestValueOpeningUnits, obj.OpeningUnits)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+}
+
+func TestGettersRetrieveFinancialReportsResponseBalancesItem(t *testing.T) {
+	t.Run("GetBalance", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &RetrieveFinancialReportsResponseBalancesItem{}
+		var expected RetrieveFinancialReportsResponseBalancesItemBalance
+		obj.Balance = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetBalance(), "getter should return the property value")
+	})
+
+	t.Run("GetBalance_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *RetrieveFinancialReportsResponseBalancesItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetBalance() // Should return zero value
+	})
+
+	t.Run("GetClosingBalance", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &RetrieveFinancialReportsResponseBalancesItem{}
+		var expected *Money
+		obj.ClosingBalance = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetClosingBalance(), "getter should return the property value")
+	})
+
+	t.Run("GetClosingBalance_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &RetrieveFinancialReportsResponseBalancesItem{}
+		obj.ClosingBalance = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetClosingBalance(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetClosingBalance_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *RetrieveFinancialReportsResponseBalancesItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetClosingBalance() // Should return zero value
+	})
+
+	t.Run("GetClosingUnits", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &RetrieveFinancialReportsResponseBalancesItem{}
+		var expected *Money
+		obj.ClosingUnits = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetClosingUnits(), "getter should return the property value")
+	})
+
+	t.Run("GetClosingUnits_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &RetrieveFinancialReportsResponseBalancesItem{}
+		obj.ClosingUnits = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetClosingUnits(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetClosingUnits_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *RetrieveFinancialReportsResponseBalancesItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetClosingUnits() // Should return zero value
+	})
+
+	t.Run("GetCurrency", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &RetrieveFinancialReportsResponseBalancesItem{}
+		var expected string
+		obj.Currency = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetCurrency(), "getter should return the property value")
+	})
+
+	t.Run("GetCurrency_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *RetrieveFinancialReportsResponseBalancesItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetCurrency() // Should return zero value
+	})
+
+	t.Run("GetMovements", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &RetrieveFinancialReportsResponseBalancesItem{}
+		var expected []*RetrieveFinancialReportsResponseBalancesItemMovementsItem
+		obj.Movements = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetMovements(), "getter should return the property value")
+	})
+
+	t.Run("GetMovements_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &RetrieveFinancialReportsResponseBalancesItem{}
+		obj.Movements = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetMovements(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetMovements_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *RetrieveFinancialReportsResponseBalancesItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetMovements() // Should return zero value
+	})
+
+	t.Run("GetOpeningBalance", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &RetrieveFinancialReportsResponseBalancesItem{}
+		var expected *Money
+		obj.OpeningBalance = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetOpeningBalance(), "getter should return the property value")
+	})
+
+	t.Run("GetOpeningBalance_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &RetrieveFinancialReportsResponseBalancesItem{}
+		obj.OpeningBalance = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetOpeningBalance(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetOpeningBalance_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *RetrieveFinancialReportsResponseBalancesItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetOpeningBalance() // Should return zero value
+	})
+
+	t.Run("GetOpeningUnits", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &RetrieveFinancialReportsResponseBalancesItem{}
+		var expected *Money
+		obj.OpeningUnits = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetOpeningUnits(), "getter should return the property value")
+	})
+
+	t.Run("GetOpeningUnits_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &RetrieveFinancialReportsResponseBalancesItem{}
+		obj.OpeningUnits = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetOpeningUnits(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetOpeningUnits_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *RetrieveFinancialReportsResponseBalancesItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetOpeningUnits() // Should return zero value
+	})
+
+}
+
+func TestSettersMarkExplicitRetrieveFinancialReportsResponseBalancesItem(t *testing.T) {
+	t.Run("SetBalance_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &RetrieveFinancialReportsResponseBalancesItem{}
+		var fernTestValueBalance RetrieveFinancialReportsResponseBalancesItemBalance
+
+		// Act
+		obj.SetBalance(fernTestValueBalance)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetClosingBalance_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &RetrieveFinancialReportsResponseBalancesItem{}
+		var fernTestValueClosingBalance *Money
+
+		// Act
+		obj.SetClosingBalance(fernTestValueClosingBalance)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetClosingUnits_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &RetrieveFinancialReportsResponseBalancesItem{}
+		var fernTestValueClosingUnits *Money
+
+		// Act
+		obj.SetClosingUnits(fernTestValueClosingUnits)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetCurrency_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &RetrieveFinancialReportsResponseBalancesItem{}
+		var fernTestValueCurrency string
+
+		// Act
+		obj.SetCurrency(fernTestValueCurrency)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetMovements_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &RetrieveFinancialReportsResponseBalancesItem{}
+		var fernTestValueMovements []*RetrieveFinancialReportsResponseBalancesItemMovementsItem
+
+		// Act
+		obj.SetMovements(fernTestValueMovements)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetOpeningBalance_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &RetrieveFinancialReportsResponseBalancesItem{}
+		var fernTestValueOpeningBalance *Money
+
+		// Act
+		obj.SetOpeningBalance(fernTestValueOpeningBalance)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetOpeningUnits_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &RetrieveFinancialReportsResponseBalancesItem{}
+		var fernTestValueOpeningUnits *Money
+
+		// Act
+		obj.SetOpeningUnits(fernTestValueOpeningUnits)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+}
+
+func TestSettersRetrieveFinancialReportsResponseBalancesItemMovementsItem(t *testing.T) {
+	t.Run("SetAmount", func(t *testing.T) {
+		obj := &RetrieveFinancialReportsResponseBalancesItemMovementsItem{}
+		var fernTestValueAmount *Money
+		obj.SetAmount(fernTestValueAmount)
+		assert.Equal(t, fernTestValueAmount, obj.Amount)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetCounterpartBalance", func(t *testing.T) {
+		obj := &RetrieveFinancialReportsResponseBalancesItemMovementsItem{}
+		var fernTestValueCounterpartBalance *RetrieveFinancialReportsResponseBalancesItemMovementsItemCounterpartBalance
+		obj.SetCounterpartBalance(fernTestValueCounterpartBalance)
+		assert.Equal(t, fernTestValueCounterpartBalance, obj.CounterpartBalance)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetLineCategory", func(t *testing.T) {
+		obj := &RetrieveFinancialReportsResponseBalancesItemMovementsItem{}
+		var fernTestValueLineCategory string
+		obj.SetLineCategory(fernTestValueLineCategory)
+		assert.Equal(t, fernTestValueLineCategory, obj.LineCategory)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetUnits", func(t *testing.T) {
+		obj := &RetrieveFinancialReportsResponseBalancesItemMovementsItem{}
+		var fernTestValueUnits *Money
+		obj.SetUnits(fernTestValueUnits)
+		assert.Equal(t, fernTestValueUnits, obj.Units)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+}
+
+func TestGettersRetrieveFinancialReportsResponseBalancesItemMovementsItem(t *testing.T) {
+	t.Run("GetAmount", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &RetrieveFinancialReportsResponseBalancesItemMovementsItem{}
+		var expected *Money
+		obj.Amount = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetAmount(), "getter should return the property value")
+	})
+
+	t.Run("GetAmount_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &RetrieveFinancialReportsResponseBalancesItemMovementsItem{}
+		obj.Amount = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetAmount(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetAmount_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *RetrieveFinancialReportsResponseBalancesItemMovementsItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetAmount() // Should return zero value
+	})
+
+	t.Run("GetCounterpartBalance", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &RetrieveFinancialReportsResponseBalancesItemMovementsItem{}
+		var expected *RetrieveFinancialReportsResponseBalancesItemMovementsItemCounterpartBalance
+		obj.CounterpartBalance = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetCounterpartBalance(), "getter should return the property value")
+	})
+
+	t.Run("GetCounterpartBalance_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &RetrieveFinancialReportsResponseBalancesItemMovementsItem{}
+		obj.CounterpartBalance = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetCounterpartBalance(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetCounterpartBalance_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *RetrieveFinancialReportsResponseBalancesItemMovementsItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetCounterpartBalance() // Should return zero value
+	})
+
+	t.Run("GetLineCategory", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &RetrieveFinancialReportsResponseBalancesItemMovementsItem{}
+		var expected string
+		obj.LineCategory = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetLineCategory(), "getter should return the property value")
+	})
+
+	t.Run("GetLineCategory_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *RetrieveFinancialReportsResponseBalancesItemMovementsItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetLineCategory() // Should return zero value
+	})
+
+	t.Run("GetUnits", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &RetrieveFinancialReportsResponseBalancesItemMovementsItem{}
+		var expected *Money
+		obj.Units = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetUnits(), "getter should return the property value")
+	})
+
+	t.Run("GetUnits_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &RetrieveFinancialReportsResponseBalancesItemMovementsItem{}
+		obj.Units = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetUnits(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetUnits_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *RetrieveFinancialReportsResponseBalancesItemMovementsItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetUnits() // Should return zero value
+	})
+
+}
+
+func TestSettersMarkExplicitRetrieveFinancialReportsResponseBalancesItemMovementsItem(t *testing.T) {
+	t.Run("SetAmount_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &RetrieveFinancialReportsResponseBalancesItemMovementsItem{}
+		var fernTestValueAmount *Money
+
+		// Act
+		obj.SetAmount(fernTestValueAmount)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetCounterpartBalance_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &RetrieveFinancialReportsResponseBalancesItemMovementsItem{}
+		var fernTestValueCounterpartBalance *RetrieveFinancialReportsResponseBalancesItemMovementsItemCounterpartBalance
+
+		// Act
+		obj.SetCounterpartBalance(fernTestValueCounterpartBalance)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetLineCategory_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &RetrieveFinancialReportsResponseBalancesItemMovementsItem{}
+		var fernTestValueLineCategory string
+
+		// Act
+		obj.SetLineCategory(fernTestValueLineCategory)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetUnits_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &RetrieveFinancialReportsResponseBalancesItemMovementsItem{}
+		var fernTestValueUnits *Money
+
+		// Act
+		obj.SetUnits(fernTestValueUnits)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -2583,6 +3435,72 @@ func TestJSONMarshalingRetrieveFinancialReportsResponse(t *testing.T) {
 	})
 }
 
+func TestJSONMarshalingRetrieveFinancialReportsResponseBalancesItem(t *testing.T) {
+	t.Run("MarshalUnmarshal", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &RetrieveFinancialReportsResponseBalancesItem{}
+
+		// Act - Marshal to JSON
+		data, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed")
+		assert.NotNil(t, data, "marshaled data should not be nil")
+		assert.NotEmpty(t, data, "marshaled data should not be empty")
+
+		// Unmarshal back and verify round-trip
+		var unmarshaled RetrieveFinancialReportsResponseBalancesItem
+		err = json.Unmarshal(data, &unmarshaled)
+		assert.NoError(t, err, "round-trip unmarshal should succeed")
+	})
+
+	t.Run("UnmarshalInvalidJSON", func(t *testing.T) {
+		t.Parallel()
+		var obj RetrieveFinancialReportsResponseBalancesItem
+		err := json.Unmarshal([]byte(`{invalid json}`), &obj)
+		assert.Error(t, err, "unmarshaling invalid JSON should return an error")
+	})
+
+	t.Run("UnmarshalEmptyObject", func(t *testing.T) {
+		t.Parallel()
+		var obj RetrieveFinancialReportsResponseBalancesItem
+		err := json.Unmarshal([]byte(`{}`), &obj)
+		assert.NoError(t, err, "unmarshaling empty object should succeed")
+	})
+}
+
+func TestJSONMarshalingRetrieveFinancialReportsResponseBalancesItemMovementsItem(t *testing.T) {
+	t.Run("MarshalUnmarshal", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &RetrieveFinancialReportsResponseBalancesItemMovementsItem{}
+
+		// Act - Marshal to JSON
+		data, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed")
+		assert.NotNil(t, data, "marshaled data should not be nil")
+		assert.NotEmpty(t, data, "marshaled data should not be empty")
+
+		// Unmarshal back and verify round-trip
+		var unmarshaled RetrieveFinancialReportsResponseBalancesItemMovementsItem
+		err = json.Unmarshal(data, &unmarshaled)
+		assert.NoError(t, err, "round-trip unmarshal should succeed")
+	})
+
+	t.Run("UnmarshalInvalidJSON", func(t *testing.T) {
+		t.Parallel()
+		var obj RetrieveFinancialReportsResponseBalancesItemMovementsItem
+		err := json.Unmarshal([]byte(`{invalid json}`), &obj)
+		assert.Error(t, err, "unmarshaling invalid JSON should return an error")
+	})
+
+	t.Run("UnmarshalEmptyObject", func(t *testing.T) {
+		t.Parallel()
+		var obj RetrieveFinancialReportsResponseBalancesItemMovementsItem
+		err := json.Unmarshal([]byte(`{}`), &obj)
+		assert.NoError(t, err, "unmarshaling empty object should succeed")
+	})
+}
+
 func TestJSONMarshalingRetrieveFinancialReportsResponsePaymentFeeBreakdownItem(t *testing.T) {
 	t.Run("MarshalUnmarshal", func(t *testing.T) {
 		t.Parallel()
@@ -2679,6 +3597,49 @@ func TestJSONMarshalingRetrieveFinancialReportsResponseSavings(t *testing.T) {
 		var obj RetrieveFinancialReportsResponseSavings
 		err := json.Unmarshal([]byte(`{}`), &obj)
 		assert.NoError(t, err, "unmarshaling empty object should succeed")
+	})
+}
+
+func TestRequiredNullableRoundTripRetrieveFinancialReportsResponseBalancesItemMovementsItem(t *testing.T) {
+	requiredNullableKeys := []string{
+		"counterpart_balance",
+	}
+	marshalToMap := func(t *testing.T, obj *RetrieveFinancialReportsResponseBalancesItemMovementsItem) map[string]json.RawMessage {
+		data, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed")
+		var result map[string]json.RawMessage
+		require.NoError(t, json.Unmarshal(data, &result), "marshaled data should be a JSON object")
+		return result
+	}
+
+	t.Run("NullPreserved", func(t *testing.T) {
+		t.Parallel()
+		var obj RetrieveFinancialReportsResponseBalancesItemMovementsItem
+		require.NoError(t, json.Unmarshal([]byte(`{"counterpart_balance":null}`), &obj))
+		result := marshalToMap(t, &obj)
+		for _, key := range requiredNullableKeys {
+			value, ok := result[key]
+			require.True(t, ok, "required nullable field %q received as null should be present in the output", key)
+			assert.Equal(t, "null", string(value), "required nullable field %q received as null should be null in the output", key)
+		}
+	})
+
+	t.Run("AbsentStaysAbsent", func(t *testing.T) {
+		t.Parallel()
+		var obj RetrieveFinancialReportsResponseBalancesItemMovementsItem
+		require.NoError(t, json.Unmarshal([]byte(`{}`), &obj))
+		result := marshalToMap(t, &obj)
+		for _, key := range requiredNullableKeys {
+			assert.NotContains(t, result, key, "required nullable field %q absent from the input should be absent from the output", key)
+		}
+	})
+
+	t.Run("FreshValueOmits", func(t *testing.T) {
+		t.Parallel()
+		result := marshalToMap(t, &RetrieveFinancialReportsResponseBalancesItemMovementsItem{})
+		for _, key := range requiredNullableKeys {
+			assert.NotContains(t, result, key, "required nullable field %q should be omitted from a freshly constructed value", key)
+		}
 	})
 }
 
@@ -2828,6 +3789,38 @@ func TestStringRetrieveFinancialReportsResponse(t *testing.T) {
 	t.Run("StringMethod_NilReceiver", func(t *testing.T) {
 		t.Parallel()
 		var obj *RetrieveFinancialReportsResponse
+		result := obj.String()
+		assert.Equal(t, "<nil>", result, "String() should return <nil> for nil receiver")
+	})
+}
+
+func TestStringRetrieveFinancialReportsResponseBalancesItem(t *testing.T) {
+	t.Run("StringMethod", func(t *testing.T) {
+		t.Parallel()
+		obj := &RetrieveFinancialReportsResponseBalancesItem{}
+		result := obj.String()
+		assert.NotEmpty(t, result, "String() should return a non-empty representation")
+	})
+
+	t.Run("StringMethod_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *RetrieveFinancialReportsResponseBalancesItem
+		result := obj.String()
+		assert.Equal(t, "<nil>", result, "String() should return <nil> for nil receiver")
+	})
+}
+
+func TestStringRetrieveFinancialReportsResponseBalancesItemMovementsItem(t *testing.T) {
+	t.Run("StringMethod", func(t *testing.T) {
+		t.Parallel()
+		obj := &RetrieveFinancialReportsResponseBalancesItemMovementsItem{}
+		result := obj.String()
+		assert.NotEmpty(t, result, "String() should return a non-empty representation")
+	})
+
+	t.Run("StringMethod_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *RetrieveFinancialReportsResponseBalancesItemMovementsItem
 		result := obj.String()
 		assert.Equal(t, "<nil>", result, "String() should return <nil> for nil receiver")
 	})
@@ -4110,6 +5103,92 @@ func TestEnumRetrieveFinancialReportsRequestReportType(t *testing.T) {
 
 	t.Run("Ptr", func(t *testing.T) {
 		val, err := NewRetrieveFinancialReportsRequestReportTypeFromString("balance_summary")
+		assert.NoError(t, err)
+		ptr := val.Ptr()
+		assert.NotNil(t, ptr)
+		assert.Equal(t, val, *ptr)
+	})
+}
+
+func TestEnumRetrieveFinancialReportsResponseBalancesItemBalance(t *testing.T) {
+	t.Run("NewFromString_main", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewRetrieveFinancialReportsResponseBalancesItemBalanceFromString("main")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, RetrieveFinancialReportsResponseBalancesItemBalance("main"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_treasury", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewRetrieveFinancialReportsResponseBalancesItemBalanceFromString("treasury")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, RetrieveFinancialReportsResponseBalancesItemBalance("treasury"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_savings", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewRetrieveFinancialReportsResponseBalancesItemBalanceFromString("savings")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, RetrieveFinancialReportsResponseBalancesItemBalance("savings"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_card_collateral", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewRetrieveFinancialReportsResponseBalancesItemBalanceFromString("card_collateral")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, RetrieveFinancialReportsResponseBalancesItemBalance("card_collateral"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_Invalid", func(t *testing.T) {
+		_, err := NewRetrieveFinancialReportsResponseBalancesItemBalanceFromString("invalid_value_that_does_not_exist")
+		assert.Error(t, err)
+	})
+
+	t.Run("Ptr", func(t *testing.T) {
+		val, err := NewRetrieveFinancialReportsResponseBalancesItemBalanceFromString("main")
+		assert.NoError(t, err)
+		ptr := val.Ptr()
+		assert.NotNil(t, ptr)
+		assert.Equal(t, val, *ptr)
+	})
+}
+
+func TestEnumRetrieveFinancialReportsResponseBalancesItemMovementsItemCounterpartBalance(t *testing.T) {
+	t.Run("NewFromString_main", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewRetrieveFinancialReportsResponseBalancesItemMovementsItemCounterpartBalanceFromString("main")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, RetrieveFinancialReportsResponseBalancesItemMovementsItemCounterpartBalance("main"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_treasury", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewRetrieveFinancialReportsResponseBalancesItemMovementsItemCounterpartBalanceFromString("treasury")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, RetrieveFinancialReportsResponseBalancesItemMovementsItemCounterpartBalance("treasury"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_savings", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewRetrieveFinancialReportsResponseBalancesItemMovementsItemCounterpartBalanceFromString("savings")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, RetrieveFinancialReportsResponseBalancesItemMovementsItemCounterpartBalance("savings"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_card_collateral", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewRetrieveFinancialReportsResponseBalancesItemMovementsItemCounterpartBalanceFromString("card_collateral")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, RetrieveFinancialReportsResponseBalancesItemMovementsItemCounterpartBalance("card_collateral"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_Invalid", func(t *testing.T) {
+		_, err := NewRetrieveFinancialReportsResponseBalancesItemMovementsItemCounterpartBalanceFromString("invalid_value_that_does_not_exist")
+		assert.Error(t, err)
+	})
+
+	t.Run("Ptr", func(t *testing.T) {
+		val, err := NewRetrieveFinancialReportsResponseBalancesItemMovementsItemCounterpartBalanceFromString("main")
 		assert.NoError(t, err)
 		ptr := val.Ptr()
 		assert.NotNil(t, ptr)
@@ -6996,6 +8075,52 @@ func TestExtraPropertiesRetrieveFinancialReportsResponse(t *testing.T) {
 	t.Run("GetExtraProperties_NilReceiver", func(t *testing.T) {
 		t.Parallel()
 		var obj *RetrieveFinancialReportsResponse
+		extraProps := obj.GetExtraProperties()
+		assert.Nil(t, extraProps, "nil receiver should return nil without panicking")
+	})
+}
+
+func TestExtraPropertiesRetrieveFinancialReportsResponseBalancesItem(t *testing.T) {
+	t.Run("GetExtraProperties", func(t *testing.T) {
+		t.Parallel()
+		obj := &RetrieveFinancialReportsResponseBalancesItem{}
+		// Should not panic when calling GetExtraProperties()
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("GetExtraProperties() panicked: %v", r)
+			}
+		}()
+		extraProps := obj.GetExtraProperties()
+		// Result can be nil or an empty/non-empty map
+		_ = extraProps
+	})
+
+	t.Run("GetExtraProperties_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *RetrieveFinancialReportsResponseBalancesItem
+		extraProps := obj.GetExtraProperties()
+		assert.Nil(t, extraProps, "nil receiver should return nil without panicking")
+	})
+}
+
+func TestExtraPropertiesRetrieveFinancialReportsResponseBalancesItemMovementsItem(t *testing.T) {
+	t.Run("GetExtraProperties", func(t *testing.T) {
+		t.Parallel()
+		obj := &RetrieveFinancialReportsResponseBalancesItemMovementsItem{}
+		// Should not panic when calling GetExtraProperties()
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("GetExtraProperties() panicked: %v", r)
+			}
+		}()
+		extraProps := obj.GetExtraProperties()
+		// Result can be nil or an empty/non-empty map
+		_ = extraProps
+	})
+
+	t.Run("GetExtraProperties_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *RetrieveFinancialReportsResponseBalancesItemMovementsItem
 		extraProps := obj.GetExtraProperties()
 		assert.Nil(t, extraProps, "nil receiver should return nil without panicking")
 	})
