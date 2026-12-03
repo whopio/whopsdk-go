@@ -1205,9 +1205,9 @@ type RetrieveFinancialReportsResponseBalancesItemMovementsItem struct {
 	Amount *Money `json:"amount" url:"amount"`
 	// Other balance in a move between balances. `null` for all other movements.
 	CounterpartBalance *RetrieveFinancialReportsResponseBalancesItemMovementsItemCounterpartBalance `json:"counterpart_balance,omitempty" url:"counterpart_balance,omitempty"`
-	// Line category of the movement. `balance_transfer_in` and `balance_transfer_out` are moves between the account's balances.
+	// Line category of the movement. `balance_transfer_in` and `balance_transfer_out` are moves between the account's balances. Both sides of a move show the amount that left the sending balance. The gain or loss on arrival is a separate movement on the receiving balance. It is `currency_conversion` between USD and USDT, and `swap` into or out of savings.
 	LineCategory string `json:"line_category" url:"line_category"`
-	// Signed movement in the balance's currency. `savings_revaluation` has zero units.
+	// Signed movement in the balance's currency. `savings_revaluation`, `currency_conversion` and `swap` have zero units.
 	Units *Money `json:"units" url:"units"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
