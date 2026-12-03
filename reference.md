@@ -2559,7 +2559,7 @@ client.AdCampaigns.Pause(
 <dl>
 <dd>
 
-Resumes a paused ad campaign. Requires an ads payment method on the account.
+Resumes a paused ad campaign. At least one ad group in the campaign must be active. Requires an ads payment method on the account.
 </dd>
 </dl>
 </dd>
@@ -3448,7 +3448,7 @@ client.AdGroups.Duplicate(
 <dl>
 <dd>
 
-Pauses delivery of an ad group.
+Pauses delivery of an ad group. Also pauses its ad campaign when every other ad group in the campaign is paused.
 </dd>
 </dl>
 </dd>
@@ -3508,7 +3508,7 @@ client.AdGroups.Pause(
 <dl>
 <dd>
 
-Resumes delivery of a paused ad group.
+Resumes delivery of a paused ad group and every paused ad in it. If its ad campaign is paused, resumes the campaign too.
 </dd>
 </dl>
 </dd>
@@ -4511,7 +4511,7 @@ client.Ads.Duplicate(
 <dl>
 <dd>
 
-Pauses an active ad.
+Pauses an active ad. Also pauses its ad group when every other ad in the ad group is paused.
 </dd>
 </dl>
 </dd>
@@ -4571,7 +4571,7 @@ client.Ads.Pause(
 <dl>
 <dd>
 
-Resumes a paused ad.
+Resumes a paused ad. If its ad group is paused, resumes the ad group and pauses every other ad in it. If its ad campaign is paused, resumes the campaign too.
 </dd>
 </dl>
 </dd>
