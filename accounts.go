@@ -861,38 +861,38 @@ var (
 	accountFieldCustomersL30D                       = big.NewInt(1 << 14)
 	accountFieldDeletedAt                           = big.NewInt(1 << 15)
 	accountFieldDescription                         = big.NewInt(1 << 16)
-	accountFieldDirectReportsCount                  = big.NewInt(1 << 17)
-	accountFieldDisputeFighterEnabled               = big.NewInt(1 << 18)
-	accountFieldDisputeRate                         = big.NewInt(1 << 19)
-	accountFieldEconomicIntelligence                = big.NewInt(1 << 20)
-	accountFieldEmail                               = big.NewInt(1 << 21)
-	accountFieldEula                                = big.NewInt(1 << 22)
-	accountFieldExternalID                          = big.NewInt(1 << 23)
-	accountFieldFinancing                           = big.NewInt(1 << 24)
-	accountFieldFundsReleaseAt                      = big.NewInt(1 << 25)
-	accountFieldHomePreferences                     = big.NewInt(1 << 26)
-	accountFieldID                                  = big.NewInt(1 << 27)
-	accountFieldIndustryType                        = big.NewInt(1 << 28)
-	accountFieldInvoicePrefix                       = big.NewInt(1 << 29)
-	accountFieldLevel                               = big.NewInt(1 << 30)
-	accountFieldLogoURL                             = big.NewInt(1 << 31)
-	accountFieldMerchantOfRecord                    = big.NewInt(1 << 32)
-	accountFieldMetadata                            = big.NewInt(1 << 33)
-	accountFieldOnboardingType                      = big.NewInt(1 << 34)
-	accountFieldOpengraphImageURL                   = big.NewInt(1 << 35)
-	accountFieldOpengraphImageVariant               = big.NewInt(1 << 36)
-	accountFieldOrchestrationEnabled                = big.NewInt(1 << 37)
-	accountFieldOtherBusinessDescription            = big.NewInt(1 << 38)
-	accountFieldOtherIndustryDescription            = big.NewInt(1 << 39)
-	accountFieldOwner                               = big.NewInt(1 << 40)
-	accountFieldParentAccount                       = big.NewInt(1 << 41)
-	accountFieldPartner                             = big.NewInt(1 << 42)
-	accountFieldPaymentControls                     = big.NewInt(1 << 43)
-	accountFieldPaymentMethodConfiguration          = big.NewInt(1 << 44)
-	accountFieldPlatformCredits                     = big.NewInt(1 << 45)
-	accountFieldPrivacyPolicy                       = big.NewInt(1 << 46)
-	accountFieldProductTaxCode                      = big.NewInt(1 << 47)
-	accountFieldRecommendedActions                  = big.NewInt(1 << 48)
+	accountFieldDisputeFighterEnabled               = big.NewInt(1 << 17)
+	accountFieldDisputeRate                         = big.NewInt(1 << 18)
+	accountFieldEconomicIntelligence                = big.NewInt(1 << 19)
+	accountFieldEmail                               = big.NewInt(1 << 20)
+	accountFieldEula                                = big.NewInt(1 << 21)
+	accountFieldExternalID                          = big.NewInt(1 << 22)
+	accountFieldFinancing                           = big.NewInt(1 << 23)
+	accountFieldFundsReleaseAt                      = big.NewInt(1 << 24)
+	accountFieldHomePreferences                     = big.NewInt(1 << 25)
+	accountFieldID                                  = big.NewInt(1 << 26)
+	accountFieldIndustryType                        = big.NewInt(1 << 27)
+	accountFieldInvoicePrefix                       = big.NewInt(1 << 28)
+	accountFieldLevel                               = big.NewInt(1 << 29)
+	accountFieldLogoURL                             = big.NewInt(1 << 30)
+	accountFieldMerchantOfRecord                    = big.NewInt(1 << 31)
+	accountFieldMetadata                            = big.NewInt(1 << 32)
+	accountFieldOnboardingType                      = big.NewInt(1 << 33)
+	accountFieldOpengraphImageURL                   = big.NewInt(1 << 34)
+	accountFieldOpengraphImageVariant               = big.NewInt(1 << 35)
+	accountFieldOrchestrationEnabled                = big.NewInt(1 << 36)
+	accountFieldOtherBusinessDescription            = big.NewInt(1 << 37)
+	accountFieldOtherIndustryDescription            = big.NewInt(1 << 38)
+	accountFieldOwner                               = big.NewInt(1 << 39)
+	accountFieldParentAccount                       = big.NewInt(1 << 40)
+	accountFieldPartner                             = big.NewInt(1 << 41)
+	accountFieldPaymentControls                     = big.NewInt(1 << 42)
+	accountFieldPaymentMethodConfiguration          = big.NewInt(1 << 43)
+	accountFieldPlatformCredits                     = big.NewInt(1 << 44)
+	accountFieldPrivacyPolicy                       = big.NewInt(1 << 45)
+	accountFieldProductTaxCode                      = big.NewInt(1 << 46)
+	accountFieldRecommendedActions                  = big.NewInt(1 << 47)
+	accountFieldReports                             = big.NewInt(1 << 48)
 	accountFieldRequire2Fa                          = big.NewInt(1 << 49)
 	accountFieldRequiredActions                     = big.NewInt(1 << 50)
 	accountFieldReturnPolicy                        = big.NewInt(1 << 51)
@@ -1020,8 +1020,6 @@ type Account struct {
 	DeletedAt *string `json:"deleted_at,omitempty" url:"deleted_at,omitempty"`
 	// Account promotional description.
 	Description *string `json:"description,omitempty" url:"description,omitempty"`
-	// How many team members report to the business directly, with no manager above them. Present on single-account reads.
-	DirectReportsCount *int `json:"direct_reports_count,omitempty" url:"direct_reports_count,omitempty"`
 	// Whether Whop assembles and files dispute evidence for this account. Enabling it opts the account into the success fee charged on disputes it wins.
 	DisputeFighterEnabled bool `json:"dispute_fighter_enabled" url:"dispute_fighter_enabled"`
 	// Share of the account's paid receipts that were disputed, as a percentage (`1.0` is 1%). Computed only on `list` for callers with `stats:read` on the account, and `null` otherwise.
@@ -1082,6 +1080,8 @@ type Account struct {
 	ProductTaxCode map[string]any `json:"product_tax_code,omitempty" url:"product_tax_code,omitempty"`
 	// DEPRECATED: Use the `GET /economic_intelligence?account_id={account_id}` endpoint instead.
 	RecommendedActions []*AccountRecommendedAction `json:"recommended_actions,omitempty" url:"recommended_actions,omitempty"`
+	// How many team members report to the business, directly and at every level. Present on single-account reads.
+	Reports *TeamReports `json:"reports,omitempty" url:"reports,omitempty"`
 	// Whether authorized users must enable two-factor authentication.
 	Require2Fa      bool                     `json:"require_2fa" url:"require_2fa"`
 	RequiredActions []*AccountRequiredAction `json:"required_actions,omitempty" url:"required_actions,omitempty"`
@@ -1268,13 +1268,6 @@ func (a *Account) GetDescription() *string {
 		return nil
 	}
 	return a.Description
-}
-
-func (a *Account) GetDirectReportsCount() *int {
-	if a == nil {
-		return nil
-	}
-	return a.DirectReportsCount
 }
 
 func (a *Account) GetDisputeFighterEnabled() bool {
@@ -1492,6 +1485,13 @@ func (a *Account) GetRecommendedActions() []*AccountRecommendedAction {
 		return nil
 	}
 	return a.RecommendedActions
+}
+
+func (a *Account) GetReports() *TeamReports {
+	if a == nil {
+		return nil
+	}
+	return a.Reports
 }
 
 func (a *Account) GetRequire2Fa() bool {
@@ -1860,13 +1860,6 @@ func (a *Account) SetDescription(description *string) {
 	a.require(accountFieldDescription)
 }
 
-// SetDirectReportsCount sets the DirectReportsCount field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (a *Account) SetDirectReportsCount(directReportsCount *int) {
-	a.DirectReportsCount = directReportsCount
-	a.require(accountFieldDirectReportsCount)
-}
-
 // SetDisputeFighterEnabled sets the DisputeFighterEnabled field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
 func (a *Account) SetDisputeFighterEnabled(disputeFighterEnabled bool) {
@@ -2082,6 +2075,13 @@ func (a *Account) SetProductTaxCode(productTaxCode map[string]any) {
 func (a *Account) SetRecommendedActions(recommendedActions []*AccountRecommendedAction) {
 	a.RecommendedActions = recommendedActions
 	a.require(accountFieldRecommendedActions)
+}
+
+// SetReports sets the Reports field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *Account) SetReports(reports *TeamReports) {
+	a.Reports = reports
+	a.require(accountFieldReports)
 }
 
 // SetRequire2Fa sets the Require2Fa field and marks it as non-optional;

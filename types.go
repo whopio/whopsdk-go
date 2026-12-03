@@ -79871,6 +79871,110 @@ func (t TaxTypes) Ptr() *TaxTypes {
 }
 
 var (
+	teamReportsFieldDirectCount = big.NewInt(1 << 0)
+	teamReportsFieldTotalCount  = big.NewInt(1 << 1)
+)
+
+type TeamReports struct {
+	// How many team members report directly, with no manager in between.
+	DirectCount int `json:"direct_count" url:"direct_count"`
+	// How many team members report at every level, directly or through a manager in between.
+	TotalCount int `json:"total_count" url:"total_count"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (t *TeamReports) GetDirectCount() int {
+	if t == nil {
+		return 0
+	}
+	return t.DirectCount
+}
+
+func (t *TeamReports) GetTotalCount() int {
+	if t == nil {
+		return 0
+	}
+	return t.TotalCount
+}
+
+func (t *TeamReports) GetExtraProperties() map[string]interface{} {
+	if t == nil {
+		return nil
+	}
+	return t.extraProperties
+}
+
+func (t *TeamReports) require(field *big.Int) {
+	next := new(big.Int)
+	if t.explicitFields != nil {
+		next.Set(t.explicitFields)
+	}
+	next.Or(next, field)
+	t.explicitFields = next
+}
+
+// SetDirectCount sets the DirectCount field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (t *TeamReports) SetDirectCount(directCount int) {
+	t.DirectCount = directCount
+	t.require(teamReportsFieldDirectCount)
+}
+
+// SetTotalCount sets the TotalCount field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (t *TeamReports) SetTotalCount(totalCount int) {
+	t.TotalCount = totalCount
+	t.require(teamReportsFieldTotalCount)
+}
+
+func (t *TeamReports) UnmarshalJSON(data []byte) error {
+	type unmarshaler TeamReports
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*t = TeamReports(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *t)
+	if err != nil {
+		return err
+	}
+	t.extraProperties = extraProperties
+	t.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (t *TeamReports) MarshalJSON() ([]byte, error) {
+	type embed TeamReports
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*t),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, t.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (t *TeamReports) String() string {
+	if t == nil {
+		return "<nil>"
+	}
+	if len(t.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(t.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(t); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", t)
+}
+
+var (
 	tooManyRequestsErrorBodyFieldError = big.NewInt(1 << 0)
 )
 

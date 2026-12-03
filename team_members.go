@@ -363,34 +363,34 @@ func (r *RetrieveTeamMembersRequest) SetID(id string) {
 }
 
 var (
-	teamMemberFieldAccount            = big.NewInt(1 << 0)
-	teamMemberFieldAuthorizedRole     = big.NewInt(1 << 1)
-	teamMemberFieldCreatedAt          = big.NewInt(1 << 2)
-	teamMemberFieldDirectReportsCount = big.NewInt(1 << 3)
-	teamMemberFieldEmail              = big.NewInt(1 << 4)
-	teamMemberFieldID                 = big.NewInt(1 << 5)
-	teamMemberFieldIsAgent            = big.NewInt(1 << 6)
-	teamMemberFieldIsPartner          = big.NewInt(1 << 7)
-	teamMemberFieldLegalName          = big.NewInt(1 << 8)
-	teamMemberFieldReportsToChain     = big.NewInt(1 << 9)
-	teamMemberFieldReportsToID        = big.NewInt(1 << 10)
-	teamMemberFieldRole               = big.NewInt(1 << 11)
-	teamMemberFieldStatus             = big.NewInt(1 << 12)
-	teamMemberFieldTeamName           = big.NewInt(1 << 13)
-	teamMemberFieldUpdatedAt          = big.NewInt(1 << 14)
-	teamMemberFieldUser               = big.NewInt(1 << 15)
+	teamMemberFieldAccount        = big.NewInt(1 << 0)
+	teamMemberFieldAuthorizedRole = big.NewInt(1 << 1)
+	teamMemberFieldCreatedAt      = big.NewInt(1 << 2)
+	teamMemberFieldEmail          = big.NewInt(1 << 3)
+	teamMemberFieldID             = big.NewInt(1 << 4)
+	teamMemberFieldIsAgent        = big.NewInt(1 << 5)
+	teamMemberFieldIsPartner      = big.NewInt(1 << 6)
+	teamMemberFieldLegalName      = big.NewInt(1 << 7)
+	teamMemberFieldReports        = big.NewInt(1 << 8)
+	teamMemberFieldReportsToChain = big.NewInt(1 << 9)
+	teamMemberFieldReportsToID    = big.NewInt(1 << 10)
+	teamMemberFieldRole           = big.NewInt(1 << 11)
+	teamMemberFieldStatus         = big.NewInt(1 << 12)
+	teamMemberFieldTeamName       = big.NewInt(1 << 13)
+	teamMemberFieldUpdatedAt      = big.NewInt(1 << 14)
+	teamMemberFieldUser           = big.NewInt(1 << 15)
 )
 
 // teamMemberNullableFields maps the wire names of TeamMember's nullable fields (required or optional) to their field bits.
 var teamMemberNullableFields = map[string]*big.Int{
-	"authorized_role":      teamMemberFieldAuthorizedRole,
-	"direct_reports_count": teamMemberFieldDirectReportsCount,
-	"email":                teamMemberFieldEmail,
-	"legal_name":           teamMemberFieldLegalName,
-	"reports_to_chain":     teamMemberFieldReportsToChain,
-	"reports_to_id":        teamMemberFieldReportsToID,
-	"team_name":            teamMemberFieldTeamName,
-	"user":                 teamMemberFieldUser,
+	"authorized_role":  teamMemberFieldAuthorizedRole,
+	"email":            teamMemberFieldEmail,
+	"legal_name":       teamMemberFieldLegalName,
+	"reports":          teamMemberFieldReports,
+	"reports_to_chain": teamMemberFieldReportsToChain,
+	"reports_to_id":    teamMemberFieldReportsToID,
+	"team_name":        teamMemberFieldTeamName,
+	"user":             teamMemberFieldUser,
 }
 
 type TeamMember struct {
@@ -400,8 +400,6 @@ type TeamMember struct {
 	AuthorizedRole *TeamMemberAuthorizedRole `json:"authorized_role,omitempty" url:"authorized_role,omitempty"`
 	// When the member joined the team or the invite was sent, as an ISO 8601 timestamp. A member who was a customer first keeps the date they were given their role.
 	CreatedAt string `json:"created_at" url:"created_at"`
-	// How many team members report directly to this member. `null` for invites.
-	DirectReportsCount *int `json:"direct_reports_count,omitempty" url:"direct_reports_count,omitempty"`
 	// The member's email address. For an invite to an email with no Whop account yet, this is the invited address. Otherwise it is `null` unless the caller holds the `company:authorized_user:email:read` scope.
 	Email *string `json:"email,omitempty" url:"email,omitempty"`
 	// Team member ID. Accepted members have an ID starting with `ausr_` or `mber_`, and pending invites one starting with `ausri_`. Treat it as opaque: both member prefixes are accepted wherever a team member ID is.
@@ -411,7 +409,9 @@ type TeamMember struct {
 	// Whether this member or invite has the view-only Partner role, directly or through a custom role based on it. A Partner can read only the account's basic details.
 	IsPartner bool `json:"is_partner" url:"is_partner"`
 	// The first and last name on the member's approved identity verification, set only when the member has no profile name. Returned to the account's own API key when listing or retrieving a partner account's team members. `null` when the member has a profile name or no approved verification, for invites, on write responses, and for other callers.
-	LegalName      *string              `json:"legal_name,omitempty" url:"legal_name,omitempty"`
+	LegalName *string `json:"legal_name,omitempty" url:"legal_name,omitempty"`
+	// How many team members report to this member, directly and at every level. `null` for invites.
+	Reports        *TeamReports         `json:"reports,omitempty" url:"reports,omitempty"`
 	ReportsToChain []*TeamMemberManager `json:"reports_to_chain,omitempty" url:"reports_to_chain,omitempty"`
 	// The ID of the team member this member reports to, starting with `ausr_` or `mber_`; treat it as opaque. `null` when the member reports to the business directly, and for invites.
 	ReportsToID *string `json:"reports_to_id,omitempty" url:"reports_to_id,omitempty"`
@@ -454,13 +454,6 @@ func (t *TeamMember) GetCreatedAt() string {
 	return t.CreatedAt
 }
 
-func (t *TeamMember) GetDirectReportsCount() *int {
-	if t == nil {
-		return nil
-	}
-	return t.DirectReportsCount
-}
-
 func (t *TeamMember) GetEmail() *string {
 	if t == nil {
 		return nil
@@ -494,6 +487,13 @@ func (t *TeamMember) GetLegalName() *string {
 		return nil
 	}
 	return t.LegalName
+}
+
+func (t *TeamMember) GetReports() *TeamReports {
+	if t == nil {
+		return nil
+	}
+	return t.Reports
 }
 
 func (t *TeamMember) GetReportsToChain() []*TeamMemberManager {
@@ -582,13 +582,6 @@ func (t *TeamMember) SetCreatedAt(createdAt string) {
 	t.require(teamMemberFieldCreatedAt)
 }
 
-// SetDirectReportsCount sets the DirectReportsCount field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (t *TeamMember) SetDirectReportsCount(directReportsCount *int) {
-	t.DirectReportsCount = directReportsCount
-	t.require(teamMemberFieldDirectReportsCount)
-}
-
 // SetEmail sets the Email field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
 func (t *TeamMember) SetEmail(email *string) {
@@ -622,6 +615,13 @@ func (t *TeamMember) SetIsPartner(isPartner bool) {
 func (t *TeamMember) SetLegalName(legalName *string) {
 	t.LegalName = legalName
 	t.require(teamMemberFieldLegalName)
+}
+
+// SetReports sets the Reports field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (t *TeamMember) SetReports(reports *TeamReports) {
+	t.Reports = reports
+	t.require(teamMemberFieldReports)
 }
 
 // SetReportsToChain sets the ReportsToChain field and marks it as non-optional;
