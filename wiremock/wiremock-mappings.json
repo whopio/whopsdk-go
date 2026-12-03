@@ -11675,6 +11675,37 @@
       "postServeActions": []
     },
     {
+      "id": "6746bde0-324b-4683-b4a5-fc9ba2cc35a4",
+      "name": "Request Card Present onboarding - default",
+      "request": {
+        "urlPathTemplate": "/payment_method_types/card_present/onboarding",
+        "method": "POST",
+        "headers": {
+          "Authorization": {
+            "matches": "Bearer .+"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "{\n  \"object\": \"card_present_onboarding\",\n  \"status\": \"unsupported\",\n  \"supported_countries\": [\n    \"GB\"\n  ],\n  \"platform\": \"android\"\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "6746bde0-324b-4683-b4a5-fc9ba2cc35a4",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
       "id": "b60da7b8-5dac-4d05-9e29-4d3f9c534781",
       "name": "Create Card Present Session - default",
       "request": {
@@ -19455,6 +19486,6 @@
     }
   ],
   "meta": {
-    "total": 543
+    "total": 544
   }
 }

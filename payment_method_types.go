@@ -69,6 +69,65 @@ func (c *CreateCardPresentSessionPaymentMethodTypesRequest) MarshalJSON() ([]byt
 }
 
 var (
+	requestCardPresentOnboardingPaymentMethodTypesRequestFieldAccountID = big.NewInt(1 << 0)
+	requestCardPresentOnboardingPaymentMethodTypesRequestFieldPlatform  = big.NewInt(1 << 1)
+)
+
+type RequestCardPresentOnboardingPaymentMethodTypesRequest struct {
+	// The account (`biz_`) to onboard. Defaults to the caller's own account.
+	AccountID *string `json:"account_id,omitempty" url:"-"`
+	// The Tap to Pay platform to answer for.
+	Platform RequestCardPresentOnboardingPaymentMethodTypesRequestPlatform `json:"platform" url:"-"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+}
+
+func (r *RequestCardPresentOnboardingPaymentMethodTypesRequest) require(field *big.Int) {
+	next := new(big.Int)
+	if r.explicitFields != nil {
+		next.Set(r.explicitFields)
+	}
+	next.Or(next, field)
+	r.explicitFields = next
+}
+
+// SetAccountID sets the AccountID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (r *RequestCardPresentOnboardingPaymentMethodTypesRequest) SetAccountID(accountID *string) {
+	r.AccountID = accountID
+	r.require(requestCardPresentOnboardingPaymentMethodTypesRequestFieldAccountID)
+}
+
+// SetPlatform sets the Platform field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (r *RequestCardPresentOnboardingPaymentMethodTypesRequest) SetPlatform(platform RequestCardPresentOnboardingPaymentMethodTypesRequestPlatform) {
+	r.Platform = platform
+	r.require(requestCardPresentOnboardingPaymentMethodTypesRequestFieldPlatform)
+}
+
+func (r *RequestCardPresentOnboardingPaymentMethodTypesRequest) UnmarshalJSON(data []byte) error {
+	type unmarshaler RequestCardPresentOnboardingPaymentMethodTypesRequest
+	var body unmarshaler
+	if err := json.Unmarshal(data, &body); err != nil {
+		return err
+	}
+	*r = RequestCardPresentOnboardingPaymentMethodTypesRequest(body)
+	return nil
+}
+
+func (r *RequestCardPresentOnboardingPaymentMethodTypesRequest) MarshalJSON() ([]byte, error) {
+	type embed RequestCardPresentOnboardingPaymentMethodTypesRequest
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*r),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, r.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+var (
 	retrieveCardPresentOnboardingPaymentMethodTypesRequestFieldAccountID = big.NewInt(1 << 0)
 	retrieveCardPresentOnboardingPaymentMethodTypesRequestFieldPlatform  = big.NewInt(1 << 1)
 )
@@ -925,6 +984,29 @@ func NewCreateCardPresentSessionPaymentMethodTypesResponseTypeFromString(s strin
 
 func (c CreateCardPresentSessionPaymentMethodTypesResponseType) Ptr() *CreateCardPresentSessionPaymentMethodTypesResponseType {
 	return &c
+}
+
+// The Tap to Pay platform to answer for.
+type RequestCardPresentOnboardingPaymentMethodTypesRequestPlatform string
+
+const (
+	RequestCardPresentOnboardingPaymentMethodTypesRequestPlatformIos     RequestCardPresentOnboardingPaymentMethodTypesRequestPlatform = "ios"
+	RequestCardPresentOnboardingPaymentMethodTypesRequestPlatformAndroid RequestCardPresentOnboardingPaymentMethodTypesRequestPlatform = "android"
+)
+
+func NewRequestCardPresentOnboardingPaymentMethodTypesRequestPlatformFromString(s string) (RequestCardPresentOnboardingPaymentMethodTypesRequestPlatform, error) {
+	switch s {
+	case "ios":
+		return RequestCardPresentOnboardingPaymentMethodTypesRequestPlatformIos, nil
+	case "android":
+		return RequestCardPresentOnboardingPaymentMethodTypesRequestPlatformAndroid, nil
+	}
+	var t RequestCardPresentOnboardingPaymentMethodTypesRequestPlatform
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (r RequestCardPresentOnboardingPaymentMethodTypesRequestPlatform) Ptr() *RequestCardPresentOnboardingPaymentMethodTypesRequestPlatform {
+	return &r
 }
 
 type RetrieveCardPresentOnboardingPaymentMethodTypesRequestPlatform string
