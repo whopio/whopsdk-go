@@ -1422,17 +1422,20 @@ func (p PostChatReactionCreatedPayloadDataAudienceType) Ptr() *PostChatReactionC
 
 var (
 	postChatReactionCreatedPayloadDataChannelFieldExperienceID = big.NewInt(1 << 0)
-	postChatReactionCreatedPayloadDataChannelFieldID           = big.NewInt(1 << 1)
-	postChatReactionCreatedPayloadDataChannelFieldType         = big.NewInt(1 << 2)
+	postChatReactionCreatedPayloadDataChannelFieldExternalID   = big.NewInt(1 << 1)
+	postChatReactionCreatedPayloadDataChannelFieldID           = big.NewInt(1 << 2)
+	postChatReactionCreatedPayloadDataChannelFieldType         = big.NewInt(1 << 3)
 )
 
 // postChatReactionCreatedPayloadDataChannelNullableFields maps the wire names of PostChatReactionCreatedPayloadDataChannel's nullable fields (required or optional) to their field bits.
 var postChatReactionCreatedPayloadDataChannelNullableFields = map[string]*big.Int{
 	"experience_id": postChatReactionCreatedPayloadDataChannelFieldExperienceID,
+	"external_id":   postChatReactionCreatedPayloadDataChannelFieldExternalID,
 }
 
 type PostChatReactionCreatedPayloadDataChannel struct {
 	ExperienceID *string                                       `json:"experience_id,omitempty" url:"experience_id,omitempty"`
+	ExternalID   *string                                       `json:"external_id,omitempty" url:"external_id,omitempty"`
 	ID           string                                        `json:"id" url:"id"`
 	Type         PostChatReactionCreatedPayloadDataChannelType `json:"type" url:"type"`
 
@@ -1448,6 +1451,13 @@ func (p *PostChatReactionCreatedPayloadDataChannel) GetExperienceID() *string {
 		return nil
 	}
 	return p.ExperienceID
+}
+
+func (p *PostChatReactionCreatedPayloadDataChannel) GetExternalID() *string {
+	if p == nil {
+		return nil
+	}
+	return p.ExternalID
 }
 
 func (p *PostChatReactionCreatedPayloadDataChannel) GetID() string {
@@ -1485,6 +1495,13 @@ func (p *PostChatReactionCreatedPayloadDataChannel) require(field *big.Int) {
 func (p *PostChatReactionCreatedPayloadDataChannel) SetExperienceID(experienceID *string) {
 	p.ExperienceID = experienceID
 	p.require(postChatReactionCreatedPayloadDataChannelFieldExperienceID)
+}
+
+// SetExternalID sets the ExternalID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PostChatReactionCreatedPayloadDataChannel) SetExternalID(externalID *string) {
+	p.ExternalID = externalID
+	p.require(postChatReactionCreatedPayloadDataChannelFieldExternalID)
 }
 
 // SetID sets the ID field and marks it as non-optional;

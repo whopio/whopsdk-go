@@ -4103,19 +4103,35 @@ func TestSettersMarkExplicitListStatsResponse(t *testing.T) {
 }
 
 func TestSettersListStatsResponseDataItem(t *testing.T) {
-	t.Run("SetBreakdowns", func(t *testing.T) {
+	t.Run("SetAggregations", func(t *testing.T) {
 		obj := &ListStatsResponseDataItem{}
-		var fernTestValueBreakdowns []string
-		obj.SetBreakdowns(fernTestValueBreakdowns)
-		assert.Equal(t, fernTestValueBreakdowns, obj.Breakdowns)
+		var fernTestValueAggregations []ListStatsResponseDataItemAggregationsItem
+		obj.SetAggregations(fernTestValueAggregations)
+		assert.Equal(t, fernTestValueAggregations, obj.Aggregations)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetCumulativeWindows", func(t *testing.T) {
+		obj := &ListStatsResponseDataItem{}
+		var fernTestValueCumulativeWindows []string
+		obj.SetCumulativeWindows(fernTestValueCumulativeWindows)
+		assert.Equal(t, fernTestValueCumulativeWindows, obj.CumulativeWindows)
 		assert.NotNil(t, obj.explicitFields)
 	})
 
 	t.Run("SetDescription", func(t *testing.T) {
 		obj := &ListStatsResponseDataItem{}
-		var fernTestValueDescription string
+		var fernTestValueDescription *string
 		obj.SetDescription(fernTestValueDescription)
 		assert.Equal(t, fernTestValueDescription, obj.Description)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetIntervals", func(t *testing.T) {
+		obj := &ListStatsResponseDataItem{}
+		var fernTestValueIntervals []string
+		obj.SetIntervals(fernTestValueIntervals)
+		assert.Equal(t, fernTestValueIntervals, obj.Intervals)
 		assert.NotNil(t, obj.explicitFields)
 	})
 
@@ -4135,17 +4151,9 @@ func TestSettersListStatsResponseDataItem(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
-	t.Run("SetName", func(t *testing.T) {
-		obj := &ListStatsResponseDataItem{}
-		var fernTestValueName string
-		obj.SetName(fernTestValueName)
-		assert.Equal(t, fernTestValueName, obj.Name)
-		assert.NotNil(t, obj.explicitFields)
-	})
-
 	t.Run("SetProperties", func(t *testing.T) {
 		obj := &ListStatsResponseDataItem{}
-		var fernTestValueProperties []string
+		var fernTestValueProperties []*ListStatsResponseDataItemPropertiesItem
 		obj.SetProperties(fernTestValueProperties)
 		assert.Equal(t, fernTestValueProperties, obj.Properties)
 		assert.NotNil(t, obj.explicitFields)
@@ -4159,39 +4167,31 @@ func TestSettersListStatsResponseDataItem(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
-	t.Run("SetWindows", func(t *testing.T) {
-		obj := &ListStatsResponseDataItem{}
-		var fernTestValueWindows []string
-		obj.SetWindows(fernTestValueWindows)
-		assert.Equal(t, fernTestValueWindows, obj.Windows)
-		assert.NotNil(t, obj.explicitFields)
-	})
-
 }
 
 func TestGettersListStatsResponseDataItem(t *testing.T) {
-	t.Run("GetBreakdowns", func(t *testing.T) {
+	t.Run("GetAggregations", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
 		obj := &ListStatsResponseDataItem{}
-		var expected []string
-		obj.Breakdowns = expected
+		var expected []ListStatsResponseDataItemAggregationsItem
+		obj.Aggregations = expected
 
 		// Act & Assert
-		assert.Equal(t, expected, obj.GetBreakdowns(), "getter should return the property value")
+		assert.Equal(t, expected, obj.GetAggregations(), "getter should return the property value")
 	})
 
-	t.Run("GetBreakdowns_NilValue", func(t *testing.T) {
+	t.Run("GetAggregations_NilValue", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
 		obj := &ListStatsResponseDataItem{}
-		obj.Breakdowns = nil
+		obj.Aggregations = nil
 
 		// Act & Assert
-		assert.Nil(t, obj.GetBreakdowns(), "getter should return nil when property is nil")
+		assert.Nil(t, obj.GetAggregations(), "getter should return nil when property is nil")
 	})
 
-	t.Run("GetBreakdowns_NilReceiver", func(t *testing.T) {
+	t.Run("GetAggregations_NilReceiver", func(t *testing.T) {
 		t.Parallel()
 		var obj *ListStatsResponseDataItem
 		// Should not panic - getters should handle nil receiver gracefully
@@ -4200,18 +4200,61 @@ func TestGettersListStatsResponseDataItem(t *testing.T) {
 				t.Errorf("Getter panicked on nil receiver: %v", r)
 			}
 		}()
-		_ = obj.GetBreakdowns() // Should return zero value
+		_ = obj.GetAggregations() // Should return zero value
+	})
+
+	t.Run("GetCumulativeWindows", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ListStatsResponseDataItem{}
+		var expected []string
+		obj.CumulativeWindows = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetCumulativeWindows(), "getter should return the property value")
+	})
+
+	t.Run("GetCumulativeWindows_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ListStatsResponseDataItem{}
+		obj.CumulativeWindows = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetCumulativeWindows(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetCumulativeWindows_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *ListStatsResponseDataItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetCumulativeWindows() // Should return zero value
 	})
 
 	t.Run("GetDescription", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
 		obj := &ListStatsResponseDataItem{}
-		var expected string
+		var expected *string
 		obj.Description = expected
 
 		// Act & Assert
 		assert.Equal(t, expected, obj.GetDescription(), "getter should return the property value")
+	})
+
+	t.Run("GetDescription_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ListStatsResponseDataItem{}
+		obj.Description = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetDescription(), "getter should return nil when property is nil")
 	})
 
 	t.Run("GetDescription_NilReceiver", func(t *testing.T) {
@@ -4224,6 +4267,39 @@ func TestGettersListStatsResponseDataItem(t *testing.T) {
 			}
 		}()
 		_ = obj.GetDescription() // Should return zero value
+	})
+
+	t.Run("GetIntervals", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ListStatsResponseDataItem{}
+		var expected []string
+		obj.Intervals = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetIntervals(), "getter should return the property value")
+	})
+
+	t.Run("GetIntervals_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ListStatsResponseDataItem{}
+		obj.Intervals = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetIntervals(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetIntervals_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *ListStatsResponseDataItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetIntervals() // Should return zero value
 	})
 
 	t.Run("GetKey", func(t *testing.T) {
@@ -4282,34 +4358,11 @@ func TestGettersListStatsResponseDataItem(t *testing.T) {
 		_ = obj.GetModes() // Should return zero value
 	})
 
-	t.Run("GetName", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &ListStatsResponseDataItem{}
-		var expected string
-		obj.Name = expected
-
-		// Act & Assert
-		assert.Equal(t, expected, obj.GetName(), "getter should return the property value")
-	})
-
-	t.Run("GetName_NilReceiver", func(t *testing.T) {
-		t.Parallel()
-		var obj *ListStatsResponseDataItem
-		// Should not panic - getters should handle nil receiver gracefully
-		defer func() {
-			if r := recover(); r != nil {
-				t.Errorf("Getter panicked on nil receiver: %v", r)
-			}
-		}()
-		_ = obj.GetName() // Should return zero value
-	})
-
 	t.Run("GetProperties", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
 		obj := &ListStatsResponseDataItem{}
-		var expected []string
+		var expected []*ListStatsResponseDataItemPropertiesItem
 		obj.Properties = expected
 
 		// Act & Assert
@@ -4361,50 +4414,48 @@ func TestGettersListStatsResponseDataItem(t *testing.T) {
 		_ = obj.GetUnit() // Should return zero value
 	})
 
-	t.Run("GetWindows", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &ListStatsResponseDataItem{}
-		var expected []string
-		obj.Windows = expected
-
-		// Act & Assert
-		assert.Equal(t, expected, obj.GetWindows(), "getter should return the property value")
-	})
-
-	t.Run("GetWindows_NilValue", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &ListStatsResponseDataItem{}
-		obj.Windows = nil
-
-		// Act & Assert
-		assert.Nil(t, obj.GetWindows(), "getter should return nil when property is nil")
-	})
-
-	t.Run("GetWindows_NilReceiver", func(t *testing.T) {
-		t.Parallel()
-		var obj *ListStatsResponseDataItem
-		// Should not panic - getters should handle nil receiver gracefully
-		defer func() {
-			if r := recover(); r != nil {
-				t.Errorf("Getter panicked on nil receiver: %v", r)
-			}
-		}()
-		_ = obj.GetWindows() // Should return zero value
-	})
-
 }
 
 func TestSettersMarkExplicitListStatsResponseDataItem(t *testing.T) {
-	t.Run("SetBreakdowns_MarksExplicit", func(t *testing.T) {
+	t.Run("SetAggregations_MarksExplicit", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
 		obj := &ListStatsResponseDataItem{}
-		var fernTestValueBreakdowns []string
+		var fernTestValueAggregations []ListStatsResponseDataItemAggregationsItem
 
 		// Act
-		obj.SetBreakdowns(fernTestValueBreakdowns)
+		obj.SetAggregations(fernTestValueAggregations)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetCumulativeWindows_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ListStatsResponseDataItem{}
+		var fernTestValueCumulativeWindows []string
+
+		// Act
+		obj.SetCumulativeWindows(fernTestValueCumulativeWindows)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -4432,10 +4483,41 @@ func TestSettersMarkExplicitListStatsResponseDataItem(t *testing.T) {
 		t.Parallel()
 		// Arrange
 		obj := &ListStatsResponseDataItem{}
-		var fernTestValueDescription string
+		var fernTestValueDescription *string
 
 		// Act
 		obj.SetDescription(fernTestValueDescription)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetIntervals_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ListStatsResponseDataItem{}
+		var fernTestValueIntervals []string
+
+		// Act
+		obj.SetIntervals(fernTestValueIntervals)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -4521,42 +4603,11 @@ func TestSettersMarkExplicitListStatsResponseDataItem(t *testing.T) {
 		// It verifies that setting a field via setter allows successful JSON round-trip
 	})
 
-	t.Run("SetName_MarksExplicit", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &ListStatsResponseDataItem{}
-		var fernTestValueName string
-
-		// Act
-		obj.SetName(fernTestValueName)
-
-		// Assert - object with explicitly set field can be marshaled/unmarshaled
-		bytes, err := json.Marshal(obj)
-		require.NoError(t, err, "marshaling should succeed for test setup")
-
-		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
-		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
-		if len(bytes) > 0 && bytes[0] == '{' {
-			// JSON object - unmarshal into map
-			var unmarshaled map[string]interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		} else {
-			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
-			var unmarshaled interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		}
-
-		// Note: This does not explicitly assert the presence of a specific JSON field
-		// It verifies that setting a field via setter allows successful JSON round-trip
-	})
-
 	t.Run("SetProperties_MarksExplicit", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
 		obj := &ListStatsResponseDataItem{}
-		var fernTestValueProperties []string
+		var fernTestValueProperties []*ListStatsResponseDataItemPropertiesItem
 
 		// Act
 		obj.SetProperties(fernTestValueProperties)
@@ -4614,14 +4665,126 @@ func TestSettersMarkExplicitListStatsResponseDataItem(t *testing.T) {
 		// It verifies that setting a field via setter allows successful JSON round-trip
 	})
 
-	t.Run("SetWindows_MarksExplicit", func(t *testing.T) {
+}
+
+func TestSettersListStatsResponseDataItemPropertiesItem(t *testing.T) {
+	t.Run("SetDescription", func(t *testing.T) {
+		obj := &ListStatsResponseDataItemPropertiesItem{}
+		var fernTestValueDescription *string
+		obj.SetDescription(fernTestValueDescription)
+		assert.Equal(t, fernTestValueDescription, obj.Description)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetKey", func(t *testing.T) {
+		obj := &ListStatsResponseDataItemPropertiesItem{}
+		var fernTestValueKey string
+		obj.SetKey(fernTestValueKey)
+		assert.Equal(t, fernTestValueKey, obj.Key)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+}
+
+func TestGettersListStatsResponseDataItemPropertiesItem(t *testing.T) {
+	t.Run("GetDescription", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &ListStatsResponseDataItem{}
-		var fernTestValueWindows []string
+		obj := &ListStatsResponseDataItemPropertiesItem{}
+		var expected *string
+		obj.Description = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetDescription(), "getter should return the property value")
+	})
+
+	t.Run("GetDescription_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ListStatsResponseDataItemPropertiesItem{}
+		obj.Description = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetDescription(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetDescription_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *ListStatsResponseDataItemPropertiesItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetDescription() // Should return zero value
+	})
+
+	t.Run("GetKey", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ListStatsResponseDataItemPropertiesItem{}
+		var expected string
+		obj.Key = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetKey(), "getter should return the property value")
+	})
+
+	t.Run("GetKey_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *ListStatsResponseDataItemPropertiesItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetKey() // Should return zero value
+	})
+
+}
+
+func TestSettersMarkExplicitListStatsResponseDataItemPropertiesItem(t *testing.T) {
+	t.Run("SetDescription_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ListStatsResponseDataItemPropertiesItem{}
+		var fernTestValueDescription *string
 
 		// Act
-		obj.SetWindows(fernTestValueWindows)
+		obj.SetDescription(fernTestValueDescription)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetKey_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ListStatsResponseDataItemPropertiesItem{}
+		var fernTestValueKey string
+
+		// Act
+		obj.SetKey(fernTestValueKey)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -6096,6 +6259,39 @@ func TestJSONMarshalingListStatsResponseDataItem(t *testing.T) {
 	})
 }
 
+func TestJSONMarshalingListStatsResponseDataItemPropertiesItem(t *testing.T) {
+	t.Run("MarshalUnmarshal", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ListStatsResponseDataItemPropertiesItem{}
+
+		// Act - Marshal to JSON
+		data, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed")
+		assert.NotNil(t, data, "marshaled data should not be nil")
+		assert.NotEmpty(t, data, "marshaled data should not be empty")
+
+		// Unmarshal back and verify round-trip
+		var unmarshaled ListStatsResponseDataItemPropertiesItem
+		err = json.Unmarshal(data, &unmarshaled)
+		assert.NoError(t, err, "round-trip unmarshal should succeed")
+	})
+
+	t.Run("UnmarshalInvalidJSON", func(t *testing.T) {
+		t.Parallel()
+		var obj ListStatsResponseDataItemPropertiesItem
+		err := json.Unmarshal([]byte(`{invalid json}`), &obj)
+		assert.Error(t, err, "unmarshaling invalid JSON should return an error")
+	})
+
+	t.Run("UnmarshalEmptyObject", func(t *testing.T) {
+		t.Parallel()
+		var obj ListStatsResponseDataItemPropertiesItem
+		err := json.Unmarshal([]byte(`{}`), &obj)
+		assert.NoError(t, err, "unmarshaling empty object should succeed")
+	})
+}
+
 func TestJSONMarshalingRetrieveStatsRequestSteps(t *testing.T) {
 	t.Run("MarshalUnmarshal", func(t *testing.T) {
 		t.Parallel()
@@ -6291,6 +6487,92 @@ func TestJSONMarshalingRetrieveStatsResponseDataTotalsItem(t *testing.T) {
 		var obj RetrieveStatsResponseDataTotalsItem
 		err := json.Unmarshal([]byte(`{}`), &obj)
 		assert.NoError(t, err, "unmarshaling empty object should succeed")
+	})
+}
+
+func TestRequiredNullableRoundTripListStatsResponseDataItem(t *testing.T) {
+	requiredNullableKeys := []string{
+		"description",
+	}
+	marshalToMap := func(t *testing.T, obj *ListStatsResponseDataItem) map[string]json.RawMessage {
+		data, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed")
+		var result map[string]json.RawMessage
+		require.NoError(t, json.Unmarshal(data, &result), "marshaled data should be a JSON object")
+		return result
+	}
+
+	t.Run("NullPreserved", func(t *testing.T) {
+		t.Parallel()
+		var obj ListStatsResponseDataItem
+		require.NoError(t, json.Unmarshal([]byte(`{"description":null}`), &obj))
+		result := marshalToMap(t, &obj)
+		for _, key := range requiredNullableKeys {
+			value, ok := result[key]
+			require.True(t, ok, "required nullable field %q received as null should be present in the output", key)
+			assert.Equal(t, "null", string(value), "required nullable field %q received as null should be null in the output", key)
+		}
+	})
+
+	t.Run("AbsentStaysAbsent", func(t *testing.T) {
+		t.Parallel()
+		var obj ListStatsResponseDataItem
+		require.NoError(t, json.Unmarshal([]byte(`{}`), &obj))
+		result := marshalToMap(t, &obj)
+		for _, key := range requiredNullableKeys {
+			assert.NotContains(t, result, key, "required nullable field %q absent from the input should be absent from the output", key)
+		}
+	})
+
+	t.Run("FreshValueOmits", func(t *testing.T) {
+		t.Parallel()
+		result := marshalToMap(t, &ListStatsResponseDataItem{})
+		for _, key := range requiredNullableKeys {
+			assert.NotContains(t, result, key, "required nullable field %q should be omitted from a freshly constructed value", key)
+		}
+	})
+}
+
+func TestRequiredNullableRoundTripListStatsResponseDataItemPropertiesItem(t *testing.T) {
+	requiredNullableKeys := []string{
+		"description",
+	}
+	marshalToMap := func(t *testing.T, obj *ListStatsResponseDataItemPropertiesItem) map[string]json.RawMessage {
+		data, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed")
+		var result map[string]json.RawMessage
+		require.NoError(t, json.Unmarshal(data, &result), "marshaled data should be a JSON object")
+		return result
+	}
+
+	t.Run("NullPreserved", func(t *testing.T) {
+		t.Parallel()
+		var obj ListStatsResponseDataItemPropertiesItem
+		require.NoError(t, json.Unmarshal([]byte(`{"description":null}`), &obj))
+		result := marshalToMap(t, &obj)
+		for _, key := range requiredNullableKeys {
+			value, ok := result[key]
+			require.True(t, ok, "required nullable field %q received as null should be present in the output", key)
+			assert.Equal(t, "null", string(value), "required nullable field %q received as null should be null in the output", key)
+		}
+	})
+
+	t.Run("AbsentStaysAbsent", func(t *testing.T) {
+		t.Parallel()
+		var obj ListStatsResponseDataItemPropertiesItem
+		require.NoError(t, json.Unmarshal([]byte(`{}`), &obj))
+		result := marshalToMap(t, &obj)
+		for _, key := range requiredNullableKeys {
+			assert.NotContains(t, result, key, "required nullable field %q absent from the input should be absent from the output", key)
+		}
+	})
+
+	t.Run("FreshValueOmits", func(t *testing.T) {
+		t.Parallel()
+		result := marshalToMap(t, &ListStatsResponseDataItemPropertiesItem{})
+		for _, key := range requiredNullableKeys {
+			assert.NotContains(t, result, key, "required nullable field %q should be omitted from a freshly constructed value", key)
+		}
 	})
 }
 
@@ -6545,6 +6827,22 @@ func TestStringListStatsResponseDataItem(t *testing.T) {
 	})
 }
 
+func TestStringListStatsResponseDataItemPropertiesItem(t *testing.T) {
+	t.Run("StringMethod", func(t *testing.T) {
+		t.Parallel()
+		obj := &ListStatsResponseDataItemPropertiesItem{}
+		result := obj.String()
+		assert.NotEmpty(t, result, "String() should return a non-empty representation")
+	})
+
+	t.Run("StringMethod_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *ListStatsResponseDataItemPropertiesItem
+		result := obj.String()
+		assert.Equal(t, "<nil>", result, "String() should return <nil> for nil receiver")
+	})
+}
+
 func TestStringRetrieveStatsRequestSteps(t *testing.T) {
 	t.Run("StringMethod", func(t *testing.T) {
 		t.Parallel()
@@ -6638,6 +6936,42 @@ func TestStringRetrieveStatsResponseDataTotalsItem(t *testing.T) {
 		var obj *RetrieveStatsResponseDataTotalsItem
 		result := obj.String()
 		assert.Equal(t, "<nil>", result, "String() should return <nil> for nil receiver")
+	})
+}
+
+func TestEnumListStatsResponseDataItemAggregationsItem(t *testing.T) {
+	t.Run("NewFromString_sum", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewListStatsResponseDataItemAggregationsItemFromString("sum")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ListStatsResponseDataItemAggregationsItem("sum"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_average", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewListStatsResponseDataItemAggregationsItemFromString("average")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ListStatsResponseDataItemAggregationsItem("average"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_last", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewListStatsResponseDataItemAggregationsItemFromString("last")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ListStatsResponseDataItemAggregationsItem("last"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_Invalid", func(t *testing.T) {
+		_, err := NewListStatsResponseDataItemAggregationsItemFromString("invalid_value_that_does_not_exist")
+		assert.Error(t, err)
+	})
+
+	t.Run("Ptr", func(t *testing.T) {
+		val, err := NewListStatsResponseDataItemAggregationsItemFromString("sum")
+		assert.NoError(t, err)
+		ptr := val.Ptr()
+		assert.NotNil(t, ptr)
+		assert.Equal(t, val, *ptr)
 	})
 }
 
@@ -6968,6 +7302,29 @@ func TestExtraPropertiesListStatsResponseDataItem(t *testing.T) {
 	t.Run("GetExtraProperties_NilReceiver", func(t *testing.T) {
 		t.Parallel()
 		var obj *ListStatsResponseDataItem
+		extraProps := obj.GetExtraProperties()
+		assert.Nil(t, extraProps, "nil receiver should return nil without panicking")
+	})
+}
+
+func TestExtraPropertiesListStatsResponseDataItemPropertiesItem(t *testing.T) {
+	t.Run("GetExtraProperties", func(t *testing.T) {
+		t.Parallel()
+		obj := &ListStatsResponseDataItemPropertiesItem{}
+		// Should not panic when calling GetExtraProperties()
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("GetExtraProperties() panicked: %v", r)
+			}
+		}()
+		extraProps := obj.GetExtraProperties()
+		// Result can be nil or an empty/non-empty map
+		_ = extraProps
+	})
+
+	t.Run("GetExtraProperties_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *ListStatsResponseDataItemPropertiesItem
 		extraProps := obj.GetExtraProperties()
 		assert.Nil(t, extraProps, "nil receiver should return nil without panicking")
 	})

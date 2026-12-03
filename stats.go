@@ -1103,7 +1103,7 @@ var (
 )
 
 type ListStatsResponse struct {
-	// The available metrics.
+	// The metrics, sorted by key.
 	Data []*ListStatsResponseDataItem `json:"data" url:"data"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
@@ -1186,33 +1186,38 @@ func (l *ListStatsResponse) String() string {
 }
 
 var (
-	listStatsResponseDataItemFieldBreakdowns  = big.NewInt(1 << 0)
-	listStatsResponseDataItemFieldDescription = big.NewInt(1 << 1)
-	listStatsResponseDataItemFieldKey         = big.NewInt(1 << 2)
-	listStatsResponseDataItemFieldModes       = big.NewInt(1 << 3)
-	listStatsResponseDataItemFieldName        = big.NewInt(1 << 4)
-	listStatsResponseDataItemFieldProperties  = big.NewInt(1 << 5)
-	listStatsResponseDataItemFieldUnit        = big.NewInt(1 << 6)
-	listStatsResponseDataItemFieldWindows     = big.NewInt(1 << 7)
+	listStatsResponseDataItemFieldAggregations      = big.NewInt(1 << 0)
+	listStatsResponseDataItemFieldCumulativeWindows = big.NewInt(1 << 1)
+	listStatsResponseDataItemFieldDescription       = big.NewInt(1 << 2)
+	listStatsResponseDataItemFieldIntervals         = big.NewInt(1 << 3)
+	listStatsResponseDataItemFieldKey               = big.NewInt(1 << 4)
+	listStatsResponseDataItemFieldModes             = big.NewInt(1 << 5)
+	listStatsResponseDataItemFieldProperties        = big.NewInt(1 << 6)
+	listStatsResponseDataItemFieldUnit              = big.NewInt(1 << 7)
 )
 
+// listStatsResponseDataItemNullableFields maps the wire names of ListStatsResponseDataItem's nullable fields (required or optional) to their field bits.
+var listStatsResponseDataItemNullableFields = map[string]*big.Int{
+	"description": listStatsResponseDataItemFieldDescription,
+}
+
 type ListStatsResponseDataItem struct {
-	// Supported breakdown_by values when they differ from the filter properties.
-	Breakdowns []string `json:"breakdowns,omitempty" url:"breakdowns,omitempty"`
-	// A short description of what the metric measures.
-	Description string `json:"description" url:"description"`
-	// The metric's key. Pass it to GET /stats/time_series/{metric} to query its values.
+	// Aggregations of the metric over a period. The first is the default. Empty when the metric has one value for the full period.
+	Aggregations []ListStatsResponseDataItemAggregationsItem `json:"aggregations" url:"aggregations"`
+	// Values of `window` that the metric takes. Empty when it takes none.
+	CumulativeWindows []string `json:"cumulative_windows" url:"cumulative_windows"`
+	// What the metric measures.
+	Description *string `json:"description,omitempty" url:"description,omitempty"`
+	// Intervals of a time series of the metric. Empty when the metric has no time series.
+	Intervals []string `json:"intervals" url:"intervals"`
+	// Key of the metric. Pass it in `metrics`.
 	Key string `json:"key" url:"key"`
-	// The values of the mode parameter that the metric takes. owner reads the account or user named. global reads all of Whop.
-	Modes []string `json:"modes,omitempty" url:"modes,omitempty"`
-	// Human-readable display name for the metric.
-	Name string `json:"name" url:"name"`
-	// The properties you can use with this metric — pass one as a filter (property=value) to narrow the series, or as breakdown_by=property to split it.
-	Properties []string `json:"properties" url:"properties"`
-	// How to read the metric's values: count is an integer, currency is a decimal amount, and percent is a number where 1.6 means 1.6%.
+	// Values of `mode` that the metric takes.
+	Modes []string `json:"modes" url:"modes"`
+	// Properties that filter the metric or break it down.
+	Properties []*ListStatsResponseDataItemPropertiesItem `json:"properties" url:"properties"`
+	// Unit of the values of the metric.
 	Unit ListStatsResponseDataItemUnit `json:"unit" url:"unit"`
-	// Snapshot metrics only: the trailing windows you can pass as snapshot_window, for example 30d. Absent on live metrics, which use from/to instead.
-	Windows []string `json:"windows,omitempty" url:"windows,omitempty"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -1221,18 +1226,32 @@ type ListStatsResponseDataItem struct {
 	rawJSON         json.RawMessage
 }
 
-func (l *ListStatsResponseDataItem) GetBreakdowns() []string {
+func (l *ListStatsResponseDataItem) GetAggregations() []ListStatsResponseDataItemAggregationsItem {
 	if l == nil {
 		return nil
 	}
-	return l.Breakdowns
+	return l.Aggregations
 }
 
-func (l *ListStatsResponseDataItem) GetDescription() string {
+func (l *ListStatsResponseDataItem) GetCumulativeWindows() []string {
 	if l == nil {
-		return ""
+		return nil
+	}
+	return l.CumulativeWindows
+}
+
+func (l *ListStatsResponseDataItem) GetDescription() *string {
+	if l == nil {
+		return nil
 	}
 	return l.Description
+}
+
+func (l *ListStatsResponseDataItem) GetIntervals() []string {
+	if l == nil {
+		return nil
+	}
+	return l.Intervals
 }
 
 func (l *ListStatsResponseDataItem) GetKey() string {
@@ -1249,14 +1268,7 @@ func (l *ListStatsResponseDataItem) GetModes() []string {
 	return l.Modes
 }
 
-func (l *ListStatsResponseDataItem) GetName() string {
-	if l == nil {
-		return ""
-	}
-	return l.Name
-}
-
-func (l *ListStatsResponseDataItem) GetProperties() []string {
+func (l *ListStatsResponseDataItem) GetProperties() []*ListStatsResponseDataItemPropertiesItem {
 	if l == nil {
 		return nil
 	}
@@ -1268,13 +1280,6 @@ func (l *ListStatsResponseDataItem) GetUnit() ListStatsResponseDataItemUnit {
 		return ""
 	}
 	return l.Unit
-}
-
-func (l *ListStatsResponseDataItem) GetWindows() []string {
-	if l == nil {
-		return nil
-	}
-	return l.Windows
 }
 
 func (l *ListStatsResponseDataItem) GetExtraProperties() map[string]interface{} {
@@ -1293,18 +1298,32 @@ func (l *ListStatsResponseDataItem) require(field *big.Int) {
 	l.explicitFields = next
 }
 
-// SetBreakdowns sets the Breakdowns field and marks it as non-optional;
+// SetAggregations sets the Aggregations field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (l *ListStatsResponseDataItem) SetBreakdowns(breakdowns []string) {
-	l.Breakdowns = breakdowns
-	l.require(listStatsResponseDataItemFieldBreakdowns)
+func (l *ListStatsResponseDataItem) SetAggregations(aggregations []ListStatsResponseDataItemAggregationsItem) {
+	l.Aggregations = aggregations
+	l.require(listStatsResponseDataItemFieldAggregations)
+}
+
+// SetCumulativeWindows sets the CumulativeWindows field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *ListStatsResponseDataItem) SetCumulativeWindows(cumulativeWindows []string) {
+	l.CumulativeWindows = cumulativeWindows
+	l.require(listStatsResponseDataItemFieldCumulativeWindows)
 }
 
 // SetDescription sets the Description field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (l *ListStatsResponseDataItem) SetDescription(description string) {
+func (l *ListStatsResponseDataItem) SetDescription(description *string) {
 	l.Description = description
 	l.require(listStatsResponseDataItemFieldDescription)
+}
+
+// SetIntervals sets the Intervals field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *ListStatsResponseDataItem) SetIntervals(intervals []string) {
+	l.Intervals = intervals
+	l.require(listStatsResponseDataItemFieldIntervals)
 }
 
 // SetKey sets the Key field and marks it as non-optional;
@@ -1321,16 +1340,9 @@ func (l *ListStatsResponseDataItem) SetModes(modes []string) {
 	l.require(listStatsResponseDataItemFieldModes)
 }
 
-// SetName sets the Name field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (l *ListStatsResponseDataItem) SetName(name string) {
-	l.Name = name
-	l.require(listStatsResponseDataItemFieldName)
-}
-
 // SetProperties sets the Properties field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (l *ListStatsResponseDataItem) SetProperties(properties []string) {
+func (l *ListStatsResponseDataItem) SetProperties(properties []*ListStatsResponseDataItemPropertiesItem) {
 	l.Properties = properties
 	l.require(listStatsResponseDataItemFieldProperties)
 }
@@ -1340,13 +1352,6 @@ func (l *ListStatsResponseDataItem) SetProperties(properties []string) {
 func (l *ListStatsResponseDataItem) SetUnit(unit ListStatsResponseDataItemUnit) {
 	l.Unit = unit
 	l.require(listStatsResponseDataItemFieldUnit)
-}
-
-// SetWindows sets the Windows field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (l *ListStatsResponseDataItem) SetWindows(windows []string) {
-	l.Windows = windows
-	l.require(listStatsResponseDataItemFieldWindows)
 }
 
 func (l *ListStatsResponseDataItem) UnmarshalJSON(data []byte) error {
@@ -1361,6 +1366,13 @@ func (l *ListStatsResponseDataItem) UnmarshalJSON(data []byte) error {
 		return err
 	}
 	l.extraProperties = extraProperties
+	presentFields, err := internal.ExplicitFieldsFromJSON(data, listStatsResponseDataItemNullableFields)
+	if err != nil {
+		return err
+	}
+	if presentFields != nil {
+		l.require(presentFields)
+	}
 	l.rawJSON = json.RawMessage(data)
 	return nil
 }
@@ -1391,7 +1403,148 @@ func (l *ListStatsResponseDataItem) String() string {
 	return fmt.Sprintf("%#v", l)
 }
 
-// How to read the metric's values: count is an integer, currency is a decimal amount, and percent is a number where 1.6 means 1.6%.
+type ListStatsResponseDataItemAggregationsItem string
+
+const (
+	ListStatsResponseDataItemAggregationsItemSum     ListStatsResponseDataItemAggregationsItem = "sum"
+	ListStatsResponseDataItemAggregationsItemAverage ListStatsResponseDataItemAggregationsItem = "average"
+	ListStatsResponseDataItemAggregationsItemLast    ListStatsResponseDataItemAggregationsItem = "last"
+)
+
+func NewListStatsResponseDataItemAggregationsItemFromString(s string) (ListStatsResponseDataItemAggregationsItem, error) {
+	switch s {
+	case "sum":
+		return ListStatsResponseDataItemAggregationsItemSum, nil
+	case "average":
+		return ListStatsResponseDataItemAggregationsItemAverage, nil
+	case "last":
+		return ListStatsResponseDataItemAggregationsItemLast, nil
+	}
+	var t ListStatsResponseDataItemAggregationsItem
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (l ListStatsResponseDataItemAggregationsItem) Ptr() *ListStatsResponseDataItemAggregationsItem {
+	return &l
+}
+
+var (
+	listStatsResponseDataItemPropertiesItemFieldDescription = big.NewInt(1 << 0)
+	listStatsResponseDataItemPropertiesItemFieldKey         = big.NewInt(1 << 1)
+)
+
+// listStatsResponseDataItemPropertiesItemNullableFields maps the wire names of ListStatsResponseDataItemPropertiesItem's nullable fields (required or optional) to their field bits.
+var listStatsResponseDataItemPropertiesItemNullableFields = map[string]*big.Int{
+	"description": listStatsResponseDataItemPropertiesItemFieldDescription,
+}
+
+type ListStatsResponseDataItemPropertiesItem struct {
+	// What the property is.
+	Description *string `json:"description,omitempty" url:"description,omitempty"`
+	// Key of the property. Pass it as `breakdown_by`, or as a filter with a comma-separated list of values.
+	Key string `json:"key" url:"key"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (l *ListStatsResponseDataItemPropertiesItem) GetDescription() *string {
+	if l == nil {
+		return nil
+	}
+	return l.Description
+}
+
+func (l *ListStatsResponseDataItemPropertiesItem) GetKey() string {
+	if l == nil {
+		return ""
+	}
+	return l.Key
+}
+
+func (l *ListStatsResponseDataItemPropertiesItem) GetExtraProperties() map[string]interface{} {
+	if l == nil {
+		return nil
+	}
+	return l.extraProperties
+}
+
+func (l *ListStatsResponseDataItemPropertiesItem) require(field *big.Int) {
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
+	}
+	next.Or(next, field)
+	l.explicitFields = next
+}
+
+// SetDescription sets the Description field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *ListStatsResponseDataItemPropertiesItem) SetDescription(description *string) {
+	l.Description = description
+	l.require(listStatsResponseDataItemPropertiesItemFieldDescription)
+}
+
+// SetKey sets the Key field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *ListStatsResponseDataItemPropertiesItem) SetKey(key string) {
+	l.Key = key
+	l.require(listStatsResponseDataItemPropertiesItemFieldKey)
+}
+
+func (l *ListStatsResponseDataItemPropertiesItem) UnmarshalJSON(data []byte) error {
+	type unmarshaler ListStatsResponseDataItemPropertiesItem
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*l = ListStatsResponseDataItemPropertiesItem(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *l)
+	if err != nil {
+		return err
+	}
+	l.extraProperties = extraProperties
+	presentFields, err := internal.ExplicitFieldsFromJSON(data, listStatsResponseDataItemPropertiesItemNullableFields)
+	if err != nil {
+		return err
+	}
+	if presentFields != nil {
+		l.require(presentFields)
+	}
+	l.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (l *ListStatsResponseDataItemPropertiesItem) MarshalJSON() ([]byte, error) {
+	type embed ListStatsResponseDataItemPropertiesItem
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*l),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, l.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (l *ListStatsResponseDataItemPropertiesItem) String() string {
+	if l == nil {
+		return "<nil>"
+	}
+	if len(l.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(l.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(l); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", l)
+}
+
+// Unit of the values of the metric.
 type ListStatsResponseDataItemUnit string
 
 const (

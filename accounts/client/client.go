@@ -34,7 +34,7 @@ type Client struct {
 
 func NewClient(options *core.RequestOptions) *Client {
 	if options.APIVersionDate == nil {
-		apiVersionDateDefault := "2026-12-01"
+		apiVersionDateDefault := "2026-12-03"
 		options.APIVersionDate = &apiVersionDateDefault
 	}
 	return &Client{

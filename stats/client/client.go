@@ -25,7 +25,7 @@ type Client struct {
 
 func NewClient(options *core.RequestOptions) *Client {
 	if options.APIVersionDate == nil {
-		apiVersionDateDefault := "2026-12-01"
+		apiVersionDateDefault := "2026-12-03"
 		options.APIVersionDate = &apiVersionDateDefault
 	}
 	return &Client{
@@ -44,7 +44,7 @@ func NewClient(options *core.RequestOptions) *Client {
 	}
 }
 
-// Deprecated. Lists every metric without saying which ones you can chart. List chartable metrics with `GET /stats/time_series`, and aggregates that are not bucketed over time with `GET /stats/reports`.
+// Lists the metrics that `GET /stats/time_series` and `GET /stats/reports` read, with the unit, intervals, aggregations, properties and modes of each.
 //
 // Example:
 //

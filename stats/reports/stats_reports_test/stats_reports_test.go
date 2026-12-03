@@ -77,7 +77,7 @@ func VerifyRequestCount(
 	require.Equal(t, expected, len(result.Requests))
 }
 
-func TestStatsReportsListWithWireMock(
+func TestStatsReportsBuildWithWireMock(
 	t *testing.T,
 ) {
 	WireMockBaseURL := os.Getenv("WIREMOCK_URL")
@@ -88,15 +88,19 @@ func TestStatsReportsListWithWireMock(
 		option.WithBaseURL(WireMockBaseURL),
 		option.WithToken("test-token"),
 	)
-	_, invocationErr := client.Stats.Reports.List(
+	request := &stats.BuildReportsRequest{
+		Metrics: "metrics",
+	}
+	_, invocationErr := client.Stats.Reports.Build(
 		context.TODO(),
+		request,
 		option.WithHTTPHeader(
-			http.Header{"X-Test-Id": []string{"TestStatsReportsListWithWireMock"}},
+			http.Header{"X-Test-Id": []string{"TestStatsReportsBuildWithWireMock"}},
 		),
 	)
 
 	require.NoError(t, invocationErr, "Client method call should succeed")
-	VerifyRequestCount(t, "TestStatsReportsListWithWireMock", "GET", "/stats/reports", nil, 1)
+	VerifyRequestCount(t, "TestStatsReportsBuildWithWireMock", "GET", "/stats/reports", map[string]interface{}{"metrics": "metrics"}, 1)
 }
 
 func TestStatsReportsPartnerRevenueLinesWithWireMock(

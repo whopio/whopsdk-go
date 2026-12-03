@@ -62,13 +62,14 @@ func (a *AcceptChannelsRequest) MarshalJSON() ([]byte, error) {
 var (
 	createChannelsRequestFieldAccountID            = big.NewInt(1 << 0)
 	createChannelsRequestFieldCustomerUserID       = big.NewInt(1 << 1)
-	createChannelsRequestFieldIcon                 = big.NewInt(1 << 2)
-	createChannelsRequestFieldKind                 = big.NewInt(1 << 3)
-	createChannelsRequestFieldName                 = big.NewInt(1 << 4)
-	createChannelsRequestFieldNotificationsEnabled = big.NewInt(1 << 5)
-	createChannelsRequestFieldParticipantUserIDs   = big.NewInt(1 << 6)
-	createChannelsRequestFieldProductID            = big.NewInt(1 << 7)
-	createChannelsRequestFieldSenderUserID         = big.NewInt(1 << 8)
+	createChannelsRequestFieldExternalID           = big.NewInt(1 << 2)
+	createChannelsRequestFieldIcon                 = big.NewInt(1 << 3)
+	createChannelsRequestFieldKind                 = big.NewInt(1 << 4)
+	createChannelsRequestFieldName                 = big.NewInt(1 << 5)
+	createChannelsRequestFieldNotificationsEnabled = big.NewInt(1 << 6)
+	createChannelsRequestFieldParticipantUserIDs   = big.NewInt(1 << 7)
+	createChannelsRequestFieldProductID            = big.NewInt(1 << 8)
+	createChannelsRequestFieldSenderUserID         = big.NewInt(1 << 9)
 )
 
 type CreateChannelsRequest struct {
@@ -76,6 +77,8 @@ type CreateChannelsRequest struct {
 	AccountID *string `json:"account_id,omitempty" url:"-"`
 	// Customer ID, prefixed `user_`. Support channels only; requires support management permission. Omit to open your own support conversation.
 	CustomerUserID *string `json:"customer_user_id,omitempty" url:"-"`
+	// Your own identifier for the channel, for any channel kind. It must be unique among the account's live channels, and it requires an owning account. If a live channel on the account already has it, that channel is returned with status `200`. Another kind of channel with it returns `409`.
+	ExternalID *string `json:"external_id,omitempty" url:"-"`
 	// Channel icon as a file reference, for community channels and private channels with two or more participant IDs. Image files only. Group icons can be up to 5 MB. For community channels it sets the experience logo. Used only when a channel is created.
 	Icon *CreateChannelsRequestIcon `json:"icon,omitempty" url:"-"`
 	// Channel kind. `private` is a one-to-one or group conversation, `community` creates a Chat experience on the account, and `support` opens a conversation between the account and a customer.
@@ -116,6 +119,13 @@ func (c *CreateChannelsRequest) SetAccountID(accountID *string) {
 func (c *CreateChannelsRequest) SetCustomerUserID(customerUserID *string) {
 	c.CustomerUserID = customerUserID
 	c.require(createChannelsRequestFieldCustomerUserID)
+}
+
+// SetExternalID sets the ExternalID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateChannelsRequest) SetExternalID(externalID *string) {
+	c.ExternalID = externalID
+	c.require(createChannelsRequestFieldExternalID)
 }
 
 // SetIcon sets the Icon field and marks it as non-optional;
@@ -274,21 +284,22 @@ var (
 	listChannelsRequestFieldKind               = big.NewInt(1 << 5)
 	listChannelsRequestFieldSupportRole        = big.NewInt(1 << 6)
 	listChannelsRequestFieldAccountID          = big.NewInt(1 << 7)
-	listChannelsRequestFieldQuery              = big.NewInt(1 << 8)
-	listChannelsRequestFieldStatus             = big.NewInt(1 << 9)
-	listChannelsRequestFieldAwaitingReply      = big.NewInt(1 << 10)
-	listChannelsRequestFieldUnread             = big.NewInt(1 << 11)
-	listChannelsRequestFieldPinned             = big.NewInt(1 << 12)
-	listChannelsRequestFieldViewed             = big.NewInt(1 << 13)
-	listChannelsRequestFieldRequested          = big.NewInt(1 << 14)
-	listChannelsRequestFieldOrder              = big.NewInt(1 << 15)
-	listChannelsRequestFieldIncludeMembers     = big.NewInt(1 << 16)
-	listChannelsRequestFieldIncludeLastMessage = big.NewInt(1 << 17)
-	listChannelsRequestFieldDirection          = big.NewInt(1 << 18)
-	listChannelsRequestFieldIncludeDeleted     = big.NewInt(1 << 19)
-	listChannelsRequestFieldUpdatedAfter       = big.NewInt(1 << 20)
-	listChannelsRequestFieldCreatedBefore      = big.NewInt(1 << 21)
-	listChannelsRequestFieldCreatedAfter       = big.NewInt(1 << 22)
+	listChannelsRequestFieldExternalID         = big.NewInt(1 << 8)
+	listChannelsRequestFieldQuery              = big.NewInt(1 << 9)
+	listChannelsRequestFieldStatus             = big.NewInt(1 << 10)
+	listChannelsRequestFieldAwaitingReply      = big.NewInt(1 << 11)
+	listChannelsRequestFieldUnread             = big.NewInt(1 << 12)
+	listChannelsRequestFieldPinned             = big.NewInt(1 << 13)
+	listChannelsRequestFieldViewed             = big.NewInt(1 << 14)
+	listChannelsRequestFieldRequested          = big.NewInt(1 << 15)
+	listChannelsRequestFieldOrder              = big.NewInt(1 << 16)
+	listChannelsRequestFieldIncludeMembers     = big.NewInt(1 << 17)
+	listChannelsRequestFieldIncludeLastMessage = big.NewInt(1 << 18)
+	listChannelsRequestFieldDirection          = big.NewInt(1 << 19)
+	listChannelsRequestFieldIncludeDeleted     = big.NewInt(1 << 20)
+	listChannelsRequestFieldUpdatedAfter       = big.NewInt(1 << 21)
+	listChannelsRequestFieldCreatedBefore      = big.NewInt(1 << 22)
+	listChannelsRequestFieldCreatedAfter       = big.NewInt(1 << 23)
 )
 
 type ListChannelsRequest struct {
@@ -308,6 +319,8 @@ type ListChannelsRequest struct {
 	SupportRole *ListChannelsRequestSupportRole `json:"-" url:"support_role,omitempty"`
 	// Filter channels by their owning account, prefixed `biz_`. Applies to private, community and support channels.
 	AccountID *string `json:"-" url:"account_id,omitempty"`
+	// Return only the channel with this `external_id`. Requires `account_id`.
+	ExternalID *string `json:"-" url:"external_id,omitempty"`
 	// Return only channels whose name contains this text. Private and support channels also match a member's username or name. `%` and `_` match literally.
 	Query *string `json:"-" url:"query,omitempty"`
 	// Return only support channels with this resolution. Requires `kind` to be `support` alone.
@@ -406,6 +419,13 @@ func (l *ListChannelsRequest) SetSupportRole(supportRole *ListChannelsRequestSup
 func (l *ListChannelsRequest) SetAccountID(accountID *string) {
 	l.AccountID = accountID
 	l.require(listChannelsRequestFieldAccountID)
+}
+
+// SetExternalID sets the ExternalID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *ListChannelsRequest) SetExternalID(externalID *string) {
+	l.ExternalID = externalID
+	l.require(listChannelsRequestFieldExternalID)
 }
 
 // SetQuery sets the Query field and marks it as non-optional;
@@ -830,17 +850,18 @@ var (
 	channelFieldCreatedAt            = big.NewInt(1 << 2)
 	channelFieldDeletedAt            = big.NewInt(1 << 3)
 	channelFieldExperienceID         = big.NewInt(1 << 4)
-	channelFieldIcon                 = big.NewInt(1 << 5)
-	channelFieldID                   = big.NewInt(1 << 6)
-	channelFieldKind                 = big.NewInt(1 << 7)
-	channelFieldLastMessageAt        = big.NewInt(1 << 8)
-	channelFieldLastMessageID        = big.NewInt(1 << 9)
-	channelFieldMembership           = big.NewInt(1 << 10)
-	channelFieldModeration           = big.NewInt(1 << 11)
-	channelFieldName                 = big.NewInt(1 << 12)
-	channelFieldNotificationsEnabled = big.NewInt(1 << 13)
-	channelFieldSupport              = big.NewInt(1 << 14)
-	channelFieldUpdatedAt            = big.NewInt(1 << 15)
+	channelFieldExternalID           = big.NewInt(1 << 5)
+	channelFieldIcon                 = big.NewInt(1 << 6)
+	channelFieldID                   = big.NewInt(1 << 7)
+	channelFieldKind                 = big.NewInt(1 << 8)
+	channelFieldLastMessageAt        = big.NewInt(1 << 9)
+	channelFieldLastMessageID        = big.NewInt(1 << 10)
+	channelFieldMembership           = big.NewInt(1 << 11)
+	channelFieldModeration           = big.NewInt(1 << 12)
+	channelFieldName                 = big.NewInt(1 << 13)
+	channelFieldNotificationsEnabled = big.NewInt(1 << 14)
+	channelFieldSupport              = big.NewInt(1 << 15)
+	channelFieldUpdatedAt            = big.NewInt(1 << 16)
 )
 
 // channelNullableFields maps the wire names of Channel's nullable fields (required or optional) to their field bits.
@@ -849,6 +870,7 @@ var channelNullableFields = map[string]*big.Int{
 	"account_id":      channelFieldAccountID,
 	"deleted_at":      channelFieldDeletedAt,
 	"experience_id":   channelFieldExperienceID,
+	"external_id":     channelFieldExternalID,
 	"icon":            channelFieldIcon,
 	"last_message_at": channelFieldLastMessageAt,
 	"last_message_id": channelFieldLastMessageID,
@@ -867,6 +889,8 @@ type Channel struct {
 	// When the channel was deleted or removed from your channel list, as an ISO 8601 timestamp. Null for a live channel.
 	DeletedAt    *string `json:"deleted_at,omitempty" url:"deleted_at,omitempty"`
 	ExperienceID *string `json:"experience_id,omitempty" url:"experience_id,omitempty"`
+	// Your own identifier for the channel, set when it was created or updated. Null when no identifier is set.
+	ExternalID *string `json:"external_id,omitempty" url:"external_id,omitempty"`
 	// The channel icon. Community channels show the experience logo, falling back to the app icon. Support channels show the account logo. Group private channels show their own icon. Null for one-to-one private channels or when no image is set.
 	Icon *File `json:"icon,omitempty" url:"icon,omitempty"`
 	// Existing public channel ID, preserved across REST and chat clients.
@@ -924,6 +948,13 @@ func (c *Channel) GetExperienceID() *string {
 		return nil
 	}
 	return c.ExperienceID
+}
+
+func (c *Channel) GetExternalID() *string {
+	if c == nil {
+		return nil
+	}
+	return c.ExternalID
 }
 
 func (c *Channel) GetIcon() *File {
@@ -1052,6 +1083,13 @@ func (c *Channel) SetDeletedAt(deletedAt *string) {
 func (c *Channel) SetExperienceID(experienceID *string) {
 	c.ExperienceID = experienceID
 	c.require(channelFieldExperienceID)
+}
+
+// SetExternalID sets the ExternalID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *Channel) SetExternalID(externalID *string) {
+	c.ExternalID = externalID
+	c.require(channelFieldExternalID)
 }
 
 // SetIcon sets the Icon field and marks it as non-optional;
@@ -1344,20 +1382,21 @@ var (
 	channelListItemFieldCreatedAt            = big.NewInt(1 << 2)
 	channelListItemFieldDeletedAt            = big.NewInt(1 << 3)
 	channelListItemFieldExperienceID         = big.NewInt(1 << 4)
-	channelListItemFieldIcon                 = big.NewInt(1 << 5)
-	channelListItemFieldID                   = big.NewInt(1 << 6)
-	channelListItemFieldKind                 = big.NewInt(1 << 7)
-	channelListItemFieldLastMessage          = big.NewInt(1 << 8)
-	channelListItemFieldLastMessageAt        = big.NewInt(1 << 9)
-	channelListItemFieldLastMessageID        = big.NewInt(1 << 10)
-	channelListItemFieldMembers              = big.NewInt(1 << 11)
-	channelListItemFieldMembership           = big.NewInt(1 << 12)
-	channelListItemFieldModeration           = big.NewInt(1 << 13)
-	channelListItemFieldName                 = big.NewInt(1 << 14)
-	channelListItemFieldNotificationsEnabled = big.NewInt(1 << 15)
-	channelListItemFieldSupport              = big.NewInt(1 << 16)
-	channelListItemFieldSynchronizedAt       = big.NewInt(1 << 17)
-	channelListItemFieldUpdatedAt            = big.NewInt(1 << 18)
+	channelListItemFieldExternalID           = big.NewInt(1 << 5)
+	channelListItemFieldIcon                 = big.NewInt(1 << 6)
+	channelListItemFieldID                   = big.NewInt(1 << 7)
+	channelListItemFieldKind                 = big.NewInt(1 << 8)
+	channelListItemFieldLastMessage          = big.NewInt(1 << 9)
+	channelListItemFieldLastMessageAt        = big.NewInt(1 << 10)
+	channelListItemFieldLastMessageID        = big.NewInt(1 << 11)
+	channelListItemFieldMembers              = big.NewInt(1 << 12)
+	channelListItemFieldMembership           = big.NewInt(1 << 13)
+	channelListItemFieldModeration           = big.NewInt(1 << 14)
+	channelListItemFieldName                 = big.NewInt(1 << 15)
+	channelListItemFieldNotificationsEnabled = big.NewInt(1 << 16)
+	channelListItemFieldSupport              = big.NewInt(1 << 17)
+	channelListItemFieldSynchronizedAt       = big.NewInt(1 << 18)
+	channelListItemFieldUpdatedAt            = big.NewInt(1 << 19)
 )
 
 // channelListItemNullableFields maps the wire names of ChannelListItem's nullable fields (required or optional) to their field bits.
@@ -1366,6 +1405,7 @@ var channelListItemNullableFields = map[string]*big.Int{
 	"account_id":      channelListItemFieldAccountID,
 	"deleted_at":      channelListItemFieldDeletedAt,
 	"experience_id":   channelListItemFieldExperienceID,
+	"external_id":     channelListItemFieldExternalID,
 	"icon":            channelListItemFieldIcon,
 	"last_message":    channelListItemFieldLastMessage,
 	"last_message_at": channelListItemFieldLastMessageAt,
@@ -1385,6 +1425,8 @@ type ChannelListItem struct {
 	// When the channel was deleted or removed from your channel list, as an ISO 8601 timestamp. Null for a live channel.
 	DeletedAt    *string `json:"deleted_at,omitempty" url:"deleted_at,omitempty"`
 	ExperienceID *string `json:"experience_id,omitempty" url:"experience_id,omitempty"`
+	// Your own identifier for the channel, set when it was created or updated. Null when no identifier is set.
+	ExternalID *string `json:"external_id,omitempty" url:"external_id,omitempty"`
 	// The channel icon. Community channels show the experience logo, falling back to the app icon. Support channels show the account logo. Group private channels show their own icon. Null for one-to-one private channels or when no image is set.
 	Icon *File `json:"icon,omitempty" url:"icon,omitempty"`
 	// Existing public channel ID, preserved across REST and chat clients.
@@ -1447,6 +1489,13 @@ func (c *ChannelListItem) GetExperienceID() *string {
 		return nil
 	}
 	return c.ExperienceID
+}
+
+func (c *ChannelListItem) GetExternalID() *string {
+	if c == nil {
+		return nil
+	}
+	return c.ExternalID
 }
 
 func (c *ChannelListItem) GetIcon() *File {
@@ -1596,6 +1645,13 @@ func (c *ChannelListItem) SetDeletedAt(deletedAt *string) {
 func (c *ChannelListItem) SetExperienceID(experienceID *string) {
 	c.ExperienceID = experienceID
 	c.require(channelListItemFieldExperienceID)
+}
+
+// SetExternalID sets the ExternalID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *ChannelListItem) SetExternalID(externalID *string) {
+	c.ExternalID = externalID
+	c.require(channelListItemFieldExternalID)
 }
 
 // SetIcon sets the Icon field and marks it as non-optional;
@@ -3093,15 +3149,18 @@ func (u *UnpinChannelsRequest) SetID(id string) {
 
 var (
 	updateChannelsRequestFieldID                   = big.NewInt(1 << 0)
-	updateChannelsRequestFieldIcon                 = big.NewInt(1 << 1)
-	updateChannelsRequestFieldModeration           = big.NewInt(1 << 2)
-	updateChannelsRequestFieldName                 = big.NewInt(1 << 3)
-	updateChannelsRequestFieldNotificationsEnabled = big.NewInt(1 << 4)
+	updateChannelsRequestFieldExternalID           = big.NewInt(1 << 1)
+	updateChannelsRequestFieldIcon                 = big.NewInt(1 << 2)
+	updateChannelsRequestFieldModeration           = big.NewInt(1 << 3)
+	updateChannelsRequestFieldName                 = big.NewInt(1 << 4)
+	updateChannelsRequestFieldNotificationsEnabled = big.NewInt(1 << 5)
 )
 
 type UpdateChannelsRequest struct {
 	// Public resource ID.
 	ID string `json:"-" url:"-"`
+	// Your own identifier for the channel. It must be unique among the account's live channels. Another channel with it returns `409`. Send `null` to clear it.
+	ExternalID *string `json:"external_id,omitempty" url:"-"`
 	// Channel icon as a file reference, for community channels and group private channels. Image files only. Group icons can be up to 5 MB. For community channels it sets the experience logo, and `null` restores the app icon. For group private channels it sets the channel's own icon, and `null` clears it. Omit to keep the current icon.
 	Icon *UpdateChannelsRequestIcon `json:"icon,omitempty" url:"-"`
 	// Moderation settings, accepted only for community channels. Requires chat moderation permission. Omitted settings are preserved.
@@ -3129,6 +3188,13 @@ func (u *UpdateChannelsRequest) require(field *big.Int) {
 func (u *UpdateChannelsRequest) SetID(id string) {
 	u.ID = id
 	u.require(updateChannelsRequestFieldID)
+}
+
+// SetExternalID sets the ExternalID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateChannelsRequest) SetExternalID(externalID *string) {
+	u.ExternalID = externalID
+	u.require(updateChannelsRequestFieldExternalID)
 }
 
 // SetIcon sets the Icon field and marks it as non-optional;

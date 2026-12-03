@@ -77906,6 +77906,1376 @@ func (s SpecificFeeOrigins) Ptr() *SpecificFeeOrigins {
 	return &s
 }
 
+var (
+	statsColumnFieldAggregation = big.NewInt(1 << 0)
+	statsColumnFieldKey         = big.NewInt(1 << 1)
+	statsColumnFieldType        = big.NewInt(1 << 2)
+	statsColumnFieldUnit        = big.NewInt(1 << 3)
+)
+
+// statsColumnNullableFields maps the wire names of StatsColumn's nullable fields (required or optional) to their field bits.
+var statsColumnNullableFields = map[string]*big.Int{
+	"aggregation": statsColumnFieldAggregation,
+}
+
+type StatsColumn struct {
+	// Report metrics only. How the metric became one value over each period. `null` when the metric has one value for the full period.
+	Aggregation *StatsColumnAggregation `json:"aggregation,omitempty" url:"aggregation,omitempty"`
+	// Key of the column, as rows carry it.
+	Key string `json:"key" url:"key"`
+	// `property` when the column is what the row is. `metric` when it is a value measured over the row.
+	Type StatsColumnType `json:"type" url:"type"`
+	// Metrics only. A `currency` value is a Money object. Other values are numbers.
+	Unit *StatsColumnUnit `json:"unit,omitempty" url:"unit,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (s *StatsColumn) GetAggregation() *StatsColumnAggregation {
+	if s == nil {
+		return nil
+	}
+	return s.Aggregation
+}
+
+func (s *StatsColumn) GetKey() string {
+	if s == nil {
+		return ""
+	}
+	return s.Key
+}
+
+func (s *StatsColumn) GetType() StatsColumnType {
+	if s == nil {
+		return ""
+	}
+	return s.Type
+}
+
+func (s *StatsColumn) GetUnit() *StatsColumnUnit {
+	if s == nil {
+		return nil
+	}
+	return s.Unit
+}
+
+func (s *StatsColumn) GetExtraProperties() map[string]interface{} {
+	if s == nil {
+		return nil
+	}
+	return s.extraProperties
+}
+
+func (s *StatsColumn) require(field *big.Int) {
+	next := new(big.Int)
+	if s.explicitFields != nil {
+		next.Set(s.explicitFields)
+	}
+	next.Or(next, field)
+	s.explicitFields = next
+}
+
+// SetAggregation sets the Aggregation field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *StatsColumn) SetAggregation(aggregation *StatsColumnAggregation) {
+	s.Aggregation = aggregation
+	s.require(statsColumnFieldAggregation)
+}
+
+// SetKey sets the Key field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *StatsColumn) SetKey(key string) {
+	s.Key = key
+	s.require(statsColumnFieldKey)
+}
+
+// SetType sets the Type field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *StatsColumn) SetType(type_ StatsColumnType) {
+	s.Type = type_
+	s.require(statsColumnFieldType)
+}
+
+// SetUnit sets the Unit field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *StatsColumn) SetUnit(unit *StatsColumnUnit) {
+	s.Unit = unit
+	s.require(statsColumnFieldUnit)
+}
+
+func (s *StatsColumn) UnmarshalJSON(data []byte) error {
+	type unmarshaler StatsColumn
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*s = StatsColumn(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *s)
+	if err != nil {
+		return err
+	}
+	s.extraProperties = extraProperties
+	presentFields, err := internal.ExplicitFieldsFromJSON(data, statsColumnNullableFields)
+	if err != nil {
+		return err
+	}
+	if presentFields != nil {
+		s.require(presentFields)
+	}
+	s.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (s *StatsColumn) MarshalJSON() ([]byte, error) {
+	type embed StatsColumn
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*s),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, s.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (s *StatsColumn) String() string {
+	if s == nil {
+		return "<nil>"
+	}
+	if len(s.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(s.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(s); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", s)
+}
+
+// Report metrics only. How the metric became one value over each period. `null` when the metric has one value for the full period.
+type StatsColumnAggregation string
+
+const (
+	StatsColumnAggregationSum     StatsColumnAggregation = "sum"
+	StatsColumnAggregationAverage StatsColumnAggregation = "average"
+	StatsColumnAggregationLast    StatsColumnAggregation = "last"
+)
+
+func NewStatsColumnAggregationFromString(s string) (StatsColumnAggregation, error) {
+	switch s {
+	case "sum":
+		return StatsColumnAggregationSum, nil
+	case "average":
+		return StatsColumnAggregationAverage, nil
+	case "last":
+		return StatsColumnAggregationLast, nil
+	}
+	var t StatsColumnAggregation
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (s StatsColumnAggregation) Ptr() *StatsColumnAggregation {
+	return &s
+}
+
+// `property` when the column is what the row is. `metric` when it is a value measured over the row.
+type StatsColumnType string
+
+const (
+	StatsColumnTypeProperty StatsColumnType = "property"
+	StatsColumnTypeMetric   StatsColumnType = "metric"
+)
+
+func NewStatsColumnTypeFromString(s string) (StatsColumnType, error) {
+	switch s {
+	case "property":
+		return StatsColumnTypeProperty, nil
+	case "metric":
+		return StatsColumnTypeMetric, nil
+	}
+	var t StatsColumnType
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (s StatsColumnType) Ptr() *StatsColumnType {
+	return &s
+}
+
+// Metrics only. A `currency` value is a Money object. Other values are numbers.
+type StatsColumnUnit string
+
+const (
+	StatsColumnUnitCount    StatsColumnUnit = "count"
+	StatsColumnUnitCurrency StatsColumnUnit = "currency"
+	StatsColumnUnitPercent  StatsColumnUnit = "percent"
+)
+
+func NewStatsColumnUnitFromString(s string) (StatsColumnUnit, error) {
+	switch s {
+	case "count":
+		return StatsColumnUnitCount, nil
+	case "currency":
+		return StatsColumnUnitCurrency, nil
+	case "percent":
+		return StatsColumnUnitPercent, nil
+	}
+	var t StatsColumnUnit
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (s StatsColumnUnit) Ptr() *StatsColumnUnit {
+	return &s
+}
+
+var (
+	statsPageInfoFieldEndCursor       = big.NewInt(1 << 0)
+	statsPageInfoFieldHasNextPage     = big.NewInt(1 << 1)
+	statsPageInfoFieldHasPreviousPage = big.NewInt(1 << 2)
+	statsPageInfoFieldStartCursor     = big.NewInt(1 << 3)
+)
+
+// statsPageInfoNullableFields maps the wire names of StatsPageInfo's nullable fields (required or optional) to their field bits.
+var statsPageInfoNullableFields = map[string]*big.Int{
+	"end_cursor":   statsPageInfoFieldEndCursor,
+	"start_cursor": statsPageInfoFieldStartCursor,
+}
+
+type StatsPageInfo struct {
+	// Pass as `after` for the next page.
+	EndCursor *string `json:"end_cursor,omitempty" url:"end_cursor,omitempty"`
+	// Whether more rows follow this page.
+	HasNextPage bool `json:"has_next_page" url:"has_next_page"`
+	// Whether rows precede this page.
+	HasPreviousPage bool `json:"has_previous_page" url:"has_previous_page"`
+	// The cursor of the first row on this page.
+	StartCursor *string `json:"start_cursor,omitempty" url:"start_cursor,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (s *StatsPageInfo) GetEndCursor() *string {
+	if s == nil {
+		return nil
+	}
+	return s.EndCursor
+}
+
+func (s *StatsPageInfo) GetHasNextPage() bool {
+	if s == nil {
+		return false
+	}
+	return s.HasNextPage
+}
+
+func (s *StatsPageInfo) GetHasPreviousPage() bool {
+	if s == nil {
+		return false
+	}
+	return s.HasPreviousPage
+}
+
+func (s *StatsPageInfo) GetStartCursor() *string {
+	if s == nil {
+		return nil
+	}
+	return s.StartCursor
+}
+
+func (s *StatsPageInfo) GetExtraProperties() map[string]interface{} {
+	if s == nil {
+		return nil
+	}
+	return s.extraProperties
+}
+
+func (s *StatsPageInfo) require(field *big.Int) {
+	next := new(big.Int)
+	if s.explicitFields != nil {
+		next.Set(s.explicitFields)
+	}
+	next.Or(next, field)
+	s.explicitFields = next
+}
+
+// SetEndCursor sets the EndCursor field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *StatsPageInfo) SetEndCursor(endCursor *string) {
+	s.EndCursor = endCursor
+	s.require(statsPageInfoFieldEndCursor)
+}
+
+// SetHasNextPage sets the HasNextPage field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *StatsPageInfo) SetHasNextPage(hasNextPage bool) {
+	s.HasNextPage = hasNextPage
+	s.require(statsPageInfoFieldHasNextPage)
+}
+
+// SetHasPreviousPage sets the HasPreviousPage field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *StatsPageInfo) SetHasPreviousPage(hasPreviousPage bool) {
+	s.HasPreviousPage = hasPreviousPage
+	s.require(statsPageInfoFieldHasPreviousPage)
+}
+
+// SetStartCursor sets the StartCursor field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *StatsPageInfo) SetStartCursor(startCursor *string) {
+	s.StartCursor = startCursor
+	s.require(statsPageInfoFieldStartCursor)
+}
+
+func (s *StatsPageInfo) UnmarshalJSON(data []byte) error {
+	type unmarshaler StatsPageInfo
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*s = StatsPageInfo(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *s)
+	if err != nil {
+		return err
+	}
+	s.extraProperties = extraProperties
+	presentFields, err := internal.ExplicitFieldsFromJSON(data, statsPageInfoNullableFields)
+	if err != nil {
+		return err
+	}
+	if presentFields != nil {
+		s.require(presentFields)
+	}
+	s.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (s *StatsPageInfo) MarshalJSON() ([]byte, error) {
+	type embed StatsPageInfo
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*s),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, s.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (s *StatsPageInfo) String() string {
+	if s == nil {
+		return "<nil>"
+	}
+	if len(s.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(s.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(s); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", s)
+}
+
+var (
+	statsPeriodFieldFrom     = big.NewInt(1 << 0)
+	statsPeriodFieldKey      = big.NewInt(1 << 1)
+	statsPeriodFieldTimeZone = big.NewInt(1 << 2)
+	statsPeriodFieldTo       = big.NewInt(1 << 3)
+)
+
+// statsPeriodNullableFields maps the wire names of StatsPeriod's nullable fields (required or optional) to their field bits.
+var statsPeriodNullableFields = map[string]*big.Int{
+	"from": statsPeriodFieldFrom,
+	"key":  statsPeriodFieldKey,
+}
+
+// The period that answered, with the bounds of its data.
+type StatsPeriod struct {
+	// Start of the period, as an ISO 8601 timestamp. `null` for `all_time`.
+	From *string `json:"from,omitempty" url:"from,omitempty"`
+	// The `period` you passed, or `previous_period` or `previous_year` for the comparison. `null` with `from` and `to`.
+	Key *string `json:"key,omitempty" url:"key,omitempty"`
+	// IANA time zone of the bounds of the period.
+	TimeZone string `json:"time_zone" url:"time_zone"`
+	// End of the period, as an ISO 8601 timestamp.
+	To string `json:"to" url:"to"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (s *StatsPeriod) GetFrom() *string {
+	if s == nil {
+		return nil
+	}
+	return s.From
+}
+
+func (s *StatsPeriod) GetKey() *string {
+	if s == nil {
+		return nil
+	}
+	return s.Key
+}
+
+func (s *StatsPeriod) GetTimeZone() string {
+	if s == nil {
+		return ""
+	}
+	return s.TimeZone
+}
+
+func (s *StatsPeriod) GetTo() string {
+	if s == nil {
+		return ""
+	}
+	return s.To
+}
+
+func (s *StatsPeriod) GetExtraProperties() map[string]interface{} {
+	if s == nil {
+		return nil
+	}
+	return s.extraProperties
+}
+
+func (s *StatsPeriod) require(field *big.Int) {
+	next := new(big.Int)
+	if s.explicitFields != nil {
+		next.Set(s.explicitFields)
+	}
+	next.Or(next, field)
+	s.explicitFields = next
+}
+
+// SetFrom sets the From field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *StatsPeriod) SetFrom(from *string) {
+	s.From = from
+	s.require(statsPeriodFieldFrom)
+}
+
+// SetKey sets the Key field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *StatsPeriod) SetKey(key *string) {
+	s.Key = key
+	s.require(statsPeriodFieldKey)
+}
+
+// SetTimeZone sets the TimeZone field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *StatsPeriod) SetTimeZone(timeZone string) {
+	s.TimeZone = timeZone
+	s.require(statsPeriodFieldTimeZone)
+}
+
+// SetTo sets the To field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *StatsPeriod) SetTo(to string) {
+	s.To = to
+	s.require(statsPeriodFieldTo)
+}
+
+func (s *StatsPeriod) UnmarshalJSON(data []byte) error {
+	type unmarshaler StatsPeriod
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*s = StatsPeriod(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *s)
+	if err != nil {
+		return err
+	}
+	s.extraProperties = extraProperties
+	presentFields, err := internal.ExplicitFieldsFromJSON(data, statsPeriodNullableFields)
+	if err != nil {
+		return err
+	}
+	if presentFields != nil {
+		s.require(presentFields)
+	}
+	s.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (s *StatsPeriod) MarshalJSON() ([]byte, error) {
+	type embed StatsPeriod
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*s),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, s.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (s *StatsPeriod) String() string {
+	if s == nil {
+		return "<nil>"
+	}
+	if len(s.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(s.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(s); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", s)
+}
+
+var (
+	statsPropertyValueFieldID   = big.NewInt(1 << 0)
+	statsPropertyValueFieldName = big.NewInt(1 << 1)
+)
+
+// statsPropertyValueNullableFields maps the wire names of StatsPropertyValue's nullable fields (required or optional) to their field bits.
+var statsPropertyValueNullableFields = map[string]*big.Int{
+	"name": statsPropertyValueFieldName,
+}
+
+type StatsPropertyValue struct {
+	// Value of the property, such as `payments` for `source`.
+	ID string `json:"id" url:"id"`
+	// Name of the value.
+	Name *string `json:"name,omitempty" url:"name,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (s *StatsPropertyValue) GetID() string {
+	if s == nil {
+		return ""
+	}
+	return s.ID
+}
+
+func (s *StatsPropertyValue) GetName() *string {
+	if s == nil {
+		return nil
+	}
+	return s.Name
+}
+
+func (s *StatsPropertyValue) GetExtraProperties() map[string]interface{} {
+	if s == nil {
+		return nil
+	}
+	return s.extraProperties
+}
+
+func (s *StatsPropertyValue) require(field *big.Int) {
+	next := new(big.Int)
+	if s.explicitFields != nil {
+		next.Set(s.explicitFields)
+	}
+	next.Or(next, field)
+	s.explicitFields = next
+}
+
+// SetID sets the ID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *StatsPropertyValue) SetID(id string) {
+	s.ID = id
+	s.require(statsPropertyValueFieldID)
+}
+
+// SetName sets the Name field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *StatsPropertyValue) SetName(name *string) {
+	s.Name = name
+	s.require(statsPropertyValueFieldName)
+}
+
+func (s *StatsPropertyValue) UnmarshalJSON(data []byte) error {
+	type unmarshaler StatsPropertyValue
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*s = StatsPropertyValue(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *s)
+	if err != nil {
+		return err
+	}
+	s.extraProperties = extraProperties
+	presentFields, err := internal.ExplicitFieldsFromJSON(data, statsPropertyValueNullableFields)
+	if err != nil {
+		return err
+	}
+	if presentFields != nil {
+		s.require(presentFields)
+	}
+	s.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (s *StatsPropertyValue) MarshalJSON() ([]byte, error) {
+	type embed StatsPropertyValue
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*s),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, s.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (s *StatsPropertyValue) String() string {
+	if s == nil {
+		return "<nil>"
+	}
+	if len(s.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(s.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(s); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", s)
+}
+
+var (
+	statsReportFieldBreakdownBy = big.NewInt(1 << 0)
+	statsReportFieldColumns     = big.NewInt(1 << 1)
+	statsReportFieldDataAsOf    = big.NewInt(1 << 2)
+	statsReportFieldPeriods     = big.NewInt(1 << 3)
+)
+
+// statsReportNullableFields maps the wire names of StatsReport's nullable fields (required or optional) to their field bits.
+var statsReportNullableFields = map[string]*big.Int{
+	"breakdown_by": statsReportFieldBreakdownBy,
+}
+
+type StatsReport struct {
+	// Property that each row is a value of, or `null` for one row for each period.
+	BreakdownBy *string `json:"breakdown_by,omitempty" url:"breakdown_by,omitempty"`
+	// The breakdown first, then each requested metric, in row order.
+	Columns []*StatsColumn `json:"columns" url:"columns"`
+	// When the data was read, as an ISO 8601 timestamp.
+	DataAsOf string `json:"data_as_of" url:"data_as_of"`
+	// The period you asked for, then the period it is compared with. Rows have the same order in each period.
+	Periods []*StatsReportPeriodsItem `json:"periods" url:"periods"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (s *StatsReport) GetBreakdownBy() *string {
+	if s == nil {
+		return nil
+	}
+	return s.BreakdownBy
+}
+
+func (s *StatsReport) GetColumns() []*StatsColumn {
+	if s == nil {
+		return nil
+	}
+	return s.Columns
+}
+
+func (s *StatsReport) GetDataAsOf() string {
+	if s == nil {
+		return ""
+	}
+	return s.DataAsOf
+}
+
+func (s *StatsReport) GetPeriods() []*StatsReportPeriodsItem {
+	if s == nil {
+		return nil
+	}
+	return s.Periods
+}
+
+func (s *StatsReport) GetExtraProperties() map[string]interface{} {
+	if s == nil {
+		return nil
+	}
+	return s.extraProperties
+}
+
+func (s *StatsReport) require(field *big.Int) {
+	next := new(big.Int)
+	if s.explicitFields != nil {
+		next.Set(s.explicitFields)
+	}
+	next.Or(next, field)
+	s.explicitFields = next
+}
+
+// SetBreakdownBy sets the BreakdownBy field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *StatsReport) SetBreakdownBy(breakdownBy *string) {
+	s.BreakdownBy = breakdownBy
+	s.require(statsReportFieldBreakdownBy)
+}
+
+// SetColumns sets the Columns field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *StatsReport) SetColumns(columns []*StatsColumn) {
+	s.Columns = columns
+	s.require(statsReportFieldColumns)
+}
+
+// SetDataAsOf sets the DataAsOf field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *StatsReport) SetDataAsOf(dataAsOf string) {
+	s.DataAsOf = dataAsOf
+	s.require(statsReportFieldDataAsOf)
+}
+
+// SetPeriods sets the Periods field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *StatsReport) SetPeriods(periods []*StatsReportPeriodsItem) {
+	s.Periods = periods
+	s.require(statsReportFieldPeriods)
+}
+
+func (s *StatsReport) UnmarshalJSON(data []byte) error {
+	type unmarshaler StatsReport
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*s = StatsReport(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *s)
+	if err != nil {
+		return err
+	}
+	s.extraProperties = extraProperties
+	presentFields, err := internal.ExplicitFieldsFromJSON(data, statsReportNullableFields)
+	if err != nil {
+		return err
+	}
+	if presentFields != nil {
+		s.require(presentFields)
+	}
+	s.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (s *StatsReport) MarshalJSON() ([]byte, error) {
+	type embed StatsReport
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*s),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, s.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (s *StatsReport) String() string {
+	if s == nil {
+		return "<nil>"
+	}
+	if len(s.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(s.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(s); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", s)
+}
+
+var (
+	statsReportPeriodsItemFieldPeriod = big.NewInt(1 << 0)
+	statsReportPeriodsItemFieldRows   = big.NewInt(1 << 1)
+)
+
+type StatsReportPeriodsItem struct {
+	Period *StatsPeriod `json:"period" url:"period"`
+	// The page of rows, by column key. A metric with no value for the row is `null`.
+	Rows []map[string]*StatsReportValue `json:"rows" url:"rows"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (s *StatsReportPeriodsItem) GetPeriod() *StatsPeriod {
+	if s == nil {
+		return nil
+	}
+	return s.Period
+}
+
+func (s *StatsReportPeriodsItem) GetRows() []map[string]*StatsReportValue {
+	if s == nil {
+		return nil
+	}
+	return s.Rows
+}
+
+func (s *StatsReportPeriodsItem) GetExtraProperties() map[string]interface{} {
+	if s == nil {
+		return nil
+	}
+	return s.extraProperties
+}
+
+func (s *StatsReportPeriodsItem) require(field *big.Int) {
+	next := new(big.Int)
+	if s.explicitFields != nil {
+		next.Set(s.explicitFields)
+	}
+	next.Or(next, field)
+	s.explicitFields = next
+}
+
+// SetPeriod sets the Period field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *StatsReportPeriodsItem) SetPeriod(period *StatsPeriod) {
+	s.Period = period
+	s.require(statsReportPeriodsItemFieldPeriod)
+}
+
+// SetRows sets the Rows field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *StatsReportPeriodsItem) SetRows(rows []map[string]*StatsReportValue) {
+	s.Rows = rows
+	s.require(statsReportPeriodsItemFieldRows)
+}
+
+func (s *StatsReportPeriodsItem) UnmarshalJSON(data []byte) error {
+	type unmarshaler StatsReportPeriodsItem
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*s = StatsReportPeriodsItem(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *s)
+	if err != nil {
+		return err
+	}
+	s.extraProperties = extraProperties
+	s.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (s *StatsReportPeriodsItem) MarshalJSON() ([]byte, error) {
+	type embed StatsReportPeriodsItem
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*s),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, s.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (s *StatsReportPeriodsItem) String() string {
+	if s == nil {
+		return "<nil>"
+	}
+	if len(s.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(s.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(s); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", s)
+}
+
+// One column of a stats row. A property is an object with its `id` and `name`. A `currency` metric is a Money object. Other metrics are numbers. `null` when a metric has no value for the row.
+type StatsReportValue struct {
+	StatsPropertyValue *StatsPropertyValue
+	Money              *Money
+	Double             float64
+
+	typ string
+}
+
+func (s *StatsReportValue) GetStatsPropertyValue() *StatsPropertyValue {
+	if s == nil {
+		return nil
+	}
+	return s.StatsPropertyValue
+}
+
+func (s *StatsReportValue) GetMoney() *Money {
+	if s == nil {
+		return nil
+	}
+	return s.Money
+}
+
+func (s *StatsReportValue) GetDouble() float64 {
+	if s == nil {
+		return 0
+	}
+	return s.Double
+}
+
+func (s *StatsReportValue) UnmarshalJSON(data []byte) error {
+	if internal.MatchesObjectKeys(data, []string{"id", "name"}, []string{"id"}) {
+		valueStatsPropertyValue := new(StatsPropertyValue)
+		if err := json.Unmarshal(data, &valueStatsPropertyValue); err == nil {
+			s.typ = "StatsPropertyValue"
+			s.StatsPropertyValue = valueStatsPropertyValue
+			return nil
+		}
+	}
+	if internal.MatchesObjectKeys(data, []string{"amount", "currency", "decimals", "display_decimals"}, []string{"amount", "currency", "decimals", "display_decimals"}) {
+		valueMoney := new(Money)
+		if err := json.Unmarshal(data, &valueMoney); err == nil {
+			s.typ = "Money"
+			s.Money = valueMoney
+			return nil
+		}
+	}
+	var valueDouble float64
+	if err := json.Unmarshal(data, &valueDouble); err == nil {
+		s.typ = "Double"
+		s.Double = valueDouble
+		return nil
+	}
+	if internal.HasObjectKeys(data, []string{"id"}) {
+		valueStatsPropertyValue := new(StatsPropertyValue)
+		if err := json.Unmarshal(data, &valueStatsPropertyValue); err == nil {
+			s.typ = "StatsPropertyValue"
+			s.StatsPropertyValue = valueStatsPropertyValue
+			return nil
+		}
+	}
+	if internal.HasObjectKeys(data, []string{"amount", "currency", "decimals", "display_decimals"}) {
+		valueMoney := new(Money)
+		if err := json.Unmarshal(data, &valueMoney); err == nil {
+			s.typ = "Money"
+			s.Money = valueMoney
+			return nil
+		}
+	}
+	valueStatsPropertyValue := new(StatsPropertyValue)
+	if err := json.Unmarshal(data, &valueStatsPropertyValue); err == nil {
+		s.typ = "StatsPropertyValue"
+		s.StatsPropertyValue = valueStatsPropertyValue
+		return nil
+	}
+	valueMoney := new(Money)
+	if err := json.Unmarshal(data, &valueMoney); err == nil {
+		s.typ = "Money"
+		s.Money = valueMoney
+		return nil
+	}
+	return fmt.Errorf("%s cannot be deserialized as a %T", data, s)
+}
+
+func (s StatsReportValue) MarshalJSON() ([]byte, error) {
+	if s.typ == "StatsPropertyValue" || s.StatsPropertyValue != nil {
+		return json.Marshal(s.StatsPropertyValue)
+	}
+	if s.typ == "Money" || s.Money != nil {
+		return json.Marshal(s.Money)
+	}
+	if s.typ == "Double" || s.Double != 0 {
+		return json.Marshal(s.Double)
+	}
+	return nil, fmt.Errorf("type %T does not include a non-empty union type", s)
+}
+
+type StatsReportValueVisitor interface {
+	VisitStatsPropertyValue(*StatsPropertyValue) error
+	VisitMoney(*Money) error
+	VisitDouble(float64) error
+}
+
+func (s *StatsReportValue) Accept(visitor StatsReportValueVisitor) error {
+	if s.typ == "StatsPropertyValue" || s.StatsPropertyValue != nil {
+		return visitor.VisitStatsPropertyValue(s.StatsPropertyValue)
+	}
+	if s.typ == "Money" || s.Money != nil {
+		return visitor.VisitMoney(s.Money)
+	}
+	if s.typ == "Double" || s.Double != 0 {
+		return visitor.VisitDouble(s.Double)
+	}
+	return fmt.Errorf("type %T does not include a non-empty union type", s)
+}
+
+var (
+	statsTimeSeriesFieldBreakdownBy = big.NewInt(1 << 0)
+	statsTimeSeriesFieldColumns     = big.NewInt(1 << 1)
+	statsTimeSeriesFieldDataAsOf    = big.NewInt(1 << 2)
+	statsTimeSeriesFieldInterval    = big.NewInt(1 << 3)
+	statsTimeSeriesFieldPeriods     = big.NewInt(1 << 4)
+)
+
+// statsTimeSeriesNullableFields maps the wire names of StatsTimeSeries's nullable fields (required or optional) to their field bits.
+var statsTimeSeriesNullableFields = map[string]*big.Int{
+	"breakdown_by": statsTimeSeriesFieldBreakdownBy,
+}
+
+type StatsTimeSeries struct {
+	// Property that splits each interval, or `null`.
+	BreakdownBy *string `json:"breakdown_by,omitempty" url:"breakdown_by,omitempty"`
+	// The breakdown first, then each requested metric, in row order.
+	Columns []*StatsColumn `json:"columns" url:"columns"`
+	// When the data was read, as an ISO 8601 timestamp.
+	DataAsOf string `json:"data_as_of" url:"data_as_of"`
+	// Length of each row of the series.
+	Interval string `json:"interval" url:"interval"`
+	// The period you asked for, then the period it is compared with. Rows have the same order in each period.
+	Periods []*StatsTimeSeriesPeriodsItem `json:"periods" url:"periods"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (s *StatsTimeSeries) GetBreakdownBy() *string {
+	if s == nil {
+		return nil
+	}
+	return s.BreakdownBy
+}
+
+func (s *StatsTimeSeries) GetColumns() []*StatsColumn {
+	if s == nil {
+		return nil
+	}
+	return s.Columns
+}
+
+func (s *StatsTimeSeries) GetDataAsOf() string {
+	if s == nil {
+		return ""
+	}
+	return s.DataAsOf
+}
+
+func (s *StatsTimeSeries) GetInterval() string {
+	if s == nil {
+		return ""
+	}
+	return s.Interval
+}
+
+func (s *StatsTimeSeries) GetPeriods() []*StatsTimeSeriesPeriodsItem {
+	if s == nil {
+		return nil
+	}
+	return s.Periods
+}
+
+func (s *StatsTimeSeries) GetExtraProperties() map[string]interface{} {
+	if s == nil {
+		return nil
+	}
+	return s.extraProperties
+}
+
+func (s *StatsTimeSeries) require(field *big.Int) {
+	next := new(big.Int)
+	if s.explicitFields != nil {
+		next.Set(s.explicitFields)
+	}
+	next.Or(next, field)
+	s.explicitFields = next
+}
+
+// SetBreakdownBy sets the BreakdownBy field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *StatsTimeSeries) SetBreakdownBy(breakdownBy *string) {
+	s.BreakdownBy = breakdownBy
+	s.require(statsTimeSeriesFieldBreakdownBy)
+}
+
+// SetColumns sets the Columns field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *StatsTimeSeries) SetColumns(columns []*StatsColumn) {
+	s.Columns = columns
+	s.require(statsTimeSeriesFieldColumns)
+}
+
+// SetDataAsOf sets the DataAsOf field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *StatsTimeSeries) SetDataAsOf(dataAsOf string) {
+	s.DataAsOf = dataAsOf
+	s.require(statsTimeSeriesFieldDataAsOf)
+}
+
+// SetInterval sets the Interval field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *StatsTimeSeries) SetInterval(interval string) {
+	s.Interval = interval
+	s.require(statsTimeSeriesFieldInterval)
+}
+
+// SetPeriods sets the Periods field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *StatsTimeSeries) SetPeriods(periods []*StatsTimeSeriesPeriodsItem) {
+	s.Periods = periods
+	s.require(statsTimeSeriesFieldPeriods)
+}
+
+func (s *StatsTimeSeries) UnmarshalJSON(data []byte) error {
+	type unmarshaler StatsTimeSeries
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*s = StatsTimeSeries(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *s)
+	if err != nil {
+		return err
+	}
+	s.extraProperties = extraProperties
+	presentFields, err := internal.ExplicitFieldsFromJSON(data, statsTimeSeriesNullableFields)
+	if err != nil {
+		return err
+	}
+	if presentFields != nil {
+		s.require(presentFields)
+	}
+	s.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (s *StatsTimeSeries) MarshalJSON() ([]byte, error) {
+	type embed StatsTimeSeries
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*s),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, s.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (s *StatsTimeSeries) String() string {
+	if s == nil {
+		return "<nil>"
+	}
+	if len(s.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(s.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(s); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", s)
+}
+
+var (
+	statsTimeSeriesPeriodsItemFieldPeriod = big.NewInt(1 << 0)
+	statsTimeSeriesPeriodsItemFieldRows   = big.NewInt(1 << 1)
+)
+
+type StatsTimeSeriesPeriodsItem struct {
+	Period *StatsPeriod `json:"period" url:"period"`
+	// One row for each interval and value of the property. A metric with no value for the row is `null`.
+	Rows []*StatsTimeSeriesPeriodsItemRowsItem `json:"rows" url:"rows"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (s *StatsTimeSeriesPeriodsItem) GetPeriod() *StatsPeriod {
+	if s == nil {
+		return nil
+	}
+	return s.Period
+}
+
+func (s *StatsTimeSeriesPeriodsItem) GetRows() []*StatsTimeSeriesPeriodsItemRowsItem {
+	if s == nil {
+		return nil
+	}
+	return s.Rows
+}
+
+func (s *StatsTimeSeriesPeriodsItem) GetExtraProperties() map[string]interface{} {
+	if s == nil {
+		return nil
+	}
+	return s.extraProperties
+}
+
+func (s *StatsTimeSeriesPeriodsItem) require(field *big.Int) {
+	next := new(big.Int)
+	if s.explicitFields != nil {
+		next.Set(s.explicitFields)
+	}
+	next.Or(next, field)
+	s.explicitFields = next
+}
+
+// SetPeriod sets the Period field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *StatsTimeSeriesPeriodsItem) SetPeriod(period *StatsPeriod) {
+	s.Period = period
+	s.require(statsTimeSeriesPeriodsItemFieldPeriod)
+}
+
+// SetRows sets the Rows field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *StatsTimeSeriesPeriodsItem) SetRows(rows []*StatsTimeSeriesPeriodsItemRowsItem) {
+	s.Rows = rows
+	s.require(statsTimeSeriesPeriodsItemFieldRows)
+}
+
+func (s *StatsTimeSeriesPeriodsItem) UnmarshalJSON(data []byte) error {
+	type unmarshaler StatsTimeSeriesPeriodsItem
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*s = StatsTimeSeriesPeriodsItem(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *s)
+	if err != nil {
+		return err
+	}
+	s.extraProperties = extraProperties
+	s.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (s *StatsTimeSeriesPeriodsItem) MarshalJSON() ([]byte, error) {
+	type embed StatsTimeSeriesPeriodsItem
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*s),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, s.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (s *StatsTimeSeriesPeriodsItem) String() string {
+	if s == nil {
+		return "<nil>"
+	}
+	if len(s.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(s.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(s); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", s)
+}
+
+var (
+	statsTimeSeriesPeriodsItemRowsItemFieldIntervalStart = big.NewInt(1 << 0)
+)
+
+type StatsTimeSeriesPeriodsItemRowsItem struct {
+	// Start of the interval, as an ISO 8601 timestamp in UTC.
+	IntervalStart string `json:"interval_start" url:"interval_start"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (s *StatsTimeSeriesPeriodsItemRowsItem) GetIntervalStart() string {
+	if s == nil {
+		return ""
+	}
+	return s.IntervalStart
+}
+
+func (s *StatsTimeSeriesPeriodsItemRowsItem) GetExtraProperties() map[string]interface{} {
+	if s == nil {
+		return nil
+	}
+	return s.extraProperties
+}
+
+func (s *StatsTimeSeriesPeriodsItemRowsItem) require(field *big.Int) {
+	next := new(big.Int)
+	if s.explicitFields != nil {
+		next.Set(s.explicitFields)
+	}
+	next.Or(next, field)
+	s.explicitFields = next
+}
+
+// SetIntervalStart sets the IntervalStart field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *StatsTimeSeriesPeriodsItemRowsItem) SetIntervalStart(intervalStart string) {
+	s.IntervalStart = intervalStart
+	s.require(statsTimeSeriesPeriodsItemRowsItemFieldIntervalStart)
+}
+
+func (s *StatsTimeSeriesPeriodsItemRowsItem) UnmarshalJSON(data []byte) error {
+	type unmarshaler StatsTimeSeriesPeriodsItemRowsItem
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*s = StatsTimeSeriesPeriodsItemRowsItem(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *s)
+	if err != nil {
+		return err
+	}
+	s.extraProperties = extraProperties
+	s.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (s *StatsTimeSeriesPeriodsItemRowsItem) MarshalJSON() ([]byte, error) {
+	type embed StatsTimeSeriesPeriodsItemRowsItem
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*s),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, s.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (s *StatsTimeSeriesPeriodsItemRowsItem) String() string {
+	if s == nil {
+		return "<nil>"
+	}
+	if len(s.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(s.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(s); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", s)
+}
+
 // The available bounty statuses to choose from.
 type Statuses string
 

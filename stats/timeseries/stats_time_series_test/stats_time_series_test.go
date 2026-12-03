@@ -78,7 +78,7 @@ func VerifyRequestCount(
 	require.Equal(t, expected, len(result.Requests))
 }
 
-func TestStatsTimeSeriesListWithWireMock(
+func TestStatsTimeSeriesBuildWithWireMock(
 	t *testing.T,
 ) {
 	WireMockBaseURL := os.Getenv("WIREMOCK_URL")
@@ -89,15 +89,20 @@ func TestStatsTimeSeriesListWithWireMock(
 		option.WithBaseURL(WireMockBaseURL),
 		option.WithToken("test-token"),
 	)
-	_, invocationErr := client.Stats.TimeSeries.List(
+	request := &stats.BuildTimeSeriesRequest{
+		Metrics:  "metrics",
+		Interval: stats.BuildTimeSeriesRequestIntervalHour,
+	}
+	_, invocationErr := client.Stats.TimeSeries.Build(
 		context.TODO(),
+		request,
 		option.WithHTTPHeader(
-			http.Header{"X-Test-Id": []string{"TestStatsTimeSeriesListWithWireMock"}},
+			http.Header{"X-Test-Id": []string{"TestStatsTimeSeriesBuildWithWireMock"}},
 		),
 	)
 
 	require.NoError(t, invocationErr, "Client method call should succeed")
-	VerifyRequestCount(t, "TestStatsTimeSeriesListWithWireMock", "GET", "/stats/time_series", nil, 1)
+	VerifyRequestCount(t, "TestStatsTimeSeriesBuildWithWireMock", "GET", "/stats/time_series", map[string]interface{}{"metrics": "metrics", "interval": "hour"}, 1)
 }
 
 func TestStatsTimeSeriesRetrieveWithWireMock(

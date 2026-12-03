@@ -9,13 +9,13 @@ import (
 )
 
 var ErrorCodes internal.ErrorCodes = internal.ErrorCodes{
-	401: func(apiError *core.APIError) error {
-		return &whopsdk.UnauthorizedError{
+	400: func(apiError *core.APIError) error {
+		return &whopsdk.BadRequestError{
 			APIError: apiError,
 		}
 	},
-	400: func(apiError *core.APIError) error {
-		return &whopsdk.BadRequestError{
+	401: func(apiError *core.APIError) error {
+		return &whopsdk.UnauthorizedError{
 			APIError: apiError,
 		}
 	},

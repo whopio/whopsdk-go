@@ -11,6 +11,209 @@ import (
 )
 
 var (
+	buildReportsRequestFieldMetrics     = big.NewInt(1 << 0)
+	buildReportsRequestFieldMode        = big.NewInt(1 << 1)
+	buildReportsRequestFieldAccountID   = big.NewInt(1 << 2)
+	buildReportsRequestFieldAccountIDs  = big.NewInt(1 << 3)
+	buildReportsRequestFieldUserID      = big.NewInt(1 << 4)
+	buildReportsRequestFieldPeriod      = big.NewInt(1 << 5)
+	buildReportsRequestFieldFrom        = big.NewInt(1 << 6)
+	buildReportsRequestFieldTo          = big.NewInt(1 << 7)
+	buildReportsRequestFieldCompareTo   = big.NewInt(1 << 8)
+	buildReportsRequestFieldBreakdownBy = big.NewInt(1 << 9)
+	buildReportsRequestFieldWindow      = big.NewInt(1 << 10)
+	buildReportsRequestFieldAggregation = big.NewInt(1 << 11)
+	buildReportsRequestFieldInterval    = big.NewInt(1 << 12)
+	buildReportsRequestFieldOrder       = big.NewInt(1 << 13)
+	buildReportsRequestFieldDirection   = big.NewInt(1 << 14)
+	buildReportsRequestFieldFirst       = big.NewInt(1 << 15)
+	buildReportsRequestFieldAfter       = big.NewInt(1 << 16)
+)
+
+type BuildReportsRequest struct {
+	// Comma-separated keys of 1 to 10 metrics. List the metrics with `GET /stats`.
+	//
+	// | Metric | Description |
+	// | --- | --- |
+	// | `gmv_usd` | Gross merchandise value in US dollars, from the ledger. It counts payments into the balance of a business and passthrough GMV, less reversals. With mode=global or mode=public, across Whop. Without a mode, of the account named. |
+	// | `network_volume_usd` | Network volume in US dollars. With mode=global, across Whop. With mode=platforms and account_id, of the connected accounts of that platform. With mode=partners and account_id, of the businesses that the team of that partner organization referred. It counts each referred business from the UTC day the organization first referred it, also after the referral expires. Without a mode, of the account named. |
+	Metrics string `json:"-" url:"metrics"`
+	// Whose figures to read. Each metric must have the mode. Defaults to `owner`, the account or user named.
+	Mode *BuildReportsRequestMode `json:"-" url:"mode,omitempty"`
+	// Account to read, prefixed `biz_`. Defaults to the account of your credential.
+	AccountID *string `json:"-" url:"account_id,omitempty"`
+	// Comma-separated accounts to read together, 1 to 50, each prefixed `biz_`. Use it in place of `account_id`.
+	AccountIDs *string `json:"-" url:"account_ids,omitempty"`
+	// User to read, prefixed `user_`, for a metric that measures a user. Use it in place of `account_id`.
+	UserID *string `json:"-" url:"user_id,omitempty"`
+	// Period to read, up to now. Use a number of days such as `30d`, or `mtd`, `qtd` or `ytd`. Defaults to `30d`.
+	Period *string `json:"-" url:"period,omitempty"`
+	// Start of the period, as an ISO 8601 date or timestamp. Use it with `to` in place of `period`.
+	From *string `json:"-" url:"from,omitempty"`
+	// End of the period, as an ISO 8601 date or timestamp. The period stops before this time.
+	To *string `json:"-" url:"to,omitempty"`
+	// Adds a second period. `previous_period` is the period of the same length before. `previous_year` is the same period one year before.
+	CompareTo *BuildReportsRequestCompareTo `json:"-" url:"compare_to,omitempty"`
+	// Property that splits the answer into one row for each value, such as `source`. Each metric must have the property. A property also filters the answer: pass its key with a comma-separated list of values.
+	//
+	// | Property | Description |
+	// | --- | --- |
+	// | `account_country` | Country of the account. |
+	// | `business_type` | Business type of the account, such as `education`. |
+	// | `customer_country` | Country of the customer who paid. |
+	// | `industry_type` | Industry type of the account. Each industry type is in one business type. |
+	// | `member` | Member of the team of a partner organization, prefixed `mber_`. |
+	// | `product_category` | Category of the product that was sold. |
+	// | `source` | Kind of money movement, such as `payments`, `withdrawals` or `card_spend`. |
+	BreakdownBy *string `json:"-" url:"breakdown_by,omitempty"`
+	// Trailing span that each value includes, such as `30d`. Each metric must have the window.
+	Window *string `json:"-" url:"window,omitempty"`
+	// How each metric becomes one value over the period. Defaults to the first aggregation of each metric.
+	Aggregation *BuildReportsRequestAggregation `json:"-" url:"aggregation,omitempty"`
+	// Interval that `aggregation=average` divides by, such as `day`. Required with `average`. Not used with other aggregations.
+	Interval *string `json:"-" url:"interval,omitempty"`
+	// Metric that ranks the rows, by its value in the first period. Defaults to the first metric.
+	Order *string `json:"-" url:"order,omitempty"`
+	// Direction of the ranking. Defaults to `desc`.
+	Direction *BuildReportsRequestDirection `json:"-" url:"direction,omitempty"`
+	// Number of results to return from the start of the range.
+	First *int `json:"-" url:"first,omitempty"`
+	// Return results after this cursor. Use `page_info.end_cursor` from the previous response to fetch the next page.
+	After *string `json:"-" url:"after,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+}
+
+func (b *BuildReportsRequest) require(field *big.Int) {
+	next := new(big.Int)
+	if b.explicitFields != nil {
+		next.Set(b.explicitFields)
+	}
+	next.Or(next, field)
+	b.explicitFields = next
+}
+
+// SetMetrics sets the Metrics field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (b *BuildReportsRequest) SetMetrics(metrics string) {
+	b.Metrics = metrics
+	b.require(buildReportsRequestFieldMetrics)
+}
+
+// SetMode sets the Mode field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (b *BuildReportsRequest) SetMode(mode *BuildReportsRequestMode) {
+	b.Mode = mode
+	b.require(buildReportsRequestFieldMode)
+}
+
+// SetAccountID sets the AccountID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (b *BuildReportsRequest) SetAccountID(accountID *string) {
+	b.AccountID = accountID
+	b.require(buildReportsRequestFieldAccountID)
+}
+
+// SetAccountIDs sets the AccountIDs field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (b *BuildReportsRequest) SetAccountIDs(accountIDs *string) {
+	b.AccountIDs = accountIDs
+	b.require(buildReportsRequestFieldAccountIDs)
+}
+
+// SetUserID sets the UserID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (b *BuildReportsRequest) SetUserID(userID *string) {
+	b.UserID = userID
+	b.require(buildReportsRequestFieldUserID)
+}
+
+// SetPeriod sets the Period field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (b *BuildReportsRequest) SetPeriod(period *string) {
+	b.Period = period
+	b.require(buildReportsRequestFieldPeriod)
+}
+
+// SetFrom sets the From field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (b *BuildReportsRequest) SetFrom(from *string) {
+	b.From = from
+	b.require(buildReportsRequestFieldFrom)
+}
+
+// SetTo sets the To field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (b *BuildReportsRequest) SetTo(to *string) {
+	b.To = to
+	b.require(buildReportsRequestFieldTo)
+}
+
+// SetCompareTo sets the CompareTo field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (b *BuildReportsRequest) SetCompareTo(compareTo *BuildReportsRequestCompareTo) {
+	b.CompareTo = compareTo
+	b.require(buildReportsRequestFieldCompareTo)
+}
+
+// SetBreakdownBy sets the BreakdownBy field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (b *BuildReportsRequest) SetBreakdownBy(breakdownBy *string) {
+	b.BreakdownBy = breakdownBy
+	b.require(buildReportsRequestFieldBreakdownBy)
+}
+
+// SetWindow sets the Window field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (b *BuildReportsRequest) SetWindow(window *string) {
+	b.Window = window
+	b.require(buildReportsRequestFieldWindow)
+}
+
+// SetAggregation sets the Aggregation field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (b *BuildReportsRequest) SetAggregation(aggregation *BuildReportsRequestAggregation) {
+	b.Aggregation = aggregation
+	b.require(buildReportsRequestFieldAggregation)
+}
+
+// SetInterval sets the Interval field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (b *BuildReportsRequest) SetInterval(interval *string) {
+	b.Interval = interval
+	b.require(buildReportsRequestFieldInterval)
+}
+
+// SetOrder sets the Order field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (b *BuildReportsRequest) SetOrder(order *string) {
+	b.Order = order
+	b.require(buildReportsRequestFieldOrder)
+}
+
+// SetDirection sets the Direction field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (b *BuildReportsRequest) SetDirection(direction *BuildReportsRequestDirection) {
+	b.Direction = direction
+	b.require(buildReportsRequestFieldDirection)
+}
+
+// SetFirst sets the First field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (b *BuildReportsRequest) SetFirst(first *int) {
+	b.First = first
+	b.require(buildReportsRequestFieldFirst)
+}
+
+// SetAfter sets the After field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (b *BuildReportsRequest) SetAfter(after *string) {
+	b.After = after
+	b.require(buildReportsRequestFieldAfter)
+}
+
+var (
 	partnerRevenueLinesReportsRequestFieldReferringAccountID = big.NewInt(1 << 0)
 	partnerRevenueLinesReportsRequestFieldBreakdownBy        = big.NewInt(1 << 1)
 	partnerRevenueLinesReportsRequestFieldColumns            = big.NewInt(1 << 2)
@@ -336,12 +539,114 @@ func (p *PlatformTrendsReportsRequest) SetMode(mode *PlatformTrendsReportsReques
 	p.require(platformTrendsReportsRequestFieldMode)
 }
 
-var (
-	listReportsResponseFieldData = big.NewInt(1 << 0)
+type BuildReportsRequestAggregation string
+
+const (
+	BuildReportsRequestAggregationSum     BuildReportsRequestAggregation = "sum"
+	BuildReportsRequestAggregationAverage BuildReportsRequestAggregation = "average"
+	BuildReportsRequestAggregationLast    BuildReportsRequestAggregation = "last"
 )
 
-type ListReportsResponse struct {
-	Data []*ListReportsResponseDataItem `json:"data" url:"data"`
+func NewBuildReportsRequestAggregationFromString(s string) (BuildReportsRequestAggregation, error) {
+	switch s {
+	case "sum":
+		return BuildReportsRequestAggregationSum, nil
+	case "average":
+		return BuildReportsRequestAggregationAverage, nil
+	case "last":
+		return BuildReportsRequestAggregationLast, nil
+	}
+	var t BuildReportsRequestAggregation
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (b BuildReportsRequestAggregation) Ptr() *BuildReportsRequestAggregation {
+	return &b
+}
+
+type BuildReportsRequestCompareTo string
+
+const (
+	BuildReportsRequestCompareToPreviousPeriod BuildReportsRequestCompareTo = "previous_period"
+	BuildReportsRequestCompareToPreviousYear   BuildReportsRequestCompareTo = "previous_year"
+)
+
+func NewBuildReportsRequestCompareToFromString(s string) (BuildReportsRequestCompareTo, error) {
+	switch s {
+	case "previous_period":
+		return BuildReportsRequestCompareToPreviousPeriod, nil
+	case "previous_year":
+		return BuildReportsRequestCompareToPreviousYear, nil
+	}
+	var t BuildReportsRequestCompareTo
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (b BuildReportsRequestCompareTo) Ptr() *BuildReportsRequestCompareTo {
+	return &b
+}
+
+type BuildReportsRequestDirection string
+
+const (
+	BuildReportsRequestDirectionDesc BuildReportsRequestDirection = "desc"
+	BuildReportsRequestDirectionAsc  BuildReportsRequestDirection = "asc"
+)
+
+func NewBuildReportsRequestDirectionFromString(s string) (BuildReportsRequestDirection, error) {
+	switch s {
+	case "desc":
+		return BuildReportsRequestDirectionDesc, nil
+	case "asc":
+		return BuildReportsRequestDirectionAsc, nil
+	}
+	var t BuildReportsRequestDirection
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (b BuildReportsRequestDirection) Ptr() *BuildReportsRequestDirection {
+	return &b
+}
+
+type BuildReportsRequestMode string
+
+const (
+	BuildReportsRequestModeGlobal    BuildReportsRequestMode = "global"
+	BuildReportsRequestModeOwner     BuildReportsRequestMode = "owner"
+	BuildReportsRequestModePartners  BuildReportsRequestMode = "partners"
+	BuildReportsRequestModePlatforms BuildReportsRequestMode = "platforms"
+	BuildReportsRequestModePublic    BuildReportsRequestMode = "public"
+)
+
+func NewBuildReportsRequestModeFromString(s string) (BuildReportsRequestMode, error) {
+	switch s {
+	case "global":
+		return BuildReportsRequestModeGlobal, nil
+	case "owner":
+		return BuildReportsRequestModeOwner, nil
+	case "partners":
+		return BuildReportsRequestModePartners, nil
+	case "platforms":
+		return BuildReportsRequestModePlatforms, nil
+	case "public":
+		return BuildReportsRequestModePublic, nil
+	}
+	var t BuildReportsRequestMode
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (b BuildReportsRequestMode) Ptr() *BuildReportsRequestMode {
+	return &b
+}
+
+var (
+	buildReportsResponseFieldData     = big.NewInt(1 << 0)
+	buildReportsResponseFieldPageInfo = big.NewInt(1 << 1)
+)
+
+type BuildReportsResponse struct {
+	Data     *v2.StatsReport   `json:"data" url:"data"`
+	PageInfo *v2.StatsPageInfo `json:"page_info" url:"page_info"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -350,675 +655,90 @@ type ListReportsResponse struct {
 	rawJSON         json.RawMessage
 }
 
-func (l *ListReportsResponse) GetData() []*ListReportsResponseDataItem {
-	if l == nil {
+func (b *BuildReportsResponse) GetData() *v2.StatsReport {
+	if b == nil {
 		return nil
 	}
-	return l.Data
+	return b.Data
 }
 
-func (l *ListReportsResponse) GetExtraProperties() map[string]interface{} {
-	if l == nil {
+func (b *BuildReportsResponse) GetPageInfo() *v2.StatsPageInfo {
+	if b == nil {
 		return nil
 	}
-	return l.extraProperties
+	return b.PageInfo
 }
 
-func (l *ListReportsResponse) require(field *big.Int) {
+func (b *BuildReportsResponse) GetExtraProperties() map[string]interface{} {
+	if b == nil {
+		return nil
+	}
+	return b.extraProperties
+}
+
+func (b *BuildReportsResponse) require(field *big.Int) {
 	next := new(big.Int)
-	if l.explicitFields != nil {
-		next.Set(l.explicitFields)
+	if b.explicitFields != nil {
+		next.Set(b.explicitFields)
 	}
 	next.Or(next, field)
-	l.explicitFields = next
+	b.explicitFields = next
 }
 
 // SetData sets the Data field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (l *ListReportsResponse) SetData(data []*ListReportsResponseDataItem) {
-	l.Data = data
-	l.require(listReportsResponseFieldData)
+func (b *BuildReportsResponse) SetData(data *v2.StatsReport) {
+	b.Data = data
+	b.require(buildReportsResponseFieldData)
 }
 
-func (l *ListReportsResponse) UnmarshalJSON(data []byte) error {
-	type unmarshaler ListReportsResponse
+// SetPageInfo sets the PageInfo field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (b *BuildReportsResponse) SetPageInfo(pageInfo *v2.StatsPageInfo) {
+	b.PageInfo = pageInfo
+	b.require(buildReportsResponseFieldPageInfo)
+}
+
+func (b *BuildReportsResponse) UnmarshalJSON(data []byte) error {
+	type unmarshaler BuildReportsResponse
 	var value unmarshaler
 	if err := json.Unmarshal(data, &value); err != nil {
 		return err
 	}
-	*l = ListReportsResponse(value)
-	extraProperties, err := internal.ExtractExtraProperties(data, *l)
+	*b = BuildReportsResponse(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *b)
 	if err != nil {
 		return err
 	}
-	l.extraProperties = extraProperties
-	l.rawJSON = json.RawMessage(data)
+	b.extraProperties = extraProperties
+	b.rawJSON = json.RawMessage(data)
 	return nil
 }
 
-func (l *ListReportsResponse) MarshalJSON() ([]byte, error) {
-	type embed ListReportsResponse
+func (b *BuildReportsResponse) MarshalJSON() ([]byte, error) {
+	type embed BuildReportsResponse
 	var marshaler = struct {
 		embed
 	}{
-		embed: embed(*l),
+		embed: embed(*b),
 	}
-	explicitMarshaler := internal.HandleExplicitFields(marshaler, l.explicitFields)
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, b.explicitFields)
 	return json.Marshal(explicitMarshaler)
 }
 
-func (l *ListReportsResponse) String() string {
-	if l == nil {
+func (b *BuildReportsResponse) String() string {
+	if b == nil {
 		return "<nil>"
 	}
-	if len(l.rawJSON) > 0 {
-		if value, err := internal.StringifyJSON(l.rawJSON); err == nil {
+	if len(b.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(b.rawJSON); err == nil {
 			return value
 		}
 	}
-	if value, err := internal.StringifyJSON(l); err == nil {
+	if value, err := internal.StringifyJSON(b); err == nil {
 		return value
 	}
-	return fmt.Sprintf("%#v", l)
-}
-
-var (
-	listReportsResponseDataItemFieldBreakdowns  = big.NewInt(1 << 0)
-	listReportsResponseDataItemFieldColumns     = big.NewInt(1 << 1)
-	listReportsResponseDataItemFieldDescription = big.NewInt(1 << 2)
-	listReportsResponseDataItemFieldKey         = big.NewInt(1 << 3)
-	listReportsResponseDataItemFieldPath        = big.NewInt(1 << 4)
-	listReportsResponseDataItemFieldWindowField = big.NewInt(1 << 5)
-	listReportsResponseDataItemFieldWindowKind  = big.NewInt(1 << 6)
-)
-
-// listReportsResponseDataItemNullableFields maps the wire names of ListReportsResponseDataItem's nullable fields (required or optional) to their field bits.
-var listReportsResponseDataItemNullableFields = map[string]*big.Int{
-	"window_field": listReportsResponseDataItemFieldWindowField,
-}
-
-type ListReportsResponseDataItem struct {
-	// The values `breakdown_by` accepts.
-	Breakdowns []string `json:"breakdowns" url:"breakdowns"`
-	// Every property and metric the report can return.
-	Columns []*ListReportsResponseDataItemColumnsItem `json:"columns" url:"columns"`
-	// What the report measures.
-	Description string `json:"description" url:"description"`
-	// The report's key, which is also the last segment of its path.
-	Key string `json:"key" url:"key"`
-	// The path that retrieves the report.
-	Path string `json:"path" url:"path"`
-	// The timestamp a range window filters on, such as `paid_at`.
-	WindowField *string `json:"window_field,omitempty" url:"window_field,omitempty"`
-	// `range` reports measure activity in a period. `as_of` reports measure state at a moment.
-	WindowKind ListReportsResponseDataItemWindowKind `json:"window_kind" url:"window_kind"`
-
-	// Private bitmask of fields set to an explicit value and therefore not to be omitted
-	explicitFields *big.Int `json:"-" url:"-"`
-
-	extraProperties map[string]interface{}
-	rawJSON         json.RawMessage
-}
-
-func (l *ListReportsResponseDataItem) GetBreakdowns() []string {
-	if l == nil {
-		return nil
-	}
-	return l.Breakdowns
-}
-
-func (l *ListReportsResponseDataItem) GetColumns() []*ListReportsResponseDataItemColumnsItem {
-	if l == nil {
-		return nil
-	}
-	return l.Columns
-}
-
-func (l *ListReportsResponseDataItem) GetDescription() string {
-	if l == nil {
-		return ""
-	}
-	return l.Description
-}
-
-func (l *ListReportsResponseDataItem) GetKey() string {
-	if l == nil {
-		return ""
-	}
-	return l.Key
-}
-
-func (l *ListReportsResponseDataItem) GetPath() string {
-	if l == nil {
-		return ""
-	}
-	return l.Path
-}
-
-func (l *ListReportsResponseDataItem) GetWindowField() *string {
-	if l == nil {
-		return nil
-	}
-	return l.WindowField
-}
-
-func (l *ListReportsResponseDataItem) GetWindowKind() ListReportsResponseDataItemWindowKind {
-	if l == nil {
-		return ""
-	}
-	return l.WindowKind
-}
-
-func (l *ListReportsResponseDataItem) GetExtraProperties() map[string]interface{} {
-	if l == nil {
-		return nil
-	}
-	return l.extraProperties
-}
-
-func (l *ListReportsResponseDataItem) require(field *big.Int) {
-	next := new(big.Int)
-	if l.explicitFields != nil {
-		next.Set(l.explicitFields)
-	}
-	next.Or(next, field)
-	l.explicitFields = next
-}
-
-// SetBreakdowns sets the Breakdowns field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (l *ListReportsResponseDataItem) SetBreakdowns(breakdowns []string) {
-	l.Breakdowns = breakdowns
-	l.require(listReportsResponseDataItemFieldBreakdowns)
-}
-
-// SetColumns sets the Columns field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (l *ListReportsResponseDataItem) SetColumns(columns []*ListReportsResponseDataItemColumnsItem) {
-	l.Columns = columns
-	l.require(listReportsResponseDataItemFieldColumns)
-}
-
-// SetDescription sets the Description field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (l *ListReportsResponseDataItem) SetDescription(description string) {
-	l.Description = description
-	l.require(listReportsResponseDataItemFieldDescription)
-}
-
-// SetKey sets the Key field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (l *ListReportsResponseDataItem) SetKey(key string) {
-	l.Key = key
-	l.require(listReportsResponseDataItemFieldKey)
-}
-
-// SetPath sets the Path field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (l *ListReportsResponseDataItem) SetPath(path string) {
-	l.Path = path
-	l.require(listReportsResponseDataItemFieldPath)
-}
-
-// SetWindowField sets the WindowField field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (l *ListReportsResponseDataItem) SetWindowField(windowField *string) {
-	l.WindowField = windowField
-	l.require(listReportsResponseDataItemFieldWindowField)
-}
-
-// SetWindowKind sets the WindowKind field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (l *ListReportsResponseDataItem) SetWindowKind(windowKind ListReportsResponseDataItemWindowKind) {
-	l.WindowKind = windowKind
-	l.require(listReportsResponseDataItemFieldWindowKind)
-}
-
-func (l *ListReportsResponseDataItem) UnmarshalJSON(data []byte) error {
-	type unmarshaler ListReportsResponseDataItem
-	var value unmarshaler
-	if err := json.Unmarshal(data, &value); err != nil {
-		return err
-	}
-	*l = ListReportsResponseDataItem(value)
-	extraProperties, err := internal.ExtractExtraProperties(data, *l)
-	if err != nil {
-		return err
-	}
-	l.extraProperties = extraProperties
-	presentFields, err := internal.ExplicitFieldsFromJSON(data, listReportsResponseDataItemNullableFields)
-	if err != nil {
-		return err
-	}
-	if presentFields != nil {
-		l.require(presentFields)
-	}
-	l.rawJSON = json.RawMessage(data)
-	return nil
-}
-
-func (l *ListReportsResponseDataItem) MarshalJSON() ([]byte, error) {
-	type embed ListReportsResponseDataItem
-	var marshaler = struct {
-		embed
-	}{
-		embed: embed(*l),
-	}
-	explicitMarshaler := internal.HandleExplicitFields(marshaler, l.explicitFields)
-	return json.Marshal(explicitMarshaler)
-}
-
-func (l *ListReportsResponseDataItem) String() string {
-	if l == nil {
-		return "<nil>"
-	}
-	if len(l.rawJSON) > 0 {
-		if value, err := internal.StringifyJSON(l.rawJSON); err == nil {
-			return value
-		}
-	}
-	if value, err := internal.StringifyJSON(l); err == nil {
-		return value
-	}
-	return fmt.Sprintf("%#v", l)
-}
-
-var (
-	listReportsResponseDataItemColumnsItemFieldAggregate   = big.NewInt(1 << 0)
-	listReportsResponseDataItemColumnsItemFieldAvailableOn = big.NewInt(1 << 1)
-	listReportsResponseDataItemColumnsItemFieldBreakdowns  = big.NewInt(1 << 2)
-	listReportsResponseDataItemColumnsItemFieldDefault     = big.NewInt(1 << 3)
-	listReportsResponseDataItemColumnsItemFieldKey         = big.NewInt(1 << 4)
-	listReportsResponseDataItemColumnsItemFieldName        = big.NewInt(1 << 5)
-	listReportsResponseDataItemColumnsItemFieldSet         = big.NewInt(1 << 6)
-	listReportsResponseDataItemColumnsItemFieldType        = big.NewInt(1 << 7)
-	listReportsResponseDataItemColumnsItemFieldUnit        = big.NewInt(1 << 8)
-	listReportsResponseDataItemColumnsItemFieldWeight      = big.NewInt(1 << 9)
-	listReportsResponseDataItemColumnsItemFieldWindows     = big.NewInt(1 << 10)
-)
-
-// listReportsResponseDataItemColumnsItemNullableFields maps the wire names of ListReportsResponseDataItemColumnsItem's nullable fields (required or optional) to their field bits.
-var listReportsResponseDataItemColumnsItemNullableFields = map[string]*big.Int{
-	"breakdowns": listReportsResponseDataItemColumnsItemFieldBreakdowns,
-	"weight":     listReportsResponseDataItemColumnsItemFieldWeight,
-	"windows":    listReportsResponseDataItemColumnsItemFieldWindows,
-}
-
-type ListReportsResponseDataItemColumnsItem struct {
-	// Metrics only. How to combine the metric across rows. `none` cannot be rebuilt from rows.
-	Aggregate *ListReportsResponseDataItemColumnsItemAggregate `json:"aggregate,omitempty" url:"aggregate,omitempty"`
-	// Properties only. The breakdowns this property can ride along with.
-	AvailableOn []string `json:"available_on,omitempty" url:"available_on,omitempty"`
-	// Metrics only. The breakdowns the metric supports, or `null` for every one.
-	Breakdowns []string `json:"breakdowns,omitempty" url:"breakdowns,omitempty"`
-	// Metrics only. Whether the metric is returned when `columns` is omitted.
-	Default *bool `json:"default,omitempty" url:"default,omitempty"`
-	// The column's key, as `columns` accepts it and as rows carry it.
-	Key string `json:"key" url:"key"`
-	// The column's display name.
-	Name string `json:"name" url:"name"`
-	// Properties only. `fixed` breakdowns list every value, zero-filled. `open` ones list values with activity.
-	Set *ListReportsResponseDataItemColumnsItemSet `json:"set,omitempty" url:"set,omitempty"`
-	// Whether the column is an attribute of the row or a number measured over it.
-	Type ListReportsResponseDataItemColumnsItemType `json:"type" url:"type"`
-	// Metrics only. `money` is a Money object, `rate` a decimal fraction, the rest numbers.
-	Unit *ListReportsResponseDataItemColumnsItemUnit `json:"unit,omitempty" url:"unit,omitempty"`
-	// Metrics only. For `average` metrics, the column to weight by.
-	Weight *string `json:"weight,omitempty" url:"weight,omitempty"`
-	// Metrics only. The window tokens the metric supports, or `null` for every one.
-	Windows []string `json:"windows,omitempty" url:"windows,omitempty"`
-
-	// Private bitmask of fields set to an explicit value and therefore not to be omitted
-	explicitFields *big.Int `json:"-" url:"-"`
-
-	extraProperties map[string]interface{}
-	rawJSON         json.RawMessage
-}
-
-func (l *ListReportsResponseDataItemColumnsItem) GetAggregate() *ListReportsResponseDataItemColumnsItemAggregate {
-	if l == nil {
-		return nil
-	}
-	return l.Aggregate
-}
-
-func (l *ListReportsResponseDataItemColumnsItem) GetAvailableOn() []string {
-	if l == nil {
-		return nil
-	}
-	return l.AvailableOn
-}
-
-func (l *ListReportsResponseDataItemColumnsItem) GetBreakdowns() []string {
-	if l == nil {
-		return nil
-	}
-	return l.Breakdowns
-}
-
-func (l *ListReportsResponseDataItemColumnsItem) GetDefault() *bool {
-	if l == nil {
-		return nil
-	}
-	return l.Default
-}
-
-func (l *ListReportsResponseDataItemColumnsItem) GetKey() string {
-	if l == nil {
-		return ""
-	}
-	return l.Key
-}
-
-func (l *ListReportsResponseDataItemColumnsItem) GetName() string {
-	if l == nil {
-		return ""
-	}
-	return l.Name
-}
-
-func (l *ListReportsResponseDataItemColumnsItem) GetSet() *ListReportsResponseDataItemColumnsItemSet {
-	if l == nil {
-		return nil
-	}
-	return l.Set
-}
-
-func (l *ListReportsResponseDataItemColumnsItem) GetType() ListReportsResponseDataItemColumnsItemType {
-	if l == nil {
-		return ""
-	}
-	return l.Type
-}
-
-func (l *ListReportsResponseDataItemColumnsItem) GetUnit() *ListReportsResponseDataItemColumnsItemUnit {
-	if l == nil {
-		return nil
-	}
-	return l.Unit
-}
-
-func (l *ListReportsResponseDataItemColumnsItem) GetWeight() *string {
-	if l == nil {
-		return nil
-	}
-	return l.Weight
-}
-
-func (l *ListReportsResponseDataItemColumnsItem) GetWindows() []string {
-	if l == nil {
-		return nil
-	}
-	return l.Windows
-}
-
-func (l *ListReportsResponseDataItemColumnsItem) GetExtraProperties() map[string]interface{} {
-	if l == nil {
-		return nil
-	}
-	return l.extraProperties
-}
-
-func (l *ListReportsResponseDataItemColumnsItem) require(field *big.Int) {
-	next := new(big.Int)
-	if l.explicitFields != nil {
-		next.Set(l.explicitFields)
-	}
-	next.Or(next, field)
-	l.explicitFields = next
-}
-
-// SetAggregate sets the Aggregate field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (l *ListReportsResponseDataItemColumnsItem) SetAggregate(aggregate *ListReportsResponseDataItemColumnsItemAggregate) {
-	l.Aggregate = aggregate
-	l.require(listReportsResponseDataItemColumnsItemFieldAggregate)
-}
-
-// SetAvailableOn sets the AvailableOn field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (l *ListReportsResponseDataItemColumnsItem) SetAvailableOn(availableOn []string) {
-	l.AvailableOn = availableOn
-	l.require(listReportsResponseDataItemColumnsItemFieldAvailableOn)
-}
-
-// SetBreakdowns sets the Breakdowns field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (l *ListReportsResponseDataItemColumnsItem) SetBreakdowns(breakdowns []string) {
-	l.Breakdowns = breakdowns
-	l.require(listReportsResponseDataItemColumnsItemFieldBreakdowns)
-}
-
-// SetDefault sets the Default field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (l *ListReportsResponseDataItemColumnsItem) SetDefault(default_ *bool) {
-	l.Default = default_
-	l.require(listReportsResponseDataItemColumnsItemFieldDefault)
-}
-
-// SetKey sets the Key field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (l *ListReportsResponseDataItemColumnsItem) SetKey(key string) {
-	l.Key = key
-	l.require(listReportsResponseDataItemColumnsItemFieldKey)
-}
-
-// SetName sets the Name field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (l *ListReportsResponseDataItemColumnsItem) SetName(name string) {
-	l.Name = name
-	l.require(listReportsResponseDataItemColumnsItemFieldName)
-}
-
-// SetSet sets the Set field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (l *ListReportsResponseDataItemColumnsItem) SetSet(set *ListReportsResponseDataItemColumnsItemSet) {
-	l.Set = set
-	l.require(listReportsResponseDataItemColumnsItemFieldSet)
-}
-
-// SetType sets the Type field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (l *ListReportsResponseDataItemColumnsItem) SetType(type_ ListReportsResponseDataItemColumnsItemType) {
-	l.Type = type_
-	l.require(listReportsResponseDataItemColumnsItemFieldType)
-}
-
-// SetUnit sets the Unit field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (l *ListReportsResponseDataItemColumnsItem) SetUnit(unit *ListReportsResponseDataItemColumnsItemUnit) {
-	l.Unit = unit
-	l.require(listReportsResponseDataItemColumnsItemFieldUnit)
-}
-
-// SetWeight sets the Weight field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (l *ListReportsResponseDataItemColumnsItem) SetWeight(weight *string) {
-	l.Weight = weight
-	l.require(listReportsResponseDataItemColumnsItemFieldWeight)
-}
-
-// SetWindows sets the Windows field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (l *ListReportsResponseDataItemColumnsItem) SetWindows(windows []string) {
-	l.Windows = windows
-	l.require(listReportsResponseDataItemColumnsItemFieldWindows)
-}
-
-func (l *ListReportsResponseDataItemColumnsItem) UnmarshalJSON(data []byte) error {
-	type unmarshaler ListReportsResponseDataItemColumnsItem
-	var value unmarshaler
-	if err := json.Unmarshal(data, &value); err != nil {
-		return err
-	}
-	*l = ListReportsResponseDataItemColumnsItem(value)
-	extraProperties, err := internal.ExtractExtraProperties(data, *l)
-	if err != nil {
-		return err
-	}
-	l.extraProperties = extraProperties
-	presentFields, err := internal.ExplicitFieldsFromJSON(data, listReportsResponseDataItemColumnsItemNullableFields)
-	if err != nil {
-		return err
-	}
-	if presentFields != nil {
-		l.require(presentFields)
-	}
-	l.rawJSON = json.RawMessage(data)
-	return nil
-}
-
-func (l *ListReportsResponseDataItemColumnsItem) MarshalJSON() ([]byte, error) {
-	type embed ListReportsResponseDataItemColumnsItem
-	var marshaler = struct {
-		embed
-	}{
-		embed: embed(*l),
-	}
-	explicitMarshaler := internal.HandleExplicitFields(marshaler, l.explicitFields)
-	return json.Marshal(explicitMarshaler)
-}
-
-func (l *ListReportsResponseDataItemColumnsItem) String() string {
-	if l == nil {
-		return "<nil>"
-	}
-	if len(l.rawJSON) > 0 {
-		if value, err := internal.StringifyJSON(l.rawJSON); err == nil {
-			return value
-		}
-	}
-	if value, err := internal.StringifyJSON(l); err == nil {
-		return value
-	}
-	return fmt.Sprintf("%#v", l)
-}
-
-// Metrics only. How to combine the metric across rows. `none` cannot be rebuilt from rows.
-type ListReportsResponseDataItemColumnsItemAggregate string
-
-const (
-	ListReportsResponseDataItemColumnsItemAggregateSum     ListReportsResponseDataItemColumnsItemAggregate = "sum"
-	ListReportsResponseDataItemColumnsItemAggregateAverage ListReportsResponseDataItemColumnsItemAggregate = "average"
-	ListReportsResponseDataItemColumnsItemAggregateNone    ListReportsResponseDataItemColumnsItemAggregate = "none"
-)
-
-func NewListReportsResponseDataItemColumnsItemAggregateFromString(s string) (ListReportsResponseDataItemColumnsItemAggregate, error) {
-	switch s {
-	case "sum":
-		return ListReportsResponseDataItemColumnsItemAggregateSum, nil
-	case "average":
-		return ListReportsResponseDataItemColumnsItemAggregateAverage, nil
-	case "none":
-		return ListReportsResponseDataItemColumnsItemAggregateNone, nil
-	}
-	var t ListReportsResponseDataItemColumnsItemAggregate
-	return "", fmt.Errorf("%s is not a valid %T", s, t)
-}
-
-func (l ListReportsResponseDataItemColumnsItemAggregate) Ptr() *ListReportsResponseDataItemColumnsItemAggregate {
-	return &l
-}
-
-// Properties only. `fixed` breakdowns list every value, zero-filled. `open` ones list values with activity.
-type ListReportsResponseDataItemColumnsItemSet string
-
-const (
-	ListReportsResponseDataItemColumnsItemSetFixed ListReportsResponseDataItemColumnsItemSet = "fixed"
-	ListReportsResponseDataItemColumnsItemSetOpen  ListReportsResponseDataItemColumnsItemSet = "open"
-)
-
-func NewListReportsResponseDataItemColumnsItemSetFromString(s string) (ListReportsResponseDataItemColumnsItemSet, error) {
-	switch s {
-	case "fixed":
-		return ListReportsResponseDataItemColumnsItemSetFixed, nil
-	case "open":
-		return ListReportsResponseDataItemColumnsItemSetOpen, nil
-	}
-	var t ListReportsResponseDataItemColumnsItemSet
-	return "", fmt.Errorf("%s is not a valid %T", s, t)
-}
-
-func (l ListReportsResponseDataItemColumnsItemSet) Ptr() *ListReportsResponseDataItemColumnsItemSet {
-	return &l
-}
-
-// Whether the column is an attribute of the row or a number measured over it.
-type ListReportsResponseDataItemColumnsItemType string
-
-const (
-	ListReportsResponseDataItemColumnsItemTypeProperty ListReportsResponseDataItemColumnsItemType = "property"
-	ListReportsResponseDataItemColumnsItemTypeMetric   ListReportsResponseDataItemColumnsItemType = "metric"
-)
-
-func NewListReportsResponseDataItemColumnsItemTypeFromString(s string) (ListReportsResponseDataItemColumnsItemType, error) {
-	switch s {
-	case "property":
-		return ListReportsResponseDataItemColumnsItemTypeProperty, nil
-	case "metric":
-		return ListReportsResponseDataItemColumnsItemTypeMetric, nil
-	}
-	var t ListReportsResponseDataItemColumnsItemType
-	return "", fmt.Errorf("%s is not a valid %T", s, t)
-}
-
-func (l ListReportsResponseDataItemColumnsItemType) Ptr() *ListReportsResponseDataItemColumnsItemType {
-	return &l
-}
-
-// Metrics only. `money` is a Money object, `rate` a decimal fraction, the rest numbers.
-type ListReportsResponseDataItemColumnsItemUnit string
-
-const (
-	ListReportsResponseDataItemColumnsItemUnitMoney  ListReportsResponseDataItemColumnsItemUnit = "money"
-	ListReportsResponseDataItemColumnsItemUnitCount  ListReportsResponseDataItemColumnsItemUnit = "count"
-	ListReportsResponseDataItemColumnsItemUnitRate   ListReportsResponseDataItemColumnsItemUnit = "rate"
-	ListReportsResponseDataItemColumnsItemUnitMonths ListReportsResponseDataItemColumnsItemUnit = "months"
-	ListReportsResponseDataItemColumnsItemUnitYears  ListReportsResponseDataItemColumnsItemUnit = "years"
-)
-
-func NewListReportsResponseDataItemColumnsItemUnitFromString(s string) (ListReportsResponseDataItemColumnsItemUnit, error) {
-	switch s {
-	case "money":
-		return ListReportsResponseDataItemColumnsItemUnitMoney, nil
-	case "count":
-		return ListReportsResponseDataItemColumnsItemUnitCount, nil
-	case "rate":
-		return ListReportsResponseDataItemColumnsItemUnitRate, nil
-	case "months":
-		return ListReportsResponseDataItemColumnsItemUnitMonths, nil
-	case "years":
-		return ListReportsResponseDataItemColumnsItemUnitYears, nil
-	}
-	var t ListReportsResponseDataItemColumnsItemUnit
-	return "", fmt.Errorf("%s is not a valid %T", s, t)
-}
-
-func (l ListReportsResponseDataItemColumnsItemUnit) Ptr() *ListReportsResponseDataItemColumnsItemUnit {
-	return &l
-}
-
-// `range` reports measure activity in a period. `as_of` reports measure state at a moment.
-type ListReportsResponseDataItemWindowKind string
-
-const (
-	ListReportsResponseDataItemWindowKindRange ListReportsResponseDataItemWindowKind = "range"
-	ListReportsResponseDataItemWindowKindAsOf  ListReportsResponseDataItemWindowKind = "as_of"
-)
-
-func NewListReportsResponseDataItemWindowKindFromString(s string) (ListReportsResponseDataItemWindowKind, error) {
-	switch s {
-	case "range":
-		return ListReportsResponseDataItemWindowKindRange, nil
-	case "as_of":
-		return ListReportsResponseDataItemWindowKindAsOf, nil
-	}
-	var t ListReportsResponseDataItemWindowKind
-	return "", fmt.Errorf("%s is not a valid %T", s, t)
-}
-
-func (l ListReportsResponseDataItemWindowKind) Ptr() *ListReportsResponseDataItemWindowKind {
-	return &l
+	return fmt.Sprintf("%#v", b)
 }
 
 type PartnerRevenueLinesReportsRequestBreakdownBy string

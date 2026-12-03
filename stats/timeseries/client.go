@@ -21,7 +21,7 @@ type Client struct {
 
 func NewClient(options *core.RequestOptions) *Client {
 	if options.APIVersionDate == nil {
-		apiVersionDateDefault := "2026-12-01"
+		apiVersionDateDefault := "2026-12-03"
 		options.APIVersionDate = &apiVersionDateDefault
 	}
 	return &Client{
@@ -38,19 +38,26 @@ func NewClient(options *core.RequestOptions) *Client {
 	}
 }
 
-// Lists the metrics you can chart over time, with the unit each reports and the properties you can filter or break it down by. Aggregates that are not bucketed over time are reports, listed at `GET /stats/reports`.
+// Builds a time series of the metrics you name. Each period has one row for each interval. With `breakdown_by`, each period has one row for each interval and value of the property. To get one value for each metric over the period, use `GET /stats/reports`.
 //
 // Example:
 //
-//	client.Stats.TimeSeries.List(
+//	request := &stats.BuildTimeSeriesRequest{
+//	    Metrics: "metrics",
+//	    Interval: stats.BuildTimeSeriesRequestIntervalHour,
+//	}
+//	client.Stats.TimeSeries.Build(
 //	    context.TODO(),
+//	    request,
 //	)
-func (c *Client) List(
+func (c *Client) Build(
 	ctx context.Context,
+	request *stats.BuildTimeSeriesRequest,
 	opts ...option.RequestOption,
-) (*stats.ListTimeSeriesResponse, error) {
-	response, err := c.WithRawResponse.List(
+) (*stats.BuildTimeSeriesResponse, error) {
+	response, err := c.WithRawResponse.Build(
 		ctx,
+		request,
 		opts...,
 	)
 	if err != nil {

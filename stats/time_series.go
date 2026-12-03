@@ -12,6 +12,159 @@ import (
 )
 
 var (
+	buildTimeSeriesRequestFieldMetrics     = big.NewInt(1 << 0)
+	buildTimeSeriesRequestFieldMode        = big.NewInt(1 << 1)
+	buildTimeSeriesRequestFieldAccountID   = big.NewInt(1 << 2)
+	buildTimeSeriesRequestFieldAccountIDs  = big.NewInt(1 << 3)
+	buildTimeSeriesRequestFieldUserID      = big.NewInt(1 << 4)
+	buildTimeSeriesRequestFieldPeriod      = big.NewInt(1 << 5)
+	buildTimeSeriesRequestFieldFrom        = big.NewInt(1 << 6)
+	buildTimeSeriesRequestFieldTo          = big.NewInt(1 << 7)
+	buildTimeSeriesRequestFieldCompareTo   = big.NewInt(1 << 8)
+	buildTimeSeriesRequestFieldBreakdownBy = big.NewInt(1 << 9)
+	buildTimeSeriesRequestFieldWindow      = big.NewInt(1 << 10)
+	buildTimeSeriesRequestFieldInterval    = big.NewInt(1 << 11)
+)
+
+type BuildTimeSeriesRequest struct {
+	// Comma-separated keys of 1 to 10 metrics. List the metrics with `GET /stats`.
+	//
+	// | Metric | Description |
+	// | --- | --- |
+	// | `gmv_usd` | Gross merchandise value in US dollars, from the ledger. It counts payments into the balance of a business and passthrough GMV, less reversals. With mode=global or mode=public, across Whop. Without a mode, of the account named. |
+	// | `network_volume_usd` | Network volume in US dollars. With mode=global, across Whop. With mode=platforms and account_id, of the connected accounts of that platform. With mode=partners and account_id, of the businesses that the team of that partner organization referred. It counts each referred business from the UTC day the organization first referred it, also after the referral expires. Without a mode, of the account named. |
+	Metrics string `json:"-" url:"metrics"`
+	// Whose figures to read. Each metric must have the mode. Defaults to `owner`, the account or user named.
+	Mode *BuildTimeSeriesRequestMode `json:"-" url:"mode,omitempty"`
+	// Account to read, prefixed `biz_`. Defaults to the account of your credential.
+	AccountID *string `json:"-" url:"account_id,omitempty"`
+	// Comma-separated accounts to read together, 1 to 50, each prefixed `biz_`. Use it in place of `account_id`.
+	AccountIDs *string `json:"-" url:"account_ids,omitempty"`
+	// User to read, prefixed `user_`, for a metric that measures a user. Use it in place of `account_id`.
+	UserID *string `json:"-" url:"user_id,omitempty"`
+	// Period to read, up to now. Use a number of days such as `30d`, or `mtd`, `qtd` or `ytd`. Defaults to `30d`.
+	Period *string `json:"-" url:"period,omitempty"`
+	// Start of the period, as an ISO 8601 date or timestamp. Use it with `to` in place of `period`.
+	From *string `json:"-" url:"from,omitempty"`
+	// End of the period, as an ISO 8601 date or timestamp. The period stops before this time.
+	To *string `json:"-" url:"to,omitempty"`
+	// Adds a second period. `previous_period` is the period of the same length before. `previous_year` is the same period one year before.
+	CompareTo *BuildTimeSeriesRequestCompareTo `json:"-" url:"compare_to,omitempty"`
+	// Property that splits the answer into one row for each value, such as `source`. Each metric must have the property. A property also filters the answer: pass its key with a comma-separated list of values.
+	//
+	// | Property | Description |
+	// | --- | --- |
+	// | `account_country` | Country of the account. |
+	// | `business_type` | Business type of the account, such as `education`. |
+	// | `customer_country` | Country of the customer who paid. |
+	// | `industry_type` | Industry type of the account. Each industry type is in one business type. |
+	// | `member` | Member of the team of a partner organization, prefixed `mber_`. |
+	// | `product_category` | Category of the product that was sold. |
+	// | `source` | Kind of money movement, such as `payments`, `withdrawals` or `card_spend`. |
+	BreakdownBy *string `json:"-" url:"breakdown_by,omitempty"`
+	// Trailing span that each value includes, such as `30d`. Each metric must have the window.
+	Window *string `json:"-" url:"window,omitempty"`
+	// Length of each row of the series. Each metric must have the interval.
+	Interval BuildTimeSeriesRequestInterval `json:"-" url:"interval"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+}
+
+func (b *BuildTimeSeriesRequest) require(field *big.Int) {
+	next := new(big.Int)
+	if b.explicitFields != nil {
+		next.Set(b.explicitFields)
+	}
+	next.Or(next, field)
+	b.explicitFields = next
+}
+
+// SetMetrics sets the Metrics field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (b *BuildTimeSeriesRequest) SetMetrics(metrics string) {
+	b.Metrics = metrics
+	b.require(buildTimeSeriesRequestFieldMetrics)
+}
+
+// SetMode sets the Mode field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (b *BuildTimeSeriesRequest) SetMode(mode *BuildTimeSeriesRequestMode) {
+	b.Mode = mode
+	b.require(buildTimeSeriesRequestFieldMode)
+}
+
+// SetAccountID sets the AccountID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (b *BuildTimeSeriesRequest) SetAccountID(accountID *string) {
+	b.AccountID = accountID
+	b.require(buildTimeSeriesRequestFieldAccountID)
+}
+
+// SetAccountIDs sets the AccountIDs field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (b *BuildTimeSeriesRequest) SetAccountIDs(accountIDs *string) {
+	b.AccountIDs = accountIDs
+	b.require(buildTimeSeriesRequestFieldAccountIDs)
+}
+
+// SetUserID sets the UserID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (b *BuildTimeSeriesRequest) SetUserID(userID *string) {
+	b.UserID = userID
+	b.require(buildTimeSeriesRequestFieldUserID)
+}
+
+// SetPeriod sets the Period field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (b *BuildTimeSeriesRequest) SetPeriod(period *string) {
+	b.Period = period
+	b.require(buildTimeSeriesRequestFieldPeriod)
+}
+
+// SetFrom sets the From field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (b *BuildTimeSeriesRequest) SetFrom(from *string) {
+	b.From = from
+	b.require(buildTimeSeriesRequestFieldFrom)
+}
+
+// SetTo sets the To field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (b *BuildTimeSeriesRequest) SetTo(to *string) {
+	b.To = to
+	b.require(buildTimeSeriesRequestFieldTo)
+}
+
+// SetCompareTo sets the CompareTo field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (b *BuildTimeSeriesRequest) SetCompareTo(compareTo *BuildTimeSeriesRequestCompareTo) {
+	b.CompareTo = compareTo
+	b.require(buildTimeSeriesRequestFieldCompareTo)
+}
+
+// SetBreakdownBy sets the BreakdownBy field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (b *BuildTimeSeriesRequest) SetBreakdownBy(breakdownBy *string) {
+	b.BreakdownBy = breakdownBy
+	b.require(buildTimeSeriesRequestFieldBreakdownBy)
+}
+
+// SetWindow sets the Window field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (b *BuildTimeSeriesRequest) SetWindow(window *string) {
+	b.Window = window
+	b.require(buildTimeSeriesRequestFieldWindow)
+}
+
+// SetInterval sets the Interval field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (b *BuildTimeSeriesRequest) SetInterval(interval BuildTimeSeriesRequestInterval) {
+	b.Interval = interval
+	b.require(buildTimeSeriesRequestFieldInterval)
+}
+
+var (
 	retrieveTimeSeriesRequestFieldMetric              = big.NewInt(1 << 0)
 	retrieveTimeSeriesRequestFieldAccountID           = big.NewInt(1 << 1)
 	retrieveTimeSeriesRequestFieldUserID              = big.NewInt(1 << 2)
@@ -99,7 +252,7 @@ var (
 )
 
 type RetrieveTimeSeriesRequest struct {
-	// The metric to retrieve, for example net_revenue. Use GET /stats/time_series to see every metric key. The metric sets the unit and the properties you can filter or break down by.
+	// The metric to retrieve, for example `net_revenue`. The Stats overview lists every metric key. The metric sets the unit and the properties you can filter or break down by.
 	Metric string `json:"-" url:"-"`
 	// Account this query concerns, prefixed `biz_`, or `platform` for all of Whop.
 	AccountID *string `json:"-" url:"account_id,omitempty"`
@@ -869,13 +1022,96 @@ func (r *RetrieveTimeSeriesRequest) SetRunnerIDs(runnerIDs []*string) {
 	r.require(retrieveTimeSeriesRequestFieldRunnerIDs)
 }
 
-var (
-	listTimeSeriesResponseFieldData = big.NewInt(1 << 0)
+type BuildTimeSeriesRequestCompareTo string
+
+const (
+	BuildTimeSeriesRequestCompareToPreviousPeriod BuildTimeSeriesRequestCompareTo = "previous_period"
+	BuildTimeSeriesRequestCompareToPreviousYear   BuildTimeSeriesRequestCompareTo = "previous_year"
 )
 
-type ListTimeSeriesResponse struct {
-	// The available metrics.
-	Data []*ListTimeSeriesResponseDataItem `json:"data" url:"data"`
+func NewBuildTimeSeriesRequestCompareToFromString(s string) (BuildTimeSeriesRequestCompareTo, error) {
+	switch s {
+	case "previous_period":
+		return BuildTimeSeriesRequestCompareToPreviousPeriod, nil
+	case "previous_year":
+		return BuildTimeSeriesRequestCompareToPreviousYear, nil
+	}
+	var t BuildTimeSeriesRequestCompareTo
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (b BuildTimeSeriesRequestCompareTo) Ptr() *BuildTimeSeriesRequestCompareTo {
+	return &b
+}
+
+type BuildTimeSeriesRequestInterval string
+
+const (
+	BuildTimeSeriesRequestIntervalHour  BuildTimeSeriesRequestInterval = "hour"
+	BuildTimeSeriesRequestIntervalDay   BuildTimeSeriesRequestInterval = "day"
+	BuildTimeSeriesRequestIntervalWeek  BuildTimeSeriesRequestInterval = "week"
+	BuildTimeSeriesRequestIntervalMonth BuildTimeSeriesRequestInterval = "month"
+	BuildTimeSeriesRequestIntervalYear  BuildTimeSeriesRequestInterval = "year"
+)
+
+func NewBuildTimeSeriesRequestIntervalFromString(s string) (BuildTimeSeriesRequestInterval, error) {
+	switch s {
+	case "hour":
+		return BuildTimeSeriesRequestIntervalHour, nil
+	case "day":
+		return BuildTimeSeriesRequestIntervalDay, nil
+	case "week":
+		return BuildTimeSeriesRequestIntervalWeek, nil
+	case "month":
+		return BuildTimeSeriesRequestIntervalMonth, nil
+	case "year":
+		return BuildTimeSeriesRequestIntervalYear, nil
+	}
+	var t BuildTimeSeriesRequestInterval
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (b BuildTimeSeriesRequestInterval) Ptr() *BuildTimeSeriesRequestInterval {
+	return &b
+}
+
+type BuildTimeSeriesRequestMode string
+
+const (
+	BuildTimeSeriesRequestModeGlobal    BuildTimeSeriesRequestMode = "global"
+	BuildTimeSeriesRequestModeOwner     BuildTimeSeriesRequestMode = "owner"
+	BuildTimeSeriesRequestModePartners  BuildTimeSeriesRequestMode = "partners"
+	BuildTimeSeriesRequestModePlatforms BuildTimeSeriesRequestMode = "platforms"
+	BuildTimeSeriesRequestModePublic    BuildTimeSeriesRequestMode = "public"
+)
+
+func NewBuildTimeSeriesRequestModeFromString(s string) (BuildTimeSeriesRequestMode, error) {
+	switch s {
+	case "global":
+		return BuildTimeSeriesRequestModeGlobal, nil
+	case "owner":
+		return BuildTimeSeriesRequestModeOwner, nil
+	case "partners":
+		return BuildTimeSeriesRequestModePartners, nil
+	case "platforms":
+		return BuildTimeSeriesRequestModePlatforms, nil
+	case "public":
+		return BuildTimeSeriesRequestModePublic, nil
+	}
+	var t BuildTimeSeriesRequestMode
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (b BuildTimeSeriesRequestMode) Ptr() *BuildTimeSeriesRequestMode {
+	return &b
+}
+
+var (
+	buildTimeSeriesResponseFieldData = big.NewInt(1 << 0)
+)
+
+type BuildTimeSeriesResponse struct {
+	Data *v2.StatsTimeSeries `json:"data" url:"data"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -884,308 +1120,76 @@ type ListTimeSeriesResponse struct {
 	rawJSON         json.RawMessage
 }
 
-func (l *ListTimeSeriesResponse) GetData() []*ListTimeSeriesResponseDataItem {
-	if l == nil {
+func (b *BuildTimeSeriesResponse) GetData() *v2.StatsTimeSeries {
+	if b == nil {
 		return nil
 	}
-	return l.Data
+	return b.Data
 }
 
-func (l *ListTimeSeriesResponse) GetExtraProperties() map[string]interface{} {
-	if l == nil {
+func (b *BuildTimeSeriesResponse) GetExtraProperties() map[string]interface{} {
+	if b == nil {
 		return nil
 	}
-	return l.extraProperties
+	return b.extraProperties
 }
 
-func (l *ListTimeSeriesResponse) require(field *big.Int) {
+func (b *BuildTimeSeriesResponse) require(field *big.Int) {
 	next := new(big.Int)
-	if l.explicitFields != nil {
-		next.Set(l.explicitFields)
+	if b.explicitFields != nil {
+		next.Set(b.explicitFields)
 	}
 	next.Or(next, field)
-	l.explicitFields = next
+	b.explicitFields = next
 }
 
 // SetData sets the Data field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (l *ListTimeSeriesResponse) SetData(data []*ListTimeSeriesResponseDataItem) {
-	l.Data = data
-	l.require(listTimeSeriesResponseFieldData)
+func (b *BuildTimeSeriesResponse) SetData(data *v2.StatsTimeSeries) {
+	b.Data = data
+	b.require(buildTimeSeriesResponseFieldData)
 }
 
-func (l *ListTimeSeriesResponse) UnmarshalJSON(data []byte) error {
-	type unmarshaler ListTimeSeriesResponse
+func (b *BuildTimeSeriesResponse) UnmarshalJSON(data []byte) error {
+	type unmarshaler BuildTimeSeriesResponse
 	var value unmarshaler
 	if err := json.Unmarshal(data, &value); err != nil {
 		return err
 	}
-	*l = ListTimeSeriesResponse(value)
-	extraProperties, err := internal.ExtractExtraProperties(data, *l)
+	*b = BuildTimeSeriesResponse(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *b)
 	if err != nil {
 		return err
 	}
-	l.extraProperties = extraProperties
-	l.rawJSON = json.RawMessage(data)
+	b.extraProperties = extraProperties
+	b.rawJSON = json.RawMessage(data)
 	return nil
 }
 
-func (l *ListTimeSeriesResponse) MarshalJSON() ([]byte, error) {
-	type embed ListTimeSeriesResponse
+func (b *BuildTimeSeriesResponse) MarshalJSON() ([]byte, error) {
+	type embed BuildTimeSeriesResponse
 	var marshaler = struct {
 		embed
 	}{
-		embed: embed(*l),
+		embed: embed(*b),
 	}
-	explicitMarshaler := internal.HandleExplicitFields(marshaler, l.explicitFields)
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, b.explicitFields)
 	return json.Marshal(explicitMarshaler)
 }
 
-func (l *ListTimeSeriesResponse) String() string {
-	if l == nil {
+func (b *BuildTimeSeriesResponse) String() string {
+	if b == nil {
 		return "<nil>"
 	}
-	if len(l.rawJSON) > 0 {
-		if value, err := internal.StringifyJSON(l.rawJSON); err == nil {
+	if len(b.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(b.rawJSON); err == nil {
 			return value
 		}
 	}
-	if value, err := internal.StringifyJSON(l); err == nil {
+	if value, err := internal.StringifyJSON(b); err == nil {
 		return value
 	}
-	return fmt.Sprintf("%#v", l)
-}
-
-var (
-	listTimeSeriesResponseDataItemFieldBreakdowns  = big.NewInt(1 << 0)
-	listTimeSeriesResponseDataItemFieldDescription = big.NewInt(1 << 1)
-	listTimeSeriesResponseDataItemFieldKey         = big.NewInt(1 << 2)
-	listTimeSeriesResponseDataItemFieldModes       = big.NewInt(1 << 3)
-	listTimeSeriesResponseDataItemFieldName        = big.NewInt(1 << 4)
-	listTimeSeriesResponseDataItemFieldProperties  = big.NewInt(1 << 5)
-	listTimeSeriesResponseDataItemFieldUnit        = big.NewInt(1 << 6)
-	listTimeSeriesResponseDataItemFieldWindows     = big.NewInt(1 << 7)
-)
-
-type ListTimeSeriesResponseDataItem struct {
-	// Supported breakdown_by values when they differ from the filter properties.
-	Breakdowns []string `json:"breakdowns,omitempty" url:"breakdowns,omitempty"`
-	// A short description of what the metric measures.
-	Description string `json:"description" url:"description"`
-	// The metric's key. Pass it to GET /stats/time_series/{metric} to query its values.
-	Key string `json:"key" url:"key"`
-	// The values of the mode parameter that the metric takes. owner reads the account or user named. global reads all of Whop.
-	Modes []string `json:"modes,omitempty" url:"modes,omitempty"`
-	// Human-readable display name for the metric.
-	Name string `json:"name" url:"name"`
-	// The properties you can use with this metric — pass one as a filter (property=value) to narrow the series, or as breakdown_by=property to split it.
-	Properties []string `json:"properties" url:"properties"`
-	// How to read the metric's values: count is an integer, currency is a decimal amount, and percent is a number where 1.6 means 1.6%.
-	Unit ListTimeSeriesResponseDataItemUnit `json:"unit" url:"unit"`
-	// Snapshot metrics only: the trailing windows you can pass as snapshot_window, for example 30d. Absent on live metrics, which use from/to instead.
-	Windows []string `json:"windows,omitempty" url:"windows,omitempty"`
-
-	// Private bitmask of fields set to an explicit value and therefore not to be omitted
-	explicitFields *big.Int `json:"-" url:"-"`
-
-	extraProperties map[string]interface{}
-	rawJSON         json.RawMessage
-}
-
-func (l *ListTimeSeriesResponseDataItem) GetBreakdowns() []string {
-	if l == nil {
-		return nil
-	}
-	return l.Breakdowns
-}
-
-func (l *ListTimeSeriesResponseDataItem) GetDescription() string {
-	if l == nil {
-		return ""
-	}
-	return l.Description
-}
-
-func (l *ListTimeSeriesResponseDataItem) GetKey() string {
-	if l == nil {
-		return ""
-	}
-	return l.Key
-}
-
-func (l *ListTimeSeriesResponseDataItem) GetModes() []string {
-	if l == nil {
-		return nil
-	}
-	return l.Modes
-}
-
-func (l *ListTimeSeriesResponseDataItem) GetName() string {
-	if l == nil {
-		return ""
-	}
-	return l.Name
-}
-
-func (l *ListTimeSeriesResponseDataItem) GetProperties() []string {
-	if l == nil {
-		return nil
-	}
-	return l.Properties
-}
-
-func (l *ListTimeSeriesResponseDataItem) GetUnit() ListTimeSeriesResponseDataItemUnit {
-	if l == nil {
-		return ""
-	}
-	return l.Unit
-}
-
-func (l *ListTimeSeriesResponseDataItem) GetWindows() []string {
-	if l == nil {
-		return nil
-	}
-	return l.Windows
-}
-
-func (l *ListTimeSeriesResponseDataItem) GetExtraProperties() map[string]interface{} {
-	if l == nil {
-		return nil
-	}
-	return l.extraProperties
-}
-
-func (l *ListTimeSeriesResponseDataItem) require(field *big.Int) {
-	next := new(big.Int)
-	if l.explicitFields != nil {
-		next.Set(l.explicitFields)
-	}
-	next.Or(next, field)
-	l.explicitFields = next
-}
-
-// SetBreakdowns sets the Breakdowns field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (l *ListTimeSeriesResponseDataItem) SetBreakdowns(breakdowns []string) {
-	l.Breakdowns = breakdowns
-	l.require(listTimeSeriesResponseDataItemFieldBreakdowns)
-}
-
-// SetDescription sets the Description field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (l *ListTimeSeriesResponseDataItem) SetDescription(description string) {
-	l.Description = description
-	l.require(listTimeSeriesResponseDataItemFieldDescription)
-}
-
-// SetKey sets the Key field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (l *ListTimeSeriesResponseDataItem) SetKey(key string) {
-	l.Key = key
-	l.require(listTimeSeriesResponseDataItemFieldKey)
-}
-
-// SetModes sets the Modes field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (l *ListTimeSeriesResponseDataItem) SetModes(modes []string) {
-	l.Modes = modes
-	l.require(listTimeSeriesResponseDataItemFieldModes)
-}
-
-// SetName sets the Name field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (l *ListTimeSeriesResponseDataItem) SetName(name string) {
-	l.Name = name
-	l.require(listTimeSeriesResponseDataItemFieldName)
-}
-
-// SetProperties sets the Properties field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (l *ListTimeSeriesResponseDataItem) SetProperties(properties []string) {
-	l.Properties = properties
-	l.require(listTimeSeriesResponseDataItemFieldProperties)
-}
-
-// SetUnit sets the Unit field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (l *ListTimeSeriesResponseDataItem) SetUnit(unit ListTimeSeriesResponseDataItemUnit) {
-	l.Unit = unit
-	l.require(listTimeSeriesResponseDataItemFieldUnit)
-}
-
-// SetWindows sets the Windows field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (l *ListTimeSeriesResponseDataItem) SetWindows(windows []string) {
-	l.Windows = windows
-	l.require(listTimeSeriesResponseDataItemFieldWindows)
-}
-
-func (l *ListTimeSeriesResponseDataItem) UnmarshalJSON(data []byte) error {
-	type unmarshaler ListTimeSeriesResponseDataItem
-	var value unmarshaler
-	if err := json.Unmarshal(data, &value); err != nil {
-		return err
-	}
-	*l = ListTimeSeriesResponseDataItem(value)
-	extraProperties, err := internal.ExtractExtraProperties(data, *l)
-	if err != nil {
-		return err
-	}
-	l.extraProperties = extraProperties
-	l.rawJSON = json.RawMessage(data)
-	return nil
-}
-
-func (l *ListTimeSeriesResponseDataItem) MarshalJSON() ([]byte, error) {
-	type embed ListTimeSeriesResponseDataItem
-	var marshaler = struct {
-		embed
-	}{
-		embed: embed(*l),
-	}
-	explicitMarshaler := internal.HandleExplicitFields(marshaler, l.explicitFields)
-	return json.Marshal(explicitMarshaler)
-}
-
-func (l *ListTimeSeriesResponseDataItem) String() string {
-	if l == nil {
-		return "<nil>"
-	}
-	if len(l.rawJSON) > 0 {
-		if value, err := internal.StringifyJSON(l.rawJSON); err == nil {
-			return value
-		}
-	}
-	if value, err := internal.StringifyJSON(l); err == nil {
-		return value
-	}
-	return fmt.Sprintf("%#v", l)
-}
-
-// How to read the metric's values: count is an integer, currency is a decimal amount, and percent is a number where 1.6 means 1.6%.
-type ListTimeSeriesResponseDataItemUnit string
-
-const (
-	ListTimeSeriesResponseDataItemUnitCount    ListTimeSeriesResponseDataItemUnit = "count"
-	ListTimeSeriesResponseDataItemUnitCurrency ListTimeSeriesResponseDataItemUnit = "currency"
-	ListTimeSeriesResponseDataItemUnitPercent  ListTimeSeriesResponseDataItemUnit = "percent"
-)
-
-func NewListTimeSeriesResponseDataItemUnitFromString(s string) (ListTimeSeriesResponseDataItemUnit, error) {
-	switch s {
-	case "count":
-		return ListTimeSeriesResponseDataItemUnitCount, nil
-	case "currency":
-		return ListTimeSeriesResponseDataItemUnitCurrency, nil
-	case "percent":
-		return ListTimeSeriesResponseDataItemUnitPercent, nil
-	}
-	var t ListTimeSeriesResponseDataItemUnit
-	return "", fmt.Errorf("%s is not a valid %T", s, t)
-}
-
-func (l ListTimeSeriesResponseDataItemUnit) Ptr() *ListTimeSeriesResponseDataItemUnit {
-	return &l
+	return fmt.Sprintf("%#v", b)
 }
 
 type RetrieveTimeSeriesRequestActivity string

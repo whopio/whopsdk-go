@@ -5152,6 +5152,14 @@ func TestSettersPostChatMessageCreatedPayloadDataChannel(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetExternalID", func(t *testing.T) {
+		obj := &PostChatMessageCreatedPayloadDataChannel{}
+		var fernTestValueExternalID *string
+		obj.SetExternalID(fernTestValueExternalID)
+		assert.Equal(t, fernTestValueExternalID, obj.ExternalID)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 	t.Run("SetID", func(t *testing.T) {
 		obj := &PostChatMessageCreatedPayloadDataChannel{}
 		var fernTestValueID string
@@ -5202,6 +5210,39 @@ func TestGettersPostChatMessageCreatedPayloadDataChannel(t *testing.T) {
 			}
 		}()
 		_ = obj.GetExperienceID() // Should return zero value
+	})
+
+	t.Run("GetExternalID", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &PostChatMessageCreatedPayloadDataChannel{}
+		var expected *string
+		obj.ExternalID = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetExternalID(), "getter should return the property value")
+	})
+
+	t.Run("GetExternalID_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &PostChatMessageCreatedPayloadDataChannel{}
+		obj.ExternalID = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetExternalID(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetExternalID_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *PostChatMessageCreatedPayloadDataChannel
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetExternalID() // Should return zero value
 	})
 
 	t.Run("GetID", func(t *testing.T) {
@@ -5261,6 +5302,37 @@ func TestSettersMarkExplicitPostChatMessageCreatedPayloadDataChannel(t *testing.
 
 		// Act
 		obj.SetExperienceID(fernTestValueExperienceID)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetExternalID_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &PostChatMessageCreatedPayloadDataChannel{}
+		var fernTestValueExternalID *string
+
+		// Act
+		obj.SetExternalID(fernTestValueExternalID)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -7668,6 +7740,7 @@ func TestOptionalNullableRoundTripPostChatMessageCreatedPayloadDataAudience(t *t
 func TestOptionalNullableRoundTripPostChatMessageCreatedPayloadDataChannel(t *testing.T) {
 	optionalNullableKeys := []string{
 		"experience_id",
+		"external_id",
 	}
 	marshalToMap := func(t *testing.T, obj *PostChatMessageCreatedPayloadDataChannel) map[string]json.RawMessage {
 		data, err := json.Marshal(obj)
@@ -7680,7 +7753,7 @@ func TestOptionalNullableRoundTripPostChatMessageCreatedPayloadDataChannel(t *te
 	t.Run("NullPreserved", func(t *testing.T) {
 		t.Parallel()
 		var obj PostChatMessageCreatedPayloadDataChannel
-		require.NoError(t, json.Unmarshal([]byte(`{"experience_id":null}`), &obj))
+		require.NoError(t, json.Unmarshal([]byte(`{"experience_id":null,"external_id":null}`), &obj))
 		result := marshalToMap(t, &obj)
 		for _, key := range optionalNullableKeys {
 			value, ok := result[key]

@@ -21,7 +21,7 @@ type Client struct {
 
 func NewClient(options *core.RequestOptions) *Client {
 	if options.APIVersionDate == nil {
-		apiVersionDateDefault := "2026-12-01"
+		apiVersionDateDefault := "2026-12-03"
 		options.APIVersionDate = &apiVersionDateDefault
 	}
 	return &Client{
@@ -38,19 +38,25 @@ func NewClient(options *core.RequestOptions) *Client {
 	}
 }
 
-// Lists every report: the aggregates that are not bucketed over time, with the breakdowns and columns each one accepts. Use it to discover what a report can return before you retrieve it. For a bucketed series, use `GET /stats/time_series`.
+// Builds a report of the metrics you name, with one value for each metric over the period. With `breakdown_by`, each period has one row for each value of the property, ranked by `order`. To get a value for each interval, use `GET /stats/time_series`.
 //
 // Example:
 //
-//	client.Stats.Reports.List(
+//	request := &stats.BuildReportsRequest{
+//	    Metrics: "metrics",
+//	}
+//	client.Stats.Reports.Build(
 //	    context.TODO(),
+//	    request,
 //	)
-func (c *Client) List(
+func (c *Client) Build(
 	ctx context.Context,
+	request *stats.BuildReportsRequest,
 	opts ...option.RequestOption,
-) (*stats.ListReportsResponse, error) {
-	response, err := c.WithRawResponse.List(
+) (*stats.BuildReportsResponse, error) {
+	response, err := c.WithRawResponse.Build(
 		ctx,
+		request,
 		opts...,
 	)
 	if err != nil {

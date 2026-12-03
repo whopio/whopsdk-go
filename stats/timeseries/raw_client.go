@@ -32,10 +32,11 @@ func NewRawClient(options *core.RequestOptions) *RawClient {
 	}
 }
 
-func (r *RawClient) List(
+func (r *RawClient) Build(
 	ctx context.Context,
+	request *stats.BuildTimeSeriesRequest,
 	opts ...option.RequestOption,
-) (*core.Response[*stats.ListTimeSeriesResponse], error) {
+) (*core.Response[*stats.BuildTimeSeriesResponse], error) {
 	options := core.NewRequestOptions(opts...)
 	baseURL := internal.ResolveBaseURL(
 		options.BaseURL,
@@ -51,11 +52,18 @@ func (r *RawClient) List(
 		"https://api.whop.com/api/v1",
 	)
 	endpointURL := baseURL + "/stats/time_series"
+	queryParams, err := internal.QueryValues(request)
+	if err != nil {
+		return nil, err
+	}
+	if len(queryParams) > 0 {
+		endpointURL += "?" + queryParams.Encode()
+	}
 	headers := internal.MergeHeaders(
 		r.options.ToHeader(),
 		options.ToHeader(),
 	)
-	var response *stats.ListTimeSeriesResponse
+	var response *stats.BuildTimeSeriesResponse
 	raw, err := r.caller.Call(
 		ctx,
 		&internal.CallParams{
@@ -74,7 +82,7 @@ func (r *RawClient) List(
 	if err != nil {
 		return nil, err
 	}
-	return &core.Response[*stats.ListTimeSeriesResponse]{
+	return &core.Response[*stats.BuildTimeSeriesResponse]{
 		StatusCode: raw.StatusCode,
 		Header:     raw.Header,
 		Body:       response,
