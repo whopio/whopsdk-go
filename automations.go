@@ -859,6 +859,7 @@ const (
 	AutomationTriggerEventResolutionCenterCaseCreated        AutomationTriggerEvent = "resolution_center_case.created"
 	AutomationTriggerEventResolutionCenterCaseDecided        AutomationTriggerEvent = "resolution_center_case.decided"
 	AutomationTriggerEventCourseLessonInteractionCompleted   AutomationTriggerEvent = "course_lesson_interaction.completed"
+	AutomationTriggerEventEventsCreated                      AutomationTriggerEvent = "events.created"
 )
 
 func NewAutomationTriggerEventFromString(s string) (AutomationTriggerEvent, error) {
@@ -891,6 +892,8 @@ func NewAutomationTriggerEventFromString(s string) (AutomationTriggerEvent, erro
 		return AutomationTriggerEventResolutionCenterCaseDecided, nil
 	case "course_lesson_interaction.completed":
 		return AutomationTriggerEventCourseLessonInteractionCompleted, nil
+	case "events.created":
+		return AutomationTriggerEventEventsCreated, nil
 	}
 	var t AutomationTriggerEvent
 	return "", fmt.Errorf("%s is not a valid %T", s, t)
@@ -918,6 +921,7 @@ const (
 	CreateAutomationsRequestTriggerEventResolutionCenterCaseCreated        CreateAutomationsRequestTriggerEvent = "resolution_center_case.created"
 	CreateAutomationsRequestTriggerEventResolutionCenterCaseDecided        CreateAutomationsRequestTriggerEvent = "resolution_center_case.decided"
 	CreateAutomationsRequestTriggerEventCourseLessonInteractionCompleted   CreateAutomationsRequestTriggerEvent = "course_lesson_interaction.completed"
+	CreateAutomationsRequestTriggerEventEventsCreated                      CreateAutomationsRequestTriggerEvent = "events.created"
 )
 
 func NewCreateAutomationsRequestTriggerEventFromString(s string) (CreateAutomationsRequestTriggerEvent, error) {
@@ -950,6 +954,8 @@ func NewCreateAutomationsRequestTriggerEventFromString(s string) (CreateAutomati
 		return CreateAutomationsRequestTriggerEventResolutionCenterCaseDecided, nil
 	case "course_lesson_interaction.completed":
 		return CreateAutomationsRequestTriggerEventCourseLessonInteractionCompleted, nil
+	case "events.created":
+		return CreateAutomationsRequestTriggerEventEventsCreated, nil
 	}
 	var t CreateAutomationsRequestTriggerEvent
 	return "", fmt.Errorf("%s is not a valid %T", s, t)
@@ -1042,6 +1048,7 @@ const (
 	ListAutomationsRequestTriggerEventResolutionCenterCaseCreated        ListAutomationsRequestTriggerEvent = "resolution_center_case.created"
 	ListAutomationsRequestTriggerEventResolutionCenterCaseDecided        ListAutomationsRequestTriggerEvent = "resolution_center_case.decided"
 	ListAutomationsRequestTriggerEventCourseLessonInteractionCompleted   ListAutomationsRequestTriggerEvent = "course_lesson_interaction.completed"
+	ListAutomationsRequestTriggerEventEventsCreated                      ListAutomationsRequestTriggerEvent = "events.created"
 )
 
 func NewListAutomationsRequestTriggerEventFromString(s string) (ListAutomationsRequestTriggerEvent, error) {
@@ -1074,6 +1081,8 @@ func NewListAutomationsRequestTriggerEventFromString(s string) (ListAutomationsR
 		return ListAutomationsRequestTriggerEventResolutionCenterCaseDecided, nil
 	case "course_lesson_interaction.completed":
 		return ListAutomationsRequestTriggerEventCourseLessonInteractionCompleted, nil
+	case "events.created":
+		return ListAutomationsRequestTriggerEventEventsCreated, nil
 	}
 	var t ListAutomationsRequestTriggerEvent
 	return "", fmt.Errorf("%s is not a valid %T", s, t)
@@ -1441,6 +1450,7 @@ const (
 	UpdateAutomationsRequestTriggerEventResolutionCenterCaseCreated        UpdateAutomationsRequestTriggerEvent = "resolution_center_case.created"
 	UpdateAutomationsRequestTriggerEventResolutionCenterCaseDecided        UpdateAutomationsRequestTriggerEvent = "resolution_center_case.decided"
 	UpdateAutomationsRequestTriggerEventCourseLessonInteractionCompleted   UpdateAutomationsRequestTriggerEvent = "course_lesson_interaction.completed"
+	UpdateAutomationsRequestTriggerEventEventsCreated                      UpdateAutomationsRequestTriggerEvent = "events.created"
 )
 
 func NewUpdateAutomationsRequestTriggerEventFromString(s string) (UpdateAutomationsRequestTriggerEvent, error) {
@@ -1473,6 +1483,8 @@ func NewUpdateAutomationsRequestTriggerEventFromString(s string) (UpdateAutomati
 		return UpdateAutomationsRequestTriggerEventResolutionCenterCaseDecided, nil
 	case "course_lesson_interaction.completed":
 		return UpdateAutomationsRequestTriggerEventCourseLessonInteractionCompleted, nil
+	case "events.created":
+		return UpdateAutomationsRequestTriggerEventEventsCreated, nil
 	}
 	var t UpdateAutomationsRequestTriggerEvent
 	return "", fmt.Errorf("%s is not a valid %T", s, t)

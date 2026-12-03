@@ -3059,6 +3059,13 @@ func TestEnumAutomationTriggerEvent(t *testing.T) {
 		assert.Equal(t, AutomationTriggerEvent("course_lesson_interaction.completed"), val, "enum value should match expected wire value")
 	})
 
+	t.Run("NewFromString_events_created", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAutomationTriggerEventFromString("events.created")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AutomationTriggerEvent("events.created"), val, "enum value should match expected wire value")
+	})
+
 	t.Run("NewFromString_Invalid", func(t *testing.T) {
 		_, err := NewAutomationTriggerEventFromString("invalid_value_that_does_not_exist")
 		assert.Error(t, err)
@@ -3170,6 +3177,13 @@ func TestEnumCreateAutomationsRequestTriggerEvent(t *testing.T) {
 		val, err := NewCreateAutomationsRequestTriggerEventFromString("course_lesson_interaction.completed")
 		assert.NoError(t, err, "valid enum value should not return error")
 		assert.Equal(t, CreateAutomationsRequestTriggerEvent("course_lesson_interaction.completed"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_events_created", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewCreateAutomationsRequestTriggerEventFromString("events.created")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, CreateAutomationsRequestTriggerEvent("events.created"), val, "enum value should match expected wire value")
 	})
 
 	t.Run("NewFromString_Invalid", func(t *testing.T) {
@@ -3372,6 +3386,13 @@ func TestEnumListAutomationsRequestTriggerEvent(t *testing.T) {
 		assert.Equal(t, ListAutomationsRequestTriggerEvent("course_lesson_interaction.completed"), val, "enum value should match expected wire value")
 	})
 
+	t.Run("NewFromString_events_created", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewListAutomationsRequestTriggerEventFromString("events.created")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ListAutomationsRequestTriggerEvent("events.created"), val, "enum value should match expected wire value")
+	})
+
 	t.Run("NewFromString_Invalid", func(t *testing.T) {
 		_, err := NewListAutomationsRequestTriggerEventFromString("invalid_value_that_does_not_exist")
 		assert.Error(t, err)
@@ -3519,6 +3540,13 @@ func TestEnumUpdateAutomationsRequestTriggerEvent(t *testing.T) {
 		val, err := NewUpdateAutomationsRequestTriggerEventFromString("course_lesson_interaction.completed")
 		assert.NoError(t, err, "valid enum value should not return error")
 		assert.Equal(t, UpdateAutomationsRequestTriggerEvent("course_lesson_interaction.completed"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_events_created", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewUpdateAutomationsRequestTriggerEventFromString("events.created")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, UpdateAutomationsRequestTriggerEvent("events.created"), val, "enum value should match expected wire value")
 	})
 
 	t.Run("NewFromString_Invalid", func(t *testing.T) {

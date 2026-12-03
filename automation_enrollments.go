@@ -580,6 +580,7 @@ const (
 	AutomationEnrollmentTriggerEventResolutionCenterCaseCreated        AutomationEnrollmentTriggerEvent = "resolution_center_case.created"
 	AutomationEnrollmentTriggerEventResolutionCenterCaseDecided        AutomationEnrollmentTriggerEvent = "resolution_center_case.decided"
 	AutomationEnrollmentTriggerEventCourseLessonInteractionCompleted   AutomationEnrollmentTriggerEvent = "course_lesson_interaction.completed"
+	AutomationEnrollmentTriggerEventEventsCreated                      AutomationEnrollmentTriggerEvent = "events.created"
 )
 
 func NewAutomationEnrollmentTriggerEventFromString(s string) (AutomationEnrollmentTriggerEvent, error) {
@@ -612,6 +613,8 @@ func NewAutomationEnrollmentTriggerEventFromString(s string) (AutomationEnrollme
 		return AutomationEnrollmentTriggerEventResolutionCenterCaseDecided, nil
 	case "course_lesson_interaction.completed":
 		return AutomationEnrollmentTriggerEventCourseLessonInteractionCompleted, nil
+	case "events.created":
+		return AutomationEnrollmentTriggerEventEventsCreated, nil
 	}
 	var t AutomationEnrollmentTriggerEvent
 	return "", fmt.Errorf("%s is not a valid %T", s, t)

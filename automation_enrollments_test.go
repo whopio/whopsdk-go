@@ -2348,6 +2348,13 @@ func TestEnumAutomationEnrollmentTriggerEvent(t *testing.T) {
 		assert.Equal(t, AutomationEnrollmentTriggerEvent("course_lesson_interaction.completed"), val, "enum value should match expected wire value")
 	})
 
+	t.Run("NewFromString_events_created", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAutomationEnrollmentTriggerEventFromString("events.created")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AutomationEnrollmentTriggerEvent("events.created"), val, "enum value should match expected wire value")
+	})
+
 	t.Run("NewFromString_Invalid", func(t *testing.T) {
 		_, err := NewAutomationEnrollmentTriggerEventFromString("invalid_value_that_does_not_exist")
 		assert.Error(t, err)
