@@ -101,6 +101,32 @@ func TestRecommendedActionsListWithWireMock(
 	VerifyRequestCount(t, "TestRecommendedActionsListWithWireMock", "GET", "/recommended_actions", nil, 1)
 }
 
+func TestRecommendedActionsGenerateWithWireMock(
+	t *testing.T,
+) {
+	WireMockBaseURL := os.Getenv("WIREMOCK_URL")
+	if WireMockBaseURL == "" {
+		WireMockBaseURL = "http://localhost:8080"
+	}
+	client := client.NewWhop(
+		option.WithBaseURL(WireMockBaseURL),
+		option.WithToken("test-token"),
+	)
+	request := &whopsdk.GenerateRecommendedActionsRequest{
+		AccountID: "biz_xxxxxxxxxxxxxx",
+	}
+	invocationErr := client.RecommendedActions.Generate(
+		context.TODO(),
+		request,
+		option.WithHTTPHeader(
+			http.Header{"X-Test-Id": []string{"TestRecommendedActionsGenerateWithWireMock"}},
+		),
+	)
+
+	require.NoError(t, invocationErr, "Client method call should succeed")
+	VerifyRequestCount(t, "TestRecommendedActionsGenerateWithWireMock", "POST", "/recommended_actions/generate", nil, 1)
+}
+
 func TestRecommendedActionsRetrieveWithWireMock(
 	t *testing.T,
 ) {

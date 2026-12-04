@@ -14183,6 +14183,37 @@
       "postServeActions": []
     },
     {
+      "id": "4aa0311b-9688-44b1-9e50-d193d53f7306",
+      "name": "Generate Recommended Actions - default",
+      "request": {
+        "urlPathTemplate": "/recommended_actions/generate",
+        "method": "POST",
+        "headers": {
+          "Authorization": {
+            "matches": "Bearer .+"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "\"\"",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "4aa0311b-9688-44b1-9e50-d193d53f7306",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
       "id": "5b001021-8af3-46a5-9e26-3f83c6d7c66e",
       "name": "Retrieve Recommended Action - ready_action",
       "request": {
@@ -19577,6 +19608,6 @@
     }
   ],
   "meta": {
-    "total": 546
+    "total": 547
   }
 }

@@ -66,6 +66,65 @@ func (e *ExecuteRecommendedActionsRequest) SetID(id string) {
 }
 
 var (
+	generateRecommendedActionsRequestFieldAccountID = big.NewInt(1 << 0)
+	generateRecommendedActionsRequestFieldPrompt    = big.NewInt(1 << 1)
+)
+
+type GenerateRecommendedActionsRequest struct {
+	// The account to generate new actions for, prefixed `biz_`.
+	AccountID string `json:"account_id" url:"-"`
+	// Why the account wants new actions, at most 500 characters. The new ones are generated considering it.
+	Prompt *string `json:"prompt,omitempty" url:"-"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+}
+
+func (g *GenerateRecommendedActionsRequest) require(field *big.Int) {
+	next := new(big.Int)
+	if g.explicitFields != nil {
+		next.Set(g.explicitFields)
+	}
+	next.Or(next, field)
+	g.explicitFields = next
+}
+
+// SetAccountID sets the AccountID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (g *GenerateRecommendedActionsRequest) SetAccountID(accountID string) {
+	g.AccountID = accountID
+	g.require(generateRecommendedActionsRequestFieldAccountID)
+}
+
+// SetPrompt sets the Prompt field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (g *GenerateRecommendedActionsRequest) SetPrompt(prompt *string) {
+	g.Prompt = prompt
+	g.require(generateRecommendedActionsRequestFieldPrompt)
+}
+
+func (g *GenerateRecommendedActionsRequest) UnmarshalJSON(data []byte) error {
+	type unmarshaler GenerateRecommendedActionsRequest
+	var body unmarshaler
+	if err := json.Unmarshal(data, &body); err != nil {
+		return err
+	}
+	*g = GenerateRecommendedActionsRequest(body)
+	return nil
+}
+
+func (g *GenerateRecommendedActionsRequest) MarshalJSON() ([]byte, error) {
+	type embed GenerateRecommendedActionsRequest
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*g),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, g.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+var (
 	listRecommendedActionsRequestFieldAccountID = big.NewInt(1 << 0)
 	listRecommendedActionsRequestFieldStatuses  = big.NewInt(1 << 1)
 	listRecommendedActionsRequestFieldOrder     = big.NewInt(1 << 2)

@@ -38077,6 +38077,74 @@ client.RecommendedActions.List(
 </dl>
 </details>
 
+<details><summary><code>client.RecommendedActions.Generate(request) -> error</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Dismisses all of the account's ready actions and generates new ones considering the prompt. Refused while the account has no ready action.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```go
+request := &whopsdk.GenerateRecommendedActionsRequest{
+    AccountID: "biz_xxxxxxxxxxxxxx",
+}
+client.RecommendedActions.Generate(
+    context.TODO(),
+    request,
+)
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**accountID:** `string` — The account to generate new actions for, prefixed `biz_`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**prompt:** `*string` — Why the account wants new actions, at most 500 characters. The new ones are generated considering it.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 <details><summary><code>client.RecommendedActions.Retrieve(ID) -> *whopsdk.RecommendedAction</code></summary>
 <dl>
 <dd>

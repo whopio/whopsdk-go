@@ -119,6 +119,33 @@ func (c *Client) List(
 	return pager.GetPage(ctx, request.After)
 }
 
+// Dismisses all of the account's ready actions and generates new ones considering the prompt. Refused while the account has no ready action.
+//
+// Example:
+//
+//	request := &whopsdk.GenerateRecommendedActionsRequest{
+//	    AccountID: "biz_xxxxxxxxxxxxxx",
+//	}
+//	client.RecommendedActions.Generate(
+//	    context.TODO(),
+//	    request,
+//	)
+func (c *Client) Generate(
+	ctx context.Context,
+	request *whopsdk.GenerateRecommendedActionsRequest,
+	opts ...option.RequestOption,
+) error {
+	_, err := c.WithRawResponse.Generate(
+		ctx,
+		request,
+		opts...,
+	)
+	if err != nil {
+		return err
+	}
+	return nil
+}
+
 // Retrieves one recommended action.
 //
 // Example:
