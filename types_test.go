@@ -203225,6 +203225,13 @@ func TestEnumAccountReserveTypeType(t *testing.T) {
 		assert.Equal(t, AccountReserveTypeType("subaccount_negative_balances"), val, "enum value should match expected wire value")
 	})
 
+	t.Run("NewFromString_platform_collateral", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountReserveTypeTypeFromString("platform_collateral")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountReserveTypeType("platform_collateral"), val, "enum value should match expected wire value")
+	})
+
 	t.Run("NewFromString_Invalid", func(t *testing.T) {
 		_, err := NewAccountReserveTypeTypeFromString("invalid_value_that_does_not_exist")
 		assert.Error(t, err)
