@@ -33,6 +33,16 @@ func TestEveryLiveReadStreamsItsRead(t *testing.T) {
 			(*reports.Client).WaitForBuild,
 		)
 	})
+	t.Run("stats.reports.platformTrends", func(t *testing.T) {
+		t.Parallel()
+		checkLiveRead(
+			t,
+			func(whop *client.Whop) *reports.Client { return whop.Stats.Reports },
+			(*reports.Client).PlatformTrends,
+			(*reports.Client).WatchPlatformTrends,
+			(*reports.Client).WaitForPlatformTrends,
+		)
+	})
 	t.Run("stats.timeSeries.build", func(t *testing.T) {
 		t.Parallel()
 		checkLiveRead(

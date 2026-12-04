@@ -7668,6 +7668,14 @@ func TestSettersCreateQuotePayoutsResponse(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetPayoutMethodID", func(t *testing.T) {
+		obj := &CreateQuotePayoutsResponse{}
+		var fernTestValuePayoutMethodID string
+		obj.SetPayoutMethodID(fernTestValuePayoutMethodID)
+		assert.Equal(t, fernTestValuePayoutMethodID, obj.PayoutMethodID)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 	t.Run("SetQuoteToken", func(t *testing.T) {
 		obj := &CreateQuotePayoutsResponse{}
 		var fernTestValueQuoteToken string
@@ -8016,6 +8024,29 @@ func TestGettersCreateQuotePayoutsResponse(t *testing.T) {
 			}
 		}()
 		_ = obj.GetObject() // Should return zero value
+	})
+
+	t.Run("GetPayoutMethodID", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateQuotePayoutsResponse{}
+		var expected string
+		obj.PayoutMethodID = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetPayoutMethodID(), "getter should return the property value")
+	})
+
+	t.Run("GetPayoutMethodID_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CreateQuotePayoutsResponse
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetPayoutMethodID() // Should return zero value
 	})
 
 	t.Run("GetQuoteToken", func(t *testing.T) {
@@ -8418,6 +8449,37 @@ func TestSettersMarkExplicitCreateQuotePayoutsResponse(t *testing.T) {
 
 		// Act
 		obj.SetObject(fernTestValueObject)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetPayoutMethodID_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateQuotePayoutsResponse{}
+		var fernTestValuePayoutMethodID string
+
+		// Act
+		obj.SetPayoutMethodID(fernTestValuePayoutMethodID)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)

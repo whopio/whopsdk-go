@@ -89,7 +89,7 @@ type CreatePayoutsRequest struct {
 	Notes *string `json:"notes,omitempty" url:"-"`
 	// A saved card of the account, prefixed `payt_`, to charge for this payout instead of paying from the balance. Requires a `quote_token` from `POST /payouts/quotes` made with the same card and `amount`. Only for business accounts paying a saved recipient in `usd` at `standard` speed. The payout is returned under the card payment's `pay_` id until it is submitted, then `GET /payouts/{id}` returns the submitted payout.
 	PaymentMethodID *string `json:"payment_method_id,omitempty" url:"-"`
-	// The saved payout method to deliver to (a potk_ identifier).
+	// The saved payout method to deliver to (a potk_ identifier), or `default`. Pass `default` to use the account's default payout method. It must match the method the `quote_token` was quoted for.
 	PayoutMethodID string `json:"payout_method_id" url:"-"`
 	// Whether the parent platform covers the payout fee instead of the account being paid out. Omit to use the platform's configured fee coverage policy; pass `false` to opt out of it. `true` is only accepted for accounts that belong to a platform, and requires the platform's policy to cover this payout method's category or a caller authorized to manage the platform's child account fees.
 	PlatformCoversFees *bool `json:"platform_covers_fees,omitempty" url:"-"`
@@ -249,7 +249,7 @@ type CreateQuotePayoutsRequest struct {
 	Currency *string `json:"currency,omitempty" url:"-"`
 	// A saved card of the account, prefixed `payt_`, to quote paying this payout from. The quote's `amount` is the card charge, `fee` adds the estimated card fees to the payout fee, and `net_amount` is what the recipient receives. Send `recipient_amount` instead of `amount` to quote the charge that delivers a set amount.
 	PaymentMethodID *string `json:"payment_method_id,omitempty" url:"-"`
-	// The saved payout method to quote (a potk_ identifier).
+	// The saved payout method to quote (a potk_ identifier), or `default` for the account's default payout method. The request fails with 400 when the account has no default.
 	PayoutMethodID string `json:"payout_method_id" url:"-"`
 	// Whether the parent platform covers the payout fee instead of the account being paid out.
 	PlatformCoversFees *bool `json:"platform_covers_fees,omitempty" url:"-"`
@@ -3668,9 +3668,10 @@ var (
 	createQuotePayoutsResponseFieldMarketExchangeRateAt = big.NewInt(1 << 8)
 	createQuotePayoutsResponseFieldNetAmount            = big.NewInt(1 << 9)
 	createQuotePayoutsResponseFieldObject               = big.NewInt(1 << 10)
-	createQuotePayoutsResponseFieldQuoteToken           = big.NewInt(1 << 11)
-	createQuotePayoutsResponseFieldRecommendedMethod    = big.NewInt(1 << 12)
-	createQuotePayoutsResponseFieldServerTime           = big.NewInt(1 << 13)
+	createQuotePayoutsResponseFieldPayoutMethodID       = big.NewInt(1 << 11)
+	createQuotePayoutsResponseFieldQuoteToken           = big.NewInt(1 << 12)
+	createQuotePayoutsResponseFieldRecommendedMethod    = big.NewInt(1 << 13)
+	createQuotePayoutsResponseFieldServerTime           = big.NewInt(1 << 14)
 )
 
 // createQuotePayoutsResponseNullableFields maps the wire names of CreateQuotePayoutsResponse's nullable fields (required or optional) to their field bits.
@@ -3703,6 +3704,8 @@ type CreateQuotePayoutsResponse struct {
 	// Amount remaining after fees.
 	NetAmount *Money                           `json:"net_amount" url:"net_amount"`
 	Object    CreateQuotePayoutsResponseObject `json:"object" url:"object"`
+	// The payout method the quote is for: the one you passed, or the account's default when you omit it.
+	PayoutMethodID string `json:"payout_method_id" url:"payout_method_id"`
 	// Server-signed quote token to submit to POST /payouts.
 	QuoteToken string `json:"quote_token" url:"quote_token"`
 	// An optional payout method to connect for estimated savings. The quote still uses the requested saved method.
@@ -3792,6 +3795,13 @@ func (c *CreateQuotePayoutsResponse) GetObject() CreateQuotePayoutsResponseObjec
 		return ""
 	}
 	return c.Object
+}
+
+func (c *CreateQuotePayoutsResponse) GetPayoutMethodID() string {
+	if c == nil {
+		return ""
+	}
+	return c.PayoutMethodID
 }
 
 func (c *CreateQuotePayoutsResponse) GetQuoteToken() string {
@@ -3906,6 +3916,13 @@ func (c *CreateQuotePayoutsResponse) SetNetAmount(netAmount *Money) {
 func (c *CreateQuotePayoutsResponse) SetObject(object CreateQuotePayoutsResponseObject) {
 	c.Object = object
 	c.require(createQuotePayoutsResponseFieldObject)
+}
+
+// SetPayoutMethodID sets the PayoutMethodID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateQuotePayoutsResponse) SetPayoutMethodID(payoutMethodID string) {
+	c.PayoutMethodID = payoutMethodID
+	c.require(createQuotePayoutsResponseFieldPayoutMethodID)
 }
 
 // SetQuoteToken sets the QuoteToken field and marks it as non-optional;

@@ -2575,7 +2575,7 @@ client.AdCampaigns.Pause(
 <dl>
 <dd>
 
-Resumes a paused ad campaign. At least one ad group in the campaign must be active. Requires an ads payment method on the account.
+Resumes a paused ad campaign. At least one ad group in the campaign must be active. Requires an ads payment method on the account. A new account that pays by card can get a temporary hold of up to one day of budget when it resumes. A declined hold refuses the request.
 </dd>
 </dl>
 </dd>
@@ -20529,6 +20529,14 @@ client.Experiments.Create(
 <dl>
 <dd>
 
+**targetingRules:** `[]*whopsdk.CreateExperimentsRequestTargetingRulesItem` — Rules that decide which subjects qualify for the experiment. A subject that matches an `exclude` rule never qualifies. When there are `include` rules, a subject must match one of them and fall within its `pass_percentage`. Empty means every subject qualifies. Must be empty for a `beforeafter` experiment.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
 **variants:** `[]*whopsdk.CreateExperimentsRequestVariantsItem` — Treatment arms to create. Users outside every arm form the implicit `control` group. Required unless `feature_flag_only` is `true`.
     
 </dd>
@@ -20796,6 +20804,14 @@ client.Experiments.Update(
 <dd>
 
 **relatedResource:** `*whopsdk.ExperimentResourceReference` — Resource owned by the account that this experiment is bound to, such as an app or product. `null` when unbound. Fixed once the experiment first activates.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**targetingRules:** `[]*whopsdk.UpdateExperimentsRequestTargetingRulesItem` — Rules that decide which subjects qualify for the experiment. A subject that matches an `exclude` rule never qualifies. When there are `include` rules, a subject must match one of them and fall within its `pass_percentage`. Empty means every subject qualifies. Must be empty for a `beforeafter` experiment.
     
 </dd>
 </dl>
@@ -34199,7 +34215,7 @@ client.Payouts.Create(
 <dl>
 <dd>
 
-**payoutMethodID:** `string` — The saved payout method to deliver to (a potk_ identifier).
+**payoutMethodID:** `string` — The saved payout method to deliver to (a potk_ identifier), or `default`. Pass `default` to use the account's default payout method. It must match the method the `quote_token` was quoted for.
     
 </dd>
 </dl>
@@ -34331,7 +34347,7 @@ client.Payouts.CreateQuote(
 <dl>
 <dd>
 
-**payoutMethodID:** `string` — The saved payout method to quote (a potk_ identifier).
+**payoutMethodID:** `string` — The saved payout method to quote (a potk_ identifier), or `default` for the account's default payout method. The request fails with 400 when the account has no default.
     
 </dd>
 </dl>
@@ -40829,7 +40845,7 @@ client.Shipments.List(
 <dl>
 <dd>
 
-Attaches a carrier tracking number to a payment and begins tracking it.
+Attaches a carrier tracking number to a payment and begins tracking it, up to 50 orders per tracking number.
 </dd>
 </dl>
 </dd>
@@ -41051,7 +41067,7 @@ client.Shipments.Retrieve(
 <dl>
 <dd>
 
-Updates a shipment's tracking number and re-tracks it with the carrier.
+Updates a shipment's tracking number and re-tracks it with the carrier, up to 50 orders per tracking number.
 </dd>
 </dl>
 </dd>

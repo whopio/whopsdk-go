@@ -91,7 +91,8 @@ var (
 	createExperimentsRequestFieldName            = big.NewInt(1 << 8)
 	createExperimentsRequestFieldRelatedResource = big.NewInt(1 << 9)
 	createExperimentsRequestFieldTargetStats     = big.NewInt(1 << 10)
-	createExperimentsRequestFieldVariants        = big.NewInt(1 << 11)
+	createExperimentsRequestFieldTargetingRules  = big.NewInt(1 << 11)
+	createExperimentsRequestFieldVariants        = big.NewInt(1 << 12)
 )
 
 type CreateExperimentsRequest struct {
@@ -116,6 +117,8 @@ type CreateExperimentsRequest struct {
 	RelatedResource *ExperimentResourceReference `json:"related_resource,omitempty" url:"-"`
 	// The measures the experiment sets out to move, as the stats API reads them. Only an account's experiment takes them.
 	TargetStats []*ExperimentStat `json:"target_stats,omitempty" url:"-"`
+	// Rules that decide which subjects qualify for the experiment. A subject that matches an `exclude` rule never qualifies. When there are `include` rules, a subject must match one of them and fall within its `pass_percentage`. Empty means every subject qualifies. Must be empty for a `beforeafter` experiment.
+	TargetingRules []*CreateExperimentsRequestTargetingRulesItem `json:"targeting_rules,omitempty" url:"-"`
 	// Treatment arms to create. Users outside every arm form the implicit `control` group. Required unless `feature_flag_only` is `true`.
 	Variants []*CreateExperimentsRequestVariantsItem `json:"variants,omitempty" url:"-"`
 
@@ -207,6 +210,13 @@ func (c *CreateExperimentsRequest) SetRelatedResource(relatedResource *Experimen
 func (c *CreateExperimentsRequest) SetTargetStats(targetStats []*ExperimentStat) {
 	c.TargetStats = targetStats
 	c.require(createExperimentsRequestFieldTargetStats)
+}
+
+// SetTargetingRules sets the TargetingRules field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateExperimentsRequest) SetTargetingRules(targetingRules []*CreateExperimentsRequestTargetingRulesItem) {
+	c.TargetingRules = targetingRules
+	c.require(createExperimentsRequestFieldTargetingRules)
 }
 
 // SetVariants sets the Variants field and marks it as non-optional;
@@ -657,9 +667,10 @@ var (
 	experimentFieldStartedAt             = big.NewInt(1 << 17)
 	experimentFieldStatus                = big.NewInt(1 << 18)
 	experimentFieldTargetStats           = big.NewInt(1 << 19)
-	experimentFieldUpdatedAt             = big.NewInt(1 << 20)
-	experimentFieldVariants              = big.NewInt(1 << 21)
-	experimentFieldWinningArm            = big.NewInt(1 << 22)
+	experimentFieldTargetingRules        = big.NewInt(1 << 20)
+	experimentFieldUpdatedAt             = big.NewInt(1 << 21)
+	experimentFieldVariants              = big.NewInt(1 << 22)
+	experimentFieldWinningArm            = big.NewInt(1 << 23)
 )
 
 // experimentNullableFields maps the wire names of Experiment's nullable fields (required or optional) to their field bits.
@@ -717,7 +728,9 @@ type Experiment struct {
 	Status ExperimentStatus `json:"status" url:"status"`
 	// The measures the experiment sets out to move, as the stats API reads them. `null` when there are none.
 	TargetStats []*ExperimentStat `json:"target_stats,omitempty" url:"target_stats,omitempty"`
-	UpdatedAt   *time.Time        `json:"updated_at,omitempty" url:"updated_at,omitempty"`
+	// Rules that decide which subjects qualify for the experiment. A subject that matches an `exclude` rule never qualifies. When there are `include` rules, a subject must match one of them and fall within its `pass_percentage`. Empty means every subject qualifies.
+	TargetingRules []*ExperimentTargetingRulesItem `json:"targeting_rules" url:"targeting_rules"`
+	UpdatedAt      *time.Time                      `json:"updated_at,omitempty" url:"updated_at,omitempty"`
 	// Treatment arms. Users outside every arm's allocation form the implicit `control` group. Weights only ever grow and arms are never removed, so a user moves from control into a treatment at most once.
 	Variants []*ExperimentVariantsItem `json:"variants" url:"variants"`
 	// The treatment that won, set when the experiment was ended. Once set, every evaluation returns this arm to every caller regardless of targeting or allocation, and no further exposures are recorded. `null` means control won — an ended experiment with no winning arm evaluates to `control` for everyone. Always `null` for feature flags, which simply evaluate to disabled once ended.
@@ -868,6 +881,13 @@ func (e *Experiment) GetTargetStats() []*ExperimentStat {
 		return nil
 	}
 	return e.TargetStats
+}
+
+func (e *Experiment) GetTargetingRules() []*ExperimentTargetingRulesItem {
+	if e == nil {
+		return nil
+	}
+	return e.TargetingRules
 }
 
 func (e *Experiment) GetUpdatedAt() *time.Time {
@@ -1045,6 +1065,13 @@ func (e *Experiment) SetStatus(status ExperimentStatus) {
 func (e *Experiment) SetTargetStats(targetStats []*ExperimentStat) {
 	e.TargetStats = targetStats
 	e.require(experimentFieldTargetStats)
+}
+
+// SetTargetingRules sets the TargetingRules field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *Experiment) SetTargetingRules(targetingRules []*ExperimentTargetingRulesItem) {
+	e.TargetingRules = targetingRules
+	e.require(experimentFieldTargetingRules)
 }
 
 // SetUpdatedAt sets the UpdatedAt field and marks it as non-optional;
@@ -2327,6 +2354,369 @@ func (e ExperimentStatus) Ptr() *ExperimentStatus {
 }
 
 var (
+	experimentTargetingRulesItemFieldConditions     = big.NewInt(1 << 0)
+	experimentTargetingRulesItemFieldPassPercentage = big.NewInt(1 << 1)
+	experimentTargetingRulesItemFieldType           = big.NewInt(1 << 2)
+)
+
+type ExperimentTargetingRulesItem struct {
+	// Conditions of the rule. The rule matches a subject only when all of its conditions match.
+	Conditions []*ExperimentTargetingRulesItemConditionsItem `json:"conditions" url:"conditions"`
+	// Percentage of matching subjects that this rule lets in, from 0 to 100. Absent when the rule lets in every matching subject. Raising it keeps every subject that the rule already lets in.
+	PassPercentage *float64 `json:"pass_percentage,omitempty" url:"pass_percentage,omitempty"`
+	// What the rule does to the subjects it matches. `include` lets them in. `exclude` keeps them out, even when an `include` rule matches them. Absent means `include`.
+	Type *ExperimentTargetingRulesItemType `json:"type,omitempty" url:"type,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (e *ExperimentTargetingRulesItem) GetConditions() []*ExperimentTargetingRulesItemConditionsItem {
+	if e == nil {
+		return nil
+	}
+	return e.Conditions
+}
+
+func (e *ExperimentTargetingRulesItem) GetPassPercentage() *float64 {
+	if e == nil {
+		return nil
+	}
+	return e.PassPercentage
+}
+
+func (e *ExperimentTargetingRulesItem) GetType() *ExperimentTargetingRulesItemType {
+	if e == nil {
+		return nil
+	}
+	return e.Type
+}
+
+func (e *ExperimentTargetingRulesItem) GetExtraProperties() map[string]interface{} {
+	if e == nil {
+		return nil
+	}
+	return e.extraProperties
+}
+
+func (e *ExperimentTargetingRulesItem) require(field *big.Int) {
+	next := new(big.Int)
+	if e.explicitFields != nil {
+		next.Set(e.explicitFields)
+	}
+	next.Or(next, field)
+	e.explicitFields = next
+}
+
+// SetConditions sets the Conditions field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *ExperimentTargetingRulesItem) SetConditions(conditions []*ExperimentTargetingRulesItemConditionsItem) {
+	e.Conditions = conditions
+	e.require(experimentTargetingRulesItemFieldConditions)
+}
+
+// SetPassPercentage sets the PassPercentage field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *ExperimentTargetingRulesItem) SetPassPercentage(passPercentage *float64) {
+	e.PassPercentage = passPercentage
+	e.require(experimentTargetingRulesItemFieldPassPercentage)
+}
+
+// SetType sets the Type field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *ExperimentTargetingRulesItem) SetType(type_ *ExperimentTargetingRulesItemType) {
+	e.Type = type_
+	e.require(experimentTargetingRulesItemFieldType)
+}
+
+func (e *ExperimentTargetingRulesItem) UnmarshalJSON(data []byte) error {
+	type unmarshaler ExperimentTargetingRulesItem
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*e = ExperimentTargetingRulesItem(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *e)
+	if err != nil {
+		return err
+	}
+	e.extraProperties = extraProperties
+	e.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (e *ExperimentTargetingRulesItem) MarshalJSON() ([]byte, error) {
+	type embed ExperimentTargetingRulesItem
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*e),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, e.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (e *ExperimentTargetingRulesItem) String() string {
+	if e == nil {
+		return "<nil>"
+	}
+	if len(e.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(e.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(e); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", e)
+}
+
+var (
+	experimentTargetingRulesItemConditionsItemFieldField    = big.NewInt(1 << 0)
+	experimentTargetingRulesItemConditionsItemFieldOperator = big.NewInt(1 << 1)
+	experimentTargetingRulesItemConditionsItemFieldType     = big.NewInt(1 << 2)
+	experimentTargetingRulesItemConditionsItemFieldValue    = big.NewInt(1 << 3)
+)
+
+// experimentTargetingRulesItemConditionsItemNullableFields maps the wire names of ExperimentTargetingRulesItemConditionsItem's nullable fields (required or optional) to their field bits.
+var experimentTargetingRulesItemConditionsItemNullableFields = map[string]*big.Int{
+	"field": experimentTargetingRulesItemConditionsItemFieldField,
+}
+
+type ExperimentTargetingRulesItemConditionsItem struct {
+	// Property name or flag key. Set when `type` is `property` or `flag`.
+	Field *string `json:"field,omitempty" url:"field,omitempty"`
+	// Comparison to apply. `any` and `none` test whether the subject's value is in `value`. `eq` and `neq` test equality. `gt`, `gte`, `lt` and `lte` compare numbers, or `major.minor.patch` versions on `property` conditions. A condition never matches a subject that has no value for it.
+	Operator ExperimentTargetingRulesItemConditionsItemOperator `json:"operator" url:"operator"`
+	// What the condition matches. `user_id` matches the subject's user ID. `account_id` matches the subject's account ID, prefixed `biz_`. `property` matches the subject property that `field` names. `flag` matches whether the boolean flag that `field` names is on for the subject. When that flag is not active, the experiment is off for every subject.
+	Type  ExperimentTargetingRulesItemConditionsItemType `json:"type" url:"type"`
+	Value any                                            `json:"value" url:"value"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (e *ExperimentTargetingRulesItemConditionsItem) GetField() *string {
+	if e == nil {
+		return nil
+	}
+	return e.Field
+}
+
+func (e *ExperimentTargetingRulesItemConditionsItem) GetOperator() ExperimentTargetingRulesItemConditionsItemOperator {
+	if e == nil {
+		return ""
+	}
+	return e.Operator
+}
+
+func (e *ExperimentTargetingRulesItemConditionsItem) GetType() ExperimentTargetingRulesItemConditionsItemType {
+	if e == nil {
+		return ""
+	}
+	return e.Type
+}
+
+func (e *ExperimentTargetingRulesItemConditionsItem) GetValue() any {
+	if e == nil {
+		return nil
+	}
+	return e.Value
+}
+
+func (e *ExperimentTargetingRulesItemConditionsItem) GetExtraProperties() map[string]interface{} {
+	if e == nil {
+		return nil
+	}
+	return e.extraProperties
+}
+
+func (e *ExperimentTargetingRulesItemConditionsItem) require(field *big.Int) {
+	next := new(big.Int)
+	if e.explicitFields != nil {
+		next.Set(e.explicitFields)
+	}
+	next.Or(next, field)
+	e.explicitFields = next
+}
+
+// SetField sets the Field field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *ExperimentTargetingRulesItemConditionsItem) SetField(field *string) {
+	e.Field = field
+	e.require(experimentTargetingRulesItemConditionsItemFieldField)
+}
+
+// SetOperator sets the Operator field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *ExperimentTargetingRulesItemConditionsItem) SetOperator(operator ExperimentTargetingRulesItemConditionsItemOperator) {
+	e.Operator = operator
+	e.require(experimentTargetingRulesItemConditionsItemFieldOperator)
+}
+
+// SetType sets the Type field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *ExperimentTargetingRulesItemConditionsItem) SetType(type_ ExperimentTargetingRulesItemConditionsItemType) {
+	e.Type = type_
+	e.require(experimentTargetingRulesItemConditionsItemFieldType)
+}
+
+// SetValue sets the Value field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *ExperimentTargetingRulesItemConditionsItem) SetValue(value any) {
+	e.Value = value
+	e.require(experimentTargetingRulesItemConditionsItemFieldValue)
+}
+
+func (e *ExperimentTargetingRulesItemConditionsItem) UnmarshalJSON(data []byte) error {
+	type unmarshaler ExperimentTargetingRulesItemConditionsItem
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*e = ExperimentTargetingRulesItemConditionsItem(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *e)
+	if err != nil {
+		return err
+	}
+	e.extraProperties = extraProperties
+	presentFields, err := internal.ExplicitFieldsFromJSON(data, experimentTargetingRulesItemConditionsItemNullableFields)
+	if err != nil {
+		return err
+	}
+	if presentFields != nil {
+		e.require(presentFields)
+	}
+	e.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (e *ExperimentTargetingRulesItemConditionsItem) MarshalJSON() ([]byte, error) {
+	type embed ExperimentTargetingRulesItemConditionsItem
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*e),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, e.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (e *ExperimentTargetingRulesItemConditionsItem) String() string {
+	if e == nil {
+		return "<nil>"
+	}
+	if len(e.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(e.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(e); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", e)
+}
+
+// Comparison to apply. `any` and `none` test whether the subject's value is in `value`. `eq` and `neq` test equality. `gt`, `gte`, `lt` and `lte` compare numbers, or `major.minor.patch` versions on `property` conditions. A condition never matches a subject that has no value for it.
+type ExperimentTargetingRulesItemConditionsItemOperator string
+
+const (
+	ExperimentTargetingRulesItemConditionsItemOperatorAny  ExperimentTargetingRulesItemConditionsItemOperator = "any"
+	ExperimentTargetingRulesItemConditionsItemOperatorNone ExperimentTargetingRulesItemConditionsItemOperator = "none"
+	ExperimentTargetingRulesItemConditionsItemOperatorEq   ExperimentTargetingRulesItemConditionsItemOperator = "eq"
+	ExperimentTargetingRulesItemConditionsItemOperatorNeq  ExperimentTargetingRulesItemConditionsItemOperator = "neq"
+	ExperimentTargetingRulesItemConditionsItemOperatorGt   ExperimentTargetingRulesItemConditionsItemOperator = "gt"
+	ExperimentTargetingRulesItemConditionsItemOperatorGte  ExperimentTargetingRulesItemConditionsItemOperator = "gte"
+	ExperimentTargetingRulesItemConditionsItemOperatorLt   ExperimentTargetingRulesItemConditionsItemOperator = "lt"
+	ExperimentTargetingRulesItemConditionsItemOperatorLte  ExperimentTargetingRulesItemConditionsItemOperator = "lte"
+)
+
+func NewExperimentTargetingRulesItemConditionsItemOperatorFromString(s string) (ExperimentTargetingRulesItemConditionsItemOperator, error) {
+	switch s {
+	case "any":
+		return ExperimentTargetingRulesItemConditionsItemOperatorAny, nil
+	case "none":
+		return ExperimentTargetingRulesItemConditionsItemOperatorNone, nil
+	case "eq":
+		return ExperimentTargetingRulesItemConditionsItemOperatorEq, nil
+	case "neq":
+		return ExperimentTargetingRulesItemConditionsItemOperatorNeq, nil
+	case "gt":
+		return ExperimentTargetingRulesItemConditionsItemOperatorGt, nil
+	case "gte":
+		return ExperimentTargetingRulesItemConditionsItemOperatorGte, nil
+	case "lt":
+		return ExperimentTargetingRulesItemConditionsItemOperatorLt, nil
+	case "lte":
+		return ExperimentTargetingRulesItemConditionsItemOperatorLte, nil
+	}
+	var t ExperimentTargetingRulesItemConditionsItemOperator
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (e ExperimentTargetingRulesItemConditionsItemOperator) Ptr() *ExperimentTargetingRulesItemConditionsItemOperator {
+	return &e
+}
+
+// What the condition matches. `user_id` matches the subject's user ID. `account_id` matches the subject's account ID, prefixed `biz_`. `property` matches the subject property that `field` names. `flag` matches whether the boolean flag that `field` names is on for the subject. When that flag is not active, the experiment is off for every subject.
+type ExperimentTargetingRulesItemConditionsItemType string
+
+const (
+	ExperimentTargetingRulesItemConditionsItemTypeUserID    ExperimentTargetingRulesItemConditionsItemType = "user_id"
+	ExperimentTargetingRulesItemConditionsItemTypeAccountID ExperimentTargetingRulesItemConditionsItemType = "account_id"
+	ExperimentTargetingRulesItemConditionsItemTypeProperty  ExperimentTargetingRulesItemConditionsItemType = "property"
+	ExperimentTargetingRulesItemConditionsItemTypeFlag      ExperimentTargetingRulesItemConditionsItemType = "flag"
+)
+
+func NewExperimentTargetingRulesItemConditionsItemTypeFromString(s string) (ExperimentTargetingRulesItemConditionsItemType, error) {
+	switch s {
+	case "user_id":
+		return ExperimentTargetingRulesItemConditionsItemTypeUserID, nil
+	case "account_id":
+		return ExperimentTargetingRulesItemConditionsItemTypeAccountID, nil
+	case "property":
+		return ExperimentTargetingRulesItemConditionsItemTypeProperty, nil
+	case "flag":
+		return ExperimentTargetingRulesItemConditionsItemTypeFlag, nil
+	}
+	var t ExperimentTargetingRulesItemConditionsItemType
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (e ExperimentTargetingRulesItemConditionsItemType) Ptr() *ExperimentTargetingRulesItemConditionsItemType {
+	return &e
+}
+
+// What the rule does to the subjects it matches. `include` lets them in. `exclude` keeps them out, even when an `include` rule matches them. Absent means `include`.
+type ExperimentTargetingRulesItemType string
+
+const (
+	ExperimentTargetingRulesItemTypeInclude ExperimentTargetingRulesItemType = "include"
+	ExperimentTargetingRulesItemTypeExclude ExperimentTargetingRulesItemType = "exclude"
+)
+
+func NewExperimentTargetingRulesItemTypeFromString(s string) (ExperimentTargetingRulesItemType, error) {
+	switch s {
+	case "include":
+		return ExperimentTargetingRulesItemTypeInclude, nil
+	case "exclude":
+		return ExperimentTargetingRulesItemTypeExclude, nil
+	}
+	var t ExperimentTargetingRulesItemType
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (e ExperimentTargetingRulesItemType) Ptr() *ExperimentTargetingRulesItemType {
+	return &e
+}
+
+var (
 	experimentVariantsItemFieldName            = big.NewInt(1 << 0)
 	experimentVariantsItemFieldRanges          = big.NewInt(1 << 1)
 	experimentVariantsItemFieldRelatedResource = big.NewInt(1 << 2)
@@ -2736,6 +3126,369 @@ func NewCreateExperimentsRequestKindFromString(s string) (CreateExperimentsReque
 }
 
 func (c CreateExperimentsRequestKind) Ptr() *CreateExperimentsRequestKind {
+	return &c
+}
+
+var (
+	createExperimentsRequestTargetingRulesItemFieldConditions     = big.NewInt(1 << 0)
+	createExperimentsRequestTargetingRulesItemFieldPassPercentage = big.NewInt(1 << 1)
+	createExperimentsRequestTargetingRulesItemFieldType           = big.NewInt(1 << 2)
+)
+
+type CreateExperimentsRequestTargetingRulesItem struct {
+	// Conditions of the rule. Must not be empty. The rule matches a subject only when all of its conditions match.
+	Conditions []*CreateExperimentsRequestTargetingRulesItemConditionsItem `json:"conditions" url:"conditions"`
+	// Percentage of matching subjects that this rule lets in, from 0 to 100. Omit it to let in every matching subject. Only `include` rules accept it. Raising it keeps every subject that the rule already lets in.
+	PassPercentage *float64 `json:"pass_percentage,omitempty" url:"pass_percentage,omitempty"`
+	// What the rule does to the subjects it matches. `include` lets them in. `exclude` keeps them out, even when an `include` rule matches them. Defaults to `include`.
+	Type *CreateExperimentsRequestTargetingRulesItemType `json:"type,omitempty" url:"type,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (c *CreateExperimentsRequestTargetingRulesItem) GetConditions() []*CreateExperimentsRequestTargetingRulesItemConditionsItem {
+	if c == nil {
+		return nil
+	}
+	return c.Conditions
+}
+
+func (c *CreateExperimentsRequestTargetingRulesItem) GetPassPercentage() *float64 {
+	if c == nil {
+		return nil
+	}
+	return c.PassPercentage
+}
+
+func (c *CreateExperimentsRequestTargetingRulesItem) GetType() *CreateExperimentsRequestTargetingRulesItemType {
+	if c == nil {
+		return nil
+	}
+	return c.Type
+}
+
+func (c *CreateExperimentsRequestTargetingRulesItem) GetExtraProperties() map[string]interface{} {
+	if c == nil {
+		return nil
+	}
+	return c.extraProperties
+}
+
+func (c *CreateExperimentsRequestTargetingRulesItem) require(field *big.Int) {
+	next := new(big.Int)
+	if c.explicitFields != nil {
+		next.Set(c.explicitFields)
+	}
+	next.Or(next, field)
+	c.explicitFields = next
+}
+
+// SetConditions sets the Conditions field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateExperimentsRequestTargetingRulesItem) SetConditions(conditions []*CreateExperimentsRequestTargetingRulesItemConditionsItem) {
+	c.Conditions = conditions
+	c.require(createExperimentsRequestTargetingRulesItemFieldConditions)
+}
+
+// SetPassPercentage sets the PassPercentage field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateExperimentsRequestTargetingRulesItem) SetPassPercentage(passPercentage *float64) {
+	c.PassPercentage = passPercentage
+	c.require(createExperimentsRequestTargetingRulesItemFieldPassPercentage)
+}
+
+// SetType sets the Type field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateExperimentsRequestTargetingRulesItem) SetType(type_ *CreateExperimentsRequestTargetingRulesItemType) {
+	c.Type = type_
+	c.require(createExperimentsRequestTargetingRulesItemFieldType)
+}
+
+func (c *CreateExperimentsRequestTargetingRulesItem) UnmarshalJSON(data []byte) error {
+	type unmarshaler CreateExperimentsRequestTargetingRulesItem
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*c = CreateExperimentsRequestTargetingRulesItem(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *c)
+	if err != nil {
+		return err
+	}
+	c.extraProperties = extraProperties
+	c.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (c *CreateExperimentsRequestTargetingRulesItem) MarshalJSON() ([]byte, error) {
+	type embed CreateExperimentsRequestTargetingRulesItem
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*c),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, c.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (c *CreateExperimentsRequestTargetingRulesItem) String() string {
+	if c == nil {
+		return "<nil>"
+	}
+	if len(c.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(c.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(c); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", c)
+}
+
+var (
+	createExperimentsRequestTargetingRulesItemConditionsItemFieldField    = big.NewInt(1 << 0)
+	createExperimentsRequestTargetingRulesItemConditionsItemFieldOperator = big.NewInt(1 << 1)
+	createExperimentsRequestTargetingRulesItemConditionsItemFieldType     = big.NewInt(1 << 2)
+	createExperimentsRequestTargetingRulesItemConditionsItemFieldValue    = big.NewInt(1 << 3)
+)
+
+// createExperimentsRequestTargetingRulesItemConditionsItemNullableFields maps the wire names of CreateExperimentsRequestTargetingRulesItemConditionsItem's nullable fields (required or optional) to their field bits.
+var createExperimentsRequestTargetingRulesItemConditionsItemNullableFields = map[string]*big.Int{
+	"field": createExperimentsRequestTargetingRulesItemConditionsItemFieldField,
+}
+
+type CreateExperimentsRequestTargetingRulesItemConditionsItem struct {
+	// Property name or flag key. Required when `type` is `property` or `flag`.
+	Field *string `json:"field,omitempty" url:"field,omitempty"`
+	// Comparison to apply. `any` and `none` test whether the subject's value is in `value`. `eq` and `neq` test equality. `gt`, `gte`, `lt` and `lte` compare numbers, or `major.minor.patch` versions on `property` conditions. A condition never matches a subject that has no value for it.
+	Operator CreateExperimentsRequestTargetingRulesItemConditionsItemOperator `json:"operator" url:"operator"`
+	// What the condition matches. `user_id` matches the subject's user ID. `account_id` matches the subject's account ID, prefixed `biz_`. `property` matches the subject property that `field` names. `flag` matches whether the boolean flag that `field` names is on for the subject. Use `eq` with `true` or `false` for a `flag` condition. When that flag is not active, the experiment is off for every subject.
+	Type  CreateExperimentsRequestTargetingRulesItemConditionsItemType `json:"type" url:"type"`
+	Value any                                                          `json:"value" url:"value"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (c *CreateExperimentsRequestTargetingRulesItemConditionsItem) GetField() *string {
+	if c == nil {
+		return nil
+	}
+	return c.Field
+}
+
+func (c *CreateExperimentsRequestTargetingRulesItemConditionsItem) GetOperator() CreateExperimentsRequestTargetingRulesItemConditionsItemOperator {
+	if c == nil {
+		return ""
+	}
+	return c.Operator
+}
+
+func (c *CreateExperimentsRequestTargetingRulesItemConditionsItem) GetType() CreateExperimentsRequestTargetingRulesItemConditionsItemType {
+	if c == nil {
+		return ""
+	}
+	return c.Type
+}
+
+func (c *CreateExperimentsRequestTargetingRulesItemConditionsItem) GetValue() any {
+	if c == nil {
+		return nil
+	}
+	return c.Value
+}
+
+func (c *CreateExperimentsRequestTargetingRulesItemConditionsItem) GetExtraProperties() map[string]interface{} {
+	if c == nil {
+		return nil
+	}
+	return c.extraProperties
+}
+
+func (c *CreateExperimentsRequestTargetingRulesItemConditionsItem) require(field *big.Int) {
+	next := new(big.Int)
+	if c.explicitFields != nil {
+		next.Set(c.explicitFields)
+	}
+	next.Or(next, field)
+	c.explicitFields = next
+}
+
+// SetField sets the Field field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateExperimentsRequestTargetingRulesItemConditionsItem) SetField(field *string) {
+	c.Field = field
+	c.require(createExperimentsRequestTargetingRulesItemConditionsItemFieldField)
+}
+
+// SetOperator sets the Operator field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateExperimentsRequestTargetingRulesItemConditionsItem) SetOperator(operator CreateExperimentsRequestTargetingRulesItemConditionsItemOperator) {
+	c.Operator = operator
+	c.require(createExperimentsRequestTargetingRulesItemConditionsItemFieldOperator)
+}
+
+// SetType sets the Type field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateExperimentsRequestTargetingRulesItemConditionsItem) SetType(type_ CreateExperimentsRequestTargetingRulesItemConditionsItemType) {
+	c.Type = type_
+	c.require(createExperimentsRequestTargetingRulesItemConditionsItemFieldType)
+}
+
+// SetValue sets the Value field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateExperimentsRequestTargetingRulesItemConditionsItem) SetValue(value any) {
+	c.Value = value
+	c.require(createExperimentsRequestTargetingRulesItemConditionsItemFieldValue)
+}
+
+func (c *CreateExperimentsRequestTargetingRulesItemConditionsItem) UnmarshalJSON(data []byte) error {
+	type unmarshaler CreateExperimentsRequestTargetingRulesItemConditionsItem
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*c = CreateExperimentsRequestTargetingRulesItemConditionsItem(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *c)
+	if err != nil {
+		return err
+	}
+	c.extraProperties = extraProperties
+	presentFields, err := internal.ExplicitFieldsFromJSON(data, createExperimentsRequestTargetingRulesItemConditionsItemNullableFields)
+	if err != nil {
+		return err
+	}
+	if presentFields != nil {
+		c.require(presentFields)
+	}
+	c.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (c *CreateExperimentsRequestTargetingRulesItemConditionsItem) MarshalJSON() ([]byte, error) {
+	type embed CreateExperimentsRequestTargetingRulesItemConditionsItem
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*c),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, c.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (c *CreateExperimentsRequestTargetingRulesItemConditionsItem) String() string {
+	if c == nil {
+		return "<nil>"
+	}
+	if len(c.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(c.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(c); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", c)
+}
+
+// Comparison to apply. `any` and `none` test whether the subject's value is in `value`. `eq` and `neq` test equality. `gt`, `gte`, `lt` and `lte` compare numbers, or `major.minor.patch` versions on `property` conditions. A condition never matches a subject that has no value for it.
+type CreateExperimentsRequestTargetingRulesItemConditionsItemOperator string
+
+const (
+	CreateExperimentsRequestTargetingRulesItemConditionsItemOperatorAny  CreateExperimentsRequestTargetingRulesItemConditionsItemOperator = "any"
+	CreateExperimentsRequestTargetingRulesItemConditionsItemOperatorNone CreateExperimentsRequestTargetingRulesItemConditionsItemOperator = "none"
+	CreateExperimentsRequestTargetingRulesItemConditionsItemOperatorEq   CreateExperimentsRequestTargetingRulesItemConditionsItemOperator = "eq"
+	CreateExperimentsRequestTargetingRulesItemConditionsItemOperatorNeq  CreateExperimentsRequestTargetingRulesItemConditionsItemOperator = "neq"
+	CreateExperimentsRequestTargetingRulesItemConditionsItemOperatorGt   CreateExperimentsRequestTargetingRulesItemConditionsItemOperator = "gt"
+	CreateExperimentsRequestTargetingRulesItemConditionsItemOperatorGte  CreateExperimentsRequestTargetingRulesItemConditionsItemOperator = "gte"
+	CreateExperimentsRequestTargetingRulesItemConditionsItemOperatorLt   CreateExperimentsRequestTargetingRulesItemConditionsItemOperator = "lt"
+	CreateExperimentsRequestTargetingRulesItemConditionsItemOperatorLte  CreateExperimentsRequestTargetingRulesItemConditionsItemOperator = "lte"
+)
+
+func NewCreateExperimentsRequestTargetingRulesItemConditionsItemOperatorFromString(s string) (CreateExperimentsRequestTargetingRulesItemConditionsItemOperator, error) {
+	switch s {
+	case "any":
+		return CreateExperimentsRequestTargetingRulesItemConditionsItemOperatorAny, nil
+	case "none":
+		return CreateExperimentsRequestTargetingRulesItemConditionsItemOperatorNone, nil
+	case "eq":
+		return CreateExperimentsRequestTargetingRulesItemConditionsItemOperatorEq, nil
+	case "neq":
+		return CreateExperimentsRequestTargetingRulesItemConditionsItemOperatorNeq, nil
+	case "gt":
+		return CreateExperimentsRequestTargetingRulesItemConditionsItemOperatorGt, nil
+	case "gte":
+		return CreateExperimentsRequestTargetingRulesItemConditionsItemOperatorGte, nil
+	case "lt":
+		return CreateExperimentsRequestTargetingRulesItemConditionsItemOperatorLt, nil
+	case "lte":
+		return CreateExperimentsRequestTargetingRulesItemConditionsItemOperatorLte, nil
+	}
+	var t CreateExperimentsRequestTargetingRulesItemConditionsItemOperator
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (c CreateExperimentsRequestTargetingRulesItemConditionsItemOperator) Ptr() *CreateExperimentsRequestTargetingRulesItemConditionsItemOperator {
+	return &c
+}
+
+// What the condition matches. `user_id` matches the subject's user ID. `account_id` matches the subject's account ID, prefixed `biz_`. `property` matches the subject property that `field` names. `flag` matches whether the boolean flag that `field` names is on for the subject. Use `eq` with `true` or `false` for a `flag` condition. When that flag is not active, the experiment is off for every subject.
+type CreateExperimentsRequestTargetingRulesItemConditionsItemType string
+
+const (
+	CreateExperimentsRequestTargetingRulesItemConditionsItemTypeUserID    CreateExperimentsRequestTargetingRulesItemConditionsItemType = "user_id"
+	CreateExperimentsRequestTargetingRulesItemConditionsItemTypeAccountID CreateExperimentsRequestTargetingRulesItemConditionsItemType = "account_id"
+	CreateExperimentsRequestTargetingRulesItemConditionsItemTypeProperty  CreateExperimentsRequestTargetingRulesItemConditionsItemType = "property"
+	CreateExperimentsRequestTargetingRulesItemConditionsItemTypeFlag      CreateExperimentsRequestTargetingRulesItemConditionsItemType = "flag"
+)
+
+func NewCreateExperimentsRequestTargetingRulesItemConditionsItemTypeFromString(s string) (CreateExperimentsRequestTargetingRulesItemConditionsItemType, error) {
+	switch s {
+	case "user_id":
+		return CreateExperimentsRequestTargetingRulesItemConditionsItemTypeUserID, nil
+	case "account_id":
+		return CreateExperimentsRequestTargetingRulesItemConditionsItemTypeAccountID, nil
+	case "property":
+		return CreateExperimentsRequestTargetingRulesItemConditionsItemTypeProperty, nil
+	case "flag":
+		return CreateExperimentsRequestTargetingRulesItemConditionsItemTypeFlag, nil
+	}
+	var t CreateExperimentsRequestTargetingRulesItemConditionsItemType
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (c CreateExperimentsRequestTargetingRulesItemConditionsItemType) Ptr() *CreateExperimentsRequestTargetingRulesItemConditionsItemType {
+	return &c
+}
+
+// What the rule does to the subjects it matches. `include` lets them in. `exclude` keeps them out, even when an `include` rule matches them. Defaults to `include`.
+type CreateExperimentsRequestTargetingRulesItemType string
+
+const (
+	CreateExperimentsRequestTargetingRulesItemTypeInclude CreateExperimentsRequestTargetingRulesItemType = "include"
+	CreateExperimentsRequestTargetingRulesItemTypeExclude CreateExperimentsRequestTargetingRulesItemType = "exclude"
+)
+
+func NewCreateExperimentsRequestTargetingRulesItemTypeFromString(s string) (CreateExperimentsRequestTargetingRulesItemType, error) {
+	switch s {
+	case "include":
+		return CreateExperimentsRequestTargetingRulesItemTypeInclude, nil
+	case "exclude":
+		return CreateExperimentsRequestTargetingRulesItemTypeExclude, nil
+	}
+	var t CreateExperimentsRequestTargetingRulesItemType
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (c CreateExperimentsRequestTargetingRulesItemType) Ptr() *CreateExperimentsRequestTargetingRulesItemType {
 	return &c
 }
 
@@ -3674,6 +4427,369 @@ func (u UpdateExperimentsRequestDecisionMode) Ptr() *UpdateExperimentsRequestDec
 }
 
 var (
+	updateExperimentsRequestTargetingRulesItemFieldConditions     = big.NewInt(1 << 0)
+	updateExperimentsRequestTargetingRulesItemFieldPassPercentage = big.NewInt(1 << 1)
+	updateExperimentsRequestTargetingRulesItemFieldType           = big.NewInt(1 << 2)
+)
+
+type UpdateExperimentsRequestTargetingRulesItem struct {
+	// Conditions of the rule. Must not be empty. The rule matches a subject only when all of its conditions match.
+	Conditions []*UpdateExperimentsRequestTargetingRulesItemConditionsItem `json:"conditions" url:"conditions"`
+	// Percentage of matching subjects that this rule lets in, from 0 to 100. Omit it to let in every matching subject. Only `include` rules accept it. Raising it keeps every subject that the rule already lets in.
+	PassPercentage *float64 `json:"pass_percentage,omitempty" url:"pass_percentage,omitempty"`
+	// What the rule does to the subjects it matches. `include` lets them in. `exclude` keeps them out, even when an `include` rule matches them. Defaults to `include`.
+	Type *UpdateExperimentsRequestTargetingRulesItemType `json:"type,omitempty" url:"type,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (u *UpdateExperimentsRequestTargetingRulesItem) GetConditions() []*UpdateExperimentsRequestTargetingRulesItemConditionsItem {
+	if u == nil {
+		return nil
+	}
+	return u.Conditions
+}
+
+func (u *UpdateExperimentsRequestTargetingRulesItem) GetPassPercentage() *float64 {
+	if u == nil {
+		return nil
+	}
+	return u.PassPercentage
+}
+
+func (u *UpdateExperimentsRequestTargetingRulesItem) GetType() *UpdateExperimentsRequestTargetingRulesItemType {
+	if u == nil {
+		return nil
+	}
+	return u.Type
+}
+
+func (u *UpdateExperimentsRequestTargetingRulesItem) GetExtraProperties() map[string]interface{} {
+	if u == nil {
+		return nil
+	}
+	return u.extraProperties
+}
+
+func (u *UpdateExperimentsRequestTargetingRulesItem) require(field *big.Int) {
+	next := new(big.Int)
+	if u.explicitFields != nil {
+		next.Set(u.explicitFields)
+	}
+	next.Or(next, field)
+	u.explicitFields = next
+}
+
+// SetConditions sets the Conditions field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateExperimentsRequestTargetingRulesItem) SetConditions(conditions []*UpdateExperimentsRequestTargetingRulesItemConditionsItem) {
+	u.Conditions = conditions
+	u.require(updateExperimentsRequestTargetingRulesItemFieldConditions)
+}
+
+// SetPassPercentage sets the PassPercentage field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateExperimentsRequestTargetingRulesItem) SetPassPercentage(passPercentage *float64) {
+	u.PassPercentage = passPercentage
+	u.require(updateExperimentsRequestTargetingRulesItemFieldPassPercentage)
+}
+
+// SetType sets the Type field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateExperimentsRequestTargetingRulesItem) SetType(type_ *UpdateExperimentsRequestTargetingRulesItemType) {
+	u.Type = type_
+	u.require(updateExperimentsRequestTargetingRulesItemFieldType)
+}
+
+func (u *UpdateExperimentsRequestTargetingRulesItem) UnmarshalJSON(data []byte) error {
+	type unmarshaler UpdateExperimentsRequestTargetingRulesItem
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*u = UpdateExperimentsRequestTargetingRulesItem(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *u)
+	if err != nil {
+		return err
+	}
+	u.extraProperties = extraProperties
+	u.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (u *UpdateExperimentsRequestTargetingRulesItem) MarshalJSON() ([]byte, error) {
+	type embed UpdateExperimentsRequestTargetingRulesItem
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*u),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, u.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (u *UpdateExperimentsRequestTargetingRulesItem) String() string {
+	if u == nil {
+		return "<nil>"
+	}
+	if len(u.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(u.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(u); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", u)
+}
+
+var (
+	updateExperimentsRequestTargetingRulesItemConditionsItemFieldField    = big.NewInt(1 << 0)
+	updateExperimentsRequestTargetingRulesItemConditionsItemFieldOperator = big.NewInt(1 << 1)
+	updateExperimentsRequestTargetingRulesItemConditionsItemFieldType     = big.NewInt(1 << 2)
+	updateExperimentsRequestTargetingRulesItemConditionsItemFieldValue    = big.NewInt(1 << 3)
+)
+
+// updateExperimentsRequestTargetingRulesItemConditionsItemNullableFields maps the wire names of UpdateExperimentsRequestTargetingRulesItemConditionsItem's nullable fields (required or optional) to their field bits.
+var updateExperimentsRequestTargetingRulesItemConditionsItemNullableFields = map[string]*big.Int{
+	"field": updateExperimentsRequestTargetingRulesItemConditionsItemFieldField,
+}
+
+type UpdateExperimentsRequestTargetingRulesItemConditionsItem struct {
+	// Property name or flag key. Required when `type` is `property` or `flag`.
+	Field *string `json:"field,omitempty" url:"field,omitempty"`
+	// Comparison to apply. `any` and `none` test whether the subject's value is in `value`. `eq` and `neq` test equality. `gt`, `gte`, `lt` and `lte` compare numbers, or `major.minor.patch` versions on `property` conditions. A condition never matches a subject that has no value for it.
+	Operator UpdateExperimentsRequestTargetingRulesItemConditionsItemOperator `json:"operator" url:"operator"`
+	// What the condition matches. `user_id` matches the subject's user ID. `account_id` matches the subject's account ID, prefixed `biz_`. `property` matches the subject property that `field` names. `flag` matches whether the boolean flag that `field` names is on for the subject. Use `eq` with `true` or `false` for a `flag` condition. When that flag is not active, the experiment is off for every subject.
+	Type  UpdateExperimentsRequestTargetingRulesItemConditionsItemType `json:"type" url:"type"`
+	Value any                                                          `json:"value" url:"value"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (u *UpdateExperimentsRequestTargetingRulesItemConditionsItem) GetField() *string {
+	if u == nil {
+		return nil
+	}
+	return u.Field
+}
+
+func (u *UpdateExperimentsRequestTargetingRulesItemConditionsItem) GetOperator() UpdateExperimentsRequestTargetingRulesItemConditionsItemOperator {
+	if u == nil {
+		return ""
+	}
+	return u.Operator
+}
+
+func (u *UpdateExperimentsRequestTargetingRulesItemConditionsItem) GetType() UpdateExperimentsRequestTargetingRulesItemConditionsItemType {
+	if u == nil {
+		return ""
+	}
+	return u.Type
+}
+
+func (u *UpdateExperimentsRequestTargetingRulesItemConditionsItem) GetValue() any {
+	if u == nil {
+		return nil
+	}
+	return u.Value
+}
+
+func (u *UpdateExperimentsRequestTargetingRulesItemConditionsItem) GetExtraProperties() map[string]interface{} {
+	if u == nil {
+		return nil
+	}
+	return u.extraProperties
+}
+
+func (u *UpdateExperimentsRequestTargetingRulesItemConditionsItem) require(field *big.Int) {
+	next := new(big.Int)
+	if u.explicitFields != nil {
+		next.Set(u.explicitFields)
+	}
+	next.Or(next, field)
+	u.explicitFields = next
+}
+
+// SetField sets the Field field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateExperimentsRequestTargetingRulesItemConditionsItem) SetField(field *string) {
+	u.Field = field
+	u.require(updateExperimentsRequestTargetingRulesItemConditionsItemFieldField)
+}
+
+// SetOperator sets the Operator field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateExperimentsRequestTargetingRulesItemConditionsItem) SetOperator(operator UpdateExperimentsRequestTargetingRulesItemConditionsItemOperator) {
+	u.Operator = operator
+	u.require(updateExperimentsRequestTargetingRulesItemConditionsItemFieldOperator)
+}
+
+// SetType sets the Type field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateExperimentsRequestTargetingRulesItemConditionsItem) SetType(type_ UpdateExperimentsRequestTargetingRulesItemConditionsItemType) {
+	u.Type = type_
+	u.require(updateExperimentsRequestTargetingRulesItemConditionsItemFieldType)
+}
+
+// SetValue sets the Value field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateExperimentsRequestTargetingRulesItemConditionsItem) SetValue(value any) {
+	u.Value = value
+	u.require(updateExperimentsRequestTargetingRulesItemConditionsItemFieldValue)
+}
+
+func (u *UpdateExperimentsRequestTargetingRulesItemConditionsItem) UnmarshalJSON(data []byte) error {
+	type unmarshaler UpdateExperimentsRequestTargetingRulesItemConditionsItem
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*u = UpdateExperimentsRequestTargetingRulesItemConditionsItem(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *u)
+	if err != nil {
+		return err
+	}
+	u.extraProperties = extraProperties
+	presentFields, err := internal.ExplicitFieldsFromJSON(data, updateExperimentsRequestTargetingRulesItemConditionsItemNullableFields)
+	if err != nil {
+		return err
+	}
+	if presentFields != nil {
+		u.require(presentFields)
+	}
+	u.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (u *UpdateExperimentsRequestTargetingRulesItemConditionsItem) MarshalJSON() ([]byte, error) {
+	type embed UpdateExperimentsRequestTargetingRulesItemConditionsItem
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*u),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, u.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (u *UpdateExperimentsRequestTargetingRulesItemConditionsItem) String() string {
+	if u == nil {
+		return "<nil>"
+	}
+	if len(u.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(u.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(u); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", u)
+}
+
+// Comparison to apply. `any` and `none` test whether the subject's value is in `value`. `eq` and `neq` test equality. `gt`, `gte`, `lt` and `lte` compare numbers, or `major.minor.patch` versions on `property` conditions. A condition never matches a subject that has no value for it.
+type UpdateExperimentsRequestTargetingRulesItemConditionsItemOperator string
+
+const (
+	UpdateExperimentsRequestTargetingRulesItemConditionsItemOperatorAny  UpdateExperimentsRequestTargetingRulesItemConditionsItemOperator = "any"
+	UpdateExperimentsRequestTargetingRulesItemConditionsItemOperatorNone UpdateExperimentsRequestTargetingRulesItemConditionsItemOperator = "none"
+	UpdateExperimentsRequestTargetingRulesItemConditionsItemOperatorEq   UpdateExperimentsRequestTargetingRulesItemConditionsItemOperator = "eq"
+	UpdateExperimentsRequestTargetingRulesItemConditionsItemOperatorNeq  UpdateExperimentsRequestTargetingRulesItemConditionsItemOperator = "neq"
+	UpdateExperimentsRequestTargetingRulesItemConditionsItemOperatorGt   UpdateExperimentsRequestTargetingRulesItemConditionsItemOperator = "gt"
+	UpdateExperimentsRequestTargetingRulesItemConditionsItemOperatorGte  UpdateExperimentsRequestTargetingRulesItemConditionsItemOperator = "gte"
+	UpdateExperimentsRequestTargetingRulesItemConditionsItemOperatorLt   UpdateExperimentsRequestTargetingRulesItemConditionsItemOperator = "lt"
+	UpdateExperimentsRequestTargetingRulesItemConditionsItemOperatorLte  UpdateExperimentsRequestTargetingRulesItemConditionsItemOperator = "lte"
+)
+
+func NewUpdateExperimentsRequestTargetingRulesItemConditionsItemOperatorFromString(s string) (UpdateExperimentsRequestTargetingRulesItemConditionsItemOperator, error) {
+	switch s {
+	case "any":
+		return UpdateExperimentsRequestTargetingRulesItemConditionsItemOperatorAny, nil
+	case "none":
+		return UpdateExperimentsRequestTargetingRulesItemConditionsItemOperatorNone, nil
+	case "eq":
+		return UpdateExperimentsRequestTargetingRulesItemConditionsItemOperatorEq, nil
+	case "neq":
+		return UpdateExperimentsRequestTargetingRulesItemConditionsItemOperatorNeq, nil
+	case "gt":
+		return UpdateExperimentsRequestTargetingRulesItemConditionsItemOperatorGt, nil
+	case "gte":
+		return UpdateExperimentsRequestTargetingRulesItemConditionsItemOperatorGte, nil
+	case "lt":
+		return UpdateExperimentsRequestTargetingRulesItemConditionsItemOperatorLt, nil
+	case "lte":
+		return UpdateExperimentsRequestTargetingRulesItemConditionsItemOperatorLte, nil
+	}
+	var t UpdateExperimentsRequestTargetingRulesItemConditionsItemOperator
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (u UpdateExperimentsRequestTargetingRulesItemConditionsItemOperator) Ptr() *UpdateExperimentsRequestTargetingRulesItemConditionsItemOperator {
+	return &u
+}
+
+// What the condition matches. `user_id` matches the subject's user ID. `account_id` matches the subject's account ID, prefixed `biz_`. `property` matches the subject property that `field` names. `flag` matches whether the boolean flag that `field` names is on for the subject. Use `eq` with `true` or `false` for a `flag` condition. When that flag is not active, the experiment is off for every subject.
+type UpdateExperimentsRequestTargetingRulesItemConditionsItemType string
+
+const (
+	UpdateExperimentsRequestTargetingRulesItemConditionsItemTypeUserID    UpdateExperimentsRequestTargetingRulesItemConditionsItemType = "user_id"
+	UpdateExperimentsRequestTargetingRulesItemConditionsItemTypeAccountID UpdateExperimentsRequestTargetingRulesItemConditionsItemType = "account_id"
+	UpdateExperimentsRequestTargetingRulesItemConditionsItemTypeProperty  UpdateExperimentsRequestTargetingRulesItemConditionsItemType = "property"
+	UpdateExperimentsRequestTargetingRulesItemConditionsItemTypeFlag      UpdateExperimentsRequestTargetingRulesItemConditionsItemType = "flag"
+)
+
+func NewUpdateExperimentsRequestTargetingRulesItemConditionsItemTypeFromString(s string) (UpdateExperimentsRequestTargetingRulesItemConditionsItemType, error) {
+	switch s {
+	case "user_id":
+		return UpdateExperimentsRequestTargetingRulesItemConditionsItemTypeUserID, nil
+	case "account_id":
+		return UpdateExperimentsRequestTargetingRulesItemConditionsItemTypeAccountID, nil
+	case "property":
+		return UpdateExperimentsRequestTargetingRulesItemConditionsItemTypeProperty, nil
+	case "flag":
+		return UpdateExperimentsRequestTargetingRulesItemConditionsItemTypeFlag, nil
+	}
+	var t UpdateExperimentsRequestTargetingRulesItemConditionsItemType
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (u UpdateExperimentsRequestTargetingRulesItemConditionsItemType) Ptr() *UpdateExperimentsRequestTargetingRulesItemConditionsItemType {
+	return &u
+}
+
+// What the rule does to the subjects it matches. `include` lets them in. `exclude` keeps them out, even when an `include` rule matches them. Defaults to `include`.
+type UpdateExperimentsRequestTargetingRulesItemType string
+
+const (
+	UpdateExperimentsRequestTargetingRulesItemTypeInclude UpdateExperimentsRequestTargetingRulesItemType = "include"
+	UpdateExperimentsRequestTargetingRulesItemTypeExclude UpdateExperimentsRequestTargetingRulesItemType = "exclude"
+)
+
+func NewUpdateExperimentsRequestTargetingRulesItemTypeFromString(s string) (UpdateExperimentsRequestTargetingRulesItemType, error) {
+	switch s {
+	case "include":
+		return UpdateExperimentsRequestTargetingRulesItemTypeInclude, nil
+	case "exclude":
+		return UpdateExperimentsRequestTargetingRulesItemTypeExclude, nil
+	}
+	var t UpdateExperimentsRequestTargetingRulesItemType
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (u UpdateExperimentsRequestTargetingRulesItemType) Ptr() *UpdateExperimentsRequestTargetingRulesItemType {
+	return &u
+}
+
+var (
 	updateExperimentsRequestVariantsItemFieldName            = big.NewInt(1 << 0)
 	updateExperimentsRequestVariantsItemFieldRelatedResource = big.NewInt(1 << 1)
 	updateExperimentsRequestVariantsItemFieldWeight          = big.NewInt(1 << 2)
@@ -3800,7 +4916,8 @@ var (
 	updateExperimentsRequestFieldDecisionMode    = big.NewInt(1 << 3)
 	updateExperimentsRequestFieldHypothesis      = big.NewInt(1 << 4)
 	updateExperimentsRequestFieldRelatedResource = big.NewInt(1 << 5)
-	updateExperimentsRequestFieldVariants        = big.NewInt(1 << 6)
+	updateExperimentsRequestFieldTargetingRules  = big.NewInt(1 << 6)
+	updateExperimentsRequestFieldVariants        = big.NewInt(1 << 7)
 )
 
 type UpdateExperimentsRequest struct {
@@ -3815,6 +4932,8 @@ type UpdateExperimentsRequest struct {
 	Hypothesis *string `json:"hypothesis,omitempty" url:"-"`
 	// Resource owned by the account that this experiment is bound to, such as an app or product. `null` when unbound. Fixed once the experiment first activates.
 	RelatedResource *ExperimentResourceReference `json:"related_resource,omitempty" url:"-"`
+	// Rules that decide which subjects qualify for the experiment. A subject that matches an `exclude` rule never qualifies. When there are `include` rules, a subject must match one of them and fall within its `pass_percentage`. Empty means every subject qualifies. Must be empty for a `beforeafter` experiment.
+	TargetingRules []*UpdateExperimentsRequestTargetingRulesItem `json:"targeting_rules,omitempty" url:"-"`
 	// Grow treatment allocation. Pass every existing treatment with an equal-or-higher weight; append new names to add arms. Weights never decrease and arms are never removed. Omit to leave unchanged.
 	Variants []*UpdateExperimentsRequestVariantsItem `json:"variants,omitempty" url:"-"`
 
@@ -3871,6 +4990,13 @@ func (u *UpdateExperimentsRequest) SetHypothesis(hypothesis *string) {
 func (u *UpdateExperimentsRequest) SetRelatedResource(relatedResource *ExperimentResourceReference) {
 	u.RelatedResource = relatedResource
 	u.require(updateExperimentsRequestFieldRelatedResource)
+}
+
+// SetTargetingRules sets the TargetingRules field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateExperimentsRequest) SetTargetingRules(targetingRules []*UpdateExperimentsRequestTargetingRulesItem) {
+	u.TargetingRules = targetingRules
+	u.require(updateExperimentsRequestFieldTargetingRules)
 }
 
 // SetVariants sets the Variants field and marks it as non-optional;

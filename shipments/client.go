@@ -128,7 +128,7 @@ func (c *Client) List(
 	return pager.GetPage(ctx, request.After)
 }
 
-// Attaches a carrier tracking number to a payment and begins tracking it.
+// Attaches a carrier tracking number to a payment and begins tracking it, up to 50 orders per tracking number.
 //
 // Example:
 //
@@ -211,7 +211,7 @@ func (c *Client) Retrieve(
 	return response.Body, nil
 }
 
-// Updates a shipment's tracking number and re-tracks it with the carrier.
+// Updates a shipment's tracking number and re-tracks it with the carrier, up to 50 orders per tracking number.
 //
 // Example:
 //

@@ -32,3 +32,28 @@ func (c *Client) WaitForBuild(
 		return c.Build(connection, request, requestOptions...)
 	}, until, opts...)
 }
+
+// WatchPlatformTrends streams PlatformTrends's answer now and each time it changes, until the stream
+// ends; see package live.
+func (c *Client) WatchPlatformTrends(
+	ctx context.Context,
+	request *stats.PlatformTrendsReportsRequest,
+	opts ...live.WatchOption,
+) *live.Stream[*stats.PlatformTrendsReportsResponse] {
+	return live.Watch(ctx, c.options.HTTPClient, func(connection context.Context, requestOptions ...option.RequestOption) (*stats.PlatformTrendsReportsResponse, error) {
+		return c.PlatformTrends(connection, request, requestOptions...)
+	}, opts...)
+}
+
+// WaitForPlatformTrends returns the first of PlatformTrends's answers that until accepts, the current
+// one included; see package live.
+func (c *Client) WaitForPlatformTrends(
+	ctx context.Context,
+	request *stats.PlatformTrendsReportsRequest,
+	until func(*stats.PlatformTrendsReportsResponse) bool,
+	opts ...live.WaitForOption,
+) (*stats.PlatformTrendsReportsResponse, error) {
+	return live.WaitFor(ctx, c.options.HTTPClient, func(connection context.Context, requestOptions ...option.RequestOption) (*stats.PlatformTrendsReportsResponse, error) {
+		return c.PlatformTrends(connection, request, requestOptions...)
+	}, until, opts...)
+}
