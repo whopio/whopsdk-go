@@ -539,6 +539,7 @@ const (
 	AiChatAgentIdentifiersGeneral          AiChatAgentIdentifiers = "general"
 	AiChatAgentIdentifiersSupport          AiChatAgentIdentifiers = "support"
 	AiChatAgentIdentifiersAutomationEditor AiChatAgentIdentifiers = "automation_editor"
+	AiChatAgentIdentifiersCustomerAgent    AiChatAgentIdentifiers = "customer_agent"
 )
 
 func NewAiChatAgentIdentifiersFromString(s string) (AiChatAgentIdentifiers, error) {
@@ -549,6 +550,8 @@ func NewAiChatAgentIdentifiersFromString(s string) (AiChatAgentIdentifiers, erro
 		return AiChatAgentIdentifiersSupport, nil
 	case "automation_editor":
 		return AiChatAgentIdentifiersAutomationEditor, nil
+	case "customer_agent":
+		return AiChatAgentIdentifiersCustomerAgent, nil
 	}
 	var t AiChatAgentIdentifiers
 	return "", fmt.Errorf("%s is not a valid %T", s, t)
