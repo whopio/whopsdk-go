@@ -207814,6 +207814,13 @@ func TestEnumLedgerActivityLineType(t *testing.T) {
 		assert.Equal(t, LedgerActivityLineType("high_risk_merchant_fee"), val, "enum value should match expected wire value")
 	})
 
+	t.Run("NewFromString_dispute_insurance_fee", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewLedgerActivityLineTypeFromString("dispute_insurance_fee")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, LedgerActivityLineType("dispute_insurance_fee"), val, "enum value should match expected wire value")
+	})
+
 	t.Run("NewFromString_fraud_prevention_fee", func(t *testing.T) {
 		t.Parallel()
 		val, err := NewLedgerActivityLineTypeFromString("fraud_prevention_fee")
@@ -216529,6 +216536,13 @@ func TestEnumSpecificFeeOrigins(t *testing.T) {
 		val, err := NewSpecificFeeOriginsFromString("high_risk_merchant_fee")
 		assert.NoError(t, err, "valid enum value should not return error")
 		assert.Equal(t, SpecificFeeOrigins("high_risk_merchant_fee"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_dispute_insurance_fee", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewSpecificFeeOriginsFromString("dispute_insurance_fee")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, SpecificFeeOrigins("dispute_insurance_fee"), val, "enum value should match expected wire value")
 	})
 
 	t.Run("NewFromString_economic_intelligence_percentage_fee", func(t *testing.T) {

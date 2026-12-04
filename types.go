@@ -28503,6 +28503,7 @@ const (
 	LedgerActivityLineTypeWhopProcessingFee                         LedgerActivityLineType = "whop_processing_fee"
 	LedgerActivityLineTypeEconomicIntelligencePercentageFee         LedgerActivityLineType = "economic_intelligence_percentage_fee"
 	LedgerActivityLineTypeHighRiskMerchantFee                       LedgerActivityLineType = "high_risk_merchant_fee"
+	LedgerActivityLineTypeDisputeInsuranceFee                       LedgerActivityLineType = "dispute_insurance_fee"
 	LedgerActivityLineTypeFraudPreventionFee                        LedgerActivityLineType = "fraud_prevention_fee"
 	LedgerActivityLineTypeBuyerFee                                  LedgerActivityLineType = "buyer_fee"
 	LedgerActivityLineTypeSalesTaxFee                               LedgerActivityLineType = "sales_tax_fee"
@@ -28892,6 +28893,8 @@ func NewLedgerActivityLineTypeFromString(s string) (LedgerActivityLineType, erro
 		return LedgerActivityLineTypeEconomicIntelligencePercentageFee, nil
 	case "high_risk_merchant_fee":
 		return LedgerActivityLineTypeHighRiskMerchantFee, nil
+	case "dispute_insurance_fee":
+		return LedgerActivityLineTypeDisputeInsuranceFee, nil
 	case "fraud_prevention_fee":
 		return LedgerActivityLineTypeFraudPreventionFee, nil
 	case "buyer_fee":
@@ -77839,6 +77842,7 @@ const (
 	SpecificFeeOriginsRevsharePercentageFee             SpecificFeeOrigins = "revshare_percentage_fee"
 	SpecificFeeOriginsApplicationFee                    SpecificFeeOrigins = "application_fee"
 	SpecificFeeOriginsHighRiskMerchantFee               SpecificFeeOrigins = "high_risk_merchant_fee"
+	SpecificFeeOriginsDisputeInsuranceFee               SpecificFeeOrigins = "dispute_insurance_fee"
 	SpecificFeeOriginsEconomicIntelligencePercentageFee SpecificFeeOrigins = "economic_intelligence_percentage_fee"
 	SpecificFeeOriginsPaymentReturnFee                  SpecificFeeOrigins = "payment_return_fee"
 )
@@ -77911,6 +77915,8 @@ func NewSpecificFeeOriginsFromString(s string) (SpecificFeeOrigins, error) {
 		return SpecificFeeOriginsApplicationFee, nil
 	case "high_risk_merchant_fee":
 		return SpecificFeeOriginsHighRiskMerchantFee, nil
+	case "dispute_insurance_fee":
+		return SpecificFeeOriginsDisputeInsuranceFee, nil
 	case "economic_intelligence_percentage_fee":
 		return SpecificFeeOriginsEconomicIntelligencePercentageFee, nil
 	case "payment_return_fee":

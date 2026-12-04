@@ -308,6 +308,7 @@ const (
 	ListFinancialActivityRequestLineTypesItemCurrencyConversionOutgoing                ListFinancialActivityRequestLineTypesItem = "currency_conversion_outgoing"
 	ListFinancialActivityRequestLineTypesItemDisputeAlertFee                           ListFinancialActivityRequestLineTypesItem = "dispute_alert_fee"
 	ListFinancialActivityRequestLineTypesItemDisputeHoldAdjustment                     ListFinancialActivityRequestLineTypesItem = "dispute_hold_adjustment"
+	ListFinancialActivityRequestLineTypesItemDisputeInsuranceFee                       ListFinancialActivityRequestLineTypesItem = "dispute_insurance_fee"
 	ListFinancialActivityRequestLineTypesItemDisputeRepresentmentFee                   ListFinancialActivityRequestLineTypesItem = "dispute_representment_fee"
 	ListFinancialActivityRequestLineTypesItemEconomicIntelligencePercentageFee         ListFinancialActivityRequestLineTypesItem = "economic_intelligence_percentage_fee"
 	ListFinancialActivityRequestLineTypesItemExternalCardLoadDeposit                   ListFinancialActivityRequestLineTypesItem = "external_card_load_deposit"
@@ -516,6 +517,8 @@ func NewListFinancialActivityRequestLineTypesItemFromString(s string) (ListFinan
 		return ListFinancialActivityRequestLineTypesItemDisputeAlertFee, nil
 	case "dispute_hold_adjustment":
 		return ListFinancialActivityRequestLineTypesItemDisputeHoldAdjustment, nil
+	case "dispute_insurance_fee":
+		return ListFinancialActivityRequestLineTypesItemDisputeInsuranceFee, nil
 	case "dispute_representment_fee":
 		return ListFinancialActivityRequestLineTypesItemDisputeRepresentmentFee, nil
 	case "economic_intelligence_percentage_fee":

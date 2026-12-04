@@ -244,6 +244,7 @@ const (
 	RetrieveFinancialReportsRequestLineTypesItemCurrencyConversionOutgoing                RetrieveFinancialReportsRequestLineTypesItem = "currency_conversion_outgoing"
 	RetrieveFinancialReportsRequestLineTypesItemDisputeAlertFee                           RetrieveFinancialReportsRequestLineTypesItem = "dispute_alert_fee"
 	RetrieveFinancialReportsRequestLineTypesItemDisputeHoldAdjustment                     RetrieveFinancialReportsRequestLineTypesItem = "dispute_hold_adjustment"
+	RetrieveFinancialReportsRequestLineTypesItemDisputeInsuranceFee                       RetrieveFinancialReportsRequestLineTypesItem = "dispute_insurance_fee"
 	RetrieveFinancialReportsRequestLineTypesItemDisputeRepresentmentFee                   RetrieveFinancialReportsRequestLineTypesItem = "dispute_representment_fee"
 	RetrieveFinancialReportsRequestLineTypesItemEconomicIntelligencePercentageFee         RetrieveFinancialReportsRequestLineTypesItem = "economic_intelligence_percentage_fee"
 	RetrieveFinancialReportsRequestLineTypesItemExternalCardLoadDeposit                   RetrieveFinancialReportsRequestLineTypesItem = "external_card_load_deposit"
@@ -452,6 +453,8 @@ func NewRetrieveFinancialReportsRequestLineTypesItemFromString(s string) (Retrie
 		return RetrieveFinancialReportsRequestLineTypesItemDisputeAlertFee, nil
 	case "dispute_hold_adjustment":
 		return RetrieveFinancialReportsRequestLineTypesItemDisputeHoldAdjustment, nil
+	case "dispute_insurance_fee":
+		return RetrieveFinancialReportsRequestLineTypesItemDisputeInsuranceFee, nil
 	case "dispute_representment_fee":
 		return RetrieveFinancialReportsRequestLineTypesItemDisputeRepresentmentFee, nil
 	case "economic_intelligence_percentage_fee":
@@ -2015,6 +2018,7 @@ const (
 	RetrieveFinancialReportsResponseRowsItemLineCategoryDisputeHold                               RetrieveFinancialReportsResponseRowsItemLineCategory = "dispute_hold"
 	RetrieveFinancialReportsResponseRowsItemLineCategoryDisputeHoldAdjustment                     RetrieveFinancialReportsResponseRowsItemLineCategory = "dispute_hold_adjustment"
 	RetrieveFinancialReportsResponseRowsItemLineCategoryDisputeHoldBlocked                        RetrieveFinancialReportsResponseRowsItemLineCategory = "dispute_hold_blocked"
+	RetrieveFinancialReportsResponseRowsItemLineCategoryDisputeInsuranceFee                       RetrieveFinancialReportsResponseRowsItemLineCategory = "dispute_insurance_fee"
 	RetrieveFinancialReportsResponseRowsItemLineCategoryDisputeManagementFee                      RetrieveFinancialReportsResponseRowsItemLineCategory = "dispute_management_fee"
 	RetrieveFinancialReportsResponseRowsItemLineCategoryDisputePayableClearing                    RetrieveFinancialReportsResponseRowsItemLineCategory = "dispute_payable_clearing"
 	RetrieveFinancialReportsResponseRowsItemLineCategoryDisputePayableReversal                    RetrieveFinancialReportsResponseRowsItemLineCategory = "dispute_payable_reversal"
@@ -2460,6 +2464,8 @@ func NewRetrieveFinancialReportsResponseRowsItemLineCategoryFromString(s string)
 		return RetrieveFinancialReportsResponseRowsItemLineCategoryDisputeHoldAdjustment, nil
 	case "dispute_hold_blocked":
 		return RetrieveFinancialReportsResponseRowsItemLineCategoryDisputeHoldBlocked, nil
+	case "dispute_insurance_fee":
+		return RetrieveFinancialReportsResponseRowsItemLineCategoryDisputeInsuranceFee, nil
 	case "dispute_management_fee":
 		return RetrieveFinancialReportsResponseRowsItemLineCategoryDisputeManagementFee, nil
 	case "dispute_payable_clearing":

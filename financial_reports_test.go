@@ -4248,6 +4248,13 @@ func TestEnumRetrieveFinancialReportsRequestLineTypesItem(t *testing.T) {
 		assert.Equal(t, RetrieveFinancialReportsRequestLineTypesItem("dispute_hold_adjustment"), val, "enum value should match expected wire value")
 	})
 
+	t.Run("NewFromString_dispute_insurance_fee", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewRetrieveFinancialReportsRequestLineTypesItemFromString("dispute_insurance_fee")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, RetrieveFinancialReportsRequestLineTypesItem("dispute_insurance_fee"), val, "enum value should match expected wire value")
+	})
+
 	t.Run("NewFromString_dispute_representment_fee", func(t *testing.T) {
 		t.Parallel()
 		val, err := NewRetrieveFinancialReportsRequestLineTypesItemFromString("dispute_representment_fee")
@@ -6171,6 +6178,13 @@ func TestEnumRetrieveFinancialReportsResponseRowsItemLineCategory(t *testing.T) 
 		val, err := NewRetrieveFinancialReportsResponseRowsItemLineCategoryFromString("dispute_hold_blocked")
 		assert.NoError(t, err, "valid enum value should not return error")
 		assert.Equal(t, RetrieveFinancialReportsResponseRowsItemLineCategory("dispute_hold_blocked"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_dispute_insurance_fee", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewRetrieveFinancialReportsResponseRowsItemLineCategoryFromString("dispute_insurance_fee")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, RetrieveFinancialReportsResponseRowsItemLineCategory("dispute_insurance_fee"), val, "enum value should match expected wire value")
 	})
 
 	t.Run("NewFromString_dispute_management_fee", func(t *testing.T) {
