@@ -1192,9 +1192,11 @@ var (
 	listStatsResponseDataItemFieldDescription       = big.NewInt(1 << 3)
 	listStatsResponseDataItemFieldIntervals         = big.NewInt(1 << 4)
 	listStatsResponseDataItemFieldKey               = big.NewInt(1 << 5)
-	listStatsResponseDataItemFieldModes             = big.NewInt(1 << 6)
-	listStatsResponseDataItemFieldProperties        = big.NewInt(1 << 7)
-	listStatsResponseDataItemFieldUnit              = big.NewInt(1 << 8)
+	listStatsResponseDataItemFieldLive              = big.NewInt(1 << 6)
+	listStatsResponseDataItemFieldModeParams        = big.NewInt(1 << 7)
+	listStatsResponseDataItemFieldModes             = big.NewInt(1 << 8)
+	listStatsResponseDataItemFieldProperties        = big.NewInt(1 << 9)
+	listStatsResponseDataItemFieldUnit              = big.NewInt(1 << 10)
 )
 
 // listStatsResponseDataItemNullableFields maps the wire names of ListStatsResponseDataItem's nullable fields (required or optional) to their field bits.
@@ -1215,9 +1217,13 @@ type ListStatsResponseDataItem struct {
 	Intervals []string `json:"intervals" url:"intervals"`
 	// Key of the metric. Pass it in `metrics`.
 	Key string `json:"key" url:"key"`
+	// Whether a time series or report of the metric can get live updates. A read that also names a metric that is not live gets no live updates. With `breakdown_by` or the `average` aggregation, a live update reads the values again after a change.
+	Live bool `json:"live" url:"live"`
+	// Params that each value of `mode` takes to name whose figures a read covers.
+	ModeParams []*ListStatsResponseDataItemModeParamsItem `json:"mode_params" url:"mode_params"`
 	// Values of `mode` that the metric takes.
 	Modes []string `json:"modes" url:"modes"`
-	// Properties that filter the metric or break it down.
+	// Properties that filter the metric or break it down. A filter by one property with a breakdown by another can return a 400 error.
 	Properties []*ListStatsResponseDataItemPropertiesItem `json:"properties" url:"properties"`
 	// Unit of the values of the metric.
 	Unit ListStatsResponseDataItemUnit `json:"unit" url:"unit"`
@@ -1269,6 +1275,20 @@ func (l *ListStatsResponseDataItem) GetKey() string {
 		return ""
 	}
 	return l.Key
+}
+
+func (l *ListStatsResponseDataItem) GetLive() bool {
+	if l == nil {
+		return false
+	}
+	return l.Live
+}
+
+func (l *ListStatsResponseDataItem) GetModeParams() []*ListStatsResponseDataItemModeParamsItem {
+	if l == nil {
+		return nil
+	}
+	return l.ModeParams
 }
 
 func (l *ListStatsResponseDataItem) GetModes() []string {
@@ -1348,6 +1368,20 @@ func (l *ListStatsResponseDataItem) SetIntervals(intervals []string) {
 func (l *ListStatsResponseDataItem) SetKey(key string) {
 	l.Key = key
 	l.require(listStatsResponseDataItemFieldKey)
+}
+
+// SetLive sets the Live field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *ListStatsResponseDataItem) SetLive(live bool) {
+	l.Live = live
+	l.require(listStatsResponseDataItemFieldLive)
+}
+
+// SetModeParams sets the ModeParams field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *ListStatsResponseDataItem) SetModeParams(modeParams []*ListStatsResponseDataItemModeParamsItem) {
+	l.ModeParams = modeParams
+	l.require(listStatsResponseDataItemFieldModeParams)
 }
 
 // SetModes sets the Modes field and marks it as non-optional;
@@ -1599,8 +1633,171 @@ func (l ListStatsResponseDataItemCohortAnchorsItemMode) Ptr() *ListStatsResponse
 }
 
 var (
-	listStatsResponseDataItemPropertiesItemFieldDescription = big.NewInt(1 << 0)
-	listStatsResponseDataItemPropertiesItemFieldKey         = big.NewInt(1 << 1)
+	listStatsResponseDataItemModeParamsItemFieldMode   = big.NewInt(1 << 0)
+	listStatsResponseDataItemModeParamsItemFieldParams = big.NewInt(1 << 1)
+)
+
+type ListStatsResponseDataItemModeParamsItem struct {
+	// Value of `mode`.
+	Mode ListStatsResponseDataItemModeParamsItemMode `json:"mode" url:"mode"`
+	// Params that name the account or user whose figures a read in the mode covers. Empty when the mode takes no account. Pass one of them, unless the credential acts for one account. `account_ids` takes 1 to 50 accounts.
+	Params []ListStatsResponseDataItemModeParamsItemParamsItem `json:"params" url:"params"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (l *ListStatsResponseDataItemModeParamsItem) GetMode() ListStatsResponseDataItemModeParamsItemMode {
+	if l == nil {
+		return ""
+	}
+	return l.Mode
+}
+
+func (l *ListStatsResponseDataItemModeParamsItem) GetParams() []ListStatsResponseDataItemModeParamsItemParamsItem {
+	if l == nil {
+		return nil
+	}
+	return l.Params
+}
+
+func (l *ListStatsResponseDataItemModeParamsItem) GetExtraProperties() map[string]interface{} {
+	if l == nil {
+		return nil
+	}
+	return l.extraProperties
+}
+
+func (l *ListStatsResponseDataItemModeParamsItem) require(field *big.Int) {
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
+	}
+	next.Or(next, field)
+	l.explicitFields = next
+}
+
+// SetMode sets the Mode field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *ListStatsResponseDataItemModeParamsItem) SetMode(mode ListStatsResponseDataItemModeParamsItemMode) {
+	l.Mode = mode
+	l.require(listStatsResponseDataItemModeParamsItemFieldMode)
+}
+
+// SetParams sets the Params field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *ListStatsResponseDataItemModeParamsItem) SetParams(params []ListStatsResponseDataItemModeParamsItemParamsItem) {
+	l.Params = params
+	l.require(listStatsResponseDataItemModeParamsItemFieldParams)
+}
+
+func (l *ListStatsResponseDataItemModeParamsItem) UnmarshalJSON(data []byte) error {
+	type unmarshaler ListStatsResponseDataItemModeParamsItem
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*l = ListStatsResponseDataItemModeParamsItem(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *l)
+	if err != nil {
+		return err
+	}
+	l.extraProperties = extraProperties
+	l.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (l *ListStatsResponseDataItemModeParamsItem) MarshalJSON() ([]byte, error) {
+	type embed ListStatsResponseDataItemModeParamsItem
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*l),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, l.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (l *ListStatsResponseDataItemModeParamsItem) String() string {
+	if l == nil {
+		return "<nil>"
+	}
+	if len(l.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(l.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(l); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", l)
+}
+
+// Value of `mode`.
+type ListStatsResponseDataItemModeParamsItemMode string
+
+const (
+	ListStatsResponseDataItemModeParamsItemModeGlobal    ListStatsResponseDataItemModeParamsItemMode = "global"
+	ListStatsResponseDataItemModeParamsItemModeOwner     ListStatsResponseDataItemModeParamsItemMode = "owner"
+	ListStatsResponseDataItemModeParamsItemModePartners  ListStatsResponseDataItemModeParamsItemMode = "partners"
+	ListStatsResponseDataItemModeParamsItemModePlatforms ListStatsResponseDataItemModeParamsItemMode = "platforms"
+	ListStatsResponseDataItemModeParamsItemModePublic    ListStatsResponseDataItemModeParamsItemMode = "public"
+)
+
+func NewListStatsResponseDataItemModeParamsItemModeFromString(s string) (ListStatsResponseDataItemModeParamsItemMode, error) {
+	switch s {
+	case "global":
+		return ListStatsResponseDataItemModeParamsItemModeGlobal, nil
+	case "owner":
+		return ListStatsResponseDataItemModeParamsItemModeOwner, nil
+	case "partners":
+		return ListStatsResponseDataItemModeParamsItemModePartners, nil
+	case "platforms":
+		return ListStatsResponseDataItemModeParamsItemModePlatforms, nil
+	case "public":
+		return ListStatsResponseDataItemModeParamsItemModePublic, nil
+	}
+	var t ListStatsResponseDataItemModeParamsItemMode
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (l ListStatsResponseDataItemModeParamsItemMode) Ptr() *ListStatsResponseDataItemModeParamsItemMode {
+	return &l
+}
+
+type ListStatsResponseDataItemModeParamsItemParamsItem string
+
+const (
+	ListStatsResponseDataItemModeParamsItemParamsItemAccountID  ListStatsResponseDataItemModeParamsItemParamsItem = "account_id"
+	ListStatsResponseDataItemModeParamsItemParamsItemAccountIDs ListStatsResponseDataItemModeParamsItemParamsItem = "account_ids"
+	ListStatsResponseDataItemModeParamsItemParamsItemUserID     ListStatsResponseDataItemModeParamsItemParamsItem = "user_id"
+)
+
+func NewListStatsResponseDataItemModeParamsItemParamsItemFromString(s string) (ListStatsResponseDataItemModeParamsItemParamsItem, error) {
+	switch s {
+	case "account_id":
+		return ListStatsResponseDataItemModeParamsItemParamsItemAccountID, nil
+	case "account_ids":
+		return ListStatsResponseDataItemModeParamsItemParamsItemAccountIDs, nil
+	case "user_id":
+		return ListStatsResponseDataItemModeParamsItemParamsItemUserID, nil
+	}
+	var t ListStatsResponseDataItemModeParamsItemParamsItem
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (l ListStatsResponseDataItemModeParamsItemParamsItem) Ptr() *ListStatsResponseDataItemModeParamsItemParamsItem {
+	return &l
+}
+
+var (
+	listStatsResponseDataItemPropertiesItemFieldBreakdownModes = big.NewInt(1 << 0)
+	listStatsResponseDataItemPropertiesItemFieldDescription    = big.NewInt(1 << 1)
+	listStatsResponseDataItemPropertiesItemFieldKey            = big.NewInt(1 << 2)
+	listStatsResponseDataItemPropertiesItemFieldModes          = big.NewInt(1 << 3)
 )
 
 // listStatsResponseDataItemPropertiesItemNullableFields maps the wire names of ListStatsResponseDataItemPropertiesItem's nullable fields (required or optional) to their field bits.
@@ -1609,16 +1806,27 @@ var listStatsResponseDataItemPropertiesItemNullableFields = map[string]*big.Int{
 }
 
 type ListStatsResponseDataItemPropertiesItem struct {
+	// Values of `mode` in which `breakdown_by` takes the property. The property breaks the metric down only in these modes. Empty when the metric cannot be broken down.
+	BreakdownModes []string `json:"breakdown_modes" url:"breakdown_modes"`
 	// What the property is.
 	Description *string `json:"description,omitempty" url:"description,omitempty"`
 	// Key of the property. Pass it as `breakdown_by`, or as a filter with a comma-separated list of values.
 	Key string `json:"key" url:"key"`
+	// Values of `mode` in which the property filters the metric. A read in another mode that filters by it returns a 400 error.
+	Modes []string `json:"modes" url:"modes"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
 
 	extraProperties map[string]interface{}
 	rawJSON         json.RawMessage
+}
+
+func (l *ListStatsResponseDataItemPropertiesItem) GetBreakdownModes() []string {
+	if l == nil {
+		return nil
+	}
+	return l.BreakdownModes
 }
 
 func (l *ListStatsResponseDataItemPropertiesItem) GetDescription() *string {
@@ -1633,6 +1841,13 @@ func (l *ListStatsResponseDataItemPropertiesItem) GetKey() string {
 		return ""
 	}
 	return l.Key
+}
+
+func (l *ListStatsResponseDataItemPropertiesItem) GetModes() []string {
+	if l == nil {
+		return nil
+	}
+	return l.Modes
 }
 
 func (l *ListStatsResponseDataItemPropertiesItem) GetExtraProperties() map[string]interface{} {
@@ -1651,6 +1866,13 @@ func (l *ListStatsResponseDataItemPropertiesItem) require(field *big.Int) {
 	l.explicitFields = next
 }
 
+// SetBreakdownModes sets the BreakdownModes field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *ListStatsResponseDataItemPropertiesItem) SetBreakdownModes(breakdownModes []string) {
+	l.BreakdownModes = breakdownModes
+	l.require(listStatsResponseDataItemPropertiesItemFieldBreakdownModes)
+}
+
 // SetDescription sets the Description field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
 func (l *ListStatsResponseDataItemPropertiesItem) SetDescription(description *string) {
@@ -1663,6 +1885,13 @@ func (l *ListStatsResponseDataItemPropertiesItem) SetDescription(description *st
 func (l *ListStatsResponseDataItemPropertiesItem) SetKey(key string) {
 	l.Key = key
 	l.require(listStatsResponseDataItemPropertiesItemFieldKey)
+}
+
+// SetModes sets the Modes field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *ListStatsResponseDataItemPropertiesItem) SetModes(modes []string) {
+	l.Modes = modes
+	l.require(listStatsResponseDataItemPropertiesItemFieldModes)
 }
 
 func (l *ListStatsResponseDataItemPropertiesItem) UnmarshalJSON(data []byte) error {
