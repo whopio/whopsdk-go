@@ -209715,6 +209715,20 @@ func TestEnumLedgerActivityLineType(t *testing.T) {
 		assert.Equal(t, LedgerActivityLineType("platform_balance_transfer_outgoing"), val, "enum value should match expected wire value")
 	})
 
+	t.Run("NewFromString_subaccount_negative_balance_settlement_outgoing", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewLedgerActivityLineTypeFromString("subaccount_negative_balance_settlement_outgoing")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, LedgerActivityLineType("subaccount_negative_balance_settlement_outgoing"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_subaccount_negative_balance_settlement_incoming", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewLedgerActivityLineTypeFromString("subaccount_negative_balance_settlement_incoming")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, LedgerActivityLineType("subaccount_negative_balance_settlement_incoming"), val, "enum value should match expected wire value")
+	})
+
 	t.Run("NewFromString_platform_balance_transfer_incoming", func(t *testing.T) {
 		t.Parallel()
 		val, err := NewLedgerActivityLineTypeFromString("platform_balance_transfer_incoming")

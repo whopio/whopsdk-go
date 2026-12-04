@@ -4948,6 +4948,20 @@ func TestEnumRetrieveFinancialReportsRequestLineTypesItem(t *testing.T) {
 		assert.Equal(t, RetrieveFinancialReportsRequestLineTypesItem("stripe_international_processing_fee"), val, "enum value should match expected wire value")
 	})
 
+	t.Run("NewFromString_subaccount_negative_balance_settlement_incoming", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewRetrieveFinancialReportsRequestLineTypesItemFromString("subaccount_negative_balance_settlement_incoming")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, RetrieveFinancialReportsRequestLineTypesItem("subaccount_negative_balance_settlement_incoming"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_subaccount_negative_balance_settlement_outgoing", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewRetrieveFinancialReportsRequestLineTypesItemFromString("subaccount_negative_balance_settlement_outgoing")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, RetrieveFinancialReportsRequestLineTypesItem("subaccount_negative_balance_settlement_outgoing"), val, "enum value should match expected wire value")
+	})
+
 	t.Run("NewFromString_swap_fee", func(t *testing.T) {
 		t.Parallel()
 		val, err := NewRetrieveFinancialReportsRequestLineTypesItemFromString("swap_fee")
@@ -7844,6 +7858,20 @@ func TestEnumRetrieveFinancialReportsResponseRowsItemLineCategory(t *testing.T) 
 		val, err := NewRetrieveFinancialReportsResponseRowsItemLineCategoryFromString("stripe_international_processing_fee")
 		assert.NoError(t, err, "valid enum value should not return error")
 		assert.Equal(t, RetrieveFinancialReportsResponseRowsItemLineCategory("stripe_international_processing_fee"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_subaccount_negative_balance_settlement_incoming", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewRetrieveFinancialReportsResponseRowsItemLineCategoryFromString("subaccount_negative_balance_settlement_incoming")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, RetrieveFinancialReportsResponseRowsItemLineCategory("subaccount_negative_balance_settlement_incoming"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_subaccount_negative_balance_settlement_outgoing", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewRetrieveFinancialReportsResponseRowsItemLineCategoryFromString("subaccount_negative_balance_settlement_outgoing")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, RetrieveFinancialReportsResponseRowsItemLineCategory("subaccount_negative_balance_settlement_outgoing"), val, "enum value should match expected wire value")
 	})
 
 	t.Run("NewFromString_swap_fee", func(t *testing.T) {
