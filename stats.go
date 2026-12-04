@@ -1191,8 +1191,8 @@ var (
 	listStatsResponseDataItemFieldCumulativeWindows = big.NewInt(1 << 2)
 	listStatsResponseDataItemFieldDescription       = big.NewInt(1 << 3)
 	listStatsResponseDataItemFieldIntervals         = big.NewInt(1 << 4)
-	listStatsResponseDataItemFieldKey               = big.NewInt(1 << 5)
-	listStatsResponseDataItemFieldLive              = big.NewInt(1 << 6)
+	listStatsResponseDataItemFieldIsLive            = big.NewInt(1 << 5)
+	listStatsResponseDataItemFieldKey               = big.NewInt(1 << 6)
 	listStatsResponseDataItemFieldModeParams        = big.NewInt(1 << 7)
 	listStatsResponseDataItemFieldModes             = big.NewInt(1 << 8)
 	listStatsResponseDataItemFieldProperties        = big.NewInt(1 << 9)
@@ -1215,10 +1215,10 @@ type ListStatsResponseDataItem struct {
 	Description *string `json:"description,omitempty" url:"description,omitempty"`
 	// Intervals of a time series of the metric. Empty when the metric has no time series.
 	Intervals []string `json:"intervals" url:"intervals"`
+	// Whether a time series or report of the metric can get live updates. A read that also names a metric that is not live gets no live updates. With `breakdown_by` or the `average` aggregation, a live update reads the values again after a change.
+	IsLive bool `json:"is_live" url:"is_live"`
 	// Key of the metric. Pass it in `metrics`.
 	Key string `json:"key" url:"key"`
-	// Whether a time series or report of the metric can get live updates. A read that also names a metric that is not live gets no live updates. With `breakdown_by` or the `average` aggregation, a live update reads the values again after a change.
-	Live bool `json:"live" url:"live"`
 	// Params that each value of `mode` takes to name whose figures a read covers.
 	ModeParams []*ListStatsResponseDataItemModeParamsItem `json:"mode_params" url:"mode_params"`
 	// Values of `mode` that the metric takes.
@@ -1270,18 +1270,18 @@ func (l *ListStatsResponseDataItem) GetIntervals() []string {
 	return l.Intervals
 }
 
+func (l *ListStatsResponseDataItem) GetIsLive() bool {
+	if l == nil {
+		return false
+	}
+	return l.IsLive
+}
+
 func (l *ListStatsResponseDataItem) GetKey() string {
 	if l == nil {
 		return ""
 	}
 	return l.Key
-}
-
-func (l *ListStatsResponseDataItem) GetLive() bool {
-	if l == nil {
-		return false
-	}
-	return l.Live
 }
 
 func (l *ListStatsResponseDataItem) GetModeParams() []*ListStatsResponseDataItemModeParamsItem {
@@ -1363,18 +1363,18 @@ func (l *ListStatsResponseDataItem) SetIntervals(intervals []string) {
 	l.require(listStatsResponseDataItemFieldIntervals)
 }
 
+// SetIsLive sets the IsLive field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *ListStatsResponseDataItem) SetIsLive(isLive bool) {
+	l.IsLive = isLive
+	l.require(listStatsResponseDataItemFieldIsLive)
+}
+
 // SetKey sets the Key field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
 func (l *ListStatsResponseDataItem) SetKey(key string) {
 	l.Key = key
 	l.require(listStatsResponseDataItemFieldKey)
-}
-
-// SetLive sets the Live field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (l *ListStatsResponseDataItem) SetLive(live bool) {
-	l.Live = live
-	l.require(listStatsResponseDataItemFieldLive)
 }
 
 // SetModeParams sets the ModeParams field and marks it as non-optional;

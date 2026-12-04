@@ -4143,19 +4143,19 @@ func TestSettersListStatsResponseDataItem(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetIsLive", func(t *testing.T) {
+		obj := &ListStatsResponseDataItem{}
+		var fernTestValueIsLive bool
+		obj.SetIsLive(fernTestValueIsLive)
+		assert.Equal(t, fernTestValueIsLive, obj.IsLive)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 	t.Run("SetKey", func(t *testing.T) {
 		obj := &ListStatsResponseDataItem{}
 		var fernTestValueKey string
 		obj.SetKey(fernTestValueKey)
 		assert.Equal(t, fernTestValueKey, obj.Key)
-		assert.NotNil(t, obj.explicitFields)
-	})
-
-	t.Run("SetLive", func(t *testing.T) {
-		obj := &ListStatsResponseDataItem{}
-		var fernTestValueLive bool
-		obj.SetLive(fernTestValueLive)
-		assert.Equal(t, fernTestValueLive, obj.Live)
 		assert.NotNil(t, obj.explicitFields)
 	})
 
@@ -4359,6 +4359,29 @@ func TestGettersListStatsResponseDataItem(t *testing.T) {
 		_ = obj.GetIntervals() // Should return zero value
 	})
 
+	t.Run("GetIsLive", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ListStatsResponseDataItem{}
+		var expected bool
+		obj.IsLive = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetIsLive(), "getter should return the property value")
+	})
+
+	t.Run("GetIsLive_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *ListStatsResponseDataItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetIsLive() // Should return zero value
+	})
+
 	t.Run("GetKey", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
@@ -4380,29 +4403,6 @@ func TestGettersListStatsResponseDataItem(t *testing.T) {
 			}
 		}()
 		_ = obj.GetKey() // Should return zero value
-	})
-
-	t.Run("GetLive", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &ListStatsResponseDataItem{}
-		var expected bool
-		obj.Live = expected
-
-		// Act & Assert
-		assert.Equal(t, expected, obj.GetLive(), "getter should return the property value")
-	})
-
-	t.Run("GetLive_NilReceiver", func(t *testing.T) {
-		t.Parallel()
-		var obj *ListStatsResponseDataItem
-		// Should not panic - getters should handle nil receiver gracefully
-		defer func() {
-			if r := recover(); r != nil {
-				t.Errorf("Getter panicked on nil receiver: %v", r)
-			}
-		}()
-		_ = obj.GetLive() // Should return zero value
 	})
 
 	t.Run("GetModeParams", func(t *testing.T) {
@@ -4685,14 +4685,14 @@ func TestSettersMarkExplicitListStatsResponseDataItem(t *testing.T) {
 		// It verifies that setting a field via setter allows successful JSON round-trip
 	})
 
-	t.Run("SetKey_MarksExplicit", func(t *testing.T) {
+	t.Run("SetIsLive_MarksExplicit", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
 		obj := &ListStatsResponseDataItem{}
-		var fernTestValueKey string
+		var fernTestValueIsLive bool
 
 		// Act
-		obj.SetKey(fernTestValueKey)
+		obj.SetIsLive(fernTestValueIsLive)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -4716,14 +4716,14 @@ func TestSettersMarkExplicitListStatsResponseDataItem(t *testing.T) {
 		// It verifies that setting a field via setter allows successful JSON round-trip
 	})
 
-	t.Run("SetLive_MarksExplicit", func(t *testing.T) {
+	t.Run("SetKey_MarksExplicit", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
 		obj := &ListStatsResponseDataItem{}
-		var fernTestValueLive bool
+		var fernTestValueKey string
 
 		// Act
-		obj.SetLive(fernTestValueLive)
+		obj.SetKey(fernTestValueKey)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
