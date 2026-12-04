@@ -2233,6 +2233,14 @@ func TestSettersAdGroup(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetNextScheduleChangeAt", func(t *testing.T) {
+		obj := &AdGroup{}
+		var fernTestValueNextScheduleChangeAt *string
+		obj.SetNextScheduleChangeAt(fernTestValueNextScheduleChangeAt)
+		assert.Equal(t, fernTestValueNextScheduleChangeAt, obj.NextScheduleChangeAt)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 	t.Run("SetPurchaseValue", func(t *testing.T) {
 		obj := &AdGroup{}
 		var fernTestValuePurchaseValue float64
@@ -3837,6 +3845,39 @@ func TestGettersAdGroup(t *testing.T) {
 			}
 		}()
 		_ = obj.GetMedium() // Should return zero value
+	})
+
+	t.Run("GetNextScheduleChangeAt", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AdGroup{}
+		var expected *string
+		obj.NextScheduleChangeAt = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetNextScheduleChangeAt(), "getter should return the property value")
+	})
+
+	t.Run("GetNextScheduleChangeAt_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AdGroup{}
+		obj.NextScheduleChangeAt = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetNextScheduleChangeAt(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetNextScheduleChangeAt_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AdGroup
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetNextScheduleChangeAt() // Should return zero value
 	})
 
 	t.Run("GetPurchaseValue", func(t *testing.T) {
@@ -5947,6 +5988,37 @@ func TestSettersMarkExplicitAdGroup(t *testing.T) {
 		// It verifies that setting a field via setter allows successful JSON round-trip
 	})
 
+	t.Run("SetNextScheduleChangeAt_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AdGroup{}
+		var fernTestValueNextScheduleChangeAt *string
+
+		// Act
+		obj.SetNextScheduleChangeAt(fernTestValueNextScheduleChangeAt)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
 	t.Run("SetPurchaseValue_MarksExplicit", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
@@ -7456,652 +7528,6 @@ func TestSettersMarkExplicitAdGroupCustomLocation(t *testing.T) {
 
 		// Act
 		obj.SetRadius(fernTestValueRadius)
-
-		// Assert - object with explicitly set field can be marshaled/unmarshaled
-		bytes, err := json.Marshal(obj)
-		require.NoError(t, err, "marshaling should succeed for test setup")
-
-		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
-		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
-		if len(bytes) > 0 && bytes[0] == '{' {
-			// JSON object - unmarshal into map
-			var unmarshaled map[string]interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		} else {
-			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
-			var unmarshaled interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		}
-
-		// Note: This does not explicitly assert the presence of a specific JSON field
-		// It verifies that setting a field via setter allows successful JSON round-trip
-	})
-
-}
-
-func TestSettersAdGroupDeliverySchedule(t *testing.T) {
-	t.Run("SetFriday", func(t *testing.T) {
-		obj := &AdGroupDeliverySchedule{}
-		var fernTestValueFriday []*AdGroupDeliveryWindow
-		obj.SetFriday(fernTestValueFriday)
-		assert.Equal(t, fernTestValueFriday, obj.Friday)
-		assert.NotNil(t, obj.explicitFields)
-	})
-
-	t.Run("SetMonday", func(t *testing.T) {
-		obj := &AdGroupDeliverySchedule{}
-		var fernTestValueMonday []*AdGroupDeliveryWindow
-		obj.SetMonday(fernTestValueMonday)
-		assert.Equal(t, fernTestValueMonday, obj.Monday)
-		assert.NotNil(t, obj.explicitFields)
-	})
-
-	t.Run("SetSaturday", func(t *testing.T) {
-		obj := &AdGroupDeliverySchedule{}
-		var fernTestValueSaturday []*AdGroupDeliveryWindow
-		obj.SetSaturday(fernTestValueSaturday)
-		assert.Equal(t, fernTestValueSaturday, obj.Saturday)
-		assert.NotNil(t, obj.explicitFields)
-	})
-
-	t.Run("SetSunday", func(t *testing.T) {
-		obj := &AdGroupDeliverySchedule{}
-		var fernTestValueSunday []*AdGroupDeliveryWindow
-		obj.SetSunday(fernTestValueSunday)
-		assert.Equal(t, fernTestValueSunday, obj.Sunday)
-		assert.NotNil(t, obj.explicitFields)
-	})
-
-	t.Run("SetThursday", func(t *testing.T) {
-		obj := &AdGroupDeliverySchedule{}
-		var fernTestValueThursday []*AdGroupDeliveryWindow
-		obj.SetThursday(fernTestValueThursday)
-		assert.Equal(t, fernTestValueThursday, obj.Thursday)
-		assert.NotNil(t, obj.explicitFields)
-	})
-
-	t.Run("SetTuesday", func(t *testing.T) {
-		obj := &AdGroupDeliverySchedule{}
-		var fernTestValueTuesday []*AdGroupDeliveryWindow
-		obj.SetTuesday(fernTestValueTuesday)
-		assert.Equal(t, fernTestValueTuesday, obj.Tuesday)
-		assert.NotNil(t, obj.explicitFields)
-	})
-
-	t.Run("SetWednesday", func(t *testing.T) {
-		obj := &AdGroupDeliverySchedule{}
-		var fernTestValueWednesday []*AdGroupDeliveryWindow
-		obj.SetWednesday(fernTestValueWednesday)
-		assert.Equal(t, fernTestValueWednesday, obj.Wednesday)
-		assert.NotNil(t, obj.explicitFields)
-	})
-
-}
-
-func TestGettersAdGroupDeliverySchedule(t *testing.T) {
-	t.Run("GetFriday", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &AdGroupDeliverySchedule{}
-		var expected []*AdGroupDeliveryWindow
-		obj.Friday = expected
-
-		// Act & Assert
-		assert.Equal(t, expected, obj.GetFriday(), "getter should return the property value")
-	})
-
-	t.Run("GetFriday_NilValue", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &AdGroupDeliverySchedule{}
-		obj.Friday = nil
-
-		// Act & Assert
-		assert.Nil(t, obj.GetFriday(), "getter should return nil when property is nil")
-	})
-
-	t.Run("GetFriday_NilReceiver", func(t *testing.T) {
-		t.Parallel()
-		var obj *AdGroupDeliverySchedule
-		// Should not panic - getters should handle nil receiver gracefully
-		defer func() {
-			if r := recover(); r != nil {
-				t.Errorf("Getter panicked on nil receiver: %v", r)
-			}
-		}()
-		_ = obj.GetFriday() // Should return zero value
-	})
-
-	t.Run("GetMonday", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &AdGroupDeliverySchedule{}
-		var expected []*AdGroupDeliveryWindow
-		obj.Monday = expected
-
-		// Act & Assert
-		assert.Equal(t, expected, obj.GetMonday(), "getter should return the property value")
-	})
-
-	t.Run("GetMonday_NilValue", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &AdGroupDeliverySchedule{}
-		obj.Monday = nil
-
-		// Act & Assert
-		assert.Nil(t, obj.GetMonday(), "getter should return nil when property is nil")
-	})
-
-	t.Run("GetMonday_NilReceiver", func(t *testing.T) {
-		t.Parallel()
-		var obj *AdGroupDeliverySchedule
-		// Should not panic - getters should handle nil receiver gracefully
-		defer func() {
-			if r := recover(); r != nil {
-				t.Errorf("Getter panicked on nil receiver: %v", r)
-			}
-		}()
-		_ = obj.GetMonday() // Should return zero value
-	})
-
-	t.Run("GetSaturday", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &AdGroupDeliverySchedule{}
-		var expected []*AdGroupDeliveryWindow
-		obj.Saturday = expected
-
-		// Act & Assert
-		assert.Equal(t, expected, obj.GetSaturday(), "getter should return the property value")
-	})
-
-	t.Run("GetSaturday_NilValue", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &AdGroupDeliverySchedule{}
-		obj.Saturday = nil
-
-		// Act & Assert
-		assert.Nil(t, obj.GetSaturday(), "getter should return nil when property is nil")
-	})
-
-	t.Run("GetSaturday_NilReceiver", func(t *testing.T) {
-		t.Parallel()
-		var obj *AdGroupDeliverySchedule
-		// Should not panic - getters should handle nil receiver gracefully
-		defer func() {
-			if r := recover(); r != nil {
-				t.Errorf("Getter panicked on nil receiver: %v", r)
-			}
-		}()
-		_ = obj.GetSaturday() // Should return zero value
-	})
-
-	t.Run("GetSunday", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &AdGroupDeliverySchedule{}
-		var expected []*AdGroupDeliveryWindow
-		obj.Sunday = expected
-
-		// Act & Assert
-		assert.Equal(t, expected, obj.GetSunday(), "getter should return the property value")
-	})
-
-	t.Run("GetSunday_NilValue", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &AdGroupDeliverySchedule{}
-		obj.Sunday = nil
-
-		// Act & Assert
-		assert.Nil(t, obj.GetSunday(), "getter should return nil when property is nil")
-	})
-
-	t.Run("GetSunday_NilReceiver", func(t *testing.T) {
-		t.Parallel()
-		var obj *AdGroupDeliverySchedule
-		// Should not panic - getters should handle nil receiver gracefully
-		defer func() {
-			if r := recover(); r != nil {
-				t.Errorf("Getter panicked on nil receiver: %v", r)
-			}
-		}()
-		_ = obj.GetSunday() // Should return zero value
-	})
-
-	t.Run("GetThursday", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &AdGroupDeliverySchedule{}
-		var expected []*AdGroupDeliveryWindow
-		obj.Thursday = expected
-
-		// Act & Assert
-		assert.Equal(t, expected, obj.GetThursday(), "getter should return the property value")
-	})
-
-	t.Run("GetThursday_NilValue", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &AdGroupDeliverySchedule{}
-		obj.Thursday = nil
-
-		// Act & Assert
-		assert.Nil(t, obj.GetThursday(), "getter should return nil when property is nil")
-	})
-
-	t.Run("GetThursday_NilReceiver", func(t *testing.T) {
-		t.Parallel()
-		var obj *AdGroupDeliverySchedule
-		// Should not panic - getters should handle nil receiver gracefully
-		defer func() {
-			if r := recover(); r != nil {
-				t.Errorf("Getter panicked on nil receiver: %v", r)
-			}
-		}()
-		_ = obj.GetThursday() // Should return zero value
-	})
-
-	t.Run("GetTuesday", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &AdGroupDeliverySchedule{}
-		var expected []*AdGroupDeliveryWindow
-		obj.Tuesday = expected
-
-		// Act & Assert
-		assert.Equal(t, expected, obj.GetTuesday(), "getter should return the property value")
-	})
-
-	t.Run("GetTuesday_NilValue", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &AdGroupDeliverySchedule{}
-		obj.Tuesday = nil
-
-		// Act & Assert
-		assert.Nil(t, obj.GetTuesday(), "getter should return nil when property is nil")
-	})
-
-	t.Run("GetTuesday_NilReceiver", func(t *testing.T) {
-		t.Parallel()
-		var obj *AdGroupDeliverySchedule
-		// Should not panic - getters should handle nil receiver gracefully
-		defer func() {
-			if r := recover(); r != nil {
-				t.Errorf("Getter panicked on nil receiver: %v", r)
-			}
-		}()
-		_ = obj.GetTuesday() // Should return zero value
-	})
-
-	t.Run("GetWednesday", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &AdGroupDeliverySchedule{}
-		var expected []*AdGroupDeliveryWindow
-		obj.Wednesday = expected
-
-		// Act & Assert
-		assert.Equal(t, expected, obj.GetWednesday(), "getter should return the property value")
-	})
-
-	t.Run("GetWednesday_NilValue", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &AdGroupDeliverySchedule{}
-		obj.Wednesday = nil
-
-		// Act & Assert
-		assert.Nil(t, obj.GetWednesday(), "getter should return nil when property is nil")
-	})
-
-	t.Run("GetWednesday_NilReceiver", func(t *testing.T) {
-		t.Parallel()
-		var obj *AdGroupDeliverySchedule
-		// Should not panic - getters should handle nil receiver gracefully
-		defer func() {
-			if r := recover(); r != nil {
-				t.Errorf("Getter panicked on nil receiver: %v", r)
-			}
-		}()
-		_ = obj.GetWednesday() // Should return zero value
-	})
-
-}
-
-func TestSettersMarkExplicitAdGroupDeliverySchedule(t *testing.T) {
-	t.Run("SetFriday_MarksExplicit", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &AdGroupDeliverySchedule{}
-		var fernTestValueFriday []*AdGroupDeliveryWindow
-
-		// Act
-		obj.SetFriday(fernTestValueFriday)
-
-		// Assert - object with explicitly set field can be marshaled/unmarshaled
-		bytes, err := json.Marshal(obj)
-		require.NoError(t, err, "marshaling should succeed for test setup")
-
-		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
-		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
-		if len(bytes) > 0 && bytes[0] == '{' {
-			// JSON object - unmarshal into map
-			var unmarshaled map[string]interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		} else {
-			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
-			var unmarshaled interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		}
-
-		// Note: This does not explicitly assert the presence of a specific JSON field
-		// It verifies that setting a field via setter allows successful JSON round-trip
-	})
-
-	t.Run("SetMonday_MarksExplicit", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &AdGroupDeliverySchedule{}
-		var fernTestValueMonday []*AdGroupDeliveryWindow
-
-		// Act
-		obj.SetMonday(fernTestValueMonday)
-
-		// Assert - object with explicitly set field can be marshaled/unmarshaled
-		bytes, err := json.Marshal(obj)
-		require.NoError(t, err, "marshaling should succeed for test setup")
-
-		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
-		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
-		if len(bytes) > 0 && bytes[0] == '{' {
-			// JSON object - unmarshal into map
-			var unmarshaled map[string]interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		} else {
-			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
-			var unmarshaled interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		}
-
-		// Note: This does not explicitly assert the presence of a specific JSON field
-		// It verifies that setting a field via setter allows successful JSON round-trip
-	})
-
-	t.Run("SetSaturday_MarksExplicit", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &AdGroupDeliverySchedule{}
-		var fernTestValueSaturday []*AdGroupDeliveryWindow
-
-		// Act
-		obj.SetSaturday(fernTestValueSaturday)
-
-		// Assert - object with explicitly set field can be marshaled/unmarshaled
-		bytes, err := json.Marshal(obj)
-		require.NoError(t, err, "marshaling should succeed for test setup")
-
-		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
-		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
-		if len(bytes) > 0 && bytes[0] == '{' {
-			// JSON object - unmarshal into map
-			var unmarshaled map[string]interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		} else {
-			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
-			var unmarshaled interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		}
-
-		// Note: This does not explicitly assert the presence of a specific JSON field
-		// It verifies that setting a field via setter allows successful JSON round-trip
-	})
-
-	t.Run("SetSunday_MarksExplicit", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &AdGroupDeliverySchedule{}
-		var fernTestValueSunday []*AdGroupDeliveryWindow
-
-		// Act
-		obj.SetSunday(fernTestValueSunday)
-
-		// Assert - object with explicitly set field can be marshaled/unmarshaled
-		bytes, err := json.Marshal(obj)
-		require.NoError(t, err, "marshaling should succeed for test setup")
-
-		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
-		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
-		if len(bytes) > 0 && bytes[0] == '{' {
-			// JSON object - unmarshal into map
-			var unmarshaled map[string]interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		} else {
-			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
-			var unmarshaled interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		}
-
-		// Note: This does not explicitly assert the presence of a specific JSON field
-		// It verifies that setting a field via setter allows successful JSON round-trip
-	})
-
-	t.Run("SetThursday_MarksExplicit", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &AdGroupDeliverySchedule{}
-		var fernTestValueThursday []*AdGroupDeliveryWindow
-
-		// Act
-		obj.SetThursday(fernTestValueThursday)
-
-		// Assert - object with explicitly set field can be marshaled/unmarshaled
-		bytes, err := json.Marshal(obj)
-		require.NoError(t, err, "marshaling should succeed for test setup")
-
-		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
-		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
-		if len(bytes) > 0 && bytes[0] == '{' {
-			// JSON object - unmarshal into map
-			var unmarshaled map[string]interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		} else {
-			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
-			var unmarshaled interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		}
-
-		// Note: This does not explicitly assert the presence of a specific JSON field
-		// It verifies that setting a field via setter allows successful JSON round-trip
-	})
-
-	t.Run("SetTuesday_MarksExplicit", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &AdGroupDeliverySchedule{}
-		var fernTestValueTuesday []*AdGroupDeliveryWindow
-
-		// Act
-		obj.SetTuesday(fernTestValueTuesday)
-
-		// Assert - object with explicitly set field can be marshaled/unmarshaled
-		bytes, err := json.Marshal(obj)
-		require.NoError(t, err, "marshaling should succeed for test setup")
-
-		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
-		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
-		if len(bytes) > 0 && bytes[0] == '{' {
-			// JSON object - unmarshal into map
-			var unmarshaled map[string]interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		} else {
-			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
-			var unmarshaled interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		}
-
-		// Note: This does not explicitly assert the presence of a specific JSON field
-		// It verifies that setting a field via setter allows successful JSON round-trip
-	})
-
-	t.Run("SetWednesday_MarksExplicit", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &AdGroupDeliverySchedule{}
-		var fernTestValueWednesday []*AdGroupDeliveryWindow
-
-		// Act
-		obj.SetWednesday(fernTestValueWednesday)
-
-		// Assert - object with explicitly set field can be marshaled/unmarshaled
-		bytes, err := json.Marshal(obj)
-		require.NoError(t, err, "marshaling should succeed for test setup")
-
-		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
-		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
-		if len(bytes) > 0 && bytes[0] == '{' {
-			// JSON object - unmarshal into map
-			var unmarshaled map[string]interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		} else {
-			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
-			var unmarshaled interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		}
-
-		// Note: This does not explicitly assert the presence of a specific JSON field
-		// It verifies that setting a field via setter allows successful JSON round-trip
-	})
-
-}
-
-func TestSettersAdGroupDeliveryWindow(t *testing.T) {
-	t.Run("SetEnd", func(t *testing.T) {
-		obj := &AdGroupDeliveryWindow{}
-		var fernTestValueEnd string
-		obj.SetEnd(fernTestValueEnd)
-		assert.Equal(t, fernTestValueEnd, obj.End)
-		assert.NotNil(t, obj.explicitFields)
-	})
-
-	t.Run("SetStart", func(t *testing.T) {
-		obj := &AdGroupDeliveryWindow{}
-		var fernTestValueStart string
-		obj.SetStart(fernTestValueStart)
-		assert.Equal(t, fernTestValueStart, obj.Start)
-		assert.NotNil(t, obj.explicitFields)
-	})
-
-}
-
-func TestGettersAdGroupDeliveryWindow(t *testing.T) {
-	t.Run("GetEnd", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &AdGroupDeliveryWindow{}
-		var expected string
-		obj.End = expected
-
-		// Act & Assert
-		assert.Equal(t, expected, obj.GetEnd(), "getter should return the property value")
-	})
-
-	t.Run("GetEnd_NilReceiver", func(t *testing.T) {
-		t.Parallel()
-		var obj *AdGroupDeliveryWindow
-		// Should not panic - getters should handle nil receiver gracefully
-		defer func() {
-			if r := recover(); r != nil {
-				t.Errorf("Getter panicked on nil receiver: %v", r)
-			}
-		}()
-		_ = obj.GetEnd() // Should return zero value
-	})
-
-	t.Run("GetStart", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &AdGroupDeliveryWindow{}
-		var expected string
-		obj.Start = expected
-
-		// Act & Assert
-		assert.Equal(t, expected, obj.GetStart(), "getter should return the property value")
-	})
-
-	t.Run("GetStart_NilReceiver", func(t *testing.T) {
-		t.Parallel()
-		var obj *AdGroupDeliveryWindow
-		// Should not panic - getters should handle nil receiver gracefully
-		defer func() {
-			if r := recover(); r != nil {
-				t.Errorf("Getter panicked on nil receiver: %v", r)
-			}
-		}()
-		_ = obj.GetStart() // Should return zero value
-	})
-
-}
-
-func TestSettersMarkExplicitAdGroupDeliveryWindow(t *testing.T) {
-	t.Run("SetEnd_MarksExplicit", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &AdGroupDeliveryWindow{}
-		var fernTestValueEnd string
-
-		// Act
-		obj.SetEnd(fernTestValueEnd)
-
-		// Assert - object with explicitly set field can be marshaled/unmarshaled
-		bytes, err := json.Marshal(obj)
-		require.NoError(t, err, "marshaling should succeed for test setup")
-
-		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
-		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
-		if len(bytes) > 0 && bytes[0] == '{' {
-			// JSON object - unmarshal into map
-			var unmarshaled map[string]interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		} else {
-			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
-			var unmarshaled interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		}
-
-		// Note: This does not explicitly assert the presence of a specific JSON field
-		// It verifies that setting a field via setter allows successful JSON round-trip
-	})
-
-	t.Run("SetStart_MarksExplicit", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &AdGroupDeliveryWindow{}
-		var fernTestValueStart string
-
-		// Act
-		obj.SetStart(fernTestValueStart)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -14621,6 +14047,14 @@ func TestSettersPostAdGroupUpdatedPayloadData(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetNextScheduleChangeAt", func(t *testing.T) {
+		obj := &PostAdGroupUpdatedPayloadData{}
+		var fernTestValueNextScheduleChangeAt *string
+		obj.SetNextScheduleChangeAt(fernTestValueNextScheduleChangeAt)
+		assert.Equal(t, fernTestValueNextScheduleChangeAt, obj.NextScheduleChangeAt)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 	t.Run("SetRegions", func(t *testing.T) {
 		obj := &PostAdGroupUpdatedPayloadData{}
 		var fernTestValueRegions *AdGroupRegions
@@ -15315,6 +14749,39 @@ func TestGettersPostAdGroupUpdatedPayloadData(t *testing.T) {
 			}
 		}()
 		_ = obj.GetMedium() // Should return zero value
+	})
+
+	t.Run("GetNextScheduleChangeAt", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &PostAdGroupUpdatedPayloadData{}
+		var expected *string
+		obj.NextScheduleChangeAt = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetNextScheduleChangeAt(), "getter should return the property value")
+	})
+
+	t.Run("GetNextScheduleChangeAt_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &PostAdGroupUpdatedPayloadData{}
+		obj.NextScheduleChangeAt = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetNextScheduleChangeAt(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetNextScheduleChangeAt_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *PostAdGroupUpdatedPayloadData
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetNextScheduleChangeAt() // Should return zero value
 	})
 
 	t.Run("GetRegions", func(t *testing.T) {
@@ -16093,6 +15560,37 @@ func TestSettersMarkExplicitPostAdGroupUpdatedPayloadData(t *testing.T) {
 
 		// Act
 		obj.SetMedium(fernTestValueMedium)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetNextScheduleChangeAt_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &PostAdGroupUpdatedPayloadData{}
+		var fernTestValueNextScheduleChangeAt *string
+
+		// Act
+		obj.SetNextScheduleChangeAt(fernTestValueNextScheduleChangeAt)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -18889,72 +18387,6 @@ func TestJSONMarshalingAdGroupCustomLocation(t *testing.T) {
 	})
 }
 
-func TestJSONMarshalingAdGroupDeliverySchedule(t *testing.T) {
-	t.Run("MarshalUnmarshal", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &AdGroupDeliverySchedule{}
-
-		// Act - Marshal to JSON
-		data, err := json.Marshal(obj)
-		require.NoError(t, err, "marshaling should succeed")
-		assert.NotNil(t, data, "marshaled data should not be nil")
-		assert.NotEmpty(t, data, "marshaled data should not be empty")
-
-		// Unmarshal back and verify round-trip
-		var unmarshaled AdGroupDeliverySchedule
-		err = json.Unmarshal(data, &unmarshaled)
-		assert.NoError(t, err, "round-trip unmarshal should succeed")
-	})
-
-	t.Run("UnmarshalInvalidJSON", func(t *testing.T) {
-		t.Parallel()
-		var obj AdGroupDeliverySchedule
-		err := json.Unmarshal([]byte(`{invalid json}`), &obj)
-		assert.Error(t, err, "unmarshaling invalid JSON should return an error")
-	})
-
-	t.Run("UnmarshalEmptyObject", func(t *testing.T) {
-		t.Parallel()
-		var obj AdGroupDeliverySchedule
-		err := json.Unmarshal([]byte(`{}`), &obj)
-		assert.NoError(t, err, "unmarshaling empty object should succeed")
-	})
-}
-
-func TestJSONMarshalingAdGroupDeliveryWindow(t *testing.T) {
-	t.Run("MarshalUnmarshal", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &AdGroupDeliveryWindow{}
-
-		// Act - Marshal to JSON
-		data, err := json.Marshal(obj)
-		require.NoError(t, err, "marshaling should succeed")
-		assert.NotNil(t, data, "marshaled data should not be nil")
-		assert.NotEmpty(t, data, "marshaled data should not be empty")
-
-		// Unmarshal back and verify round-trip
-		var unmarshaled AdGroupDeliveryWindow
-		err = json.Unmarshal(data, &unmarshaled)
-		assert.NoError(t, err, "round-trip unmarshal should succeed")
-	})
-
-	t.Run("UnmarshalInvalidJSON", func(t *testing.T) {
-		t.Parallel()
-		var obj AdGroupDeliveryWindow
-		err := json.Unmarshal([]byte(`{invalid json}`), &obj)
-		assert.Error(t, err, "unmarshaling invalid JSON should return an error")
-	})
-
-	t.Run("UnmarshalEmptyObject", func(t *testing.T) {
-		t.Parallel()
-		var obj AdGroupDeliveryWindow
-		err := json.Unmarshal([]byte(`{}`), &obj)
-		assert.NoError(t, err, "unmarshaling empty object should succeed")
-	})
-}
-
 func TestJSONMarshalingAdGroupDemographics(t *testing.T) {
 	t.Run("MarshalUnmarshal", func(t *testing.T) {
 		t.Parallel()
@@ -20265,6 +19697,7 @@ func TestRequiredNullableRoundTripAdGroup(t *testing.T) {
 		"frequency",
 		"learning_progress",
 		"medium",
+		"next_schedule_change_at",
 		"result_event",
 		"result_event_name",
 		"results",
@@ -20284,7 +19717,7 @@ func TestRequiredNullableRoundTripAdGroup(t *testing.T) {
 	t.Run("NullPreserved", func(t *testing.T) {
 		t.Parallel()
 		var obj AdGroup
-		require.NoError(t, json.Unmarshal([]byte(`{"bid_type":null,"budget_amount":null,"budget_amount_local":null,"budget_type":null,"conversion_event":null,"cost_per_added_to_cart":null,"cost_per_completed_registration":null,"cost_per_contact":null,"cost_per_lead":null,"cost_per_purchase":null,"cost_per_result":null,"cost_per_schedule":null,"cost_per_submitted_application":null,"cost_per_unique_click":null,"cost_per_viewed_content":null,"delivery_schedule":null,"desired_cost_per_result":null,"ends_at":null,"frequency":null,"learning_progress":null,"medium":null,"result_event":null,"result_event_name":null,"results":null,"spend_currency":null,"starts_at":null,"title":null,"unique_click_through_rate":null}`), &obj))
+		require.NoError(t, json.Unmarshal([]byte(`{"bid_type":null,"budget_amount":null,"budget_amount_local":null,"budget_type":null,"conversion_event":null,"cost_per_added_to_cart":null,"cost_per_completed_registration":null,"cost_per_contact":null,"cost_per_lead":null,"cost_per_purchase":null,"cost_per_result":null,"cost_per_schedule":null,"cost_per_submitted_application":null,"cost_per_unique_click":null,"cost_per_viewed_content":null,"delivery_schedule":null,"desired_cost_per_result":null,"ends_at":null,"frequency":null,"learning_progress":null,"medium":null,"next_schedule_change_at":null,"result_event":null,"result_event_name":null,"results":null,"spend_currency":null,"starts_at":null,"title":null,"unique_click_through_rate":null}`), &obj))
 		result := marshalToMap(t, &obj)
 		for _, key := range requiredNullableKeys {
 			value, ok := result[key]
@@ -20455,6 +19888,7 @@ func TestRequiredNullableRoundTripPostAdGroupUpdatedPayloadData(t *testing.T) {
 		"ends_at",
 		"learning_progress",
 		"medium",
+		"next_schedule_change_at",
 		"starts_at",
 		"title",
 	}
@@ -20469,7 +19903,7 @@ func TestRequiredNullableRoundTripPostAdGroupUpdatedPayloadData(t *testing.T) {
 	t.Run("NullPreserved", func(t *testing.T) {
 		t.Parallel()
 		var obj PostAdGroupUpdatedPayloadData
-		require.NoError(t, json.Unmarshal([]byte(`{"bid_type":null,"budget_amount":null,"budget_amount_local":null,"budget_type":null,"conversion_event":null,"delivery_schedule":null,"desired_cost_per_result":null,"ends_at":null,"learning_progress":null,"medium":null,"starts_at":null,"title":null}`), &obj))
+		require.NoError(t, json.Unmarshal([]byte(`{"bid_type":null,"budget_amount":null,"budget_amount_local":null,"budget_type":null,"conversion_event":null,"delivery_schedule":null,"desired_cost_per_result":null,"ends_at":null,"learning_progress":null,"medium":null,"next_schedule_change_at":null,"starts_at":null,"title":null}`), &obj))
 		result := marshalToMap(t, &obj)
 		for _, key := range requiredNullableKeys {
 			value, ok := result[key]
@@ -20615,38 +20049,6 @@ func TestStringAdGroupCustomLocation(t *testing.T) {
 	t.Run("StringMethod_NilReceiver", func(t *testing.T) {
 		t.Parallel()
 		var obj *AdGroupCustomLocation
-		result := obj.String()
-		assert.Equal(t, "<nil>", result, "String() should return <nil> for nil receiver")
-	})
-}
-
-func TestStringAdGroupDeliverySchedule(t *testing.T) {
-	t.Run("StringMethod", func(t *testing.T) {
-		t.Parallel()
-		obj := &AdGroupDeliverySchedule{}
-		result := obj.String()
-		assert.NotEmpty(t, result, "String() should return a non-empty representation")
-	})
-
-	t.Run("StringMethod_NilReceiver", func(t *testing.T) {
-		t.Parallel()
-		var obj *AdGroupDeliverySchedule
-		result := obj.String()
-		assert.Equal(t, "<nil>", result, "String() should return <nil> for nil receiver")
-	})
-}
-
-func TestStringAdGroupDeliveryWindow(t *testing.T) {
-	t.Run("StringMethod", func(t *testing.T) {
-		t.Parallel()
-		obj := &AdGroupDeliveryWindow{}
-		result := obj.String()
-		assert.NotEmpty(t, result, "String() should return a non-empty representation")
-	})
-
-	t.Run("StringMethod_NilReceiver", func(t *testing.T) {
-		t.Parallel()
-		var obj *AdGroupDeliveryWindow
 		result := obj.String()
 		assert.Equal(t, "<nil>", result, "String() should return <nil> for nil receiver")
 	})
@@ -21432,6 +20834,13 @@ func TestEnumAdGroupDeliveryStatus(t *testing.T) {
 		val, err := NewAdGroupDeliveryStatusFromString("completed")
 		assert.NoError(t, err, "valid enum value should not return error")
 		assert.Equal(t, AdGroupDeliveryStatus("completed"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_off_schedule", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAdGroupDeliveryStatusFromString("off_schedule")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AdGroupDeliveryStatus("off_schedule"), val, "enum value should match expected wire value")
 	})
 
 	t.Run("NewFromString_learning", func(t *testing.T) {
@@ -22586,6 +21995,13 @@ func TestEnumPostAdGroupUpdatedPayloadDataDeliveryStatus(t *testing.T) {
 		assert.Equal(t, PostAdGroupUpdatedPayloadDataDeliveryStatus("completed"), val, "enum value should match expected wire value")
 	})
 
+	t.Run("NewFromString_off_schedule", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewPostAdGroupUpdatedPayloadDataDeliveryStatusFromString("off_schedule")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, PostAdGroupUpdatedPayloadDataDeliveryStatus("off_schedule"), val, "enum value should match expected wire value")
+	})
+
 	t.Run("NewFromString_learning", func(t *testing.T) {
 		t.Parallel()
 		val, err := NewPostAdGroupUpdatedPayloadDataDeliveryStatusFromString("learning")
@@ -23055,52 +22471,6 @@ func TestExtraPropertiesAdGroupCustomLocation(t *testing.T) {
 	t.Run("GetExtraProperties_NilReceiver", func(t *testing.T) {
 		t.Parallel()
 		var obj *AdGroupCustomLocation
-		extraProps := obj.GetExtraProperties()
-		assert.Nil(t, extraProps, "nil receiver should return nil without panicking")
-	})
-}
-
-func TestExtraPropertiesAdGroupDeliverySchedule(t *testing.T) {
-	t.Run("GetExtraProperties", func(t *testing.T) {
-		t.Parallel()
-		obj := &AdGroupDeliverySchedule{}
-		// Should not panic when calling GetExtraProperties()
-		defer func() {
-			if r := recover(); r != nil {
-				t.Errorf("GetExtraProperties() panicked: %v", r)
-			}
-		}()
-		extraProps := obj.GetExtraProperties()
-		// Result can be nil or an empty/non-empty map
-		_ = extraProps
-	})
-
-	t.Run("GetExtraProperties_NilReceiver", func(t *testing.T) {
-		t.Parallel()
-		var obj *AdGroupDeliverySchedule
-		extraProps := obj.GetExtraProperties()
-		assert.Nil(t, extraProps, "nil receiver should return nil without panicking")
-	})
-}
-
-func TestExtraPropertiesAdGroupDeliveryWindow(t *testing.T) {
-	t.Run("GetExtraProperties", func(t *testing.T) {
-		t.Parallel()
-		obj := &AdGroupDeliveryWindow{}
-		// Should not panic when calling GetExtraProperties()
-		defer func() {
-			if r := recover(); r != nil {
-				t.Errorf("GetExtraProperties() panicked: %v", r)
-			}
-		}()
-		extraProps := obj.GetExtraProperties()
-		// Result can be nil or an empty/non-empty map
-		_ = extraProps
-	})
-
-	t.Run("GetExtraProperties_NilReceiver", func(t *testing.T) {
-		t.Parallel()
-		var obj *AdGroupDeliveryWindow
 		extraProps := obj.GetExtraProperties()
 		assert.Nil(t, extraProps, "nil receiver should return nil without panicking")
 	})

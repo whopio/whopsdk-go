@@ -46,7 +46,7 @@ type CreateAdGroupsRequest struct {
 	// Deprecated: lifetime budgets have ended. Leave this out, or send `daily`. `lifetime` returns a `400` unless the ad group already has a lifetime budget.
 	BudgetType      *CreateAdGroupsRequestBudgetType `json:"budget_type,omitempty" url:"-"`
 	ConversionEvent *ConversionEvent                 `json:"conversion_event,omitempty" url:"-"`
-	// Hours the ad group delivers in each week, keyed by day. Each window runs from `start` to `end` on the hour, with `24:00` for midnight. A day's windows can't overlap or touch. A day that's empty or left out doesn't deliver. The schedule is replaced as a whole. `null` delivers at every hour. A schedule needs a lifetime budget on the ad group, or on its campaign when the campaign holds the budget. Only ad groups and campaigns that already have one can use it.
+	// Hours the ad group runs in each week, keyed by day, in the account's scheduling time zone. Each window runs from `start` to `end` on the hour, with `24:00` for midnight. A day's windows can't overlap or touch. A day that's empty or left out doesn't run. The schedule is replaced as a whole. `null` runs at every hour. Can't be set while the ad group's campaign runs on its own schedule.
 	DeliverySchedule *CreateAdGroupsRequestDeliverySchedule `json:"delivery_schedule,omitempty" url:"-"`
 	// Age, gender, and automatic-audience targeting.
 	Demographics *AdGroupDemographicsBody `json:"demographics,omitempty" url:"-"`
@@ -669,28 +669,29 @@ var (
 	adGroupFieldLearningProgress             = big.NewInt(1 << 46)
 	adGroupFieldLinkClicks                   = big.NewInt(1 << 47)
 	adGroupFieldMedium                       = big.NewInt(1 << 48)
-	adGroupFieldPurchaseValue                = big.NewInt(1 << 49)
-	adGroupFieldPurchases                    = big.NewInt(1 << 50)
-	adGroupFieldReach                        = big.NewInt(1 << 51)
-	adGroupFieldRegions                      = big.NewInt(1 << 52)
-	adGroupFieldResultEvent                  = big.NewInt(1 << 53)
-	adGroupFieldResultEventName              = big.NewInt(1 << 54)
-	adGroupFieldResults                      = big.NewInt(1 << 55)
-	adGroupFieldReturnOnAdSpend              = big.NewInt(1 << 56)
-	adGroupFieldScheduleValue                = big.NewInt(1 << 57)
-	adGroupFieldSchedules                    = big.NewInt(1 << 58)
-	adGroupFieldSpend                        = big.NewInt(1 << 59)
-	adGroupFieldSpendCurrency                = big.NewInt(1 << 60)
-	adGroupFieldStartsAt                     = big.NewInt(1 << 61)
-	adGroupFieldStatus                       = big.NewInt(1 << 62)
-	adGroupFieldSubmittedApplicationValue    = big.NewInt(0).Lsh(big.NewInt(1), 63)
-	adGroupFieldSubmittedApplications        = big.NewInt(0).Lsh(big.NewInt(1), 64)
-	adGroupFieldTitle                        = big.NewInt(0).Lsh(big.NewInt(1), 65)
-	adGroupFieldUniqueClickThroughRate       = big.NewInt(0).Lsh(big.NewInt(1), 66)
-	adGroupFieldUniqueClicks                 = big.NewInt(0).Lsh(big.NewInt(1), 67)
-	adGroupFieldUpdatedAt                    = big.NewInt(0).Lsh(big.NewInt(1), 68)
-	adGroupFieldViewedContentValue           = big.NewInt(0).Lsh(big.NewInt(1), 69)
-	adGroupFieldViewedContents               = big.NewInt(0).Lsh(big.NewInt(1), 70)
+	adGroupFieldNextScheduleChangeAt         = big.NewInt(1 << 49)
+	adGroupFieldPurchaseValue                = big.NewInt(1 << 50)
+	adGroupFieldPurchases                    = big.NewInt(1 << 51)
+	adGroupFieldReach                        = big.NewInt(1 << 52)
+	adGroupFieldRegions                      = big.NewInt(1 << 53)
+	adGroupFieldResultEvent                  = big.NewInt(1 << 54)
+	adGroupFieldResultEventName              = big.NewInt(1 << 55)
+	adGroupFieldResults                      = big.NewInt(1 << 56)
+	adGroupFieldReturnOnAdSpend              = big.NewInt(1 << 57)
+	adGroupFieldScheduleValue                = big.NewInt(1 << 58)
+	adGroupFieldSchedules                    = big.NewInt(1 << 59)
+	adGroupFieldSpend                        = big.NewInt(1 << 60)
+	adGroupFieldSpendCurrency                = big.NewInt(1 << 61)
+	adGroupFieldStartsAt                     = big.NewInt(1 << 62)
+	adGroupFieldStatus                       = big.NewInt(0).Lsh(big.NewInt(1), 63)
+	adGroupFieldSubmittedApplicationValue    = big.NewInt(0).Lsh(big.NewInt(1), 64)
+	adGroupFieldSubmittedApplications        = big.NewInt(0).Lsh(big.NewInt(1), 65)
+	adGroupFieldTitle                        = big.NewInt(0).Lsh(big.NewInt(1), 66)
+	adGroupFieldUniqueClickThroughRate       = big.NewInt(0).Lsh(big.NewInt(1), 67)
+	adGroupFieldUniqueClicks                 = big.NewInt(0).Lsh(big.NewInt(1), 68)
+	adGroupFieldUpdatedAt                    = big.NewInt(0).Lsh(big.NewInt(1), 69)
+	adGroupFieldViewedContentValue           = big.NewInt(0).Lsh(big.NewInt(1), 70)
+	adGroupFieldViewedContents               = big.NewInt(0).Lsh(big.NewInt(1), 71)
 )
 
 // adGroupNullableFields maps the wire names of AdGroup's nullable fields (required or optional) to their field bits.
@@ -716,6 +717,7 @@ var adGroupNullableFields = map[string]*big.Int{
 	"frequency":                       adGroupFieldFrequency,
 	"learning_progress":               adGroupFieldLearningProgress,
 	"medium":                          adGroupFieldMedium,
+	"next_schedule_change_at":         adGroupFieldNextScheduleChangeAt,
 	"result_event":                    adGroupFieldResultEvent,
 	"result_event_name":               adGroupFieldResultEventName,
 	"results":                         adGroupFieldResults,
@@ -789,7 +791,7 @@ type AdGroup struct {
 	CustomEventCounts map[string]any `json:"custom_event_counts" url:"custom_event_counts"`
 	// Conversion value attributed to each custom event, keyed by event name like custom_event_counts. Sums the value passed to whop.track, normalized to USD; events fired without a value contribute 0.
 	CustomEventValues map[string]any `json:"custom_event_values" url:"custom_event_values"`
-	// Hours the ad group delivers in each week, keyed by day. Days it doesn't deliver are omitted. `null` when it delivers at every hour. A schedule needs a lifetime budget on the ad group, or on its campaign when the campaign holds the budget. Only ad groups and campaigns that already have one can use it.
+	// Hours the ad group runs in each week, keyed by day, in the account's scheduling time zone. Whop turns the ad group off outside these hours and on again inside them. Days it doesn't run are omitted. `null` when it runs at every hour.
 	DeliverySchedule *AdGroupDeliverySchedule `json:"delivery_schedule,omitempty" url:"delivery_schedule,omitempty"`
 	// Whether ads in this ad group are delivering right now, and if not, why. When several states apply at once, the highest-precedence one is returned.
 	DeliveryStatus AdGroupDeliveryStatus `json:"delivery_status" url:"delivery_status"`
@@ -820,6 +822,8 @@ type AdGroup struct {
 	LinkClicks float64 `json:"link_clicks" url:"link_clicks"`
 	// The object that shows the ad group's ads. `null` outside a `physical` campaign.
 	Medium *AdGroupMedium `json:"medium,omitempty" url:"medium,omitempty"`
+	// When the ad group next turns on or off for its `delivery_schedule`, as an ISO 8601 timestamp. While it's off, `delivery_status` is `off_schedule`: Whop pauses the ad group, and runners must not deliver it. `null` when it has no schedule.
+	NextScheduleChangeAt *string `json:"next_schedule_change_at,omitempty" url:"next_schedule_change_at,omitempty"`
 	// USD value of pixel-attributed purchases.
 	PurchaseValue float64 `json:"purchase_value" url:"purchase_value"`
 	// Whop pixel-attributed purchases, last-click.
@@ -1213,6 +1217,13 @@ func (a *AdGroup) GetMedium() *AdGroupMedium {
 		return nil
 	}
 	return a.Medium
+}
+
+func (a *AdGroup) GetNextScheduleChangeAt() *string {
+	if a == nil {
+		return nil
+	}
+	return a.NextScheduleChangeAt
 }
 
 func (a *AdGroup) GetPurchaseValue() float64 {
@@ -1726,6 +1737,13 @@ func (a *AdGroup) SetLinkClicks(linkClicks float64) {
 func (a *AdGroup) SetMedium(medium *AdGroupMedium) {
 	a.Medium = medium
 	a.require(adGroupFieldMedium)
+}
+
+// SetNextScheduleChangeAt sets the NextScheduleChangeAt field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AdGroup) SetNextScheduleChangeAt(nextScheduleChangeAt *string) {
+	a.NextScheduleChangeAt = nextScheduleChangeAt
+	a.require(adGroupFieldNextScheduleChangeAt)
 }
 
 // SetPurchaseValue sets the PurchaseValue field and marks it as non-optional;
@@ -2486,188 +2504,6 @@ func (a AdGroupCustomLocationDistanceUnit) Ptr() *AdGroupCustomLocationDistanceU
 	return &a
 }
 
-var (
-	adGroupDeliveryScheduleFieldFriday    = big.NewInt(1 << 0)
-	adGroupDeliveryScheduleFieldMonday    = big.NewInt(1 << 1)
-	adGroupDeliveryScheduleFieldSaturday  = big.NewInt(1 << 2)
-	adGroupDeliveryScheduleFieldSunday    = big.NewInt(1 << 3)
-	adGroupDeliveryScheduleFieldThursday  = big.NewInt(1 << 4)
-	adGroupDeliveryScheduleFieldTuesday   = big.NewInt(1 << 5)
-	adGroupDeliveryScheduleFieldWednesday = big.NewInt(1 << 6)
-)
-
-type AdGroupDeliverySchedule struct {
-	Friday    []*AdGroupDeliveryWindow `json:"friday,omitempty" url:"friday,omitempty"`
-	Monday    []*AdGroupDeliveryWindow `json:"monday,omitempty" url:"monday,omitempty"`
-	Saturday  []*AdGroupDeliveryWindow `json:"saturday,omitempty" url:"saturday,omitempty"`
-	Sunday    []*AdGroupDeliveryWindow `json:"sunday,omitempty" url:"sunday,omitempty"`
-	Thursday  []*AdGroupDeliveryWindow `json:"thursday,omitempty" url:"thursday,omitempty"`
-	Tuesday   []*AdGroupDeliveryWindow `json:"tuesday,omitempty" url:"tuesday,omitempty"`
-	Wednesday []*AdGroupDeliveryWindow `json:"wednesday,omitempty" url:"wednesday,omitempty"`
-
-	// Private bitmask of fields set to an explicit value and therefore not to be omitted
-	explicitFields *big.Int `json:"-" url:"-"`
-
-	extraProperties map[string]interface{}
-	rawJSON         json.RawMessage
-}
-
-func (a *AdGroupDeliverySchedule) GetFriday() []*AdGroupDeliveryWindow {
-	if a == nil {
-		return nil
-	}
-	return a.Friday
-}
-
-func (a *AdGroupDeliverySchedule) GetMonday() []*AdGroupDeliveryWindow {
-	if a == nil {
-		return nil
-	}
-	return a.Monday
-}
-
-func (a *AdGroupDeliverySchedule) GetSaturday() []*AdGroupDeliveryWindow {
-	if a == nil {
-		return nil
-	}
-	return a.Saturday
-}
-
-func (a *AdGroupDeliverySchedule) GetSunday() []*AdGroupDeliveryWindow {
-	if a == nil {
-		return nil
-	}
-	return a.Sunday
-}
-
-func (a *AdGroupDeliverySchedule) GetThursday() []*AdGroupDeliveryWindow {
-	if a == nil {
-		return nil
-	}
-	return a.Thursday
-}
-
-func (a *AdGroupDeliverySchedule) GetTuesday() []*AdGroupDeliveryWindow {
-	if a == nil {
-		return nil
-	}
-	return a.Tuesday
-}
-
-func (a *AdGroupDeliverySchedule) GetWednesday() []*AdGroupDeliveryWindow {
-	if a == nil {
-		return nil
-	}
-	return a.Wednesday
-}
-
-func (a *AdGroupDeliverySchedule) GetExtraProperties() map[string]interface{} {
-	if a == nil {
-		return nil
-	}
-	return a.extraProperties
-}
-
-func (a *AdGroupDeliverySchedule) require(field *big.Int) {
-	next := new(big.Int)
-	if a.explicitFields != nil {
-		next.Set(a.explicitFields)
-	}
-	next.Or(next, field)
-	a.explicitFields = next
-}
-
-// SetFriday sets the Friday field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (a *AdGroupDeliverySchedule) SetFriday(friday []*AdGroupDeliveryWindow) {
-	a.Friday = friday
-	a.require(adGroupDeliveryScheduleFieldFriday)
-}
-
-// SetMonday sets the Monday field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (a *AdGroupDeliverySchedule) SetMonday(monday []*AdGroupDeliveryWindow) {
-	a.Monday = monday
-	a.require(adGroupDeliveryScheduleFieldMonday)
-}
-
-// SetSaturday sets the Saturday field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (a *AdGroupDeliverySchedule) SetSaturday(saturday []*AdGroupDeliveryWindow) {
-	a.Saturday = saturday
-	a.require(adGroupDeliveryScheduleFieldSaturday)
-}
-
-// SetSunday sets the Sunday field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (a *AdGroupDeliverySchedule) SetSunday(sunday []*AdGroupDeliveryWindow) {
-	a.Sunday = sunday
-	a.require(adGroupDeliveryScheduleFieldSunday)
-}
-
-// SetThursday sets the Thursday field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (a *AdGroupDeliverySchedule) SetThursday(thursday []*AdGroupDeliveryWindow) {
-	a.Thursday = thursday
-	a.require(adGroupDeliveryScheduleFieldThursday)
-}
-
-// SetTuesday sets the Tuesday field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (a *AdGroupDeliverySchedule) SetTuesday(tuesday []*AdGroupDeliveryWindow) {
-	a.Tuesday = tuesday
-	a.require(adGroupDeliveryScheduleFieldTuesday)
-}
-
-// SetWednesday sets the Wednesday field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (a *AdGroupDeliverySchedule) SetWednesday(wednesday []*AdGroupDeliveryWindow) {
-	a.Wednesday = wednesday
-	a.require(adGroupDeliveryScheduleFieldWednesday)
-}
-
-func (a *AdGroupDeliverySchedule) UnmarshalJSON(data []byte) error {
-	type unmarshaler AdGroupDeliverySchedule
-	var value unmarshaler
-	if err := json.Unmarshal(data, &value); err != nil {
-		return err
-	}
-	*a = AdGroupDeliverySchedule(value)
-	extraProperties, err := internal.ExtractExtraProperties(data, *a)
-	if err != nil {
-		return err
-	}
-	a.extraProperties = extraProperties
-	a.rawJSON = json.RawMessage(data)
-	return nil
-}
-
-func (a *AdGroupDeliverySchedule) MarshalJSON() ([]byte, error) {
-	type embed AdGroupDeliverySchedule
-	var marshaler = struct {
-		embed
-	}{
-		embed: embed(*a),
-	}
-	explicitMarshaler := internal.HandleExplicitFields(marshaler, a.explicitFields)
-	return json.Marshal(explicitMarshaler)
-}
-
-func (a *AdGroupDeliverySchedule) String() string {
-	if a == nil {
-		return "<nil>"
-	}
-	if len(a.rawJSON) > 0 {
-		if value, err := internal.StringifyJSON(a.rawJSON); err == nil {
-			return value
-		}
-	}
-	if value, err := internal.StringifyJSON(a); err == nil {
-		return value
-	}
-	return fmt.Sprintf("%#v", a)
-}
-
 // Whether ads in this ad group are delivering right now, and if not, why. When several states apply at once, the highest-precedence one is returned.
 type AdGroupDeliveryStatus string
 
@@ -2681,6 +2517,7 @@ const (
 	AdGroupDeliveryStatusIssues        AdGroupDeliveryStatus = "issues"
 	AdGroupDeliveryStatusScheduled     AdGroupDeliveryStatus = "scheduled"
 	AdGroupDeliveryStatusCompleted     AdGroupDeliveryStatus = "completed"
+	AdGroupDeliveryStatusOffSchedule   AdGroupDeliveryStatus = "off_schedule"
 	AdGroupDeliveryStatusLearning      AdGroupDeliveryStatus = "learning"
 	AdGroupDeliveryStatusActive        AdGroupDeliveryStatus = "active"
 )
@@ -2705,6 +2542,8 @@ func NewAdGroupDeliveryStatusFromString(s string) (AdGroupDeliveryStatus, error)
 		return AdGroupDeliveryStatusScheduled, nil
 	case "completed":
 		return AdGroupDeliveryStatusCompleted, nil
+	case "off_schedule":
+		return AdGroupDeliveryStatusOffSchedule, nil
 	case "learning":
 		return AdGroupDeliveryStatusLearning, nil
 	case "active":
@@ -2716,110 +2555,6 @@ func NewAdGroupDeliveryStatusFromString(s string) (AdGroupDeliveryStatus, error)
 
 func (a AdGroupDeliveryStatus) Ptr() *AdGroupDeliveryStatus {
 	return &a
-}
-
-var (
-	adGroupDeliveryWindowFieldEnd   = big.NewInt(1 << 0)
-	adGroupDeliveryWindowFieldStart = big.NewInt(1 << 1)
-)
-
-type AdGroupDeliveryWindow struct {
-	// When delivery stops, as a 24-hour `HH:00` time up to `24:00` for midnight. Later than `start`; a window past midnight is split across two days.
-	End string `json:"end" url:"end"`
-	// When delivery starts, as a 24-hour `HH:00` time from `00:00` to `23:00`.
-	Start string `json:"start" url:"start"`
-
-	// Private bitmask of fields set to an explicit value and therefore not to be omitted
-	explicitFields *big.Int `json:"-" url:"-"`
-
-	extraProperties map[string]interface{}
-	rawJSON         json.RawMessage
-}
-
-func (a *AdGroupDeliveryWindow) GetEnd() string {
-	if a == nil {
-		return ""
-	}
-	return a.End
-}
-
-func (a *AdGroupDeliveryWindow) GetStart() string {
-	if a == nil {
-		return ""
-	}
-	return a.Start
-}
-
-func (a *AdGroupDeliveryWindow) GetExtraProperties() map[string]interface{} {
-	if a == nil {
-		return nil
-	}
-	return a.extraProperties
-}
-
-func (a *AdGroupDeliveryWindow) require(field *big.Int) {
-	next := new(big.Int)
-	if a.explicitFields != nil {
-		next.Set(a.explicitFields)
-	}
-	next.Or(next, field)
-	a.explicitFields = next
-}
-
-// SetEnd sets the End field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (a *AdGroupDeliveryWindow) SetEnd(end string) {
-	a.End = end
-	a.require(adGroupDeliveryWindowFieldEnd)
-}
-
-// SetStart sets the Start field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (a *AdGroupDeliveryWindow) SetStart(start string) {
-	a.Start = start
-	a.require(adGroupDeliveryWindowFieldStart)
-}
-
-func (a *AdGroupDeliveryWindow) UnmarshalJSON(data []byte) error {
-	type unmarshaler AdGroupDeliveryWindow
-	var value unmarshaler
-	if err := json.Unmarshal(data, &value); err != nil {
-		return err
-	}
-	*a = AdGroupDeliveryWindow(value)
-	extraProperties, err := internal.ExtractExtraProperties(data, *a)
-	if err != nil {
-		return err
-	}
-	a.extraProperties = extraProperties
-	a.rawJSON = json.RawMessage(data)
-	return nil
-}
-
-func (a *AdGroupDeliveryWindow) MarshalJSON() ([]byte, error) {
-	type embed AdGroupDeliveryWindow
-	var marshaler = struct {
-		embed
-	}{
-		embed: embed(*a),
-	}
-	explicitMarshaler := internal.HandleExplicitFields(marshaler, a.explicitFields)
-	return json.Marshal(explicitMarshaler)
-}
-
-func (a *AdGroupDeliveryWindow) String() string {
-	if a == nil {
-		return "<nil>"
-	}
-	if len(a.rawJSON) > 0 {
-		if value, err := internal.StringifyJSON(a.rawJSON); err == nil {
-			return value
-		}
-	}
-	if value, err := internal.StringifyJSON(a); err == nil {
-		return value
-	}
-	return fmt.Sprintf("%#v", a)
 }
 
 var (
@@ -5249,21 +4984,21 @@ var (
 	createAdGroupsRequestDeliveryScheduleFieldWednesday = big.NewInt(1 << 6)
 )
 
-// Hours the ad group delivers in each week, keyed by day. Each window runs from `start` to `end` on the hour, with `24:00` for midnight. A day's windows can't overlap or touch. A day that's empty or left out doesn't deliver. The schedule is replaced as a whole. `null` delivers at every hour. A schedule needs a lifetime budget on the ad group, or on its campaign when the campaign holds the budget. Only ad groups and campaigns that already have one can use it.
+// Hours the ad group runs in each week, keyed by day, in the account's scheduling time zone. Each window runs from `start` to `end` on the hour, with `24:00` for midnight. A day's windows can't overlap or touch. A day that's empty or left out doesn't run. The schedule is replaced as a whole. `null` runs at every hour. Can't be set while the ad group's campaign runs on its own schedule.
 type CreateAdGroupsRequestDeliverySchedule struct {
-	// Windows the ad group delivers in on Friday.
+	// Windows the ad group runs in on Friday.
 	Friday []*CreateAdGroupsRequestDeliveryScheduleFridayItem `json:"friday,omitempty" url:"friday,omitempty"`
-	// Windows the ad group delivers in on Monday.
+	// Windows the ad group runs in on Monday.
 	Monday []*CreateAdGroupsRequestDeliveryScheduleMondayItem `json:"monday,omitempty" url:"monday,omitempty"`
-	// Windows the ad group delivers in on Saturday.
+	// Windows the ad group runs in on Saturday.
 	Saturday []*CreateAdGroupsRequestDeliveryScheduleSaturdayItem `json:"saturday,omitempty" url:"saturday,omitempty"`
-	// Windows the ad group delivers in on Sunday.
+	// Windows the ad group runs in on Sunday.
 	Sunday []*CreateAdGroupsRequestDeliveryScheduleSundayItem `json:"sunday,omitempty" url:"sunday,omitempty"`
-	// Windows the ad group delivers in on Thursday.
+	// Windows the ad group runs in on Thursday.
 	Thursday []*CreateAdGroupsRequestDeliveryScheduleThursdayItem `json:"thursday,omitempty" url:"thursday,omitempty"`
-	// Windows the ad group delivers in on Tuesday.
+	// Windows the ad group runs in on Tuesday.
 	Tuesday []*CreateAdGroupsRequestDeliveryScheduleTuesdayItem `json:"tuesday,omitempty" url:"tuesday,omitempty"`
-	// Windows the ad group delivers in on Wednesday.
+	// Windows the ad group runs in on Wednesday.
 	Wednesday []*CreateAdGroupsRequestDeliveryScheduleWednesdayItem `json:"wednesday,omitempty" url:"wednesday,omitempty"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
@@ -7199,11 +6934,12 @@ var (
 	postAdGroupUpdatedPayloadDataFieldLanguages            = big.NewInt(1 << 18)
 	postAdGroupUpdatedPayloadDataFieldLearningProgress     = big.NewInt(1 << 19)
 	postAdGroupUpdatedPayloadDataFieldMedium               = big.NewInt(1 << 20)
-	postAdGroupUpdatedPayloadDataFieldRegions              = big.NewInt(1 << 21)
-	postAdGroupUpdatedPayloadDataFieldStartsAt             = big.NewInt(1 << 22)
-	postAdGroupUpdatedPayloadDataFieldStatus               = big.NewInt(1 << 23)
-	postAdGroupUpdatedPayloadDataFieldTitle                = big.NewInt(1 << 24)
-	postAdGroupUpdatedPayloadDataFieldUpdatedAt            = big.NewInt(1 << 25)
+	postAdGroupUpdatedPayloadDataFieldNextScheduleChangeAt = big.NewInt(1 << 21)
+	postAdGroupUpdatedPayloadDataFieldRegions              = big.NewInt(1 << 22)
+	postAdGroupUpdatedPayloadDataFieldStartsAt             = big.NewInt(1 << 23)
+	postAdGroupUpdatedPayloadDataFieldStatus               = big.NewInt(1 << 24)
+	postAdGroupUpdatedPayloadDataFieldTitle                = big.NewInt(1 << 25)
+	postAdGroupUpdatedPayloadDataFieldUpdatedAt            = big.NewInt(1 << 26)
 )
 
 // postAdGroupUpdatedPayloadDataNullableFields maps the wire names of PostAdGroupUpdatedPayloadData's nullable fields (required or optional) to their field bits.
@@ -7218,6 +6954,7 @@ var postAdGroupUpdatedPayloadDataNullableFields = map[string]*big.Int{
 	"ends_at":                 postAdGroupUpdatedPayloadDataFieldEndsAt,
 	"learning_progress":       postAdGroupUpdatedPayloadDataFieldLearningProgress,
 	"medium":                  postAdGroupUpdatedPayloadDataFieldMedium,
+	"next_schedule_change_at": postAdGroupUpdatedPayloadDataFieldNextScheduleChangeAt,
 	"starts_at":               postAdGroupUpdatedPayloadDataFieldStartsAt,
 	"title":                   postAdGroupUpdatedPayloadDataFieldTitle,
 }
@@ -7240,7 +6977,7 @@ type PostAdGroupUpdatedPayloadData struct {
 	ConversionEvent *ConversionEvent                         `json:"conversion_event,omitempty" url:"conversion_event,omitempty"`
 	// When the ad group was created, as an ISO 8601 timestamp.
 	CreatedAt string `json:"created_at" url:"created_at"`
-	// Hours the ad group delivers in each week, keyed by day. Days it doesn't deliver are omitted. `null` when it delivers at every hour. A schedule needs a lifetime budget on the ad group, or on its campaign when the campaign holds the budget. Only ad groups and campaigns that already have one can use it.
+	// Hours the ad group runs in each week, keyed by day, in the account's scheduling time zone. Whop turns the ad group off outside these hours and on again inside them. Days it doesn't run are omitted. `null` when it runs at every hour.
 	DeliverySchedule *AdGroupDeliverySchedule `json:"delivery_schedule,omitempty" url:"delivery_schedule,omitempty"`
 	// Whether ads in this ad group are delivering right now, and if not, why. When several states apply at once, the highest-precedence one is returned.
 	DeliveryStatus PostAdGroupUpdatedPayloadDataDeliveryStatus `json:"delivery_status" url:"delivery_status"`
@@ -7261,6 +6998,8 @@ type PostAdGroupUpdatedPayloadData struct {
 	LearningProgress *AdGroupLearningProgress `json:"learning_progress,omitempty" url:"learning_progress,omitempty"`
 	// The object that shows the ad group's ads. `null` outside a `physical` campaign.
 	Medium *PostAdGroupUpdatedPayloadDataMedium `json:"medium,omitempty" url:"medium,omitempty"`
+	// When the ad group next turns on or off for its `delivery_schedule`, as an ISO 8601 timestamp. While it's off, `delivery_status` is `off_schedule`: Whop pauses the ad group, and runners must not deliver it. `null` when it has no schedule.
+	NextScheduleChangeAt *string `json:"next_schedule_change_at,omitempty" url:"next_schedule_change_at,omitempty"`
 	// Locations targeted and excluded.
 	Regions *AdGroupRegions `json:"regions" url:"regions"`
 	// When the ad group starts delivering, as an ISO 8601 timestamp. `null` when it starts as soon as it's active.
@@ -7424,6 +7163,13 @@ func (p *PostAdGroupUpdatedPayloadData) GetMedium() *PostAdGroupUpdatedPayloadDa
 		return nil
 	}
 	return p.Medium
+}
+
+func (p *PostAdGroupUpdatedPayloadData) GetNextScheduleChangeAt() *string {
+	if p == nil {
+		return nil
+	}
+	return p.NextScheduleChangeAt
 }
 
 func (p *PostAdGroupUpdatedPayloadData) GetRegions() *AdGroupRegions {
@@ -7624,6 +7370,13 @@ func (p *PostAdGroupUpdatedPayloadData) SetMedium(medium *PostAdGroupUpdatedPayl
 	p.require(postAdGroupUpdatedPayloadDataFieldMedium)
 }
 
+// SetNextScheduleChangeAt sets the NextScheduleChangeAt field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PostAdGroupUpdatedPayloadData) SetNextScheduleChangeAt(nextScheduleChangeAt *string) {
+	p.NextScheduleChangeAt = nextScheduleChangeAt
+	p.require(postAdGroupUpdatedPayloadDataFieldNextScheduleChangeAt)
+}
+
 // SetRegions sets the Regions field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
 func (p *PostAdGroupUpdatedPayloadData) SetRegions(regions *AdGroupRegions) {
@@ -7770,6 +7523,7 @@ const (
 	PostAdGroupUpdatedPayloadDataDeliveryStatusIssues        PostAdGroupUpdatedPayloadDataDeliveryStatus = "issues"
 	PostAdGroupUpdatedPayloadDataDeliveryStatusScheduled     PostAdGroupUpdatedPayloadDataDeliveryStatus = "scheduled"
 	PostAdGroupUpdatedPayloadDataDeliveryStatusCompleted     PostAdGroupUpdatedPayloadDataDeliveryStatus = "completed"
+	PostAdGroupUpdatedPayloadDataDeliveryStatusOffSchedule   PostAdGroupUpdatedPayloadDataDeliveryStatus = "off_schedule"
 	PostAdGroupUpdatedPayloadDataDeliveryStatusLearning      PostAdGroupUpdatedPayloadDataDeliveryStatus = "learning"
 	PostAdGroupUpdatedPayloadDataDeliveryStatusActive        PostAdGroupUpdatedPayloadDataDeliveryStatus = "active"
 )
@@ -7794,6 +7548,8 @@ func NewPostAdGroupUpdatedPayloadDataDeliveryStatusFromString(s string) (PostAdG
 		return PostAdGroupUpdatedPayloadDataDeliveryStatusScheduled, nil
 	case "completed":
 		return PostAdGroupUpdatedPayloadDataDeliveryStatusCompleted, nil
+	case "off_schedule":
+		return PostAdGroupUpdatedPayloadDataDeliveryStatusOffSchedule, nil
 	case "learning":
 		return PostAdGroupUpdatedPayloadDataDeliveryStatusLearning, nil
 	case "active":
@@ -7972,21 +7728,21 @@ var (
 	updateAdGroupsRequestDeliveryScheduleFieldWednesday = big.NewInt(1 << 6)
 )
 
-// Hours the ad group delivers in each week, keyed by day. Each window runs from `start` to `end` on the hour, with `24:00` for midnight. A day's windows can't overlap or touch. A day that's empty or left out doesn't deliver. The schedule is replaced as a whole. `null` delivers at every hour. A schedule needs a lifetime budget on the ad group, or on its campaign when the campaign holds the budget. Only ad groups and campaigns that already have one can use it.
+// Hours the ad group runs in each week, keyed by day, in the account's scheduling time zone. Each window runs from `start` to `end` on the hour, with `24:00` for midnight. A day's windows can't overlap or touch. A day that's empty or left out doesn't run. The schedule is replaced as a whole. `null` runs at every hour. Can't be set while the ad group's campaign runs on its own schedule.
 type UpdateAdGroupsRequestDeliverySchedule struct {
-	// Windows the ad group delivers in on Friday.
+	// Windows the ad group runs in on Friday.
 	Friday []*UpdateAdGroupsRequestDeliveryScheduleFridayItem `json:"friday,omitempty" url:"friday,omitempty"`
-	// Windows the ad group delivers in on Monday.
+	// Windows the ad group runs in on Monday.
 	Monday []*UpdateAdGroupsRequestDeliveryScheduleMondayItem `json:"monday,omitempty" url:"monday,omitempty"`
-	// Windows the ad group delivers in on Saturday.
+	// Windows the ad group runs in on Saturday.
 	Saturday []*UpdateAdGroupsRequestDeliveryScheduleSaturdayItem `json:"saturday,omitempty" url:"saturday,omitempty"`
-	// Windows the ad group delivers in on Sunday.
+	// Windows the ad group runs in on Sunday.
 	Sunday []*UpdateAdGroupsRequestDeliveryScheduleSundayItem `json:"sunday,omitempty" url:"sunday,omitempty"`
-	// Windows the ad group delivers in on Thursday.
+	// Windows the ad group runs in on Thursday.
 	Thursday []*UpdateAdGroupsRequestDeliveryScheduleThursdayItem `json:"thursday,omitempty" url:"thursday,omitempty"`
-	// Windows the ad group delivers in on Tuesday.
+	// Windows the ad group runs in on Tuesday.
 	Tuesday []*UpdateAdGroupsRequestDeliveryScheduleTuesdayItem `json:"tuesday,omitempty" url:"tuesday,omitempty"`
-	// Windows the ad group delivers in on Wednesday.
+	// Windows the ad group runs in on Wednesday.
 	Wednesday []*UpdateAdGroupsRequestDeliveryScheduleWednesdayItem `json:"wednesday,omitempty" url:"wednesday,omitempty"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
@@ -9146,7 +8902,7 @@ type UpdateAdGroupsRequest struct {
 	// Deprecated: lifetime budgets have ended. Leave this out, or send `daily`. `lifetime` returns a `400` unless the ad group already has a lifetime budget.
 	BudgetType      *UpdateAdGroupsRequestBudgetType `json:"budget_type,omitempty" url:"-"`
 	ConversionEvent *ConversionEvent                 `json:"conversion_event,omitempty" url:"-"`
-	// Hours the ad group delivers in each week, keyed by day. Each window runs from `start` to `end` on the hour, with `24:00` for midnight. A day's windows can't overlap or touch. A day that's empty or left out doesn't deliver. The schedule is replaced as a whole. `null` delivers at every hour. A schedule needs a lifetime budget on the ad group, or on its campaign when the campaign holds the budget. Only ad groups and campaigns that already have one can use it.
+	// Hours the ad group runs in each week, keyed by day, in the account's scheduling time zone. Each window runs from `start` to `end` on the hour, with `24:00` for midnight. A day's windows can't overlap or touch. A day that's empty or left out doesn't run. The schedule is replaced as a whole. `null` runs at every hour. Can't be set while the ad group's campaign runs on its own schedule.
 	DeliverySchedule *UpdateAdGroupsRequestDeliverySchedule `json:"delivery_schedule,omitempty" url:"-"`
 	// Age, gender, and automatic-audience targeting.
 	Demographics *AdGroupDemographicsBody `json:"demographics,omitempty" url:"-"`

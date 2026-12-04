@@ -45,12 +45,13 @@ var (
 	createAdCampaignsRequestFieldBudgetOptimization   = big.NewInt(1 << 3)
 	createAdCampaignsRequestFieldBudgetType           = big.NewInt(1 << 4)
 	createAdCampaignsRequestFieldCampaignType         = big.NewInt(1 << 5)
-	createAdCampaignsRequestFieldDesiredCostPerResult = big.NewInt(1 << 6)
-	createAdCampaignsRequestFieldEndsAt               = big.NewInt(1 << 7)
-	createAdCampaignsRequestFieldObjective            = big.NewInt(1 << 8)
-	createAdCampaignsRequestFieldSpecialAdCategories  = big.NewInt(1 << 9)
-	createAdCampaignsRequestFieldStartsAt             = big.NewInt(1 << 10)
-	createAdCampaignsRequestFieldTitle                = big.NewInt(1 << 11)
+	createAdCampaignsRequestFieldDeliverySchedule     = big.NewInt(1 << 6)
+	createAdCampaignsRequestFieldDesiredCostPerResult = big.NewInt(1 << 7)
+	createAdCampaignsRequestFieldEndsAt               = big.NewInt(1 << 8)
+	createAdCampaignsRequestFieldObjective            = big.NewInt(1 << 9)
+	createAdCampaignsRequestFieldSpecialAdCategories  = big.NewInt(1 << 10)
+	createAdCampaignsRequestFieldStartsAt             = big.NewInt(1 << 11)
+	createAdCampaignsRequestFieldTitle                = big.NewInt(1 << 12)
 )
 
 type CreateAdCampaignsRequest struct {
@@ -66,6 +67,8 @@ type CreateAdCampaignsRequest struct {
 	BudgetType *CreateAdCampaignsRequestBudgetType `json:"budget_type,omitempty" url:"-"`
 	// The type of campaign. Defaults to `standard`. It can't change after the campaign is created.
 	CampaignType *CreateAdCampaignsRequestCampaignType `json:"campaign_type,omitempty" url:"-"`
+	// Hours the campaign runs in each week, keyed by day, in the account's scheduling time zone. Each window runs from `start` to `end` on the hour, with `24:00` for midnight. A day's windows can't overlap or touch. A day that's empty or left out doesn't run. The schedule is replaced as a whole. `null` runs at every hour. Only for campaigns that own the budget. Setting one removes the schedules its ad groups set for themselves.
+	DeliverySchedule *CreateAdCampaignsRequestDeliverySchedule `json:"delivery_schedule,omitempty" url:"-"`
 	// The cost per result, in USD, you want this campaign to achieve. A target only: it is not a bid, cost cap, or bid cap, and doesn't change how the campaign's ads bid. An ad group's own `desired_cost_per_result` overrides it. For an `awareness` campaign, it's the cost per 1,000 impressions. Omit or send `null` for no target.
 	DesiredCostPerResult *float64 `json:"desired_cost_per_result,omitempty" url:"-"`
 	// When the campaign stops delivering, as an ISO 8601 timestamp. Only for campaigns that own the budget.
@@ -132,6 +135,13 @@ func (c *CreateAdCampaignsRequest) SetBudgetType(budgetType *CreateAdCampaignsRe
 func (c *CreateAdCampaignsRequest) SetCampaignType(campaignType *CreateAdCampaignsRequestCampaignType) {
 	c.CampaignType = campaignType
 	c.require(createAdCampaignsRequestFieldCampaignType)
+}
+
+// SetDeliverySchedule sets the DeliverySchedule field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateAdCampaignsRequest) SetDeliverySchedule(deliverySchedule *CreateAdCampaignsRequestDeliverySchedule) {
+	c.DeliverySchedule = deliverySchedule
+	c.require(createAdCampaignsRequestFieldDeliverySchedule)
 }
 
 // SetDesiredCostPerResult sets the DesiredCostPerResult field and marks it as non-optional;
@@ -591,41 +601,43 @@ var (
 	adCampaignFieldCustomConversions            = big.NewInt(1 << 29)
 	adCampaignFieldCustomEventCounts            = big.NewInt(1 << 30)
 	adCampaignFieldCustomEventValues            = big.NewInt(1 << 31)
-	adCampaignFieldDeliveryStatus               = big.NewInt(1 << 32)
-	adCampaignFieldDesiredCostPerResult         = big.NewInt(1 << 33)
-	adCampaignFieldEndsAt                       = big.NewInt(1 << 34)
-	adCampaignFieldFrequency                    = big.NewInt(1 << 35)
-	adCampaignFieldID                           = big.NewInt(1 << 36)
-	adCampaignFieldImpressions                  = big.NewInt(1 << 37)
-	adCampaignFieldIssues                       = big.NewInt(1 << 38)
-	adCampaignFieldLeadValue                    = big.NewInt(1 << 39)
-	adCampaignFieldLeads                        = big.NewInt(1 << 40)
-	adCampaignFieldLinkClicks                   = big.NewInt(1 << 41)
-	adCampaignFieldObjective                    = big.NewInt(1 << 42)
-	adCampaignFieldPurchaseValue                = big.NewInt(1 << 43)
-	adCampaignFieldPurchases                    = big.NewInt(1 << 44)
-	adCampaignFieldReach                        = big.NewInt(1 << 45)
-	adCampaignFieldResultEvent                  = big.NewInt(1 << 46)
-	adCampaignFieldResultEventName              = big.NewInt(1 << 47)
-	adCampaignFieldResults                      = big.NewInt(1 << 48)
-	adCampaignFieldReturnOnAdSpend              = big.NewInt(1 << 49)
-	adCampaignFieldScheduleValue                = big.NewInt(1 << 50)
-	adCampaignFieldSchedules                    = big.NewInt(1 << 51)
-	adCampaignFieldSpecialAdCategories          = big.NewInt(1 << 52)
-	adCampaignFieldSpend                        = big.NewInt(1 << 53)
-	adCampaignFieldSpendCurrency                = big.NewInt(1 << 54)
-	adCampaignFieldStartsAt                     = big.NewInt(1 << 55)
-	adCampaignFieldStatus                       = big.NewInt(1 << 56)
-	adCampaignFieldSubmittedApplicationValue    = big.NewInt(1 << 57)
-	adCampaignFieldSubmittedApplications        = big.NewInt(1 << 58)
-	adCampaignFieldTargetCostPerResult          = big.NewInt(1 << 59)
-	adCampaignFieldTargetResultEvent            = big.NewInt(1 << 60)
-	adCampaignFieldTitle                        = big.NewInt(1 << 61)
-	adCampaignFieldUniqueClickThroughRate       = big.NewInt(1 << 62)
-	adCampaignFieldUniqueClicks                 = big.NewInt(0).Lsh(big.NewInt(1), 63)
-	adCampaignFieldUpdatedAt                    = big.NewInt(0).Lsh(big.NewInt(1), 64)
-	adCampaignFieldViewedContentValue           = big.NewInt(0).Lsh(big.NewInt(1), 65)
-	adCampaignFieldViewedContents               = big.NewInt(0).Lsh(big.NewInt(1), 66)
+	adCampaignFieldDeliverySchedule             = big.NewInt(1 << 32)
+	adCampaignFieldDeliveryStatus               = big.NewInt(1 << 33)
+	adCampaignFieldDesiredCostPerResult         = big.NewInt(1 << 34)
+	adCampaignFieldEndsAt                       = big.NewInt(1 << 35)
+	adCampaignFieldFrequency                    = big.NewInt(1 << 36)
+	adCampaignFieldID                           = big.NewInt(1 << 37)
+	adCampaignFieldImpressions                  = big.NewInt(1 << 38)
+	adCampaignFieldIssues                       = big.NewInt(1 << 39)
+	adCampaignFieldLeadValue                    = big.NewInt(1 << 40)
+	adCampaignFieldLeads                        = big.NewInt(1 << 41)
+	adCampaignFieldLinkClicks                   = big.NewInt(1 << 42)
+	adCampaignFieldNextScheduleChangeAt         = big.NewInt(1 << 43)
+	adCampaignFieldObjective                    = big.NewInt(1 << 44)
+	adCampaignFieldPurchaseValue                = big.NewInt(1 << 45)
+	adCampaignFieldPurchases                    = big.NewInt(1 << 46)
+	adCampaignFieldReach                        = big.NewInt(1 << 47)
+	adCampaignFieldResultEvent                  = big.NewInt(1 << 48)
+	adCampaignFieldResultEventName              = big.NewInt(1 << 49)
+	adCampaignFieldResults                      = big.NewInt(1 << 50)
+	adCampaignFieldReturnOnAdSpend              = big.NewInt(1 << 51)
+	adCampaignFieldScheduleValue                = big.NewInt(1 << 52)
+	adCampaignFieldSchedules                    = big.NewInt(1 << 53)
+	adCampaignFieldSpecialAdCategories          = big.NewInt(1 << 54)
+	adCampaignFieldSpend                        = big.NewInt(1 << 55)
+	adCampaignFieldSpendCurrency                = big.NewInt(1 << 56)
+	adCampaignFieldStartsAt                     = big.NewInt(1 << 57)
+	adCampaignFieldStatus                       = big.NewInt(1 << 58)
+	adCampaignFieldSubmittedApplicationValue    = big.NewInt(1 << 59)
+	adCampaignFieldSubmittedApplications        = big.NewInt(1 << 60)
+	adCampaignFieldTargetCostPerResult          = big.NewInt(1 << 61)
+	adCampaignFieldTargetResultEvent            = big.NewInt(1 << 62)
+	adCampaignFieldTitle                        = big.NewInt(0).Lsh(big.NewInt(1), 63)
+	adCampaignFieldUniqueClickThroughRate       = big.NewInt(0).Lsh(big.NewInt(1), 64)
+	adCampaignFieldUniqueClicks                 = big.NewInt(0).Lsh(big.NewInt(1), 65)
+	adCampaignFieldUpdatedAt                    = big.NewInt(0).Lsh(big.NewInt(1), 66)
+	adCampaignFieldViewedContentValue           = big.NewInt(0).Lsh(big.NewInt(1), 67)
+	adCampaignFieldViewedContents               = big.NewInt(0).Lsh(big.NewInt(1), 68)
 )
 
 // adCampaignNullableFields maps the wire names of AdCampaign's nullable fields (required or optional) to their field bits.
@@ -645,9 +657,11 @@ var adCampaignNullableFields = map[string]*big.Int{
 	"cost_per_submitted_application":  adCampaignFieldCostPerSubmittedApplication,
 	"cost_per_unique_click":           adCampaignFieldCostPerUniqueClick,
 	"cost_per_viewed_content":         adCampaignFieldCostPerViewedContent,
+	"delivery_schedule":               adCampaignFieldDeliverySchedule,
 	"desired_cost_per_result":         adCampaignFieldDesiredCostPerResult,
 	"ends_at":                         adCampaignFieldEndsAt,
 	"frequency":                       adCampaignFieldFrequency,
+	"next_schedule_change_at":         adCampaignFieldNextScheduleChangeAt,
 	"objective":                       adCampaignFieldObjective,
 	"result_event":                    adCampaignFieldResultEvent,
 	"result_event_name":               adCampaignFieldResultEventName,
@@ -723,6 +737,8 @@ type AdCampaign struct {
 	CustomEventCounts map[string]any `json:"custom_event_counts" url:"custom_event_counts"`
 	// Conversion value attributed to each custom event, keyed by event name like custom_event_counts. Sums the value passed to whop.track, normalized to USD; events fired without a value contribute 0.
 	CustomEventValues map[string]any `json:"custom_event_values" url:"custom_event_values"`
+	// Hours the campaign runs in each week, keyed by day, in the account's scheduling time zone. Whop turns the campaign off outside these hours and on again inside them. Days it doesn't run are omitted. `null` when it runs at every hour.
+	DeliverySchedule *AdGroupDeliverySchedule `json:"delivery_schedule,omitempty" url:"delivery_schedule,omitempty"`
 	// Whether the campaign's ads are delivering right now, and if not, why. Content review is in_review; a campaign waiting to start is processing. Account billing failures set payment_failed without changing the configured status. Successful payment retry clears that block and recalculates delivery. When several states apply at once, the highest-precedence one is returned.
 	DeliveryStatus AdCampaignDeliveryStatus `json:"delivery_status" url:"delivery_status"`
 	// The cost per result, in USD, the advertiser wants this campaign to achieve. A target only: it is not a bid, cost cap, or bid cap, and doesn't change how the campaign's ads bid. An ad group's own `desired_cost_per_result` overrides it. For an `awareness` campaign, it's the cost per 1,000 impressions. `null` when no target is set.
@@ -742,6 +758,8 @@ type AdCampaign struct {
 	Leads float64 `json:"leads" url:"leads"`
 	// Page views on your destination from people who clicked the ad, recorded by the Whop pixel. Counted the same way on every ad platform.
 	LinkClicks float64 `json:"link_clicks" url:"link_clicks"`
+	// When the campaign next turns on or off for its `delivery_schedule`, as an ISO 8601 timestamp. While it's off, `delivery_status` is `off_schedule`: Whop pauses the campaign, and runners must not deliver it. `null` when it has no schedule.
+	NextScheduleChangeAt *string `json:"next_schedule_change_at,omitempty" url:"next_schedule_change_at,omitempty"`
 	// The goal the campaign optimizes toward. `awareness` optimizes for impressions. `engagement` appears only on campaigns created before it was retired.
 	Objective *AdCampaignObjective `json:"objective,omitempty" url:"objective,omitempty"`
 	// USD value of pixel-attributed purchases.
@@ -1023,6 +1041,13 @@ func (a *AdCampaign) GetCustomEventValues() map[string]any {
 	return a.CustomEventValues
 }
 
+func (a *AdCampaign) GetDeliverySchedule() *AdGroupDeliverySchedule {
+	if a == nil {
+		return nil
+	}
+	return a.DeliverySchedule
+}
+
 func (a *AdCampaign) GetDeliveryStatus() AdCampaignDeliveryStatus {
 	if a == nil {
 		return ""
@@ -1091,6 +1116,13 @@ func (a *AdCampaign) GetLinkClicks() float64 {
 		return 0
 	}
 	return a.LinkClicks
+}
+
+func (a *AdCampaign) GetNextScheduleChangeAt() *string {
+	if a == nil {
+		return nil
+	}
+	return a.NextScheduleChangeAt
 }
 
 func (a *AdCampaign) GetObjective() *AdCampaignObjective {
@@ -1508,6 +1540,13 @@ func (a *AdCampaign) SetCustomEventValues(customEventValues map[string]any) {
 	a.require(adCampaignFieldCustomEventValues)
 }
 
+// SetDeliverySchedule sets the DeliverySchedule field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AdCampaign) SetDeliverySchedule(deliverySchedule *AdGroupDeliverySchedule) {
+	a.DeliverySchedule = deliverySchedule
+	a.require(adCampaignFieldDeliverySchedule)
+}
+
 // SetDeliveryStatus sets the DeliveryStatus field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
 func (a *AdCampaign) SetDeliveryStatus(deliveryStatus AdCampaignDeliveryStatus) {
@@ -1576,6 +1615,13 @@ func (a *AdCampaign) SetLeads(leads float64) {
 func (a *AdCampaign) SetLinkClicks(linkClicks float64) {
 	a.LinkClicks = linkClicks
 	a.require(adCampaignFieldLinkClicks)
+}
+
+// SetNextScheduleChangeAt sets the NextScheduleChangeAt field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AdCampaign) SetNextScheduleChangeAt(nextScheduleChangeAt *string) {
+	a.NextScheduleChangeAt = nextScheduleChangeAt
+	a.require(adCampaignFieldNextScheduleChangeAt)
 }
 
 // SetObjective sets the Objective field and marks it as non-optional;
@@ -1889,6 +1935,7 @@ const (
 	AdCampaignDeliveryStatusIssues        AdCampaignDeliveryStatus = "issues"
 	AdCampaignDeliveryStatusScheduled     AdCampaignDeliveryStatus = "scheduled"
 	AdCampaignDeliveryStatusCompleted     AdCampaignDeliveryStatus = "completed"
+	AdCampaignDeliveryStatusOffSchedule   AdCampaignDeliveryStatus = "off_schedule"
 	AdCampaignDeliveryStatusActive        AdCampaignDeliveryStatus = "active"
 )
 
@@ -1916,6 +1963,8 @@ func NewAdCampaignDeliveryStatusFromString(s string) (AdCampaignDeliveryStatus, 
 		return AdCampaignDeliveryStatusScheduled, nil
 	case "completed":
 		return AdCampaignDeliveryStatusCompleted, nil
+	case "off_schedule":
+		return AdCampaignDeliveryStatusOffSchedule, nil
 	case "active":
 		return AdCampaignDeliveryStatusActive, nil
 	}
@@ -2357,6 +2406,924 @@ func NewCreateAdCampaignsRequestCampaignTypeFromString(s string) (CreateAdCampai
 
 func (c CreateAdCampaignsRequestCampaignType) Ptr() *CreateAdCampaignsRequestCampaignType {
 	return &c
+}
+
+var (
+	createAdCampaignsRequestDeliveryScheduleFieldFriday    = big.NewInt(1 << 0)
+	createAdCampaignsRequestDeliveryScheduleFieldMonday    = big.NewInt(1 << 1)
+	createAdCampaignsRequestDeliveryScheduleFieldSaturday  = big.NewInt(1 << 2)
+	createAdCampaignsRequestDeliveryScheduleFieldSunday    = big.NewInt(1 << 3)
+	createAdCampaignsRequestDeliveryScheduleFieldThursday  = big.NewInt(1 << 4)
+	createAdCampaignsRequestDeliveryScheduleFieldTuesday   = big.NewInt(1 << 5)
+	createAdCampaignsRequestDeliveryScheduleFieldWednesday = big.NewInt(1 << 6)
+)
+
+// Hours the campaign runs in each week, keyed by day, in the account's scheduling time zone. Each window runs from `start` to `end` on the hour, with `24:00` for midnight. A day's windows can't overlap or touch. A day that's empty or left out doesn't run. The schedule is replaced as a whole. `null` runs at every hour. Only for campaigns that own the budget. Setting one removes the schedules its ad groups set for themselves.
+type CreateAdCampaignsRequestDeliverySchedule struct {
+	// Windows the campaign runs in on Friday.
+	Friday []*CreateAdCampaignsRequestDeliveryScheduleFridayItem `json:"friday,omitempty" url:"friday,omitempty"`
+	// Windows the campaign runs in on Monday.
+	Monday []*CreateAdCampaignsRequestDeliveryScheduleMondayItem `json:"monday,omitempty" url:"monday,omitempty"`
+	// Windows the campaign runs in on Saturday.
+	Saturday []*CreateAdCampaignsRequestDeliveryScheduleSaturdayItem `json:"saturday,omitempty" url:"saturday,omitempty"`
+	// Windows the campaign runs in on Sunday.
+	Sunday []*CreateAdCampaignsRequestDeliveryScheduleSundayItem `json:"sunday,omitempty" url:"sunday,omitempty"`
+	// Windows the campaign runs in on Thursday.
+	Thursday []*CreateAdCampaignsRequestDeliveryScheduleThursdayItem `json:"thursday,omitempty" url:"thursday,omitempty"`
+	// Windows the campaign runs in on Tuesday.
+	Tuesday []*CreateAdCampaignsRequestDeliveryScheduleTuesdayItem `json:"tuesday,omitempty" url:"tuesday,omitempty"`
+	// Windows the campaign runs in on Wednesday.
+	Wednesday []*CreateAdCampaignsRequestDeliveryScheduleWednesdayItem `json:"wednesday,omitempty" url:"wednesday,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (c *CreateAdCampaignsRequestDeliverySchedule) GetFriday() []*CreateAdCampaignsRequestDeliveryScheduleFridayItem {
+	if c == nil {
+		return nil
+	}
+	return c.Friday
+}
+
+func (c *CreateAdCampaignsRequestDeliverySchedule) GetMonday() []*CreateAdCampaignsRequestDeliveryScheduleMondayItem {
+	if c == nil {
+		return nil
+	}
+	return c.Monday
+}
+
+func (c *CreateAdCampaignsRequestDeliverySchedule) GetSaturday() []*CreateAdCampaignsRequestDeliveryScheduleSaturdayItem {
+	if c == nil {
+		return nil
+	}
+	return c.Saturday
+}
+
+func (c *CreateAdCampaignsRequestDeliverySchedule) GetSunday() []*CreateAdCampaignsRequestDeliveryScheduleSundayItem {
+	if c == nil {
+		return nil
+	}
+	return c.Sunday
+}
+
+func (c *CreateAdCampaignsRequestDeliverySchedule) GetThursday() []*CreateAdCampaignsRequestDeliveryScheduleThursdayItem {
+	if c == nil {
+		return nil
+	}
+	return c.Thursday
+}
+
+func (c *CreateAdCampaignsRequestDeliverySchedule) GetTuesday() []*CreateAdCampaignsRequestDeliveryScheduleTuesdayItem {
+	if c == nil {
+		return nil
+	}
+	return c.Tuesday
+}
+
+func (c *CreateAdCampaignsRequestDeliverySchedule) GetWednesday() []*CreateAdCampaignsRequestDeliveryScheduleWednesdayItem {
+	if c == nil {
+		return nil
+	}
+	return c.Wednesday
+}
+
+func (c *CreateAdCampaignsRequestDeliverySchedule) GetExtraProperties() map[string]interface{} {
+	if c == nil {
+		return nil
+	}
+	return c.extraProperties
+}
+
+func (c *CreateAdCampaignsRequestDeliverySchedule) require(field *big.Int) {
+	next := new(big.Int)
+	if c.explicitFields != nil {
+		next.Set(c.explicitFields)
+	}
+	next.Or(next, field)
+	c.explicitFields = next
+}
+
+// SetFriday sets the Friday field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateAdCampaignsRequestDeliverySchedule) SetFriday(friday []*CreateAdCampaignsRequestDeliveryScheduleFridayItem) {
+	c.Friday = friday
+	c.require(createAdCampaignsRequestDeliveryScheduleFieldFriday)
+}
+
+// SetMonday sets the Monday field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateAdCampaignsRequestDeliverySchedule) SetMonday(monday []*CreateAdCampaignsRequestDeliveryScheduleMondayItem) {
+	c.Monday = monday
+	c.require(createAdCampaignsRequestDeliveryScheduleFieldMonday)
+}
+
+// SetSaturday sets the Saturday field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateAdCampaignsRequestDeliverySchedule) SetSaturday(saturday []*CreateAdCampaignsRequestDeliveryScheduleSaturdayItem) {
+	c.Saturday = saturday
+	c.require(createAdCampaignsRequestDeliveryScheduleFieldSaturday)
+}
+
+// SetSunday sets the Sunday field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateAdCampaignsRequestDeliverySchedule) SetSunday(sunday []*CreateAdCampaignsRequestDeliveryScheduleSundayItem) {
+	c.Sunday = sunday
+	c.require(createAdCampaignsRequestDeliveryScheduleFieldSunday)
+}
+
+// SetThursday sets the Thursday field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateAdCampaignsRequestDeliverySchedule) SetThursday(thursday []*CreateAdCampaignsRequestDeliveryScheduleThursdayItem) {
+	c.Thursday = thursday
+	c.require(createAdCampaignsRequestDeliveryScheduleFieldThursday)
+}
+
+// SetTuesday sets the Tuesday field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateAdCampaignsRequestDeliverySchedule) SetTuesday(tuesday []*CreateAdCampaignsRequestDeliveryScheduleTuesdayItem) {
+	c.Tuesday = tuesday
+	c.require(createAdCampaignsRequestDeliveryScheduleFieldTuesday)
+}
+
+// SetWednesday sets the Wednesday field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateAdCampaignsRequestDeliverySchedule) SetWednesday(wednesday []*CreateAdCampaignsRequestDeliveryScheduleWednesdayItem) {
+	c.Wednesday = wednesday
+	c.require(createAdCampaignsRequestDeliveryScheduleFieldWednesday)
+}
+
+func (c *CreateAdCampaignsRequestDeliverySchedule) UnmarshalJSON(data []byte) error {
+	type unmarshaler CreateAdCampaignsRequestDeliverySchedule
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*c = CreateAdCampaignsRequestDeliverySchedule(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *c)
+	if err != nil {
+		return err
+	}
+	c.extraProperties = extraProperties
+	c.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (c *CreateAdCampaignsRequestDeliverySchedule) MarshalJSON() ([]byte, error) {
+	type embed CreateAdCampaignsRequestDeliverySchedule
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*c),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, c.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (c *CreateAdCampaignsRequestDeliverySchedule) String() string {
+	if c == nil {
+		return "<nil>"
+	}
+	if len(c.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(c.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(c); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", c)
+}
+
+var (
+	createAdCampaignsRequestDeliveryScheduleFridayItemFieldEnd   = big.NewInt(1 << 0)
+	createAdCampaignsRequestDeliveryScheduleFridayItemFieldStart = big.NewInt(1 << 1)
+)
+
+type CreateAdCampaignsRequestDeliveryScheduleFridayItem struct {
+	// When delivery stops, as a 24-hour `HH:00` time up to `24:00` for midnight. Later than `start`.
+	End string `json:"end" url:"end"`
+	// When delivery starts, as a 24-hour `HH:00` time from `00:00` to `23:00`.
+	Start string `json:"start" url:"start"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (c *CreateAdCampaignsRequestDeliveryScheduleFridayItem) GetEnd() string {
+	if c == nil {
+		return ""
+	}
+	return c.End
+}
+
+func (c *CreateAdCampaignsRequestDeliveryScheduleFridayItem) GetStart() string {
+	if c == nil {
+		return ""
+	}
+	return c.Start
+}
+
+func (c *CreateAdCampaignsRequestDeliveryScheduleFridayItem) GetExtraProperties() map[string]interface{} {
+	if c == nil {
+		return nil
+	}
+	return c.extraProperties
+}
+
+func (c *CreateAdCampaignsRequestDeliveryScheduleFridayItem) require(field *big.Int) {
+	next := new(big.Int)
+	if c.explicitFields != nil {
+		next.Set(c.explicitFields)
+	}
+	next.Or(next, field)
+	c.explicitFields = next
+}
+
+// SetEnd sets the End field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateAdCampaignsRequestDeliveryScheduleFridayItem) SetEnd(end string) {
+	c.End = end
+	c.require(createAdCampaignsRequestDeliveryScheduleFridayItemFieldEnd)
+}
+
+// SetStart sets the Start field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateAdCampaignsRequestDeliveryScheduleFridayItem) SetStart(start string) {
+	c.Start = start
+	c.require(createAdCampaignsRequestDeliveryScheduleFridayItemFieldStart)
+}
+
+func (c *CreateAdCampaignsRequestDeliveryScheduleFridayItem) UnmarshalJSON(data []byte) error {
+	type unmarshaler CreateAdCampaignsRequestDeliveryScheduleFridayItem
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*c = CreateAdCampaignsRequestDeliveryScheduleFridayItem(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *c)
+	if err != nil {
+		return err
+	}
+	c.extraProperties = extraProperties
+	c.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (c *CreateAdCampaignsRequestDeliveryScheduleFridayItem) MarshalJSON() ([]byte, error) {
+	type embed CreateAdCampaignsRequestDeliveryScheduleFridayItem
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*c),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, c.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (c *CreateAdCampaignsRequestDeliveryScheduleFridayItem) String() string {
+	if c == nil {
+		return "<nil>"
+	}
+	if len(c.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(c.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(c); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", c)
+}
+
+var (
+	createAdCampaignsRequestDeliveryScheduleMondayItemFieldEnd   = big.NewInt(1 << 0)
+	createAdCampaignsRequestDeliveryScheduleMondayItemFieldStart = big.NewInt(1 << 1)
+)
+
+type CreateAdCampaignsRequestDeliveryScheduleMondayItem struct {
+	// When delivery stops, as a 24-hour `HH:00` time up to `24:00` for midnight. Later than `start`.
+	End string `json:"end" url:"end"`
+	// When delivery starts, as a 24-hour `HH:00` time from `00:00` to `23:00`.
+	Start string `json:"start" url:"start"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (c *CreateAdCampaignsRequestDeliveryScheduleMondayItem) GetEnd() string {
+	if c == nil {
+		return ""
+	}
+	return c.End
+}
+
+func (c *CreateAdCampaignsRequestDeliveryScheduleMondayItem) GetStart() string {
+	if c == nil {
+		return ""
+	}
+	return c.Start
+}
+
+func (c *CreateAdCampaignsRequestDeliveryScheduleMondayItem) GetExtraProperties() map[string]interface{} {
+	if c == nil {
+		return nil
+	}
+	return c.extraProperties
+}
+
+func (c *CreateAdCampaignsRequestDeliveryScheduleMondayItem) require(field *big.Int) {
+	next := new(big.Int)
+	if c.explicitFields != nil {
+		next.Set(c.explicitFields)
+	}
+	next.Or(next, field)
+	c.explicitFields = next
+}
+
+// SetEnd sets the End field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateAdCampaignsRequestDeliveryScheduleMondayItem) SetEnd(end string) {
+	c.End = end
+	c.require(createAdCampaignsRequestDeliveryScheduleMondayItemFieldEnd)
+}
+
+// SetStart sets the Start field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateAdCampaignsRequestDeliveryScheduleMondayItem) SetStart(start string) {
+	c.Start = start
+	c.require(createAdCampaignsRequestDeliveryScheduleMondayItemFieldStart)
+}
+
+func (c *CreateAdCampaignsRequestDeliveryScheduleMondayItem) UnmarshalJSON(data []byte) error {
+	type unmarshaler CreateAdCampaignsRequestDeliveryScheduleMondayItem
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*c = CreateAdCampaignsRequestDeliveryScheduleMondayItem(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *c)
+	if err != nil {
+		return err
+	}
+	c.extraProperties = extraProperties
+	c.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (c *CreateAdCampaignsRequestDeliveryScheduleMondayItem) MarshalJSON() ([]byte, error) {
+	type embed CreateAdCampaignsRequestDeliveryScheduleMondayItem
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*c),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, c.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (c *CreateAdCampaignsRequestDeliveryScheduleMondayItem) String() string {
+	if c == nil {
+		return "<nil>"
+	}
+	if len(c.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(c.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(c); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", c)
+}
+
+var (
+	createAdCampaignsRequestDeliveryScheduleSaturdayItemFieldEnd   = big.NewInt(1 << 0)
+	createAdCampaignsRequestDeliveryScheduleSaturdayItemFieldStart = big.NewInt(1 << 1)
+)
+
+type CreateAdCampaignsRequestDeliveryScheduleSaturdayItem struct {
+	// When delivery stops, as a 24-hour `HH:00` time up to `24:00` for midnight. Later than `start`.
+	End string `json:"end" url:"end"`
+	// When delivery starts, as a 24-hour `HH:00` time from `00:00` to `23:00`.
+	Start string `json:"start" url:"start"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (c *CreateAdCampaignsRequestDeliveryScheduleSaturdayItem) GetEnd() string {
+	if c == nil {
+		return ""
+	}
+	return c.End
+}
+
+func (c *CreateAdCampaignsRequestDeliveryScheduleSaturdayItem) GetStart() string {
+	if c == nil {
+		return ""
+	}
+	return c.Start
+}
+
+func (c *CreateAdCampaignsRequestDeliveryScheduleSaturdayItem) GetExtraProperties() map[string]interface{} {
+	if c == nil {
+		return nil
+	}
+	return c.extraProperties
+}
+
+func (c *CreateAdCampaignsRequestDeliveryScheduleSaturdayItem) require(field *big.Int) {
+	next := new(big.Int)
+	if c.explicitFields != nil {
+		next.Set(c.explicitFields)
+	}
+	next.Or(next, field)
+	c.explicitFields = next
+}
+
+// SetEnd sets the End field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateAdCampaignsRequestDeliveryScheduleSaturdayItem) SetEnd(end string) {
+	c.End = end
+	c.require(createAdCampaignsRequestDeliveryScheduleSaturdayItemFieldEnd)
+}
+
+// SetStart sets the Start field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateAdCampaignsRequestDeliveryScheduleSaturdayItem) SetStart(start string) {
+	c.Start = start
+	c.require(createAdCampaignsRequestDeliveryScheduleSaturdayItemFieldStart)
+}
+
+func (c *CreateAdCampaignsRequestDeliveryScheduleSaturdayItem) UnmarshalJSON(data []byte) error {
+	type unmarshaler CreateAdCampaignsRequestDeliveryScheduleSaturdayItem
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*c = CreateAdCampaignsRequestDeliveryScheduleSaturdayItem(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *c)
+	if err != nil {
+		return err
+	}
+	c.extraProperties = extraProperties
+	c.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (c *CreateAdCampaignsRequestDeliveryScheduleSaturdayItem) MarshalJSON() ([]byte, error) {
+	type embed CreateAdCampaignsRequestDeliveryScheduleSaturdayItem
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*c),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, c.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (c *CreateAdCampaignsRequestDeliveryScheduleSaturdayItem) String() string {
+	if c == nil {
+		return "<nil>"
+	}
+	if len(c.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(c.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(c); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", c)
+}
+
+var (
+	createAdCampaignsRequestDeliveryScheduleSundayItemFieldEnd   = big.NewInt(1 << 0)
+	createAdCampaignsRequestDeliveryScheduleSundayItemFieldStart = big.NewInt(1 << 1)
+)
+
+type CreateAdCampaignsRequestDeliveryScheduleSundayItem struct {
+	// When delivery stops, as a 24-hour `HH:00` time up to `24:00` for midnight. Later than `start`.
+	End string `json:"end" url:"end"`
+	// When delivery starts, as a 24-hour `HH:00` time from `00:00` to `23:00`.
+	Start string `json:"start" url:"start"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (c *CreateAdCampaignsRequestDeliveryScheduleSundayItem) GetEnd() string {
+	if c == nil {
+		return ""
+	}
+	return c.End
+}
+
+func (c *CreateAdCampaignsRequestDeliveryScheduleSundayItem) GetStart() string {
+	if c == nil {
+		return ""
+	}
+	return c.Start
+}
+
+func (c *CreateAdCampaignsRequestDeliveryScheduleSundayItem) GetExtraProperties() map[string]interface{} {
+	if c == nil {
+		return nil
+	}
+	return c.extraProperties
+}
+
+func (c *CreateAdCampaignsRequestDeliveryScheduleSundayItem) require(field *big.Int) {
+	next := new(big.Int)
+	if c.explicitFields != nil {
+		next.Set(c.explicitFields)
+	}
+	next.Or(next, field)
+	c.explicitFields = next
+}
+
+// SetEnd sets the End field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateAdCampaignsRequestDeliveryScheduleSundayItem) SetEnd(end string) {
+	c.End = end
+	c.require(createAdCampaignsRequestDeliveryScheduleSundayItemFieldEnd)
+}
+
+// SetStart sets the Start field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateAdCampaignsRequestDeliveryScheduleSundayItem) SetStart(start string) {
+	c.Start = start
+	c.require(createAdCampaignsRequestDeliveryScheduleSundayItemFieldStart)
+}
+
+func (c *CreateAdCampaignsRequestDeliveryScheduleSundayItem) UnmarshalJSON(data []byte) error {
+	type unmarshaler CreateAdCampaignsRequestDeliveryScheduleSundayItem
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*c = CreateAdCampaignsRequestDeliveryScheduleSundayItem(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *c)
+	if err != nil {
+		return err
+	}
+	c.extraProperties = extraProperties
+	c.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (c *CreateAdCampaignsRequestDeliveryScheduleSundayItem) MarshalJSON() ([]byte, error) {
+	type embed CreateAdCampaignsRequestDeliveryScheduleSundayItem
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*c),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, c.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (c *CreateAdCampaignsRequestDeliveryScheduleSundayItem) String() string {
+	if c == nil {
+		return "<nil>"
+	}
+	if len(c.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(c.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(c); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", c)
+}
+
+var (
+	createAdCampaignsRequestDeliveryScheduleThursdayItemFieldEnd   = big.NewInt(1 << 0)
+	createAdCampaignsRequestDeliveryScheduleThursdayItemFieldStart = big.NewInt(1 << 1)
+)
+
+type CreateAdCampaignsRequestDeliveryScheduleThursdayItem struct {
+	// When delivery stops, as a 24-hour `HH:00` time up to `24:00` for midnight. Later than `start`.
+	End string `json:"end" url:"end"`
+	// When delivery starts, as a 24-hour `HH:00` time from `00:00` to `23:00`.
+	Start string `json:"start" url:"start"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (c *CreateAdCampaignsRequestDeliveryScheduleThursdayItem) GetEnd() string {
+	if c == nil {
+		return ""
+	}
+	return c.End
+}
+
+func (c *CreateAdCampaignsRequestDeliveryScheduleThursdayItem) GetStart() string {
+	if c == nil {
+		return ""
+	}
+	return c.Start
+}
+
+func (c *CreateAdCampaignsRequestDeliveryScheduleThursdayItem) GetExtraProperties() map[string]interface{} {
+	if c == nil {
+		return nil
+	}
+	return c.extraProperties
+}
+
+func (c *CreateAdCampaignsRequestDeliveryScheduleThursdayItem) require(field *big.Int) {
+	next := new(big.Int)
+	if c.explicitFields != nil {
+		next.Set(c.explicitFields)
+	}
+	next.Or(next, field)
+	c.explicitFields = next
+}
+
+// SetEnd sets the End field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateAdCampaignsRequestDeliveryScheduleThursdayItem) SetEnd(end string) {
+	c.End = end
+	c.require(createAdCampaignsRequestDeliveryScheduleThursdayItemFieldEnd)
+}
+
+// SetStart sets the Start field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateAdCampaignsRequestDeliveryScheduleThursdayItem) SetStart(start string) {
+	c.Start = start
+	c.require(createAdCampaignsRequestDeliveryScheduleThursdayItemFieldStart)
+}
+
+func (c *CreateAdCampaignsRequestDeliveryScheduleThursdayItem) UnmarshalJSON(data []byte) error {
+	type unmarshaler CreateAdCampaignsRequestDeliveryScheduleThursdayItem
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*c = CreateAdCampaignsRequestDeliveryScheduleThursdayItem(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *c)
+	if err != nil {
+		return err
+	}
+	c.extraProperties = extraProperties
+	c.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (c *CreateAdCampaignsRequestDeliveryScheduleThursdayItem) MarshalJSON() ([]byte, error) {
+	type embed CreateAdCampaignsRequestDeliveryScheduleThursdayItem
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*c),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, c.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (c *CreateAdCampaignsRequestDeliveryScheduleThursdayItem) String() string {
+	if c == nil {
+		return "<nil>"
+	}
+	if len(c.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(c.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(c); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", c)
+}
+
+var (
+	createAdCampaignsRequestDeliveryScheduleTuesdayItemFieldEnd   = big.NewInt(1 << 0)
+	createAdCampaignsRequestDeliveryScheduleTuesdayItemFieldStart = big.NewInt(1 << 1)
+)
+
+type CreateAdCampaignsRequestDeliveryScheduleTuesdayItem struct {
+	// When delivery stops, as a 24-hour `HH:00` time up to `24:00` for midnight. Later than `start`.
+	End string `json:"end" url:"end"`
+	// When delivery starts, as a 24-hour `HH:00` time from `00:00` to `23:00`.
+	Start string `json:"start" url:"start"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (c *CreateAdCampaignsRequestDeliveryScheduleTuesdayItem) GetEnd() string {
+	if c == nil {
+		return ""
+	}
+	return c.End
+}
+
+func (c *CreateAdCampaignsRequestDeliveryScheduleTuesdayItem) GetStart() string {
+	if c == nil {
+		return ""
+	}
+	return c.Start
+}
+
+func (c *CreateAdCampaignsRequestDeliveryScheduleTuesdayItem) GetExtraProperties() map[string]interface{} {
+	if c == nil {
+		return nil
+	}
+	return c.extraProperties
+}
+
+func (c *CreateAdCampaignsRequestDeliveryScheduleTuesdayItem) require(field *big.Int) {
+	next := new(big.Int)
+	if c.explicitFields != nil {
+		next.Set(c.explicitFields)
+	}
+	next.Or(next, field)
+	c.explicitFields = next
+}
+
+// SetEnd sets the End field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateAdCampaignsRequestDeliveryScheduleTuesdayItem) SetEnd(end string) {
+	c.End = end
+	c.require(createAdCampaignsRequestDeliveryScheduleTuesdayItemFieldEnd)
+}
+
+// SetStart sets the Start field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateAdCampaignsRequestDeliveryScheduleTuesdayItem) SetStart(start string) {
+	c.Start = start
+	c.require(createAdCampaignsRequestDeliveryScheduleTuesdayItemFieldStart)
+}
+
+func (c *CreateAdCampaignsRequestDeliveryScheduleTuesdayItem) UnmarshalJSON(data []byte) error {
+	type unmarshaler CreateAdCampaignsRequestDeliveryScheduleTuesdayItem
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*c = CreateAdCampaignsRequestDeliveryScheduleTuesdayItem(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *c)
+	if err != nil {
+		return err
+	}
+	c.extraProperties = extraProperties
+	c.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (c *CreateAdCampaignsRequestDeliveryScheduleTuesdayItem) MarshalJSON() ([]byte, error) {
+	type embed CreateAdCampaignsRequestDeliveryScheduleTuesdayItem
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*c),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, c.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (c *CreateAdCampaignsRequestDeliveryScheduleTuesdayItem) String() string {
+	if c == nil {
+		return "<nil>"
+	}
+	if len(c.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(c.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(c); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", c)
+}
+
+var (
+	createAdCampaignsRequestDeliveryScheduleWednesdayItemFieldEnd   = big.NewInt(1 << 0)
+	createAdCampaignsRequestDeliveryScheduleWednesdayItemFieldStart = big.NewInt(1 << 1)
+)
+
+type CreateAdCampaignsRequestDeliveryScheduleWednesdayItem struct {
+	// When delivery stops, as a 24-hour `HH:00` time up to `24:00` for midnight. Later than `start`.
+	End string `json:"end" url:"end"`
+	// When delivery starts, as a 24-hour `HH:00` time from `00:00` to `23:00`.
+	Start string `json:"start" url:"start"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (c *CreateAdCampaignsRequestDeliveryScheduleWednesdayItem) GetEnd() string {
+	if c == nil {
+		return ""
+	}
+	return c.End
+}
+
+func (c *CreateAdCampaignsRequestDeliveryScheduleWednesdayItem) GetStart() string {
+	if c == nil {
+		return ""
+	}
+	return c.Start
+}
+
+func (c *CreateAdCampaignsRequestDeliveryScheduleWednesdayItem) GetExtraProperties() map[string]interface{} {
+	if c == nil {
+		return nil
+	}
+	return c.extraProperties
+}
+
+func (c *CreateAdCampaignsRequestDeliveryScheduleWednesdayItem) require(field *big.Int) {
+	next := new(big.Int)
+	if c.explicitFields != nil {
+		next.Set(c.explicitFields)
+	}
+	next.Or(next, field)
+	c.explicitFields = next
+}
+
+// SetEnd sets the End field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateAdCampaignsRequestDeliveryScheduleWednesdayItem) SetEnd(end string) {
+	c.End = end
+	c.require(createAdCampaignsRequestDeliveryScheduleWednesdayItemFieldEnd)
+}
+
+// SetStart sets the Start field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateAdCampaignsRequestDeliveryScheduleWednesdayItem) SetStart(start string) {
+	c.Start = start
+	c.require(createAdCampaignsRequestDeliveryScheduleWednesdayItemFieldStart)
+}
+
+func (c *CreateAdCampaignsRequestDeliveryScheduleWednesdayItem) UnmarshalJSON(data []byte) error {
+	type unmarshaler CreateAdCampaignsRequestDeliveryScheduleWednesdayItem
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*c = CreateAdCampaignsRequestDeliveryScheduleWednesdayItem(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *c)
+	if err != nil {
+		return err
+	}
+	c.extraProperties = extraProperties
+	c.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (c *CreateAdCampaignsRequestDeliveryScheduleWednesdayItem) MarshalJSON() ([]byte, error) {
+	type embed CreateAdCampaignsRequestDeliveryScheduleWednesdayItem
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*c),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, c.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (c *CreateAdCampaignsRequestDeliveryScheduleWednesdayItem) String() string {
+	if c == nil {
+		return "<nil>"
+	}
+	if len(c.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(c.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(c); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", c)
 }
 
 // The goal the campaign optimizes toward.
@@ -3269,19 +4236,21 @@ var (
 	postAdCampaignPaymentFailedPayloadDataFieldBudgetType               = big.NewInt(1 << 6)
 	postAdCampaignPaymentFailedPayloadDataFieldCampaignType             = big.NewInt(1 << 7)
 	postAdCampaignPaymentFailedPayloadDataFieldCreatedAt                = big.NewInt(1 << 8)
-	postAdCampaignPaymentFailedPayloadDataFieldDeliveryStatus           = big.NewInt(1 << 9)
-	postAdCampaignPaymentFailedPayloadDataFieldDesiredCostPerResult     = big.NewInt(1 << 10)
-	postAdCampaignPaymentFailedPayloadDataFieldEndsAt                   = big.NewInt(1 << 11)
-	postAdCampaignPaymentFailedPayloadDataFieldID                       = big.NewInt(1 << 12)
-	postAdCampaignPaymentFailedPayloadDataFieldIssues                   = big.NewInt(1 << 13)
-	postAdCampaignPaymentFailedPayloadDataFieldObjective                = big.NewInt(1 << 14)
-	postAdCampaignPaymentFailedPayloadDataFieldSpecialAdCategories      = big.NewInt(1 << 15)
-	postAdCampaignPaymentFailedPayloadDataFieldStartsAt                 = big.NewInt(1 << 16)
-	postAdCampaignPaymentFailedPayloadDataFieldStatus                   = big.NewInt(1 << 17)
-	postAdCampaignPaymentFailedPayloadDataFieldTargetCostPerResult      = big.NewInt(1 << 18)
-	postAdCampaignPaymentFailedPayloadDataFieldTargetResultEvent        = big.NewInt(1 << 19)
-	postAdCampaignPaymentFailedPayloadDataFieldTitle                    = big.NewInt(1 << 20)
-	postAdCampaignPaymentFailedPayloadDataFieldUpdatedAt                = big.NewInt(1 << 21)
+	postAdCampaignPaymentFailedPayloadDataFieldDeliverySchedule         = big.NewInt(1 << 9)
+	postAdCampaignPaymentFailedPayloadDataFieldDeliveryStatus           = big.NewInt(1 << 10)
+	postAdCampaignPaymentFailedPayloadDataFieldDesiredCostPerResult     = big.NewInt(1 << 11)
+	postAdCampaignPaymentFailedPayloadDataFieldEndsAt                   = big.NewInt(1 << 12)
+	postAdCampaignPaymentFailedPayloadDataFieldID                       = big.NewInt(1 << 13)
+	postAdCampaignPaymentFailedPayloadDataFieldIssues                   = big.NewInt(1 << 14)
+	postAdCampaignPaymentFailedPayloadDataFieldNextScheduleChangeAt     = big.NewInt(1 << 15)
+	postAdCampaignPaymentFailedPayloadDataFieldObjective                = big.NewInt(1 << 16)
+	postAdCampaignPaymentFailedPayloadDataFieldSpecialAdCategories      = big.NewInt(1 << 17)
+	postAdCampaignPaymentFailedPayloadDataFieldStartsAt                 = big.NewInt(1 << 18)
+	postAdCampaignPaymentFailedPayloadDataFieldStatus                   = big.NewInt(1 << 19)
+	postAdCampaignPaymentFailedPayloadDataFieldTargetCostPerResult      = big.NewInt(1 << 20)
+	postAdCampaignPaymentFailedPayloadDataFieldTargetResultEvent        = big.NewInt(1 << 21)
+	postAdCampaignPaymentFailedPayloadDataFieldTitle                    = big.NewInt(1 << 22)
+	postAdCampaignPaymentFailedPayloadDataFieldUpdatedAt                = big.NewInt(1 << 23)
 )
 
 // postAdCampaignPaymentFailedPayloadDataNullableFields maps the wire names of PostAdCampaignPaymentFailedPayloadData's nullable fields (required or optional) to their field bits.
@@ -3291,8 +4260,10 @@ var postAdCampaignPaymentFailedPayloadDataNullableFields = map[string]*big.Int{
 	"budget_amount_local":     postAdCampaignPaymentFailedPayloadDataFieldBudgetAmountLocal,
 	"budget_optimization":     postAdCampaignPaymentFailedPayloadDataFieldBudgetOptimization,
 	"budget_type":             postAdCampaignPaymentFailedPayloadDataFieldBudgetType,
+	"delivery_schedule":       postAdCampaignPaymentFailedPayloadDataFieldDeliverySchedule,
 	"desired_cost_per_result": postAdCampaignPaymentFailedPayloadDataFieldDesiredCostPerResult,
 	"ends_at":                 postAdCampaignPaymentFailedPayloadDataFieldEndsAt,
+	"next_schedule_change_at": postAdCampaignPaymentFailedPayloadDataFieldNextScheduleChangeAt,
 	"objective":               postAdCampaignPaymentFailedPayloadDataFieldObjective,
 	"starts_at":               postAdCampaignPaymentFailedPayloadDataFieldStartsAt,
 	"target_cost_per_result":  postAdCampaignPaymentFailedPayloadDataFieldTargetCostPerResult,
@@ -3317,6 +4288,8 @@ type PostAdCampaignPaymentFailedPayloadData struct {
 	CampaignType PostAdCampaignPaymentFailedPayloadDataCampaignType `json:"campaign_type" url:"campaign_type"`
 	// When the campaign was created, as an ISO 8601 timestamp.
 	CreatedAt string `json:"created_at" url:"created_at"`
+	// Hours the campaign runs in each week, keyed by day, in the account's scheduling time zone. Whop turns the campaign off outside these hours and on again inside them. Days it doesn't run are omitted. `null` when it runs at every hour.
+	DeliverySchedule *AdGroupDeliverySchedule `json:"delivery_schedule,omitempty" url:"delivery_schedule,omitempty"`
 	// Whether the campaign's ads are delivering right now, and if not, why. Content review is in_review; a campaign waiting to start is processing. Account billing failures set payment_failed without changing the configured status. Successful payment retry clears that block and recalculates delivery. When several states apply at once, the highest-precedence one is returned.
 	DeliveryStatus PostAdCampaignPaymentFailedPayloadDataDeliveryStatus `json:"delivery_status" url:"delivery_status"`
 	// The cost per result, in USD, the advertiser wants this campaign to achieve. A target only: it is not a bid, cost cap, or bid cap, and doesn't change how the campaign's ads bid. An ad group's own `desired_cost_per_result` overrides it. For an `awareness` campaign, it's the cost per 1,000 impressions. `null` when no target is set.
@@ -3326,6 +4299,8 @@ type PostAdCampaignPaymentFailedPayloadData struct {
 	// Unique identifier for the ad campaign, prefixed `adcamp_`.
 	ID     string             `json:"id" url:"id"`
 	Issues []*AdPlatformIssue `json:"issues" url:"issues"`
+	// When the campaign next turns on or off for its `delivery_schedule`, as an ISO 8601 timestamp. While it's off, `delivery_status` is `off_schedule`: Whop pauses the campaign, and runners must not deliver it. `null` when it has no schedule.
+	NextScheduleChangeAt *string `json:"next_schedule_change_at,omitempty" url:"next_schedule_change_at,omitempty"`
 	// The goal the campaign optimizes toward. `awareness` optimizes for impressions. `engagement` appears only on campaigns created before it was retired.
 	Objective           *PostAdCampaignPaymentFailedPayloadDataObjective                `json:"objective,omitempty" url:"objective,omitempty"`
 	SpecialAdCategories []PostAdCampaignPaymentFailedPayloadDataSpecialAdCategoriesItem `json:"special_ad_categories" url:"special_ad_categories"`
@@ -3412,6 +4387,13 @@ func (p *PostAdCampaignPaymentFailedPayloadData) GetCreatedAt() string {
 	return p.CreatedAt
 }
 
+func (p *PostAdCampaignPaymentFailedPayloadData) GetDeliverySchedule() *AdGroupDeliverySchedule {
+	if p == nil {
+		return nil
+	}
+	return p.DeliverySchedule
+}
+
 func (p *PostAdCampaignPaymentFailedPayloadData) GetDeliveryStatus() PostAdCampaignPaymentFailedPayloadDataDeliveryStatus {
 	if p == nil {
 		return ""
@@ -3445,6 +4427,13 @@ func (p *PostAdCampaignPaymentFailedPayloadData) GetIssues() []*AdPlatformIssue 
 		return nil
 	}
 	return p.Issues
+}
+
+func (p *PostAdCampaignPaymentFailedPayloadData) GetNextScheduleChangeAt() *string {
+	if p == nil {
+		return nil
+	}
+	return p.NextScheduleChangeAt
 }
 
 func (p *PostAdCampaignPaymentFailedPayloadData) GetObjective() *PostAdCampaignPaymentFailedPayloadDataObjective {
@@ -3582,6 +4571,13 @@ func (p *PostAdCampaignPaymentFailedPayloadData) SetCreatedAt(createdAt string) 
 	p.require(postAdCampaignPaymentFailedPayloadDataFieldCreatedAt)
 }
 
+// SetDeliverySchedule sets the DeliverySchedule field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PostAdCampaignPaymentFailedPayloadData) SetDeliverySchedule(deliverySchedule *AdGroupDeliverySchedule) {
+	p.DeliverySchedule = deliverySchedule
+	p.require(postAdCampaignPaymentFailedPayloadDataFieldDeliverySchedule)
+}
+
 // SetDeliveryStatus sets the DeliveryStatus field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
 func (p *PostAdCampaignPaymentFailedPayloadData) SetDeliveryStatus(deliveryStatus PostAdCampaignPaymentFailedPayloadDataDeliveryStatus) {
@@ -3615,6 +4611,13 @@ func (p *PostAdCampaignPaymentFailedPayloadData) SetID(id string) {
 func (p *PostAdCampaignPaymentFailedPayloadData) SetIssues(issues []*AdPlatformIssue) {
 	p.Issues = issues
 	p.require(postAdCampaignPaymentFailedPayloadDataFieldIssues)
+}
+
+// SetNextScheduleChangeAt sets the NextScheduleChangeAt field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PostAdCampaignPaymentFailedPayloadData) SetNextScheduleChangeAt(nextScheduleChangeAt *string) {
+	p.NextScheduleChangeAt = nextScheduleChangeAt
+	p.require(postAdCampaignPaymentFailedPayloadDataFieldNextScheduleChangeAt)
 }
 
 // SetObjective sets the Objective field and marks it as non-optional;
@@ -3809,6 +4812,7 @@ const (
 	PostAdCampaignPaymentFailedPayloadDataDeliveryStatusIssues        PostAdCampaignPaymentFailedPayloadDataDeliveryStatus = "issues"
 	PostAdCampaignPaymentFailedPayloadDataDeliveryStatusScheduled     PostAdCampaignPaymentFailedPayloadDataDeliveryStatus = "scheduled"
 	PostAdCampaignPaymentFailedPayloadDataDeliveryStatusCompleted     PostAdCampaignPaymentFailedPayloadDataDeliveryStatus = "completed"
+	PostAdCampaignPaymentFailedPayloadDataDeliveryStatusOffSchedule   PostAdCampaignPaymentFailedPayloadDataDeliveryStatus = "off_schedule"
 	PostAdCampaignPaymentFailedPayloadDataDeliveryStatusActive        PostAdCampaignPaymentFailedPayloadDataDeliveryStatus = "active"
 )
 
@@ -3836,6 +4840,8 @@ func NewPostAdCampaignPaymentFailedPayloadDataDeliveryStatusFromString(s string)
 		return PostAdCampaignPaymentFailedPayloadDataDeliveryStatusScheduled, nil
 	case "completed":
 		return PostAdCampaignPaymentFailedPayloadDataDeliveryStatusCompleted, nil
+	case "off_schedule":
+		return PostAdCampaignPaymentFailedPayloadDataDeliveryStatusOffSchedule, nil
 	case "active":
 		return PostAdCampaignPaymentFailedPayloadDataDeliveryStatusActive, nil
 	}
@@ -4219,19 +5225,21 @@ var (
 	postAdCampaignUpdatedPayloadDataFieldBudgetType               = big.NewInt(1 << 6)
 	postAdCampaignUpdatedPayloadDataFieldCampaignType             = big.NewInt(1 << 7)
 	postAdCampaignUpdatedPayloadDataFieldCreatedAt                = big.NewInt(1 << 8)
-	postAdCampaignUpdatedPayloadDataFieldDeliveryStatus           = big.NewInt(1 << 9)
-	postAdCampaignUpdatedPayloadDataFieldDesiredCostPerResult     = big.NewInt(1 << 10)
-	postAdCampaignUpdatedPayloadDataFieldEndsAt                   = big.NewInt(1 << 11)
-	postAdCampaignUpdatedPayloadDataFieldID                       = big.NewInt(1 << 12)
-	postAdCampaignUpdatedPayloadDataFieldIssues                   = big.NewInt(1 << 13)
-	postAdCampaignUpdatedPayloadDataFieldObjective                = big.NewInt(1 << 14)
-	postAdCampaignUpdatedPayloadDataFieldSpecialAdCategories      = big.NewInt(1 << 15)
-	postAdCampaignUpdatedPayloadDataFieldStartsAt                 = big.NewInt(1 << 16)
-	postAdCampaignUpdatedPayloadDataFieldStatus                   = big.NewInt(1 << 17)
-	postAdCampaignUpdatedPayloadDataFieldTargetCostPerResult      = big.NewInt(1 << 18)
-	postAdCampaignUpdatedPayloadDataFieldTargetResultEvent        = big.NewInt(1 << 19)
-	postAdCampaignUpdatedPayloadDataFieldTitle                    = big.NewInt(1 << 20)
-	postAdCampaignUpdatedPayloadDataFieldUpdatedAt                = big.NewInt(1 << 21)
+	postAdCampaignUpdatedPayloadDataFieldDeliverySchedule         = big.NewInt(1 << 9)
+	postAdCampaignUpdatedPayloadDataFieldDeliveryStatus           = big.NewInt(1 << 10)
+	postAdCampaignUpdatedPayloadDataFieldDesiredCostPerResult     = big.NewInt(1 << 11)
+	postAdCampaignUpdatedPayloadDataFieldEndsAt                   = big.NewInt(1 << 12)
+	postAdCampaignUpdatedPayloadDataFieldID                       = big.NewInt(1 << 13)
+	postAdCampaignUpdatedPayloadDataFieldIssues                   = big.NewInt(1 << 14)
+	postAdCampaignUpdatedPayloadDataFieldNextScheduleChangeAt     = big.NewInt(1 << 15)
+	postAdCampaignUpdatedPayloadDataFieldObjective                = big.NewInt(1 << 16)
+	postAdCampaignUpdatedPayloadDataFieldSpecialAdCategories      = big.NewInt(1 << 17)
+	postAdCampaignUpdatedPayloadDataFieldStartsAt                 = big.NewInt(1 << 18)
+	postAdCampaignUpdatedPayloadDataFieldStatus                   = big.NewInt(1 << 19)
+	postAdCampaignUpdatedPayloadDataFieldTargetCostPerResult      = big.NewInt(1 << 20)
+	postAdCampaignUpdatedPayloadDataFieldTargetResultEvent        = big.NewInt(1 << 21)
+	postAdCampaignUpdatedPayloadDataFieldTitle                    = big.NewInt(1 << 22)
+	postAdCampaignUpdatedPayloadDataFieldUpdatedAt                = big.NewInt(1 << 23)
 )
 
 // postAdCampaignUpdatedPayloadDataNullableFields maps the wire names of PostAdCampaignUpdatedPayloadData's nullable fields (required or optional) to their field bits.
@@ -4241,8 +5249,10 @@ var postAdCampaignUpdatedPayloadDataNullableFields = map[string]*big.Int{
 	"budget_amount_local":     postAdCampaignUpdatedPayloadDataFieldBudgetAmountLocal,
 	"budget_optimization":     postAdCampaignUpdatedPayloadDataFieldBudgetOptimization,
 	"budget_type":             postAdCampaignUpdatedPayloadDataFieldBudgetType,
+	"delivery_schedule":       postAdCampaignUpdatedPayloadDataFieldDeliverySchedule,
 	"desired_cost_per_result": postAdCampaignUpdatedPayloadDataFieldDesiredCostPerResult,
 	"ends_at":                 postAdCampaignUpdatedPayloadDataFieldEndsAt,
+	"next_schedule_change_at": postAdCampaignUpdatedPayloadDataFieldNextScheduleChangeAt,
 	"objective":               postAdCampaignUpdatedPayloadDataFieldObjective,
 	"starts_at":               postAdCampaignUpdatedPayloadDataFieldStartsAt,
 	"target_cost_per_result":  postAdCampaignUpdatedPayloadDataFieldTargetCostPerResult,
@@ -4267,6 +5277,8 @@ type PostAdCampaignUpdatedPayloadData struct {
 	CampaignType PostAdCampaignUpdatedPayloadDataCampaignType `json:"campaign_type" url:"campaign_type"`
 	// When the campaign was created, as an ISO 8601 timestamp.
 	CreatedAt string `json:"created_at" url:"created_at"`
+	// Hours the campaign runs in each week, keyed by day, in the account's scheduling time zone. Whop turns the campaign off outside these hours and on again inside them. Days it doesn't run are omitted. `null` when it runs at every hour.
+	DeliverySchedule *AdGroupDeliverySchedule `json:"delivery_schedule,omitempty" url:"delivery_schedule,omitempty"`
 	// Whether the campaign's ads are delivering right now, and if not, why. Content review is in_review; a campaign waiting to start is processing. Account billing failures set payment_failed without changing the configured status. Successful payment retry clears that block and recalculates delivery. When several states apply at once, the highest-precedence one is returned.
 	DeliveryStatus PostAdCampaignUpdatedPayloadDataDeliveryStatus `json:"delivery_status" url:"delivery_status"`
 	// The cost per result, in USD, the advertiser wants this campaign to achieve. A target only: it is not a bid, cost cap, or bid cap, and doesn't change how the campaign's ads bid. An ad group's own `desired_cost_per_result` overrides it. For an `awareness` campaign, it's the cost per 1,000 impressions. `null` when no target is set.
@@ -4276,6 +5288,8 @@ type PostAdCampaignUpdatedPayloadData struct {
 	// Unique identifier for the ad campaign, prefixed `adcamp_`.
 	ID     string             `json:"id" url:"id"`
 	Issues []*AdPlatformIssue `json:"issues" url:"issues"`
+	// When the campaign next turns on or off for its `delivery_schedule`, as an ISO 8601 timestamp. While it's off, `delivery_status` is `off_schedule`: Whop pauses the campaign, and runners must not deliver it. `null` when it has no schedule.
+	NextScheduleChangeAt *string `json:"next_schedule_change_at,omitempty" url:"next_schedule_change_at,omitempty"`
 	// The goal the campaign optimizes toward. `awareness` optimizes for impressions. `engagement` appears only on campaigns created before it was retired.
 	Objective           *PostAdCampaignUpdatedPayloadDataObjective                `json:"objective,omitempty" url:"objective,omitempty"`
 	SpecialAdCategories []PostAdCampaignUpdatedPayloadDataSpecialAdCategoriesItem `json:"special_ad_categories" url:"special_ad_categories"`
@@ -4362,6 +5376,13 @@ func (p *PostAdCampaignUpdatedPayloadData) GetCreatedAt() string {
 	return p.CreatedAt
 }
 
+func (p *PostAdCampaignUpdatedPayloadData) GetDeliverySchedule() *AdGroupDeliverySchedule {
+	if p == nil {
+		return nil
+	}
+	return p.DeliverySchedule
+}
+
 func (p *PostAdCampaignUpdatedPayloadData) GetDeliveryStatus() PostAdCampaignUpdatedPayloadDataDeliveryStatus {
 	if p == nil {
 		return ""
@@ -4395,6 +5416,13 @@ func (p *PostAdCampaignUpdatedPayloadData) GetIssues() []*AdPlatformIssue {
 		return nil
 	}
 	return p.Issues
+}
+
+func (p *PostAdCampaignUpdatedPayloadData) GetNextScheduleChangeAt() *string {
+	if p == nil {
+		return nil
+	}
+	return p.NextScheduleChangeAt
 }
 
 func (p *PostAdCampaignUpdatedPayloadData) GetObjective() *PostAdCampaignUpdatedPayloadDataObjective {
@@ -4532,6 +5560,13 @@ func (p *PostAdCampaignUpdatedPayloadData) SetCreatedAt(createdAt string) {
 	p.require(postAdCampaignUpdatedPayloadDataFieldCreatedAt)
 }
 
+// SetDeliverySchedule sets the DeliverySchedule field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PostAdCampaignUpdatedPayloadData) SetDeliverySchedule(deliverySchedule *AdGroupDeliverySchedule) {
+	p.DeliverySchedule = deliverySchedule
+	p.require(postAdCampaignUpdatedPayloadDataFieldDeliverySchedule)
+}
+
 // SetDeliveryStatus sets the DeliveryStatus field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
 func (p *PostAdCampaignUpdatedPayloadData) SetDeliveryStatus(deliveryStatus PostAdCampaignUpdatedPayloadDataDeliveryStatus) {
@@ -4565,6 +5600,13 @@ func (p *PostAdCampaignUpdatedPayloadData) SetID(id string) {
 func (p *PostAdCampaignUpdatedPayloadData) SetIssues(issues []*AdPlatformIssue) {
 	p.Issues = issues
 	p.require(postAdCampaignUpdatedPayloadDataFieldIssues)
+}
+
+// SetNextScheduleChangeAt sets the NextScheduleChangeAt field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PostAdCampaignUpdatedPayloadData) SetNextScheduleChangeAt(nextScheduleChangeAt *string) {
+	p.NextScheduleChangeAt = nextScheduleChangeAt
+	p.require(postAdCampaignUpdatedPayloadDataFieldNextScheduleChangeAt)
 }
 
 // SetObjective sets the Objective field and marks it as non-optional;
@@ -4759,6 +5801,7 @@ const (
 	PostAdCampaignUpdatedPayloadDataDeliveryStatusIssues        PostAdCampaignUpdatedPayloadDataDeliveryStatus = "issues"
 	PostAdCampaignUpdatedPayloadDataDeliveryStatusScheduled     PostAdCampaignUpdatedPayloadDataDeliveryStatus = "scheduled"
 	PostAdCampaignUpdatedPayloadDataDeliveryStatusCompleted     PostAdCampaignUpdatedPayloadDataDeliveryStatus = "completed"
+	PostAdCampaignUpdatedPayloadDataDeliveryStatusOffSchedule   PostAdCampaignUpdatedPayloadDataDeliveryStatus = "off_schedule"
 	PostAdCampaignUpdatedPayloadDataDeliveryStatusActive        PostAdCampaignUpdatedPayloadDataDeliveryStatus = "active"
 )
 
@@ -4786,6 +5829,8 @@ func NewPostAdCampaignUpdatedPayloadDataDeliveryStatusFromString(s string) (Post
 		return PostAdCampaignUpdatedPayloadDataDeliveryStatusScheduled, nil
 	case "completed":
 		return PostAdCampaignUpdatedPayloadDataDeliveryStatusCompleted, nil
+	case "off_schedule":
+		return PostAdCampaignUpdatedPayloadDataDeliveryStatusOffSchedule, nil
 	case "active":
 		return PostAdCampaignUpdatedPayloadDataDeliveryStatusActive, nil
 	}
@@ -5007,6 +6052,924 @@ func (u UpdateAdCampaignsRequestCampaignType) Ptr() *UpdateAdCampaignsRequestCam
 	return &u
 }
 
+var (
+	updateAdCampaignsRequestDeliveryScheduleFieldFriday    = big.NewInt(1 << 0)
+	updateAdCampaignsRequestDeliveryScheduleFieldMonday    = big.NewInt(1 << 1)
+	updateAdCampaignsRequestDeliveryScheduleFieldSaturday  = big.NewInt(1 << 2)
+	updateAdCampaignsRequestDeliveryScheduleFieldSunday    = big.NewInt(1 << 3)
+	updateAdCampaignsRequestDeliveryScheduleFieldThursday  = big.NewInt(1 << 4)
+	updateAdCampaignsRequestDeliveryScheduleFieldTuesday   = big.NewInt(1 << 5)
+	updateAdCampaignsRequestDeliveryScheduleFieldWednesday = big.NewInt(1 << 6)
+)
+
+// Hours the campaign runs in each week, keyed by day, in the account's scheduling time zone. Each window runs from `start` to `end` on the hour, with `24:00` for midnight. A day's windows can't overlap or touch. A day that's empty or left out doesn't run. The schedule is replaced as a whole. `null` runs at every hour. Only for campaigns that own the budget. Setting one removes the schedules its ad groups set for themselves.
+type UpdateAdCampaignsRequestDeliverySchedule struct {
+	// Windows the campaign runs in on Friday.
+	Friday []*UpdateAdCampaignsRequestDeliveryScheduleFridayItem `json:"friday,omitempty" url:"friday,omitempty"`
+	// Windows the campaign runs in on Monday.
+	Monday []*UpdateAdCampaignsRequestDeliveryScheduleMondayItem `json:"monday,omitempty" url:"monday,omitempty"`
+	// Windows the campaign runs in on Saturday.
+	Saturday []*UpdateAdCampaignsRequestDeliveryScheduleSaturdayItem `json:"saturday,omitempty" url:"saturday,omitempty"`
+	// Windows the campaign runs in on Sunday.
+	Sunday []*UpdateAdCampaignsRequestDeliveryScheduleSundayItem `json:"sunday,omitempty" url:"sunday,omitempty"`
+	// Windows the campaign runs in on Thursday.
+	Thursday []*UpdateAdCampaignsRequestDeliveryScheduleThursdayItem `json:"thursday,omitempty" url:"thursday,omitempty"`
+	// Windows the campaign runs in on Tuesday.
+	Tuesday []*UpdateAdCampaignsRequestDeliveryScheduleTuesdayItem `json:"tuesday,omitempty" url:"tuesday,omitempty"`
+	// Windows the campaign runs in on Wednesday.
+	Wednesday []*UpdateAdCampaignsRequestDeliveryScheduleWednesdayItem `json:"wednesday,omitempty" url:"wednesday,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (u *UpdateAdCampaignsRequestDeliverySchedule) GetFriday() []*UpdateAdCampaignsRequestDeliveryScheduleFridayItem {
+	if u == nil {
+		return nil
+	}
+	return u.Friday
+}
+
+func (u *UpdateAdCampaignsRequestDeliverySchedule) GetMonday() []*UpdateAdCampaignsRequestDeliveryScheduleMondayItem {
+	if u == nil {
+		return nil
+	}
+	return u.Monday
+}
+
+func (u *UpdateAdCampaignsRequestDeliverySchedule) GetSaturday() []*UpdateAdCampaignsRequestDeliveryScheduleSaturdayItem {
+	if u == nil {
+		return nil
+	}
+	return u.Saturday
+}
+
+func (u *UpdateAdCampaignsRequestDeliverySchedule) GetSunday() []*UpdateAdCampaignsRequestDeliveryScheduleSundayItem {
+	if u == nil {
+		return nil
+	}
+	return u.Sunday
+}
+
+func (u *UpdateAdCampaignsRequestDeliverySchedule) GetThursday() []*UpdateAdCampaignsRequestDeliveryScheduleThursdayItem {
+	if u == nil {
+		return nil
+	}
+	return u.Thursday
+}
+
+func (u *UpdateAdCampaignsRequestDeliverySchedule) GetTuesday() []*UpdateAdCampaignsRequestDeliveryScheduleTuesdayItem {
+	if u == nil {
+		return nil
+	}
+	return u.Tuesday
+}
+
+func (u *UpdateAdCampaignsRequestDeliverySchedule) GetWednesday() []*UpdateAdCampaignsRequestDeliveryScheduleWednesdayItem {
+	if u == nil {
+		return nil
+	}
+	return u.Wednesday
+}
+
+func (u *UpdateAdCampaignsRequestDeliverySchedule) GetExtraProperties() map[string]interface{} {
+	if u == nil {
+		return nil
+	}
+	return u.extraProperties
+}
+
+func (u *UpdateAdCampaignsRequestDeliverySchedule) require(field *big.Int) {
+	next := new(big.Int)
+	if u.explicitFields != nil {
+		next.Set(u.explicitFields)
+	}
+	next.Or(next, field)
+	u.explicitFields = next
+}
+
+// SetFriday sets the Friday field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateAdCampaignsRequestDeliverySchedule) SetFriday(friday []*UpdateAdCampaignsRequestDeliveryScheduleFridayItem) {
+	u.Friday = friday
+	u.require(updateAdCampaignsRequestDeliveryScheduleFieldFriday)
+}
+
+// SetMonday sets the Monday field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateAdCampaignsRequestDeliverySchedule) SetMonday(monday []*UpdateAdCampaignsRequestDeliveryScheduleMondayItem) {
+	u.Monday = monday
+	u.require(updateAdCampaignsRequestDeliveryScheduleFieldMonday)
+}
+
+// SetSaturday sets the Saturday field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateAdCampaignsRequestDeliverySchedule) SetSaturday(saturday []*UpdateAdCampaignsRequestDeliveryScheduleSaturdayItem) {
+	u.Saturday = saturday
+	u.require(updateAdCampaignsRequestDeliveryScheduleFieldSaturday)
+}
+
+// SetSunday sets the Sunday field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateAdCampaignsRequestDeliverySchedule) SetSunday(sunday []*UpdateAdCampaignsRequestDeliveryScheduleSundayItem) {
+	u.Sunday = sunday
+	u.require(updateAdCampaignsRequestDeliveryScheduleFieldSunday)
+}
+
+// SetThursday sets the Thursday field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateAdCampaignsRequestDeliverySchedule) SetThursday(thursday []*UpdateAdCampaignsRequestDeliveryScheduleThursdayItem) {
+	u.Thursday = thursday
+	u.require(updateAdCampaignsRequestDeliveryScheduleFieldThursday)
+}
+
+// SetTuesday sets the Tuesday field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateAdCampaignsRequestDeliverySchedule) SetTuesday(tuesday []*UpdateAdCampaignsRequestDeliveryScheduleTuesdayItem) {
+	u.Tuesday = tuesday
+	u.require(updateAdCampaignsRequestDeliveryScheduleFieldTuesday)
+}
+
+// SetWednesday sets the Wednesday field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateAdCampaignsRequestDeliverySchedule) SetWednesday(wednesday []*UpdateAdCampaignsRequestDeliveryScheduleWednesdayItem) {
+	u.Wednesday = wednesday
+	u.require(updateAdCampaignsRequestDeliveryScheduleFieldWednesday)
+}
+
+func (u *UpdateAdCampaignsRequestDeliverySchedule) UnmarshalJSON(data []byte) error {
+	type unmarshaler UpdateAdCampaignsRequestDeliverySchedule
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*u = UpdateAdCampaignsRequestDeliverySchedule(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *u)
+	if err != nil {
+		return err
+	}
+	u.extraProperties = extraProperties
+	u.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (u *UpdateAdCampaignsRequestDeliverySchedule) MarshalJSON() ([]byte, error) {
+	type embed UpdateAdCampaignsRequestDeliverySchedule
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*u),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, u.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (u *UpdateAdCampaignsRequestDeliverySchedule) String() string {
+	if u == nil {
+		return "<nil>"
+	}
+	if len(u.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(u.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(u); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", u)
+}
+
+var (
+	updateAdCampaignsRequestDeliveryScheduleFridayItemFieldEnd   = big.NewInt(1 << 0)
+	updateAdCampaignsRequestDeliveryScheduleFridayItemFieldStart = big.NewInt(1 << 1)
+)
+
+type UpdateAdCampaignsRequestDeliveryScheduleFridayItem struct {
+	// When delivery stops, as a 24-hour `HH:00` time up to `24:00` for midnight. Later than `start`.
+	End string `json:"end" url:"end"`
+	// When delivery starts, as a 24-hour `HH:00` time from `00:00` to `23:00`.
+	Start string `json:"start" url:"start"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (u *UpdateAdCampaignsRequestDeliveryScheduleFridayItem) GetEnd() string {
+	if u == nil {
+		return ""
+	}
+	return u.End
+}
+
+func (u *UpdateAdCampaignsRequestDeliveryScheduleFridayItem) GetStart() string {
+	if u == nil {
+		return ""
+	}
+	return u.Start
+}
+
+func (u *UpdateAdCampaignsRequestDeliveryScheduleFridayItem) GetExtraProperties() map[string]interface{} {
+	if u == nil {
+		return nil
+	}
+	return u.extraProperties
+}
+
+func (u *UpdateAdCampaignsRequestDeliveryScheduleFridayItem) require(field *big.Int) {
+	next := new(big.Int)
+	if u.explicitFields != nil {
+		next.Set(u.explicitFields)
+	}
+	next.Or(next, field)
+	u.explicitFields = next
+}
+
+// SetEnd sets the End field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateAdCampaignsRequestDeliveryScheduleFridayItem) SetEnd(end string) {
+	u.End = end
+	u.require(updateAdCampaignsRequestDeliveryScheduleFridayItemFieldEnd)
+}
+
+// SetStart sets the Start field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateAdCampaignsRequestDeliveryScheduleFridayItem) SetStart(start string) {
+	u.Start = start
+	u.require(updateAdCampaignsRequestDeliveryScheduleFridayItemFieldStart)
+}
+
+func (u *UpdateAdCampaignsRequestDeliveryScheduleFridayItem) UnmarshalJSON(data []byte) error {
+	type unmarshaler UpdateAdCampaignsRequestDeliveryScheduleFridayItem
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*u = UpdateAdCampaignsRequestDeliveryScheduleFridayItem(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *u)
+	if err != nil {
+		return err
+	}
+	u.extraProperties = extraProperties
+	u.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (u *UpdateAdCampaignsRequestDeliveryScheduleFridayItem) MarshalJSON() ([]byte, error) {
+	type embed UpdateAdCampaignsRequestDeliveryScheduleFridayItem
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*u),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, u.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (u *UpdateAdCampaignsRequestDeliveryScheduleFridayItem) String() string {
+	if u == nil {
+		return "<nil>"
+	}
+	if len(u.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(u.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(u); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", u)
+}
+
+var (
+	updateAdCampaignsRequestDeliveryScheduleMondayItemFieldEnd   = big.NewInt(1 << 0)
+	updateAdCampaignsRequestDeliveryScheduleMondayItemFieldStart = big.NewInt(1 << 1)
+)
+
+type UpdateAdCampaignsRequestDeliveryScheduleMondayItem struct {
+	// When delivery stops, as a 24-hour `HH:00` time up to `24:00` for midnight. Later than `start`.
+	End string `json:"end" url:"end"`
+	// When delivery starts, as a 24-hour `HH:00` time from `00:00` to `23:00`.
+	Start string `json:"start" url:"start"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (u *UpdateAdCampaignsRequestDeliveryScheduleMondayItem) GetEnd() string {
+	if u == nil {
+		return ""
+	}
+	return u.End
+}
+
+func (u *UpdateAdCampaignsRequestDeliveryScheduleMondayItem) GetStart() string {
+	if u == nil {
+		return ""
+	}
+	return u.Start
+}
+
+func (u *UpdateAdCampaignsRequestDeliveryScheduleMondayItem) GetExtraProperties() map[string]interface{} {
+	if u == nil {
+		return nil
+	}
+	return u.extraProperties
+}
+
+func (u *UpdateAdCampaignsRequestDeliveryScheduleMondayItem) require(field *big.Int) {
+	next := new(big.Int)
+	if u.explicitFields != nil {
+		next.Set(u.explicitFields)
+	}
+	next.Or(next, field)
+	u.explicitFields = next
+}
+
+// SetEnd sets the End field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateAdCampaignsRequestDeliveryScheduleMondayItem) SetEnd(end string) {
+	u.End = end
+	u.require(updateAdCampaignsRequestDeliveryScheduleMondayItemFieldEnd)
+}
+
+// SetStart sets the Start field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateAdCampaignsRequestDeliveryScheduleMondayItem) SetStart(start string) {
+	u.Start = start
+	u.require(updateAdCampaignsRequestDeliveryScheduleMondayItemFieldStart)
+}
+
+func (u *UpdateAdCampaignsRequestDeliveryScheduleMondayItem) UnmarshalJSON(data []byte) error {
+	type unmarshaler UpdateAdCampaignsRequestDeliveryScheduleMondayItem
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*u = UpdateAdCampaignsRequestDeliveryScheduleMondayItem(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *u)
+	if err != nil {
+		return err
+	}
+	u.extraProperties = extraProperties
+	u.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (u *UpdateAdCampaignsRequestDeliveryScheduleMondayItem) MarshalJSON() ([]byte, error) {
+	type embed UpdateAdCampaignsRequestDeliveryScheduleMondayItem
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*u),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, u.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (u *UpdateAdCampaignsRequestDeliveryScheduleMondayItem) String() string {
+	if u == nil {
+		return "<nil>"
+	}
+	if len(u.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(u.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(u); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", u)
+}
+
+var (
+	updateAdCampaignsRequestDeliveryScheduleSaturdayItemFieldEnd   = big.NewInt(1 << 0)
+	updateAdCampaignsRequestDeliveryScheduleSaturdayItemFieldStart = big.NewInt(1 << 1)
+)
+
+type UpdateAdCampaignsRequestDeliveryScheduleSaturdayItem struct {
+	// When delivery stops, as a 24-hour `HH:00` time up to `24:00` for midnight. Later than `start`.
+	End string `json:"end" url:"end"`
+	// When delivery starts, as a 24-hour `HH:00` time from `00:00` to `23:00`.
+	Start string `json:"start" url:"start"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (u *UpdateAdCampaignsRequestDeliveryScheduleSaturdayItem) GetEnd() string {
+	if u == nil {
+		return ""
+	}
+	return u.End
+}
+
+func (u *UpdateAdCampaignsRequestDeliveryScheduleSaturdayItem) GetStart() string {
+	if u == nil {
+		return ""
+	}
+	return u.Start
+}
+
+func (u *UpdateAdCampaignsRequestDeliveryScheduleSaturdayItem) GetExtraProperties() map[string]interface{} {
+	if u == nil {
+		return nil
+	}
+	return u.extraProperties
+}
+
+func (u *UpdateAdCampaignsRequestDeliveryScheduleSaturdayItem) require(field *big.Int) {
+	next := new(big.Int)
+	if u.explicitFields != nil {
+		next.Set(u.explicitFields)
+	}
+	next.Or(next, field)
+	u.explicitFields = next
+}
+
+// SetEnd sets the End field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateAdCampaignsRequestDeliveryScheduleSaturdayItem) SetEnd(end string) {
+	u.End = end
+	u.require(updateAdCampaignsRequestDeliveryScheduleSaturdayItemFieldEnd)
+}
+
+// SetStart sets the Start field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateAdCampaignsRequestDeliveryScheduleSaturdayItem) SetStart(start string) {
+	u.Start = start
+	u.require(updateAdCampaignsRequestDeliveryScheduleSaturdayItemFieldStart)
+}
+
+func (u *UpdateAdCampaignsRequestDeliveryScheduleSaturdayItem) UnmarshalJSON(data []byte) error {
+	type unmarshaler UpdateAdCampaignsRequestDeliveryScheduleSaturdayItem
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*u = UpdateAdCampaignsRequestDeliveryScheduleSaturdayItem(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *u)
+	if err != nil {
+		return err
+	}
+	u.extraProperties = extraProperties
+	u.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (u *UpdateAdCampaignsRequestDeliveryScheduleSaturdayItem) MarshalJSON() ([]byte, error) {
+	type embed UpdateAdCampaignsRequestDeliveryScheduleSaturdayItem
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*u),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, u.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (u *UpdateAdCampaignsRequestDeliveryScheduleSaturdayItem) String() string {
+	if u == nil {
+		return "<nil>"
+	}
+	if len(u.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(u.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(u); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", u)
+}
+
+var (
+	updateAdCampaignsRequestDeliveryScheduleSundayItemFieldEnd   = big.NewInt(1 << 0)
+	updateAdCampaignsRequestDeliveryScheduleSundayItemFieldStart = big.NewInt(1 << 1)
+)
+
+type UpdateAdCampaignsRequestDeliveryScheduleSundayItem struct {
+	// When delivery stops, as a 24-hour `HH:00` time up to `24:00` for midnight. Later than `start`.
+	End string `json:"end" url:"end"`
+	// When delivery starts, as a 24-hour `HH:00` time from `00:00` to `23:00`.
+	Start string `json:"start" url:"start"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (u *UpdateAdCampaignsRequestDeliveryScheduleSundayItem) GetEnd() string {
+	if u == nil {
+		return ""
+	}
+	return u.End
+}
+
+func (u *UpdateAdCampaignsRequestDeliveryScheduleSundayItem) GetStart() string {
+	if u == nil {
+		return ""
+	}
+	return u.Start
+}
+
+func (u *UpdateAdCampaignsRequestDeliveryScheduleSundayItem) GetExtraProperties() map[string]interface{} {
+	if u == nil {
+		return nil
+	}
+	return u.extraProperties
+}
+
+func (u *UpdateAdCampaignsRequestDeliveryScheduleSundayItem) require(field *big.Int) {
+	next := new(big.Int)
+	if u.explicitFields != nil {
+		next.Set(u.explicitFields)
+	}
+	next.Or(next, field)
+	u.explicitFields = next
+}
+
+// SetEnd sets the End field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateAdCampaignsRequestDeliveryScheduleSundayItem) SetEnd(end string) {
+	u.End = end
+	u.require(updateAdCampaignsRequestDeliveryScheduleSundayItemFieldEnd)
+}
+
+// SetStart sets the Start field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateAdCampaignsRequestDeliveryScheduleSundayItem) SetStart(start string) {
+	u.Start = start
+	u.require(updateAdCampaignsRequestDeliveryScheduleSundayItemFieldStart)
+}
+
+func (u *UpdateAdCampaignsRequestDeliveryScheduleSundayItem) UnmarshalJSON(data []byte) error {
+	type unmarshaler UpdateAdCampaignsRequestDeliveryScheduleSundayItem
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*u = UpdateAdCampaignsRequestDeliveryScheduleSundayItem(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *u)
+	if err != nil {
+		return err
+	}
+	u.extraProperties = extraProperties
+	u.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (u *UpdateAdCampaignsRequestDeliveryScheduleSundayItem) MarshalJSON() ([]byte, error) {
+	type embed UpdateAdCampaignsRequestDeliveryScheduleSundayItem
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*u),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, u.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (u *UpdateAdCampaignsRequestDeliveryScheduleSundayItem) String() string {
+	if u == nil {
+		return "<nil>"
+	}
+	if len(u.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(u.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(u); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", u)
+}
+
+var (
+	updateAdCampaignsRequestDeliveryScheduleThursdayItemFieldEnd   = big.NewInt(1 << 0)
+	updateAdCampaignsRequestDeliveryScheduleThursdayItemFieldStart = big.NewInt(1 << 1)
+)
+
+type UpdateAdCampaignsRequestDeliveryScheduleThursdayItem struct {
+	// When delivery stops, as a 24-hour `HH:00` time up to `24:00` for midnight. Later than `start`.
+	End string `json:"end" url:"end"`
+	// When delivery starts, as a 24-hour `HH:00` time from `00:00` to `23:00`.
+	Start string `json:"start" url:"start"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (u *UpdateAdCampaignsRequestDeliveryScheduleThursdayItem) GetEnd() string {
+	if u == nil {
+		return ""
+	}
+	return u.End
+}
+
+func (u *UpdateAdCampaignsRequestDeliveryScheduleThursdayItem) GetStart() string {
+	if u == nil {
+		return ""
+	}
+	return u.Start
+}
+
+func (u *UpdateAdCampaignsRequestDeliveryScheduleThursdayItem) GetExtraProperties() map[string]interface{} {
+	if u == nil {
+		return nil
+	}
+	return u.extraProperties
+}
+
+func (u *UpdateAdCampaignsRequestDeliveryScheduleThursdayItem) require(field *big.Int) {
+	next := new(big.Int)
+	if u.explicitFields != nil {
+		next.Set(u.explicitFields)
+	}
+	next.Or(next, field)
+	u.explicitFields = next
+}
+
+// SetEnd sets the End field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateAdCampaignsRequestDeliveryScheduleThursdayItem) SetEnd(end string) {
+	u.End = end
+	u.require(updateAdCampaignsRequestDeliveryScheduleThursdayItemFieldEnd)
+}
+
+// SetStart sets the Start field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateAdCampaignsRequestDeliveryScheduleThursdayItem) SetStart(start string) {
+	u.Start = start
+	u.require(updateAdCampaignsRequestDeliveryScheduleThursdayItemFieldStart)
+}
+
+func (u *UpdateAdCampaignsRequestDeliveryScheduleThursdayItem) UnmarshalJSON(data []byte) error {
+	type unmarshaler UpdateAdCampaignsRequestDeliveryScheduleThursdayItem
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*u = UpdateAdCampaignsRequestDeliveryScheduleThursdayItem(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *u)
+	if err != nil {
+		return err
+	}
+	u.extraProperties = extraProperties
+	u.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (u *UpdateAdCampaignsRequestDeliveryScheduleThursdayItem) MarshalJSON() ([]byte, error) {
+	type embed UpdateAdCampaignsRequestDeliveryScheduleThursdayItem
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*u),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, u.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (u *UpdateAdCampaignsRequestDeliveryScheduleThursdayItem) String() string {
+	if u == nil {
+		return "<nil>"
+	}
+	if len(u.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(u.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(u); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", u)
+}
+
+var (
+	updateAdCampaignsRequestDeliveryScheduleTuesdayItemFieldEnd   = big.NewInt(1 << 0)
+	updateAdCampaignsRequestDeliveryScheduleTuesdayItemFieldStart = big.NewInt(1 << 1)
+)
+
+type UpdateAdCampaignsRequestDeliveryScheduleTuesdayItem struct {
+	// When delivery stops, as a 24-hour `HH:00` time up to `24:00` for midnight. Later than `start`.
+	End string `json:"end" url:"end"`
+	// When delivery starts, as a 24-hour `HH:00` time from `00:00` to `23:00`.
+	Start string `json:"start" url:"start"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (u *UpdateAdCampaignsRequestDeliveryScheduleTuesdayItem) GetEnd() string {
+	if u == nil {
+		return ""
+	}
+	return u.End
+}
+
+func (u *UpdateAdCampaignsRequestDeliveryScheduleTuesdayItem) GetStart() string {
+	if u == nil {
+		return ""
+	}
+	return u.Start
+}
+
+func (u *UpdateAdCampaignsRequestDeliveryScheduleTuesdayItem) GetExtraProperties() map[string]interface{} {
+	if u == nil {
+		return nil
+	}
+	return u.extraProperties
+}
+
+func (u *UpdateAdCampaignsRequestDeliveryScheduleTuesdayItem) require(field *big.Int) {
+	next := new(big.Int)
+	if u.explicitFields != nil {
+		next.Set(u.explicitFields)
+	}
+	next.Or(next, field)
+	u.explicitFields = next
+}
+
+// SetEnd sets the End field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateAdCampaignsRequestDeliveryScheduleTuesdayItem) SetEnd(end string) {
+	u.End = end
+	u.require(updateAdCampaignsRequestDeliveryScheduleTuesdayItemFieldEnd)
+}
+
+// SetStart sets the Start field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateAdCampaignsRequestDeliveryScheduleTuesdayItem) SetStart(start string) {
+	u.Start = start
+	u.require(updateAdCampaignsRequestDeliveryScheduleTuesdayItemFieldStart)
+}
+
+func (u *UpdateAdCampaignsRequestDeliveryScheduleTuesdayItem) UnmarshalJSON(data []byte) error {
+	type unmarshaler UpdateAdCampaignsRequestDeliveryScheduleTuesdayItem
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*u = UpdateAdCampaignsRequestDeliveryScheduleTuesdayItem(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *u)
+	if err != nil {
+		return err
+	}
+	u.extraProperties = extraProperties
+	u.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (u *UpdateAdCampaignsRequestDeliveryScheduleTuesdayItem) MarshalJSON() ([]byte, error) {
+	type embed UpdateAdCampaignsRequestDeliveryScheduleTuesdayItem
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*u),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, u.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (u *UpdateAdCampaignsRequestDeliveryScheduleTuesdayItem) String() string {
+	if u == nil {
+		return "<nil>"
+	}
+	if len(u.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(u.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(u); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", u)
+}
+
+var (
+	updateAdCampaignsRequestDeliveryScheduleWednesdayItemFieldEnd   = big.NewInt(1 << 0)
+	updateAdCampaignsRequestDeliveryScheduleWednesdayItemFieldStart = big.NewInt(1 << 1)
+)
+
+type UpdateAdCampaignsRequestDeliveryScheduleWednesdayItem struct {
+	// When delivery stops, as a 24-hour `HH:00` time up to `24:00` for midnight. Later than `start`.
+	End string `json:"end" url:"end"`
+	// When delivery starts, as a 24-hour `HH:00` time from `00:00` to `23:00`.
+	Start string `json:"start" url:"start"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (u *UpdateAdCampaignsRequestDeliveryScheduleWednesdayItem) GetEnd() string {
+	if u == nil {
+		return ""
+	}
+	return u.End
+}
+
+func (u *UpdateAdCampaignsRequestDeliveryScheduleWednesdayItem) GetStart() string {
+	if u == nil {
+		return ""
+	}
+	return u.Start
+}
+
+func (u *UpdateAdCampaignsRequestDeliveryScheduleWednesdayItem) GetExtraProperties() map[string]interface{} {
+	if u == nil {
+		return nil
+	}
+	return u.extraProperties
+}
+
+func (u *UpdateAdCampaignsRequestDeliveryScheduleWednesdayItem) require(field *big.Int) {
+	next := new(big.Int)
+	if u.explicitFields != nil {
+		next.Set(u.explicitFields)
+	}
+	next.Or(next, field)
+	u.explicitFields = next
+}
+
+// SetEnd sets the End field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateAdCampaignsRequestDeliveryScheduleWednesdayItem) SetEnd(end string) {
+	u.End = end
+	u.require(updateAdCampaignsRequestDeliveryScheduleWednesdayItemFieldEnd)
+}
+
+// SetStart sets the Start field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateAdCampaignsRequestDeliveryScheduleWednesdayItem) SetStart(start string) {
+	u.Start = start
+	u.require(updateAdCampaignsRequestDeliveryScheduleWednesdayItemFieldStart)
+}
+
+func (u *UpdateAdCampaignsRequestDeliveryScheduleWednesdayItem) UnmarshalJSON(data []byte) error {
+	type unmarshaler UpdateAdCampaignsRequestDeliveryScheduleWednesdayItem
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*u = UpdateAdCampaignsRequestDeliveryScheduleWednesdayItem(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *u)
+	if err != nil {
+		return err
+	}
+	u.extraProperties = extraProperties
+	u.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (u *UpdateAdCampaignsRequestDeliveryScheduleWednesdayItem) MarshalJSON() ([]byte, error) {
+	type embed UpdateAdCampaignsRequestDeliveryScheduleWednesdayItem
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*u),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, u.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (u *UpdateAdCampaignsRequestDeliveryScheduleWednesdayItem) String() string {
+	if u == nil {
+		return "<nil>"
+	}
+	if len(u.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(u.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(u); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", u)
+}
+
 type UpdateAdCampaignsRequestSpecialAdCategoriesItem string
 
 const (
@@ -5090,12 +7053,13 @@ var (
 	updateAdCampaignsRequestFieldBudgetOptimization   = big.NewInt(1 << 3)
 	updateAdCampaignsRequestFieldBudgetType           = big.NewInt(1 << 4)
 	updateAdCampaignsRequestFieldCampaignType         = big.NewInt(1 << 5)
-	updateAdCampaignsRequestFieldDesiredCostPerResult = big.NewInt(1 << 6)
-	updateAdCampaignsRequestFieldEndsAt               = big.NewInt(1 << 7)
-	updateAdCampaignsRequestFieldSpecialAdCategories  = big.NewInt(1 << 8)
-	updateAdCampaignsRequestFieldStartsAt             = big.NewInt(1 << 9)
-	updateAdCampaignsRequestFieldStatus               = big.NewInt(1 << 10)
-	updateAdCampaignsRequestFieldTitle                = big.NewInt(1 << 11)
+	updateAdCampaignsRequestFieldDeliverySchedule     = big.NewInt(1 << 6)
+	updateAdCampaignsRequestFieldDesiredCostPerResult = big.NewInt(1 << 7)
+	updateAdCampaignsRequestFieldEndsAt               = big.NewInt(1 << 8)
+	updateAdCampaignsRequestFieldSpecialAdCategories  = big.NewInt(1 << 9)
+	updateAdCampaignsRequestFieldStartsAt             = big.NewInt(1 << 10)
+	updateAdCampaignsRequestFieldStatus               = big.NewInt(1 << 11)
+	updateAdCampaignsRequestFieldTitle                = big.NewInt(1 << 12)
 )
 
 type UpdateAdCampaignsRequest struct {
@@ -5111,6 +7075,8 @@ type UpdateAdCampaignsRequest struct {
 	BudgetType *UpdateAdCampaignsRequestBudgetType `json:"budget_type,omitempty" url:"-"`
 	// Accepted only when it matches the campaign's current type, so a read can be sent back unchanged. The type is fixed at creation.
 	CampaignType *UpdateAdCampaignsRequestCampaignType `json:"campaign_type,omitempty" url:"-"`
+	// Hours the campaign runs in each week, keyed by day, in the account's scheduling time zone. Each window runs from `start` to `end` on the hour, with `24:00` for midnight. A day's windows can't overlap or touch. A day that's empty or left out doesn't run. The schedule is replaced as a whole. `null` runs at every hour. Only for campaigns that own the budget. Setting one removes the schedules its ad groups set for themselves.
+	DeliverySchedule *UpdateAdCampaignsRequestDeliverySchedule `json:"delivery_schedule,omitempty" url:"-"`
 	// The cost per result, in USD, you want this campaign to achieve. A target only: it is not a bid, cost cap, or bid cap, and doesn't change how the campaign's ads bid. An ad group's own `desired_cost_per_result` overrides it. For an `awareness` campaign, it's the cost per 1,000 impressions. `null` clears it.
 	DesiredCostPerResult *float64 `json:"desired_cost_per_result,omitempty" url:"-"`
 	// When the campaign stops delivering, as an ISO 8601 timestamp. Only for campaigns that own the budget.
@@ -5177,6 +7143,13 @@ func (u *UpdateAdCampaignsRequest) SetBudgetType(budgetType *UpdateAdCampaignsRe
 func (u *UpdateAdCampaignsRequest) SetCampaignType(campaignType *UpdateAdCampaignsRequestCampaignType) {
 	u.CampaignType = campaignType
 	u.require(updateAdCampaignsRequestFieldCampaignType)
+}
+
+// SetDeliverySchedule sets the DeliverySchedule field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateAdCampaignsRequest) SetDeliverySchedule(deliverySchedule *UpdateAdCampaignsRequestDeliverySchedule) {
+	u.DeliverySchedule = deliverySchedule
+	u.require(updateAdCampaignsRequestFieldDeliverySchedule)
 }
 
 // SetDesiredCostPerResult sets the DesiredCostPerResult field and marks it as non-optional;

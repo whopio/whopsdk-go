@@ -7183,6 +7183,292 @@ func (a *AdEntityReference) String() string {
 }
 
 var (
+	adGroupDeliveryScheduleFieldFriday    = big.NewInt(1 << 0)
+	adGroupDeliveryScheduleFieldMonday    = big.NewInt(1 << 1)
+	adGroupDeliveryScheduleFieldSaturday  = big.NewInt(1 << 2)
+	adGroupDeliveryScheduleFieldSunday    = big.NewInt(1 << 3)
+	adGroupDeliveryScheduleFieldThursday  = big.NewInt(1 << 4)
+	adGroupDeliveryScheduleFieldTuesday   = big.NewInt(1 << 5)
+	adGroupDeliveryScheduleFieldWednesday = big.NewInt(1 << 6)
+)
+
+type AdGroupDeliverySchedule struct {
+	Friday    []*AdGroupDeliveryWindow `json:"friday,omitempty" url:"friday,omitempty"`
+	Monday    []*AdGroupDeliveryWindow `json:"monday,omitempty" url:"monday,omitempty"`
+	Saturday  []*AdGroupDeliveryWindow `json:"saturday,omitempty" url:"saturday,omitempty"`
+	Sunday    []*AdGroupDeliveryWindow `json:"sunday,omitempty" url:"sunday,omitempty"`
+	Thursday  []*AdGroupDeliveryWindow `json:"thursday,omitempty" url:"thursday,omitempty"`
+	Tuesday   []*AdGroupDeliveryWindow `json:"tuesday,omitempty" url:"tuesday,omitempty"`
+	Wednesday []*AdGroupDeliveryWindow `json:"wednesday,omitempty" url:"wednesday,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (a *AdGroupDeliverySchedule) GetFriday() []*AdGroupDeliveryWindow {
+	if a == nil {
+		return nil
+	}
+	return a.Friday
+}
+
+func (a *AdGroupDeliverySchedule) GetMonday() []*AdGroupDeliveryWindow {
+	if a == nil {
+		return nil
+	}
+	return a.Monday
+}
+
+func (a *AdGroupDeliverySchedule) GetSaturday() []*AdGroupDeliveryWindow {
+	if a == nil {
+		return nil
+	}
+	return a.Saturday
+}
+
+func (a *AdGroupDeliverySchedule) GetSunday() []*AdGroupDeliveryWindow {
+	if a == nil {
+		return nil
+	}
+	return a.Sunday
+}
+
+func (a *AdGroupDeliverySchedule) GetThursday() []*AdGroupDeliveryWindow {
+	if a == nil {
+		return nil
+	}
+	return a.Thursday
+}
+
+func (a *AdGroupDeliverySchedule) GetTuesday() []*AdGroupDeliveryWindow {
+	if a == nil {
+		return nil
+	}
+	return a.Tuesday
+}
+
+func (a *AdGroupDeliverySchedule) GetWednesday() []*AdGroupDeliveryWindow {
+	if a == nil {
+		return nil
+	}
+	return a.Wednesday
+}
+
+func (a *AdGroupDeliverySchedule) GetExtraProperties() map[string]interface{} {
+	if a == nil {
+		return nil
+	}
+	return a.extraProperties
+}
+
+func (a *AdGroupDeliverySchedule) require(field *big.Int) {
+	next := new(big.Int)
+	if a.explicitFields != nil {
+		next.Set(a.explicitFields)
+	}
+	next.Or(next, field)
+	a.explicitFields = next
+}
+
+// SetFriday sets the Friday field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AdGroupDeliverySchedule) SetFriday(friday []*AdGroupDeliveryWindow) {
+	a.Friday = friday
+	a.require(adGroupDeliveryScheduleFieldFriday)
+}
+
+// SetMonday sets the Monday field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AdGroupDeliverySchedule) SetMonday(monday []*AdGroupDeliveryWindow) {
+	a.Monday = monday
+	a.require(adGroupDeliveryScheduleFieldMonday)
+}
+
+// SetSaturday sets the Saturday field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AdGroupDeliverySchedule) SetSaturday(saturday []*AdGroupDeliveryWindow) {
+	a.Saturday = saturday
+	a.require(adGroupDeliveryScheduleFieldSaturday)
+}
+
+// SetSunday sets the Sunday field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AdGroupDeliverySchedule) SetSunday(sunday []*AdGroupDeliveryWindow) {
+	a.Sunday = sunday
+	a.require(adGroupDeliveryScheduleFieldSunday)
+}
+
+// SetThursday sets the Thursday field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AdGroupDeliverySchedule) SetThursday(thursday []*AdGroupDeliveryWindow) {
+	a.Thursday = thursday
+	a.require(adGroupDeliveryScheduleFieldThursday)
+}
+
+// SetTuesday sets the Tuesday field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AdGroupDeliverySchedule) SetTuesday(tuesday []*AdGroupDeliveryWindow) {
+	a.Tuesday = tuesday
+	a.require(adGroupDeliveryScheduleFieldTuesday)
+}
+
+// SetWednesday sets the Wednesday field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AdGroupDeliverySchedule) SetWednesday(wednesday []*AdGroupDeliveryWindow) {
+	a.Wednesday = wednesday
+	a.require(adGroupDeliveryScheduleFieldWednesday)
+}
+
+func (a *AdGroupDeliverySchedule) UnmarshalJSON(data []byte) error {
+	type unmarshaler AdGroupDeliverySchedule
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*a = AdGroupDeliverySchedule(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *a)
+	if err != nil {
+		return err
+	}
+	a.extraProperties = extraProperties
+	a.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (a *AdGroupDeliverySchedule) MarshalJSON() ([]byte, error) {
+	type embed AdGroupDeliverySchedule
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*a),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, a.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (a *AdGroupDeliverySchedule) String() string {
+	if a == nil {
+		return "<nil>"
+	}
+	if len(a.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(a.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(a); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", a)
+}
+
+var (
+	adGroupDeliveryWindowFieldEnd   = big.NewInt(1 << 0)
+	adGroupDeliveryWindowFieldStart = big.NewInt(1 << 1)
+)
+
+type AdGroupDeliveryWindow struct {
+	// When delivery stops, as a 24-hour `HH:00` time up to `24:00` for midnight. Later than `start`. A window past midnight is split across two days.
+	End string `json:"end" url:"end"`
+	// When delivery starts, as a 24-hour `HH:00` time from `00:00` to `23:00`.
+	Start string `json:"start" url:"start"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (a *AdGroupDeliveryWindow) GetEnd() string {
+	if a == nil {
+		return ""
+	}
+	return a.End
+}
+
+func (a *AdGroupDeliveryWindow) GetStart() string {
+	if a == nil {
+		return ""
+	}
+	return a.Start
+}
+
+func (a *AdGroupDeliveryWindow) GetExtraProperties() map[string]interface{} {
+	if a == nil {
+		return nil
+	}
+	return a.extraProperties
+}
+
+func (a *AdGroupDeliveryWindow) require(field *big.Int) {
+	next := new(big.Int)
+	if a.explicitFields != nil {
+		next.Set(a.explicitFields)
+	}
+	next.Or(next, field)
+	a.explicitFields = next
+}
+
+// SetEnd sets the End field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AdGroupDeliveryWindow) SetEnd(end string) {
+	a.End = end
+	a.require(adGroupDeliveryWindowFieldEnd)
+}
+
+// SetStart sets the Start field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AdGroupDeliveryWindow) SetStart(start string) {
+	a.Start = start
+	a.require(adGroupDeliveryWindowFieldStart)
+}
+
+func (a *AdGroupDeliveryWindow) UnmarshalJSON(data []byte) error {
+	type unmarshaler AdGroupDeliveryWindow
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*a = AdGroupDeliveryWindow(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *a)
+	if err != nil {
+		return err
+	}
+	a.extraProperties = extraProperties
+	a.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (a *AdGroupDeliveryWindow) MarshalJSON() ([]byte, error) {
+	type embed AdGroupDeliveryWindow
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*a),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, a.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (a *AdGroupDeliveryWindow) String() string {
+	if a == nil {
+		return "<nil>"
+	}
+	if len(a.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(a.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(a); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", a)
+}
+
+var (
 	adPlatformIssueFieldCategory     = big.NewInt(1 << 0)
 	adPlatformIssueFieldID           = big.NewInt(1 << 1)
 	adPlatformIssueFieldMessage      = big.NewInt(1 << 2)
