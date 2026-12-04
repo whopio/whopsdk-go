@@ -23,3 +23,7 @@ func WithPause(pause func(ctx context.Context, wait time.Duration) bool) WatchOp
 func WithIdleTimeout(idleTimeout time.Duration) WatchOption {
 	return watchOption(func(s *settings) { s.idleTimeout = idleTimeout })
 }
+
+// PatchError lets the tests in package live_test name the error a patch that does not apply drops
+// the connection with.
+type PatchError = patchError

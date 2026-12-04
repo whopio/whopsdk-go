@@ -66,6 +66,9 @@ series, err := whop.Stats.TimeSeries.WaitFor(ctx, request, func(series *stats.Re
 The stream reconnects on its own and ends when the read stops being live. Close a stream
 you stop reading. The `live` package documents every close reason and option.
 
+`Watch` asks the API to send only what changed and applies it, so each answer is still the
+whole answer, decoded on its own.
+
 
 ## Workload identity
 

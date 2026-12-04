@@ -46,6 +46,18 @@ func snapshot(timestamp int) string {
 	return fmt.Sprintf("id: %d\nevent: %s\ndata: %s\n\n", timestamp, live.SnapshotEvent, jsonOf(data))
 }
 
+func patch(id int, operations ...map[string]any) string {
+	return patchOf(id, jsonOf(operations))
+}
+
+func patchOf(id int, data []byte) string {
+	return fmt.Sprintf("id: %d\nevent: %s\ndata: %s\n\n", id, live.PatchEvent, data)
+}
+
+func valued(timestamp int, value float64) map[string]any {
+	return map[string]any{"data": map[string]any{"points": []any{map[string]any{"timestamp": timestamp, "value": value}}}}
+}
+
 func closed(reason string, status int) string {
 	fields := map[string]any{"reason": reason, "status": nil}
 	if status != 0 {
@@ -66,7 +78,8 @@ const keepAlive = ": keep-alive\n\n"
 
 // reply is one scripted answer to a connection: an event stream of frames, or a status with a JSON
 // body. After its frames a stream ends, is cut off (abort), or stays open (hold) sending a
-// keep-alive every keepAlive, if set, until the client goes away.
+// keep-alive every keepAlive, if set, until the client goes away. An applied stream answers as a
+// server that honors the patch preference does, though the stream never reads that.
 type reply struct {
 	status    int
 	body      any
@@ -74,11 +87,18 @@ type reply struct {
 	abort     bool
 	hold      bool
 	keepAlive time.Duration
+	applied   bool
 }
 
 func events(frames ...string) reply { return reply{frames: frames} }
 
 func held(frames ...string) reply { return reply{frames: frames, hold: true} }
+
+func negotiated(frames ...string) reply { return reply{frames: frames, applied: true} }
+
+func negotiatedAndHeld(frames ...string) reply {
+	return reply{frames: frames, hold: true, applied: true}
+}
 
 func status(code int) reply {
 	return reply{status: code, body: map[string]any{"error": map[string]any{"message": fmt.Sprintf("HTTP %d", code)}}}
@@ -122,6 +142,10 @@ func (s *server) handle(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	w.Header().Set("Content-Type", "text/event-stream")
+	if scripted.applied {
+		w.Header().Set("Preference-Applied", live.PatchPreference)
+		w.Header().Set("Vary", "Prefer")
+	}
 	w.WriteHeader(http.StatusOK)
 	flusher, _ := w.(http.Flusher)
 	for _, frame := range scripted.frames {
@@ -201,6 +225,46 @@ func timestampOf(series answer) int {
 	return series.GetData().GetPoints()[0].GetTimestamp()
 }
 
+// collect is each answer the stream yields, as the JSON value it was decoded from, until it ends.
+func collect(t *testing.T, stream *live.Stream[answer]) []any {
+	t.Helper()
+	var answers []any
+	deadline := time.After(10 * time.Second)
+	for {
+		select {
+		case series, ok := <-stream.Answers():
+			if !ok {
+				return answers
+			}
+			answers = append(answers, jsonValue([]byte(series.String())))
+		case <-deadline:
+			t.Fatal("the stream did not end")
+		}
+	}
+}
+
+// jsonValue is encoded as encoding/json decodes it into an any, so it compares with a decoded answer.
+func jsonValue(encoded []byte) any {
+	var value any
+	if err := json.Unmarshal(encoded, &value); err != nil {
+		panic(err)
+	}
+	return value
+}
+
+// asDecoded is value as it comes back from its JSON.
+func asDecoded(value any) any {
+	return jsonValue(jsonOf(value))
+}
+
+func allAsDecoded(values ...any) []any {
+	decoded := make([]any, 0, len(values))
+	for _, value := range values {
+		decoded = append(decoded, asDecoded(value))
+	}
+	return decoded
+}
+
 type drops struct {
 	mu     sync.Mutex
 	errors []error
@@ -262,6 +326,7 @@ func TestSendsTheReadsRequestAskingForTheEventStream(t *testing.T) {
 	require.Equal(t, "/api/v1/stats/time_series/gmv", sent.URL.Path)
 	require.Equal(t, url.Values{"from": {"2026-11-01"}, "to": {"2026-11-30"}, "account_id": {"biz_1"}}, sent.URL.Query())
 	require.Equal(t, []string{live.EventStream}, sent.Header.Values("Accept"))
+	require.Equal(t, []string{`stream-patch="application/json-patch+json"`}, sent.Header.Values("Prefer"))
 	require.Equal(t, "Bearer sk_test", sent.Header.Get("Authorization"))
 	require.Equal(t, apiVersion, sent.Header.Get("Api-Version-Date"))
 }
@@ -850,6 +915,179 @@ func TestFailsWithAnOIDCExchangeErrorInsteadOfReconnecting(t *testing.T) {
 	require.Empty(t, drain(t, stream))
 	require.ErrorIs(t, stream.Err(), refused)
 	require.Empty(t, dropped.all())
+}
+
+func TestAsksEveryConnectionForPatchesKeepingAnyPreferenceTheReadSends(t *testing.T) {
+	t.Parallel()
+	s := serve(t, events(snapshot(1), closed("reconnect", 0)), events(snapshot(2), closed("not_live", 0)))
+
+	stream := s.whop().Stats.TimeSeries.Watch(
+		context.Background(),
+		timeSeries(),
+		live.WithRequestOptions(option.WithHTTPHeader(http.Header{"Prefer": {"respond-async"}})),
+		live.WithMaxBackoff(0),
+	)
+
+	require.Equal(t, []int{1, 2}, drain(t, stream))
+	sent := s.sent()
+	require.Len(t, sent, 2)
+	for _, request := range sent {
+		require.Equal(t, []string{"respond-async, " + live.PatchPreference}, request.Header.Values("Prefer"))
+	}
+}
+
+func TestYieldsEachPatchsWholeAnswerAsASnapshotWouldLeavingTheAnswersBeforeIt(t *testing.T) {
+	t.Parallel()
+	s := serve(t, negotiated(
+		snapshot(1),
+		patch(2, map[string]any{"op": "replace", "path": "/data/points/0/value", "value": 2.5}),
+		keepAlive,
+		patch(3, map[string]any{"op": "add", "path": "/data/points/-", "value": map[string]any{"timestamp": 3, "value": 4}}),
+		closed("not_live", 200),
+	))
+	stream := s.whop().Stats.TimeSeries.Watch(context.Background(), timeSeries())
+
+	answers := collect(t, stream)
+
+	require.NoError(t, stream.Err())
+	require.Equal(t, allAsDecoded(
+		answerJSON(1),
+		valued(1, 2.5),
+		map[string]any{"data": map[string]any{"points": []any{
+			map[string]any{"timestamp": 1, "value": 2.5},
+			map[string]any{"timestamp": 3, "value": 4},
+		}}},
+	), answers)
+	require.Len(t, s.sent(), 1)
+}
+
+func TestAppliesEveryOperation(t *testing.T) {
+	t.Parallel()
+	s := serve(t, negotiated(
+		snapshot(1),
+		patch(2,
+			map[string]any{"op": "test", "path": "/data/points/0/timestamp", "value": 1},
+			map[string]any{"op": "copy", "from": "/data/points/0", "path": "/data/points/-"},
+			map[string]any{"op": "replace", "path": "/data/points/1/timestamp", "value": 2},
+			map[string]any{"op": "add", "path": "/data/total", "value": 3},
+			map[string]any{"op": "move", "from": "/data/total", "path": "/data/sum"},
+			map[string]any{"op": "remove", "path": "/data/points/0"},
+		),
+		closed("not_live", 200),
+	))
+
+	answers := collect(t, s.whop().Stats.TimeSeries.Watch(context.Background(), timeSeries()))
+
+	require.Equal(t, allAsDecoded(answerJSON(1), map[string]any{"data": map[string]any{
+		"points": []any{map[string]any{"timestamp": 2, "value": 1.5}},
+		"sum":    3,
+	}}), answers)
+}
+
+func TestTakesASnapshotMidStreamAsTheWholeAnswerAndPatchesIt(t *testing.T) {
+	t.Parallel()
+	s := serve(t, negotiated(
+		snapshot(1),
+		patch(2, map[string]any{"op": "replace", "path": "/data/points/0/value", "value": 2}),
+		snapshot(3),
+		patch(4, map[string]any{"op": "replace", "path": "/data/points/0/value", "value": 9}),
+		closed("not_live", 200),
+	))
+
+	answers := collect(t, s.whop().Stats.TimeSeries.Watch(context.Background(), timeSeries()))
+
+	require.Equal(t, allAsDecoded(answerJSON(1), valued(1, 2), answerJSON(3), valued(3, 9)), answers)
+}
+
+func TestReconnectsForAFreshSnapshotWhenAPatchIsOutOfSync(t *testing.T) {
+	t.Parallel()
+	toTwo := map[string]any{"op": "replace", "path": "/data/points/0/value", "value": 2}
+	for name, frames := range map[string][]string{
+		"skips an id":                       {snapshot(1), patch(3, toTwo)},
+		"repeats an id":                     {snapshot(1), patch(1, toTwo)},
+		"has no id":                         {snapshot(1), fmt.Sprintf("event: %s\ndata: %s\n\n", live.PatchEvent, jsonOf([]any{toTwo}))},
+		"comes before any snapshot":         {patch(1, map[string]any{"op": "add", "path": "", "value": valued(1, 2)})},
+		"is not JSON":                       {snapshot(1), patchOf(2, []byte("[{"))},
+		"answers what the read cannot hold": {snapshot(1), patch(2, map[string]any{"op": "replace", "path": "/data/points/0/timestamp", "value": "noon"})},
+	} {
+		frames := frames
+		t.Run(name, func(t *testing.T) {
+			t.Parallel()
+			s := serve(t, negotiatedAndHeld(frames...), negotiated(snapshot(5), closed("not_live", 200)))
+			var dropped drops
+
+			answers := collect(t, s.whop().Stats.TimeSeries.Watch(
+				context.Background(),
+				timeSeries(),
+				live.WithMaxBackoff(0),
+				live.WithOnDisconnect(dropped.record),
+			))
+
+			require.Equal(t, asDecoded(answerJSON(5)), answers[len(answers)-1])
+			require.NotContains(t, answers, asDecoded(valued(1, 2)))
+			require.Len(t, dropped.all(), 1)
+			var outOfSync *live.StreamOutOfSyncError
+			require.ErrorAs(t, dropped.all()[0], &outOfSync)
+			require.Len(t, s.sent(), 2)
+			s.wentAway(t)
+		})
+	}
+}
+
+func TestReconnectsForAFreshSnapshotWhenAPatchDoesNotApply(t *testing.T) {
+	t.Parallel()
+	for name, operations := range map[string]any{
+		"a path that does not exist":              []any{map[string]any{"op": "remove", "path": "/data/missing"}},
+		"a test that fails":                       []any{map[string]any{"op": "test", "path": "/data/points/0/timestamp", "value": 2}},
+		"data that is not an array of operations": map[string]any{"op": "remove", "path": "/data"},
+	} {
+		operations := operations
+		t.Run(name, func(t *testing.T) {
+			t.Parallel()
+			s := serve(t, negotiatedAndHeld(snapshot(1), patchOf(2, jsonOf(operations))), negotiated(snapshot(5), closed("not_live", 200)))
+			var dropped drops
+
+			answers := collect(t, s.whop().Stats.TimeSeries.Watch(
+				context.Background(),
+				timeSeries(),
+				live.WithMaxBackoff(0),
+				live.WithOnDisconnect(dropped.record),
+			))
+
+			require.Equal(t, allAsDecoded(answerJSON(1), answerJSON(5)), answers)
+			require.Len(t, dropped.all(), 1)
+			var outOfSync *live.StreamOutOfSyncError
+			require.ErrorAs(t, dropped.all()[0], &outOfSync)
+			var notApplied *live.PatchError
+			require.ErrorAs(t, outOfSync.Err, &notApplied)
+		})
+	}
+}
+
+func TestKeepsWorkingWithAServerThatNeverHonorsThePreferenceWhateverItsSnapshotsIDs(t *testing.T) {
+	t.Parallel()
+	s := serve(t, events(snapshot(100), snapshot(250), keepAlive, snapshot(240), closed("not_live", 200)))
+	var dropped drops
+
+	stream := s.whop().Stats.TimeSeries.Watch(context.Background(), timeSeries(), live.WithOnDisconnect(dropped.record))
+
+	require.Equal(t, []int{100, 250, 240}, drain(t, stream))
+	require.NoError(t, stream.Err())
+	require.Empty(t, dropped.all())
+	require.Len(t, s.sent(), 1)
+}
+
+func TestWaitForMatchesAPatchedAnswer(t *testing.T) {
+	t.Parallel()
+	s := serve(t, negotiatedAndHeld(snapshot(1), patch(2, map[string]any{"op": "replace", "path": "/data/points/0/value", "value": 7})))
+
+	found, err := s.whop().Stats.TimeSeries.WaitFor(context.Background(), timeSeries(), func(series answer) bool {
+		return *series.GetData().GetPoints()[0].GetValue() == 7
+	})
+
+	require.NoError(t, err)
+	require.Equal(t, asDecoded(valued(1, 7)), jsonValue([]byte(found.String())))
+	s.wentAway(t)
 }
 
 type doer func(*http.Request) (*http.Response, error)

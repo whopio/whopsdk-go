@@ -25,13 +25,17 @@ func TestBacksOffFromUpToASecondToItsCapWithUpToAQuarterOfJitter(t *testing.T) {
 func TestParsesEventsAcrossLinesSkippingCommentsAndUnknownFields(t *testing.T) {
 	t.Parallel()
 	var events parser
-	var parsed [][2]string
-	for _, line := range []string{": keep-alive", "", "id: 7", "event: stream.snapshot", "data: {\"a\":", "data:1}", "retry: 5", "", "data", ""} {
-		if name, data, ok := events.feed(line); ok {
-			parsed = append(parsed, [2]string{name, data})
+	var parsed []event
+	for _, line := range []string{": keep-alive", "", "id: 7", "event: stream.snapshot", "data: {\"a\":", "data:1}", "retry: 5", "", "data", "", "id: 8\x00", "id:9", "data", ""} {
+		if ended, ok := events.feed(line); ok {
+			parsed = append(parsed, ended)
 		}
 	}
-	require.Equal(t, [][2]string{{SnapshotEvent, "{\"a\":\n1}"}, {"message", ""}}, parsed)
+	require.Equal(t, []event{
+		{name: SnapshotEvent, data: "{\"a\":\n1}", id: "7"},
+		{name: "message", id: "7"},
+		{name: "message", id: "9"},
+	}, parsed)
 }
 
 func TestEndsReconnectsOrFailsOnACloseByItsReasonAndStatus(t *testing.T) {
@@ -57,14 +61,26 @@ func TestDecodesASnapshotWithoutItsEventNameAndRefusesOneThatIsNotAnObject(t *te
 		A     int    `json:"a"`
 		Event string `json:"event"`
 	}
-	decoded, err := decode[*answer](`{"a":1,"event":"stream.snapshot"}`)
+	decoded, body, err := decode[*answer](`{"a":1,"event":"stream.snapshot"}`)
 	require.NoError(t, err)
 	require.Equal(t, &answer{A: 1}, decoded)
+	require.JSONEq(t, `{"a":1}`, string(body))
 
 	for _, data := range []string{`null`, `[]`, `1`} {
-		decoded, err := decode[*answer](data)
+		decoded, body, err := decode[*answer](data)
 		require.ErrorContains(t, err, "is not a JSON object", data)
 		require.Nil(t, decoded, data)
+		require.Nil(t, body, data)
+	}
+}
+
+func TestAPatchFollowsOnlyTheEventOneBeforeIt(t *testing.T) {
+	t.Parallel()
+	require.True(t, follows("2", "1"))
+	require.True(t, follows("10", "09"))
+	require.True(t, follows("18446744073709551615", "18446744073709551614"))
+	for _, ids := range [][2]string{{"1", "1"}, {"3", "1"}, {"1", "2"}, {"", "1"}, {"2", ""}, {"+2", "1"}, {"2a", "1"}, {"0", "18446744073709551615"}} {
+		require.False(t, follows(ids[0], ids[1]), ids)
 	}
 }
 

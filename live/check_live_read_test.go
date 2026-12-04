@@ -22,7 +22,7 @@ import (
 // lists every live read): its type parameters bind to the read's, so Watch and WaitFor compile here
 // only when they take the read's request and answer the read's answer type. With a sample for every
 // field of the request, the read, Watch and WaitFor then send the same request through one
-// recording server, but Accept, and fail with the same error.
+// recording server, but Accept and Prefer, and fail with the same error.
 func checkLiveRead[Resource, Request, Answer any](
 	t *testing.T,
 	resource func(*client.Whop) Resource,
@@ -100,9 +100,11 @@ func checkLiveReadWithoutParameters[Resource, Answer any](
 	sent := requests[0]
 	require.Equal(t, "abc", sent.header.Get("X-Trace"))
 	require.Contains(t, sent.url, "extra=1")
+	require.Empty(t, sent.header.Values("Prefer"))
 	for _, streamed := range requests[1:] {
-		require.Equal(t, live.EventStream, streamed.header.Get("Accept"))
-		require.Equal(t, sent.withoutAccept(), streamed.withoutAccept())
+		require.Equal(t, []string{live.EventStream}, streamed.header.Values("Accept"))
+		require.Equal(t, []string{`stream-patch="application/json-patch+json"`}, streamed.header.Values("Prefer"))
+		require.Equal(t, sent.withoutStreamHeaders(), streamed.withoutStreamHeaders())
 	}
 }
 
@@ -113,9 +115,10 @@ type recorded struct {
 	header http.Header
 }
 
-func (r recorded) withoutAccept() recorded {
+func (r recorded) withoutStreamHeaders() recorded {
 	header := r.header.Clone()
 	header.Del("Accept")
+	header.Del("Prefer")
 	return recorded{method: r.method, url: r.url, body: r.body, header: header}
 }
 

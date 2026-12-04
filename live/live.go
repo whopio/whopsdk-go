@@ -26,11 +26,12 @@
 //
 // Each connection sends the request the read itself builds: the read runs against a stand-in for
 // the HTTP client that records the request instead of sending it, and that request is sent with
-// Accept: text/event-stream through the client's HTTP client. The request options passed with
-// WithRequestOptions therefore apply to every connection; retries do not, since each connection is
-// sent once and the stream reconnects itself. An *http.Client's Timeout would end every connection
-// after it, so a stream sends through a copy without one, and drops a connection that receives
-// nothing for 45 seconds instead (the server sends a keep-alive every 15).
+// Accept: text/event-stream, and PatchPreference added to any Prefer it carries, through the
+// client's HTTP client. The request options passed with WithRequestOptions therefore apply to every
+// connection; retries do not, since each connection is sent once and the stream reconnects itself.
+// An *http.Client's Timeout would end every connection after it, so a stream sends through a copy
+// without one, and drops a connection that receives nothing for 45 seconds instead (the server
+// sends a keep-alive every 15).
 //
 // The stream reconnects after a drop, and each connection starts with a fresh answer, so nothing
 // is replayed:
@@ -46,6 +47,17 @@
 //   - a success that is not an event stream is the read's one answer: Answers yields it, then the
 //     stream ends.
 //
+// Each connection asks for changes as JSON Patch (PatchPreference). A server that honors it sends
+// the answer as a stream.snapshot, then each change as a stream.patch: an RFC 6902 operations array
+// that applies to the answer the event before it built, its SSE id one past that event's. The stream
+// applies each one and Answers yields the whole patched answer, decoded as a snapshot is; a snapshot
+// may still come at any time and replaces the answer. Each answer is decoded on its own, so it shares
+// nothing with the one before it. A server that does not honor the preference sends snapshots
+// alone, and Answers yields the same answers either way. A patch whose id does not
+// follow the event before it, whose data is not JSON, that cannot be applied, or whose answer is not
+// the read's answer type is a drop (*StreamOutOfSyncError): the stream reconnects for a fresh
+// snapshot.
+//
 // Reconnects back off: the first waits a random 0 to 1 second (at most the maximum backoff), each
 // after it 1 second doubling up to the maximum backoff, plus up to 25% jitter. The count starts
 // over only after a connection that stayed open at least 30 seconds, not after an answer, since
@@ -54,6 +66,7 @@ package live
 
 import (
 	"bufio"
+	"bytes"
 	"compress/gzip"
 	"context"
 	"crypto/tls"
@@ -64,6 +77,7 @@ import (
 	"math"
 	"math/rand"
 	"net/http"
+	"strconv"
 	"strings"
 	"sync"
 	"sync/atomic"
@@ -74,11 +88,14 @@ import (
 	"github.com/whopio/whopsdk-go/v2/option"
 )
 
-// The events of a live read's stream, and the media type that asks for it.
+// The events of a live read's stream, the media type that asks for it, and the preference that asks
+// for its changes as JSON Patch.
 const (
-	SnapshotEvent = "stream.snapshot"
-	ClosedEvent   = "stream.closed"
-	EventStream   = "text/event-stream"
+	SnapshotEvent   = "stream.snapshot"
+	PatchEvent      = "stream.patch"
+	ClosedEvent     = "stream.closed"
+	EventStream     = "text/event-stream"
+	PatchPreference = `stream-patch="application/json-patch+json"`
 )
 
 // The defaults of WithMaxBackoff and WithTimeout, and how long a connection may receive nothing
@@ -126,6 +143,24 @@ type StreamIdleError struct {
 func (e *StreamIdleError) Error() string {
 	return fmt.Sprintf("live: the stream received nothing for %s", e.Timeout)
 }
+
+// StreamOutOfSyncError is a stream.patch event that does not follow the event before it, whose data
+// is not JSON, that cannot be applied to the answer, or whose answer is not the read's answer type:
+// WithOnDisconnect's callback gets it, then the stream reconnects for a fresh snapshot. Err is the
+// error behind it, if any.
+type StreamOutOfSyncError struct {
+	message string
+	Err     error
+}
+
+func (e *StreamOutOfSyncError) Error() string {
+	if e.Err == nil {
+		return "live: " + e.message
+	}
+	return "live: " + e.message + ": " + e.Err.Error()
+}
+
+func (e *StreamOutOfSyncError) Unwrap() error { return e.Err }
 
 // WaitForTimeoutError is WaitFor's timeout passing before an answer matched.
 type WaitForTimeoutError struct {
@@ -512,6 +547,7 @@ func (c *connector[T]) connect(ctx context.Context, s *Stream[T]) (opened time.T
 	}
 	lines := lineReader{reader: bufio.NewReader(&heard{reader: body, watchdog: watchdog, heardAt: &heardAt, idleTimeout: c.settings.idleTimeout})}
 	var events parser
+	var current *built
 	for {
 		line, err := lines.next()
 		if err != nil {
@@ -520,25 +556,33 @@ func (c *connector[T]) connect(ctx context.Context, s *Stream[T]) (opened time.T
 			}
 			return opened, lost(&drop{err})
 		}
-		name, data, ok := events.feed(line)
+		event, ok := events.feed(line)
 		if !ok {
 			continue
 		}
-		switch name {
+		var answer T
+		switch event.name {
 		case ClosedEvent:
-			return opened, closedBy(data)
+			return opened, closedBy(event.data)
 		case SnapshotEvent:
-			answer, err := decode[T](data)
-			if err != nil {
+			var body []byte
+			if answer, body, err = decode[T](event.data); err != nil {
 				return opened, err
 			}
-			watchdog.Stop()
-			if !s.deliver(ctx, answer) {
-				return opened, ctx.Err()
+			current = &built{answer: body, id: event.id}
+		case PatchEvent:
+			if answer, current, err = patched[T](current, event); err != nil {
+				return opened, lost(&drop{err})
 			}
-			heardAt.Store(time.Now().UnixNano())
-			watchdog.Reset(c.settings.idleTimeout)
+		default:
+			continue
 		}
+		watchdog.Stop()
+		if !s.deliver(ctx, answer) {
+			return opened, ctx.Err()
+		}
+		heardAt.Store(time.Now().UnixNano())
+		watchdog.Reset(c.settings.idleTimeout)
 	}
 }
 
@@ -568,7 +612,7 @@ func (c *connector[T]) options(client core.HTTPClient) []option.RequestOption {
 }
 
 // capture runs the read against a stand-in for its HTTP client and returns the request it built,
-// asking for the event stream.
+// asking for the event stream and for its changes as JSON Patch.
 func (c *connector[T]) capture(ctx context.Context) (*http.Request, error) {
 	captured := &capture{}
 	_, err := c.read(ctx, c.options(captured)...)
@@ -578,7 +622,13 @@ func (c *connector[T]) capture(ctx context.Context) (*http.Request, error) {
 		}
 		return nil, err
 	}
-	captured.request.Header.Set("Accept", EventStream)
+	header := captured.request.Header
+	header.Set("Accept", EventStream)
+	prefer := PatchPreference
+	if sent := strings.Join(header.Values("Prefer"), ", "); sent != "" {
+		prefer = sent + ", " + prefer
+	}
+	header.Set("Prefer", prefer)
 	return captured.request, nil
 }
 
@@ -667,20 +717,30 @@ func (h *heard) Read(buffer []byte) (int, error) {
 type parser struct {
 	name string
 	data []string
+	// The SSE last event id: an event without an id field keeps the one before it.
+	id string
+}
+
+// event is one event of the stream: its name, its data and the last event id when it ended.
+type event struct {
+	name string
+	data string
+	id   string
 }
 
 // feed takes one line of the event stream and returns the event a blank line ends, if it has data.
-func (p *parser) feed(line string) (name, data string, ok bool) {
+func (p *parser) feed(line string) (event, bool) {
 	if line == "" {
-		name, data, ok = p.name, strings.Join(p.data, "\n"), len(p.data) > 0
-		if name == "" {
-			name = "message"
+		ended := event{name: p.name, data: strings.Join(p.data, "\n"), id: p.id}
+		if ended.name == "" {
+			ended.name = "message"
 		}
+		ok := len(p.data) > 0
 		p.name, p.data = "", nil
-		return name, data, ok
+		return ended, ok
 	}
 	if strings.HasPrefix(line, ":") {
-		return "", "", false
+		return event{}, false
 	}
 	field, value, _ := strings.Cut(line, ":")
 	value = strings.TrimPrefix(value, " ")
@@ -689,8 +749,12 @@ func (p *parser) feed(line string) (name, data string, ok bool) {
 		p.name = value
 	case "data":
 		p.data = append(p.data, value)
+	case "id":
+		if !strings.Contains(value, "\x00") {
+			p.id = value
+		}
 	}
-	return "", "", false
+	return event{}, false
 }
 
 func closedBy(data string) error {
@@ -717,25 +781,97 @@ func closedBy(data string) error {
 	}
 }
 
-// decode reads a snapshot as the read's answer: the event's data is the answer plus its event name.
-func decode[T any](data string) (T, error) {
+// built is the answer a connection's events built so far, as JSON, and the id of the event that
+// built it.
+type built struct {
+	answer []byte
+	id     string
+}
+
+// patched is the answer a patch makes of the one the connection holds, whose event's id the patch's
+// must follow by one, or a *StreamOutOfSyncError.
+func patched[T any](current *built, patch event) (T, *built, error) {
 	var answer T
+	outOfSync := func(err error, format string, args ...any) (T, *built, error) {
+		return answer, nil, &StreamOutOfSyncError{message: fmt.Sprintf(format, args...), Err: err}
+	}
+	operations, err := parsed([]byte(patch.data))
+	if err != nil {
+		return outOfSync(err, "the stream sent a %s whose data is not JSON", PatchEvent)
+	}
+	if current == nil {
+		return outOfSync(nil, "the stream sent a %s before any answer", PatchEvent)
+	}
+	if !follows(patch.id, current.id) {
+		return outOfSync(nil, "the stream sent a %s with id %s after the event with id %s", PatchEvent, orNone(patch.id), orNone(current.id))
+	}
+	document, err := parsed(current.answer)
+	if err == nil {
+		document, err = applyPatch(document, operations)
+	}
+	if err != nil {
+		return outOfSync(err, "the stream sent a %s that does not apply to its answer", PatchEvent)
+	}
+	body, err := json.Marshal(document)
+	if err == nil {
+		err = json.Unmarshal(body, &answer)
+	}
+	if err != nil {
+		return outOfSync(err, "the stream sent a %s whose answer is not a %T", PatchEvent, answer)
+	}
+	return answer, &built{answer: body, id: patch.id}, nil
+}
+
+// parsed is JSON as a patch document. Its numbers keep their text, so what a patch does not change
+// decodes as it did.
+func parsed(data []byte) (any, error) {
+	decoder := json.NewDecoder(bytes.NewReader(data))
+	decoder.UseNumber()
+	var document any
+	if err := decoder.Decode(&document); err != nil {
+		return nil, err
+	}
+	if _, err := decoder.Token(); !errors.Is(err, io.EOF) {
+		return nil, errors.New("there is more after the JSON value")
+	}
+	return document, nil
+}
+
+// follows is whether id is one past previous, both decimal event ids.
+func follows(id, previous string) bool {
+	next, err := strconv.ParseUint(id, 10, 64)
+	if err != nil {
+		return false
+	}
+	before, err := strconv.ParseUint(previous, 10, 64)
+	return err == nil && next > 0 && next-1 == before
+}
+
+func orNone(id string) string {
+	if id == "" {
+		return "(none)"
+	}
+	return id
+}
+
+// decode reads a snapshot as the read's answer: the event's data is the answer plus its event name.
+// It also returns the answer's JSON, which a patch applies to.
+func decode[T any](data string) (answer T, body []byte, err error) {
 	var fields map[string]json.RawMessage
-	if err := json.Unmarshal([]byte(data), &fields); err != nil {
-		return answer, fmt.Errorf("live: a %s event is not a JSON object: %w", SnapshotEvent, err)
+	if err = json.Unmarshal([]byte(data), &fields); err != nil {
+		return answer, nil, fmt.Errorf("live: a %s event is not a JSON object: %w", SnapshotEvent, err)
 	}
 	if fields == nil {
-		return answer, fmt.Errorf("live: a %s event is not a JSON object: %s", SnapshotEvent, data)
+		return answer, nil, fmt.Errorf("live: a %s event is not a JSON object: %s", SnapshotEvent, data)
 	}
 	delete(fields, "event")
-	body, err := json.Marshal(fields)
-	if err != nil {
-		return answer, fmt.Errorf("live: a %s event: %w", SnapshotEvent, err)
+	if body, err = json.Marshal(fields); err != nil {
+		return answer, nil, fmt.Errorf("live: a %s event: %w", SnapshotEvent, err)
 	}
-	if err := json.Unmarshal(body, &answer); err != nil {
-		return answer, fmt.Errorf("live: a %s event is not a %T: %w", SnapshotEvent, answer, err)
+	if err = json.Unmarshal(body, &answer); err != nil {
+		return answer, nil, fmt.Errorf("live: a %s event is not a %T: %w", SnapshotEvent, answer, err)
 	}
-	return answer, nil
+	return answer, body, nil
 }
 
 // The lines of an event stream, each ended by CRLF, LF or CR. A CR ends its line at once, so a
