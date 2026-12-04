@@ -5395,11 +5395,11 @@ func TestEnumRetrieveFinancialReportsResponseRowsItemGrouping(t *testing.T) {
 		assert.Equal(t, RetrieveFinancialReportsResponseRowsItemGrouping("capital"), val, "enum value should match expected wire value")
 	})
 
-	t.Run("NewFromString_card_spend", func(t *testing.T) {
+	t.Run("NewFromString_cards", func(t *testing.T) {
 		t.Parallel()
-		val, err := NewRetrieveFinancialReportsResponseRowsItemGroupingFromString("card_spend")
+		val, err := NewRetrieveFinancialReportsResponseRowsItemGroupingFromString("cards")
 		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, RetrieveFinancialReportsResponseRowsItemGrouping("card_spend"), val, "enum value should match expected wire value")
+		assert.Equal(t, RetrieveFinancialReportsResponseRowsItemGrouping("cards"), val, "enum value should match expected wire value")
 	})
 
 	t.Run("NewFromString_clawbacks", func(t *testing.T) {
@@ -5458,11 +5458,11 @@ func TestEnumRetrieveFinancialReportsResponseRowsItemGrouping(t *testing.T) {
 		assert.Equal(t, RetrieveFinancialReportsResponseRowsItemGrouping("legacy"), val, "enum value should match expected wire value")
 	})
 
-	t.Run("NewFromString_levels_points", func(t *testing.T) {
+	t.Run("NewFromString_levels", func(t *testing.T) {
 		t.Parallel()
-		val, err := NewRetrieveFinancialReportsResponseRowsItemGroupingFromString("levels_points")
+		val, err := NewRetrieveFinancialReportsResponseRowsItemGroupingFromString("levels")
 		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, RetrieveFinancialReportsResponseRowsItemGrouping("levels_points"), val, "enum value should match expected wire value")
+		assert.Equal(t, RetrieveFinancialReportsResponseRowsItemGrouping("levels"), val, "enum value should match expected wire value")
 	})
 
 	t.Run("NewFromString_misc", func(t *testing.T) {

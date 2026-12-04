@@ -1829,7 +1829,7 @@ const (
 	RetrieveFinancialReportsResponseRowsItemGroupingBadDebt               RetrieveFinancialReportsResponseRowsItemGrouping = "bad_debt"
 	RetrieveFinancialReportsResponseRowsItemGroupingBalance               RetrieveFinancialReportsResponseRowsItemGrouping = "balance"
 	RetrieveFinancialReportsResponseRowsItemGroupingCapital               RetrieveFinancialReportsResponseRowsItemGrouping = "capital"
-	RetrieveFinancialReportsResponseRowsItemGroupingCardSpend             RetrieveFinancialReportsResponseRowsItemGrouping = "card_spend"
+	RetrieveFinancialReportsResponseRowsItemGroupingCards                 RetrieveFinancialReportsResponseRowsItemGrouping = "cards"
 	RetrieveFinancialReportsResponseRowsItemGroupingClawbacks             RetrieveFinancialReportsResponseRowsItemGrouping = "clawbacks"
 	RetrieveFinancialReportsResponseRowsItemGroupingCrypto                RetrieveFinancialReportsResponseRowsItemGrouping = "crypto"
 	RetrieveFinancialReportsResponseRowsItemGroupingDeposits              RetrieveFinancialReportsResponseRowsItemGrouping = "deposits"
@@ -1838,7 +1838,7 @@ const (
 	RetrieveFinancialReportsResponseRowsItemGroupingFx                    RetrieveFinancialReportsResponseRowsItemGrouping = "fx"
 	RetrieveFinancialReportsResponseRowsItemGroupingInvest                RetrieveFinancialReportsResponseRowsItemGrouping = "invest"
 	RetrieveFinancialReportsResponseRowsItemGroupingLegacy                RetrieveFinancialReportsResponseRowsItemGrouping = "legacy"
-	RetrieveFinancialReportsResponseRowsItemGroupingLevelsPoints          RetrieveFinancialReportsResponseRowsItemGrouping = "levels_points"
+	RetrieveFinancialReportsResponseRowsItemGroupingLevels                RetrieveFinancialReportsResponseRowsItemGrouping = "levels"
 	RetrieveFinancialReportsResponseRowsItemGroupingMisc                  RetrieveFinancialReportsResponseRowsItemGrouping = "misc"
 	RetrieveFinancialReportsResponseRowsItemGroupingOperationalCosts      RetrieveFinancialReportsResponseRowsItemGrouping = "operational_costs"
 	RetrieveFinancialReportsResponseRowsItemGroupingOther                 RetrieveFinancialReportsResponseRowsItemGrouping = "other"
@@ -1870,8 +1870,8 @@ func NewRetrieveFinancialReportsResponseRowsItemGroupingFromString(s string) (Re
 		return RetrieveFinancialReportsResponseRowsItemGroupingBalance, nil
 	case "capital":
 		return RetrieveFinancialReportsResponseRowsItemGroupingCapital, nil
-	case "card_spend":
-		return RetrieveFinancialReportsResponseRowsItemGroupingCardSpend, nil
+	case "cards":
+		return RetrieveFinancialReportsResponseRowsItemGroupingCards, nil
 	case "clawbacks":
 		return RetrieveFinancialReportsResponseRowsItemGroupingClawbacks, nil
 	case "crypto":
@@ -1888,8 +1888,8 @@ func NewRetrieveFinancialReportsResponseRowsItemGroupingFromString(s string) (Re
 		return RetrieveFinancialReportsResponseRowsItemGroupingInvest, nil
 	case "legacy":
 		return RetrieveFinancialReportsResponseRowsItemGroupingLegacy, nil
-	case "levels_points":
-		return RetrieveFinancialReportsResponseRowsItemGroupingLevelsPoints, nil
+	case "levels":
+		return RetrieveFinancialReportsResponseRowsItemGroupingLevels, nil
 	case "misc":
 		return RetrieveFinancialReportsResponseRowsItemGroupingMisc, nil
 	case "operational_costs":
