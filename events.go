@@ -5820,7 +5820,7 @@ type PostEventsCreatedPayloadDataEventsItem struct {
 	Related *PostEventsCreatedPayloadDataEventsItemRelated `json:"related,omitempty" url:"related,omitempty"`
 	// The page title.
 	Title *string `json:"title,omitempty" url:"title,omitempty"`
-	// The page the event happened on.
+	// The page the event happened on. On `checkout_started`, a link that reopens the cart on any device.
 	URL *string `json:"url,omitempty" url:"url,omitempty"`
 	// Who the event was about, as far as the page knew. Keys the event did not carry are left out.
 	User *PostEventsCreatedPayloadDataEventsItemUser `json:"user" url:"user"`
