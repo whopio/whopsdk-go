@@ -758,7 +758,7 @@ type AdCampaign struct {
 	Leads float64 `json:"leads" url:"leads"`
 	// Page views on your destination from people who clicked the ad, recorded by the Whop pixel. Counted the same way on every ad platform.
 	LinkClicks float64 `json:"link_clicks" url:"link_clicks"`
-	// When the campaign next turns on or off for its `delivery_schedule`, as an ISO 8601 timestamp. While it's off, `delivery_status` is `off_schedule`: Whop pauses the campaign, and runners must not deliver it. `null` when it has no schedule.
+	// When the campaign next turns on or off for its `delivery_schedule`, as an ISO 8601 timestamp. While it's off, `delivery_status` is `off_schedule` and Whop pauses the campaign. `null` when it has no schedule.
 	NextScheduleChangeAt *string `json:"next_schedule_change_at,omitempty" url:"next_schedule_change_at,omitempty"`
 	// The goal the campaign optimizes toward. `awareness` optimizes for impressions. `engagement` appears only on campaigns created before it was retired.
 	Objective *AdCampaignObjective `json:"objective,omitempty" url:"objective,omitempty"`
@@ -4299,7 +4299,7 @@ type PostAdCampaignPaymentFailedPayloadData struct {
 	// Unique identifier for the ad campaign, prefixed `adcamp_`.
 	ID     string             `json:"id" url:"id"`
 	Issues []*AdPlatformIssue `json:"issues" url:"issues"`
-	// When the campaign next turns on or off for its `delivery_schedule`, as an ISO 8601 timestamp. While it's off, `delivery_status` is `off_schedule`: Whop pauses the campaign, and runners must not deliver it. `null` when it has no schedule.
+	// When the campaign next turns on or off for its `delivery_schedule`, as an ISO 8601 timestamp. While it's off, `delivery_status` is `off_schedule` and Whop pauses the campaign. `null` when it has no schedule.
 	NextScheduleChangeAt *string `json:"next_schedule_change_at,omitempty" url:"next_schedule_change_at,omitempty"`
 	// The goal the campaign optimizes toward. `awareness` optimizes for impressions. `engagement` appears only on campaigns created before it was retired.
 	Objective           *PostAdCampaignPaymentFailedPayloadDataObjective                `json:"objective,omitempty" url:"objective,omitempty"`
@@ -5288,7 +5288,7 @@ type PostAdCampaignUpdatedPayloadData struct {
 	// Unique identifier for the ad campaign, prefixed `adcamp_`.
 	ID     string             `json:"id" url:"id"`
 	Issues []*AdPlatformIssue `json:"issues" url:"issues"`
-	// When the campaign next turns on or off for its `delivery_schedule`, as an ISO 8601 timestamp. While it's off, `delivery_status` is `off_schedule`: Whop pauses the campaign, and runners must not deliver it. `null` when it has no schedule.
+	// When the campaign next turns on or off for its `delivery_schedule`, as an ISO 8601 timestamp. While it's off, `delivery_status` is `off_schedule` and Whop pauses the campaign. `null` when it has no schedule.
 	NextScheduleChangeAt *string `json:"next_schedule_change_at,omitempty" url:"next_schedule_change_at,omitempty"`
 	// The goal the campaign optimizes toward. `awareness` optimizes for impressions. `engagement` appears only on campaigns created before it was retired.
 	Objective           *PostAdCampaignUpdatedPayloadDataObjective                `json:"objective,omitempty" url:"objective,omitempty"`

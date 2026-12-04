@@ -822,7 +822,7 @@ type AdGroup struct {
 	LinkClicks float64 `json:"link_clicks" url:"link_clicks"`
 	// The object that shows the ad group's ads. `null` outside a `physical` campaign.
 	Medium *AdGroupMedium `json:"medium,omitempty" url:"medium,omitempty"`
-	// When the ad group next turns on or off for its `delivery_schedule`, as an ISO 8601 timestamp. While it's off, `delivery_status` is `off_schedule`: Whop pauses the ad group, and runners must not deliver it. `null` when it has no schedule.
+	// When the ad group next turns on or off for its `delivery_schedule`, as an ISO 8601 timestamp. While it's off, `delivery_status` is `off_schedule` and Whop pauses the ad group. `null` when it has no schedule.
 	NextScheduleChangeAt *string `json:"next_schedule_change_at,omitempty" url:"next_schedule_change_at,omitempty"`
 	// USD value of pixel-attributed purchases.
 	PurchaseValue float64 `json:"purchase_value" url:"purchase_value"`
@@ -6998,7 +6998,7 @@ type PostAdGroupUpdatedPayloadData struct {
 	LearningProgress *AdGroupLearningProgress `json:"learning_progress,omitempty" url:"learning_progress,omitempty"`
 	// The object that shows the ad group's ads. `null` outside a `physical` campaign.
 	Medium *PostAdGroupUpdatedPayloadDataMedium `json:"medium,omitempty" url:"medium,omitempty"`
-	// When the ad group next turns on or off for its `delivery_schedule`, as an ISO 8601 timestamp. While it's off, `delivery_status` is `off_schedule`: Whop pauses the ad group, and runners must not deliver it. `null` when it has no schedule.
+	// When the ad group next turns on or off for its `delivery_schedule`, as an ISO 8601 timestamp. While it's off, `delivery_status` is `off_schedule` and Whop pauses the ad group. `null` when it has no schedule.
 	NextScheduleChangeAt *string `json:"next_schedule_change_at,omitempty" url:"next_schedule_change_at,omitempty"`
 	// Locations targeted and excluded.
 	Regions *AdGroupRegions `json:"regions" url:"regions"`
