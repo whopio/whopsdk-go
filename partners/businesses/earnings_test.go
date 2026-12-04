@@ -6749,6 +6749,13 @@ func TestEnumListEarningsRequestIncomeSourceItem(t *testing.T) {
 		assert.Equal(t, ListEarningsRequestIncomeSourceItem("commission_advance"), val, "enum value should match expected wire value")
 	})
 
+	t.Run("NewFromString_invest", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewListEarningsRequestIncomeSourceItemFromString("invest")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ListEarningsRequestIncomeSourceItem("invest"), val, "enum value should match expected wire value")
+	})
+
 	t.Run("NewFromString_Invalid", func(t *testing.T) {
 		_, err := NewListEarningsRequestIncomeSourceItemFromString("invalid_value_that_does_not_exist")
 		assert.Error(t, err)
@@ -6956,6 +6963,13 @@ func TestEnumListEarningsResponseDataItemIncomeSource(t *testing.T) {
 		assert.Equal(t, ListEarningsResponseDataItemIncomeSource("commission_advance"), val, "enum value should match expected wire value")
 	})
 
+	t.Run("NewFromString_invest", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewListEarningsResponseDataItemIncomeSourceFromString("invest")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ListEarningsResponseDataItemIncomeSource("invest"), val, "enum value should match expected wire value")
+	})
+
 	t.Run("NewFromString_Invalid", func(t *testing.T) {
 		_, err := NewListEarningsResponseDataItemIncomeSourceFromString("invalid_value_that_does_not_exist")
 		assert.Error(t, err)
@@ -7083,6 +7097,13 @@ func TestEnumListEarningsResponseDataItemResourceCreatedAtIncomeSource(t *testin
 		val, err := NewListEarningsResponseDataItemResourceCreatedAtIncomeSourceFromString("commission_advance")
 		assert.NoError(t, err, "valid enum value should not return error")
 		assert.Equal(t, ListEarningsResponseDataItemResourceCreatedAtIncomeSource("commission_advance"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_invest", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewListEarningsResponseDataItemResourceCreatedAtIncomeSourceFromString("invest")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ListEarningsResponseDataItemResourceCreatedAtIncomeSource("invest"), val, "enum value should match expected wire value")
 	})
 
 	t.Run("NewFromString_Invalid", func(t *testing.T) {

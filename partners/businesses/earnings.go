@@ -174,6 +174,7 @@ const (
 	ListEarningsRequestIncomeSourceItemPartnerReward                  ListEarningsRequestIncomeSourceItem = "partner_reward"
 	ListEarningsRequestIncomeSourceItemVerifiedPartnerReferralPayback ListEarningsRequestIncomeSourceItem = "verified_partner_referral_payback"
 	ListEarningsRequestIncomeSourceItemCommissionAdvance              ListEarningsRequestIncomeSourceItem = "commission_advance"
+	ListEarningsRequestIncomeSourceItemInvest                         ListEarningsRequestIncomeSourceItem = "invest"
 )
 
 func NewListEarningsRequestIncomeSourceItemFromString(s string) (ListEarningsRequestIncomeSourceItem, error) {
@@ -198,6 +199,8 @@ func NewListEarningsRequestIncomeSourceItemFromString(s string) (ListEarningsReq
 		return ListEarningsRequestIncomeSourceItemVerifiedPartnerReferralPayback, nil
 	case "commission_advance":
 		return ListEarningsRequestIncomeSourceItemCommissionAdvance, nil
+	case "invest":
+		return ListEarningsRequestIncomeSourceItemInvest, nil
 	}
 	var t ListEarningsRequestIncomeSourceItem
 	return "", fmt.Errorf("%s is not a valid %T", s, t)
@@ -1135,6 +1138,7 @@ const (
 	ListEarningsResponseDataItemIncomeSourcePartnerReward                  ListEarningsResponseDataItemIncomeSource = "partner_reward"
 	ListEarningsResponseDataItemIncomeSourceVerifiedPartnerReferralPayback ListEarningsResponseDataItemIncomeSource = "verified_partner_referral_payback"
 	ListEarningsResponseDataItemIncomeSourceCommissionAdvance              ListEarningsResponseDataItemIncomeSource = "commission_advance"
+	ListEarningsResponseDataItemIncomeSourceInvest                         ListEarningsResponseDataItemIncomeSource = "invest"
 )
 
 func NewListEarningsResponseDataItemIncomeSourceFromString(s string) (ListEarningsResponseDataItemIncomeSource, error) {
@@ -1159,6 +1163,8 @@ func NewListEarningsResponseDataItemIncomeSourceFromString(s string) (ListEarnin
 		return ListEarningsResponseDataItemIncomeSourceVerifiedPartnerReferralPayback, nil
 	case "commission_advance":
 		return ListEarningsResponseDataItemIncomeSourceCommissionAdvance, nil
+	case "invest":
+		return ListEarningsResponseDataItemIncomeSourceInvest, nil
 	}
 	var t ListEarningsResponseDataItemIncomeSource
 	return "", fmt.Errorf("%s is not a valid %T", s, t)
@@ -2098,6 +2104,7 @@ const (
 	ListEarningsResponseDataItemResourceCreatedAtIncomeSourcePartnerReward                  ListEarningsResponseDataItemResourceCreatedAtIncomeSource = "partner_reward"
 	ListEarningsResponseDataItemResourceCreatedAtIncomeSourceVerifiedPartnerReferralPayback ListEarningsResponseDataItemResourceCreatedAtIncomeSource = "verified_partner_referral_payback"
 	ListEarningsResponseDataItemResourceCreatedAtIncomeSourceCommissionAdvance              ListEarningsResponseDataItemResourceCreatedAtIncomeSource = "commission_advance"
+	ListEarningsResponseDataItemResourceCreatedAtIncomeSourceInvest                         ListEarningsResponseDataItemResourceCreatedAtIncomeSource = "invest"
 )
 
 func NewListEarningsResponseDataItemResourceCreatedAtIncomeSourceFromString(s string) (ListEarningsResponseDataItemResourceCreatedAtIncomeSource, error) {
@@ -2122,6 +2129,8 @@ func NewListEarningsResponseDataItemResourceCreatedAtIncomeSourceFromString(s st
 		return ListEarningsResponseDataItemResourceCreatedAtIncomeSourceVerifiedPartnerReferralPayback, nil
 	case "commission_advance":
 		return ListEarningsResponseDataItemResourceCreatedAtIncomeSourceCommissionAdvance, nil
+	case "invest":
+		return ListEarningsResponseDataItemResourceCreatedAtIncomeSourceInvest, nil
 	}
 	var t ListEarningsResponseDataItemResourceCreatedAtIncomeSource
 	return "", fmt.Errorf("%s is not a valid %T", s, t)
