@@ -4770,26 +4770,29 @@ var (
 	accountPreferencesFieldCardsNotifications                      = big.NewInt(1 << 11)
 	accountPreferencesFieldCoversSubaccountNegativeBalances        = big.NewInt(1 << 12)
 	accountPreferencesFieldCustomerTracking                        = big.NewInt(1 << 13)
-	accountPreferencesFieldDisputeFighterEnabled                   = big.NewInt(1 << 14)
-	accountPreferencesFieldEconomicIntelligence                    = big.NewInt(1 << 15)
-	accountPreferencesFieldEconomicIntelligenceAutoRenew           = big.NewInt(1 << 16)
-	accountPreferencesFieldEconomicIntelligenceEndsAt              = big.NewInt(1 << 17)
-	accountPreferencesFieldEconomicIntelligenceFeePercentage       = big.NewInt(1 << 18)
-	accountPreferencesFieldEconomicIntelligenceFirstRenewalAt      = big.NewInt(1 << 19)
-	accountPreferencesFieldEconomicIntelligenceOffers              = big.NewInt(1 << 20)
-	accountPreferencesFieldEconomicIntelligencePreviousPeriod      = big.NewInt(1 << 21)
-	accountPreferencesFieldFailedPaymentEmails                     = big.NewInt(1 << 22)
-	accountPreferencesFieldFeedbackOptions                         = big.NewInt(1 << 23)
-	accountPreferencesFieldMerchantOfRecord                        = big.NewInt(1 << 24)
-	accountPreferencesFieldOffSessionPaymentRules                  = big.NewInt(1 << 25)
-	accountPreferencesFieldPosReceipt                              = big.NewInt(1 << 26)
-	accountPreferencesFieldPreferredSettlementCurrency             = big.NewInt(1 << 27)
-	accountPreferencesFieldPreferredSettlementCurrencyChangeableAt = big.NewInt(1 << 28)
-	accountPreferencesFieldRenewalReminderEmails                   = big.NewInt(1 << 29)
-	accountPreferencesFieldReviewRequestEmails                     = big.NewInt(1 << 30)
-	accountPreferencesFieldSubaccountNotifications                 = big.NewInt(1 << 31)
-	accountPreferencesFieldSubaccountTeamViewOnly                  = big.NewInt(1 << 32)
-	accountPreferencesFieldSubscriptionFailureBehavior             = big.NewInt(1 << 33)
+	accountPreferencesFieldDisputeAlertAutoRefundLocked            = big.NewInt(1 << 14)
+	accountPreferencesFieldDisputeAlertAutoRefundMinimumUsd        = big.NewInt(1 << 15)
+	accountPreferencesFieldDisputeAlertAutoRefundThresholdUsd      = big.NewInt(1 << 16)
+	accountPreferencesFieldDisputeFighterEnabled                   = big.NewInt(1 << 17)
+	accountPreferencesFieldEconomicIntelligence                    = big.NewInt(1 << 18)
+	accountPreferencesFieldEconomicIntelligenceAutoRenew           = big.NewInt(1 << 19)
+	accountPreferencesFieldEconomicIntelligenceEndsAt              = big.NewInt(1 << 20)
+	accountPreferencesFieldEconomicIntelligenceFeePercentage       = big.NewInt(1 << 21)
+	accountPreferencesFieldEconomicIntelligenceFirstRenewalAt      = big.NewInt(1 << 22)
+	accountPreferencesFieldEconomicIntelligenceOffers              = big.NewInt(1 << 23)
+	accountPreferencesFieldEconomicIntelligencePreviousPeriod      = big.NewInt(1 << 24)
+	accountPreferencesFieldFailedPaymentEmails                     = big.NewInt(1 << 25)
+	accountPreferencesFieldFeedbackOptions                         = big.NewInt(1 << 26)
+	accountPreferencesFieldMerchantOfRecord                        = big.NewInt(1 << 27)
+	accountPreferencesFieldOffSessionPaymentRules                  = big.NewInt(1 << 28)
+	accountPreferencesFieldPosReceipt                              = big.NewInt(1 << 29)
+	accountPreferencesFieldPreferredSettlementCurrency             = big.NewInt(1 << 30)
+	accountPreferencesFieldPreferredSettlementCurrencyChangeableAt = big.NewInt(1 << 31)
+	accountPreferencesFieldRenewalReminderEmails                   = big.NewInt(1 << 32)
+	accountPreferencesFieldReviewRequestEmails                     = big.NewInt(1 << 33)
+	accountPreferencesFieldSubaccountNotifications                 = big.NewInt(1 << 34)
+	accountPreferencesFieldSubaccountTeamViewOnly                  = big.NewInt(1 << 35)
+	accountPreferencesFieldSubscriptionFailureBehavior             = big.NewInt(1 << 36)
 )
 
 // accountPreferencesNullableFields maps the wire names of AccountPreferences's nullable fields (required or optional) to their field bits.
@@ -4836,6 +4839,12 @@ type AccountPreferences struct {
 	CoversSubaccountNegativeBalances *bool `json:"covers_subaccount_negative_balances,omitempty" url:"covers_subaccount_negative_balances,omitempty"`
 	// Customer tracking settings for the hosted tracking page and Element, with defaults applied. `null` until set; tracking is off unless `enabled` is `true`.
 	CustomerTracking *CustomerTrackingPreferences `json:"customer_tracking,omitempty" url:"customer_tracking,omitempty"`
+	// Whether Whop has locked `dispute_alert_auto_refund_threshold_usd`, so the account cannot change it.
+	DisputeAlertAutoRefundLocked bool `json:"dispute_alert_auto_refund_locked" url:"dispute_alert_auto_refund_locked"`
+	// The lowest `dispute_alert_auto_refund_threshold_usd` the account can set. It is higher for accounts under 60 days old.
+	DisputeAlertAutoRefundMinimumUsd int `json:"dispute_alert_auto_refund_minimum_usd" url:"dispute_alert_auto_refund_minimum_usd"`
+	// Dispute alerts on payments up to this amount in USD are refunded automatically. Equals `dispute_alert_auto_refund_minimum_usd` until the account sets its own.
+	DisputeAlertAutoRefundThresholdUsd int `json:"dispute_alert_auto_refund_threshold_usd" url:"dispute_alert_auto_refund_threshold_usd"`
 	// Whether Whop assembles and files the evidence response when this account's payments are disputed. Off by default; enabling it also opts the account into the success fee charged only on disputes it wins.
 	DisputeFighterEnabled bool `json:"dispute_fighter_enabled" url:"dispute_fighter_enabled"`
 	// Whether Economic Intelligence is on for the account. It turns off automatically at `economic_intelligence_ends_at`. While it is off, the account can't activate an experiment or run a recommendation.
@@ -4978,6 +4987,27 @@ func (a *AccountPreferences) GetCustomerTracking() *CustomerTrackingPreferences 
 		return nil
 	}
 	return a.CustomerTracking
+}
+
+func (a *AccountPreferences) GetDisputeAlertAutoRefundLocked() bool {
+	if a == nil {
+		return false
+	}
+	return a.DisputeAlertAutoRefundLocked
+}
+
+func (a *AccountPreferences) GetDisputeAlertAutoRefundMinimumUsd() int {
+	if a == nil {
+		return 0
+	}
+	return a.DisputeAlertAutoRefundMinimumUsd
+}
+
+func (a *AccountPreferences) GetDisputeAlertAutoRefundThresholdUsd() int {
+	if a == nil {
+		return 0
+	}
+	return a.DisputeAlertAutoRefundThresholdUsd
 }
 
 func (a *AccountPreferences) GetDisputeFighterEnabled() bool {
@@ -5232,6 +5262,27 @@ func (a *AccountPreferences) SetCoversSubaccountNegativeBalances(coversSubaccoun
 func (a *AccountPreferences) SetCustomerTracking(customerTracking *CustomerTrackingPreferences) {
 	a.CustomerTracking = customerTracking
 	a.require(accountPreferencesFieldCustomerTracking)
+}
+
+// SetDisputeAlertAutoRefundLocked sets the DisputeAlertAutoRefundLocked field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AccountPreferences) SetDisputeAlertAutoRefundLocked(disputeAlertAutoRefundLocked bool) {
+	a.DisputeAlertAutoRefundLocked = disputeAlertAutoRefundLocked
+	a.require(accountPreferencesFieldDisputeAlertAutoRefundLocked)
+}
+
+// SetDisputeAlertAutoRefundMinimumUsd sets the DisputeAlertAutoRefundMinimumUsd field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AccountPreferences) SetDisputeAlertAutoRefundMinimumUsd(disputeAlertAutoRefundMinimumUsd int) {
+	a.DisputeAlertAutoRefundMinimumUsd = disputeAlertAutoRefundMinimumUsd
+	a.require(accountPreferencesFieldDisputeAlertAutoRefundMinimumUsd)
+}
+
+// SetDisputeAlertAutoRefundThresholdUsd sets the DisputeAlertAutoRefundThresholdUsd field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AccountPreferences) SetDisputeAlertAutoRefundThresholdUsd(disputeAlertAutoRefundThresholdUsd int) {
+	a.DisputeAlertAutoRefundThresholdUsd = disputeAlertAutoRefundThresholdUsd
+	a.require(accountPreferencesFieldDisputeAlertAutoRefundThresholdUsd)
 }
 
 // SetDisputeFighterEnabled sets the DisputeFighterEnabled field and marks it as non-optional;

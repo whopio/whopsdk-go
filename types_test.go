@@ -10000,6 +10000,30 @@ func TestSettersAccountPreferences(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetDisputeAlertAutoRefundLocked", func(t *testing.T) {
+		obj := &AccountPreferences{}
+		var fernTestValueDisputeAlertAutoRefundLocked bool
+		obj.SetDisputeAlertAutoRefundLocked(fernTestValueDisputeAlertAutoRefundLocked)
+		assert.Equal(t, fernTestValueDisputeAlertAutoRefundLocked, obj.DisputeAlertAutoRefundLocked)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetDisputeAlertAutoRefundMinimumUsd", func(t *testing.T) {
+		obj := &AccountPreferences{}
+		var fernTestValueDisputeAlertAutoRefundMinimumUsd int
+		obj.SetDisputeAlertAutoRefundMinimumUsd(fernTestValueDisputeAlertAutoRefundMinimumUsd)
+		assert.Equal(t, fernTestValueDisputeAlertAutoRefundMinimumUsd, obj.DisputeAlertAutoRefundMinimumUsd)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetDisputeAlertAutoRefundThresholdUsd", func(t *testing.T) {
+		obj := &AccountPreferences{}
+		var fernTestValueDisputeAlertAutoRefundThresholdUsd int
+		obj.SetDisputeAlertAutoRefundThresholdUsd(fernTestValueDisputeAlertAutoRefundThresholdUsd)
+		assert.Equal(t, fernTestValueDisputeAlertAutoRefundThresholdUsd, obj.DisputeAlertAutoRefundThresholdUsd)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 	t.Run("SetDisputeFighterEnabled", func(t *testing.T) {
 		obj := &AccountPreferences{}
 		var fernTestValueDisputeFighterEnabled bool
@@ -10563,6 +10587,75 @@ func TestGettersAccountPreferences(t *testing.T) {
 			}
 		}()
 		_ = obj.GetCustomerTracking() // Should return zero value
+	})
+
+	t.Run("GetDisputeAlertAutoRefundLocked", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AccountPreferences{}
+		var expected bool
+		obj.DisputeAlertAutoRefundLocked = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetDisputeAlertAutoRefundLocked(), "getter should return the property value")
+	})
+
+	t.Run("GetDisputeAlertAutoRefundLocked_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AccountPreferences
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetDisputeAlertAutoRefundLocked() // Should return zero value
+	})
+
+	t.Run("GetDisputeAlertAutoRefundMinimumUsd", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AccountPreferences{}
+		var expected int
+		obj.DisputeAlertAutoRefundMinimumUsd = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetDisputeAlertAutoRefundMinimumUsd(), "getter should return the property value")
+	})
+
+	t.Run("GetDisputeAlertAutoRefundMinimumUsd_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AccountPreferences
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetDisputeAlertAutoRefundMinimumUsd() // Should return zero value
+	})
+
+	t.Run("GetDisputeAlertAutoRefundThresholdUsd", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AccountPreferences{}
+		var expected int
+		obj.DisputeAlertAutoRefundThresholdUsd = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetDisputeAlertAutoRefundThresholdUsd(), "getter should return the property value")
+	})
+
+	t.Run("GetDisputeAlertAutoRefundThresholdUsd_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AccountPreferences
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetDisputeAlertAutoRefundThresholdUsd() // Should return zero value
 	})
 
 	t.Run("GetDisputeFighterEnabled", func(t *testing.T) {
@@ -11559,6 +11652,99 @@ func TestSettersMarkExplicitAccountPreferences(t *testing.T) {
 
 		// Act
 		obj.SetCustomerTracking(fernTestValueCustomerTracking)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetDisputeAlertAutoRefundLocked_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AccountPreferences{}
+		var fernTestValueDisputeAlertAutoRefundLocked bool
+
+		// Act
+		obj.SetDisputeAlertAutoRefundLocked(fernTestValueDisputeAlertAutoRefundLocked)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetDisputeAlertAutoRefundMinimumUsd_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AccountPreferences{}
+		var fernTestValueDisputeAlertAutoRefundMinimumUsd int
+
+		// Act
+		obj.SetDisputeAlertAutoRefundMinimumUsd(fernTestValueDisputeAlertAutoRefundMinimumUsd)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetDisputeAlertAutoRefundThresholdUsd_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AccountPreferences{}
+		var fernTestValueDisputeAlertAutoRefundThresholdUsd int
+
+		// Act
+		obj.SetDisputeAlertAutoRefundThresholdUsd(fernTestValueDisputeAlertAutoRefundThresholdUsd)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
