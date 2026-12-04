@@ -92,16 +92,17 @@ var (
 	listMembersRequestFieldAffiliateID       = big.NewInt(1 << 9)
 	listMembersRequestFieldBuyerAccountIDs   = big.NewInt(1 << 10)
 	listMembersRequestFieldMetadata          = big.NewInt(1 << 11)
-	listMembersRequestFieldQuery             = big.NewInt(1 << 12)
-	listMembersRequestFieldCreatedAfter      = big.NewInt(1 << 13)
-	listMembersRequestFieldCreatedBefore     = big.NewInt(1 << 14)
-	listMembersRequestFieldOrder             = big.NewInt(1 << 15)
-	listMembersRequestFieldDirection         = big.NewInt(1 << 16)
-	listMembersRequestFieldFirst             = big.NewInt(1 << 17)
-	listMembersRequestFieldAfter             = big.NewInt(1 << 18)
-	listMembersRequestFieldLast              = big.NewInt(1 << 19)
-	listMembersRequestFieldBefore            = big.NewInt(1 << 20)
-	listMembersRequestFieldIncludeTotalCount = big.NewInt(1 << 21)
+	listMembersRequestFieldSupportStatus     = big.NewInt(1 << 12)
+	listMembersRequestFieldQuery             = big.NewInt(1 << 13)
+	listMembersRequestFieldCreatedAfter      = big.NewInt(1 << 14)
+	listMembersRequestFieldCreatedBefore     = big.NewInt(1 << 15)
+	listMembersRequestFieldOrder             = big.NewInt(1 << 16)
+	listMembersRequestFieldDirection         = big.NewInt(1 << 17)
+	listMembersRequestFieldFirst             = big.NewInt(1 << 18)
+	listMembersRequestFieldAfter             = big.NewInt(1 << 19)
+	listMembersRequestFieldLast              = big.NewInt(1 << 20)
+	listMembersRequestFieldBefore            = big.NewInt(1 << 21)
+	listMembersRequestFieldIncludeTotalCount = big.NewInt(1 << 22)
 )
 
 type ListMembersRequest struct {
@@ -129,6 +130,8 @@ type ListMembersRequest struct {
 	BuyerAccountIDs []*string `json:"-" url:"buyer_account_ids,omitempty"`
 	// JSON-encoded object of key and value pairs. Only returns members whose own metadata holds every pair with exactly that value, for example `{"utm_source":"twitter"}`. Takes up to 5 keys. Only the account's newest 50,000 members are searched, and a search that takes over 5 seconds returns a 400. Stored numbers and true or false values match their text. Nested query keys such as `metadata[utm_source]=twitter` also work.
 	Metadata *string `json:"-" url:"metadata,omitempty"`
+	// Only return customers whose support chat with the account is in this state. `needs_reply` means the customer wrote last and the chat is unresolved. `responded` means the team wrote last and the chat is unresolved. `resolved` means the chat was resolved. Combines with the other filters. Requires `support_chat:read`.
+	SupportStatus *ListMembersRequestSupportStatus `json:"-" url:"support_status,omitempty"`
 	// Search members by name or username. An exact email address also matches when the credential holds the member:email:read scope.
 	Query *string `json:"-" url:"query,omitempty"`
 	// Only members who joined after this ISO 8601 timestamp.
@@ -245,6 +248,13 @@ func (l *ListMembersRequest) SetBuyerAccountIDs(buyerAccountIDs []*string) {
 func (l *ListMembersRequest) SetMetadata(metadata *string) {
 	l.Metadata = metadata
 	l.require(listMembersRequestFieldMetadata)
+}
+
+// SetSupportStatus sets the SupportStatus field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *ListMembersRequest) SetSupportStatus(supportStatus *ListMembersRequestSupportStatus) {
+	l.SupportStatus = supportStatus
+	l.require(listMembersRequestFieldSupportStatus)
 }
 
 // SetQuery sets the Query field and marks it as non-optional;
@@ -1543,6 +1553,31 @@ func NewListMembersRequestStatusFromString(s string) (ListMembersRequestStatus, 
 }
 
 func (l ListMembersRequestStatus) Ptr() *ListMembersRequestStatus {
+	return &l
+}
+
+type ListMembersRequestSupportStatus string
+
+const (
+	ListMembersRequestSupportStatusNeedsReply ListMembersRequestSupportStatus = "needs_reply"
+	ListMembersRequestSupportStatusResponded  ListMembersRequestSupportStatus = "responded"
+	ListMembersRequestSupportStatusResolved   ListMembersRequestSupportStatus = "resolved"
+)
+
+func NewListMembersRequestSupportStatusFromString(s string) (ListMembersRequestSupportStatus, error) {
+	switch s {
+	case "needs_reply":
+		return ListMembersRequestSupportStatusNeedsReply, nil
+	case "responded":
+		return ListMembersRequestSupportStatusResponded, nil
+	case "resolved":
+		return ListMembersRequestSupportStatusResolved, nil
+	}
+	var t ListMembersRequestSupportStatus
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (l ListMembersRequestSupportStatus) Ptr() *ListMembersRequestSupportStatus {
 	return &l
 }
 

@@ -77931,6 +77931,403 @@ func (s SpecificFeeOrigins) Ptr() *SpecificFeeOrigins {
 }
 
 var (
+	statsCohortsFieldAnchor   = big.NewInt(1 << 0)
+	statsCohortsFieldCohorts  = big.NewInt(1 << 1)
+	statsCohortsFieldColumns  = big.NewInt(1 << 2)
+	statsCohortsFieldDataAsOf = big.NewInt(1 << 3)
+	statsCohortsFieldInterval = big.NewInt(1 << 4)
+)
+
+type StatsCohorts struct {
+	// Event that puts an owner in a cohort.
+	Anchor string `json:"anchor" url:"anchor"`
+	// One entry for each cohort that has data, oldest first.
+	Cohorts []*StatsCohortsCohortsItem `json:"cohorts" url:"cohorts"`
+	// Each requested metric, in the order of `metrics`.
+	Columns []*StatsColumn `json:"columns" url:"columns"`
+	// When the data was read, as an ISO 8601 timestamp.
+	DataAsOf string `json:"data_as_of" url:"data_as_of"`
+	// Length of each cohort and of each age.
+	Interval string `json:"interval" url:"interval"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (s *StatsCohorts) GetAnchor() string {
+	if s == nil {
+		return ""
+	}
+	return s.Anchor
+}
+
+func (s *StatsCohorts) GetCohorts() []*StatsCohortsCohortsItem {
+	if s == nil {
+		return nil
+	}
+	return s.Cohorts
+}
+
+func (s *StatsCohorts) GetColumns() []*StatsColumn {
+	if s == nil {
+		return nil
+	}
+	return s.Columns
+}
+
+func (s *StatsCohorts) GetDataAsOf() string {
+	if s == nil {
+		return ""
+	}
+	return s.DataAsOf
+}
+
+func (s *StatsCohorts) GetInterval() string {
+	if s == nil {
+		return ""
+	}
+	return s.Interval
+}
+
+func (s *StatsCohorts) GetExtraProperties() map[string]interface{} {
+	if s == nil {
+		return nil
+	}
+	return s.extraProperties
+}
+
+func (s *StatsCohorts) require(field *big.Int) {
+	next := new(big.Int)
+	if s.explicitFields != nil {
+		next.Set(s.explicitFields)
+	}
+	next.Or(next, field)
+	s.explicitFields = next
+}
+
+// SetAnchor sets the Anchor field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *StatsCohorts) SetAnchor(anchor string) {
+	s.Anchor = anchor
+	s.require(statsCohortsFieldAnchor)
+}
+
+// SetCohorts sets the Cohorts field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *StatsCohorts) SetCohorts(cohorts []*StatsCohortsCohortsItem) {
+	s.Cohorts = cohorts
+	s.require(statsCohortsFieldCohorts)
+}
+
+// SetColumns sets the Columns field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *StatsCohorts) SetColumns(columns []*StatsColumn) {
+	s.Columns = columns
+	s.require(statsCohortsFieldColumns)
+}
+
+// SetDataAsOf sets the DataAsOf field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *StatsCohorts) SetDataAsOf(dataAsOf string) {
+	s.DataAsOf = dataAsOf
+	s.require(statsCohortsFieldDataAsOf)
+}
+
+// SetInterval sets the Interval field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *StatsCohorts) SetInterval(interval string) {
+	s.Interval = interval
+	s.require(statsCohortsFieldInterval)
+}
+
+func (s *StatsCohorts) UnmarshalJSON(data []byte) error {
+	type unmarshaler StatsCohorts
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*s = StatsCohorts(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *s)
+	if err != nil {
+		return err
+	}
+	s.extraProperties = extraProperties
+	s.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (s *StatsCohorts) MarshalJSON() ([]byte, error) {
+	type embed StatsCohorts
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*s),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, s.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (s *StatsCohorts) String() string {
+	if s == nil {
+		return "<nil>"
+	}
+	if len(s.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(s.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(s); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", s)
+}
+
+var (
+	statsCohortsCohortsItemFieldCohort = big.NewInt(1 << 0)
+	statsCohortsCohortsItemFieldPoints = big.NewInt(1 << 1)
+)
+
+type StatsCohortsCohortsItem struct {
+	// UTC date that the cohort starts, as `YYYY-MM-DD`.
+	Cohort string `json:"cohort" url:"cohort"`
+	// One point for each age that the cohort has reached, by column key. A metric with no rows for the cohort is `null`. In a cohort it has rows for, an age with no rows is `0`.
+	Points []*StatsCohortsCohortsItemPointsItem `json:"points" url:"points"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (s *StatsCohortsCohortsItem) GetCohort() string {
+	if s == nil {
+		return ""
+	}
+	return s.Cohort
+}
+
+func (s *StatsCohortsCohortsItem) GetPoints() []*StatsCohortsCohortsItemPointsItem {
+	if s == nil {
+		return nil
+	}
+	return s.Points
+}
+
+func (s *StatsCohortsCohortsItem) GetExtraProperties() map[string]interface{} {
+	if s == nil {
+		return nil
+	}
+	return s.extraProperties
+}
+
+func (s *StatsCohortsCohortsItem) require(field *big.Int) {
+	next := new(big.Int)
+	if s.explicitFields != nil {
+		next.Set(s.explicitFields)
+	}
+	next.Or(next, field)
+	s.explicitFields = next
+}
+
+// SetCohort sets the Cohort field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *StatsCohortsCohortsItem) SetCohort(cohort string) {
+	s.Cohort = cohort
+	s.require(statsCohortsCohortsItemFieldCohort)
+}
+
+// SetPoints sets the Points field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *StatsCohortsCohortsItem) SetPoints(points []*StatsCohortsCohortsItemPointsItem) {
+	s.Points = points
+	s.require(statsCohortsCohortsItemFieldPoints)
+}
+
+func (s *StatsCohortsCohortsItem) UnmarshalJSON(data []byte) error {
+	type unmarshaler StatsCohortsCohortsItem
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*s = StatsCohortsCohortsItem(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *s)
+	if err != nil {
+		return err
+	}
+	s.extraProperties = extraProperties
+	s.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (s *StatsCohortsCohortsItem) MarshalJSON() ([]byte, error) {
+	type embed StatsCohortsCohortsItem
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*s),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, s.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (s *StatsCohortsCohortsItem) String() string {
+	if s == nil {
+		return "<nil>"
+	}
+	if len(s.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(s.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(s); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", s)
+}
+
+var (
+	statsCohortsCohortsItemPointsItemFieldAge      = big.NewInt(1 << 0)
+	statsCohortsCohortsItemPointsItemFieldComplete = big.NewInt(1 << 1)
+	statsCohortsCohortsItemPointsItemFieldFrom     = big.NewInt(1 << 2)
+	statsCohortsCohortsItemPointsItemFieldTo       = big.NewInt(1 << 3)
+)
+
+type StatsCohortsCohortsItemPointsItem struct {
+	// Whole intervals since the start of the cohort.
+	Age int `json:"age" url:"age"`
+	// Whether the age has ended. The value of an age that has not ended can still grow.
+	Complete bool `json:"complete" url:"complete"`
+	// Start of the age, as an ISO 8601 timestamp in UTC.
+	From string `json:"from" url:"from"`
+	// End of the age, as an ISO 8601 timestamp in UTC.
+	To string `json:"to" url:"to"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (s *StatsCohortsCohortsItemPointsItem) GetAge() int {
+	if s == nil {
+		return 0
+	}
+	return s.Age
+}
+
+func (s *StatsCohortsCohortsItemPointsItem) GetComplete() bool {
+	if s == nil {
+		return false
+	}
+	return s.Complete
+}
+
+func (s *StatsCohortsCohortsItemPointsItem) GetFrom() string {
+	if s == nil {
+		return ""
+	}
+	return s.From
+}
+
+func (s *StatsCohortsCohortsItemPointsItem) GetTo() string {
+	if s == nil {
+		return ""
+	}
+	return s.To
+}
+
+func (s *StatsCohortsCohortsItemPointsItem) GetExtraProperties() map[string]interface{} {
+	if s == nil {
+		return nil
+	}
+	return s.extraProperties
+}
+
+func (s *StatsCohortsCohortsItemPointsItem) require(field *big.Int) {
+	next := new(big.Int)
+	if s.explicitFields != nil {
+		next.Set(s.explicitFields)
+	}
+	next.Or(next, field)
+	s.explicitFields = next
+}
+
+// SetAge sets the Age field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *StatsCohortsCohortsItemPointsItem) SetAge(age int) {
+	s.Age = age
+	s.require(statsCohortsCohortsItemPointsItemFieldAge)
+}
+
+// SetComplete sets the Complete field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *StatsCohortsCohortsItemPointsItem) SetComplete(complete bool) {
+	s.Complete = complete
+	s.require(statsCohortsCohortsItemPointsItemFieldComplete)
+}
+
+// SetFrom sets the From field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *StatsCohortsCohortsItemPointsItem) SetFrom(from string) {
+	s.From = from
+	s.require(statsCohortsCohortsItemPointsItemFieldFrom)
+}
+
+// SetTo sets the To field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *StatsCohortsCohortsItemPointsItem) SetTo(to string) {
+	s.To = to
+	s.require(statsCohortsCohortsItemPointsItemFieldTo)
+}
+
+func (s *StatsCohortsCohortsItemPointsItem) UnmarshalJSON(data []byte) error {
+	type unmarshaler StatsCohortsCohortsItemPointsItem
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*s = StatsCohortsCohortsItemPointsItem(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *s)
+	if err != nil {
+		return err
+	}
+	s.extraProperties = extraProperties
+	s.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (s *StatsCohortsCohortsItemPointsItem) MarshalJSON() ([]byte, error) {
+	type embed StatsCohortsCohortsItemPointsItem
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*s),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, s.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (s *StatsCohortsCohortsItemPointsItem) String() string {
+	if s == nil {
+		return "<nil>"
+	}
+	if len(s.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(s.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(s); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", s)
+}
+
+var (
 	statsColumnFieldAggregation = big.NewInt(1 << 0)
 	statsColumnFieldKey         = big.NewInt(1 << 1)
 	statsColumnFieldType        = big.NewInt(1 << 2)

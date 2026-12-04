@@ -4111,6 +4111,14 @@ func TestSettersListStatsResponseDataItem(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetCohortAnchors", func(t *testing.T) {
+		obj := &ListStatsResponseDataItem{}
+		var fernTestValueCohortAnchors []*ListStatsResponseDataItemCohortAnchorsItem
+		obj.SetCohortAnchors(fernTestValueCohortAnchors)
+		assert.Equal(t, fernTestValueCohortAnchors, obj.CohortAnchors)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 	t.Run("SetCumulativeWindows", func(t *testing.T) {
 		obj := &ListStatsResponseDataItem{}
 		var fernTestValueCumulativeWindows []string
@@ -4201,6 +4209,39 @@ func TestGettersListStatsResponseDataItem(t *testing.T) {
 			}
 		}()
 		_ = obj.GetAggregations() // Should return zero value
+	})
+
+	t.Run("GetCohortAnchors", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ListStatsResponseDataItem{}
+		var expected []*ListStatsResponseDataItemCohortAnchorsItem
+		obj.CohortAnchors = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetCohortAnchors(), "getter should return the property value")
+	})
+
+	t.Run("GetCohortAnchors_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ListStatsResponseDataItem{}
+		obj.CohortAnchors = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetCohortAnchors(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetCohortAnchors_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *ListStatsResponseDataItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetCohortAnchors() // Should return zero value
 	})
 
 	t.Run("GetCumulativeWindows", func(t *testing.T) {
@@ -4448,6 +4489,37 @@ func TestSettersMarkExplicitListStatsResponseDataItem(t *testing.T) {
 		// It verifies that setting a field via setter allows successful JSON round-trip
 	})
 
+	t.Run("SetCohortAnchors_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ListStatsResponseDataItem{}
+		var fernTestValueCohortAnchors []*ListStatsResponseDataItemCohortAnchorsItem
+
+		// Act
+		obj.SetCohortAnchors(fernTestValueCohortAnchors)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
 	t.Run("SetCumulativeWindows_MarksExplicit", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
@@ -4642,6 +4714,211 @@ func TestSettersMarkExplicitListStatsResponseDataItem(t *testing.T) {
 
 		// Act
 		obj.SetUnit(fernTestValueUnit)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+}
+
+func TestSettersListStatsResponseDataItemCohortAnchorsItem(t *testing.T) {
+	t.Run("SetAnchor", func(t *testing.T) {
+		obj := &ListStatsResponseDataItemCohortAnchorsItem{}
+		var fernTestValueAnchor string
+		obj.SetAnchor(fernTestValueAnchor)
+		assert.Equal(t, fernTestValueAnchor, obj.Anchor)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetIntervals", func(t *testing.T) {
+		obj := &ListStatsResponseDataItemCohortAnchorsItem{}
+		var fernTestValueIntervals []string
+		obj.SetIntervals(fernTestValueIntervals)
+		assert.Equal(t, fernTestValueIntervals, obj.Intervals)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetMode", func(t *testing.T) {
+		obj := &ListStatsResponseDataItemCohortAnchorsItem{}
+		var fernTestValueMode ListStatsResponseDataItemCohortAnchorsItemMode
+		obj.SetMode(fernTestValueMode)
+		assert.Equal(t, fernTestValueMode, obj.Mode)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+}
+
+func TestGettersListStatsResponseDataItemCohortAnchorsItem(t *testing.T) {
+	t.Run("GetAnchor", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ListStatsResponseDataItemCohortAnchorsItem{}
+		var expected string
+		obj.Anchor = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetAnchor(), "getter should return the property value")
+	})
+
+	t.Run("GetAnchor_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *ListStatsResponseDataItemCohortAnchorsItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetAnchor() // Should return zero value
+	})
+
+	t.Run("GetIntervals", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ListStatsResponseDataItemCohortAnchorsItem{}
+		var expected []string
+		obj.Intervals = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetIntervals(), "getter should return the property value")
+	})
+
+	t.Run("GetIntervals_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ListStatsResponseDataItemCohortAnchorsItem{}
+		obj.Intervals = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetIntervals(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetIntervals_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *ListStatsResponseDataItemCohortAnchorsItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetIntervals() // Should return zero value
+	})
+
+	t.Run("GetMode", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ListStatsResponseDataItemCohortAnchorsItem{}
+		var expected ListStatsResponseDataItemCohortAnchorsItemMode
+		obj.Mode = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetMode(), "getter should return the property value")
+	})
+
+	t.Run("GetMode_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *ListStatsResponseDataItemCohortAnchorsItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetMode() // Should return zero value
+	})
+
+}
+
+func TestSettersMarkExplicitListStatsResponseDataItemCohortAnchorsItem(t *testing.T) {
+	t.Run("SetAnchor_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ListStatsResponseDataItemCohortAnchorsItem{}
+		var fernTestValueAnchor string
+
+		// Act
+		obj.SetAnchor(fernTestValueAnchor)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetIntervals_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ListStatsResponseDataItemCohortAnchorsItem{}
+		var fernTestValueIntervals []string
+
+		// Act
+		obj.SetIntervals(fernTestValueIntervals)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetMode_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ListStatsResponseDataItemCohortAnchorsItem{}
+		var fernTestValueMode ListStatsResponseDataItemCohortAnchorsItemMode
+
+		// Act
+		obj.SetMode(fernTestValueMode)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -6259,6 +6536,39 @@ func TestJSONMarshalingListStatsResponseDataItem(t *testing.T) {
 	})
 }
 
+func TestJSONMarshalingListStatsResponseDataItemCohortAnchorsItem(t *testing.T) {
+	t.Run("MarshalUnmarshal", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ListStatsResponseDataItemCohortAnchorsItem{}
+
+		// Act - Marshal to JSON
+		data, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed")
+		assert.NotNil(t, data, "marshaled data should not be nil")
+		assert.NotEmpty(t, data, "marshaled data should not be empty")
+
+		// Unmarshal back and verify round-trip
+		var unmarshaled ListStatsResponseDataItemCohortAnchorsItem
+		err = json.Unmarshal(data, &unmarshaled)
+		assert.NoError(t, err, "round-trip unmarshal should succeed")
+	})
+
+	t.Run("UnmarshalInvalidJSON", func(t *testing.T) {
+		t.Parallel()
+		var obj ListStatsResponseDataItemCohortAnchorsItem
+		err := json.Unmarshal([]byte(`{invalid json}`), &obj)
+		assert.Error(t, err, "unmarshaling invalid JSON should return an error")
+	})
+
+	t.Run("UnmarshalEmptyObject", func(t *testing.T) {
+		t.Parallel()
+		var obj ListStatsResponseDataItemCohortAnchorsItem
+		err := json.Unmarshal([]byte(`{}`), &obj)
+		assert.NoError(t, err, "unmarshaling empty object should succeed")
+	})
+}
+
 func TestJSONMarshalingListStatsResponseDataItemPropertiesItem(t *testing.T) {
 	t.Run("MarshalUnmarshal", func(t *testing.T) {
 		t.Parallel()
@@ -6827,6 +7137,22 @@ func TestStringListStatsResponseDataItem(t *testing.T) {
 	})
 }
 
+func TestStringListStatsResponseDataItemCohortAnchorsItem(t *testing.T) {
+	t.Run("StringMethod", func(t *testing.T) {
+		t.Parallel()
+		obj := &ListStatsResponseDataItemCohortAnchorsItem{}
+		result := obj.String()
+		assert.NotEmpty(t, result, "String() should return a non-empty representation")
+	})
+
+	t.Run("StringMethod_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *ListStatsResponseDataItemCohortAnchorsItem
+		result := obj.String()
+		assert.Equal(t, "<nil>", result, "String() should return <nil> for nil receiver")
+	})
+}
+
 func TestStringListStatsResponseDataItemPropertiesItem(t *testing.T) {
 	t.Run("StringMethod", func(t *testing.T) {
 		t.Parallel()
@@ -6968,6 +7294,56 @@ func TestEnumListStatsResponseDataItemAggregationsItem(t *testing.T) {
 
 	t.Run("Ptr", func(t *testing.T) {
 		val, err := NewListStatsResponseDataItemAggregationsItemFromString("sum")
+		assert.NoError(t, err)
+		ptr := val.Ptr()
+		assert.NotNil(t, ptr)
+		assert.Equal(t, val, *ptr)
+	})
+}
+
+func TestEnumListStatsResponseDataItemCohortAnchorsItemMode(t *testing.T) {
+	t.Run("NewFromString_global", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewListStatsResponseDataItemCohortAnchorsItemModeFromString("global")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ListStatsResponseDataItemCohortAnchorsItemMode("global"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_owner", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewListStatsResponseDataItemCohortAnchorsItemModeFromString("owner")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ListStatsResponseDataItemCohortAnchorsItemMode("owner"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_partners", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewListStatsResponseDataItemCohortAnchorsItemModeFromString("partners")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ListStatsResponseDataItemCohortAnchorsItemMode("partners"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_platforms", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewListStatsResponseDataItemCohortAnchorsItemModeFromString("platforms")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ListStatsResponseDataItemCohortAnchorsItemMode("platforms"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_public", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewListStatsResponseDataItemCohortAnchorsItemModeFromString("public")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ListStatsResponseDataItemCohortAnchorsItemMode("public"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_Invalid", func(t *testing.T) {
+		_, err := NewListStatsResponseDataItemCohortAnchorsItemModeFromString("invalid_value_that_does_not_exist")
+		assert.Error(t, err)
+	})
+
+	t.Run("Ptr", func(t *testing.T) {
+		val, err := NewListStatsResponseDataItemCohortAnchorsItemModeFromString("global")
 		assert.NoError(t, err)
 		ptr := val.Ptr()
 		assert.NotNil(t, ptr)
@@ -7302,6 +7678,29 @@ func TestExtraPropertiesListStatsResponseDataItem(t *testing.T) {
 	t.Run("GetExtraProperties_NilReceiver", func(t *testing.T) {
 		t.Parallel()
 		var obj *ListStatsResponseDataItem
+		extraProps := obj.GetExtraProperties()
+		assert.Nil(t, extraProps, "nil receiver should return nil without panicking")
+	})
+}
+
+func TestExtraPropertiesListStatsResponseDataItemCohortAnchorsItem(t *testing.T) {
+	t.Run("GetExtraProperties", func(t *testing.T) {
+		t.Parallel()
+		obj := &ListStatsResponseDataItemCohortAnchorsItem{}
+		// Should not panic when calling GetExtraProperties()
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("GetExtraProperties() panicked: %v", r)
+			}
+		}()
+		extraProps := obj.GetExtraProperties()
+		// Result can be nil or an empty/non-empty map
+		_ = extraProps
+	})
+
+	t.Run("GetExtraProperties_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *ListStatsResponseDataItemCohortAnchorsItem
 		extraProps := obj.GetExtraProperties()
 		assert.Nil(t, extraProps, "nil receiver should return nil without panicking")
 	})

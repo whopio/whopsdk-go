@@ -1187,13 +1187,14 @@ func (l *ListStatsResponse) String() string {
 
 var (
 	listStatsResponseDataItemFieldAggregations      = big.NewInt(1 << 0)
-	listStatsResponseDataItemFieldCumulativeWindows = big.NewInt(1 << 1)
-	listStatsResponseDataItemFieldDescription       = big.NewInt(1 << 2)
-	listStatsResponseDataItemFieldIntervals         = big.NewInt(1 << 3)
-	listStatsResponseDataItemFieldKey               = big.NewInt(1 << 4)
-	listStatsResponseDataItemFieldModes             = big.NewInt(1 << 5)
-	listStatsResponseDataItemFieldProperties        = big.NewInt(1 << 6)
-	listStatsResponseDataItemFieldUnit              = big.NewInt(1 << 7)
+	listStatsResponseDataItemFieldCohortAnchors     = big.NewInt(1 << 1)
+	listStatsResponseDataItemFieldCumulativeWindows = big.NewInt(1 << 2)
+	listStatsResponseDataItemFieldDescription       = big.NewInt(1 << 3)
+	listStatsResponseDataItemFieldIntervals         = big.NewInt(1 << 4)
+	listStatsResponseDataItemFieldKey               = big.NewInt(1 << 5)
+	listStatsResponseDataItemFieldModes             = big.NewInt(1 << 6)
+	listStatsResponseDataItemFieldProperties        = big.NewInt(1 << 7)
+	listStatsResponseDataItemFieldUnit              = big.NewInt(1 << 8)
 )
 
 // listStatsResponseDataItemNullableFields maps the wire names of ListStatsResponseDataItem's nullable fields (required or optional) to their field bits.
@@ -1204,6 +1205,8 @@ var listStatsResponseDataItemNullableFields = map[string]*big.Int{
 type ListStatsResponseDataItem struct {
 	// Aggregations of the metric over a period. The first is the default. Empty when the metric has one value for the full period.
 	Aggregations []ListStatsResponseDataItemAggregationsItem `json:"aggregations" url:"aggregations"`
+	// Cohorts that `GET /stats/cohorts` builds from the metric. Empty when it builds none.
+	CohortAnchors []*ListStatsResponseDataItemCohortAnchorsItem `json:"cohort_anchors" url:"cohort_anchors"`
 	// Values of `window` that the metric takes. Empty when it takes none.
 	CumulativeWindows []string `json:"cumulative_windows" url:"cumulative_windows"`
 	// What the metric measures.
@@ -1231,6 +1234,13 @@ func (l *ListStatsResponseDataItem) GetAggregations() []ListStatsResponseDataIte
 		return nil
 	}
 	return l.Aggregations
+}
+
+func (l *ListStatsResponseDataItem) GetCohortAnchors() []*ListStatsResponseDataItemCohortAnchorsItem {
+	if l == nil {
+		return nil
+	}
+	return l.CohortAnchors
 }
 
 func (l *ListStatsResponseDataItem) GetCumulativeWindows() []string {
@@ -1303,6 +1313,13 @@ func (l *ListStatsResponseDataItem) require(field *big.Int) {
 func (l *ListStatsResponseDataItem) SetAggregations(aggregations []ListStatsResponseDataItemAggregationsItem) {
 	l.Aggregations = aggregations
 	l.require(listStatsResponseDataItemFieldAggregations)
+}
+
+// SetCohortAnchors sets the CohortAnchors field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *ListStatsResponseDataItem) SetCohortAnchors(cohortAnchors []*ListStatsResponseDataItemCohortAnchorsItem) {
+	l.CohortAnchors = cohortAnchors
+	l.require(listStatsResponseDataItemFieldCohortAnchors)
 }
 
 // SetCumulativeWindows sets the CumulativeWindows field and marks it as non-optional;
@@ -1425,6 +1442,159 @@ func NewListStatsResponseDataItemAggregationsItemFromString(s string) (ListStats
 }
 
 func (l ListStatsResponseDataItemAggregationsItem) Ptr() *ListStatsResponseDataItemAggregationsItem {
+	return &l
+}
+
+var (
+	listStatsResponseDataItemCohortAnchorsItemFieldAnchor    = big.NewInt(1 << 0)
+	listStatsResponseDataItemCohortAnchorsItemFieldIntervals = big.NewInt(1 << 1)
+	listStatsResponseDataItemCohortAnchorsItemFieldMode      = big.NewInt(1 << 2)
+)
+
+type ListStatsResponseDataItemCohortAnchorsItem struct {
+	// Value of `anchor`: the event that puts an owner in a cohort.
+	Anchor string `json:"anchor" url:"anchor"`
+	// Values of `interval` that the cohorts take.
+	Intervals []string `json:"intervals" url:"intervals"`
+	// Value of `mode` that the cohorts take.
+	Mode ListStatsResponseDataItemCohortAnchorsItemMode `json:"mode" url:"mode"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (l *ListStatsResponseDataItemCohortAnchorsItem) GetAnchor() string {
+	if l == nil {
+		return ""
+	}
+	return l.Anchor
+}
+
+func (l *ListStatsResponseDataItemCohortAnchorsItem) GetIntervals() []string {
+	if l == nil {
+		return nil
+	}
+	return l.Intervals
+}
+
+func (l *ListStatsResponseDataItemCohortAnchorsItem) GetMode() ListStatsResponseDataItemCohortAnchorsItemMode {
+	if l == nil {
+		return ""
+	}
+	return l.Mode
+}
+
+func (l *ListStatsResponseDataItemCohortAnchorsItem) GetExtraProperties() map[string]interface{} {
+	if l == nil {
+		return nil
+	}
+	return l.extraProperties
+}
+
+func (l *ListStatsResponseDataItemCohortAnchorsItem) require(field *big.Int) {
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
+	}
+	next.Or(next, field)
+	l.explicitFields = next
+}
+
+// SetAnchor sets the Anchor field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *ListStatsResponseDataItemCohortAnchorsItem) SetAnchor(anchor string) {
+	l.Anchor = anchor
+	l.require(listStatsResponseDataItemCohortAnchorsItemFieldAnchor)
+}
+
+// SetIntervals sets the Intervals field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *ListStatsResponseDataItemCohortAnchorsItem) SetIntervals(intervals []string) {
+	l.Intervals = intervals
+	l.require(listStatsResponseDataItemCohortAnchorsItemFieldIntervals)
+}
+
+// SetMode sets the Mode field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *ListStatsResponseDataItemCohortAnchorsItem) SetMode(mode ListStatsResponseDataItemCohortAnchorsItemMode) {
+	l.Mode = mode
+	l.require(listStatsResponseDataItemCohortAnchorsItemFieldMode)
+}
+
+func (l *ListStatsResponseDataItemCohortAnchorsItem) UnmarshalJSON(data []byte) error {
+	type unmarshaler ListStatsResponseDataItemCohortAnchorsItem
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*l = ListStatsResponseDataItemCohortAnchorsItem(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *l)
+	if err != nil {
+		return err
+	}
+	l.extraProperties = extraProperties
+	l.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (l *ListStatsResponseDataItemCohortAnchorsItem) MarshalJSON() ([]byte, error) {
+	type embed ListStatsResponseDataItemCohortAnchorsItem
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*l),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, l.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (l *ListStatsResponseDataItemCohortAnchorsItem) String() string {
+	if l == nil {
+		return "<nil>"
+	}
+	if len(l.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(l.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(l); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", l)
+}
+
+// Value of `mode` that the cohorts take.
+type ListStatsResponseDataItemCohortAnchorsItemMode string
+
+const (
+	ListStatsResponseDataItemCohortAnchorsItemModeGlobal    ListStatsResponseDataItemCohortAnchorsItemMode = "global"
+	ListStatsResponseDataItemCohortAnchorsItemModeOwner     ListStatsResponseDataItemCohortAnchorsItemMode = "owner"
+	ListStatsResponseDataItemCohortAnchorsItemModePartners  ListStatsResponseDataItemCohortAnchorsItemMode = "partners"
+	ListStatsResponseDataItemCohortAnchorsItemModePlatforms ListStatsResponseDataItemCohortAnchorsItemMode = "platforms"
+	ListStatsResponseDataItemCohortAnchorsItemModePublic    ListStatsResponseDataItemCohortAnchorsItemMode = "public"
+)
+
+func NewListStatsResponseDataItemCohortAnchorsItemModeFromString(s string) (ListStatsResponseDataItemCohortAnchorsItemMode, error) {
+	switch s {
+	case "global":
+		return ListStatsResponseDataItemCohortAnchorsItemModeGlobal, nil
+	case "owner":
+		return ListStatsResponseDataItemCohortAnchorsItemModeOwner, nil
+	case "partners":
+		return ListStatsResponseDataItemCohortAnchorsItemModePartners, nil
+	case "platforms":
+		return ListStatsResponseDataItemCohortAnchorsItemModePlatforms, nil
+	case "public":
+		return ListStatsResponseDataItemCohortAnchorsItemModePublic, nil
+	}
+	var t ListStatsResponseDataItemCohortAnchorsItemMode
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (l ListStatsResponseDataItemCohortAnchorsItemMode) Ptr() *ListStatsResponseDataItemCohortAnchorsItemMode {
 	return &l
 }
 

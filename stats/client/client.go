@@ -9,12 +9,14 @@ import (
 	core "github.com/whopio/whopsdk-go/v2/core"
 	internal "github.com/whopio/whopsdk-go/v2/internal"
 	option "github.com/whopio/whopsdk-go/v2/option"
+	cohorts "github.com/whopio/whopsdk-go/v2/stats/cohorts"
 	reports "github.com/whopio/whopsdk-go/v2/stats/reports"
 	timeseries "github.com/whopio/whopsdk-go/v2/stats/timeseries"
 )
 
 type Client struct {
 	WithRawResponse *RawClient
+	Cohorts         *cohorts.Client
 	Reports         *reports.Client
 	TimeSeries      *timeseries.Client
 
@@ -25,10 +27,11 @@ type Client struct {
 
 func NewClient(options *core.RequestOptions) *Client {
 	if options.APIVersionDate == nil {
-		apiVersionDateDefault := "2026-12-03-2"
+		apiVersionDateDefault := "2026-12-03-3"
 		options.APIVersionDate = &apiVersionDateDefault
 	}
 	return &Client{
+		Cohorts:         cohorts.NewClient(options),
 		Reports:         reports.NewClient(options),
 		TimeSeries:      timeseries.NewClient(options),
 		WithRawResponse: NewRawClient(options),
@@ -44,7 +47,7 @@ func NewClient(options *core.RequestOptions) *Client {
 	}
 }
 
-// Lists the metrics that `GET /stats/time_series` and `GET /stats/reports` read, with the unit, intervals, aggregations, properties and modes of each.
+// Lists the metrics that `GET /stats/time_series`, `GET /stats/reports` and `GET /stats/cohorts` read, with the unit, intervals, aggregations, properties, modes and cohort anchors of each.
 //
 // Example:
 //

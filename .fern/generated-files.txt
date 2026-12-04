@@ -678,6 +678,11 @@ socialaccounts/social_accounts_test/social_accounts_test.go
 stats.go
 stats/client/client.go
 stats/client/raw_client.go
+stats/cohorts.go
+stats/cohorts/client.go
+stats/cohorts/raw_client.go
+stats/cohorts/stats_cohorts_test/stats_cohorts_test.go
+stats/cohorts_test.go
 stats/doc.go
 stats/error_codes.go
 stats/reports.go

@@ -4,6 +4,7 @@ import (
 	"testing"
 
 	client "github.com/whopio/whopsdk-go/v2/client"
+	cohorts "github.com/whopio/whopsdk-go/v2/stats/cohorts"
 	reports "github.com/whopio/whopsdk-go/v2/stats/reports"
 	timeseries "github.com/whopio/whopsdk-go/v2/stats/timeseries"
 )
@@ -12,6 +13,16 @@ import (
 // checkLiveRead binds its type parameters to the read's, so a method that differs does not compile.
 func TestEveryLiveReadStreamsItsRead(t *testing.T) {
 	t.Parallel()
+	t.Run("stats.cohorts.build", func(t *testing.T) {
+		t.Parallel()
+		checkLiveRead(
+			t,
+			func(whop *client.Whop) *cohorts.Client { return whop.Stats.Cohorts },
+			(*cohorts.Client).Build,
+			(*cohorts.Client).WatchBuild,
+			(*cohorts.Client).WaitForBuild,
+		)
+	})
 	t.Run("stats.reports.build", func(t *testing.T) {
 		t.Parallel()
 		checkLiveRead(
