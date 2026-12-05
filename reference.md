@@ -24350,6 +24350,352 @@ client.IdentityProfiles.ListVerificationsIdentityProfile(
 </dl>
 </details>
 
+## Imports
+<details><summary><code>client.Imports.List() -> *whopsdk.ListImportsResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Returns the account's imports, newest first.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```go
+request := &whopsdk.ListImportsRequest{
+    AccountID: "account_id",
+}
+client.Imports.List(
+    context.TODO(),
+    request,
+)
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**accountID:** `string` — Account ID, prefixed `biz_`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**first:** `*int` — Number of results to return from the start of the range.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**after:** `*string` — Return results after this cursor. Use `page_info.end_cursor` from the previous response to fetch the next page.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**last:** `*int` — Number of results to return from the end of the range.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**before:** `*string` — Return results before this cursor. Use `page_info.start_cursor` from the previous response to fetch the previous page.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**order:** `*whopsdk.ListImportsRequestOrder` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**direction:** `*whopsdk.ListImportsRequestDirection` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.Imports.Create(request) -> *whopsdk.Import</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Creates an import and reads the source for a preview. Poll the import until `status` is `ready`, then confirm it. Imports never email or charge customers: quotes and invoices arrive as unsent drafts.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```go
+request := &whopsdk.CreateImportsRequest{
+    AccountID: "biz_xxxxxxxxxxxxxx",
+    Source: whopsdk.CreateImportsRequestSourceJobber,
+}
+client.Imports.Create(
+    context.TODO(),
+    request,
+)
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**accountID:** `string` — The account to import into, prefixed `biz_`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**fileIDs:** `[]string` — The uploaded export files: the IDs of files uploaded through the files API. Required for file sources (`jobber`, `housecall_pro`, `servicetitan`, `csv_customers`).
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**productsVisible:** `*bool` — Whether imported products are visible on the storefront.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**source:** `whopsdk.CreateImportsRequestSource` — Where to import from. File sources (`jobber`, `housecall_pro`, `servicetitan`, `csv_customers`) take `file_ids`, store sources like `shopify` take `url`, and `stripe` takes neither.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**types:** `[]whopsdk.CreateImportsRequestTypesItem` — Which data types to preview. Defaults to all the source has.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**url:** `*string` — The store or creator page address. Required for store sources (every source except the file sources and `stripe`).
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.Imports.Retrieve(ID) -> *whopsdk.Import</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Returns an import: its preview counts, its progress per data type and the first 100 records that failed. Poll it while `status` is `previewing` or `running`.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```go
+request := &whopsdk.RetrieveImportsRequest{
+    ID: "id",
+}
+client.Imports.Retrieve(
+    context.TODO(),
+    request,
+)
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**id:** `string` — Import ID, prefixed `imp_`.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.Imports.Confirm(ID, request) -> *whopsdk.Import</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Starts writing a `ready` import. Only one import per source runs at a time for an account.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```go
+request := &whopsdk.ConfirmImportsRequest{
+    ID: "id",
+}
+client.Imports.Confirm(
+    context.TODO(),
+    request,
+)
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**id:** `string` — Import ID, prefixed `imp_`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**productsVisible:** `*bool` — Whether imported products are visible on the storefront. Defaults to the value set when the import was created.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**types:** `[]whopsdk.ConfirmImportsRequestTypesItem` — Which of the import's data types to write. Defaults to all of them.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 ## Invoices
 <details><summary><code>client.Invoices.List() -> *whopsdk.ListInvoicesResponse</code></summary>
 <dl>

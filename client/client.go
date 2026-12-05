@@ -59,6 +59,7 @@ import (
 	forumposts "github.com/whopio/whopsdk-go/v2/forumposts"
 	forums "github.com/whopio/whopsdk-go/v2/forums"
 	identityprofiles "github.com/whopio/whopsdk-go/v2/identityprofiles"
+	imports "github.com/whopio/whopsdk-go/v2/imports"
 	internal "github.com/whopio/whopsdk-go/v2/internal"
 	invoicesclient "github.com/whopio/whopsdk-go/v2/invoices/client"
 	ledgeraccounts "github.com/whopio/whopsdk-go/v2/ledgeraccounts"
@@ -165,6 +166,7 @@ type Whop struct {
 	ForumPosts               *forumposts.Client
 	Forums                   *forums.Client
 	IdentityProfiles         *identityprofiles.Client
+	Imports                  *imports.Client
 	Invoices                 *invoicesclient.Client
 	LedgerAccounts           *ledgeraccounts.Client
 	Livestreams              *livestreams.Client
@@ -279,6 +281,7 @@ func NewWhop(opts ...option.RequestOption) *Whop {
 		ForumPosts:               forumposts.NewClient(options),
 		Forums:                   forums.NewClient(options),
 		IdentityProfiles:         identityprofiles.NewClient(options),
+		Imports:                  imports.NewClient(options),
 		Invoices:                 invoicesclient.NewClient(options),
 		LedgerAccounts:           ledgeraccounts.NewClient(options),
 		Livestreams:              livestreams.NewClient(options),

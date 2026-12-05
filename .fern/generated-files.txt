@@ -378,6 +378,12 @@ identity_profiles_test.go
 identityprofiles/client.go
 identityprofiles/identity_profiles_test/identity_profiles_test.go
 identityprofiles/raw_client.go
+imports.go
+imports/client.go
+imports/doc.go
+imports/imports_test/imports_test.go
+imports/raw_client.go
+imports_test.go
 internal/caller.go
 internal/caller_test.go
 internal/environment.go
