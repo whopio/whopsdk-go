@@ -2858,18 +2858,28 @@ func TestSettersMarkExplicitRecommendedActionCheckoutPreviewSide(t *testing.T) {
 }
 
 func TestGettersRecommendedActionPreview(t *testing.T) {
-	t.Run("GetType", func(t *testing.T) {
+	t.Run("GetRecommendedActionWebsitePreview", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
 		obj := &RecommendedActionPreview{}
-		var expected string
-		obj.Type = expected
+		var expected *RecommendedActionWebsitePreview
+		obj.RecommendedActionWebsitePreview = expected
 
 		// Act & Assert
-		assert.Equal(t, expected, obj.GetType(), "getter should return the property value")
+		assert.Equal(t, expected, obj.GetRecommendedActionWebsitePreview(), "getter should return the property value")
 	})
 
-	t.Run("GetType_NilReceiver", func(t *testing.T) {
+	t.Run("GetRecommendedActionWebsitePreview_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &RecommendedActionPreview{}
+		obj.RecommendedActionWebsitePreview = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetRecommendedActionWebsitePreview(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetRecommendedActionWebsitePreview_NilReceiver", func(t *testing.T) {
 		t.Parallel()
 		var obj *RecommendedActionPreview
 		// Should not panic - getters should handle nil receiver gracefully
@@ -2878,31 +2888,31 @@ func TestGettersRecommendedActionPreview(t *testing.T) {
 				t.Errorf("Getter panicked on nil receiver: %v", r)
 			}
 		}()
-		_ = obj.GetType() // Should return zero value
+		_ = obj.GetRecommendedActionWebsitePreview() // Should return zero value
 	})
 
-	t.Run("GetCheckoutChange", func(t *testing.T) {
+	t.Run("GetRecommendedActionCheckoutChangePreview", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
 		obj := &RecommendedActionPreview{}
 		var expected *RecommendedActionCheckoutChangePreview
-		obj.CheckoutChange = expected
+		obj.RecommendedActionCheckoutChangePreview = expected
 
 		// Act & Assert
-		assert.Equal(t, expected, obj.GetCheckoutChange(), "getter should return the property value")
+		assert.Equal(t, expected, obj.GetRecommendedActionCheckoutChangePreview(), "getter should return the property value")
 	})
 
-	t.Run("GetCheckoutChange_NilValue", func(t *testing.T) {
+	t.Run("GetRecommendedActionCheckoutChangePreview_NilValue", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
 		obj := &RecommendedActionPreview{}
-		obj.CheckoutChange = nil
+		obj.RecommendedActionCheckoutChangePreview = nil
 
 		// Act & Assert
-		assert.Nil(t, obj.GetCheckoutChange(), "getter should return nil when property is nil")
+		assert.Nil(t, obj.GetRecommendedActionCheckoutChangePreview(), "getter should return nil when property is nil")
 	})
 
-	t.Run("GetCheckoutChange_NilReceiver", func(t *testing.T) {
+	t.Run("GetRecommendedActionCheckoutChangePreview_NilReceiver", func(t *testing.T) {
 		t.Parallel()
 		var obj *RecommendedActionPreview
 		// Should not panic - getters should handle nil receiver gracefully
@@ -2911,73 +2921,7 @@ func TestGettersRecommendedActionPreview(t *testing.T) {
 				t.Errorf("Getter panicked on nil receiver: %v", r)
 			}
 		}()
-		_ = obj.GetCheckoutChange() // Should return zero value
-	})
-
-	t.Run("GetWebsiteAbTest", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &RecommendedActionPreview{}
-		var expected *RecommendedActionWebsiteAbTestPreview
-		obj.WebsiteAbTest = expected
-
-		// Act & Assert
-		assert.Equal(t, expected, obj.GetWebsiteAbTest(), "getter should return the property value")
-	})
-
-	t.Run("GetWebsiteAbTest_NilValue", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &RecommendedActionPreview{}
-		obj.WebsiteAbTest = nil
-
-		// Act & Assert
-		assert.Nil(t, obj.GetWebsiteAbTest(), "getter should return nil when property is nil")
-	})
-
-	t.Run("GetWebsiteAbTest_NilReceiver", func(t *testing.T) {
-		t.Parallel()
-		var obj *RecommendedActionPreview
-		// Should not panic - getters should handle nil receiver gracefully
-		defer func() {
-			if r := recover(); r != nil {
-				t.Errorf("Getter panicked on nil receiver: %v", r)
-			}
-		}()
-		_ = obj.GetWebsiteAbTest() // Should return zero value
-	})
-
-	t.Run("GetWebsiteChange", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &RecommendedActionPreview{}
-		var expected *RecommendedActionWebsiteChangePreview
-		obj.WebsiteChange = expected
-
-		// Act & Assert
-		assert.Equal(t, expected, obj.GetWebsiteChange(), "getter should return the property value")
-	})
-
-	t.Run("GetWebsiteChange_NilValue", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &RecommendedActionPreview{}
-		obj.WebsiteChange = nil
-
-		// Act & Assert
-		assert.Nil(t, obj.GetWebsiteChange(), "getter should return nil when property is nil")
-	})
-
-	t.Run("GetWebsiteChange_NilReceiver", func(t *testing.T) {
-		t.Parallel()
-		var obj *RecommendedActionPreview
-		// Should not panic - getters should handle nil receiver gracefully
-		defer func() {
-			if r := recover(); r != nil {
-				t.Errorf("Getter panicked on nil receiver: %v", r)
-			}
-		}()
-		_ = obj.GetWebsiteChange() // Should return zero value
+		_ = obj.GetRecommendedActionCheckoutChangePreview() // Should return zero value
 	})
 
 }
@@ -3259,9 +3203,9 @@ func TestSettersMarkExplicitRecommendedActionStat(t *testing.T) {
 
 }
 
-func TestSettersRecommendedActionWebsiteAbTestPreview(t *testing.T) {
+func TestSettersRecommendedActionWebsitePreview(t *testing.T) {
 	t.Run("SetAppID", func(t *testing.T) {
-		obj := &RecommendedActionWebsiteAbTestPreview{}
+		obj := &RecommendedActionWebsitePreview{}
 		var fernTestValueAppID string
 		obj.SetAppID(fernTestValueAppID)
 		assert.Equal(t, fernTestValueAppID, obj.AppID)
@@ -3269,15 +3213,15 @@ func TestSettersRecommendedActionWebsiteAbTestPreview(t *testing.T) {
 	})
 
 	t.Run("SetBaseBuildID", func(t *testing.T) {
-		obj := &RecommendedActionWebsiteAbTestPreview{}
-		var fernTestValueBaseBuildID string
+		obj := &RecommendedActionWebsitePreview{}
+		var fernTestValueBaseBuildID *string
 		obj.SetBaseBuildID(fernTestValueBaseBuildID)
 		assert.Equal(t, fernTestValueBaseBuildID, obj.BaseBuildID)
 		assert.NotNil(t, obj.explicitFields)
 	})
 
 	t.Run("SetChangedResources", func(t *testing.T) {
-		obj := &RecommendedActionWebsiteAbTestPreview{}
+		obj := &RecommendedActionWebsitePreview{}
 		var fernTestValueChangedResources []*RecommendedActionChangedResource
 		obj.SetChangedResources(fernTestValueChangedResources)
 		assert.Equal(t, fernTestValueChangedResources, obj.ChangedResources)
@@ -3285,7 +3229,7 @@ func TestSettersRecommendedActionWebsiteAbTestPreview(t *testing.T) {
 	})
 
 	t.Run("SetDraftBuildID", func(t *testing.T) {
-		obj := &RecommendedActionWebsiteAbTestPreview{}
+		obj := &RecommendedActionWebsitePreview{}
 		var fernTestValueDraftBuildID string
 		obj.SetDraftBuildID(fernTestValueDraftBuildID)
 		assert.Equal(t, fernTestValueDraftBuildID, obj.DraftBuildID)
@@ -3293,7 +3237,7 @@ func TestSettersRecommendedActionWebsiteAbTestPreview(t *testing.T) {
 	})
 
 	t.Run("SetPagePaths", func(t *testing.T) {
-		obj := &RecommendedActionWebsiteAbTestPreview{}
+		obj := &RecommendedActionWebsitePreview{}
 		var fernTestValuePagePaths []string
 		obj.SetPagePaths(fernTestValuePagePaths)
 		assert.Equal(t, fernTestValuePagePaths, obj.PagePaths)
@@ -3301,8 +3245,8 @@ func TestSettersRecommendedActionWebsiteAbTestPreview(t *testing.T) {
 	})
 
 	t.Run("SetTrafficPercent", func(t *testing.T) {
-		obj := &RecommendedActionWebsiteAbTestPreview{}
-		var fernTestValueTrafficPercent int
+		obj := &RecommendedActionWebsitePreview{}
+		var fernTestValueTrafficPercent *int
 		obj.SetTrafficPercent(fernTestValueTrafficPercent)
 		assert.Equal(t, fernTestValueTrafficPercent, obj.TrafficPercent)
 		assert.NotNil(t, obj.explicitFields)
@@ -3310,11 +3254,11 @@ func TestSettersRecommendedActionWebsiteAbTestPreview(t *testing.T) {
 
 }
 
-func TestGettersRecommendedActionWebsiteAbTestPreview(t *testing.T) {
+func TestGettersRecommendedActionWebsitePreview(t *testing.T) {
 	t.Run("GetAppID", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &RecommendedActionWebsiteAbTestPreview{}
+		obj := &RecommendedActionWebsitePreview{}
 		var expected string
 		obj.AppID = expected
 
@@ -3324,7 +3268,7 @@ func TestGettersRecommendedActionWebsiteAbTestPreview(t *testing.T) {
 
 	t.Run("GetAppID_NilReceiver", func(t *testing.T) {
 		t.Parallel()
-		var obj *RecommendedActionWebsiteAbTestPreview
+		var obj *RecommendedActionWebsitePreview
 		// Should not panic - getters should handle nil receiver gracefully
 		defer func() {
 			if r := recover(); r != nil {
@@ -3337,17 +3281,27 @@ func TestGettersRecommendedActionWebsiteAbTestPreview(t *testing.T) {
 	t.Run("GetBaseBuildID", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &RecommendedActionWebsiteAbTestPreview{}
-		var expected string
+		obj := &RecommendedActionWebsitePreview{}
+		var expected *string
 		obj.BaseBuildID = expected
 
 		// Act & Assert
 		assert.Equal(t, expected, obj.GetBaseBuildID(), "getter should return the property value")
 	})
 
+	t.Run("GetBaseBuildID_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &RecommendedActionWebsitePreview{}
+		obj.BaseBuildID = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetBaseBuildID(), "getter should return nil when property is nil")
+	})
+
 	t.Run("GetBaseBuildID_NilReceiver", func(t *testing.T) {
 		t.Parallel()
-		var obj *RecommendedActionWebsiteAbTestPreview
+		var obj *RecommendedActionWebsitePreview
 		// Should not panic - getters should handle nil receiver gracefully
 		defer func() {
 			if r := recover(); r != nil {
@@ -3360,7 +3314,7 @@ func TestGettersRecommendedActionWebsiteAbTestPreview(t *testing.T) {
 	t.Run("GetChangedResources", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &RecommendedActionWebsiteAbTestPreview{}
+		obj := &RecommendedActionWebsitePreview{}
 		var expected []*RecommendedActionChangedResource
 		obj.ChangedResources = expected
 
@@ -3371,7 +3325,7 @@ func TestGettersRecommendedActionWebsiteAbTestPreview(t *testing.T) {
 	t.Run("GetChangedResources_NilValue", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &RecommendedActionWebsiteAbTestPreview{}
+		obj := &RecommendedActionWebsitePreview{}
 		obj.ChangedResources = nil
 
 		// Act & Assert
@@ -3380,7 +3334,7 @@ func TestGettersRecommendedActionWebsiteAbTestPreview(t *testing.T) {
 
 	t.Run("GetChangedResources_NilReceiver", func(t *testing.T) {
 		t.Parallel()
-		var obj *RecommendedActionWebsiteAbTestPreview
+		var obj *RecommendedActionWebsitePreview
 		// Should not panic - getters should handle nil receiver gracefully
 		defer func() {
 			if r := recover(); r != nil {
@@ -3393,7 +3347,7 @@ func TestGettersRecommendedActionWebsiteAbTestPreview(t *testing.T) {
 	t.Run("GetDraftBuildID", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &RecommendedActionWebsiteAbTestPreview{}
+		obj := &RecommendedActionWebsitePreview{}
 		var expected string
 		obj.DraftBuildID = expected
 
@@ -3403,7 +3357,7 @@ func TestGettersRecommendedActionWebsiteAbTestPreview(t *testing.T) {
 
 	t.Run("GetDraftBuildID_NilReceiver", func(t *testing.T) {
 		t.Parallel()
-		var obj *RecommendedActionWebsiteAbTestPreview
+		var obj *RecommendedActionWebsitePreview
 		// Should not panic - getters should handle nil receiver gracefully
 		defer func() {
 			if r := recover(); r != nil {
@@ -3416,7 +3370,7 @@ func TestGettersRecommendedActionWebsiteAbTestPreview(t *testing.T) {
 	t.Run("GetPagePaths", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &RecommendedActionWebsiteAbTestPreview{}
+		obj := &RecommendedActionWebsitePreview{}
 		var expected []string
 		obj.PagePaths = expected
 
@@ -3427,7 +3381,7 @@ func TestGettersRecommendedActionWebsiteAbTestPreview(t *testing.T) {
 	t.Run("GetPagePaths_NilValue", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &RecommendedActionWebsiteAbTestPreview{}
+		obj := &RecommendedActionWebsitePreview{}
 		obj.PagePaths = nil
 
 		// Act & Assert
@@ -3436,7 +3390,7 @@ func TestGettersRecommendedActionWebsiteAbTestPreview(t *testing.T) {
 
 	t.Run("GetPagePaths_NilReceiver", func(t *testing.T) {
 		t.Parallel()
-		var obj *RecommendedActionWebsiteAbTestPreview
+		var obj *RecommendedActionWebsitePreview
 		// Should not panic - getters should handle nil receiver gracefully
 		defer func() {
 			if r := recover(); r != nil {
@@ -3449,17 +3403,27 @@ func TestGettersRecommendedActionWebsiteAbTestPreview(t *testing.T) {
 	t.Run("GetTrafficPercent", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &RecommendedActionWebsiteAbTestPreview{}
-		var expected int
+		obj := &RecommendedActionWebsitePreview{}
+		var expected *int
 		obj.TrafficPercent = expected
 
 		// Act & Assert
 		assert.Equal(t, expected, obj.GetTrafficPercent(), "getter should return the property value")
 	})
 
+	t.Run("GetTrafficPercent_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &RecommendedActionWebsitePreview{}
+		obj.TrafficPercent = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetTrafficPercent(), "getter should return nil when property is nil")
+	})
+
 	t.Run("GetTrafficPercent_NilReceiver", func(t *testing.T) {
 		t.Parallel()
-		var obj *RecommendedActionWebsiteAbTestPreview
+		var obj *RecommendedActionWebsitePreview
 		// Should not panic - getters should handle nil receiver gracefully
 		defer func() {
 			if r := recover(); r != nil {
@@ -3471,11 +3435,11 @@ func TestGettersRecommendedActionWebsiteAbTestPreview(t *testing.T) {
 
 }
 
-func TestSettersMarkExplicitRecommendedActionWebsiteAbTestPreview(t *testing.T) {
+func TestSettersMarkExplicitRecommendedActionWebsitePreview(t *testing.T) {
 	t.Run("SetAppID_MarksExplicit", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &RecommendedActionWebsiteAbTestPreview{}
+		obj := &RecommendedActionWebsitePreview{}
 		var fernTestValueAppID string
 
 		// Act
@@ -3506,8 +3470,8 @@ func TestSettersMarkExplicitRecommendedActionWebsiteAbTestPreview(t *testing.T) 
 	t.Run("SetBaseBuildID_MarksExplicit", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &RecommendedActionWebsiteAbTestPreview{}
-		var fernTestValueBaseBuildID string
+		obj := &RecommendedActionWebsitePreview{}
+		var fernTestValueBaseBuildID *string
 
 		// Act
 		obj.SetBaseBuildID(fernTestValueBaseBuildID)
@@ -3537,7 +3501,7 @@ func TestSettersMarkExplicitRecommendedActionWebsiteAbTestPreview(t *testing.T) 
 	t.Run("SetChangedResources_MarksExplicit", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &RecommendedActionWebsiteAbTestPreview{}
+		obj := &RecommendedActionWebsitePreview{}
 		var fernTestValueChangedResources []*RecommendedActionChangedResource
 
 		// Act
@@ -3568,7 +3532,7 @@ func TestSettersMarkExplicitRecommendedActionWebsiteAbTestPreview(t *testing.T) 
 	t.Run("SetDraftBuildID_MarksExplicit", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &RecommendedActionWebsiteAbTestPreview{}
+		obj := &RecommendedActionWebsitePreview{}
 		var fernTestValueDraftBuildID string
 
 		// Act
@@ -3599,7 +3563,7 @@ func TestSettersMarkExplicitRecommendedActionWebsiteAbTestPreview(t *testing.T) 
 	t.Run("SetPagePaths_MarksExplicit", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &RecommendedActionWebsiteAbTestPreview{}
+		obj := &RecommendedActionWebsitePreview{}
 		var fernTestValuePagePaths []string
 
 		// Act
@@ -3630,360 +3594,11 @@ func TestSettersMarkExplicitRecommendedActionWebsiteAbTestPreview(t *testing.T) 
 	t.Run("SetTrafficPercent_MarksExplicit", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &RecommendedActionWebsiteAbTestPreview{}
-		var fernTestValueTrafficPercent int
+		obj := &RecommendedActionWebsitePreview{}
+		var fernTestValueTrafficPercent *int
 
 		// Act
 		obj.SetTrafficPercent(fernTestValueTrafficPercent)
-
-		// Assert - object with explicitly set field can be marshaled/unmarshaled
-		bytes, err := json.Marshal(obj)
-		require.NoError(t, err, "marshaling should succeed for test setup")
-
-		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
-		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
-		if len(bytes) > 0 && bytes[0] == '{' {
-			// JSON object - unmarshal into map
-			var unmarshaled map[string]interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		} else {
-			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
-			var unmarshaled interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		}
-
-		// Note: This does not explicitly assert the presence of a specific JSON field
-		// It verifies that setting a field via setter allows successful JSON round-trip
-	})
-
-}
-
-func TestSettersRecommendedActionWebsiteChangePreview(t *testing.T) {
-	t.Run("SetAppID", func(t *testing.T) {
-		obj := &RecommendedActionWebsiteChangePreview{}
-		var fernTestValueAppID string
-		obj.SetAppID(fernTestValueAppID)
-		assert.Equal(t, fernTestValueAppID, obj.AppID)
-		assert.NotNil(t, obj.explicitFields)
-	})
-
-	t.Run("SetBaseBuildID", func(t *testing.T) {
-		obj := &RecommendedActionWebsiteChangePreview{}
-		var fernTestValueBaseBuildID *string
-		obj.SetBaseBuildID(fernTestValueBaseBuildID)
-		assert.Equal(t, fernTestValueBaseBuildID, obj.BaseBuildID)
-		assert.NotNil(t, obj.explicitFields)
-	})
-
-	t.Run("SetChangedResources", func(t *testing.T) {
-		obj := &RecommendedActionWebsiteChangePreview{}
-		var fernTestValueChangedResources []*RecommendedActionChangedResource
-		obj.SetChangedResources(fernTestValueChangedResources)
-		assert.Equal(t, fernTestValueChangedResources, obj.ChangedResources)
-		assert.NotNil(t, obj.explicitFields)
-	})
-
-	t.Run("SetDraftBuildID", func(t *testing.T) {
-		obj := &RecommendedActionWebsiteChangePreview{}
-		var fernTestValueDraftBuildID string
-		obj.SetDraftBuildID(fernTestValueDraftBuildID)
-		assert.Equal(t, fernTestValueDraftBuildID, obj.DraftBuildID)
-		assert.NotNil(t, obj.explicitFields)
-	})
-
-	t.Run("SetPagePaths", func(t *testing.T) {
-		obj := &RecommendedActionWebsiteChangePreview{}
-		var fernTestValuePagePaths []string
-		obj.SetPagePaths(fernTestValuePagePaths)
-		assert.Equal(t, fernTestValuePagePaths, obj.PagePaths)
-		assert.NotNil(t, obj.explicitFields)
-	})
-
-}
-
-func TestGettersRecommendedActionWebsiteChangePreview(t *testing.T) {
-	t.Run("GetAppID", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &RecommendedActionWebsiteChangePreview{}
-		var expected string
-		obj.AppID = expected
-
-		// Act & Assert
-		assert.Equal(t, expected, obj.GetAppID(), "getter should return the property value")
-	})
-
-	t.Run("GetAppID_NilReceiver", func(t *testing.T) {
-		t.Parallel()
-		var obj *RecommendedActionWebsiteChangePreview
-		// Should not panic - getters should handle nil receiver gracefully
-		defer func() {
-			if r := recover(); r != nil {
-				t.Errorf("Getter panicked on nil receiver: %v", r)
-			}
-		}()
-		_ = obj.GetAppID() // Should return zero value
-	})
-
-	t.Run("GetBaseBuildID", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &RecommendedActionWebsiteChangePreview{}
-		var expected *string
-		obj.BaseBuildID = expected
-
-		// Act & Assert
-		assert.Equal(t, expected, obj.GetBaseBuildID(), "getter should return the property value")
-	})
-
-	t.Run("GetBaseBuildID_NilValue", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &RecommendedActionWebsiteChangePreview{}
-		obj.BaseBuildID = nil
-
-		// Act & Assert
-		assert.Nil(t, obj.GetBaseBuildID(), "getter should return nil when property is nil")
-	})
-
-	t.Run("GetBaseBuildID_NilReceiver", func(t *testing.T) {
-		t.Parallel()
-		var obj *RecommendedActionWebsiteChangePreview
-		// Should not panic - getters should handle nil receiver gracefully
-		defer func() {
-			if r := recover(); r != nil {
-				t.Errorf("Getter panicked on nil receiver: %v", r)
-			}
-		}()
-		_ = obj.GetBaseBuildID() // Should return zero value
-	})
-
-	t.Run("GetChangedResources", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &RecommendedActionWebsiteChangePreview{}
-		var expected []*RecommendedActionChangedResource
-		obj.ChangedResources = expected
-
-		// Act & Assert
-		assert.Equal(t, expected, obj.GetChangedResources(), "getter should return the property value")
-	})
-
-	t.Run("GetChangedResources_NilValue", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &RecommendedActionWebsiteChangePreview{}
-		obj.ChangedResources = nil
-
-		// Act & Assert
-		assert.Nil(t, obj.GetChangedResources(), "getter should return nil when property is nil")
-	})
-
-	t.Run("GetChangedResources_NilReceiver", func(t *testing.T) {
-		t.Parallel()
-		var obj *RecommendedActionWebsiteChangePreview
-		// Should not panic - getters should handle nil receiver gracefully
-		defer func() {
-			if r := recover(); r != nil {
-				t.Errorf("Getter panicked on nil receiver: %v", r)
-			}
-		}()
-		_ = obj.GetChangedResources() // Should return zero value
-	})
-
-	t.Run("GetDraftBuildID", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &RecommendedActionWebsiteChangePreview{}
-		var expected string
-		obj.DraftBuildID = expected
-
-		// Act & Assert
-		assert.Equal(t, expected, obj.GetDraftBuildID(), "getter should return the property value")
-	})
-
-	t.Run("GetDraftBuildID_NilReceiver", func(t *testing.T) {
-		t.Parallel()
-		var obj *RecommendedActionWebsiteChangePreview
-		// Should not panic - getters should handle nil receiver gracefully
-		defer func() {
-			if r := recover(); r != nil {
-				t.Errorf("Getter panicked on nil receiver: %v", r)
-			}
-		}()
-		_ = obj.GetDraftBuildID() // Should return zero value
-	})
-
-	t.Run("GetPagePaths", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &RecommendedActionWebsiteChangePreview{}
-		var expected []string
-		obj.PagePaths = expected
-
-		// Act & Assert
-		assert.Equal(t, expected, obj.GetPagePaths(), "getter should return the property value")
-	})
-
-	t.Run("GetPagePaths_NilValue", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &RecommendedActionWebsiteChangePreview{}
-		obj.PagePaths = nil
-
-		// Act & Assert
-		assert.Nil(t, obj.GetPagePaths(), "getter should return nil when property is nil")
-	})
-
-	t.Run("GetPagePaths_NilReceiver", func(t *testing.T) {
-		t.Parallel()
-		var obj *RecommendedActionWebsiteChangePreview
-		// Should not panic - getters should handle nil receiver gracefully
-		defer func() {
-			if r := recover(); r != nil {
-				t.Errorf("Getter panicked on nil receiver: %v", r)
-			}
-		}()
-		_ = obj.GetPagePaths() // Should return zero value
-	})
-
-}
-
-func TestSettersMarkExplicitRecommendedActionWebsiteChangePreview(t *testing.T) {
-	t.Run("SetAppID_MarksExplicit", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &RecommendedActionWebsiteChangePreview{}
-		var fernTestValueAppID string
-
-		// Act
-		obj.SetAppID(fernTestValueAppID)
-
-		// Assert - object with explicitly set field can be marshaled/unmarshaled
-		bytes, err := json.Marshal(obj)
-		require.NoError(t, err, "marshaling should succeed for test setup")
-
-		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
-		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
-		if len(bytes) > 0 && bytes[0] == '{' {
-			// JSON object - unmarshal into map
-			var unmarshaled map[string]interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		} else {
-			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
-			var unmarshaled interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		}
-
-		// Note: This does not explicitly assert the presence of a specific JSON field
-		// It verifies that setting a field via setter allows successful JSON round-trip
-	})
-
-	t.Run("SetBaseBuildID_MarksExplicit", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &RecommendedActionWebsiteChangePreview{}
-		var fernTestValueBaseBuildID *string
-
-		// Act
-		obj.SetBaseBuildID(fernTestValueBaseBuildID)
-
-		// Assert - object with explicitly set field can be marshaled/unmarshaled
-		bytes, err := json.Marshal(obj)
-		require.NoError(t, err, "marshaling should succeed for test setup")
-
-		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
-		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
-		if len(bytes) > 0 && bytes[0] == '{' {
-			// JSON object - unmarshal into map
-			var unmarshaled map[string]interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		} else {
-			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
-			var unmarshaled interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		}
-
-		// Note: This does not explicitly assert the presence of a specific JSON field
-		// It verifies that setting a field via setter allows successful JSON round-trip
-	})
-
-	t.Run("SetChangedResources_MarksExplicit", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &RecommendedActionWebsiteChangePreview{}
-		var fernTestValueChangedResources []*RecommendedActionChangedResource
-
-		// Act
-		obj.SetChangedResources(fernTestValueChangedResources)
-
-		// Assert - object with explicitly set field can be marshaled/unmarshaled
-		bytes, err := json.Marshal(obj)
-		require.NoError(t, err, "marshaling should succeed for test setup")
-
-		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
-		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
-		if len(bytes) > 0 && bytes[0] == '{' {
-			// JSON object - unmarshal into map
-			var unmarshaled map[string]interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		} else {
-			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
-			var unmarshaled interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		}
-
-		// Note: This does not explicitly assert the presence of a specific JSON field
-		// It verifies that setting a field via setter allows successful JSON round-trip
-	})
-
-	t.Run("SetDraftBuildID_MarksExplicit", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &RecommendedActionWebsiteChangePreview{}
-		var fernTestValueDraftBuildID string
-
-		// Act
-		obj.SetDraftBuildID(fernTestValueDraftBuildID)
-
-		// Assert - object with explicitly set field can be marshaled/unmarshaled
-		bytes, err := json.Marshal(obj)
-		require.NoError(t, err, "marshaling should succeed for test setup")
-
-		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
-		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
-		if len(bytes) > 0 && bytes[0] == '{' {
-			// JSON object - unmarshal into map
-			var unmarshaled map[string]interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		} else {
-			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
-			var unmarshaled interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		}
-
-		// Note: This does not explicitly assert the presence of a specific JSON field
-		// It verifies that setting a field via setter allows successful JSON round-trip
-	})
-
-	t.Run("SetPagePaths_MarksExplicit", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &RecommendedActionWebsiteChangePreview{}
-		var fernTestValuePagePaths []string
-
-		// Act
-		obj.SetPagePaths(fernTestValuePagePaths)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -5719,11 +5334,11 @@ func TestJSONMarshalingRecommendedActionStat(t *testing.T) {
 	})
 }
 
-func TestJSONMarshalingRecommendedActionWebsiteAbTestPreview(t *testing.T) {
+func TestJSONMarshalingRecommendedActionWebsitePreview(t *testing.T) {
 	t.Run("MarshalUnmarshal", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &RecommendedActionWebsiteAbTestPreview{}
+		obj := &RecommendedActionWebsitePreview{}
 
 		// Act - Marshal to JSON
 		data, err := json.Marshal(obj)
@@ -5732,54 +5347,21 @@ func TestJSONMarshalingRecommendedActionWebsiteAbTestPreview(t *testing.T) {
 		assert.NotEmpty(t, data, "marshaled data should not be empty")
 
 		// Unmarshal back and verify round-trip
-		var unmarshaled RecommendedActionWebsiteAbTestPreview
+		var unmarshaled RecommendedActionWebsitePreview
 		err = json.Unmarshal(data, &unmarshaled)
 		assert.NoError(t, err, "round-trip unmarshal should succeed")
 	})
 
 	t.Run("UnmarshalInvalidJSON", func(t *testing.T) {
 		t.Parallel()
-		var obj RecommendedActionWebsiteAbTestPreview
+		var obj RecommendedActionWebsitePreview
 		err := json.Unmarshal([]byte(`{invalid json}`), &obj)
 		assert.Error(t, err, "unmarshaling invalid JSON should return an error")
 	})
 
 	t.Run("UnmarshalEmptyObject", func(t *testing.T) {
 		t.Parallel()
-		var obj RecommendedActionWebsiteAbTestPreview
-		err := json.Unmarshal([]byte(`{}`), &obj)
-		assert.NoError(t, err, "unmarshaling empty object should succeed")
-	})
-}
-
-func TestJSONMarshalingRecommendedActionWebsiteChangePreview(t *testing.T) {
-	t.Run("MarshalUnmarshal", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &RecommendedActionWebsiteChangePreview{}
-
-		// Act - Marshal to JSON
-		data, err := json.Marshal(obj)
-		require.NoError(t, err, "marshaling should succeed")
-		assert.NotNil(t, data, "marshaled data should not be nil")
-		assert.NotEmpty(t, data, "marshaled data should not be empty")
-
-		// Unmarshal back and verify round-trip
-		var unmarshaled RecommendedActionWebsiteChangePreview
-		err = json.Unmarshal(data, &unmarshaled)
-		assert.NoError(t, err, "round-trip unmarshal should succeed")
-	})
-
-	t.Run("UnmarshalInvalidJSON", func(t *testing.T) {
-		t.Parallel()
-		var obj RecommendedActionWebsiteChangePreview
-		err := json.Unmarshal([]byte(`{invalid json}`), &obj)
-		assert.Error(t, err, "unmarshaling invalid JSON should return an error")
-	})
-
-	t.Run("UnmarshalEmptyObject", func(t *testing.T) {
-		t.Parallel()
-		var obj RecommendedActionWebsiteChangePreview
+		var obj RecommendedActionWebsitePreview
 		err := json.Unmarshal([]byte(`{}`), &obj)
 		assert.NoError(t, err, "unmarshaling empty object should succeed")
 	})
@@ -6149,11 +5731,12 @@ func TestRequiredNullableRoundTripRecommendedActionStat(t *testing.T) {
 	})
 }
 
-func TestRequiredNullableRoundTripRecommendedActionWebsiteChangePreview(t *testing.T) {
+func TestRequiredNullableRoundTripRecommendedActionWebsitePreview(t *testing.T) {
 	requiredNullableKeys := []string{
 		"base_build_id",
+		"traffic_percent",
 	}
-	marshalToMap := func(t *testing.T, obj *RecommendedActionWebsiteChangePreview) map[string]json.RawMessage {
+	marshalToMap := func(t *testing.T, obj *RecommendedActionWebsitePreview) map[string]json.RawMessage {
 		data, err := json.Marshal(obj)
 		require.NoError(t, err, "marshaling should succeed")
 		var result map[string]json.RawMessage
@@ -6163,8 +5746,8 @@ func TestRequiredNullableRoundTripRecommendedActionWebsiteChangePreview(t *testi
 
 	t.Run("NullPreserved", func(t *testing.T) {
 		t.Parallel()
-		var obj RecommendedActionWebsiteChangePreview
-		require.NoError(t, json.Unmarshal([]byte(`{"base_build_id":null}`), &obj))
+		var obj RecommendedActionWebsitePreview
+		require.NoError(t, json.Unmarshal([]byte(`{"base_build_id":null,"traffic_percent":null}`), &obj))
 		result := marshalToMap(t, &obj)
 		for _, key := range requiredNullableKeys {
 			value, ok := result[key]
@@ -6175,7 +5758,7 @@ func TestRequiredNullableRoundTripRecommendedActionWebsiteChangePreview(t *testi
 
 	t.Run("AbsentStaysAbsent", func(t *testing.T) {
 		t.Parallel()
-		var obj RecommendedActionWebsiteChangePreview
+		var obj RecommendedActionWebsitePreview
 		require.NoError(t, json.Unmarshal([]byte(`{}`), &obj))
 		result := marshalToMap(t, &obj)
 		for _, key := range requiredNullableKeys {
@@ -6185,7 +5768,7 @@ func TestRequiredNullableRoundTripRecommendedActionWebsiteChangePreview(t *testi
 
 	t.Run("FreshValueOmits", func(t *testing.T) {
 		t.Parallel()
-		result := marshalToMap(t, &RecommendedActionWebsiteChangePreview{})
+		result := marshalToMap(t, &RecommendedActionWebsitePreview{})
 		for _, key := range requiredNullableKeys {
 			assert.NotContains(t, result, key, "required nullable field %q should be omitted from a freshly constructed value", key)
 		}
@@ -6406,33 +5989,17 @@ func TestStringRecommendedActionStat(t *testing.T) {
 	})
 }
 
-func TestStringRecommendedActionWebsiteAbTestPreview(t *testing.T) {
+func TestStringRecommendedActionWebsitePreview(t *testing.T) {
 	t.Run("StringMethod", func(t *testing.T) {
 		t.Parallel()
-		obj := &RecommendedActionWebsiteAbTestPreview{}
+		obj := &RecommendedActionWebsitePreview{}
 		result := obj.String()
 		assert.NotEmpty(t, result, "String() should return a non-empty representation")
 	})
 
 	t.Run("StringMethod_NilReceiver", func(t *testing.T) {
 		t.Parallel()
-		var obj *RecommendedActionWebsiteAbTestPreview
-		result := obj.String()
-		assert.Equal(t, "<nil>", result, "String() should return <nil> for nil receiver")
-	})
-}
-
-func TestStringRecommendedActionWebsiteChangePreview(t *testing.T) {
-	t.Run("StringMethod", func(t *testing.T) {
-		t.Parallel()
-		obj := &RecommendedActionWebsiteChangePreview{}
-		result := obj.String()
-		assert.NotEmpty(t, result, "String() should return a non-empty representation")
-	})
-
-	t.Run("StringMethod_NilReceiver", func(t *testing.T) {
-		t.Parallel()
-		var obj *RecommendedActionWebsiteChangePreview
+		var obj *RecommendedActionWebsitePreview
 		result := obj.String()
 		assert.Equal(t, "<nil>", result, "String() should return <nil> for nil receiver")
 	})
@@ -7166,10 +6733,10 @@ func TestExtraPropertiesRecommendedActionStat(t *testing.T) {
 	})
 }
 
-func TestExtraPropertiesRecommendedActionWebsiteAbTestPreview(t *testing.T) {
+func TestExtraPropertiesRecommendedActionWebsitePreview(t *testing.T) {
 	t.Run("GetExtraProperties", func(t *testing.T) {
 		t.Parallel()
-		obj := &RecommendedActionWebsiteAbTestPreview{}
+		obj := &RecommendedActionWebsitePreview{}
 		// Should not panic when calling GetExtraProperties()
 		defer func() {
 			if r := recover(); r != nil {
@@ -7183,30 +6750,7 @@ func TestExtraPropertiesRecommendedActionWebsiteAbTestPreview(t *testing.T) {
 
 	t.Run("GetExtraProperties_NilReceiver", func(t *testing.T) {
 		t.Parallel()
-		var obj *RecommendedActionWebsiteAbTestPreview
-		extraProps := obj.GetExtraProperties()
-		assert.Nil(t, extraProps, "nil receiver should return nil without panicking")
-	})
-}
-
-func TestExtraPropertiesRecommendedActionWebsiteChangePreview(t *testing.T) {
-	t.Run("GetExtraProperties", func(t *testing.T) {
-		t.Parallel()
-		obj := &RecommendedActionWebsiteChangePreview{}
-		// Should not panic when calling GetExtraProperties()
-		defer func() {
-			if r := recover(); r != nil {
-				t.Errorf("GetExtraProperties() panicked: %v", r)
-			}
-		}()
-		extraProps := obj.GetExtraProperties()
-		// Result can be nil or an empty/non-empty map
-		_ = extraProps
-	})
-
-	t.Run("GetExtraProperties_NilReceiver", func(t *testing.T) {
-		t.Parallel()
-		var obj *RecommendedActionWebsiteChangePreview
+		var obj *RecommendedActionWebsitePreview
 		extraProps := obj.GetExtraProperties()
 		assert.Nil(t, extraProps, "nil receiver should return nil without panicking")
 	})

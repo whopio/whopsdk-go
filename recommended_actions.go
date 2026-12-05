@@ -1287,155 +1287,99 @@ func (r *RecommendedActionCheckoutPreviewSide) String() string {
 	return fmt.Sprintf("%#v", r)
 }
 
-// The change a recommended action makes when it runs, to show before running it. `type` picks the shape. New types can be added, so skip a preview whose `type` you do not know.
+// The change a recommended action makes when it runs, to show before running it. A website change has `app_id`. A checkout change has `plan_id`. New shapes can be added, so skip a preview you do not recognize.
 type RecommendedActionPreview struct {
-	Type           string
-	CheckoutChange *RecommendedActionCheckoutChangePreview
-	WebsiteAbTest  *RecommendedActionWebsiteAbTestPreview
-	WebsiteChange  *RecommendedActionWebsiteChangePreview
+	RecommendedActionWebsitePreview        *RecommendedActionWebsitePreview
+	RecommendedActionCheckoutChangePreview *RecommendedActionCheckoutChangePreview
 
-	rawJSON json.RawMessage
+	typ string
 }
 
-func (r *RecommendedActionPreview) GetType() string {
-	if r == nil {
-		return ""
-	}
-	return r.Type
-}
-
-func (r *RecommendedActionPreview) GetCheckoutChange() *RecommendedActionCheckoutChangePreview {
+func (r *RecommendedActionPreview) GetRecommendedActionWebsitePreview() *RecommendedActionWebsitePreview {
 	if r == nil {
 		return nil
 	}
-	return r.CheckoutChange
+	return r.RecommendedActionWebsitePreview
 }
 
-func (r *RecommendedActionPreview) GetWebsiteAbTest() *RecommendedActionWebsiteAbTestPreview {
+func (r *RecommendedActionPreview) GetRecommendedActionCheckoutChangePreview() *RecommendedActionCheckoutChangePreview {
 	if r == nil {
 		return nil
 	}
-	return r.WebsiteAbTest
-}
-
-func (r *RecommendedActionPreview) GetWebsiteChange() *RecommendedActionWebsiteChangePreview {
-	if r == nil {
-		return nil
-	}
-	return r.WebsiteChange
+	return r.RecommendedActionCheckoutChangePreview
 }
 
 func (r *RecommendedActionPreview) UnmarshalJSON(data []byte) error {
-	var unmarshaler struct {
-		Type string `json:"type"`
-	}
-	if err := json.Unmarshal(data, &unmarshaler); err != nil {
-		return err
-	}
-	r.Type = unmarshaler.Type
-	if unmarshaler.Type == "" {
-		return fmt.Errorf("%T did not include discriminant type", r)
-	}
-	switch unmarshaler.Type {
-	case "checkout_change":
-		value := new(RecommendedActionCheckoutChangePreview)
-		if err := json.Unmarshal(data, &value); err != nil {
-			return err
+	if internal.MatchesObjectKeys(data, []string{"app_id", "base_build_id", "changed_resources", "draft_build_id", "page_paths", "traffic_percent"}, []string{"app_id", "changed_resources", "draft_build_id", "page_paths"}) {
+		valueRecommendedActionWebsitePreview := new(RecommendedActionWebsitePreview)
+		if err := json.Unmarshal(data, &valueRecommendedActionWebsitePreview); err == nil {
+			r.typ = "RecommendedActionWebsitePreview"
+			r.RecommendedActionWebsitePreview = valueRecommendedActionWebsitePreview
+			return nil
 		}
-		r.CheckoutChange = value
-	case "website_ab_test":
-		value := new(RecommendedActionWebsiteAbTestPreview)
-		if err := json.Unmarshal(data, &value); err != nil {
-			return err
-		}
-		r.WebsiteAbTest = value
-	case "website_change":
-		value := new(RecommendedActionWebsiteChangePreview)
-		if err := json.Unmarshal(data, &value); err != nil {
-			return err
-		}
-		r.WebsiteChange = value
 	}
-	r.rawJSON = json.RawMessage(data)
-	return nil
+	if internal.MatchesObjectKeys(data, []string{"control", "plan_id", "treatment"}, []string{"control", "plan_id", "treatment"}) {
+		valueRecommendedActionCheckoutChangePreview := new(RecommendedActionCheckoutChangePreview)
+		if err := json.Unmarshal(data, &valueRecommendedActionCheckoutChangePreview); err == nil {
+			r.typ = "RecommendedActionCheckoutChangePreview"
+			r.RecommendedActionCheckoutChangePreview = valueRecommendedActionCheckoutChangePreview
+			return nil
+		}
+	}
+	if internal.HasObjectKeys(data, []string{"app_id", "changed_resources", "draft_build_id", "page_paths"}) {
+		valueRecommendedActionWebsitePreview := new(RecommendedActionWebsitePreview)
+		if err := json.Unmarshal(data, &valueRecommendedActionWebsitePreview); err == nil {
+			r.typ = "RecommendedActionWebsitePreview"
+			r.RecommendedActionWebsitePreview = valueRecommendedActionWebsitePreview
+			return nil
+		}
+	}
+	if internal.HasObjectKeys(data, []string{"control", "plan_id", "treatment"}) {
+		valueRecommendedActionCheckoutChangePreview := new(RecommendedActionCheckoutChangePreview)
+		if err := json.Unmarshal(data, &valueRecommendedActionCheckoutChangePreview); err == nil {
+			r.typ = "RecommendedActionCheckoutChangePreview"
+			r.RecommendedActionCheckoutChangePreview = valueRecommendedActionCheckoutChangePreview
+			return nil
+		}
+	}
+	valueRecommendedActionWebsitePreview := new(RecommendedActionWebsitePreview)
+	if err := json.Unmarshal(data, &valueRecommendedActionWebsitePreview); err == nil {
+		r.typ = "RecommendedActionWebsitePreview"
+		r.RecommendedActionWebsitePreview = valueRecommendedActionWebsitePreview
+		return nil
+	}
+	valueRecommendedActionCheckoutChangePreview := new(RecommendedActionCheckoutChangePreview)
+	if err := json.Unmarshal(data, &valueRecommendedActionCheckoutChangePreview); err == nil {
+		r.typ = "RecommendedActionCheckoutChangePreview"
+		r.RecommendedActionCheckoutChangePreview = valueRecommendedActionCheckoutChangePreview
+		return nil
+	}
+	return fmt.Errorf("%s cannot be deserialized as a %T", data, r)
 }
 
 func (r RecommendedActionPreview) MarshalJSON() ([]byte, error) {
-	if err := r.validate(); err != nil {
-		return nil, err
+	if r.typ == "RecommendedActionWebsitePreview" || r.RecommendedActionWebsitePreview != nil {
+		return json.Marshal(r.RecommendedActionWebsitePreview)
 	}
-	if r.CheckoutChange != nil {
-		return internal.MarshalJSONWithExtraProperty(r.CheckoutChange, "type", "checkout_change")
+	if r.typ == "RecommendedActionCheckoutChangePreview" || r.RecommendedActionCheckoutChangePreview != nil {
+		return json.Marshal(r.RecommendedActionCheckoutChangePreview)
 	}
-	if r.WebsiteAbTest != nil {
-		return internal.MarshalJSONWithExtraProperty(r.WebsiteAbTest, "type", "website_ab_test")
-	}
-	if r.WebsiteChange != nil {
-		return internal.MarshalJSONWithExtraProperty(r.WebsiteChange, "type", "website_change")
-	}
-	if len(r.rawJSON) > 0 {
-		return r.rawJSON, nil
-	}
-	return nil, fmt.Errorf("type %T does not define a non-empty union type", r)
+	return nil, fmt.Errorf("type %T does not include a non-empty union type", r)
 }
 
 type RecommendedActionPreviewVisitor interface {
-	VisitCheckoutChange(*RecommendedActionCheckoutChangePreview) error
-	VisitWebsiteAbTest(*RecommendedActionWebsiteAbTestPreview) error
-	VisitWebsiteChange(*RecommendedActionWebsiteChangePreview) error
+	VisitRecommendedActionWebsitePreview(*RecommendedActionWebsitePreview) error
+	VisitRecommendedActionCheckoutChangePreview(*RecommendedActionCheckoutChangePreview) error
 }
 
 func (r *RecommendedActionPreview) Accept(visitor RecommendedActionPreviewVisitor) error {
-	if r.CheckoutChange != nil {
-		return visitor.VisitCheckoutChange(r.CheckoutChange)
+	if r.typ == "RecommendedActionWebsitePreview" || r.RecommendedActionWebsitePreview != nil {
+		return visitor.VisitRecommendedActionWebsitePreview(r.RecommendedActionWebsitePreview)
 	}
-	if r.WebsiteAbTest != nil {
-		return visitor.VisitWebsiteAbTest(r.WebsiteAbTest)
+	if r.typ == "RecommendedActionCheckoutChangePreview" || r.RecommendedActionCheckoutChangePreview != nil {
+		return visitor.VisitRecommendedActionCheckoutChangePreview(r.RecommendedActionCheckoutChangePreview)
 	}
-	if r.WebsiteChange != nil {
-		return visitor.VisitWebsiteChange(r.WebsiteChange)
-	}
-	return fmt.Errorf("type %T does not define a non-empty union type", r)
-}
-
-func (r *RecommendedActionPreview) validate() error {
-	if r == nil {
-		return fmt.Errorf("type %T is nil", r)
-	}
-	var fields []string
-	if r.CheckoutChange != nil {
-		fields = append(fields, "checkout_change")
-	}
-	if r.WebsiteAbTest != nil {
-		fields = append(fields, "website_ab_test")
-	}
-	if r.WebsiteChange != nil {
-		fields = append(fields, "website_change")
-	}
-	if len(fields) == 0 {
-		if r.Type != "" {
-			if len(r.rawJSON) > 0 {
-				return nil
-			}
-			return fmt.Errorf("type %T defines a discriminant set to %q but the field is not set", r, r.Type)
-		}
-		return fmt.Errorf("type %T is empty", r)
-	}
-	if len(fields) > 1 {
-		return fmt.Errorf("type %T defines values for %s, but only one value is allowed", r, fields)
-	}
-	if r.Type != "" {
-		field := fields[0]
-		if r.Type != field {
-			return fmt.Errorf(
-				"type %T defines a discriminant set to %q, but it does not match the %T field; either remove or update the discriminant to match",
-				r,
-				r.Type,
-				r,
-			)
-		}
-	}
-	return nil
+	return fmt.Errorf("type %T does not include a non-empty union type", r)
 }
 
 var (
@@ -1685,189 +1629,21 @@ func (r RecommendedActionType) Ptr() *RecommendedActionType {
 }
 
 var (
-	recommendedActionWebsiteAbTestPreviewFieldAppID            = big.NewInt(1 << 0)
-	recommendedActionWebsiteAbTestPreviewFieldBaseBuildID      = big.NewInt(1 << 1)
-	recommendedActionWebsiteAbTestPreviewFieldChangedResources = big.NewInt(1 << 2)
-	recommendedActionWebsiteAbTestPreviewFieldDraftBuildID     = big.NewInt(1 << 3)
-	recommendedActionWebsiteAbTestPreviewFieldPagePaths        = big.NewInt(1 << 4)
-	recommendedActionWebsiteAbTestPreviewFieldTrafficPercent   = big.NewInt(1 << 5)
+	recommendedActionWebsitePreviewFieldAppID            = big.NewInt(1 << 0)
+	recommendedActionWebsitePreviewFieldBaseBuildID      = big.NewInt(1 << 1)
+	recommendedActionWebsitePreviewFieldChangedResources = big.NewInt(1 << 2)
+	recommendedActionWebsitePreviewFieldDraftBuildID     = big.NewInt(1 << 3)
+	recommendedActionWebsitePreviewFieldPagePaths        = big.NewInt(1 << 4)
+	recommendedActionWebsitePreviewFieldTrafficPercent   = big.NewInt(1 << 5)
 )
 
-type RecommendedActionWebsiteAbTestPreview struct {
-	// App ID of the website, prefixed `app_`.
-	AppID string `json:"app_id" url:"app_id"`
-	// App build ID of the live build the draft is tested against, prefixed `apbu_`.
-	BaseBuildID      string                              `json:"base_build_id" url:"base_build_id"`
-	ChangedResources []*RecommendedActionChangedResource `json:"changed_resources" url:"changed_resources"`
-	// App build ID of the drafted build, prefixed `apbu_`.
-	DraftBuildID string   `json:"draft_build_id" url:"draft_build_id"`
-	PagePaths    []string `json:"page_paths" url:"page_paths"`
-	// Percentage of visitors who see the drafted build during the test, such as `50`.
-	TrafficPercent int `json:"traffic_percent" url:"traffic_percent"`
-
-	// Private bitmask of fields set to an explicit value and therefore not to be omitted
-	explicitFields *big.Int `json:"-" url:"-"`
-
-	extraProperties map[string]interface{}
-	rawJSON         json.RawMessage
+// recommendedActionWebsitePreviewNullableFields maps the wire names of RecommendedActionWebsitePreview's nullable fields (required or optional) to their field bits.
+var recommendedActionWebsitePreviewNullableFields = map[string]*big.Int{
+	"base_build_id":   recommendedActionWebsitePreviewFieldBaseBuildID,
+	"traffic_percent": recommendedActionWebsitePreviewFieldTrafficPercent,
 }
 
-func (r *RecommendedActionWebsiteAbTestPreview) GetAppID() string {
-	if r == nil {
-		return ""
-	}
-	return r.AppID
-}
-
-func (r *RecommendedActionWebsiteAbTestPreview) GetBaseBuildID() string {
-	if r == nil {
-		return ""
-	}
-	return r.BaseBuildID
-}
-
-func (r *RecommendedActionWebsiteAbTestPreview) GetChangedResources() []*RecommendedActionChangedResource {
-	if r == nil {
-		return nil
-	}
-	return r.ChangedResources
-}
-
-func (r *RecommendedActionWebsiteAbTestPreview) GetDraftBuildID() string {
-	if r == nil {
-		return ""
-	}
-	return r.DraftBuildID
-}
-
-func (r *RecommendedActionWebsiteAbTestPreview) GetPagePaths() []string {
-	if r == nil {
-		return nil
-	}
-	return r.PagePaths
-}
-
-func (r *RecommendedActionWebsiteAbTestPreview) GetTrafficPercent() int {
-	if r == nil {
-		return 0
-	}
-	return r.TrafficPercent
-}
-
-func (r *RecommendedActionWebsiteAbTestPreview) GetExtraProperties() map[string]interface{} {
-	if r == nil {
-		return nil
-	}
-	return r.extraProperties
-}
-
-func (r *RecommendedActionWebsiteAbTestPreview) require(field *big.Int) {
-	next := new(big.Int)
-	if r.explicitFields != nil {
-		next.Set(r.explicitFields)
-	}
-	next.Or(next, field)
-	r.explicitFields = next
-}
-
-// SetAppID sets the AppID field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (r *RecommendedActionWebsiteAbTestPreview) SetAppID(appID string) {
-	r.AppID = appID
-	r.require(recommendedActionWebsiteAbTestPreviewFieldAppID)
-}
-
-// SetBaseBuildID sets the BaseBuildID field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (r *RecommendedActionWebsiteAbTestPreview) SetBaseBuildID(baseBuildID string) {
-	r.BaseBuildID = baseBuildID
-	r.require(recommendedActionWebsiteAbTestPreviewFieldBaseBuildID)
-}
-
-// SetChangedResources sets the ChangedResources field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (r *RecommendedActionWebsiteAbTestPreview) SetChangedResources(changedResources []*RecommendedActionChangedResource) {
-	r.ChangedResources = changedResources
-	r.require(recommendedActionWebsiteAbTestPreviewFieldChangedResources)
-}
-
-// SetDraftBuildID sets the DraftBuildID field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (r *RecommendedActionWebsiteAbTestPreview) SetDraftBuildID(draftBuildID string) {
-	r.DraftBuildID = draftBuildID
-	r.require(recommendedActionWebsiteAbTestPreviewFieldDraftBuildID)
-}
-
-// SetPagePaths sets the PagePaths field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (r *RecommendedActionWebsiteAbTestPreview) SetPagePaths(pagePaths []string) {
-	r.PagePaths = pagePaths
-	r.require(recommendedActionWebsiteAbTestPreviewFieldPagePaths)
-}
-
-// SetTrafficPercent sets the TrafficPercent field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (r *RecommendedActionWebsiteAbTestPreview) SetTrafficPercent(trafficPercent int) {
-	r.TrafficPercent = trafficPercent
-	r.require(recommendedActionWebsiteAbTestPreviewFieldTrafficPercent)
-}
-
-func (r *RecommendedActionWebsiteAbTestPreview) UnmarshalJSON(data []byte) error {
-	type unmarshaler RecommendedActionWebsiteAbTestPreview
-	var value unmarshaler
-	if err := json.Unmarshal(data, &value); err != nil {
-		return err
-	}
-	*r = RecommendedActionWebsiteAbTestPreview(value)
-	extraProperties, err := internal.ExtractExtraProperties(data, *r)
-	if err != nil {
-		return err
-	}
-	r.extraProperties = extraProperties
-	r.rawJSON = json.RawMessage(data)
-	return nil
-}
-
-func (r *RecommendedActionWebsiteAbTestPreview) MarshalJSON() ([]byte, error) {
-	type embed RecommendedActionWebsiteAbTestPreview
-	var marshaler = struct {
-		embed
-	}{
-		embed: embed(*r),
-	}
-	explicitMarshaler := internal.HandleExplicitFields(marshaler, r.explicitFields)
-	return json.Marshal(explicitMarshaler)
-}
-
-func (r *RecommendedActionWebsiteAbTestPreview) String() string {
-	if r == nil {
-		return "<nil>"
-	}
-	if len(r.rawJSON) > 0 {
-		if value, err := internal.StringifyJSON(r.rawJSON); err == nil {
-			return value
-		}
-	}
-	if value, err := internal.StringifyJSON(r); err == nil {
-		return value
-	}
-	return fmt.Sprintf("%#v", r)
-}
-
-var (
-	recommendedActionWebsiteChangePreviewFieldAppID            = big.NewInt(1 << 0)
-	recommendedActionWebsiteChangePreviewFieldBaseBuildID      = big.NewInt(1 << 1)
-	recommendedActionWebsiteChangePreviewFieldChangedResources = big.NewInt(1 << 2)
-	recommendedActionWebsiteChangePreviewFieldDraftBuildID     = big.NewInt(1 << 3)
-	recommendedActionWebsiteChangePreviewFieldPagePaths        = big.NewInt(1 << 4)
-)
-
-// recommendedActionWebsiteChangePreviewNullableFields maps the wire names of RecommendedActionWebsiteChangePreview's nullable fields (required or optional) to their field bits.
-var recommendedActionWebsiteChangePreviewNullableFields = map[string]*big.Int{
-	"base_build_id": recommendedActionWebsiteChangePreviewFieldBaseBuildID,
-}
-
-type RecommendedActionWebsiteChangePreview struct {
+type RecommendedActionWebsitePreview struct {
 	// App ID of the website, prefixed `app_`.
 	AppID string `json:"app_id" url:"app_id"`
 	// App build ID of the live build the draft was made from, prefixed `apbu_`. `null` when the website has no live build.
@@ -1876,6 +1652,8 @@ type RecommendedActionWebsiteChangePreview struct {
 	// App build ID of the drafted build, prefixed `apbu_`.
 	DraftBuildID string   `json:"draft_build_id" url:"draft_build_id"`
 	PagePaths    []string `json:"page_paths" url:"page_paths"`
+	// Percentage of visitors who see the drafted build during the test, such as `50`. `null` when running the action publishes the drafted build to every visitor.
+	TrafficPercent *int `json:"traffic_percent,omitempty" url:"traffic_percent,omitempty"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -1884,49 +1662,56 @@ type RecommendedActionWebsiteChangePreview struct {
 	rawJSON         json.RawMessage
 }
 
-func (r *RecommendedActionWebsiteChangePreview) GetAppID() string {
+func (r *RecommendedActionWebsitePreview) GetAppID() string {
 	if r == nil {
 		return ""
 	}
 	return r.AppID
 }
 
-func (r *RecommendedActionWebsiteChangePreview) GetBaseBuildID() *string {
+func (r *RecommendedActionWebsitePreview) GetBaseBuildID() *string {
 	if r == nil {
 		return nil
 	}
 	return r.BaseBuildID
 }
 
-func (r *RecommendedActionWebsiteChangePreview) GetChangedResources() []*RecommendedActionChangedResource {
+func (r *RecommendedActionWebsitePreview) GetChangedResources() []*RecommendedActionChangedResource {
 	if r == nil {
 		return nil
 	}
 	return r.ChangedResources
 }
 
-func (r *RecommendedActionWebsiteChangePreview) GetDraftBuildID() string {
+func (r *RecommendedActionWebsitePreview) GetDraftBuildID() string {
 	if r == nil {
 		return ""
 	}
 	return r.DraftBuildID
 }
 
-func (r *RecommendedActionWebsiteChangePreview) GetPagePaths() []string {
+func (r *RecommendedActionWebsitePreview) GetPagePaths() []string {
 	if r == nil {
 		return nil
 	}
 	return r.PagePaths
 }
 
-func (r *RecommendedActionWebsiteChangePreview) GetExtraProperties() map[string]interface{} {
+func (r *RecommendedActionWebsitePreview) GetTrafficPercent() *int {
+	if r == nil {
+		return nil
+	}
+	return r.TrafficPercent
+}
+
+func (r *RecommendedActionWebsitePreview) GetExtraProperties() map[string]interface{} {
 	if r == nil {
 		return nil
 	}
 	return r.extraProperties
 }
 
-func (r *RecommendedActionWebsiteChangePreview) require(field *big.Int) {
+func (r *RecommendedActionWebsitePreview) require(field *big.Int) {
 	next := new(big.Int)
 	if r.explicitFields != nil {
 		next.Set(r.explicitFields)
@@ -1937,52 +1722,59 @@ func (r *RecommendedActionWebsiteChangePreview) require(field *big.Int) {
 
 // SetAppID sets the AppID field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (r *RecommendedActionWebsiteChangePreview) SetAppID(appID string) {
+func (r *RecommendedActionWebsitePreview) SetAppID(appID string) {
 	r.AppID = appID
-	r.require(recommendedActionWebsiteChangePreviewFieldAppID)
+	r.require(recommendedActionWebsitePreviewFieldAppID)
 }
 
 // SetBaseBuildID sets the BaseBuildID field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (r *RecommendedActionWebsiteChangePreview) SetBaseBuildID(baseBuildID *string) {
+func (r *RecommendedActionWebsitePreview) SetBaseBuildID(baseBuildID *string) {
 	r.BaseBuildID = baseBuildID
-	r.require(recommendedActionWebsiteChangePreviewFieldBaseBuildID)
+	r.require(recommendedActionWebsitePreviewFieldBaseBuildID)
 }
 
 // SetChangedResources sets the ChangedResources field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (r *RecommendedActionWebsiteChangePreview) SetChangedResources(changedResources []*RecommendedActionChangedResource) {
+func (r *RecommendedActionWebsitePreview) SetChangedResources(changedResources []*RecommendedActionChangedResource) {
 	r.ChangedResources = changedResources
-	r.require(recommendedActionWebsiteChangePreviewFieldChangedResources)
+	r.require(recommendedActionWebsitePreviewFieldChangedResources)
 }
 
 // SetDraftBuildID sets the DraftBuildID field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (r *RecommendedActionWebsiteChangePreview) SetDraftBuildID(draftBuildID string) {
+func (r *RecommendedActionWebsitePreview) SetDraftBuildID(draftBuildID string) {
 	r.DraftBuildID = draftBuildID
-	r.require(recommendedActionWebsiteChangePreviewFieldDraftBuildID)
+	r.require(recommendedActionWebsitePreviewFieldDraftBuildID)
 }
 
 // SetPagePaths sets the PagePaths field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (r *RecommendedActionWebsiteChangePreview) SetPagePaths(pagePaths []string) {
+func (r *RecommendedActionWebsitePreview) SetPagePaths(pagePaths []string) {
 	r.PagePaths = pagePaths
-	r.require(recommendedActionWebsiteChangePreviewFieldPagePaths)
+	r.require(recommendedActionWebsitePreviewFieldPagePaths)
 }
 
-func (r *RecommendedActionWebsiteChangePreview) UnmarshalJSON(data []byte) error {
-	type unmarshaler RecommendedActionWebsiteChangePreview
+// SetTrafficPercent sets the TrafficPercent field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (r *RecommendedActionWebsitePreview) SetTrafficPercent(trafficPercent *int) {
+	r.TrafficPercent = trafficPercent
+	r.require(recommendedActionWebsitePreviewFieldTrafficPercent)
+}
+
+func (r *RecommendedActionWebsitePreview) UnmarshalJSON(data []byte) error {
+	type unmarshaler RecommendedActionWebsitePreview
 	var value unmarshaler
 	if err := json.Unmarshal(data, &value); err != nil {
 		return err
 	}
-	*r = RecommendedActionWebsiteChangePreview(value)
+	*r = RecommendedActionWebsitePreview(value)
 	extraProperties, err := internal.ExtractExtraProperties(data, *r)
 	if err != nil {
 		return err
 	}
 	r.extraProperties = extraProperties
-	presentFields, err := internal.ExplicitFieldsFromJSON(data, recommendedActionWebsiteChangePreviewNullableFields)
+	presentFields, err := internal.ExplicitFieldsFromJSON(data, recommendedActionWebsitePreviewNullableFields)
 	if err != nil {
 		return err
 	}
@@ -1993,8 +1785,8 @@ func (r *RecommendedActionWebsiteChangePreview) UnmarshalJSON(data []byte) error
 	return nil
 }
 
-func (r *RecommendedActionWebsiteChangePreview) MarshalJSON() ([]byte, error) {
-	type embed RecommendedActionWebsiteChangePreview
+func (r *RecommendedActionWebsitePreview) MarshalJSON() ([]byte, error) {
+	type embed RecommendedActionWebsitePreview
 	var marshaler = struct {
 		embed
 	}{
@@ -2004,7 +1796,7 @@ func (r *RecommendedActionWebsiteChangePreview) MarshalJSON() ([]byte, error) {
 	return json.Marshal(explicitMarshaler)
 }
 
-func (r *RecommendedActionWebsiteChangePreview) String() string {
+func (r *RecommendedActionWebsitePreview) String() string {
 	if r == nil {
 		return "<nil>"
 	}
