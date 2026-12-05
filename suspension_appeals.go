@@ -977,7 +977,7 @@ type SuspensionAppealSubject struct {
 	SuspendedAt *string `json:"suspended_at,omitempty" url:"suspended_at,omitempty"`
 	// Why the account was suspended. `null` when the suspension has no current code.
 	SuspensionCode *SuspensionAppealSubjectSuspensionCode `json:"suspension_code,omitempty" url:"suspension_code,omitempty"`
-	// Where the account holder's sanctioned location is, as an ISO 3166-1 alpha-2 code. `UA` means one of the sanctioned regions of Ukraine, not the whole country. Null unless the code is `sanctions` and that location is sanctioned.
+	// Always `null`. Whop no longer shares the location behind a suspension.
 	SuspensionCountry *string `json:"suspension_country,omitempty" url:"suspension_country,omitempty"`
 	// Why the account was suspended, as one sentence written for the account holder in the request's locale. `null` when the account is not suspended. Also `null` for a personal account that has no current `suspension_code` but has a reason on file.
 	SuspensionExplanation *string `json:"suspension_explanation,omitempty" url:"suspension_explanation,omitempty"`
