@@ -34,6 +34,14 @@ func TestSettersCreateAutomationsRequest(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetTriggerFilter", func(t *testing.T) {
+		obj := &CreateAutomationsRequest{}
+		var fernTestValueTriggerFilter map[string]*CreateAutomationsRequestTriggerFilterValue
+		obj.SetTriggerFilter(fernTestValueTriggerFilter)
+		assert.Equal(t, fernTestValueTriggerFilter, obj.TriggerFilter)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 }
 
 func TestSettersMarkExplicitCreateAutomationsRequest(t *testing.T) {
@@ -107,6 +115,37 @@ func TestSettersMarkExplicitCreateAutomationsRequest(t *testing.T) {
 
 		// Act
 		obj.SetTriggerEvent(fernTestValueTriggerEvent)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetTriggerFilter_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAutomationsRequest{}
+		var fernTestValueTriggerFilter map[string]*CreateAutomationsRequestTriggerFilterValue
+
+		// Act
+		obj.SetTriggerFilter(fernTestValueTriggerFilter)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -829,6 +868,14 @@ func TestSettersAutomation(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetTriggerFilter", func(t *testing.T) {
+		obj := &Automation{}
+		var fernTestValueTriggerFilter map[string]any
+		obj.SetTriggerFilter(fernTestValueTriggerFilter)
+		assert.Equal(t, fernTestValueTriggerFilter, obj.TriggerFilter)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 	t.Run("SetUpdatedAt", func(t *testing.T) {
 		obj := &Automation{}
 		var fernTestValueUpdatedAt string
@@ -1243,6 +1290,39 @@ func TestGettersAutomation(t *testing.T) {
 			}
 		}()
 		_ = obj.GetTriggerEvent() // Should return zero value
+	})
+
+	t.Run("GetTriggerFilter", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &Automation{}
+		var expected map[string]any
+		obj.TriggerFilter = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetTriggerFilter(), "getter should return the property value")
+	})
+
+	t.Run("GetTriggerFilter_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &Automation{}
+		obj.TriggerFilter = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetTriggerFilter(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetTriggerFilter_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *Automation
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetTriggerFilter() // Should return zero value
 	})
 
 	t.Run("GetUpdatedAt", func(t *testing.T) {
@@ -1736,6 +1816,37 @@ func TestSettersMarkExplicitAutomation(t *testing.T) {
 		// It verifies that setting a field via setter allows successful JSON round-trip
 	})
 
+	t.Run("SetTriggerFilter_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &Automation{}
+		var fernTestValueTriggerFilter map[string]any
+
+		// Act
+		obj.SetTriggerFilter(fernTestValueTriggerFilter)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
 	t.Run("SetUpdatedAt_MarksExplicit", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
@@ -1898,6 +2009,183 @@ func TestSettersMarkExplicitAutomationActor(t *testing.T) {
 
 		// Note: This does not explicitly assert the presence of a specific JSON field
 		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+}
+
+func TestGettersCreateAutomationsRequestTriggerFilterValue(t *testing.T) {
+	t.Run("GetString", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAutomationsRequestTriggerFilterValue{}
+		var expected string
+		obj.String = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetString(), "getter should return the property value")
+	})
+
+	t.Run("GetString_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CreateAutomationsRequestTriggerFilterValue
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetString() // Should return zero value
+	})
+
+	t.Run("GetDouble", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAutomationsRequestTriggerFilterValue{}
+		var expected float64
+		obj.Double = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetDouble(), "getter should return the property value")
+	})
+
+	t.Run("GetDouble_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CreateAutomationsRequestTriggerFilterValue
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetDouble() // Should return zero value
+	})
+
+	t.Run("GetBoolean", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAutomationsRequestTriggerFilterValue{}
+		var expected bool
+		obj.Boolean = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetBoolean(), "getter should return the property value")
+	})
+
+	t.Run("GetBoolean_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CreateAutomationsRequestTriggerFilterValue
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetBoolean() // Should return zero value
+	})
+
+	t.Run("GetCreateAutomationsRequestTriggerFilterValueThreeItemOptionalList", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAutomationsRequestTriggerFilterValue{}
+		var expected []*CreateAutomationsRequestTriggerFilterValueThreeItem
+		obj.CreateAutomationsRequestTriggerFilterValueThreeItemOptionalList = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetCreateAutomationsRequestTriggerFilterValueThreeItemOptionalList(), "getter should return the property value")
+	})
+
+	t.Run("GetCreateAutomationsRequestTriggerFilterValueThreeItemOptionalList_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAutomationsRequestTriggerFilterValue{}
+		obj.CreateAutomationsRequestTriggerFilterValueThreeItemOptionalList = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetCreateAutomationsRequestTriggerFilterValueThreeItemOptionalList(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetCreateAutomationsRequestTriggerFilterValueThreeItemOptionalList_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CreateAutomationsRequestTriggerFilterValue
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetCreateAutomationsRequestTriggerFilterValueThreeItemOptionalList() // Should return zero value
+	})
+
+}
+
+func TestGettersCreateAutomationsRequestTriggerFilterValueThreeItem(t *testing.T) {
+	t.Run("GetString", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAutomationsRequestTriggerFilterValueThreeItem{}
+		var expected string
+		obj.String = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetString(), "getter should return the property value")
+	})
+
+	t.Run("GetString_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CreateAutomationsRequestTriggerFilterValueThreeItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetString() // Should return zero value
+	})
+
+	t.Run("GetDouble", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAutomationsRequestTriggerFilterValueThreeItem{}
+		var expected float64
+		obj.Double = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetDouble(), "getter should return the property value")
+	})
+
+	t.Run("GetDouble_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CreateAutomationsRequestTriggerFilterValueThreeItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetDouble() // Should return zero value
+	})
+
+	t.Run("GetBoolean", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAutomationsRequestTriggerFilterValueThreeItem{}
+		var expected bool
+		obj.Boolean = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetBoolean(), "getter should return the property value")
+	})
+
+	t.Run("GetBoolean_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CreateAutomationsRequestTriggerFilterValueThreeItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetBoolean() // Should return zero value
 	})
 
 }
@@ -2401,6 +2689,183 @@ func TestGettersTriggerAutomationsRequestMembers(t *testing.T) {
 
 }
 
+func TestGettersUpdateAutomationsRequestTriggerFilterValue(t *testing.T) {
+	t.Run("GetString", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &UpdateAutomationsRequestTriggerFilterValue{}
+		var expected string
+		obj.String = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetString(), "getter should return the property value")
+	})
+
+	t.Run("GetString_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *UpdateAutomationsRequestTriggerFilterValue
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetString() // Should return zero value
+	})
+
+	t.Run("GetDouble", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &UpdateAutomationsRequestTriggerFilterValue{}
+		var expected float64
+		obj.Double = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetDouble(), "getter should return the property value")
+	})
+
+	t.Run("GetDouble_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *UpdateAutomationsRequestTriggerFilterValue
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetDouble() // Should return zero value
+	})
+
+	t.Run("GetBoolean", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &UpdateAutomationsRequestTriggerFilterValue{}
+		var expected bool
+		obj.Boolean = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetBoolean(), "getter should return the property value")
+	})
+
+	t.Run("GetBoolean_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *UpdateAutomationsRequestTriggerFilterValue
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetBoolean() // Should return zero value
+	})
+
+	t.Run("GetUpdateAutomationsRequestTriggerFilterValueThreeItemOptionalList", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &UpdateAutomationsRequestTriggerFilterValue{}
+		var expected []*UpdateAutomationsRequestTriggerFilterValueThreeItem
+		obj.UpdateAutomationsRequestTriggerFilterValueThreeItemOptionalList = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetUpdateAutomationsRequestTriggerFilterValueThreeItemOptionalList(), "getter should return the property value")
+	})
+
+	t.Run("GetUpdateAutomationsRequestTriggerFilterValueThreeItemOptionalList_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &UpdateAutomationsRequestTriggerFilterValue{}
+		obj.UpdateAutomationsRequestTriggerFilterValueThreeItemOptionalList = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetUpdateAutomationsRequestTriggerFilterValueThreeItemOptionalList(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetUpdateAutomationsRequestTriggerFilterValueThreeItemOptionalList_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *UpdateAutomationsRequestTriggerFilterValue
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetUpdateAutomationsRequestTriggerFilterValueThreeItemOptionalList() // Should return zero value
+	})
+
+}
+
+func TestGettersUpdateAutomationsRequestTriggerFilterValueThreeItem(t *testing.T) {
+	t.Run("GetString", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &UpdateAutomationsRequestTriggerFilterValueThreeItem{}
+		var expected string
+		obj.String = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetString(), "getter should return the property value")
+	})
+
+	t.Run("GetString_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *UpdateAutomationsRequestTriggerFilterValueThreeItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetString() // Should return zero value
+	})
+
+	t.Run("GetDouble", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &UpdateAutomationsRequestTriggerFilterValueThreeItem{}
+		var expected float64
+		obj.Double = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetDouble(), "getter should return the property value")
+	})
+
+	t.Run("GetDouble_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *UpdateAutomationsRequestTriggerFilterValueThreeItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetDouble() // Should return zero value
+	})
+
+	t.Run("GetBoolean", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &UpdateAutomationsRequestTriggerFilterValueThreeItem{}
+		var expected bool
+		obj.Boolean = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetBoolean(), "getter should return the property value")
+	})
+
+	t.Run("GetBoolean_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *UpdateAutomationsRequestTriggerFilterValueThreeItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetBoolean() // Should return zero value
+	})
+
+}
+
 func TestSettersUpdateAutomationsRequest(t *testing.T) {
 	t.Run("SetID", func(t *testing.T) {
 		obj := &UpdateAutomationsRequest{}
@@ -2439,6 +2904,14 @@ func TestSettersUpdateAutomationsRequest(t *testing.T) {
 		var fernTestValueTriggerEvent *UpdateAutomationsRequestTriggerEvent
 		obj.SetTriggerEvent(fernTestValueTriggerEvent)
 		assert.Equal(t, fernTestValueTriggerEvent, obj.TriggerEvent)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetTriggerFilter", func(t *testing.T) {
+		obj := &UpdateAutomationsRequest{}
+		var fernTestValueTriggerFilter map[string]*UpdateAutomationsRequestTriggerFilterValue
+		obj.SetTriggerFilter(fernTestValueTriggerFilter)
+		assert.Equal(t, fernTestValueTriggerFilter, obj.TriggerFilter)
 		assert.NotNil(t, obj.explicitFields)
 	})
 
@@ -2577,6 +3050,37 @@ func TestSettersMarkExplicitUpdateAutomationsRequest(t *testing.T) {
 
 		// Act
 		obj.SetTriggerEvent(fernTestValueTriggerEvent)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetTriggerFilter_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &UpdateAutomationsRequest{}
+		var fernTestValueTriggerFilter map[string]*UpdateAutomationsRequestTriggerFilterValue
+
+		// Act
+		obj.SetTriggerFilter(fernTestValueTriggerFilter)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -2740,6 +3244,7 @@ func TestRequiredNullableRoundTripAutomation(t *testing.T) {
 		"published_by_actor",
 		"published_version",
 		"trigger_event",
+		"trigger_filter",
 	}
 	marshalToMap := func(t *testing.T, obj *Automation) map[string]json.RawMessage {
 		data, err := json.Marshal(obj)
@@ -2752,7 +3257,7 @@ func TestRequiredNullableRoundTripAutomation(t *testing.T) {
 	t.Run("NullPreserved", func(t *testing.T) {
 		t.Parallel()
 		var obj Automation
-		require.NoError(t, json.Unmarshal([]byte(`{"published_at":null,"published_by_actor":null,"published_version":null,"trigger_event":null}`), &obj))
+		require.NoError(t, json.Unmarshal([]byte(`{"published_at":null,"published_by_actor":null,"published_version":null,"trigger_event":null,"trigger_filter":null}`), &obj))
 		result := marshalToMap(t, &obj)
 		for _, key := range requiredNullableKeys {
 			value, ok := result[key]

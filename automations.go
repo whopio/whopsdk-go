@@ -10,9 +10,10 @@ import (
 )
 
 var (
-	createAutomationsRequestFieldAccountID    = big.NewInt(1 << 0)
-	createAutomationsRequestFieldName         = big.NewInt(1 << 1)
-	createAutomationsRequestFieldTriggerEvent = big.NewInt(1 << 2)
+	createAutomationsRequestFieldAccountID     = big.NewInt(1 << 0)
+	createAutomationsRequestFieldName          = big.NewInt(1 << 1)
+	createAutomationsRequestFieldTriggerEvent  = big.NewInt(1 << 2)
+	createAutomationsRequestFieldTriggerFilter = big.NewInt(1 << 3)
 )
 
 type CreateAutomationsRequest struct {
@@ -22,6 +23,8 @@ type CreateAutomationsRequest struct {
 	Name string `json:"name" url:"-"`
 	// The webhook event that enrolls the member it's about, such as `payment.succeeded`. `null` for an automation that only `POST /automations/{id}/trigger` enrolls into. Fixed once the automation has been published.
 	TriggerEvent *CreateAutomationsRequestTriggerEvent `json:"trigger_event,omitempty" url:"-"`
+	// Webhook body fields the triggering event must match to enroll its member. `null` for every event. Each key is a dotted path into the trigger event's webhook `data`, such as `product.id`, and takes a value or a list of values. An event must match one value of every path. For `events.created`, paths go into one entry of the webhook's `events`.
+	TriggerFilter map[string]*CreateAutomationsRequestTriggerFilterValue `json:"trigger_filter,omitempty" url:"-"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -55,6 +58,13 @@ func (c *CreateAutomationsRequest) SetName(name string) {
 func (c *CreateAutomationsRequest) SetTriggerEvent(triggerEvent *CreateAutomationsRequestTriggerEvent) {
 	c.TriggerEvent = triggerEvent
 	c.require(createAutomationsRequestFieldTriggerEvent)
+}
+
+// SetTriggerFilter sets the TriggerFilter field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateAutomationsRequest) SetTriggerFilter(triggerFilter map[string]*CreateAutomationsRequestTriggerFilterValue) {
+	c.TriggerFilter = triggerFilter
+	c.require(createAutomationsRequestFieldTriggerFilter)
 }
 
 func (c *CreateAutomationsRequest) UnmarshalJSON(data []byte) error {
@@ -345,7 +355,8 @@ var (
 	automationFieldStatus                 = big.NewInt(1 << 12)
 	automationFieldTotalEnrollmentsCount  = big.NewInt(1 << 13)
 	automationFieldTriggerEvent           = big.NewInt(1 << 14)
-	automationFieldUpdatedAt              = big.NewInt(1 << 15)
+	automationFieldTriggerFilter          = big.NewInt(1 << 15)
+	automationFieldUpdatedAt              = big.NewInt(1 << 16)
 )
 
 // automationNullableFields maps the wire names of Automation's nullable fields (required or optional) to their field bits.
@@ -354,6 +365,7 @@ var automationNullableFields = map[string]*big.Int{
 	"published_by_actor": automationFieldPublishedByActor,
 	"published_version":  automationFieldPublishedVersion,
 	"trigger_event":      automationFieldTriggerEvent,
+	"trigger_filter":     automationFieldTriggerFilter,
 }
 
 type Automation struct {
@@ -386,6 +398,8 @@ type Automation struct {
 	TotalEnrollmentsCount int `json:"total_enrollments_count" url:"total_enrollments_count"`
 	// The webhook event that enrolls the member it's about, such as `payment.succeeded`. `null` for an automation that only `POST /automations/{id}/trigger` enrolls into. Fixed once the automation has been published.
 	TriggerEvent *AutomationTriggerEvent `json:"trigger_event,omitempty" url:"trigger_event,omitempty"`
+	// Webhook body fields the triggering event must match to enroll its member. `null` for every event.
+	TriggerFilter map[string]any `json:"trigger_filter,omitempty" url:"trigger_filter,omitempty"`
 	// When the automation was last updated, as an ISO 8601 timestamp.
 	UpdatedAt string `json:"updated_at" url:"updated_at"`
 
@@ -499,6 +513,13 @@ func (a *Automation) GetTriggerEvent() *AutomationTriggerEvent {
 		return nil
 	}
 	return a.TriggerEvent
+}
+
+func (a *Automation) GetTriggerFilter() map[string]any {
+	if a == nil {
+		return nil
+	}
+	return a.TriggerFilter
 }
 
 func (a *Automation) GetUpdatedAt() string {
@@ -627,6 +648,13 @@ func (a *Automation) SetTotalEnrollmentsCount(totalEnrollmentsCount int) {
 func (a *Automation) SetTriggerEvent(triggerEvent *AutomationTriggerEvent) {
 	a.TriggerEvent = triggerEvent
 	a.require(automationFieldTriggerEvent)
+}
+
+// SetTriggerFilter sets the TriggerFilter field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *Automation) SetTriggerFilter(triggerFilter map[string]any) {
+	a.TriggerFilter = triggerFilter
+	a.require(automationFieldTriggerFilter)
 }
 
 // SetUpdatedAt sets the UpdatedAt field and marks it as non-optional;
@@ -963,6 +991,193 @@ func NewCreateAutomationsRequestTriggerEventFromString(s string) (CreateAutomati
 
 func (c CreateAutomationsRequestTriggerEvent) Ptr() *CreateAutomationsRequestTriggerEvent {
 	return &c
+}
+
+type CreateAutomationsRequestTriggerFilterValue struct {
+	String                                                          string
+	Double                                                          float64
+	Boolean                                                         bool
+	CreateAutomationsRequestTriggerFilterValueThreeItemOptionalList []*CreateAutomationsRequestTriggerFilterValueThreeItem
+
+	typ string
+}
+
+func (c *CreateAutomationsRequestTriggerFilterValue) GetString() string {
+	if c == nil {
+		return ""
+	}
+	return c.String
+}
+
+func (c *CreateAutomationsRequestTriggerFilterValue) GetDouble() float64 {
+	if c == nil {
+		return 0
+	}
+	return c.Double
+}
+
+func (c *CreateAutomationsRequestTriggerFilterValue) GetBoolean() bool {
+	if c == nil {
+		return false
+	}
+	return c.Boolean
+}
+
+func (c *CreateAutomationsRequestTriggerFilterValue) GetCreateAutomationsRequestTriggerFilterValueThreeItemOptionalList() []*CreateAutomationsRequestTriggerFilterValueThreeItem {
+	if c == nil {
+		return nil
+	}
+	return c.CreateAutomationsRequestTriggerFilterValueThreeItemOptionalList
+}
+
+func (c *CreateAutomationsRequestTriggerFilterValue) UnmarshalJSON(data []byte) error {
+	var valueString string
+	if err := json.Unmarshal(data, &valueString); err == nil {
+		c.typ = "String"
+		c.String = valueString
+		return nil
+	}
+	var valueDouble float64
+	if err := json.Unmarshal(data, &valueDouble); err == nil {
+		c.typ = "Double"
+		c.Double = valueDouble
+		return nil
+	}
+	var valueBoolean bool
+	if err := json.Unmarshal(data, &valueBoolean); err == nil {
+		c.typ = "Boolean"
+		c.Boolean = valueBoolean
+		return nil
+	}
+	var valueCreateAutomationsRequestTriggerFilterValueThreeItemOptionalList []*CreateAutomationsRequestTriggerFilterValueThreeItem
+	if err := json.Unmarshal(data, &valueCreateAutomationsRequestTriggerFilterValueThreeItemOptionalList); err == nil {
+		c.typ = "CreateAutomationsRequestTriggerFilterValueThreeItemOptionalList"
+		c.CreateAutomationsRequestTriggerFilterValueThreeItemOptionalList = valueCreateAutomationsRequestTriggerFilterValueThreeItemOptionalList
+		return nil
+	}
+	return fmt.Errorf("%s cannot be deserialized as a %T", data, c)
+}
+
+func (c CreateAutomationsRequestTriggerFilterValue) MarshalJSON() ([]byte, error) {
+	if c.typ == "String" || c.String != "" {
+		return json.Marshal(c.String)
+	}
+	if c.typ == "Double" || c.Double != 0 {
+		return json.Marshal(c.Double)
+	}
+	if c.typ == "Boolean" || c.Boolean != false {
+		return json.Marshal(c.Boolean)
+	}
+	if c.typ == "CreateAutomationsRequestTriggerFilterValueThreeItemOptionalList" || c.CreateAutomationsRequestTriggerFilterValueThreeItemOptionalList != nil {
+		return json.Marshal(c.CreateAutomationsRequestTriggerFilterValueThreeItemOptionalList)
+	}
+	return nil, fmt.Errorf("type %T does not include a non-empty union type", c)
+}
+
+type CreateAutomationsRequestTriggerFilterValueVisitor interface {
+	VisitString(string) error
+	VisitDouble(float64) error
+	VisitBoolean(bool) error
+	VisitCreateAutomationsRequestTriggerFilterValueThreeItemOptionalList([]*CreateAutomationsRequestTriggerFilterValueThreeItem) error
+}
+
+func (c *CreateAutomationsRequestTriggerFilterValue) Accept(visitor CreateAutomationsRequestTriggerFilterValueVisitor) error {
+	if c.typ == "String" || c.String != "" {
+		return visitor.VisitString(c.String)
+	}
+	if c.typ == "Double" || c.Double != 0 {
+		return visitor.VisitDouble(c.Double)
+	}
+	if c.typ == "Boolean" || c.Boolean != false {
+		return visitor.VisitBoolean(c.Boolean)
+	}
+	if c.typ == "CreateAutomationsRequestTriggerFilterValueThreeItemOptionalList" || c.CreateAutomationsRequestTriggerFilterValueThreeItemOptionalList != nil {
+		return visitor.VisitCreateAutomationsRequestTriggerFilterValueThreeItemOptionalList(c.CreateAutomationsRequestTriggerFilterValueThreeItemOptionalList)
+	}
+	return fmt.Errorf("type %T does not include a non-empty union type", c)
+}
+
+type CreateAutomationsRequestTriggerFilterValueThreeItem struct {
+	String  string
+	Double  float64
+	Boolean bool
+
+	typ string
+}
+
+func (c *CreateAutomationsRequestTriggerFilterValueThreeItem) GetString() string {
+	if c == nil {
+		return ""
+	}
+	return c.String
+}
+
+func (c *CreateAutomationsRequestTriggerFilterValueThreeItem) GetDouble() float64 {
+	if c == nil {
+		return 0
+	}
+	return c.Double
+}
+
+func (c *CreateAutomationsRequestTriggerFilterValueThreeItem) GetBoolean() bool {
+	if c == nil {
+		return false
+	}
+	return c.Boolean
+}
+
+func (c *CreateAutomationsRequestTriggerFilterValueThreeItem) UnmarshalJSON(data []byte) error {
+	var valueString string
+	if err := json.Unmarshal(data, &valueString); err == nil {
+		c.typ = "String"
+		c.String = valueString
+		return nil
+	}
+	var valueDouble float64
+	if err := json.Unmarshal(data, &valueDouble); err == nil {
+		c.typ = "Double"
+		c.Double = valueDouble
+		return nil
+	}
+	var valueBoolean bool
+	if err := json.Unmarshal(data, &valueBoolean); err == nil {
+		c.typ = "Boolean"
+		c.Boolean = valueBoolean
+		return nil
+	}
+	return fmt.Errorf("%s cannot be deserialized as a %T", data, c)
+}
+
+func (c CreateAutomationsRequestTriggerFilterValueThreeItem) MarshalJSON() ([]byte, error) {
+	if c.typ == "String" || c.String != "" {
+		return json.Marshal(c.String)
+	}
+	if c.typ == "Double" || c.Double != 0 {
+		return json.Marshal(c.Double)
+	}
+	if c.typ == "Boolean" || c.Boolean != false {
+		return json.Marshal(c.Boolean)
+	}
+	return nil, fmt.Errorf("type %T does not include a non-empty union type", c)
+}
+
+type CreateAutomationsRequestTriggerFilterValueThreeItemVisitor interface {
+	VisitString(string) error
+	VisitDouble(float64) error
+	VisitBoolean(bool) error
+}
+
+func (c *CreateAutomationsRequestTriggerFilterValueThreeItem) Accept(visitor CreateAutomationsRequestTriggerFilterValueThreeItemVisitor) error {
+	if c.typ == "String" || c.String != "" {
+		return visitor.VisitString(c.String)
+	}
+	if c.typ == "Double" || c.Double != 0 {
+		return visitor.VisitDouble(c.Double)
+	}
+	if c.typ == "Boolean" || c.Boolean != false {
+		return visitor.VisitBoolean(c.Boolean)
+	}
+	return fmt.Errorf("type %T does not include a non-empty union type", c)
 }
 
 type ListAutomationsRequestDirection string
@@ -1494,12 +1709,200 @@ func (u UpdateAutomationsRequestTriggerEvent) Ptr() *UpdateAutomationsRequestTri
 	return &u
 }
 
+type UpdateAutomationsRequestTriggerFilterValue struct {
+	String                                                          string
+	Double                                                          float64
+	Boolean                                                         bool
+	UpdateAutomationsRequestTriggerFilterValueThreeItemOptionalList []*UpdateAutomationsRequestTriggerFilterValueThreeItem
+
+	typ string
+}
+
+func (u *UpdateAutomationsRequestTriggerFilterValue) GetString() string {
+	if u == nil {
+		return ""
+	}
+	return u.String
+}
+
+func (u *UpdateAutomationsRequestTriggerFilterValue) GetDouble() float64 {
+	if u == nil {
+		return 0
+	}
+	return u.Double
+}
+
+func (u *UpdateAutomationsRequestTriggerFilterValue) GetBoolean() bool {
+	if u == nil {
+		return false
+	}
+	return u.Boolean
+}
+
+func (u *UpdateAutomationsRequestTriggerFilterValue) GetUpdateAutomationsRequestTriggerFilterValueThreeItemOptionalList() []*UpdateAutomationsRequestTriggerFilterValueThreeItem {
+	if u == nil {
+		return nil
+	}
+	return u.UpdateAutomationsRequestTriggerFilterValueThreeItemOptionalList
+}
+
+func (u *UpdateAutomationsRequestTriggerFilterValue) UnmarshalJSON(data []byte) error {
+	var valueString string
+	if err := json.Unmarshal(data, &valueString); err == nil {
+		u.typ = "String"
+		u.String = valueString
+		return nil
+	}
+	var valueDouble float64
+	if err := json.Unmarshal(data, &valueDouble); err == nil {
+		u.typ = "Double"
+		u.Double = valueDouble
+		return nil
+	}
+	var valueBoolean bool
+	if err := json.Unmarshal(data, &valueBoolean); err == nil {
+		u.typ = "Boolean"
+		u.Boolean = valueBoolean
+		return nil
+	}
+	var valueUpdateAutomationsRequestTriggerFilterValueThreeItemOptionalList []*UpdateAutomationsRequestTriggerFilterValueThreeItem
+	if err := json.Unmarshal(data, &valueUpdateAutomationsRequestTriggerFilterValueThreeItemOptionalList); err == nil {
+		u.typ = "UpdateAutomationsRequestTriggerFilterValueThreeItemOptionalList"
+		u.UpdateAutomationsRequestTriggerFilterValueThreeItemOptionalList = valueUpdateAutomationsRequestTriggerFilterValueThreeItemOptionalList
+		return nil
+	}
+	return fmt.Errorf("%s cannot be deserialized as a %T", data, u)
+}
+
+func (u UpdateAutomationsRequestTriggerFilterValue) MarshalJSON() ([]byte, error) {
+	if u.typ == "String" || u.String != "" {
+		return json.Marshal(u.String)
+	}
+	if u.typ == "Double" || u.Double != 0 {
+		return json.Marshal(u.Double)
+	}
+	if u.typ == "Boolean" || u.Boolean != false {
+		return json.Marshal(u.Boolean)
+	}
+	if u.typ == "UpdateAutomationsRequestTriggerFilterValueThreeItemOptionalList" || u.UpdateAutomationsRequestTriggerFilterValueThreeItemOptionalList != nil {
+		return json.Marshal(u.UpdateAutomationsRequestTriggerFilterValueThreeItemOptionalList)
+	}
+	return nil, fmt.Errorf("type %T does not include a non-empty union type", u)
+}
+
+type UpdateAutomationsRequestTriggerFilterValueVisitor interface {
+	VisitString(string) error
+	VisitDouble(float64) error
+	VisitBoolean(bool) error
+	VisitUpdateAutomationsRequestTriggerFilterValueThreeItemOptionalList([]*UpdateAutomationsRequestTriggerFilterValueThreeItem) error
+}
+
+func (u *UpdateAutomationsRequestTriggerFilterValue) Accept(visitor UpdateAutomationsRequestTriggerFilterValueVisitor) error {
+	if u.typ == "String" || u.String != "" {
+		return visitor.VisitString(u.String)
+	}
+	if u.typ == "Double" || u.Double != 0 {
+		return visitor.VisitDouble(u.Double)
+	}
+	if u.typ == "Boolean" || u.Boolean != false {
+		return visitor.VisitBoolean(u.Boolean)
+	}
+	if u.typ == "UpdateAutomationsRequestTriggerFilterValueThreeItemOptionalList" || u.UpdateAutomationsRequestTriggerFilterValueThreeItemOptionalList != nil {
+		return visitor.VisitUpdateAutomationsRequestTriggerFilterValueThreeItemOptionalList(u.UpdateAutomationsRequestTriggerFilterValueThreeItemOptionalList)
+	}
+	return fmt.Errorf("type %T does not include a non-empty union type", u)
+}
+
+type UpdateAutomationsRequestTriggerFilterValueThreeItem struct {
+	String  string
+	Double  float64
+	Boolean bool
+
+	typ string
+}
+
+func (u *UpdateAutomationsRequestTriggerFilterValueThreeItem) GetString() string {
+	if u == nil {
+		return ""
+	}
+	return u.String
+}
+
+func (u *UpdateAutomationsRequestTriggerFilterValueThreeItem) GetDouble() float64 {
+	if u == nil {
+		return 0
+	}
+	return u.Double
+}
+
+func (u *UpdateAutomationsRequestTriggerFilterValueThreeItem) GetBoolean() bool {
+	if u == nil {
+		return false
+	}
+	return u.Boolean
+}
+
+func (u *UpdateAutomationsRequestTriggerFilterValueThreeItem) UnmarshalJSON(data []byte) error {
+	var valueString string
+	if err := json.Unmarshal(data, &valueString); err == nil {
+		u.typ = "String"
+		u.String = valueString
+		return nil
+	}
+	var valueDouble float64
+	if err := json.Unmarshal(data, &valueDouble); err == nil {
+		u.typ = "Double"
+		u.Double = valueDouble
+		return nil
+	}
+	var valueBoolean bool
+	if err := json.Unmarshal(data, &valueBoolean); err == nil {
+		u.typ = "Boolean"
+		u.Boolean = valueBoolean
+		return nil
+	}
+	return fmt.Errorf("%s cannot be deserialized as a %T", data, u)
+}
+
+func (u UpdateAutomationsRequestTriggerFilterValueThreeItem) MarshalJSON() ([]byte, error) {
+	if u.typ == "String" || u.String != "" {
+		return json.Marshal(u.String)
+	}
+	if u.typ == "Double" || u.Double != 0 {
+		return json.Marshal(u.Double)
+	}
+	if u.typ == "Boolean" || u.Boolean != false {
+		return json.Marshal(u.Boolean)
+	}
+	return nil, fmt.Errorf("type %T does not include a non-empty union type", u)
+}
+
+type UpdateAutomationsRequestTriggerFilterValueThreeItemVisitor interface {
+	VisitString(string) error
+	VisitDouble(float64) error
+	VisitBoolean(bool) error
+}
+
+func (u *UpdateAutomationsRequestTriggerFilterValueThreeItem) Accept(visitor UpdateAutomationsRequestTriggerFilterValueThreeItemVisitor) error {
+	if u.typ == "String" || u.String != "" {
+		return visitor.VisitString(u.String)
+	}
+	if u.typ == "Double" || u.Double != 0 {
+		return visitor.VisitDouble(u.Double)
+	}
+	if u.typ == "Boolean" || u.Boolean != false {
+		return visitor.VisitBoolean(u.Boolean)
+	}
+	return fmt.Errorf("type %T does not include a non-empty union type", u)
+}
+
 var (
-	updateAutomationsRequestFieldID           = big.NewInt(1 << 0)
-	updateAutomationsRequestFieldName         = big.NewInt(1 << 1)
-	updateAutomationsRequestFieldSecrets      = big.NewInt(1 << 2)
-	updateAutomationsRequestFieldStatus       = big.NewInt(1 << 3)
-	updateAutomationsRequestFieldTriggerEvent = big.NewInt(1 << 4)
+	updateAutomationsRequestFieldID            = big.NewInt(1 << 0)
+	updateAutomationsRequestFieldName          = big.NewInt(1 << 1)
+	updateAutomationsRequestFieldSecrets       = big.NewInt(1 << 2)
+	updateAutomationsRequestFieldStatus        = big.NewInt(1 << 3)
+	updateAutomationsRequestFieldTriggerEvent  = big.NewInt(1 << 4)
+	updateAutomationsRequestFieldTriggerFilter = big.NewInt(1 << 5)
 )
 
 type UpdateAutomationsRequest struct {
@@ -1513,6 +1916,8 @@ type UpdateAutomationsRequest struct {
 	Status *UpdateAutomationsRequestStatus `json:"status,omitempty" url:"-"`
 	// The webhook event that enrolls the member it's about, such as `payment.succeeded`. `null` for an automation that only `POST /automations/{id}/trigger` enrolls into. Fixed once the automation has been published.
 	TriggerEvent *UpdateAutomationsRequestTriggerEvent `json:"trigger_event,omitempty" url:"-"`
+	// Webhook body fields the triggering event must match to enroll its member. `null` for every event. Each key is a dotted path into the trigger event's webhook `data`, such as `product.id`, and takes a value or a list of values. An event must match one value of every path. For `events.created`, paths go into one entry of the webhook's `events`.
+	TriggerFilter map[string]*UpdateAutomationsRequestTriggerFilterValue `json:"trigger_filter,omitempty" url:"-"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -1560,6 +1965,13 @@ func (u *UpdateAutomationsRequest) SetStatus(status *UpdateAutomationsRequestSta
 func (u *UpdateAutomationsRequest) SetTriggerEvent(triggerEvent *UpdateAutomationsRequestTriggerEvent) {
 	u.TriggerEvent = triggerEvent
 	u.require(updateAutomationsRequestFieldTriggerEvent)
+}
+
+// SetTriggerFilter sets the TriggerFilter field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateAutomationsRequest) SetTriggerFilter(triggerFilter map[string]*UpdateAutomationsRequestTriggerFilterValue) {
+	u.TriggerFilter = triggerFilter
+	u.require(updateAutomationsRequestFieldTriggerFilter)
 }
 
 func (u *UpdateAutomationsRequest) UnmarshalJSON(data []byte) error {
