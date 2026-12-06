@@ -3630,14 +3630,22 @@ func (l ListMethodsResponseDataItemUnavailableReason) Ptr() *ListMethodsResponse
 }
 
 var (
-	listMethodsResponseLimitsFieldCurrency = big.NewInt(1 << 0)
-	listMethodsResponseLimitsFieldInstant  = big.NewInt(1 << 1)
-	listMethodsResponseLimitsFieldObject   = big.NewInt(1 << 2)
-	listMethodsResponseLimitsFieldStandard = big.NewInt(1 << 3)
+	listMethodsResponseLimitsFieldCardDeposit = big.NewInt(1 << 0)
+	listMethodsResponseLimitsFieldCurrency    = big.NewInt(1 << 1)
+	listMethodsResponseLimitsFieldInstant     = big.NewInt(1 << 2)
+	listMethodsResponseLimitsFieldObject      = big.NewInt(1 << 3)
+	listMethodsResponseLimitsFieldStandard    = big.NewInt(1 << 4)
 )
+
+// listMethodsResponseLimitsNullableFields maps the wire names of ListMethodsResponseLimits's nullable fields (required or optional) to their field bits.
+var listMethodsResponseLimitsNullableFields = map[string]*big.Int{
+	"card_deposit": listMethodsResponseLimitsFieldCardDeposit,
+}
 
 // The live per-speed payout caps for the account in the requested currency — the numbers a payout request is validated against at submit time, so clients can cap an amount input at a value the request will accept. Only present when include_limits is true.
 type ListMethodsResponseLimits struct {
+	// Caps for an instant deposit from this balance to the account's own Whop card. A card deposit has its own daily allowance and restrictions, separate from a payout that leaves Whop. Null when the account has no approved card.
+	CardDeposit *ListMethodsResponseLimitsCardDeposit `json:"card_deposit,omitempty" url:"card_deposit,omitempty"`
 	// The currency the caps are denominated in.
 	Currency string `json:"currency" url:"currency"`
 	// Caps for instant-speed payouts, which additionally draw on pending funds.
@@ -3651,6 +3659,13 @@ type ListMethodsResponseLimits struct {
 
 	extraProperties map[string]interface{}
 	rawJSON         json.RawMessage
+}
+
+func (l *ListMethodsResponseLimits) GetCardDeposit() *ListMethodsResponseLimitsCardDeposit {
+	if l == nil {
+		return nil
+	}
+	return l.CardDeposit
 }
 
 func (l *ListMethodsResponseLimits) GetCurrency() string {
@@ -3697,6 +3712,13 @@ func (l *ListMethodsResponseLimits) require(field *big.Int) {
 	l.explicitFields = next
 }
 
+// SetCardDeposit sets the CardDeposit field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *ListMethodsResponseLimits) SetCardDeposit(cardDeposit *ListMethodsResponseLimitsCardDeposit) {
+	l.CardDeposit = cardDeposit
+	l.require(listMethodsResponseLimitsFieldCardDeposit)
+}
+
 // SetCurrency sets the Currency field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
 func (l *ListMethodsResponseLimits) SetCurrency(currency string) {
@@ -3737,6 +3759,13 @@ func (l *ListMethodsResponseLimits) UnmarshalJSON(data []byte) error {
 		return err
 	}
 	l.extraProperties = extraProperties
+	presentFields, err := internal.ExplicitFieldsFromJSON(data, listMethodsResponseLimitsNullableFields)
+	if err != nil {
+		return err
+	}
+	if presentFields != nil {
+		l.require(presentFields)
+	}
 	l.rawJSON = json.RawMessage(data)
 	return nil
 }
@@ -3765,6 +3794,214 @@ func (l *ListMethodsResponseLimits) String() string {
 		return value
 	}
 	return fmt.Sprintf("%#v", l)
+}
+
+var (
+	listMethodsResponseLimitsCardDepositFieldDailyAmountRemaining = big.NewInt(1 << 0)
+	listMethodsResponseLimitsCardDepositFieldErrorCode            = big.NewInt(1 << 1)
+	listMethodsResponseLimitsCardDepositFieldErrorMessage         = big.NewInt(1 << 2)
+	listMethodsResponseLimitsCardDepositFieldMaxAmount            = big.NewInt(1 << 3)
+	listMethodsResponseLimitsCardDepositFieldResetsAt             = big.NewInt(1 << 4)
+)
+
+// listMethodsResponseLimitsCardDepositNullableFields maps the wire names of ListMethodsResponseLimitsCardDeposit's nullable fields (required or optional) to their field bits.
+var listMethodsResponseLimitsCardDepositNullableFields = map[string]*big.Int{
+	"daily_amount_remaining": listMethodsResponseLimitsCardDepositFieldDailyAmountRemaining,
+	"error_code":             listMethodsResponseLimitsCardDepositFieldErrorCode,
+	"error_message":          listMethodsResponseLimitsCardDepositFieldErrorMessage,
+	"resets_at":              listMethodsResponseLimitsCardDepositFieldResetsAt,
+}
+
+// Caps for an instant deposit from this balance to the account's own Whop card. A card deposit has its own daily allowance and restrictions, separate from a payout that leaves Whop. Null when the account has no approved card.
+type ListMethodsResponseLimitsCardDeposit struct {
+	// How much of the account's daily card deposit allowance is left, in the requested currency. Null when the account is exempt from the daily cap.
+	DailyAmountRemaining *float64 `json:"daily_amount_remaining,omitempty" url:"daily_amount_remaining,omitempty"`
+	// Why instant card deposits are unavailable for this account, or null when they are available.
+	ErrorCode *ListMethodsResponseLimitsCardDepositErrorCode `json:"error_code,omitempty" url:"error_code,omitempty"`
+	// Human-readable form of error_code, or null when instant card deposits are available.
+	ErrorMessage *string `json:"error_message,omitempty" url:"error_message,omitempty"`
+	// The maximum amount an instant card deposit can move right now, in whole currency units. Already bounded by the remaining daily card deposit allowance, and by settled funds alone for an account that cannot yet use pending funds.
+	MaxAmount float64 `json:"max_amount" url:"max_amount"`
+	// When the daily card deposit allowance resets, or null when the account is exempt from the daily cap.
+	ResetsAt *time.Time `json:"resets_at,omitempty" url:"resets_at,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (l *ListMethodsResponseLimitsCardDeposit) GetDailyAmountRemaining() *float64 {
+	if l == nil {
+		return nil
+	}
+	return l.DailyAmountRemaining
+}
+
+func (l *ListMethodsResponseLimitsCardDeposit) GetErrorCode() *ListMethodsResponseLimitsCardDepositErrorCode {
+	if l == nil {
+		return nil
+	}
+	return l.ErrorCode
+}
+
+func (l *ListMethodsResponseLimitsCardDeposit) GetErrorMessage() *string {
+	if l == nil {
+		return nil
+	}
+	return l.ErrorMessage
+}
+
+func (l *ListMethodsResponseLimitsCardDeposit) GetMaxAmount() float64 {
+	if l == nil {
+		return 0
+	}
+	return l.MaxAmount
+}
+
+func (l *ListMethodsResponseLimitsCardDeposit) GetResetsAt() *time.Time {
+	if l == nil {
+		return nil
+	}
+	return l.ResetsAt
+}
+
+func (l *ListMethodsResponseLimitsCardDeposit) GetExtraProperties() map[string]interface{} {
+	if l == nil {
+		return nil
+	}
+	return l.extraProperties
+}
+
+func (l *ListMethodsResponseLimitsCardDeposit) require(field *big.Int) {
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
+	}
+	next.Or(next, field)
+	l.explicitFields = next
+}
+
+// SetDailyAmountRemaining sets the DailyAmountRemaining field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *ListMethodsResponseLimitsCardDeposit) SetDailyAmountRemaining(dailyAmountRemaining *float64) {
+	l.DailyAmountRemaining = dailyAmountRemaining
+	l.require(listMethodsResponseLimitsCardDepositFieldDailyAmountRemaining)
+}
+
+// SetErrorCode sets the ErrorCode field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *ListMethodsResponseLimitsCardDeposit) SetErrorCode(errorCode *ListMethodsResponseLimitsCardDepositErrorCode) {
+	l.ErrorCode = errorCode
+	l.require(listMethodsResponseLimitsCardDepositFieldErrorCode)
+}
+
+// SetErrorMessage sets the ErrorMessage field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *ListMethodsResponseLimitsCardDeposit) SetErrorMessage(errorMessage *string) {
+	l.ErrorMessage = errorMessage
+	l.require(listMethodsResponseLimitsCardDepositFieldErrorMessage)
+}
+
+// SetMaxAmount sets the MaxAmount field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *ListMethodsResponseLimitsCardDeposit) SetMaxAmount(maxAmount float64) {
+	l.MaxAmount = maxAmount
+	l.require(listMethodsResponseLimitsCardDepositFieldMaxAmount)
+}
+
+// SetResetsAt sets the ResetsAt field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *ListMethodsResponseLimitsCardDeposit) SetResetsAt(resetsAt *time.Time) {
+	l.ResetsAt = resetsAt
+	l.require(listMethodsResponseLimitsCardDepositFieldResetsAt)
+}
+
+func (l *ListMethodsResponseLimitsCardDeposit) UnmarshalJSON(data []byte) error {
+	type embed ListMethodsResponseLimitsCardDeposit
+	var unmarshaler = struct {
+		embed
+		ResetsAt *internal.DateTime `json:"resets_at,omitempty"`
+	}{
+		embed: embed(*l),
+	}
+	if err := json.Unmarshal(data, &unmarshaler); err != nil {
+		return err
+	}
+	*l = ListMethodsResponseLimitsCardDeposit(unmarshaler.embed)
+	l.ResetsAt = unmarshaler.ResetsAt.TimePtr()
+	extraProperties, err := internal.ExtractExtraProperties(data, *l)
+	if err != nil {
+		return err
+	}
+	l.extraProperties = extraProperties
+	presentFields, err := internal.ExplicitFieldsFromJSON(data, listMethodsResponseLimitsCardDepositNullableFields)
+	if err != nil {
+		return err
+	}
+	if presentFields != nil {
+		l.require(presentFields)
+	}
+	l.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (l *ListMethodsResponseLimitsCardDeposit) MarshalJSON() ([]byte, error) {
+	type embed ListMethodsResponseLimitsCardDeposit
+	var marshaler = struct {
+		embed
+		ResetsAt *internal.DateTime `json:"resets_at,omitempty"`
+	}{
+		embed:    embed(*l),
+		ResetsAt: internal.NewOptionalDateTime(l.ResetsAt),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, l.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (l *ListMethodsResponseLimitsCardDeposit) String() string {
+	if l == nil {
+		return "<nil>"
+	}
+	if len(l.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(l.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(l); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", l)
+}
+
+// Why instant card deposits are unavailable for this account, or null when they are available.
+type ListMethodsResponseLimitsCardDepositErrorCode string
+
+const (
+	ListMethodsResponseLimitsCardDepositErrorCodeAmountTooHigh            ListMethodsResponseLimitsCardDepositErrorCode = "amount_too_high"
+	ListMethodsResponseLimitsCardDepositErrorCodeAccountDailyLimitReached ListMethodsResponseLimitsCardDepositErrorCode = "account_daily_limit_reached"
+	ListMethodsResponseLimitsCardDepositErrorCodeRestrictedAccount        ListMethodsResponseLimitsCardDepositErrorCode = "restricted_account"
+	ListMethodsResponseLimitsCardDepositErrorCodeFeatureDisabled          ListMethodsResponseLimitsCardDepositErrorCode = "feature_disabled"
+)
+
+func NewListMethodsResponseLimitsCardDepositErrorCodeFromString(s string) (ListMethodsResponseLimitsCardDepositErrorCode, error) {
+	switch s {
+	case "amount_too_high":
+		return ListMethodsResponseLimitsCardDepositErrorCodeAmountTooHigh, nil
+	case "account_daily_limit_reached":
+		return ListMethodsResponseLimitsCardDepositErrorCodeAccountDailyLimitReached, nil
+	case "restricted_account":
+		return ListMethodsResponseLimitsCardDepositErrorCodeRestrictedAccount, nil
+	case "feature_disabled":
+		return ListMethodsResponseLimitsCardDepositErrorCodeFeatureDisabled, nil
+	}
+	var t ListMethodsResponseLimitsCardDepositErrorCode
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (l ListMethodsResponseLimitsCardDepositErrorCode) Ptr() *ListMethodsResponseLimitsCardDepositErrorCode {
+	return &l
 }
 
 var (
