@@ -36975,7 +36975,7 @@ client.Products.Create(
 <dl>
 <dd>
 
-**sendWelcomeMessage:** `*bool` — Whether to send an automated welcome message via support chat when a user joins this product. Defaults to true.
+**sendWelcomeMessage:** `*bool` — Deprecated: use `/api/v1/automations` to welcome new members. Whether to send an automated welcome message in a support chat when a user joins this product.
     
 </dd>
 </dl>
@@ -37255,7 +37255,7 @@ client.Products.Update(
 <dl>
 <dd>
 
-**sendWelcomeMessage:** `*bool` — Whether to send an automated welcome message via support chat when a user joins this product.
+**sendWelcomeMessage:** `*bool` — Deprecated: use `/api/v1/automations` to welcome new members. Whether to send an automated welcome message in a support chat when a user joins this product.
     
 </dd>
 </dl>

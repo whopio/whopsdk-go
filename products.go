@@ -72,7 +72,7 @@ type CreateProductsRequest struct {
 	RedirectPurchaseURL *string `json:"redirect_purchase_url,omitempty" url:"-"`
 	// The URL slug for the product's public link.
 	Route *string `json:"route,omitempty" url:"-"`
-	// Whether to send an automated welcome message via support chat when a user joins this product. Defaults to true.
+	// Deprecated: use `/api/v1/automations` to welcome new members. Whether to send an automated welcome message in a support chat when a user joins this product.
 	SendWelcomeMessage *bool `json:"send_welcome_message,omitempty" url:"-"`
 	// The display name of the product. Maximum 80 characters.
 	Title string `json:"title" url:"-"`
@@ -5768,7 +5768,7 @@ type UpdateProductsRequest struct {
 	Metadata map[string]any `json:"metadata,omitempty" url:"-"`
 	// The unique identifier of the tax classification code. See the available [product categories](https://docs.numeral.com/essentials/product-categories).
 	ProductTaxCodeID *string `json:"product_tax_code_id,omitempty" url:"-"`
-	// Whether to send an automated welcome message via support chat when a user joins this product.
+	// Deprecated: use `/api/v1/automations` to welcome new members. Whether to send an automated welcome message in a support chat when a user joins this product.
 	SendWelcomeMessage *bool `json:"send_welcome_message,omitempty" url:"-"`
 	// The display name of the product. Maximum 80 characters.
 	Title *string `json:"title,omitempty" url:"-"`
