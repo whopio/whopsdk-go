@@ -14850,6 +14850,22 @@ func TestSettersPostEventsCreatedPayloadDataEventsItemContext(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetAlart", func(t *testing.T) {
+		obj := &PostEventsCreatedPayloadDataEventsItemContext{}
+		var fernTestValueAlart *string
+		obj.SetAlart(fernTestValueAlart)
+		assert.Equal(t, fernTestValueAlart, obj.Alart)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetAleid", func(t *testing.T) {
+		obj := &PostEventsCreatedPayloadDataEventsItemContext{}
+		var fernTestValueAleid *string
+		obj.SetAleid(fernTestValueAleid)
+		assert.Equal(t, fernTestValueAleid, obj.Aleid)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 	t.Run("SetFbclid", func(t *testing.T) {
 		obj := &PostEventsCreatedPayloadDataEventsItemContext{}
 		var fernTestValueFbclid *string
@@ -14898,6 +14914,14 @@ func TestSettersPostEventsCreatedPayloadDataEventsItemContext(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetNewsbreakCid", func(t *testing.T) {
+		obj := &PostEventsCreatedPayloadDataEventsItemContext{}
+		var fernTestValueNewsbreakCid *string
+		obj.SetNewsbreakCid(fernTestValueNewsbreakCid)
+		assert.Equal(t, fernTestValueNewsbreakCid, obj.NewsbreakCid)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 	t.Run("SetRdtCid", func(t *testing.T) {
 		obj := &PostEventsCreatedPayloadDataEventsItemContext{}
 		var fernTestValueRdtCid *string
@@ -14911,6 +14935,14 @@ func TestSettersPostEventsCreatedPayloadDataEventsItemContext(t *testing.T) {
 		var fernTestValueSccid *string
 		obj.SetSccid(fernTestValueSccid)
 		assert.Equal(t, fernTestValueSccid, obj.Sccid)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetTblci", func(t *testing.T) {
+		obj := &PostEventsCreatedPayloadDataEventsItemContext{}
+		var fernTestValueTblci *string
+		obj.SetTblci(fernTestValueTblci)
+		assert.Equal(t, fernTestValueTblci, obj.Tblci)
 		assert.NotNil(t, obj.explicitFields)
 	})
 
@@ -15086,6 +15118,72 @@ func TestGettersPostEventsCreatedPayloadDataEventsItemContext(t *testing.T) {
 			}
 		}()
 		_ = obj.GetAdSetID() // Should return zero value
+	})
+
+	t.Run("GetAlart", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &PostEventsCreatedPayloadDataEventsItemContext{}
+		var expected *string
+		obj.Alart = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetAlart(), "getter should return the property value")
+	})
+
+	t.Run("GetAlart_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &PostEventsCreatedPayloadDataEventsItemContext{}
+		obj.Alart = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetAlart(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetAlart_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *PostEventsCreatedPayloadDataEventsItemContext
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetAlart() // Should return zero value
+	})
+
+	t.Run("GetAleid", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &PostEventsCreatedPayloadDataEventsItemContext{}
+		var expected *string
+		obj.Aleid = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetAleid(), "getter should return the property value")
+	})
+
+	t.Run("GetAleid_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &PostEventsCreatedPayloadDataEventsItemContext{}
+		obj.Aleid = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetAleid(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetAleid_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *PostEventsCreatedPayloadDataEventsItemContext
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetAleid() // Should return zero value
 	})
 
 	t.Run("GetFbclid", func(t *testing.T) {
@@ -15286,6 +15384,39 @@ func TestGettersPostEventsCreatedPayloadDataEventsItemContext(t *testing.T) {
 		_ = obj.GetMsclkid() // Should return zero value
 	})
 
+	t.Run("GetNewsbreakCid", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &PostEventsCreatedPayloadDataEventsItemContext{}
+		var expected *string
+		obj.NewsbreakCid = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetNewsbreakCid(), "getter should return the property value")
+	})
+
+	t.Run("GetNewsbreakCid_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &PostEventsCreatedPayloadDataEventsItemContext{}
+		obj.NewsbreakCid = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetNewsbreakCid(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetNewsbreakCid_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *PostEventsCreatedPayloadDataEventsItemContext
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetNewsbreakCid() // Should return zero value
+	})
+
 	t.Run("GetRdtCid", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
@@ -15350,6 +15481,39 @@ func TestGettersPostEventsCreatedPayloadDataEventsItemContext(t *testing.T) {
 			}
 		}()
 		_ = obj.GetSccid() // Should return zero value
+	})
+
+	t.Run("GetTblci", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &PostEventsCreatedPayloadDataEventsItemContext{}
+		var expected *string
+		obj.Tblci = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetTblci(), "getter should return the property value")
+	})
+
+	t.Run("GetTblci_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &PostEventsCreatedPayloadDataEventsItemContext{}
+		obj.Tblci = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetTblci(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetTblci_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *PostEventsCreatedPayloadDataEventsItemContext
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetTblci() // Should return zero value
 	})
 
 	t.Run("GetTtclid", func(t *testing.T) {
@@ -15745,6 +15909,68 @@ func TestSettersMarkExplicitPostEventsCreatedPayloadDataEventsItemContext(t *tes
 		// It verifies that setting a field via setter allows successful JSON round-trip
 	})
 
+	t.Run("SetAlart_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &PostEventsCreatedPayloadDataEventsItemContext{}
+		var fernTestValueAlart *string
+
+		// Act
+		obj.SetAlart(fernTestValueAlart)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetAleid_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &PostEventsCreatedPayloadDataEventsItemContext{}
+		var fernTestValueAleid *string
+
+		// Act
+		obj.SetAleid(fernTestValueAleid)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
 	t.Run("SetFbclid_MarksExplicit", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
@@ -15931,6 +16157,37 @@ func TestSettersMarkExplicitPostEventsCreatedPayloadDataEventsItemContext(t *tes
 		// It verifies that setting a field via setter allows successful JSON round-trip
 	})
 
+	t.Run("SetNewsbreakCid_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &PostEventsCreatedPayloadDataEventsItemContext{}
+		var fernTestValueNewsbreakCid *string
+
+		// Act
+		obj.SetNewsbreakCid(fernTestValueNewsbreakCid)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
 	t.Run("SetRdtCid_MarksExplicit", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
@@ -15970,6 +16227,37 @@ func TestSettersMarkExplicitPostEventsCreatedPayloadDataEventsItemContext(t *tes
 
 		// Act
 		obj.SetSccid(fernTestValueSccid)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetTblci_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &PostEventsCreatedPayloadDataEventsItemContext{}
+		var fernTestValueTblci *string
+
+		// Act
+		obj.SetTblci(fernTestValueTblci)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -19935,14 +20223,18 @@ func TestOptionalNullableRoundTripPostEventsCreatedPayloadDataEventsItemContext(
 		"ad_campaign_id",
 		"ad_id",
 		"ad_set_id",
+		"alart",
+		"aleid",
 		"fbclid",
 		"gbraid",
 		"gclid",
 		"ig_sid",
 		"li_fat_id",
 		"msclkid",
+		"newsbreak_cid",
 		"rdt_cid",
 		"sccid",
+		"tblci",
 		"ttclid",
 		"twclid",
 		"utm_campaign",
@@ -19964,7 +20256,7 @@ func TestOptionalNullableRoundTripPostEventsCreatedPayloadDataEventsItemContext(
 	t.Run("NullPreserved", func(t *testing.T) {
 		t.Parallel()
 		var obj PostEventsCreatedPayloadDataEventsItemContext
-		require.NoError(t, json.Unmarshal([]byte(`{"ad_campaign_id":null,"ad_id":null,"ad_set_id":null,"fbclid":null,"gbraid":null,"gclid":null,"ig_sid":null,"li_fat_id":null,"msclkid":null,"rdt_cid":null,"sccid":null,"ttclid":null,"twclid":null,"utm_campaign":null,"utm_content":null,"utm_id":null,"utm_medium":null,"utm_source":null,"utm_term":null,"wbraid":null}`), &obj))
+		require.NoError(t, json.Unmarshal([]byte(`{"ad_campaign_id":null,"ad_id":null,"ad_set_id":null,"alart":null,"aleid":null,"fbclid":null,"gbraid":null,"gclid":null,"ig_sid":null,"li_fat_id":null,"msclkid":null,"newsbreak_cid":null,"rdt_cid":null,"sccid":null,"tblci":null,"ttclid":null,"twclid":null,"utm_campaign":null,"utm_content":null,"utm_id":null,"utm_medium":null,"utm_source":null,"utm_term":null,"wbraid":null}`), &obj))
 		result := marshalToMap(t, &obj)
 		for _, key := range optionalNullableKeys {
 			value, ok := result[key]

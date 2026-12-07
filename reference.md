@@ -4793,7 +4793,7 @@ client.AdPixels.Create(
 <dl>
 <dd>
 
-**accessToken:** `string` — A credential that can send events to the pixel on the ad platform. For `meta`, a Conversions API access token. For `tiktok`, an Events API access token. For `thrad`, an API key with `events:write` for the tag. For `google`, the JSON key of a Google Cloud service account. Give the service account Standard access to the Google Ads account. In its project, turn on the Google Ads API and the Data Manager API. The project also needs Explorer access or higher to the Google Ads API. Use a service account made only for Whop, with no roles in its project. Whop never returns it.
+**accessToken:** `string` — A credential that can send events to the pixel on the ad platform. For `meta`, a Conversions API access token. For `tiktok`, an Events API access token. For `thrad`, an API key with `events:write` for the tag. For `applovin`, a Conversion API key. For `taboola`, paste the account ID again to confirm. For `newsbreak`, an Access-Token for the ad account. For `google`, the JSON key of a Google Cloud service account. Give the service account Standard access to the Google Ads account. In its project, turn on the Google Ads API and the Data Manager API. The project also needs Explorer access or higher to the Google Ads API. Use a service account made only for Whop, with no roles in its project. Whop never returns it.
     
 </dd>
 </dl>
@@ -4809,7 +4809,7 @@ client.AdPixels.Create(
 <dl>
 <dd>
 
-**externalID:** `string` — The pixel's ID on the ad platform: a Meta pixel or dataset ID, TikTok pixel code, Google Ads customer ID, or Thrad tag ID.
+**externalID:** `string` — The pixel's ID on Meta, TikTok, Google, Thrad, AppLovin, Taboola, or NewsBreak.
     
 </dd>
 </dl>
@@ -4992,7 +4992,7 @@ client.AdPixels.Update(
 <dl>
 <dd>
 
-**accessToken:** `string` — A credential that can send events to the pixel on the ad platform. For `meta`, a Conversions API access token. For `tiktok`, an Events API access token. For `thrad`, an API key with `events:write` for the tag. For `google`, the JSON key of a Google Cloud service account. Give the service account Standard access to the Google Ads account. In its project, turn on the Google Ads API and the Data Manager API. The project also needs Explorer access or higher to the Google Ads API. Use a service account made only for Whop, with no roles in its project. Whop never returns it.
+**accessToken:** `string` — A credential that can send events to the pixel on the ad platform. For `meta`, a Conversions API access token. For `tiktok`, an Events API access token. For `thrad`, an API key with `events:write` for the tag. For `applovin`, a Conversion API key. For `taboola`, paste the account ID again to confirm. For `newsbreak`, an Access-Token for the ad account. For `google`, the JSON key of a Google Cloud service account. Give the service account Standard access to the Google Ads account. In its project, turn on the Google Ads API and the Data Manager API. The project also needs Explorer access or higher to the Google Ads API. Use a service account made only for Whop, with no roles in its project. Whop never returns it.
     
 </dd>
 </dl>
@@ -30159,6 +30159,74 @@ client.PartnerReferralRequests.Retrieve(
 <dd>
 
 **id:** `string` — Partner referral request ID, prefixed `prfr_`.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.PartnerReferralRequests.Update(ID, request) -> *whopsdk.PartnerReferralRequest</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Updates the name of one of your referral links. Only the partner who owns the link can update it. The partner must be enrolled and not suspended. Other request types return a `400`.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```go
+request := &whopsdk.UpdatePartnerReferralRequestsRequest{
+    ID: "id",
+}
+client.PartnerReferralRequests.Update(
+    context.TODO(),
+    request,
+)
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**id:** `string` — Partner referral request ID, prefixed `prfr_`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**name:** `*string` — Name of the referral link, up to 255 characters. Spaces at the start and end are removed. Send `null` to remove the name. An empty string does the same.
     
 </dd>
 </dl>

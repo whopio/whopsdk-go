@@ -17,11 +17,11 @@ var (
 )
 
 type CreateAdPixelsRequest struct {
-	// A credential that can send events to the pixel on the ad platform. For `meta`, a Conversions API access token. For `tiktok`, an Events API access token. For `thrad`, an API key with `events:write` for the tag. For `google`, the JSON key of a Google Cloud service account. Give the service account Standard access to the Google Ads account. In its project, turn on the Google Ads API and the Data Manager API. The project also needs Explorer access or higher to the Google Ads API. Use a service account made only for Whop, with no roles in its project. Whop never returns it.
+	// A credential that can send events to the pixel on the ad platform. For `meta`, a Conversions API access token. For `tiktok`, an Events API access token. For `thrad`, an API key with `events:write` for the tag. For `applovin`, a Conversion API key. For `taboola`, paste the account ID again to confirm. For `newsbreak`, an Access-Token for the ad account. For `google`, the JSON key of a Google Cloud service account. Give the service account Standard access to the Google Ads account. In its project, turn on the Google Ads API and the Data Manager API. The project also needs Explorer access or higher to the Google Ads API. Use a service account made only for Whop, with no roles in its project. Whop never returns it.
 	AccessToken string `json:"access_token" url:"-"`
 	// The business whose claimed campaigns send conversions to this pixel, prefixed `biz_`. You must have claimed at least one of its campaigns.
 	AccountID string `json:"account_id" url:"-"`
-	// The pixel's ID on the ad platform: a Meta pixel or dataset ID, TikTok pixel code, Google Ads customer ID, or Thrad tag ID.
+	// The pixel's ID on Meta, TikTok, Google, Thrad, AppLovin, Taboola, or NewsBreak.
 	ExternalID string `json:"external_id" url:"-"`
 	// The ad platform the pixel belongs to.
 	Platform CreateAdPixelsRequestPlatform `json:"platform" url:"-"`
@@ -258,7 +258,7 @@ type AdPixel struct {
 	CreatedAt string `json:"created_at" url:"created_at"`
 	// Why the ad platform rejected the last delivery. Null unless `status` is `errored`.
 	ErrorMessage *string `json:"error_message,omitempty" url:"error_message,omitempty"`
-	// The pixel's ID on the ad platform: a Meta pixel or dataset ID, TikTok pixel code, Google Ads customer ID, or Thrad tag ID.
+	// The pixel's ID on Meta, TikTok, Google, Thrad, AppLovin, Taboola, or NewsBreak.
 	ExternalID string `json:"external_id" url:"external_id"`
 	// Ad pixel ID, prefixed `adpx_`.
 	ID string `json:"id" url:"id"`
@@ -487,10 +487,13 @@ func (a *AdPixel) String() string {
 type AdPixelPlatform string
 
 const (
-	AdPixelPlatformMeta   AdPixelPlatform = "meta"
-	AdPixelPlatformTiktok AdPixelPlatform = "tiktok"
-	AdPixelPlatformGoogle AdPixelPlatform = "google"
-	AdPixelPlatformThrad  AdPixelPlatform = "thrad"
+	AdPixelPlatformMeta      AdPixelPlatform = "meta"
+	AdPixelPlatformTiktok    AdPixelPlatform = "tiktok"
+	AdPixelPlatformGoogle    AdPixelPlatform = "google"
+	AdPixelPlatformThrad     AdPixelPlatform = "thrad"
+	AdPixelPlatformApplovin  AdPixelPlatform = "applovin"
+	AdPixelPlatformTaboola   AdPixelPlatform = "taboola"
+	AdPixelPlatformNewsbreak AdPixelPlatform = "newsbreak"
 )
 
 func NewAdPixelPlatformFromString(s string) (AdPixelPlatform, error) {
@@ -503,6 +506,12 @@ func NewAdPixelPlatformFromString(s string) (AdPixelPlatform, error) {
 		return AdPixelPlatformGoogle, nil
 	case "thrad":
 		return AdPixelPlatformThrad, nil
+	case "applovin":
+		return AdPixelPlatformApplovin, nil
+	case "taboola":
+		return AdPixelPlatformTaboola, nil
+	case "newsbreak":
+		return AdPixelPlatformNewsbreak, nil
 	}
 	var t AdPixelPlatform
 	return "", fmt.Errorf("%s is not a valid %T", s, t)
@@ -542,10 +551,13 @@ func (a AdPixelStatus) Ptr() *AdPixelStatus {
 type CreateAdPixelsRequestPlatform string
 
 const (
-	CreateAdPixelsRequestPlatformMeta   CreateAdPixelsRequestPlatform = "meta"
-	CreateAdPixelsRequestPlatformTiktok CreateAdPixelsRequestPlatform = "tiktok"
-	CreateAdPixelsRequestPlatformGoogle CreateAdPixelsRequestPlatform = "google"
-	CreateAdPixelsRequestPlatformThrad  CreateAdPixelsRequestPlatform = "thrad"
+	CreateAdPixelsRequestPlatformMeta      CreateAdPixelsRequestPlatform = "meta"
+	CreateAdPixelsRequestPlatformTiktok    CreateAdPixelsRequestPlatform = "tiktok"
+	CreateAdPixelsRequestPlatformGoogle    CreateAdPixelsRequestPlatform = "google"
+	CreateAdPixelsRequestPlatformThrad     CreateAdPixelsRequestPlatform = "thrad"
+	CreateAdPixelsRequestPlatformApplovin  CreateAdPixelsRequestPlatform = "applovin"
+	CreateAdPixelsRequestPlatformTaboola   CreateAdPixelsRequestPlatform = "taboola"
+	CreateAdPixelsRequestPlatformNewsbreak CreateAdPixelsRequestPlatform = "newsbreak"
 )
 
 func NewCreateAdPixelsRequestPlatformFromString(s string) (CreateAdPixelsRequestPlatform, error) {
@@ -558,6 +570,12 @@ func NewCreateAdPixelsRequestPlatformFromString(s string) (CreateAdPixelsRequest
 		return CreateAdPixelsRequestPlatformGoogle, nil
 	case "thrad":
 		return CreateAdPixelsRequestPlatformThrad, nil
+	case "applovin":
+		return CreateAdPixelsRequestPlatformApplovin, nil
+	case "taboola":
+		return CreateAdPixelsRequestPlatformTaboola, nil
+	case "newsbreak":
+		return CreateAdPixelsRequestPlatformNewsbreak, nil
 	}
 	var t CreateAdPixelsRequestPlatform
 	return "", fmt.Errorf("%s is not a valid %T", s, t)
@@ -967,7 +985,7 @@ var (
 type UpdateAdPixelsRequest struct {
 	// Ad pixel ID, prefixed `adpx_`.
 	ID string `json:"-" url:"-"`
-	// A credential that can send events to the pixel on the ad platform. For `meta`, a Conversions API access token. For `tiktok`, an Events API access token. For `thrad`, an API key with `events:write` for the tag. For `google`, the JSON key of a Google Cloud service account. Give the service account Standard access to the Google Ads account. In its project, turn on the Google Ads API and the Data Manager API. The project also needs Explorer access or higher to the Google Ads API. Use a service account made only for Whop, with no roles in its project. Whop never returns it.
+	// A credential that can send events to the pixel on the ad platform. For `meta`, a Conversions API access token. For `tiktok`, an Events API access token. For `thrad`, an API key with `events:write` for the tag. For `applovin`, a Conversion API key. For `taboola`, paste the account ID again to confirm. For `newsbreak`, an Access-Token for the ad account. For `google`, the JSON key of a Google Cloud service account. Give the service account Standard access to the Google Ads account. In its project, turn on the Google Ads API and the Data Manager API. The project also needs Explorer access or higher to the Google Ads API. Use a service account made only for Whop, with no roles in its project. Whop never returns it.
 	AccessToken string `json:"access_token" url:"-"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted

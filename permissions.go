@@ -238,6 +238,7 @@ const (
 	PermissionActionPartnerReferralRequestCreate      PermissionAction = "partner:referral_request:create"
 	PermissionActionPartnerReferralRequestDecline     PermissionAction = "partner:referral_request:decline"
 	PermissionActionPartnerReferralRequestRead        PermissionAction = "partner:referral_request:read"
+	PermissionActionPartnerReferralRequestUpdate      PermissionAction = "partner:referral_request:update"
 	PermissionActionPaymentBasicExport                PermissionAction = "payment:basic:export"
 	PermissionActionPaymentBasicRead                  PermissionAction = "payment:basic:read"
 	PermissionActionPaymentCharge                     PermissionAction = "payment:charge"
@@ -730,6 +731,8 @@ func NewPermissionActionFromString(s string) (PermissionAction, error) {
 		return PermissionActionPartnerReferralRequestDecline, nil
 	case "partner:referral_request:read":
 		return PermissionActionPartnerReferralRequestRead, nil
+	case "partner:referral_request:update":
+		return PermissionActionPartnerReferralRequestUpdate, nil
 	case "payment:basic:export":
 		return PermissionActionPaymentBasicExport, nil
 	case "payment:basic:read":

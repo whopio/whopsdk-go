@@ -2159,6 +2159,27 @@ func TestEnumAdPixelPlatform(t *testing.T) {
 		assert.Equal(t, AdPixelPlatform("thrad"), val, "enum value should match expected wire value")
 	})
 
+	t.Run("NewFromString_applovin", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAdPixelPlatformFromString("applovin")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AdPixelPlatform("applovin"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_taboola", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAdPixelPlatformFromString("taboola")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AdPixelPlatform("taboola"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_newsbreak", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAdPixelPlatformFromString("newsbreak")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AdPixelPlatform("newsbreak"), val, "enum value should match expected wire value")
+	})
+
 	t.Run("NewFromString_Invalid", func(t *testing.T) {
 		_, err := NewAdPixelPlatformFromString("invalid_value_that_does_not_exist")
 		assert.Error(t, err)
@@ -2236,6 +2257,27 @@ func TestEnumCreateAdPixelsRequestPlatform(t *testing.T) {
 		val, err := NewCreateAdPixelsRequestPlatformFromString("thrad")
 		assert.NoError(t, err, "valid enum value should not return error")
 		assert.Equal(t, CreateAdPixelsRequestPlatform("thrad"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_applovin", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewCreateAdPixelsRequestPlatformFromString("applovin")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, CreateAdPixelsRequestPlatform("applovin"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_taboola", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewCreateAdPixelsRequestPlatformFromString("taboola")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, CreateAdPixelsRequestPlatform("taboola"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_newsbreak", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewCreateAdPixelsRequestPlatformFromString("newsbreak")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, CreateAdPixelsRequestPlatform("newsbreak"), val, "enum value should match expected wire value")
 	})
 
 	t.Run("NewFromString_Invalid", func(t *testing.T) {

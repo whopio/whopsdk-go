@@ -524,14 +524,15 @@ var (
 	partnerReferralRequestFieldLead             = big.NewInt(1 << 6)
 	partnerReferralRequestFieldMaxRedemptions   = big.NewInt(1 << 7)
 	partnerReferralRequestFieldMemberID         = big.NewInt(1 << 8)
-	partnerReferralRequestFieldPartner          = big.NewInt(1 << 9)
-	partnerReferralRequestFieldReferringAccount = big.NewInt(1 << 10)
-	partnerReferralRequestFieldRequestType      = big.NewInt(1 << 11)
-	partnerReferralRequestFieldRewards          = big.NewInt(1 << 12)
-	partnerReferralRequestFieldStatus           = big.NewInt(1 << 13)
-	partnerReferralRequestFieldStatusReason     = big.NewInt(1 << 14)
-	partnerReferralRequestFieldUpdatedAt        = big.NewInt(1 << 15)
-	partnerReferralRequestFieldUser             = big.NewInt(1 << 16)
+	partnerReferralRequestFieldName             = big.NewInt(1 << 9)
+	partnerReferralRequestFieldPartner          = big.NewInt(1 << 10)
+	partnerReferralRequestFieldReferringAccount = big.NewInt(1 << 11)
+	partnerReferralRequestFieldRequestType      = big.NewInt(1 << 12)
+	partnerReferralRequestFieldRewards          = big.NewInt(1 << 13)
+	partnerReferralRequestFieldStatus           = big.NewInt(1 << 14)
+	partnerReferralRequestFieldStatusReason     = big.NewInt(1 << 15)
+	partnerReferralRequestFieldUpdatedAt        = big.NewInt(1 << 16)
+	partnerReferralRequestFieldUser             = big.NewInt(1 << 17)
 )
 
 // partnerReferralRequestNullableFields maps the wire names of PartnerReferralRequest's nullable fields (required or optional) to their field bits.
@@ -543,6 +544,7 @@ var partnerReferralRequestNullableFields = map[string]*big.Int{
 	"lead":               partnerReferralRequestFieldLead,
 	"max_redemptions":    partnerReferralRequestFieldMaxRedemptions,
 	"member_id":          partnerReferralRequestFieldMemberID,
+	"name":               partnerReferralRequestFieldName,
 	"referring_account":  partnerReferralRequestFieldReferringAccount,
 	"status":             partnerReferralRequestFieldStatus,
 	"status_reason":      partnerReferralRequestFieldStatusReason,
@@ -568,6 +570,8 @@ type PartnerReferralRequest struct {
 	MaxRedemptions *int `json:"max_redemptions,omitempty" url:"max_redemptions,omitempty"`
 	// The partner's member record this referral was created for, prefixed `mber_`, when their role on that business is held on their member record. `null` otherwise.
 	MemberID *string `json:"member_id,omitempty" url:"member_id,omitempty"`
+	// Name of the referral link, up to 255 characters. `null` when the link has no name or the request is not a link.
+	Name *string `json:"name,omitempty" url:"name,omitempty"`
 	// Public profile of the partner associated with this referral request.
 	Partner *UserSummary `json:"partner" url:"partner"`
 	// The partner's team account that this referral counts toward. `null` for a personal referral. A lead offer counts toward the partner-mode team where the partner earned the most in the last 30 days, or the newest on a tie. It is set when the offer is made.
@@ -653,6 +657,13 @@ func (p *PartnerReferralRequest) GetMemberID() *string {
 		return nil
 	}
 	return p.MemberID
+}
+
+func (p *PartnerReferralRequest) GetName() *string {
+	if p == nil {
+		return nil
+	}
+	return p.Name
 }
 
 func (p *PartnerReferralRequest) GetPartner() *UserSummary {
@@ -788,6 +799,13 @@ func (p *PartnerReferralRequest) SetMaxRedemptions(maxRedemptions *int) {
 func (p *PartnerReferralRequest) SetMemberID(memberID *string) {
 	p.MemberID = memberID
 	p.require(partnerReferralRequestFieldMemberID)
+}
+
+// SetName sets the Name field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PartnerReferralRequest) SetName(name *string) {
+	p.Name = name
+	p.require(partnerReferralRequestFieldName)
 }
 
 // SetPartner sets the Partner field and marks it as non-optional;
@@ -1476,7 +1494,7 @@ type CreatePartnerReferralRequestsRequestBody struct {
 	CreatePartnerReferralRequestsRequestBodyTargetUserID   *CreatePartnerReferralRequestsRequestBodyTargetUserID
 	CreatePartnerReferralRequestsRequestBodyTargetUsername *CreatePartnerReferralRequestsRequestBodyTargetUsername
 	CreatePartnerReferralRequestsRequestBodyTargetEmail    *CreatePartnerReferralRequestsRequestBodyTargetEmail
-	// Create your own referral link with an optional custom code and redemption limit. Without configuration, returns your oldest saved link for the selected team membership, or your personal context when `authorized_user_id` is omitted, creating a random code when none exists.
+	// Create your own referral link with an optional name, custom code and redemption limit. Send none of them to get your oldest saved link instead. That is the link for the selected team membership, or your personal link when `authorized_user_id` is omitted. When no saved link exists, a link with a random code is created.
 	CreatePartnerReferralRequestsRequestBodyCode *CreatePartnerReferralRequestsRequestBodyCode
 
 	typ string
@@ -1565,7 +1583,7 @@ func (c *CreatePartnerReferralRequestsRequestBody) UnmarshalJSON(data []byte) er
 			return nil
 		}
 	}
-	if internal.MatchesObjectKeys(data, []string{"authorized_user_id", "code", "max_redemptions", "member_id", "partner_id", "request_type"}, []string{"request_type"}) {
+	if internal.MatchesObjectKeys(data, []string{"authorized_user_id", "code", "max_redemptions", "member_id", "name", "partner_id", "request_type"}, []string{"request_type"}) {
 		valueCreatePartnerReferralRequestsRequestBodyCode := new(CreatePartnerReferralRequestsRequestBodyCode)
 		if err := json.Unmarshal(data, &valueCreatePartnerReferralRequestsRequestBodyCode); err == nil {
 			c.typ = "CreatePartnerReferralRequestsRequestBodyCode"
@@ -1960,16 +1978,18 @@ var (
 	createPartnerReferralRequestsRequestBodyCodeFieldCode             = big.NewInt(1 << 1)
 	createPartnerReferralRequestsRequestBodyCodeFieldMaxRedemptions   = big.NewInt(1 << 2)
 	createPartnerReferralRequestsRequestBodyCodeFieldMemberID         = big.NewInt(1 << 3)
-	createPartnerReferralRequestsRequestBodyCodeFieldPartnerID        = big.NewInt(1 << 4)
-	createPartnerReferralRequestsRequestBodyCodeFieldRequestType      = big.NewInt(1 << 5)
+	createPartnerReferralRequestsRequestBodyCodeFieldName             = big.NewInt(1 << 4)
+	createPartnerReferralRequestsRequestBodyCodeFieldPartnerID        = big.NewInt(1 << 5)
+	createPartnerReferralRequestsRequestBodyCodeFieldRequestType      = big.NewInt(1 << 6)
 )
 
 // createPartnerReferralRequestsRequestBodyCodeNullableFields maps the wire names of CreatePartnerReferralRequestsRequestBodyCode's nullable fields (required or optional) to their field bits.
 var createPartnerReferralRequestsRequestBodyCodeNullableFields = map[string]*big.Int{
 	"max_redemptions": createPartnerReferralRequestsRequestBodyCodeFieldMaxRedemptions,
+	"name":            createPartnerReferralRequestsRequestBodyCodeFieldName,
 }
 
-// Create your own referral link with an optional custom code and redemption limit. Without configuration, returns your oldest saved link for the selected team membership, or your personal context when `authorized_user_id` is omitted, creating a random code when none exists.
+// Create your own referral link with an optional name, custom code and redemption limit. Send none of them to get your oldest saved link instead. That is the link for the selected team membership, or your personal link when `authorized_user_id` is omitted. When no saved link exists, a link with a random code is created.
 type CreatePartnerReferralRequestsRequestBodyCode struct {
 	// The partner's team membership on the business this link is made for, prefixed `ausr_`. Omit for a personal link.
 	AuthorizedUserID *string `json:"authorized_user_id,omitempty" url:"authorized_user_id,omitempty"`
@@ -1979,7 +1999,9 @@ type CreatePartnerReferralRequestsRequestBodyCode struct {
 	MaxRedemptions *int `json:"max_redemptions,omitempty" url:"max_redemptions,omitempty"`
 	// The partner's member record on the business this link is made for, prefixed `mber_`, when their role there is held on their member record. Send this or `authorized_user_id`, not both.
 	MemberID *string `json:"member_id,omitempty" url:"member_id,omitempty"`
-	// Optional. Your own partner ID, prefixed `user_`; you cannot create a link for another partner.
+	// Name of the referral link, up to 255 characters. Spaces at the start and end are removed. A name creates a new link instead of returning a saved one.
+	Name *string `json:"name,omitempty" url:"name,omitempty"`
+	// Optional. Your own partner ID, prefixed `user_`. You cannot create a link for another partner.
 	PartnerID *string `json:"partner_id,omitempty" url:"partner_id,omitempty"`
 	// Create or retrieve a reusable referral link without requesting attribution for an existing business.
 	RequestType CreatePartnerReferralRequestsRequestBodyCodeRequestType `json:"request_type" url:"request_type"`
@@ -2017,6 +2039,13 @@ func (c *CreatePartnerReferralRequestsRequestBodyCode) GetMemberID() *string {
 		return nil
 	}
 	return c.MemberID
+}
+
+func (c *CreatePartnerReferralRequestsRequestBodyCode) GetName() *string {
+	if c == nil {
+		return nil
+	}
+	return c.Name
 }
 
 func (c *CreatePartnerReferralRequestsRequestBodyCode) GetPartnerID() *string {
@@ -2075,6 +2104,13 @@ func (c *CreatePartnerReferralRequestsRequestBodyCode) SetMaxRedemptions(maxRede
 func (c *CreatePartnerReferralRequestsRequestBodyCode) SetMemberID(memberID *string) {
 	c.MemberID = memberID
 	c.require(createPartnerReferralRequestsRequestBodyCodeFieldMemberID)
+}
+
+// SetName sets the Name field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreatePartnerReferralRequestsRequestBodyCode) SetName(name *string) {
+	c.Name = name
+	c.require(createPartnerReferralRequestsRequestBodyCodeFieldName)
 }
 
 // SetPartnerID sets the PartnerID field and marks it as non-optional;
@@ -2867,4 +2903,63 @@ func (l *ListPartnerReferralRequestsResponsePageInfo) String() string {
 		return value
 	}
 	return fmt.Sprintf("%#v", l)
+}
+
+var (
+	updatePartnerReferralRequestsRequestFieldID   = big.NewInt(1 << 0)
+	updatePartnerReferralRequestsRequestFieldName = big.NewInt(1 << 1)
+)
+
+type UpdatePartnerReferralRequestsRequest struct {
+	// Partner referral request ID, prefixed `prfr_`.
+	ID string `json:"-" url:"-"`
+	// Name of the referral link, up to 255 characters. Spaces at the start and end are removed. Send `null` to remove the name. An empty string does the same.
+	Name *string `json:"name,omitempty" url:"-"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+}
+
+func (u *UpdatePartnerReferralRequestsRequest) require(field *big.Int) {
+	next := new(big.Int)
+	if u.explicitFields != nil {
+		next.Set(u.explicitFields)
+	}
+	next.Or(next, field)
+	u.explicitFields = next
+}
+
+// SetID sets the ID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdatePartnerReferralRequestsRequest) SetID(id string) {
+	u.ID = id
+	u.require(updatePartnerReferralRequestsRequestFieldID)
+}
+
+// SetName sets the Name field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdatePartnerReferralRequestsRequest) SetName(name *string) {
+	u.Name = name
+	u.require(updatePartnerReferralRequestsRequestFieldName)
+}
+
+func (u *UpdatePartnerReferralRequestsRequest) UnmarshalJSON(data []byte) error {
+	type unmarshaler UpdatePartnerReferralRequestsRequest
+	var body unmarshaler
+	if err := json.Unmarshal(data, &body); err != nil {
+		return err
+	}
+	*u = UpdatePartnerReferralRequestsRequest(body)
+	return nil
+}
+
+func (u *UpdatePartnerReferralRequestsRequest) MarshalJSON() ([]byte, error) {
+	type embed UpdatePartnerReferralRequestsRequest
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*u),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, u.explicitFields)
+	return json.Marshal(explicitMarshaler)
 }

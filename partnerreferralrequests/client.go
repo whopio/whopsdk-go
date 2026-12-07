@@ -175,6 +175,33 @@ func (c *Client) Retrieve(
 	return response.Body, nil
 }
 
+// Updates the name of one of your referral links. Only the partner who owns the link can update it. The partner must be enrolled and not suspended. Other request types return a `400`.
+//
+// Example:
+//
+//	request := &whopsdk.UpdatePartnerReferralRequestsRequest{
+//	    ID: "id",
+//	}
+//	client.PartnerReferralRequests.Update(
+//	    context.TODO(),
+//	    request,
+//	)
+func (c *Client) Update(
+	ctx context.Context,
+	request *whopsdk.UpdatePartnerReferralRequestsRequest,
+	opts ...option.RequestOption,
+) (*whopsdk.PartnerReferralRequest, error) {
+	response, err := c.WithRawResponse.Update(
+		ctx,
+		request,
+		opts...,
+	)
+	if err != nil {
+		return nil, err
+	}
+	return response.Body, nil
+}
+
 // Accepts a pending attribution request as the receiving user or business owner, assigning the requesting partner as that user's or business's referrer.
 //
 // Example:

@@ -6111,23 +6111,27 @@ var (
 	postEventsCreatedPayloadDataEventsItemContextFieldAdCampaignID = big.NewInt(1 << 0)
 	postEventsCreatedPayloadDataEventsItemContextFieldAdID         = big.NewInt(1 << 1)
 	postEventsCreatedPayloadDataEventsItemContextFieldAdSetID      = big.NewInt(1 << 2)
-	postEventsCreatedPayloadDataEventsItemContextFieldFbclid       = big.NewInt(1 << 3)
-	postEventsCreatedPayloadDataEventsItemContextFieldGbraid       = big.NewInt(1 << 4)
-	postEventsCreatedPayloadDataEventsItemContextFieldGclid        = big.NewInt(1 << 5)
-	postEventsCreatedPayloadDataEventsItemContextFieldIgSid        = big.NewInt(1 << 6)
-	postEventsCreatedPayloadDataEventsItemContextFieldLiFatID      = big.NewInt(1 << 7)
-	postEventsCreatedPayloadDataEventsItemContextFieldMsclkid      = big.NewInt(1 << 8)
-	postEventsCreatedPayloadDataEventsItemContextFieldRdtCid       = big.NewInt(1 << 9)
-	postEventsCreatedPayloadDataEventsItemContextFieldSccid        = big.NewInt(1 << 10)
-	postEventsCreatedPayloadDataEventsItemContextFieldTtclid       = big.NewInt(1 << 11)
-	postEventsCreatedPayloadDataEventsItemContextFieldTwclid       = big.NewInt(1 << 12)
-	postEventsCreatedPayloadDataEventsItemContextFieldUtmCampaign  = big.NewInt(1 << 13)
-	postEventsCreatedPayloadDataEventsItemContextFieldUtmContent   = big.NewInt(1 << 14)
-	postEventsCreatedPayloadDataEventsItemContextFieldUtmID        = big.NewInt(1 << 15)
-	postEventsCreatedPayloadDataEventsItemContextFieldUtmMedium    = big.NewInt(1 << 16)
-	postEventsCreatedPayloadDataEventsItemContextFieldUtmSource    = big.NewInt(1 << 17)
-	postEventsCreatedPayloadDataEventsItemContextFieldUtmTerm      = big.NewInt(1 << 18)
-	postEventsCreatedPayloadDataEventsItemContextFieldWbraid       = big.NewInt(1 << 19)
+	postEventsCreatedPayloadDataEventsItemContextFieldAlart        = big.NewInt(1 << 3)
+	postEventsCreatedPayloadDataEventsItemContextFieldAleid        = big.NewInt(1 << 4)
+	postEventsCreatedPayloadDataEventsItemContextFieldFbclid       = big.NewInt(1 << 5)
+	postEventsCreatedPayloadDataEventsItemContextFieldGbraid       = big.NewInt(1 << 6)
+	postEventsCreatedPayloadDataEventsItemContextFieldGclid        = big.NewInt(1 << 7)
+	postEventsCreatedPayloadDataEventsItemContextFieldIgSid        = big.NewInt(1 << 8)
+	postEventsCreatedPayloadDataEventsItemContextFieldLiFatID      = big.NewInt(1 << 9)
+	postEventsCreatedPayloadDataEventsItemContextFieldMsclkid      = big.NewInt(1 << 10)
+	postEventsCreatedPayloadDataEventsItemContextFieldNewsbreakCid = big.NewInt(1 << 11)
+	postEventsCreatedPayloadDataEventsItemContextFieldRdtCid       = big.NewInt(1 << 12)
+	postEventsCreatedPayloadDataEventsItemContextFieldSccid        = big.NewInt(1 << 13)
+	postEventsCreatedPayloadDataEventsItemContextFieldTblci        = big.NewInt(1 << 14)
+	postEventsCreatedPayloadDataEventsItemContextFieldTtclid       = big.NewInt(1 << 15)
+	postEventsCreatedPayloadDataEventsItemContextFieldTwclid       = big.NewInt(1 << 16)
+	postEventsCreatedPayloadDataEventsItemContextFieldUtmCampaign  = big.NewInt(1 << 17)
+	postEventsCreatedPayloadDataEventsItemContextFieldUtmContent   = big.NewInt(1 << 18)
+	postEventsCreatedPayloadDataEventsItemContextFieldUtmID        = big.NewInt(1 << 19)
+	postEventsCreatedPayloadDataEventsItemContextFieldUtmMedium    = big.NewInt(1 << 20)
+	postEventsCreatedPayloadDataEventsItemContextFieldUtmSource    = big.NewInt(1 << 21)
+	postEventsCreatedPayloadDataEventsItemContextFieldUtmTerm      = big.NewInt(1 << 22)
+	postEventsCreatedPayloadDataEventsItemContextFieldWbraid       = big.NewInt(1 << 23)
 )
 
 // postEventsCreatedPayloadDataEventsItemContextNullableFields maps the wire names of PostEventsCreatedPayloadDataEventsItemContext's nullable fields (required or optional) to their field bits.
@@ -6135,14 +6139,18 @@ var postEventsCreatedPayloadDataEventsItemContextNullableFields = map[string]*bi
 	"ad_campaign_id": postEventsCreatedPayloadDataEventsItemContextFieldAdCampaignID,
 	"ad_id":          postEventsCreatedPayloadDataEventsItemContextFieldAdID,
 	"ad_set_id":      postEventsCreatedPayloadDataEventsItemContextFieldAdSetID,
+	"alart":          postEventsCreatedPayloadDataEventsItemContextFieldAlart,
+	"aleid":          postEventsCreatedPayloadDataEventsItemContextFieldAleid,
 	"fbclid":         postEventsCreatedPayloadDataEventsItemContextFieldFbclid,
 	"gbraid":         postEventsCreatedPayloadDataEventsItemContextFieldGbraid,
 	"gclid":          postEventsCreatedPayloadDataEventsItemContextFieldGclid,
 	"ig_sid":         postEventsCreatedPayloadDataEventsItemContextFieldIgSid,
 	"li_fat_id":      postEventsCreatedPayloadDataEventsItemContextFieldLiFatID,
 	"msclkid":        postEventsCreatedPayloadDataEventsItemContextFieldMsclkid,
+	"newsbreak_cid":  postEventsCreatedPayloadDataEventsItemContextFieldNewsbreakCid,
 	"rdt_cid":        postEventsCreatedPayloadDataEventsItemContextFieldRdtCid,
 	"sccid":          postEventsCreatedPayloadDataEventsItemContextFieldSccid,
+	"tblci":          postEventsCreatedPayloadDataEventsItemContextFieldTblci,
 	"ttclid":         postEventsCreatedPayloadDataEventsItemContextFieldTtclid,
 	"twclid":         postEventsCreatedPayloadDataEventsItemContextFieldTwclid,
 	"utm_campaign":   postEventsCreatedPayloadDataEventsItemContextFieldUtmCampaign,
@@ -6159,14 +6167,18 @@ type PostEventsCreatedPayloadDataEventsItemContext struct {
 	AdCampaignID *string `json:"ad_campaign_id,omitempty" url:"ad_campaign_id,omitempty"`
 	AdID         *string `json:"ad_id,omitempty" url:"ad_id,omitempty"`
 	AdSetID      *string `json:"ad_set_id,omitempty" url:"ad_set_id,omitempty"`
+	Alart        *string `json:"alart,omitempty" url:"alart,omitempty"`
+	Aleid        *string `json:"aleid,omitempty" url:"aleid,omitempty"`
 	Fbclid       *string `json:"fbclid,omitempty" url:"fbclid,omitempty"`
 	Gbraid       *string `json:"gbraid,omitempty" url:"gbraid,omitempty"`
 	Gclid        *string `json:"gclid,omitempty" url:"gclid,omitempty"`
 	IgSid        *string `json:"ig_sid,omitempty" url:"ig_sid,omitempty"`
 	LiFatID      *string `json:"li_fat_id,omitempty" url:"li_fat_id,omitempty"`
 	Msclkid      *string `json:"msclkid,omitempty" url:"msclkid,omitempty"`
+	NewsbreakCid *string `json:"newsbreak_cid,omitempty" url:"newsbreak_cid,omitempty"`
 	RdtCid       *string `json:"rdt_cid,omitempty" url:"rdt_cid,omitempty"`
 	Sccid        *string `json:"sccid,omitempty" url:"sccid,omitempty"`
+	Tblci        *string `json:"tblci,omitempty" url:"tblci,omitempty"`
 	Ttclid       *string `json:"ttclid,omitempty" url:"ttclid,omitempty"`
 	Twclid       *string `json:"twclid,omitempty" url:"twclid,omitempty"`
 	UtmCampaign  *string `json:"utm_campaign,omitempty" url:"utm_campaign,omitempty"`
@@ -6203,6 +6215,20 @@ func (p *PostEventsCreatedPayloadDataEventsItemContext) GetAdSetID() *string {
 		return nil
 	}
 	return p.AdSetID
+}
+
+func (p *PostEventsCreatedPayloadDataEventsItemContext) GetAlart() *string {
+	if p == nil {
+		return nil
+	}
+	return p.Alart
+}
+
+func (p *PostEventsCreatedPayloadDataEventsItemContext) GetAleid() *string {
+	if p == nil {
+		return nil
+	}
+	return p.Aleid
 }
 
 func (p *PostEventsCreatedPayloadDataEventsItemContext) GetFbclid() *string {
@@ -6247,6 +6273,13 @@ func (p *PostEventsCreatedPayloadDataEventsItemContext) GetMsclkid() *string {
 	return p.Msclkid
 }
 
+func (p *PostEventsCreatedPayloadDataEventsItemContext) GetNewsbreakCid() *string {
+	if p == nil {
+		return nil
+	}
+	return p.NewsbreakCid
+}
+
 func (p *PostEventsCreatedPayloadDataEventsItemContext) GetRdtCid() *string {
 	if p == nil {
 		return nil
@@ -6259,6 +6292,13 @@ func (p *PostEventsCreatedPayloadDataEventsItemContext) GetSccid() *string {
 		return nil
 	}
 	return p.Sccid
+}
+
+func (p *PostEventsCreatedPayloadDataEventsItemContext) GetTblci() *string {
+	if p == nil {
+		return nil
+	}
+	return p.Tblci
 }
 
 func (p *PostEventsCreatedPayloadDataEventsItemContext) GetTtclid() *string {
@@ -6361,6 +6401,20 @@ func (p *PostEventsCreatedPayloadDataEventsItemContext) SetAdSetID(adSetID *stri
 	p.require(postEventsCreatedPayloadDataEventsItemContextFieldAdSetID)
 }
 
+// SetAlart sets the Alart field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PostEventsCreatedPayloadDataEventsItemContext) SetAlart(alart *string) {
+	p.Alart = alart
+	p.require(postEventsCreatedPayloadDataEventsItemContextFieldAlart)
+}
+
+// SetAleid sets the Aleid field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PostEventsCreatedPayloadDataEventsItemContext) SetAleid(aleid *string) {
+	p.Aleid = aleid
+	p.require(postEventsCreatedPayloadDataEventsItemContextFieldAleid)
+}
+
 // SetFbclid sets the Fbclid field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
 func (p *PostEventsCreatedPayloadDataEventsItemContext) SetFbclid(fbclid *string) {
@@ -6403,6 +6457,13 @@ func (p *PostEventsCreatedPayloadDataEventsItemContext) SetMsclkid(msclkid *stri
 	p.require(postEventsCreatedPayloadDataEventsItemContextFieldMsclkid)
 }
 
+// SetNewsbreakCid sets the NewsbreakCid field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PostEventsCreatedPayloadDataEventsItemContext) SetNewsbreakCid(newsbreakCid *string) {
+	p.NewsbreakCid = newsbreakCid
+	p.require(postEventsCreatedPayloadDataEventsItemContextFieldNewsbreakCid)
+}
+
 // SetRdtCid sets the RdtCid field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
 func (p *PostEventsCreatedPayloadDataEventsItemContext) SetRdtCid(rdtCid *string) {
@@ -6415,6 +6476,13 @@ func (p *PostEventsCreatedPayloadDataEventsItemContext) SetRdtCid(rdtCid *string
 func (p *PostEventsCreatedPayloadDataEventsItemContext) SetSccid(sccid *string) {
 	p.Sccid = sccid
 	p.require(postEventsCreatedPayloadDataEventsItemContextFieldSccid)
+}
+
+// SetTblci sets the Tblci field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PostEventsCreatedPayloadDataEventsItemContext) SetTblci(tblci *string) {
+	p.Tblci = tblci
+	p.require(postEventsCreatedPayloadDataEventsItemContextFieldTblci)
 }
 
 // SetTtclid sets the Ttclid field and marks it as non-optional;

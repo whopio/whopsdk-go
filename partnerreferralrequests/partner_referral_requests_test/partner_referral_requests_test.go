@@ -155,6 +155,32 @@ func TestPartnerReferralRequestsRetrieveWithWireMock(
 	VerifyRequestCount(t, "TestPartnerReferralRequestsRetrieveWithWireMock", "GET", "/partner_referral_requests/id", nil, 1)
 }
 
+func TestPartnerReferralRequestsUpdateWithWireMock(
+	t *testing.T,
+) {
+	WireMockBaseURL := os.Getenv("WIREMOCK_URL")
+	if WireMockBaseURL == "" {
+		WireMockBaseURL = "http://localhost:8080"
+	}
+	client := client.NewWhop(
+		option.WithBaseURL(WireMockBaseURL),
+		option.WithToken("test-token"),
+	)
+	request := &whopsdk.UpdatePartnerReferralRequestsRequest{
+		ID: "id",
+	}
+	_, invocationErr := client.PartnerReferralRequests.Update(
+		context.TODO(),
+		request,
+		option.WithHTTPHeader(
+			http.Header{"X-Test-Id": []string{"TestPartnerReferralRequestsUpdateWithWireMock"}},
+		),
+	)
+
+	require.NoError(t, invocationErr, "Client method call should succeed")
+	VerifyRequestCount(t, "TestPartnerReferralRequestsUpdateWithWireMock", "PATCH", "/partner_referral_requests/id", nil, 1)
+}
+
 func TestPartnerReferralRequestsAcceptWithWireMock(
 	t *testing.T,
 ) {
