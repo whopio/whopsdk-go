@@ -41141,6 +41141,9 @@ request := &whopsdk.ListShipmentsRequest{
             "pay_xxxxxxxxxxxxxx",
         ),
     },
+    MembershipID: whopsdk.String(
+        "mem_xxxxxxxxxxxxxx",
+    ),
     UserID: whopsdk.String(
         "me",
     ),
@@ -41180,6 +41183,14 @@ client.Shipments.List(
 <dd>
 
 **paymentID:** `*string` — Only shipments fulfilling these payments, each prefixed `pay_`. Repeat the parameter to pass several, up to 100 per request — one paginated list covers all of them.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**membershipID:** `*string` — Only shipments for this membership's order, prefixed `mem_`.
     
 </dd>
 </dl>
@@ -41275,7 +41286,7 @@ client.Shipments.List(
 <dl>
 <dd>
 
-Attaches a carrier tracking number to a payment and begins tracking it, up to 50 orders per tracking number.
+Ships one box with a carrier tracking number and starts tracking it. The box carries the named lines, such as part of an order, or a checkout and its add-ons. All lines must be on paid payments of one order: one membership, or one payment without a membership. The shipment lists each payment it carries in `payment_ids`. When the account already has a box with this tracking number on the same order, the lines join that shipment. For a line that shipment already carries, a request without `quantity` adds the units left to ship. A request with `quantity` leaves that line as it is, so a repeated request changes nothing. To change a line's units, update the shipment. Otherwise each call creates a new shipment and never replaces tracking. One tracking number can cover up to 50 orders. A line item whose `id` is `null` can't be shipped.
 </dd>
 </dl>
 </dd>
@@ -41291,7 +41302,11 @@ Attaches a carrier tracking number to a payment and begins tracking it, up to 50
 
 ```go
 request := &whopsdk.CreateShipmentsRequest{
-    PaymentID: "pay_xxxxxxxxxxxxxx",
+    LineItems: []*whopsdk.CreateShipmentsRequestLineItemsItem{
+        &whopsdk.CreateShipmentsRequestLineItemsItem{
+            LineItemID: "li_xxxxxxxxxxxxxx",
+        },
+    },
     TrackingNumber: "1Z999AA10123456784",
 }
 client.Shipments.Create(
@@ -41320,7 +41335,7 @@ client.Shipments.Create(
 <dl>
 <dd>
 
-**paymentID:** `string` — The payment to attach the shipment to, prefixed `pay_`.
+**lineItems:** `[]*whopsdk.CreateShipmentsRequestLineItemsItem` — The payment lines this box carries. The payments come from these lines.
     
 </dd>
 </dl>
@@ -41497,7 +41512,7 @@ client.Shipments.Retrieve(
 <dl>
 <dd>
 
-Updates a shipment's tracking number and re-tracks it with the carrier, up to 50 orders per tracking number.
+Updates a shipment's tracking number or contents. A new tracking number re-tracks the shipment with the carrier. It is refused when another shipment of the same order already has that number. One tracking number can cover up to 50 orders. Pass `line_items` to replace what the box carries.
 </dd>
 </dl>
 </dd>
@@ -41514,7 +41529,6 @@ Updates a shipment's tracking number and re-tracks it with the carrier, up to 50
 ```go
 request := &whopsdk.UpdateShipmentsRequest{
     ID: "id",
-    TrackingNumber: "9400111899223456789012",
 }
 client.Shipments.Update(
     context.TODO(),
@@ -41542,7 +41556,15 @@ client.Shipments.Update(
 <dl>
 <dd>
 
-**trackingNumber:** `string` — The new carrier-assigned tracking number.
+**lineItems:** `[]*whopsdk.UpdateShipmentsRequestLineItemsItem` — The lines this box carries, replaced as a whole. Each line must be on a paid payment of the shipment's order.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**trackingNumber:** `*string` — The new carrier-assigned tracking number.
     
 </dd>
 </dl>

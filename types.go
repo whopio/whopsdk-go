@@ -69154,16 +69154,19 @@ func (p PublicBountySubmissionStatus) Ptr() *PublicBountySubmissionStatus {
 }
 
 var (
-	receiptLineItemFieldDiscountAmount = big.NewInt(1 << 0)
-	receiptLineItemFieldID             = big.NewInt(1 << 1)
-	receiptLineItemFieldLabel          = big.NewInt(1 << 2)
-	receiptLineItemFieldProductID      = big.NewInt(1 << 3)
-	receiptLineItemFieldProductTitle   = big.NewInt(1 << 4)
-	receiptLineItemFieldQuantity       = big.NewInt(1 << 5)
-	receiptLineItemFieldSku            = big.NewInt(1 << 6)
-	receiptLineItemFieldSubtotal       = big.NewInt(1 << 7)
-	receiptLineItemFieldVariantID      = big.NewInt(1 << 8)
-	receiptLineItemFieldVariantTitle   = big.NewInt(1 << 9)
+	receiptLineItemFieldDiscountAmount    = big.NewInt(1 << 0)
+	receiptLineItemFieldID                = big.NewInt(1 << 1)
+	receiptLineItemFieldLabel             = big.NewInt(1 << 2)
+	receiptLineItemFieldProductID         = big.NewInt(1 << 3)
+	receiptLineItemFieldProductTitle      = big.NewInt(1 << 4)
+	receiptLineItemFieldQuantity          = big.NewInt(1 << 5)
+	receiptLineItemFieldRefundedQuantity  = big.NewInt(1 << 6)
+	receiptLineItemFieldShippableQuantity = big.NewInt(1 << 7)
+	receiptLineItemFieldShippedQuantity   = big.NewInt(1 << 8)
+	receiptLineItemFieldSku               = big.NewInt(1 << 9)
+	receiptLineItemFieldSubtotal          = big.NewInt(1 << 10)
+	receiptLineItemFieldVariantID         = big.NewInt(1 << 11)
+	receiptLineItemFieldVariantTitle      = big.NewInt(1 << 12)
 )
 
 // receiptLineItemNullableFields maps the wire names of ReceiptLineItem's nullable fields (required or optional) to their field bits.
@@ -69182,17 +69185,23 @@ var receiptLineItemNullableFields = map[string]*big.Int{
 type ReceiptLineItem struct {
 	// The amount taken off this item's `subtotal` by discounts and the promo code, before tax. Returns `null` when no discount was recorded for the item.
 	DiscountAmount *Money `json:"discount_amount,omitempty" url:"discount_amount,omitempty"`
-	// Line item ID, prefixed `li_`. Null when the payment predates item snapshots and the item is read from the payment's variant.
+	// Line item ID, prefixed `li_`. `null` on an older payment whose line is read from the payment's variant. A line item whose `id` is `null` can't be shipped.
 	ID *string `json:"id,omitempty" url:"id,omitempty"`
 	// The item's name as shown at checkout (the product title, else the variant title).
 	Label *string `json:"label,omitempty" url:"label,omitempty"`
-	// The product the variant belongs to, prefixed `prod_`. On a payment that predates item snapshots this falls back to the variant's product, so it can be set where the parent's own `product_id` is null. Null for a variant with no product.
+	// The product the variant belongs to, prefixed `prod_`. When the line item's `id` is `null`, this falls back to the variant's product, so it can be set where the parent's own `product_id` is null. Null for a variant with no product.
 	ProductID *string `json:"product_id,omitempty" url:"product_id,omitempty"`
 	// The product's current title, or `null` when the item has no product.
 	ProductTitle *string `json:"product_title,omitempty" url:"product_title,omitempty"`
 	// How many units were bought.
 	Quantity float64 `json:"quantity" url:"quantity"`
-	// The variant's stock keeping unit, free text set by the seller (e.g. `TSHIRT-LARGE-BLUE`). Accounts with billing-reason SKU suffixes enabled receive it stamped with why the charge happened: `-S` for a first subscription charge, `-R` for a renewal, `-C` for a one-time purchase, `-U` when the payment's own metadata carries `upsell: true`, `-F` when nothing was charged. Other billing reasons carry the bare SKU. `null` when the variant has no SKU or has been deleted.
+	// How many units of this item were paid back by this payment's pending or succeeded refunds. A refund of an amount, not of items, adds nothing.
+	RefundedQuantity float64 `json:"refunded_quantity" url:"refunded_quantity"`
+	// How many units of this item are left to ship: the units that no shipment carries and no refund paid back. A shipment counts as soon as it has tracking, before the carrier reports on it. This is the default `quantity` when you create a shipment. 0 when the line item's `id` is `null`.
+	ShippableQuantity float64 `json:"shippable_quantity" url:"shippable_quantity"`
+	// How many units of this item have shipped. Only units on shipments that the carrier has reported on count.
+	ShippedQuantity float64 `json:"shipped_quantity" url:"shipped_quantity"`
+	// The variant's stock keeping unit, such as `TSHIRT-LARGE-BLUE`. The seller sets it as free text. An account with billing-reason SKU suffixes gets a suffix that tells why the charge happened. `-S` is a first subscription charge, `-R` is a renewal, and `-C` is a one-time purchase. `-U` means the payment's own metadata has `upsell: true`, and `-F` means nothing was charged. Other billing reasons get the bare SKU. `null` when the variant has no SKU or was deleted.
 	Sku *string `json:"sku,omitempty" url:"sku,omitempty"`
 	// The recorded amount for this item's full quantity, before discounts, tax, and fees, in its purchase currency. Returns `null` when no item amount was recorded.
 	Subtotal *Money `json:"subtotal,omitempty" url:"subtotal,omitempty"`
@@ -69248,6 +69257,27 @@ func (r *ReceiptLineItem) GetQuantity() float64 {
 		return 0
 	}
 	return r.Quantity
+}
+
+func (r *ReceiptLineItem) GetRefundedQuantity() float64 {
+	if r == nil {
+		return 0
+	}
+	return r.RefundedQuantity
+}
+
+func (r *ReceiptLineItem) GetShippableQuantity() float64 {
+	if r == nil {
+		return 0
+	}
+	return r.ShippableQuantity
+}
+
+func (r *ReceiptLineItem) GetShippedQuantity() float64 {
+	if r == nil {
+		return 0
+	}
+	return r.ShippedQuantity
 }
 
 func (r *ReceiptLineItem) GetSku() *string {
@@ -69334,6 +69364,27 @@ func (r *ReceiptLineItem) SetProductTitle(productTitle *string) {
 func (r *ReceiptLineItem) SetQuantity(quantity float64) {
 	r.Quantity = quantity
 	r.require(receiptLineItemFieldQuantity)
+}
+
+// SetRefundedQuantity sets the RefundedQuantity field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (r *ReceiptLineItem) SetRefundedQuantity(refundedQuantity float64) {
+	r.RefundedQuantity = refundedQuantity
+	r.require(receiptLineItemFieldRefundedQuantity)
+}
+
+// SetShippableQuantity sets the ShippableQuantity field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (r *ReceiptLineItem) SetShippableQuantity(shippableQuantity float64) {
+	r.ShippableQuantity = shippableQuantity
+	r.require(receiptLineItemFieldShippableQuantity)
+}
+
+// SetShippedQuantity sets the ShippedQuantity field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (r *ReceiptLineItem) SetShippedQuantity(shippedQuantity float64) {
+	r.ShippedQuantity = shippedQuantity
+	r.require(receiptLineItemFieldShippedQuantity)
 }
 
 // SetSku sets the Sku field and marks it as non-optional;

@@ -94,6 +94,9 @@ func TestShipmentsListWithWireMock(
 				"pay_xxxxxxxxxxxxxx",
 			),
 		},
+		MembershipID: whopsdk.String(
+			"mem_xxxxxxxxxxxxxx",
+		),
 		UserID: whopsdk.String(
 			"me",
 		),
@@ -107,7 +110,7 @@ func TestShipmentsListWithWireMock(
 	)
 
 	require.NoError(t, invocationErr, "Client method call should succeed")
-	VerifyRequestCount(t, "TestShipmentsListWithWireMock", "GET", "/shipments", map[string]interface{}{"payment_id": "pay_xxxxxxxxxxxxxx", "user_id": "me"}, 1)
+	VerifyRequestCount(t, "TestShipmentsListWithWireMock", "GET", "/shipments", map[string]interface{}{"payment_id": "pay_xxxxxxxxxxxxxx", "membership_id": "mem_xxxxxxxxxxxxxx", "user_id": "me"}, 1)
 }
 
 func TestShipmentsCreateWithWireMock(
@@ -122,7 +125,11 @@ func TestShipmentsCreateWithWireMock(
 		option.WithToken("test-token"),
 	)
 	request := &whopsdk.CreateShipmentsRequest{
-		PaymentID:      "pay_xxxxxxxxxxxxxx",
+		LineItems: []*whopsdk.CreateShipmentsRequestLineItemsItem{
+			&whopsdk.CreateShipmentsRequestLineItemsItem{
+				LineItemID: "li_xxxxxxxxxxxxxx",
+			},
+		},
 		TrackingNumber: "1Z999AA10123456784",
 	}
 	_, invocationErr := client.Shipments.Create(
@@ -201,8 +208,7 @@ func TestShipmentsUpdateWithWireMock(
 		option.WithToken("test-token"),
 	)
 	request := &whopsdk.UpdateShipmentsRequest{
-		ID:             "id",
-		TrackingNumber: "9400111899223456789012",
+		ID: "id",
 	}
 	_, invocationErr := client.Shipments.Update(
 		context.TODO(),
