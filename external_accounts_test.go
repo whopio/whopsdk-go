@@ -2333,6 +2333,39 @@ func TestGettersCreateExternalAccountsRequestBody(t *testing.T) {
 		_ = obj.GetKlaviyo() // Should return zero value
 	})
 
+	t.Run("GetShopify", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateExternalAccountsRequestBody{}
+		var expected *CreateShopifyExternalAccount
+		obj.Shopify = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetShopify(), "getter should return the property value")
+	})
+
+	t.Run("GetShopify_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateExternalAccountsRequestBody{}
+		obj.Shopify = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetShopify(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetShopify_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CreateExternalAccountsRequestBody
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetShopify() // Should return zero value
+	})
+
 	t.Run("GetTiktok", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
@@ -3529,6 +3562,13 @@ func TestEnumExternalAccountParentPlatform(t *testing.T) {
 		assert.Equal(t, ExternalAccountParentPlatform("stripe"), val, "enum value should match expected wire value")
 	})
 
+	t.Run("NewFromString_shopify", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewExternalAccountParentPlatformFromString("shopify")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ExternalAccountParentPlatform("shopify"), val, "enum value should match expected wire value")
+	})
+
 	t.Run("NewFromString_Invalid", func(t *testing.T) {
 		_, err := NewExternalAccountParentPlatformFromString("invalid_value_that_does_not_exist")
 		assert.Error(t, err)
@@ -3619,6 +3659,13 @@ func TestEnumExternalAccountPlatform(t *testing.T) {
 		val, err := NewExternalAccountPlatformFromString("stripe")
 		assert.NoError(t, err, "valid enum value should not return error")
 		assert.Equal(t, ExternalAccountPlatform("stripe"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_shopify", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewExternalAccountPlatformFromString("shopify")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ExternalAccountPlatform("shopify"), val, "enum value should match expected wire value")
 	})
 
 	t.Run("NewFromString_Invalid", func(t *testing.T) {
@@ -3783,6 +3830,13 @@ func TestEnumListExternalAccountsRequestPlatform(t *testing.T) {
 		val, err := NewListExternalAccountsRequestPlatformFromString("stripe")
 		assert.NoError(t, err, "valid enum value should not return error")
 		assert.Equal(t, ListExternalAccountsRequestPlatform("stripe"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_shopify", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewListExternalAccountsRequestPlatformFromString("shopify")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ListExternalAccountsRequestPlatform("shopify"), val, "enum value should match expected wire value")
 	})
 
 	t.Run("NewFromString_Invalid", func(t *testing.T) {

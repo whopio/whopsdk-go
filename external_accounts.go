@@ -146,7 +146,7 @@ type ListExternalAccountsRequest struct {
 	AccountID *string `json:"-" url:"account_id,omitempty"`
 	// The User that the external accounts are connected to. Provide either this or account_id.
 	UserID *string `json:"-" url:"user_id,omitempty"`
-	// Only return external accounts for the platform that is specified. An `aimerce` account is returned only with this filter, which requires the `company:manage_checkout` scope instead of `social_account:read`. A `stripe` account is also returned only with this filter, which requires the `payout:account:update` scope.
+	// Only return external accounts for the platform that is specified. An `aimerce` account is returned only with this filter, which requires the `company:manage_checkout` scope instead of `social_account:read`. A `stripe` or `shopify` account is also returned only with this filter, which requires the `payout:account:update` scope.
 	Platform *ListExternalAccountsRequestPlatform `json:"-" url:"platform,omitempty"`
 	// Only return external accounts linked with this trust level, such as `oauth` for accounts connected through OAuth.
 	TrustLevel *ListExternalAccountsRequestTrustLevel `json:"-" url:"trust_level,omitempty"`
@@ -857,6 +857,7 @@ const (
 	ExternalAccountParentPlatformQuickbooks ExternalAccountParentPlatform = "quickbooks"
 	ExternalAccountParentPlatformAimerce    ExternalAccountParentPlatform = "aimerce"
 	ExternalAccountParentPlatformStripe     ExternalAccountParentPlatform = "stripe"
+	ExternalAccountParentPlatformShopify    ExternalAccountParentPlatform = "shopify"
 )
 
 func NewExternalAccountParentPlatformFromString(s string) (ExternalAccountParentPlatform, error) {
@@ -883,6 +884,8 @@ func NewExternalAccountParentPlatformFromString(s string) (ExternalAccountParent
 		return ExternalAccountParentPlatformAimerce, nil
 	case "stripe":
 		return ExternalAccountParentPlatformStripe, nil
+	case "shopify":
+		return ExternalAccountParentPlatformShopify, nil
 	}
 	var t ExternalAccountParentPlatform
 	return "", fmt.Errorf("%s is not a valid %T", s, t)
@@ -907,6 +910,7 @@ const (
 	ExternalAccountPlatformQuickbooks ExternalAccountPlatform = "quickbooks"
 	ExternalAccountPlatformAimerce    ExternalAccountPlatform = "aimerce"
 	ExternalAccountPlatformStripe     ExternalAccountPlatform = "stripe"
+	ExternalAccountPlatformShopify    ExternalAccountPlatform = "shopify"
 )
 
 func NewExternalAccountPlatformFromString(s string) (ExternalAccountPlatform, error) {
@@ -933,6 +937,8 @@ func NewExternalAccountPlatformFromString(s string) (ExternalAccountPlatform, er
 		return ExternalAccountPlatformAimerce, nil
 	case "stripe":
 		return ExternalAccountPlatformStripe, nil
+	case "shopify":
+		return ExternalAccountPlatformShopify, nil
 	}
 	var t ExternalAccountPlatform
 	return "", fmt.Errorf("%s is not a valid %T", s, t)
@@ -1069,6 +1075,7 @@ type CreateExternalAccountsRequestBody struct {
 	Aimerce  *CreateAimerceExternalAccount
 	Facebook *CreateFacebookExternalAccount
 	Klaviyo  *CreateKlaviyoExternalAccount
+	Shopify  *CreateShopifyExternalAccount
 	Tiktok   *CreateTiktokExternalAccount
 
 	rawJSON json.RawMessage
@@ -1100,6 +1107,13 @@ func (c *CreateExternalAccountsRequestBody) GetKlaviyo() *CreateKlaviyoExternalA
 		return nil
 	}
 	return c.Klaviyo
+}
+
+func (c *CreateExternalAccountsRequestBody) GetShopify() *CreateShopifyExternalAccount {
+	if c == nil {
+		return nil
+	}
+	return c.Shopify
 }
 
 func (c *CreateExternalAccountsRequestBody) GetTiktok() *CreateTiktokExternalAccount {
@@ -1139,6 +1153,12 @@ func (c *CreateExternalAccountsRequestBody) UnmarshalJSON(data []byte) error {
 			return err
 		}
 		c.Klaviyo = value
+	case "shopify":
+		value := new(CreateShopifyExternalAccount)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		c.Shopify = value
 	case "tiktok":
 		value := new(CreateTiktokExternalAccount)
 		if err := json.Unmarshal(data, &value); err != nil {
@@ -1163,6 +1183,9 @@ func (c CreateExternalAccountsRequestBody) MarshalJSON() ([]byte, error) {
 	if c.Klaviyo != nil {
 		return internal.MarshalJSONWithExtraProperty(c.Klaviyo, "platform", "klaviyo")
 	}
+	if c.Shopify != nil {
+		return internal.MarshalJSONWithExtraProperty(c.Shopify, "platform", "shopify")
+	}
 	if c.Tiktok != nil {
 		return internal.MarshalJSONWithExtraProperty(c.Tiktok, "platform", "tiktok")
 	}
@@ -1176,6 +1199,7 @@ type CreateExternalAccountsRequestBodyVisitor interface {
 	VisitAimerce(*CreateAimerceExternalAccount) error
 	VisitFacebook(*CreateFacebookExternalAccount) error
 	VisitKlaviyo(*CreateKlaviyoExternalAccount) error
+	VisitShopify(*CreateShopifyExternalAccount) error
 	VisitTiktok(*CreateTiktokExternalAccount) error
 }
 
@@ -1188,6 +1212,9 @@ func (c *CreateExternalAccountsRequestBody) Accept(visitor CreateExternalAccount
 	}
 	if c.Klaviyo != nil {
 		return visitor.VisitKlaviyo(c.Klaviyo)
+	}
+	if c.Shopify != nil {
+		return visitor.VisitShopify(c.Shopify)
 	}
 	if c.Tiktok != nil {
 		return visitor.VisitTiktok(c.Tiktok)
@@ -1208,6 +1235,9 @@ func (c *CreateExternalAccountsRequestBody) validate() error {
 	}
 	if c.Klaviyo != nil {
 		fields = append(fields, "klaviyo")
+	}
+	if c.Shopify != nil {
+		fields = append(fields, "shopify")
 	}
 	if c.Tiktok != nil {
 		fields = append(fields, "tiktok")
@@ -1402,6 +1432,7 @@ const (
 	ListExternalAccountsRequestPlatformQuickbooks ListExternalAccountsRequestPlatform = "quickbooks"
 	ListExternalAccountsRequestPlatformAimerce    ListExternalAccountsRequestPlatform = "aimerce"
 	ListExternalAccountsRequestPlatformStripe     ListExternalAccountsRequestPlatform = "stripe"
+	ListExternalAccountsRequestPlatformShopify    ListExternalAccountsRequestPlatform = "shopify"
 )
 
 func NewListExternalAccountsRequestPlatformFromString(s string) (ListExternalAccountsRequestPlatform, error) {
@@ -1432,6 +1463,8 @@ func NewListExternalAccountsRequestPlatformFromString(s string) (ListExternalAcc
 		return ListExternalAccountsRequestPlatformAimerce, nil
 	case "stripe":
 		return ListExternalAccountsRequestPlatformStripe, nil
+	case "shopify":
+		return ListExternalAccountsRequestPlatformShopify, nil
 	}
 	var t ListExternalAccountsRequestPlatform
 	return "", fmt.Errorf("%s is not a valid %T", s, t)

@@ -144,7 +144,7 @@ type ListSocialAccountsRequest struct {
 	AccountID *string `json:"-" url:"account_id,omitempty"`
 	// The User that the external accounts are connected to. Provide either this or account_id.
 	UserID *string `json:"-" url:"user_id,omitempty"`
-	// Only return external accounts for the platform that is specified. An `aimerce` account is returned only with this filter, which requires the `company:manage_checkout` scope instead of `social_account:read`. A `stripe` account is also returned only with this filter, which requires the `payout:account:update` scope.
+	// Only return external accounts for the platform that is specified. An `aimerce` account is returned only with this filter, which requires the `company:manage_checkout` scope instead of `social_account:read`. A `stripe` or `shopify` account is also returned only with this filter, which requires the `payout:account:update` scope.
 	Platform *ListSocialAccountsRequestPlatform `json:"-" url:"platform,omitempty"`
 	// Only return external accounts linked with this trust level, such as `oauth` for accounts connected through OAuth.
 	TrustLevel *ListSocialAccountsRequestTrustLevel `json:"-" url:"trust_level,omitempty"`
@@ -816,6 +816,7 @@ const (
 	SocialAccountParentPlatformQuickbooks SocialAccountParentPlatform = "quickbooks"
 	SocialAccountParentPlatformAimerce    SocialAccountParentPlatform = "aimerce"
 	SocialAccountParentPlatformStripe     SocialAccountParentPlatform = "stripe"
+	SocialAccountParentPlatformShopify    SocialAccountParentPlatform = "shopify"
 )
 
 func NewSocialAccountParentPlatformFromString(s string) (SocialAccountParentPlatform, error) {
@@ -846,6 +847,8 @@ func NewSocialAccountParentPlatformFromString(s string) (SocialAccountParentPlat
 		return SocialAccountParentPlatformAimerce, nil
 	case "stripe":
 		return SocialAccountParentPlatformStripe, nil
+	case "shopify":
+		return SocialAccountParentPlatformShopify, nil
 	}
 	var t SocialAccountParentPlatform
 	return "", fmt.Errorf("%s is not a valid %T", s, t)
@@ -872,6 +875,7 @@ const (
 	SocialAccountPlatformQuickbooks SocialAccountPlatform = "quickbooks"
 	SocialAccountPlatformAimerce    SocialAccountPlatform = "aimerce"
 	SocialAccountPlatformStripe     SocialAccountPlatform = "stripe"
+	SocialAccountPlatformShopify    SocialAccountPlatform = "shopify"
 )
 
 func NewSocialAccountPlatformFromString(s string) (SocialAccountPlatform, error) {
@@ -902,6 +906,8 @@ func NewSocialAccountPlatformFromString(s string) (SocialAccountPlatform, error)
 		return SocialAccountPlatformAimerce, nil
 	case "stripe":
 		return SocialAccountPlatformStripe, nil
+	case "shopify":
+		return SocialAccountPlatformShopify, nil
 	}
 	var t SocialAccountPlatform
 	return "", fmt.Errorf("%s is not a valid %T", s, t)
@@ -1037,6 +1043,7 @@ type CreateSocialAccountsRequestBody struct {
 	Aimerce  *CreateAimerceExternalAccount
 	Facebook *CreateFacebookExternalAccount
 	Klaviyo  *CreateKlaviyoExternalAccount
+	Shopify  *CreateShopifyExternalAccount
 	Tiktok   *CreateTiktokExternalAccount
 
 	rawJSON json.RawMessage
@@ -1068,6 +1075,13 @@ func (c *CreateSocialAccountsRequestBody) GetKlaviyo() *CreateKlaviyoExternalAcc
 		return nil
 	}
 	return c.Klaviyo
+}
+
+func (c *CreateSocialAccountsRequestBody) GetShopify() *CreateShopifyExternalAccount {
+	if c == nil {
+		return nil
+	}
+	return c.Shopify
 }
 
 func (c *CreateSocialAccountsRequestBody) GetTiktok() *CreateTiktokExternalAccount {
@@ -1107,6 +1121,12 @@ func (c *CreateSocialAccountsRequestBody) UnmarshalJSON(data []byte) error {
 			return err
 		}
 		c.Klaviyo = value
+	case "shopify":
+		value := new(CreateShopifyExternalAccount)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		c.Shopify = value
 	case "tiktok":
 		value := new(CreateTiktokExternalAccount)
 		if err := json.Unmarshal(data, &value); err != nil {
@@ -1131,6 +1151,9 @@ func (c CreateSocialAccountsRequestBody) MarshalJSON() ([]byte, error) {
 	if c.Klaviyo != nil {
 		return internal.MarshalJSONWithExtraProperty(c.Klaviyo, "platform", "klaviyo")
 	}
+	if c.Shopify != nil {
+		return internal.MarshalJSONWithExtraProperty(c.Shopify, "platform", "shopify")
+	}
 	if c.Tiktok != nil {
 		return internal.MarshalJSONWithExtraProperty(c.Tiktok, "platform", "tiktok")
 	}
@@ -1144,6 +1167,7 @@ type CreateSocialAccountsRequestBodyVisitor interface {
 	VisitAimerce(*CreateAimerceExternalAccount) error
 	VisitFacebook(*CreateFacebookExternalAccount) error
 	VisitKlaviyo(*CreateKlaviyoExternalAccount) error
+	VisitShopify(*CreateShopifyExternalAccount) error
 	VisitTiktok(*CreateTiktokExternalAccount) error
 }
 
@@ -1156,6 +1180,9 @@ func (c *CreateSocialAccountsRequestBody) Accept(visitor CreateSocialAccountsReq
 	}
 	if c.Klaviyo != nil {
 		return visitor.VisitKlaviyo(c.Klaviyo)
+	}
+	if c.Shopify != nil {
+		return visitor.VisitShopify(c.Shopify)
 	}
 	if c.Tiktok != nil {
 		return visitor.VisitTiktok(c.Tiktok)
@@ -1176,6 +1203,9 @@ func (c *CreateSocialAccountsRequestBody) validate() error {
 	}
 	if c.Klaviyo != nil {
 		fields = append(fields, "klaviyo")
+	}
+	if c.Shopify != nil {
+		fields = append(fields, "shopify")
 	}
 	if c.Tiktok != nil {
 		fields = append(fields, "tiktok")
@@ -1368,6 +1398,7 @@ const (
 	ListSocialAccountsRequestPlatformQuickbooks ListSocialAccountsRequestPlatform = "quickbooks"
 	ListSocialAccountsRequestPlatformAimerce    ListSocialAccountsRequestPlatform = "aimerce"
 	ListSocialAccountsRequestPlatformStripe     ListSocialAccountsRequestPlatform = "stripe"
+	ListSocialAccountsRequestPlatformShopify    ListSocialAccountsRequestPlatform = "shopify"
 )
 
 func NewListSocialAccountsRequestPlatformFromString(s string) (ListSocialAccountsRequestPlatform, error) {
@@ -1398,6 +1429,8 @@ func NewListSocialAccountsRequestPlatformFromString(s string) (ListSocialAccount
 		return ListSocialAccountsRequestPlatformAimerce, nil
 	case "stripe":
 		return ListSocialAccountsRequestPlatformStripe, nil
+	case "shopify":
+		return ListSocialAccountsRequestPlatformShopify, nil
 	}
 	var t ListSocialAccountsRequestPlatform
 	return "", fmt.Errorf("%s is not a valid %T", s, t)

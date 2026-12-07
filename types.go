@@ -13954,6 +13954,145 @@ func (c *CreateKlaviyoExternalAccount) String() string {
 }
 
 var (
+	createShopifyExternalAccountFieldAccountID    = big.NewInt(1 << 0)
+	createShopifyExternalAccountFieldClientID     = big.NewInt(1 << 1)
+	createShopifyExternalAccountFieldClientSecret = big.NewInt(1 << 2)
+	createShopifyExternalAccountFieldStoreURL     = big.NewInt(1 << 3)
+)
+
+// Connects the account's Shopify store with the client ID and secret of an app the merchant created for their own store, so Whop can read its Shopify Payments history. The app needs the `read_shopify_payments_accounts`, `read_shopify_payments_payouts` and `read_shopify_payments_disputes` scopes; `read_orders` is optional and lets Whop leave out disputes on test orders. Requires the `payout:account:update` scope instead of `social_account:create`.
+type CreateShopifyExternalAccount struct {
+	// The account ID, prefixed `biz_`. For an account-scoped API key, omit this field to use its account.
+	AccountID *string `json:"account_id,omitempty" url:"account_id,omitempty"`
+	// The client ID of the merchant's Shopify app.
+	ClientID string `json:"client_id" url:"client_id"`
+	// The client secret of the merchant's Shopify app. Whop checks it with Shopify before connecting and never returns it. Connecting again replaces the saved secret.
+	ClientSecret string `json:"client_secret" url:"client_secret"`
+	// The store's URL, admin URL or myshopify.com handle.
+	StoreURL string `json:"store_url" url:"store_url"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (c *CreateShopifyExternalAccount) GetAccountID() *string {
+	if c == nil {
+		return nil
+	}
+	return c.AccountID
+}
+
+func (c *CreateShopifyExternalAccount) GetClientID() string {
+	if c == nil {
+		return ""
+	}
+	return c.ClientID
+}
+
+func (c *CreateShopifyExternalAccount) GetClientSecret() string {
+	if c == nil {
+		return ""
+	}
+	return c.ClientSecret
+}
+
+func (c *CreateShopifyExternalAccount) GetStoreURL() string {
+	if c == nil {
+		return ""
+	}
+	return c.StoreURL
+}
+
+func (c *CreateShopifyExternalAccount) GetExtraProperties() map[string]interface{} {
+	if c == nil {
+		return nil
+	}
+	return c.extraProperties
+}
+
+func (c *CreateShopifyExternalAccount) require(field *big.Int) {
+	next := new(big.Int)
+	if c.explicitFields != nil {
+		next.Set(c.explicitFields)
+	}
+	next.Or(next, field)
+	c.explicitFields = next
+}
+
+// SetAccountID sets the AccountID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateShopifyExternalAccount) SetAccountID(accountID *string) {
+	c.AccountID = accountID
+	c.require(createShopifyExternalAccountFieldAccountID)
+}
+
+// SetClientID sets the ClientID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateShopifyExternalAccount) SetClientID(clientID string) {
+	c.ClientID = clientID
+	c.require(createShopifyExternalAccountFieldClientID)
+}
+
+// SetClientSecret sets the ClientSecret field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateShopifyExternalAccount) SetClientSecret(clientSecret string) {
+	c.ClientSecret = clientSecret
+	c.require(createShopifyExternalAccountFieldClientSecret)
+}
+
+// SetStoreURL sets the StoreURL field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateShopifyExternalAccount) SetStoreURL(storeURL string) {
+	c.StoreURL = storeURL
+	c.require(createShopifyExternalAccountFieldStoreURL)
+}
+
+func (c *CreateShopifyExternalAccount) UnmarshalJSON(data []byte) error {
+	type unmarshaler CreateShopifyExternalAccount
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*c = CreateShopifyExternalAccount(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *c)
+	if err != nil {
+		return err
+	}
+	c.extraProperties = extraProperties
+	c.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (c *CreateShopifyExternalAccount) MarshalJSON() ([]byte, error) {
+	type embed CreateShopifyExternalAccount
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*c),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, c.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (c *CreateShopifyExternalAccount) String() string {
+	if c == nil {
+		return "<nil>"
+	}
+	if len(c.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(c.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(c); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", c)
+}
+
+var (
 	createTiktokExternalAccountFieldAccountID = big.NewInt(1 << 0)
 )
 
