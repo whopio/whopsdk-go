@@ -1773,6 +1773,7 @@ const (
 	RecommendedActionTypeImproveLandingPage      RecommendedActionType = "improve_landing_page"
 	RecommendedActionTypeFixBrokenWebsite        RecommendedActionType = "fix_broken_website"
 	RecommendedActionTypeCloneAndAbTestSite      RecommendedActionType = "clone_and_ab_test_site"
+	RecommendedActionTypeCreateWebsite           RecommendedActionType = "create_website"
 	RecommendedActionTypeOptimizeCheckout        RecommendedActionType = "optimize_checkout"
 )
 
@@ -1790,6 +1791,8 @@ func NewRecommendedActionTypeFromString(s string) (RecommendedActionType, error)
 		return RecommendedActionTypeFixBrokenWebsite, nil
 	case "clone_and_ab_test_site":
 		return RecommendedActionTypeCloneAndAbTestSite, nil
+	case "create_website":
+		return RecommendedActionTypeCreateWebsite, nil
 	case "optimize_checkout":
 		return RecommendedActionTypeOptimizeCheckout, nil
 	}
