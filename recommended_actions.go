@@ -1287,10 +1287,144 @@ func (r *RecommendedActionCheckoutPreviewSide) String() string {
 	return fmt.Sprintf("%#v", r)
 }
 
-// The change a recommended action makes when it runs, to show before running it. A website change has `app_id`. A checkout change has `plan_id`. New shapes can be added, so skip a preview you do not recognize.
+var (
+	recommendedActionEmailPreviewFieldHTML      = big.NewInt(1 << 0)
+	recommendedActionEmailPreviewFieldPreheader = big.NewInt(1 << 1)
+	recommendedActionEmailPreviewFieldSubject   = big.NewInt(1 << 2)
+)
+
+// recommendedActionEmailPreviewNullableFields maps the wire names of RecommendedActionEmailPreview's nullable fields (required or optional) to their field bits.
+var recommendedActionEmailPreviewNullableFields = map[string]*big.Int{
+	"preheader": recommendedActionEmailPreviewFieldPreheader,
+}
+
+type RecommendedActionEmailPreview struct {
+	// The email's HTML, as rendered for one of the account's members when the action was written.
+	HTML string `json:"html" url:"html"`
+	// The line an inbox shows after the subject. `null` when the email has none.
+	Preheader *string `json:"preheader,omitempty" url:"preheader,omitempty"`
+	// The email's subject line, as rendered for one of the account's members.
+	Subject string `json:"subject" url:"subject"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (r *RecommendedActionEmailPreview) GetHTML() string {
+	if r == nil {
+		return ""
+	}
+	return r.HTML
+}
+
+func (r *RecommendedActionEmailPreview) GetPreheader() *string {
+	if r == nil {
+		return nil
+	}
+	return r.Preheader
+}
+
+func (r *RecommendedActionEmailPreview) GetSubject() string {
+	if r == nil {
+		return ""
+	}
+	return r.Subject
+}
+
+func (r *RecommendedActionEmailPreview) GetExtraProperties() map[string]interface{} {
+	if r == nil {
+		return nil
+	}
+	return r.extraProperties
+}
+
+func (r *RecommendedActionEmailPreview) require(field *big.Int) {
+	next := new(big.Int)
+	if r.explicitFields != nil {
+		next.Set(r.explicitFields)
+	}
+	next.Or(next, field)
+	r.explicitFields = next
+}
+
+// SetHTML sets the HTML field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (r *RecommendedActionEmailPreview) SetHTML(html string) {
+	r.HTML = html
+	r.require(recommendedActionEmailPreviewFieldHTML)
+}
+
+// SetPreheader sets the Preheader field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (r *RecommendedActionEmailPreview) SetPreheader(preheader *string) {
+	r.Preheader = preheader
+	r.require(recommendedActionEmailPreviewFieldPreheader)
+}
+
+// SetSubject sets the Subject field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (r *RecommendedActionEmailPreview) SetSubject(subject string) {
+	r.Subject = subject
+	r.require(recommendedActionEmailPreviewFieldSubject)
+}
+
+func (r *RecommendedActionEmailPreview) UnmarshalJSON(data []byte) error {
+	type unmarshaler RecommendedActionEmailPreview
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*r = RecommendedActionEmailPreview(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *r)
+	if err != nil {
+		return err
+	}
+	r.extraProperties = extraProperties
+	presentFields, err := internal.ExplicitFieldsFromJSON(data, recommendedActionEmailPreviewNullableFields)
+	if err != nil {
+		return err
+	}
+	if presentFields != nil {
+		r.require(presentFields)
+	}
+	r.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (r *RecommendedActionEmailPreview) MarshalJSON() ([]byte, error) {
+	type embed RecommendedActionEmailPreview
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*r),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, r.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (r *RecommendedActionEmailPreview) String() string {
+	if r == nil {
+		return "<nil>"
+	}
+	if len(r.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(r.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(r); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", r)
+}
+
+// The change a recommended action makes when it runs, to show before running it. A website change has `app_id`. A checkout change has `plan_id`. An email has `html`. New shapes can be added, so skip a preview you do not recognize.
 type RecommendedActionPreview struct {
 	RecommendedActionWebsitePreview        *RecommendedActionWebsitePreview
 	RecommendedActionCheckoutChangePreview *RecommendedActionCheckoutChangePreview
+	RecommendedActionEmailPreview          *RecommendedActionEmailPreview
 
 	typ string
 }
@@ -1307,6 +1441,13 @@ func (r *RecommendedActionPreview) GetRecommendedActionCheckoutChangePreview() *
 		return nil
 	}
 	return r.RecommendedActionCheckoutChangePreview
+}
+
+func (r *RecommendedActionPreview) GetRecommendedActionEmailPreview() *RecommendedActionEmailPreview {
+	if r == nil {
+		return nil
+	}
+	return r.RecommendedActionEmailPreview
 }
 
 func (r *RecommendedActionPreview) UnmarshalJSON(data []byte) error {
@@ -1326,6 +1467,14 @@ func (r *RecommendedActionPreview) UnmarshalJSON(data []byte) error {
 			return nil
 		}
 	}
+	if internal.MatchesObjectKeys(data, []string{"html", "preheader", "subject"}, []string{"html", "subject"}) {
+		valueRecommendedActionEmailPreview := new(RecommendedActionEmailPreview)
+		if err := json.Unmarshal(data, &valueRecommendedActionEmailPreview); err == nil {
+			r.typ = "RecommendedActionEmailPreview"
+			r.RecommendedActionEmailPreview = valueRecommendedActionEmailPreview
+			return nil
+		}
+	}
 	if internal.HasObjectKeys(data, []string{"app_id", "changed_resources", "draft_build_id", "page_paths"}) {
 		valueRecommendedActionWebsitePreview := new(RecommendedActionWebsitePreview)
 		if err := json.Unmarshal(data, &valueRecommendedActionWebsitePreview); err == nil {
@@ -1342,6 +1491,14 @@ func (r *RecommendedActionPreview) UnmarshalJSON(data []byte) error {
 			return nil
 		}
 	}
+	if internal.HasObjectKeys(data, []string{"html", "subject"}) {
+		valueRecommendedActionEmailPreview := new(RecommendedActionEmailPreview)
+		if err := json.Unmarshal(data, &valueRecommendedActionEmailPreview); err == nil {
+			r.typ = "RecommendedActionEmailPreview"
+			r.RecommendedActionEmailPreview = valueRecommendedActionEmailPreview
+			return nil
+		}
+	}
 	valueRecommendedActionWebsitePreview := new(RecommendedActionWebsitePreview)
 	if err := json.Unmarshal(data, &valueRecommendedActionWebsitePreview); err == nil {
 		r.typ = "RecommendedActionWebsitePreview"
@@ -1354,6 +1511,12 @@ func (r *RecommendedActionPreview) UnmarshalJSON(data []byte) error {
 		r.RecommendedActionCheckoutChangePreview = valueRecommendedActionCheckoutChangePreview
 		return nil
 	}
+	valueRecommendedActionEmailPreview := new(RecommendedActionEmailPreview)
+	if err := json.Unmarshal(data, &valueRecommendedActionEmailPreview); err == nil {
+		r.typ = "RecommendedActionEmailPreview"
+		r.RecommendedActionEmailPreview = valueRecommendedActionEmailPreview
+		return nil
+	}
 	return fmt.Errorf("%s cannot be deserialized as a %T", data, r)
 }
 
@@ -1364,12 +1527,16 @@ func (r RecommendedActionPreview) MarshalJSON() ([]byte, error) {
 	if r.typ == "RecommendedActionCheckoutChangePreview" || r.RecommendedActionCheckoutChangePreview != nil {
 		return json.Marshal(r.RecommendedActionCheckoutChangePreview)
 	}
+	if r.typ == "RecommendedActionEmailPreview" || r.RecommendedActionEmailPreview != nil {
+		return json.Marshal(r.RecommendedActionEmailPreview)
+	}
 	return nil, fmt.Errorf("type %T does not include a non-empty union type", r)
 }
 
 type RecommendedActionPreviewVisitor interface {
 	VisitRecommendedActionWebsitePreview(*RecommendedActionWebsitePreview) error
 	VisitRecommendedActionCheckoutChangePreview(*RecommendedActionCheckoutChangePreview) error
+	VisitRecommendedActionEmailPreview(*RecommendedActionEmailPreview) error
 }
 
 func (r *RecommendedActionPreview) Accept(visitor RecommendedActionPreviewVisitor) error {
@@ -1378,6 +1545,9 @@ func (r *RecommendedActionPreview) Accept(visitor RecommendedActionPreviewVisito
 	}
 	if r.typ == "RecommendedActionCheckoutChangePreview" || r.RecommendedActionCheckoutChangePreview != nil {
 		return visitor.VisitRecommendedActionCheckoutChangePreview(r.RecommendedActionCheckoutChangePreview)
+	}
+	if r.typ == "RecommendedActionEmailPreview" || r.RecommendedActionEmailPreview != nil {
+		return visitor.VisitRecommendedActionEmailPreview(r.RecommendedActionEmailPreview)
 	}
 	return fmt.Errorf("type %T does not include a non-empty union type", r)
 }
@@ -1599,6 +1769,7 @@ type RecommendedActionType string
 const (
 	RecommendedActionTypeAddCancelOffer          RecommendedActionType = "add_cancel_offer"
 	RecommendedActionTypeCreateMessageAutomation RecommendedActionType = "create_message_automation"
+	RecommendedActionTypeCreateEmailAutomation   RecommendedActionType = "create_email_automation"
 	RecommendedActionTypeImproveLandingPage      RecommendedActionType = "improve_landing_page"
 	RecommendedActionTypeFixBrokenWebsite        RecommendedActionType = "fix_broken_website"
 	RecommendedActionTypeCloneAndAbTestSite      RecommendedActionType = "clone_and_ab_test_site"
@@ -1611,6 +1782,8 @@ func NewRecommendedActionTypeFromString(s string) (RecommendedActionType, error)
 		return RecommendedActionTypeAddCancelOffer, nil
 	case "create_message_automation":
 		return RecommendedActionTypeCreateMessageAutomation, nil
+	case "create_email_automation":
+		return RecommendedActionTypeCreateEmailAutomation, nil
 	case "improve_landing_page":
 		return RecommendedActionTypeImproveLandingPage, nil
 	case "fix_broken_website":
