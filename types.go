@@ -4774,25 +4774,26 @@ var (
 	accountPreferencesFieldDisputeAlertAutoRefundMinimumUsd        = big.NewInt(1 << 15)
 	accountPreferencesFieldDisputeAlertAutoRefundThresholdUsd      = big.NewInt(1 << 16)
 	accountPreferencesFieldDisputeFighterEnabled                   = big.NewInt(1 << 17)
-	accountPreferencesFieldEconomicIntelligence                    = big.NewInt(1 << 18)
-	accountPreferencesFieldEconomicIntelligenceAutoRenew           = big.NewInt(1 << 19)
-	accountPreferencesFieldEconomicIntelligenceEndsAt              = big.NewInt(1 << 20)
-	accountPreferencesFieldEconomicIntelligenceFeePercentage       = big.NewInt(1 << 21)
-	accountPreferencesFieldEconomicIntelligenceFirstRenewalAt      = big.NewInt(1 << 22)
-	accountPreferencesFieldEconomicIntelligenceOffers              = big.NewInt(1 << 23)
-	accountPreferencesFieldEconomicIntelligencePreviousPeriod      = big.NewInt(1 << 24)
-	accountPreferencesFieldFailedPaymentEmails                     = big.NewInt(1 << 25)
-	accountPreferencesFieldFeedbackOptions                         = big.NewInt(1 << 26)
-	accountPreferencesFieldMerchantOfRecord                        = big.NewInt(1 << 27)
-	accountPreferencesFieldOffSessionPaymentRules                  = big.NewInt(1 << 28)
-	accountPreferencesFieldPosReceipt                              = big.NewInt(1 << 29)
-	accountPreferencesFieldPreferredSettlementCurrency             = big.NewInt(1 << 30)
-	accountPreferencesFieldPreferredSettlementCurrencyChangeableAt = big.NewInt(1 << 31)
-	accountPreferencesFieldRenewalReminderEmails                   = big.NewInt(1 << 32)
-	accountPreferencesFieldReviewRequestEmails                     = big.NewInt(1 << 33)
-	accountPreferencesFieldSubaccountNotifications                 = big.NewInt(1 << 34)
-	accountPreferencesFieldSubaccountTeamViewOnly                  = big.NewInt(1 << 35)
-	accountPreferencesFieldSubscriptionFailureBehavior             = big.NewInt(1 << 36)
+	accountPreferencesFieldDisputeInsuranceStatus                  = big.NewInt(1 << 18)
+	accountPreferencesFieldEconomicIntelligence                    = big.NewInt(1 << 19)
+	accountPreferencesFieldEconomicIntelligenceAutoRenew           = big.NewInt(1 << 20)
+	accountPreferencesFieldEconomicIntelligenceEndsAt              = big.NewInt(1 << 21)
+	accountPreferencesFieldEconomicIntelligenceFeePercentage       = big.NewInt(1 << 22)
+	accountPreferencesFieldEconomicIntelligenceFirstRenewalAt      = big.NewInt(1 << 23)
+	accountPreferencesFieldEconomicIntelligenceOffers              = big.NewInt(1 << 24)
+	accountPreferencesFieldEconomicIntelligencePreviousPeriod      = big.NewInt(1 << 25)
+	accountPreferencesFieldFailedPaymentEmails                     = big.NewInt(1 << 26)
+	accountPreferencesFieldFeedbackOptions                         = big.NewInt(1 << 27)
+	accountPreferencesFieldMerchantOfRecord                        = big.NewInt(1 << 28)
+	accountPreferencesFieldOffSessionPaymentRules                  = big.NewInt(1 << 29)
+	accountPreferencesFieldPosReceipt                              = big.NewInt(1 << 30)
+	accountPreferencesFieldPreferredSettlementCurrency             = big.NewInt(1 << 31)
+	accountPreferencesFieldPreferredSettlementCurrencyChangeableAt = big.NewInt(1 << 32)
+	accountPreferencesFieldRenewalReminderEmails                   = big.NewInt(1 << 33)
+	accountPreferencesFieldReviewRequestEmails                     = big.NewInt(1 << 34)
+	accountPreferencesFieldSubaccountNotifications                 = big.NewInt(1 << 35)
+	accountPreferencesFieldSubaccountTeamViewOnly                  = big.NewInt(1 << 36)
+	accountPreferencesFieldSubscriptionFailureBehavior             = big.NewInt(1 << 37)
 )
 
 // accountPreferencesNullableFields maps the wire names of AccountPreferences's nullable fields (required or optional) to their field bits.
@@ -4800,6 +4801,7 @@ var accountPreferencesNullableFields = map[string]*big.Int{
 	"ads_payment_methods":                         accountPreferencesFieldAdsPaymentMethods,
 	"covers_subaccount_negative_balances":         accountPreferencesFieldCoversSubaccountNegativeBalances,
 	"customer_tracking":                           accountPreferencesFieldCustomerTracking,
+	"dispute_insurance_status":                    accountPreferencesFieldDisputeInsuranceStatus,
 	"economic_intelligence_ends_at":               accountPreferencesFieldEconomicIntelligenceEndsAt,
 	"economic_intelligence_fee_percentage":        accountPreferencesFieldEconomicIntelligenceFeePercentage,
 	"economic_intelligence_first_renewal_at":      accountPreferencesFieldEconomicIntelligenceFirstRenewalAt,
@@ -4847,6 +4849,8 @@ type AccountPreferences struct {
 	DisputeAlertAutoRefundThresholdUsd int `json:"dispute_alert_auto_refund_threshold_usd" url:"dispute_alert_auto_refund_threshold_usd"`
 	// Whether Whop assembles and files the evidence response when this account's payments are disputed. Off by default; enabling it also opts the account into the success fee charged only on disputes it wins.
 	DisputeFighterEnabled bool `json:"dispute_fighter_enabled" url:"dispute_fighter_enabled"`
+	// Where the account's dispute insurance stands. `inactive`: the account is not enrolled. `training`: the account is enrolled and the insurer is learning its payments, so no dispute is covered yet. `active`: fraud disputes on payments the insurer approved are covered. Set it to `training` to enroll the account and accept the dispute insurance fee on each payment. Whop then sends the account's card payments to an insurer for fraud review. It cannot be set back, and only Whop moves it to `active`. `null` when dispute insurance is not available to the account.
+	DisputeInsuranceStatus *AccountPreferencesDisputeInsuranceStatus `json:"dispute_insurance_status,omitempty" url:"dispute_insurance_status,omitempty"`
 	// Whether Economic Intelligence is on for the account. It turns off automatically at `economic_intelligence_ends_at`. While it is off, the account can't activate an experiment or run a recommendation.
 	EconomicIntelligence bool `json:"economic_intelligence" url:"economic_intelligence"`
 	// Whether Economic Intelligence renews itself every period, with no end date. Set it to `true` to turn Economic Intelligence on. Set it to `false` to stop renewing: Economic Intelligence stays on, and its fee is charged, until the end of the current period, shown in `economic_intelligence_ends_at`. Set it back to `true` before then to keep renewing.
@@ -5015,6 +5019,13 @@ func (a *AccountPreferences) GetDisputeFighterEnabled() bool {
 		return false
 	}
 	return a.DisputeFighterEnabled
+}
+
+func (a *AccountPreferences) GetDisputeInsuranceStatus() *AccountPreferencesDisputeInsuranceStatus {
+	if a == nil {
+		return nil
+	}
+	return a.DisputeInsuranceStatus
 }
 
 func (a *AccountPreferences) GetEconomicIntelligence() bool {
@@ -5292,6 +5303,13 @@ func (a *AccountPreferences) SetDisputeFighterEnabled(disputeFighterEnabled bool
 	a.require(accountPreferencesFieldDisputeFighterEnabled)
 }
 
+// SetDisputeInsuranceStatus sets the DisputeInsuranceStatus field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AccountPreferences) SetDisputeInsuranceStatus(disputeInsuranceStatus *AccountPreferencesDisputeInsuranceStatus) {
+	a.DisputeInsuranceStatus = disputeInsuranceStatus
+	a.require(accountPreferencesFieldDisputeInsuranceStatus)
+}
+
 // SetEconomicIntelligence sets the EconomicIntelligence field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
 func (a *AccountPreferences) SetEconomicIntelligence(economicIntelligence bool) {
@@ -5494,6 +5512,32 @@ func NewAccountPreferencesAppleIapFeePayerFromString(s string) (AccountPreferenc
 }
 
 func (a AccountPreferencesAppleIapFeePayer) Ptr() *AccountPreferencesAppleIapFeePayer {
+	return &a
+}
+
+// Where the account's dispute insurance stands. `inactive`: the account is not enrolled. `training`: the account is enrolled and the insurer is learning its payments, so no dispute is covered yet. `active`: fraud disputes on payments the insurer approved are covered. Set it to `training` to enroll the account and accept the dispute insurance fee on each payment. Whop then sends the account's card payments to an insurer for fraud review. It cannot be set back, and only Whop moves it to `active`. `null` when dispute insurance is not available to the account.
+type AccountPreferencesDisputeInsuranceStatus string
+
+const (
+	AccountPreferencesDisputeInsuranceStatusInactive AccountPreferencesDisputeInsuranceStatus = "inactive"
+	AccountPreferencesDisputeInsuranceStatusTraining AccountPreferencesDisputeInsuranceStatus = "training"
+	AccountPreferencesDisputeInsuranceStatusActive   AccountPreferencesDisputeInsuranceStatus = "active"
+)
+
+func NewAccountPreferencesDisputeInsuranceStatusFromString(s string) (AccountPreferencesDisputeInsuranceStatus, error) {
+	switch s {
+	case "inactive":
+		return AccountPreferencesDisputeInsuranceStatusInactive, nil
+	case "training":
+		return AccountPreferencesDisputeInsuranceStatusTraining, nil
+	case "active":
+		return AccountPreferencesDisputeInsuranceStatusActive, nil
+	}
+	var t AccountPreferencesDisputeInsuranceStatus
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (a AccountPreferencesDisputeInsuranceStatus) Ptr() *AccountPreferencesDisputeInsuranceStatus {
 	return &a
 }
 
