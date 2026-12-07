@@ -11891,7 +11891,7 @@
       },
       "response": {
         "status": 201,
-        "body": "{\n  \"object\": \"payment_method_type_session\",\n  \"session\": {\n    \"location_id\": \"tml_abc\",\n    \"on_behalf_of_account\": \"on_behalf_of_account\",\n    \"platform\": \"ios\",\n    \"secret\": \"pst_test_abc\"\n  },\n  \"type\": \"card_present\"\n}",
+        "body": "{\n  \"object\": \"payment_method_type_session\",\n  \"session\": {\n    \"location_id\": \"reader_location\",\n    \"on_behalf_of_account\": \"on_behalf_of_account\",\n    \"platform\": \"ios\",\n    \"secret\": \"reader_session_secret\"\n  },\n  \"type\": \"card_present\"\n}",
         "headers": {
           "Content-Type": "application/json"
         }

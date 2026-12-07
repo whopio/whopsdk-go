@@ -646,13 +646,13 @@ var paymentMethodTypeSessionCardPresentReaderNullableFields = map[string]*big.In
 }
 
 type PaymentMethodTypeSessionCardPresentReader struct {
-	// The location the reader registers against. Pass it with `secret` when the reader connects.
+	// The location the reader registers against. Pass it with `secret` when the reader connects. Treat the value as opaque.
 	LocationID string `json:"location_id" url:"location_id"`
-	// The account the reader settles payments on. Pass it with `secret` when the reader connects. `null` when Whop settles the payment in the seller's country.
+	// The account the reader settles payments on. Pass it with `secret` when the reader connects. `null` when Whop settles the payment in the seller's country. Treat the value as opaque.
 	OnBehalfOfAccount *string `json:"on_behalf_of_account,omitempty" url:"on_behalf_of_account,omitempty"`
 	// The platform the session was created for.
 	Platform PaymentMethodTypeSessionCardPresentReaderPlatform `json:"platform" url:"platform"`
-	// The short-lived secret the reader connects with. It expires after one hour. Create a new session for each reader connection.
+	// The short-lived secret the reader connects with. It expires after one hour. Create a new session for each reader connection. Treat the value as opaque.
 	Secret string `json:"secret" url:"secret"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted

@@ -64261,7 +64261,7 @@ var (
 )
 
 type PaymentNextActionCollectCardPresentData struct {
-	// The client secret the reader collects and confirms this payment with. Treat it as a secret.
+	// The client secret the reader collects and confirms this payment with. Treat it as a secret, and treat the value as opaque.
 	ClientSecret string `json:"client_secret" url:"client_secret"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
