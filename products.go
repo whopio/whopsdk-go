@@ -67,7 +67,7 @@ type CreateProductsRequest struct {
 	MemberAffiliateStatus *CreateProductsRequestMemberAffiliateStatus `json:"member_affiliate_status,omitempty" url:"-"`
 	// Custom key-value pairs to store on the product.
 	Metadata map[string]any `json:"metadata,omitempty" url:"-"`
-	// The tax code ID (`ptc_`), or the tax code itself, such as `SOFTWARE_B2B`. Whop uses it only on direct sales when the account's `tax_remitted_by` is `self`.
+	// Tax code ID, prefixed `ptc_`, or a tax code such as `SOFTWARE_B2B`. Whop uses it only on direct sales when the account's `tax_remitted_by` is `self`. Send `null` to remove the code. See [Product Tax Codes](/api-reference/products/tax-codes).
 	ProductTaxCodeID *string `json:"product_tax_code_id,omitempty" url:"-"`
 	// A URL to redirect the customer to after purchase.
 	RedirectPurchaseURL *string `json:"redirect_purchase_url,omitempty" url:"-"`
@@ -75,7 +75,7 @@ type CreateProductsRequest struct {
 	Route *string `json:"route,omitempty" url:"-"`
 	// Deprecated: use `/api/v1/automations` to welcome new members. Whether to send an automated welcome message in a support chat when a user joins this product.
 	SendWelcomeMessage *bool `json:"send_welcome_message,omitempty" url:"-"`
-	// What the product sells, which Whop uses to choose its tax code. See [Tax Categories](/api-reference/products/tax-categories) for what each value means. Omit to leave it unset. `null` returns a `400`.
+	// Category of what the product sells. Whop uses it to choose the tax code of the product. On direct sales when the account's `tax_remitted_by` is `self`, a tax code on the product or the account takes priority. See [Tax Categories](/api-reference/products/tax-categories) for the meaning of each value. If you omit it, the product has no category. A `null` value returns a `400`.
 	TaxCategory *CreateProductsRequestTaxCategory `json:"tax_category,omitempty" url:"-"`
 	// The display name of the product. Maximum 80 characters.
 	Title string `json:"title" url:"-"`
@@ -676,15 +676,15 @@ type Product struct {
 	Metadata map[string]any `json:"metadata,omitempty" url:"metadata,omitempty"`
 	// User who owns the account selling this product.
 	OwnerUser map[string]any `json:"owner_user,omitempty" url:"owner_user,omitempty"`
-	// Tax classification code for this product, or `null` if no tax code is set. Whop uses it only on direct sales when the account's `tax_remitted_by` is `self`. See [Tax Categories](/api-reference/products/tax-categories).
+	// Tax code for this product. Whop uses it only on direct sales when the account's `tax_remitted_by` is `self`. `null` when the product has no tax code.
 	ProductTaxCode map[string]any `json:"product_tax_code,omitempty" url:"product_tax_code,omitempty"`
 	// Published customer reviews for this product.
 	PublishedReviewsCount float64 `json:"published_reviews_count" url:"published_reviews_count"`
 	// URL slug for the product's public link.
 	Route string `json:"route" url:"route"`
-	// What the product sells, which Whop uses to choose its tax code. See [Tax Categories](/api-reference/products/tax-categories) for what each value means. `null` until a category is set.
+	// Category of what the product sells. Whop uses it to choose the tax code of the product. On direct sales when the account's `tax_remitted_by` is `self`, a tax code on the product or the account takes priority. See [Tax Categories](/api-reference/products/tax-categories) for the meaning of each value. `null` when the product has no category.
 	TaxCategory *ProductTaxCategory `json:"tax_category,omitempty" url:"tax_category,omitempty"`
-	// Who set `tax_category`. `self` means the account set it and can change it. `whop` means Whop set it, and an update that sends a different category returns a `409`. `null` when `tax_category` is `null`.
+	// Who set `tax_category`. `self` means that the account set it. The account can change it. `whop` means that Whop set it. An update that sends a different category returns a `409`. `null` when `tax_category` is `null`.
 	TaxCategorySetBy *ProductTaxCategorySetBy `json:"tax_category_set_by,omitempty" url:"tax_category_set_by,omitempty"`
 	// Product display name shown to customers.
 	Title string `json:"title" url:"title"`
@@ -2797,7 +2797,7 @@ func (p ProductPublicVariantVisibility) Ptr() *ProductPublicVariantVisibility {
 	return &p
 }
 
-// What the product sells, which Whop uses to choose its tax code. See [Tax Categories](/api-reference/products/tax-categories) for what each value means. `null` until a category is set.
+// Category of what the product sells. Whop uses it to choose the tax code of the product. On direct sales when the account's `tax_remitted_by` is `self`, a tax code on the product or the account takes priority. See [Tax Categories](/api-reference/products/tax-categories) for the meaning of each value. `null` when the product has no category.
 type ProductTaxCategory string
 
 const (
@@ -2868,7 +2868,7 @@ func (p ProductTaxCategory) Ptr() *ProductTaxCategory {
 	return &p
 }
 
-// Who set `tax_category`. `self` means the account set it and can change it. `whop` means Whop set it, and an update that sends a different category returns a `409`. `null` when `tax_category` is `null`.
+// Who set `tax_category`. `self` means that the account set it. The account can change it. `whop` means that Whop set it. An update that sends a different category returns a `409`. `null` when `tax_category` is `null`.
 type ProductTaxCategorySetBy string
 
 const (
@@ -3401,7 +3401,7 @@ func (c CreateProductsRequestMemberAffiliateStatus) Ptr() *CreateProductsRequest
 	return &c
 }
 
-// What the product sells, which Whop uses to choose its tax code. See [Tax Categories](/api-reference/products/tax-categories) for what each value means. Omit to leave it unset. `null` returns a `400`.
+// Category of what the product sells. Whop uses it to choose the tax code of the product. On direct sales when the account's `tax_remitted_by` is `self`, a tax code on the product or the account takes priority. See [Tax Categories](/api-reference/products/tax-categories) for the meaning of each value. If you omit it, the product has no category. A `null` value returns a `400`.
 type CreateProductsRequestTaxCategory string
 
 const (
@@ -5782,7 +5782,7 @@ func (u *UpdateProductsRequestGalleryImagesItem) String() string {
 	return fmt.Sprintf("%#v", u)
 }
 
-// What the product sells, which Whop uses to choose its tax code. See [Tax Categories](/api-reference/products/tax-categories) for what each value means. Omit to keep the current category. Once set, a category can't be cleared, so `null` returns a `400`. Returns a `409` (`tax_category_set_by_whop`) when Whop set a different category.
+// Category of what the product sells. Whop uses it to choose the tax code of the product. On direct sales when the account's `tax_remitted_by` is `self`, a tax code on the product or the account takes priority. See [Tax Categories](/api-reference/products/tax-categories) for the meaning of each value. You cannot remove a category after you set it. A `null` value returns a `400`. If Whop set the category, an update that sends a different category returns a `409` with the code `tax_category_set_by_whop`.
 type UpdateProductsRequestTaxCategory string
 
 const (
@@ -6049,11 +6049,11 @@ type UpdateProductsRequest struct {
 	Labels []string `json:"labels,omitempty" url:"-"`
 	// Custom key-value pairs to store on the product.
 	Metadata map[string]any `json:"metadata,omitempty" url:"-"`
-	// The tax code ID (`ptc_`), or the tax code itself, such as `SOFTWARE_B2B`. Whop uses it only on direct sales when the account's `tax_remitted_by` is `self`.
+	// Tax code ID, prefixed `ptc_`, or a tax code such as `SOFTWARE_B2B`. Whop uses it only on direct sales when the account's `tax_remitted_by` is `self`. Send `null` to remove the code. See [Product Tax Codes](/api-reference/products/tax-codes).
 	ProductTaxCodeID *string `json:"product_tax_code_id,omitempty" url:"-"`
 	// Deprecated: use `/api/v1/automations` to welcome new members. Whether to send an automated welcome message in a support chat when a user joins this product.
 	SendWelcomeMessage *bool `json:"send_welcome_message,omitempty" url:"-"`
-	// What the product sells, which Whop uses to choose its tax code. See [Tax Categories](/api-reference/products/tax-categories) for what each value means. Omit to keep the current category. Once set, a category can't be cleared, so `null` returns a `400`. Returns a `409` (`tax_category_set_by_whop`) when Whop set a different category.
+	// Category of what the product sells. Whop uses it to choose the tax code of the product. On direct sales when the account's `tax_remitted_by` is `self`, a tax code on the product or the account takes priority. See [Tax Categories](/api-reference/products/tax-categories) for the meaning of each value. You cannot remove a category after you set it. A `null` value returns a `400`. If Whop set the category, an update that sends a different category returns a `409` with the code `tax_category_set_by_whop`.
 	TaxCategory *UpdateProductsRequestTaxCategory `json:"tax_category,omitempty" url:"-"`
 	// The display name of the product. Maximum 80 characters.
 	Title *string `json:"title,omitempty" url:"-"`
