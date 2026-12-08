@@ -11200,8 +11200,8 @@ type ChatMessage struct {
 	Edited    bool     `json:"edited" url:"edited"`
 	Embeds    []*Embed `json:"embeds" url:"embeds"`
 	// The message outside chat that this message was sent or received as. `object` says which kind it is, such as `email_message`. For an email, the first file in `attachments` named `email.html` holds the email's HTML body. The email's own attachments are also in `attachments`. `null` for a message that exists only in chat, or a deleted message.
-	ExternalMessage *ExternalMessageEmail `json:"external_message,omitempty" url:"external_message,omitempty"`
-	Gifs            []*Gif                `json:"gifs" url:"gifs"`
+	ExternalMessage *ExternalMessage `json:"external_message,omitempty" url:"external_message,omitempty"`
+	Gifs            []*Gif           `json:"gifs" url:"gifs"`
 	// Message ID, prefixed `post_`. Matches the `id` sent on create, when one was sent.
 	ID               string                 `json:"id" url:"id"`
 	LinkPreviews     []*MessageLinkPreview  `json:"link_previews" url:"link_previews"`
@@ -11315,7 +11315,7 @@ func (c *ChatMessage) GetEmbeds() []*Embed {
 	return c.Embeds
 }
 
-func (c *ChatMessage) GetExternalMessage() *ExternalMessageEmail {
+func (c *ChatMessage) GetExternalMessage() *ExternalMessage {
 	if c == nil {
 		return nil
 	}
@@ -11529,7 +11529,7 @@ func (c *ChatMessage) SetEmbeds(embeds []*Embed) {
 
 // SetExternalMessage sets the ExternalMessage field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (c *ChatMessage) SetExternalMessage(externalMessage *ExternalMessageEmail) {
+func (c *ChatMessage) SetExternalMessage(externalMessage *ExternalMessage) {
 	c.ExternalMessage = externalMessage
 	c.require(chatMessageFieldExternalMessage)
 }
@@ -22226,6 +22226,9 @@ func NewExperienceNotificationPreferenceTypeFromString(s string) (ExperienceNoti
 func (e ExperienceNotificationPreferenceType) Ptr() *ExperienceNotificationPreferenceType {
 	return &e
 }
+
+// The message outside chat that this message was sent or received as. `object` says which kind it is.
+type ExternalMessage = *ExternalMessageEmail
 
 var (
 	externalMessageEmailFieldFromAddress = big.NewInt(1 << 0)

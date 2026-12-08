@@ -22504,7 +22504,7 @@ func TestSettersChatMessage(t *testing.T) {
 
 	t.Run("SetExternalMessage", func(t *testing.T) {
 		obj := &ChatMessage{}
-		var fernTestValueExternalMessage *ExternalMessageEmail
+		var fernTestValueExternalMessage *ExternalMessage
 		obj.SetExternalMessage(fernTestValueExternalMessage)
 		assert.Equal(t, fernTestValueExternalMessage, obj.ExternalMessage)
 		assert.NotNil(t, obj.explicitFields)
@@ -22993,7 +22993,7 @@ func TestGettersChatMessage(t *testing.T) {
 		t.Parallel()
 		// Arrange
 		obj := &ChatMessage{}
-		var expected *ExternalMessageEmail
+		var expected *ExternalMessage
 		obj.ExternalMessage = expected
 
 		// Act & Assert
@@ -23846,7 +23846,7 @@ func TestSettersMarkExplicitChatMessage(t *testing.T) {
 		t.Parallel()
 		// Arrange
 		obj := &ChatMessage{}
-		var fernTestValueExternalMessage *ExternalMessageEmail
+		var fernTestValueExternalMessage *ExternalMessage
 
 		// Act
 		obj.SetExternalMessage(fernTestValueExternalMessage)
