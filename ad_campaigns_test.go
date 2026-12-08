@@ -64,6 +64,14 @@ func TestSettersCreateAdCampaignsRequest(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetAllowsOptimizations", func(t *testing.T) {
+		obj := &CreateAdCampaignsRequest{}
+		var fernTestValueAllowsOptimizations *bool
+		obj.SetAllowsOptimizations(fernTestValueAllowsOptimizations)
+		assert.Equal(t, fernTestValueAllowsOptimizations, obj.AllowsOptimizations)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 	t.Run("SetBudgetAmount", func(t *testing.T) {
 		obj := &CreateAdCampaignsRequest{}
 		var fernTestValueBudgetAmount *float64
@@ -171,6 +179,37 @@ func TestSettersMarkExplicitCreateAdCampaignsRequest(t *testing.T) {
 
 		// Act
 		obj.SetAccountID(fernTestValueAccountID)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetAllowsOptimizations_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAdCampaignsRequest{}
+		var fernTestValueAllowsOptimizations *bool
+
+		// Act
+		obj.SetAllowsOptimizations(fernTestValueAllowsOptimizations)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -1606,6 +1645,14 @@ func TestSettersAdCampaign(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetAllowsOptimizations", func(t *testing.T) {
+		obj := &AdCampaign{}
+		var fernTestValueAllowsOptimizations bool
+		obj.SetAllowsOptimizations(fernTestValueAllowsOptimizations)
+		assert.Equal(t, fernTestValueAllowsOptimizations, obj.AllowsOptimizations)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 	t.Run("SetBudgetAmount", func(t *testing.T) {
 		obj := &AdCampaign{}
 		var fernTestValueBudgetAmount *float64
@@ -2239,6 +2286,29 @@ func TestGettersAdCampaign(t *testing.T) {
 			}
 		}()
 		_ = obj.GetAddedToCarts() // Should return zero value
+	})
+
+	t.Run("GetAllowsOptimizations", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AdCampaign{}
+		var expected bool
+		obj.AllowsOptimizations = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetAllowsOptimizations(), "getter should return the property value")
+	})
+
+	t.Run("GetAllowsOptimizations_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AdCampaign
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetAllowsOptimizations() // Should return zero value
 	})
 
 	t.Run("GetBudgetAmount", func(t *testing.T) {
@@ -4160,6 +4230,37 @@ func TestSettersMarkExplicitAdCampaign(t *testing.T) {
 
 		// Act
 		obj.SetAddedToCarts(fernTestValueAddedToCarts)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetAllowsOptimizations_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AdCampaign{}
+		var fernTestValueAllowsOptimizations bool
+
+		// Act
+		obj.SetAllowsOptimizations(fernTestValueAllowsOptimizations)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -9209,6 +9310,14 @@ func TestSettersPostAdCampaignPaymentFailedPayloadData(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetAllowsOptimizations", func(t *testing.T) {
+		obj := &PostAdCampaignPaymentFailedPayloadData{}
+		var fernTestValueAllowsOptimizations bool
+		obj.SetAllowsOptimizations(fernTestValueAllowsOptimizations)
+		assert.Equal(t, fernTestValueAllowsOptimizations, obj.AllowsOptimizations)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 	t.Run("SetBudgetAmount", func(t *testing.T) {
 		obj := &PostAdCampaignPaymentFailedPayloadData{}
 		var fernTestValueBudgetAmount *float64
@@ -9452,6 +9561,29 @@ func TestGettersPostAdCampaignPaymentFailedPayloadData(t *testing.T) {
 			}
 		}()
 		_ = obj.GetAccountAdsCertifications() // Should return zero value
+	})
+
+	t.Run("GetAllowsOptimizations", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &PostAdCampaignPaymentFailedPayloadData{}
+		var expected bool
+		obj.AllowsOptimizations = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetAllowsOptimizations(), "getter should return the property value")
+	})
+
+	t.Run("GetAllowsOptimizations_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *PostAdCampaignPaymentFailedPayloadData
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetAllowsOptimizations() // Should return zero value
 	})
 
 	t.Run("GetBudgetAmount", func(t *testing.T) {
@@ -10142,6 +10274,37 @@ func TestSettersMarkExplicitPostAdCampaignPaymentFailedPayloadData(t *testing.T)
 
 		// Act
 		obj.SetAccountAdsCertifications(fernTestValueAccountAdsCertifications)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetAllowsOptimizations_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &PostAdCampaignPaymentFailedPayloadData{}
+		var fernTestValueAllowsOptimizations bool
+
+		// Act
+		obj.SetAllowsOptimizations(fernTestValueAllowsOptimizations)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -11411,6 +11574,14 @@ func TestSettersPostAdCampaignUpdatedPayloadData(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetAllowsOptimizations", func(t *testing.T) {
+		obj := &PostAdCampaignUpdatedPayloadData{}
+		var fernTestValueAllowsOptimizations bool
+		obj.SetAllowsOptimizations(fernTestValueAllowsOptimizations)
+		assert.Equal(t, fernTestValueAllowsOptimizations, obj.AllowsOptimizations)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 	t.Run("SetBudgetAmount", func(t *testing.T) {
 		obj := &PostAdCampaignUpdatedPayloadData{}
 		var fernTestValueBudgetAmount *float64
@@ -11654,6 +11825,29 @@ func TestGettersPostAdCampaignUpdatedPayloadData(t *testing.T) {
 			}
 		}()
 		_ = obj.GetAccountAdsCertifications() // Should return zero value
+	})
+
+	t.Run("GetAllowsOptimizations", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &PostAdCampaignUpdatedPayloadData{}
+		var expected bool
+		obj.AllowsOptimizations = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetAllowsOptimizations(), "getter should return the property value")
+	})
+
+	t.Run("GetAllowsOptimizations_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *PostAdCampaignUpdatedPayloadData
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetAllowsOptimizations() // Should return zero value
 	})
 
 	t.Run("GetBudgetAmount", func(t *testing.T) {
@@ -12344,6 +12538,37 @@ func TestSettersMarkExplicitPostAdCampaignUpdatedPayloadData(t *testing.T) {
 
 		// Act
 		obj.SetAccountAdsCertifications(fernTestValueAccountAdsCertifications)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetAllowsOptimizations_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &PostAdCampaignUpdatedPayloadData{}
+		var fernTestValueAllowsOptimizations bool
+
+		// Act
+		obj.SetAllowsOptimizations(fernTestValueAllowsOptimizations)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -14549,6 +14774,14 @@ func TestSettersUpdateAdCampaignsRequest(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetAllowsOptimizations", func(t *testing.T) {
+		obj := &UpdateAdCampaignsRequest{}
+		var fernTestValueAllowsOptimizations *bool
+		obj.SetAllowsOptimizations(fernTestValueAllowsOptimizations)
+		assert.Equal(t, fernTestValueAllowsOptimizations, obj.AllowsOptimizations)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 	t.Run("SetBudgetAmount", func(t *testing.T) {
 		obj := &UpdateAdCampaignsRequest{}
 		var fernTestValueBudgetAmount *float64
@@ -14656,6 +14889,37 @@ func TestSettersMarkExplicitUpdateAdCampaignsRequest(t *testing.T) {
 
 		// Act
 		obj.SetID(fernTestValueID)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetAllowsOptimizations_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &UpdateAdCampaignsRequest{}
+		var fernTestValueAllowsOptimizations *bool
+
+		// Act
+		obj.SetAllowsOptimizations(fernTestValueAllowsOptimizations)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)

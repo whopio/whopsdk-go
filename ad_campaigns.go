@@ -40,23 +40,26 @@ func (c *ClaimAdCampaignsRequest) SetID(id string) {
 
 var (
 	createAdCampaignsRequestFieldAccountID            = big.NewInt(1 << 0)
-	createAdCampaignsRequestFieldBudgetAmount         = big.NewInt(1 << 1)
-	createAdCampaignsRequestFieldBudgetAmountLocal    = big.NewInt(1 << 2)
-	createAdCampaignsRequestFieldBudgetOptimization   = big.NewInt(1 << 3)
-	createAdCampaignsRequestFieldBudgetType           = big.NewInt(1 << 4)
-	createAdCampaignsRequestFieldCampaignType         = big.NewInt(1 << 5)
-	createAdCampaignsRequestFieldDeliverySchedule     = big.NewInt(1 << 6)
-	createAdCampaignsRequestFieldDesiredCostPerResult = big.NewInt(1 << 7)
-	createAdCampaignsRequestFieldEndsAt               = big.NewInt(1 << 8)
-	createAdCampaignsRequestFieldObjective            = big.NewInt(1 << 9)
-	createAdCampaignsRequestFieldSpecialAdCategories  = big.NewInt(1 << 10)
-	createAdCampaignsRequestFieldStartsAt             = big.NewInt(1 << 11)
-	createAdCampaignsRequestFieldTitle                = big.NewInt(1 << 12)
+	createAdCampaignsRequestFieldAllowsOptimizations  = big.NewInt(1 << 1)
+	createAdCampaignsRequestFieldBudgetAmount         = big.NewInt(1 << 2)
+	createAdCampaignsRequestFieldBudgetAmountLocal    = big.NewInt(1 << 3)
+	createAdCampaignsRequestFieldBudgetOptimization   = big.NewInt(1 << 4)
+	createAdCampaignsRequestFieldBudgetType           = big.NewInt(1 << 5)
+	createAdCampaignsRequestFieldCampaignType         = big.NewInt(1 << 6)
+	createAdCampaignsRequestFieldDeliverySchedule     = big.NewInt(1 << 7)
+	createAdCampaignsRequestFieldDesiredCostPerResult = big.NewInt(1 << 8)
+	createAdCampaignsRequestFieldEndsAt               = big.NewInt(1 << 9)
+	createAdCampaignsRequestFieldObjective            = big.NewInt(1 << 10)
+	createAdCampaignsRequestFieldSpecialAdCategories  = big.NewInt(1 << 11)
+	createAdCampaignsRequestFieldStartsAt             = big.NewInt(1 << 12)
+	createAdCampaignsRequestFieldTitle                = big.NewInt(1 << 13)
 )
 
 type CreateAdCampaignsRequest struct {
 	// The account to create the campaign under. Defaults to the account-scoped key's own account.
 	AccountID *string `json:"account_id,omitempty" url:"-"`
+	// Whether Whop's ads engine can add creatives and adjust targeting on this campaign. Defaults to `true`. Set to `false` to run only your own ads.
+	AllowsOptimizations *bool `json:"allows_optimizations,omitempty" url:"-"`
 	// The campaign's budget in USD, which is what it is stored and billed in. Required when budget_optimization is `ad_campaign` (or send budget_amount_local instead); omit when each ad group sets its own budget.
 	BudgetAmount *float64 `json:"budget_amount,omitempty" url:"-"`
 	// The campaign's budget stated in the account's ads reporting currency (`budget_currency` on the response) instead of USD. Converted to USD at the current exchange rate and stored as budget_amount. Provide this or budget_amount, not both.
@@ -100,6 +103,13 @@ func (c *CreateAdCampaignsRequest) require(field *big.Int) {
 func (c *CreateAdCampaignsRequest) SetAccountID(accountID *string) {
 	c.AccountID = accountID
 	c.require(createAdCampaignsRequestFieldAccountID)
+}
+
+// SetAllowsOptimizations sets the AllowsOptimizations field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateAdCampaignsRequest) SetAllowsOptimizations(allowsOptimizations *bool) {
+	c.AllowsOptimizations = allowsOptimizations
+	c.require(createAdCampaignsRequestFieldAllowsOptimizations)
 }
 
 // SetBudgetAmount sets the BudgetAmount field and marks it as non-optional;
@@ -573,71 +583,72 @@ var (
 	adCampaignFieldAccountAdsCertifications     = big.NewInt(1 << 1)
 	adCampaignFieldAddedToCartValue             = big.NewInt(1 << 2)
 	adCampaignFieldAddedToCarts                 = big.NewInt(1 << 3)
-	adCampaignFieldBudgetAmount                 = big.NewInt(1 << 4)
-	adCampaignFieldBudgetAmountLocal            = big.NewInt(1 << 5)
-	adCampaignFieldBudgetCurrency               = big.NewInt(1 << 6)
-	adCampaignFieldBudgetOptimization           = big.NewInt(1 << 7)
-	adCampaignFieldBudgetType                   = big.NewInt(1 << 8)
-	adCampaignFieldCampaignType                 = big.NewInt(1 << 9)
-	adCampaignFieldClickThroughRate             = big.NewInt(1 << 10)
-	adCampaignFieldClicks                       = big.NewInt(1 << 11)
-	adCampaignFieldCompletedRegistrationValue   = big.NewInt(1 << 12)
-	adCampaignFieldCompletedRegistrations       = big.NewInt(1 << 13)
-	adCampaignFieldContactValue                 = big.NewInt(1 << 14)
-	adCampaignFieldContacts                     = big.NewInt(1 << 15)
-	adCampaignFieldCostPerAddedToCart           = big.NewInt(1 << 16)
-	adCampaignFieldCostPerClick                 = big.NewInt(1 << 17)
-	adCampaignFieldCostPerCompletedRegistration = big.NewInt(1 << 18)
-	adCampaignFieldCostPerContact               = big.NewInt(1 << 19)
-	adCampaignFieldCostPerLead                  = big.NewInt(1 << 20)
-	adCampaignFieldCostPerMille                 = big.NewInt(1 << 21)
-	adCampaignFieldCostPerPurchase              = big.NewInt(1 << 22)
-	adCampaignFieldCostPerResult                = big.NewInt(1 << 23)
-	adCampaignFieldCostPerSchedule              = big.NewInt(1 << 24)
-	adCampaignFieldCostPerSubmittedApplication  = big.NewInt(1 << 25)
-	adCampaignFieldCostPerUniqueClick           = big.NewInt(1 << 26)
-	adCampaignFieldCostPerViewedContent         = big.NewInt(1 << 27)
-	adCampaignFieldCreatedAt                    = big.NewInt(1 << 28)
-	adCampaignFieldCustomConversions            = big.NewInt(1 << 29)
-	adCampaignFieldCustomEventCounts            = big.NewInt(1 << 30)
-	adCampaignFieldCustomEventValues            = big.NewInt(1 << 31)
-	adCampaignFieldDeliverySchedule             = big.NewInt(1 << 32)
-	adCampaignFieldDeliveryStatus               = big.NewInt(1 << 33)
-	adCampaignFieldDesiredCostPerResult         = big.NewInt(1 << 34)
-	adCampaignFieldEndsAt                       = big.NewInt(1 << 35)
-	adCampaignFieldFrequency                    = big.NewInt(1 << 36)
-	adCampaignFieldID                           = big.NewInt(1 << 37)
-	adCampaignFieldImpressions                  = big.NewInt(1 << 38)
-	adCampaignFieldIssues                       = big.NewInt(1 << 39)
-	adCampaignFieldLeadValue                    = big.NewInt(1 << 40)
-	adCampaignFieldLeads                        = big.NewInt(1 << 41)
-	adCampaignFieldLinkClicks                   = big.NewInt(1 << 42)
-	adCampaignFieldNextScheduleChangeAt         = big.NewInt(1 << 43)
-	adCampaignFieldObjective                    = big.NewInt(1 << 44)
-	adCampaignFieldPurchaseValue                = big.NewInt(1 << 45)
-	adCampaignFieldPurchases                    = big.NewInt(1 << 46)
-	adCampaignFieldReach                        = big.NewInt(1 << 47)
-	adCampaignFieldResultEvent                  = big.NewInt(1 << 48)
-	adCampaignFieldResultEventName              = big.NewInt(1 << 49)
-	adCampaignFieldResults                      = big.NewInt(1 << 50)
-	adCampaignFieldReturnOnAdSpend              = big.NewInt(1 << 51)
-	adCampaignFieldScheduleValue                = big.NewInt(1 << 52)
-	adCampaignFieldSchedules                    = big.NewInt(1 << 53)
-	adCampaignFieldSpecialAdCategories          = big.NewInt(1 << 54)
-	adCampaignFieldSpend                        = big.NewInt(1 << 55)
-	adCampaignFieldSpendCurrency                = big.NewInt(1 << 56)
-	adCampaignFieldStartsAt                     = big.NewInt(1 << 57)
-	adCampaignFieldStatus                       = big.NewInt(1 << 58)
-	adCampaignFieldSubmittedApplicationValue    = big.NewInt(1 << 59)
-	adCampaignFieldSubmittedApplications        = big.NewInt(1 << 60)
-	adCampaignFieldTargetCostPerResult          = big.NewInt(1 << 61)
-	adCampaignFieldTargetResultEvent            = big.NewInt(1 << 62)
-	adCampaignFieldTitle                        = big.NewInt(0).Lsh(big.NewInt(1), 63)
-	adCampaignFieldUniqueClickThroughRate       = big.NewInt(0).Lsh(big.NewInt(1), 64)
-	adCampaignFieldUniqueClicks                 = big.NewInt(0).Lsh(big.NewInt(1), 65)
-	adCampaignFieldUpdatedAt                    = big.NewInt(0).Lsh(big.NewInt(1), 66)
-	adCampaignFieldViewedContentValue           = big.NewInt(0).Lsh(big.NewInt(1), 67)
-	adCampaignFieldViewedContents               = big.NewInt(0).Lsh(big.NewInt(1), 68)
+	adCampaignFieldAllowsOptimizations          = big.NewInt(1 << 4)
+	adCampaignFieldBudgetAmount                 = big.NewInt(1 << 5)
+	adCampaignFieldBudgetAmountLocal            = big.NewInt(1 << 6)
+	adCampaignFieldBudgetCurrency               = big.NewInt(1 << 7)
+	adCampaignFieldBudgetOptimization           = big.NewInt(1 << 8)
+	adCampaignFieldBudgetType                   = big.NewInt(1 << 9)
+	adCampaignFieldCampaignType                 = big.NewInt(1 << 10)
+	adCampaignFieldClickThroughRate             = big.NewInt(1 << 11)
+	adCampaignFieldClicks                       = big.NewInt(1 << 12)
+	adCampaignFieldCompletedRegistrationValue   = big.NewInt(1 << 13)
+	adCampaignFieldCompletedRegistrations       = big.NewInt(1 << 14)
+	adCampaignFieldContactValue                 = big.NewInt(1 << 15)
+	adCampaignFieldContacts                     = big.NewInt(1 << 16)
+	adCampaignFieldCostPerAddedToCart           = big.NewInt(1 << 17)
+	adCampaignFieldCostPerClick                 = big.NewInt(1 << 18)
+	adCampaignFieldCostPerCompletedRegistration = big.NewInt(1 << 19)
+	adCampaignFieldCostPerContact               = big.NewInt(1 << 20)
+	adCampaignFieldCostPerLead                  = big.NewInt(1 << 21)
+	adCampaignFieldCostPerMille                 = big.NewInt(1 << 22)
+	adCampaignFieldCostPerPurchase              = big.NewInt(1 << 23)
+	adCampaignFieldCostPerResult                = big.NewInt(1 << 24)
+	adCampaignFieldCostPerSchedule              = big.NewInt(1 << 25)
+	adCampaignFieldCostPerSubmittedApplication  = big.NewInt(1 << 26)
+	adCampaignFieldCostPerUniqueClick           = big.NewInt(1 << 27)
+	adCampaignFieldCostPerViewedContent         = big.NewInt(1 << 28)
+	adCampaignFieldCreatedAt                    = big.NewInt(1 << 29)
+	adCampaignFieldCustomConversions            = big.NewInt(1 << 30)
+	adCampaignFieldCustomEventCounts            = big.NewInt(1 << 31)
+	adCampaignFieldCustomEventValues            = big.NewInt(1 << 32)
+	adCampaignFieldDeliverySchedule             = big.NewInt(1 << 33)
+	adCampaignFieldDeliveryStatus               = big.NewInt(1 << 34)
+	adCampaignFieldDesiredCostPerResult         = big.NewInt(1 << 35)
+	adCampaignFieldEndsAt                       = big.NewInt(1 << 36)
+	adCampaignFieldFrequency                    = big.NewInt(1 << 37)
+	adCampaignFieldID                           = big.NewInt(1 << 38)
+	adCampaignFieldImpressions                  = big.NewInt(1 << 39)
+	adCampaignFieldIssues                       = big.NewInt(1 << 40)
+	adCampaignFieldLeadValue                    = big.NewInt(1 << 41)
+	adCampaignFieldLeads                        = big.NewInt(1 << 42)
+	adCampaignFieldLinkClicks                   = big.NewInt(1 << 43)
+	adCampaignFieldNextScheduleChangeAt         = big.NewInt(1 << 44)
+	adCampaignFieldObjective                    = big.NewInt(1 << 45)
+	adCampaignFieldPurchaseValue                = big.NewInt(1 << 46)
+	adCampaignFieldPurchases                    = big.NewInt(1 << 47)
+	adCampaignFieldReach                        = big.NewInt(1 << 48)
+	adCampaignFieldResultEvent                  = big.NewInt(1 << 49)
+	adCampaignFieldResultEventName              = big.NewInt(1 << 50)
+	adCampaignFieldResults                      = big.NewInt(1 << 51)
+	adCampaignFieldReturnOnAdSpend              = big.NewInt(1 << 52)
+	adCampaignFieldScheduleValue                = big.NewInt(1 << 53)
+	adCampaignFieldSchedules                    = big.NewInt(1 << 54)
+	adCampaignFieldSpecialAdCategories          = big.NewInt(1 << 55)
+	adCampaignFieldSpend                        = big.NewInt(1 << 56)
+	adCampaignFieldSpendCurrency                = big.NewInt(1 << 57)
+	adCampaignFieldStartsAt                     = big.NewInt(1 << 58)
+	adCampaignFieldStatus                       = big.NewInt(1 << 59)
+	adCampaignFieldSubmittedApplicationValue    = big.NewInt(1 << 60)
+	adCampaignFieldSubmittedApplications        = big.NewInt(1 << 61)
+	adCampaignFieldTargetCostPerResult          = big.NewInt(1 << 62)
+	adCampaignFieldTargetResultEvent            = big.NewInt(0).Lsh(big.NewInt(1), 63)
+	adCampaignFieldTitle                        = big.NewInt(0).Lsh(big.NewInt(1), 64)
+	adCampaignFieldUniqueClickThroughRate       = big.NewInt(0).Lsh(big.NewInt(1), 65)
+	adCampaignFieldUniqueClicks                 = big.NewInt(0).Lsh(big.NewInt(1), 66)
+	adCampaignFieldUpdatedAt                    = big.NewInt(0).Lsh(big.NewInt(1), 67)
+	adCampaignFieldViewedContentValue           = big.NewInt(0).Lsh(big.NewInt(1), 68)
+	adCampaignFieldViewedContents               = big.NewInt(0).Lsh(big.NewInt(1), 69)
 )
 
 // adCampaignNullableFields maps the wire names of AdCampaign's nullable fields (required or optional) to their field bits.
@@ -681,6 +692,8 @@ type AdCampaign struct {
 	AddedToCartValue float64 `json:"added_to_cart_value" url:"added_to_cart_value"`
 	// Whop pixel-attributed add-to-cart events, last-click.
 	AddedToCarts float64 `json:"added_to_carts" url:"added_to_carts"`
+	// Whether Whop's ads engine can add creatives and adjust targeting on this campaign.
+	AllowsOptimizations bool `json:"allows_optimizations" url:"allows_optimizations"`
 	// The campaign's budget in USD, which is what it is stored and billed in. `null` when each ad group sets its own budget instead.
 	BudgetAmount *float64 `json:"budget_amount,omitempty" url:"budget_amount,omitempty"`
 	// The same budget stated in `budget_currency` at today's exchange rate, for display in the account's ads reporting currency. `null` when `budget_amount` is.
@@ -843,6 +856,13 @@ func (a *AdCampaign) GetAddedToCarts() float64 {
 		return 0
 	}
 	return a.AddedToCarts
+}
+
+func (a *AdCampaign) GetAllowsOptimizations() bool {
+	if a == nil {
+		return false
+	}
+	return a.AllowsOptimizations
 }
 
 func (a *AdCampaign) GetBudgetAmount() *float64 {
@@ -1342,6 +1362,13 @@ func (a *AdCampaign) SetAddedToCartValue(addedToCartValue float64) {
 func (a *AdCampaign) SetAddedToCarts(addedToCarts float64) {
 	a.AddedToCarts = addedToCarts
 	a.require(adCampaignFieldAddedToCarts)
+}
+
+// SetAllowsOptimizations sets the AllowsOptimizations field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AdCampaign) SetAllowsOptimizations(allowsOptimizations bool) {
+	a.AllowsOptimizations = allowsOptimizations
+	a.require(adCampaignFieldAllowsOptimizations)
 }
 
 // SetBudgetAmount sets the BudgetAmount field and marks it as non-optional;
@@ -4229,28 +4256,29 @@ func (p PostAdCampaignPaymentFailedPayloadAPIVersion) Ptr() *PostAdCampaignPayme
 var (
 	postAdCampaignPaymentFailedPayloadDataFieldAccount                  = big.NewInt(1 << 0)
 	postAdCampaignPaymentFailedPayloadDataFieldAccountAdsCertifications = big.NewInt(1 << 1)
-	postAdCampaignPaymentFailedPayloadDataFieldBudgetAmount             = big.NewInt(1 << 2)
-	postAdCampaignPaymentFailedPayloadDataFieldBudgetAmountLocal        = big.NewInt(1 << 3)
-	postAdCampaignPaymentFailedPayloadDataFieldBudgetCurrency           = big.NewInt(1 << 4)
-	postAdCampaignPaymentFailedPayloadDataFieldBudgetOptimization       = big.NewInt(1 << 5)
-	postAdCampaignPaymentFailedPayloadDataFieldBudgetType               = big.NewInt(1 << 6)
-	postAdCampaignPaymentFailedPayloadDataFieldCampaignType             = big.NewInt(1 << 7)
-	postAdCampaignPaymentFailedPayloadDataFieldCreatedAt                = big.NewInt(1 << 8)
-	postAdCampaignPaymentFailedPayloadDataFieldDeliverySchedule         = big.NewInt(1 << 9)
-	postAdCampaignPaymentFailedPayloadDataFieldDeliveryStatus           = big.NewInt(1 << 10)
-	postAdCampaignPaymentFailedPayloadDataFieldDesiredCostPerResult     = big.NewInt(1 << 11)
-	postAdCampaignPaymentFailedPayloadDataFieldEndsAt                   = big.NewInt(1 << 12)
-	postAdCampaignPaymentFailedPayloadDataFieldID                       = big.NewInt(1 << 13)
-	postAdCampaignPaymentFailedPayloadDataFieldIssues                   = big.NewInt(1 << 14)
-	postAdCampaignPaymentFailedPayloadDataFieldNextScheduleChangeAt     = big.NewInt(1 << 15)
-	postAdCampaignPaymentFailedPayloadDataFieldObjective                = big.NewInt(1 << 16)
-	postAdCampaignPaymentFailedPayloadDataFieldSpecialAdCategories      = big.NewInt(1 << 17)
-	postAdCampaignPaymentFailedPayloadDataFieldStartsAt                 = big.NewInt(1 << 18)
-	postAdCampaignPaymentFailedPayloadDataFieldStatus                   = big.NewInt(1 << 19)
-	postAdCampaignPaymentFailedPayloadDataFieldTargetCostPerResult      = big.NewInt(1 << 20)
-	postAdCampaignPaymentFailedPayloadDataFieldTargetResultEvent        = big.NewInt(1 << 21)
-	postAdCampaignPaymentFailedPayloadDataFieldTitle                    = big.NewInt(1 << 22)
-	postAdCampaignPaymentFailedPayloadDataFieldUpdatedAt                = big.NewInt(1 << 23)
+	postAdCampaignPaymentFailedPayloadDataFieldAllowsOptimizations      = big.NewInt(1 << 2)
+	postAdCampaignPaymentFailedPayloadDataFieldBudgetAmount             = big.NewInt(1 << 3)
+	postAdCampaignPaymentFailedPayloadDataFieldBudgetAmountLocal        = big.NewInt(1 << 4)
+	postAdCampaignPaymentFailedPayloadDataFieldBudgetCurrency           = big.NewInt(1 << 5)
+	postAdCampaignPaymentFailedPayloadDataFieldBudgetOptimization       = big.NewInt(1 << 6)
+	postAdCampaignPaymentFailedPayloadDataFieldBudgetType               = big.NewInt(1 << 7)
+	postAdCampaignPaymentFailedPayloadDataFieldCampaignType             = big.NewInt(1 << 8)
+	postAdCampaignPaymentFailedPayloadDataFieldCreatedAt                = big.NewInt(1 << 9)
+	postAdCampaignPaymentFailedPayloadDataFieldDeliverySchedule         = big.NewInt(1 << 10)
+	postAdCampaignPaymentFailedPayloadDataFieldDeliveryStatus           = big.NewInt(1 << 11)
+	postAdCampaignPaymentFailedPayloadDataFieldDesiredCostPerResult     = big.NewInt(1 << 12)
+	postAdCampaignPaymentFailedPayloadDataFieldEndsAt                   = big.NewInt(1 << 13)
+	postAdCampaignPaymentFailedPayloadDataFieldID                       = big.NewInt(1 << 14)
+	postAdCampaignPaymentFailedPayloadDataFieldIssues                   = big.NewInt(1 << 15)
+	postAdCampaignPaymentFailedPayloadDataFieldNextScheduleChangeAt     = big.NewInt(1 << 16)
+	postAdCampaignPaymentFailedPayloadDataFieldObjective                = big.NewInt(1 << 17)
+	postAdCampaignPaymentFailedPayloadDataFieldSpecialAdCategories      = big.NewInt(1 << 18)
+	postAdCampaignPaymentFailedPayloadDataFieldStartsAt                 = big.NewInt(1 << 19)
+	postAdCampaignPaymentFailedPayloadDataFieldStatus                   = big.NewInt(1 << 20)
+	postAdCampaignPaymentFailedPayloadDataFieldTargetCostPerResult      = big.NewInt(1 << 21)
+	postAdCampaignPaymentFailedPayloadDataFieldTargetResultEvent        = big.NewInt(1 << 22)
+	postAdCampaignPaymentFailedPayloadDataFieldTitle                    = big.NewInt(1 << 23)
+	postAdCampaignPaymentFailedPayloadDataFieldUpdatedAt                = big.NewInt(1 << 24)
 )
 
 // postAdCampaignPaymentFailedPayloadDataNullableFields maps the wire names of PostAdCampaignPaymentFailedPayloadData's nullable fields (required or optional) to their field bits.
@@ -4274,6 +4302,8 @@ type PostAdCampaignPaymentFailedPayloadData struct {
 	// The business running this campaign, with the name and logo its ads show.
 	Account                  *StorefrontAccount  `json:"account,omitempty" url:"account,omitempty"`
 	AccountAdsCertifications []*AdsCertification `json:"account_ads_certifications" url:"account_ads_certifications"`
+	// Whether Whop's ads engine can add creatives and adjust targeting on this campaign.
+	AllowsOptimizations bool `json:"allows_optimizations" url:"allows_optimizations"`
 	// The campaign's budget in USD, which is what it is stored and billed in. `null` when each ad group sets its own budget instead.
 	BudgetAmount *float64 `json:"budget_amount,omitempty" url:"budget_amount,omitempty"`
 	// The same budget stated in `budget_currency` at today's exchange rate, for display in the account's ads reporting currency. `null` when `budget_amount` is.
@@ -4336,6 +4366,13 @@ func (p *PostAdCampaignPaymentFailedPayloadData) GetAccountAdsCertifications() [
 		return nil
 	}
 	return p.AccountAdsCertifications
+}
+
+func (p *PostAdCampaignPaymentFailedPayloadData) GetAllowsOptimizations() bool {
+	if p == nil {
+		return false
+	}
+	return p.AllowsOptimizations
 }
 
 func (p *PostAdCampaignPaymentFailedPayloadData) GetBudgetAmount() *float64 {
@@ -4520,6 +4557,13 @@ func (p *PostAdCampaignPaymentFailedPayloadData) SetAccount(account *StorefrontA
 func (p *PostAdCampaignPaymentFailedPayloadData) SetAccountAdsCertifications(accountAdsCertifications []*AdsCertification) {
 	p.AccountAdsCertifications = accountAdsCertifications
 	p.require(postAdCampaignPaymentFailedPayloadDataFieldAccountAdsCertifications)
+}
+
+// SetAllowsOptimizations sets the AllowsOptimizations field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PostAdCampaignPaymentFailedPayloadData) SetAllowsOptimizations(allowsOptimizations bool) {
+	p.AllowsOptimizations = allowsOptimizations
+	p.require(postAdCampaignPaymentFailedPayloadDataFieldAllowsOptimizations)
 }
 
 // SetBudgetAmount sets the BudgetAmount field and marks it as non-optional;
@@ -5218,28 +5262,29 @@ func (p PostAdCampaignUpdatedPayloadAPIVersion) Ptr() *PostAdCampaignUpdatedPayl
 var (
 	postAdCampaignUpdatedPayloadDataFieldAccount                  = big.NewInt(1 << 0)
 	postAdCampaignUpdatedPayloadDataFieldAccountAdsCertifications = big.NewInt(1 << 1)
-	postAdCampaignUpdatedPayloadDataFieldBudgetAmount             = big.NewInt(1 << 2)
-	postAdCampaignUpdatedPayloadDataFieldBudgetAmountLocal        = big.NewInt(1 << 3)
-	postAdCampaignUpdatedPayloadDataFieldBudgetCurrency           = big.NewInt(1 << 4)
-	postAdCampaignUpdatedPayloadDataFieldBudgetOptimization       = big.NewInt(1 << 5)
-	postAdCampaignUpdatedPayloadDataFieldBudgetType               = big.NewInt(1 << 6)
-	postAdCampaignUpdatedPayloadDataFieldCampaignType             = big.NewInt(1 << 7)
-	postAdCampaignUpdatedPayloadDataFieldCreatedAt                = big.NewInt(1 << 8)
-	postAdCampaignUpdatedPayloadDataFieldDeliverySchedule         = big.NewInt(1 << 9)
-	postAdCampaignUpdatedPayloadDataFieldDeliveryStatus           = big.NewInt(1 << 10)
-	postAdCampaignUpdatedPayloadDataFieldDesiredCostPerResult     = big.NewInt(1 << 11)
-	postAdCampaignUpdatedPayloadDataFieldEndsAt                   = big.NewInt(1 << 12)
-	postAdCampaignUpdatedPayloadDataFieldID                       = big.NewInt(1 << 13)
-	postAdCampaignUpdatedPayloadDataFieldIssues                   = big.NewInt(1 << 14)
-	postAdCampaignUpdatedPayloadDataFieldNextScheduleChangeAt     = big.NewInt(1 << 15)
-	postAdCampaignUpdatedPayloadDataFieldObjective                = big.NewInt(1 << 16)
-	postAdCampaignUpdatedPayloadDataFieldSpecialAdCategories      = big.NewInt(1 << 17)
-	postAdCampaignUpdatedPayloadDataFieldStartsAt                 = big.NewInt(1 << 18)
-	postAdCampaignUpdatedPayloadDataFieldStatus                   = big.NewInt(1 << 19)
-	postAdCampaignUpdatedPayloadDataFieldTargetCostPerResult      = big.NewInt(1 << 20)
-	postAdCampaignUpdatedPayloadDataFieldTargetResultEvent        = big.NewInt(1 << 21)
-	postAdCampaignUpdatedPayloadDataFieldTitle                    = big.NewInt(1 << 22)
-	postAdCampaignUpdatedPayloadDataFieldUpdatedAt                = big.NewInt(1 << 23)
+	postAdCampaignUpdatedPayloadDataFieldAllowsOptimizations      = big.NewInt(1 << 2)
+	postAdCampaignUpdatedPayloadDataFieldBudgetAmount             = big.NewInt(1 << 3)
+	postAdCampaignUpdatedPayloadDataFieldBudgetAmountLocal        = big.NewInt(1 << 4)
+	postAdCampaignUpdatedPayloadDataFieldBudgetCurrency           = big.NewInt(1 << 5)
+	postAdCampaignUpdatedPayloadDataFieldBudgetOptimization       = big.NewInt(1 << 6)
+	postAdCampaignUpdatedPayloadDataFieldBudgetType               = big.NewInt(1 << 7)
+	postAdCampaignUpdatedPayloadDataFieldCampaignType             = big.NewInt(1 << 8)
+	postAdCampaignUpdatedPayloadDataFieldCreatedAt                = big.NewInt(1 << 9)
+	postAdCampaignUpdatedPayloadDataFieldDeliverySchedule         = big.NewInt(1 << 10)
+	postAdCampaignUpdatedPayloadDataFieldDeliveryStatus           = big.NewInt(1 << 11)
+	postAdCampaignUpdatedPayloadDataFieldDesiredCostPerResult     = big.NewInt(1 << 12)
+	postAdCampaignUpdatedPayloadDataFieldEndsAt                   = big.NewInt(1 << 13)
+	postAdCampaignUpdatedPayloadDataFieldID                       = big.NewInt(1 << 14)
+	postAdCampaignUpdatedPayloadDataFieldIssues                   = big.NewInt(1 << 15)
+	postAdCampaignUpdatedPayloadDataFieldNextScheduleChangeAt     = big.NewInt(1 << 16)
+	postAdCampaignUpdatedPayloadDataFieldObjective                = big.NewInt(1 << 17)
+	postAdCampaignUpdatedPayloadDataFieldSpecialAdCategories      = big.NewInt(1 << 18)
+	postAdCampaignUpdatedPayloadDataFieldStartsAt                 = big.NewInt(1 << 19)
+	postAdCampaignUpdatedPayloadDataFieldStatus                   = big.NewInt(1 << 20)
+	postAdCampaignUpdatedPayloadDataFieldTargetCostPerResult      = big.NewInt(1 << 21)
+	postAdCampaignUpdatedPayloadDataFieldTargetResultEvent        = big.NewInt(1 << 22)
+	postAdCampaignUpdatedPayloadDataFieldTitle                    = big.NewInt(1 << 23)
+	postAdCampaignUpdatedPayloadDataFieldUpdatedAt                = big.NewInt(1 << 24)
 )
 
 // postAdCampaignUpdatedPayloadDataNullableFields maps the wire names of PostAdCampaignUpdatedPayloadData's nullable fields (required or optional) to their field bits.
@@ -5263,6 +5308,8 @@ type PostAdCampaignUpdatedPayloadData struct {
 	// The business running this campaign, with the name and logo its ads show.
 	Account                  *StorefrontAccount  `json:"account,omitempty" url:"account,omitempty"`
 	AccountAdsCertifications []*AdsCertification `json:"account_ads_certifications" url:"account_ads_certifications"`
+	// Whether Whop's ads engine can add creatives and adjust targeting on this campaign.
+	AllowsOptimizations bool `json:"allows_optimizations" url:"allows_optimizations"`
 	// The campaign's budget in USD, which is what it is stored and billed in. `null` when each ad group sets its own budget instead.
 	BudgetAmount *float64 `json:"budget_amount,omitempty" url:"budget_amount,omitempty"`
 	// The same budget stated in `budget_currency` at today's exchange rate, for display in the account's ads reporting currency. `null` when `budget_amount` is.
@@ -5325,6 +5372,13 @@ func (p *PostAdCampaignUpdatedPayloadData) GetAccountAdsCertifications() []*AdsC
 		return nil
 	}
 	return p.AccountAdsCertifications
+}
+
+func (p *PostAdCampaignUpdatedPayloadData) GetAllowsOptimizations() bool {
+	if p == nil {
+		return false
+	}
+	return p.AllowsOptimizations
 }
 
 func (p *PostAdCampaignUpdatedPayloadData) GetBudgetAmount() *float64 {
@@ -5509,6 +5563,13 @@ func (p *PostAdCampaignUpdatedPayloadData) SetAccount(account *StorefrontAccount
 func (p *PostAdCampaignUpdatedPayloadData) SetAccountAdsCertifications(accountAdsCertifications []*AdsCertification) {
 	p.AccountAdsCertifications = accountAdsCertifications
 	p.require(postAdCampaignUpdatedPayloadDataFieldAccountAdsCertifications)
+}
+
+// SetAllowsOptimizations sets the AllowsOptimizations field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PostAdCampaignUpdatedPayloadData) SetAllowsOptimizations(allowsOptimizations bool) {
+	p.AllowsOptimizations = allowsOptimizations
+	p.require(postAdCampaignUpdatedPayloadDataFieldAllowsOptimizations)
 }
 
 // SetBudgetAmount sets the BudgetAmount field and marks it as non-optional;
@@ -7048,23 +7109,26 @@ func (u *UnpauseAdCampaignsRequest) SetID(id string) {
 
 var (
 	updateAdCampaignsRequestFieldID                   = big.NewInt(1 << 0)
-	updateAdCampaignsRequestFieldBudgetAmount         = big.NewInt(1 << 1)
-	updateAdCampaignsRequestFieldBudgetAmountLocal    = big.NewInt(1 << 2)
-	updateAdCampaignsRequestFieldBudgetOptimization   = big.NewInt(1 << 3)
-	updateAdCampaignsRequestFieldBudgetType           = big.NewInt(1 << 4)
-	updateAdCampaignsRequestFieldCampaignType         = big.NewInt(1 << 5)
-	updateAdCampaignsRequestFieldDeliverySchedule     = big.NewInt(1 << 6)
-	updateAdCampaignsRequestFieldDesiredCostPerResult = big.NewInt(1 << 7)
-	updateAdCampaignsRequestFieldEndsAt               = big.NewInt(1 << 8)
-	updateAdCampaignsRequestFieldSpecialAdCategories  = big.NewInt(1 << 9)
-	updateAdCampaignsRequestFieldStartsAt             = big.NewInt(1 << 10)
-	updateAdCampaignsRequestFieldStatus               = big.NewInt(1 << 11)
-	updateAdCampaignsRequestFieldTitle                = big.NewInt(1 << 12)
+	updateAdCampaignsRequestFieldAllowsOptimizations  = big.NewInt(1 << 1)
+	updateAdCampaignsRequestFieldBudgetAmount         = big.NewInt(1 << 2)
+	updateAdCampaignsRequestFieldBudgetAmountLocal    = big.NewInt(1 << 3)
+	updateAdCampaignsRequestFieldBudgetOptimization   = big.NewInt(1 << 4)
+	updateAdCampaignsRequestFieldBudgetType           = big.NewInt(1 << 5)
+	updateAdCampaignsRequestFieldCampaignType         = big.NewInt(1 << 6)
+	updateAdCampaignsRequestFieldDeliverySchedule     = big.NewInt(1 << 7)
+	updateAdCampaignsRequestFieldDesiredCostPerResult = big.NewInt(1 << 8)
+	updateAdCampaignsRequestFieldEndsAt               = big.NewInt(1 << 9)
+	updateAdCampaignsRequestFieldSpecialAdCategories  = big.NewInt(1 << 10)
+	updateAdCampaignsRequestFieldStartsAt             = big.NewInt(1 << 11)
+	updateAdCampaignsRequestFieldStatus               = big.NewInt(1 << 12)
+	updateAdCampaignsRequestFieldTitle                = big.NewInt(1 << 13)
 )
 
 type UpdateAdCampaignsRequest struct {
 	// The ad campaign ID.
 	ID string `json:"-" url:"-"`
+	// Whether Whop's ads engine can add creatives and adjust targeting on this campaign. Set to `false` to run only your own ads.
+	AllowsOptimizations *bool `json:"allows_optimizations,omitempty" url:"-"`
 	// The campaign budget in USD, which is what it is stored and billed in. Spent per day, or over the campaign's full run when its `budget_type` is `lifetime`.
 	BudgetAmount *float64 `json:"budget_amount,omitempty" url:"-"`
 	// The campaign budget stated in the account's ads reporting currency (`budget_currency` on the response) instead of USD. Converted to USD at the current exchange rate and stored as budget_amount; an amount equal to the current budget_amount_local keeps the stored USD budget as is. Provide this or budget_amount, not both.
@@ -7108,6 +7172,13 @@ func (u *UpdateAdCampaignsRequest) require(field *big.Int) {
 func (u *UpdateAdCampaignsRequest) SetID(id string) {
 	u.ID = id
 	u.require(updateAdCampaignsRequestFieldID)
+}
+
+// SetAllowsOptimizations sets the AllowsOptimizations field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateAdCampaignsRequest) SetAllowsOptimizations(allowsOptimizations *bool) {
+	u.AllowsOptimizations = allowsOptimizations
+	u.require(updateAdCampaignsRequestFieldAllowsOptimizations)
 }
 
 // SetBudgetAmount sets the BudgetAmount field and marks it as non-optional;
