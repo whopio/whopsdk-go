@@ -21,7 +21,7 @@ type Client struct {
 
 func NewClient(options *core.RequestOptions) *Client {
 	if options.APIVersionDate == nil {
-		apiVersionDateDefault := "2026-12-08-2"
+		apiVersionDateDefault := "2026-12-08-3"
 		options.APIVersionDate = &apiVersionDateDefault
 	}
 	return &Client{
@@ -55,33 +55,6 @@ func (c *Client) RetrieveCardPresentOnboarding(
 	opts ...option.RequestOption,
 ) (*whopsdk.CardPresentOnboarding, error) {
 	response, err := c.WithRawResponse.RetrieveCardPresentOnboarding(
-		ctx,
-		request,
-		opts...,
-	)
-	if err != nil {
-		return nil, err
-	}
-	return response.Body, nil
-}
-
-// Deprecated. Set `card_present_enabled` to `true` with `PATCH /accounts/{account_id}/preferences` instead. Requests in-person payments with Tap to Pay for the account, and returns the onboarding state. Whop checks the payment account that the account collects on before it records the request. When the account is eligible, the request enables Tap to Pay, so the returned state moves past `needs_onboarding`. A repeated request returns the current state. Requires the `payout:account:update` scope, because the request changes how the account takes money. A retry with the same `Idempotency-Key` returns the first response, including a refusal. After you fix the cause of a refusal, send the request again with a new key.
-//
-// Example:
-//
-//	request := &whopsdk.RequestCardPresentOnboardingPaymentMethodTypesRequest{
-//	    Platform: whopsdk.RequestCardPresentOnboardingPaymentMethodTypesRequestPlatformIos,
-//	}
-//	client.PaymentMethodTypes.RequestCardPresentOnboarding(
-//	    context.TODO(),
-//	    request,
-//	)
-func (c *Client) RequestCardPresentOnboarding(
-	ctx context.Context,
-	request *whopsdk.RequestCardPresentOnboardingPaymentMethodTypesRequest,
-	opts ...option.RequestOption,
-) (*whopsdk.CardPresentOnboarding, error) {
-	response, err := c.WithRawResponse.RequestCardPresentOnboarding(
 		ctx,
 		request,
 		opts...,

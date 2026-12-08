@@ -103,32 +103,6 @@ func TestPaymentMethodTypesRetrieveCardPresentOnboardingWithWireMock(
 	VerifyRequestCount(t, "TestPaymentMethodTypesRetrieveCardPresentOnboardingWithWireMock", "GET", "/payment_method_types/card_present/onboarding", map[string]interface{}{"platform": "ios"}, 1)
 }
 
-func TestPaymentMethodTypesRequestCardPresentOnboardingWithWireMock(
-	t *testing.T,
-) {
-	WireMockBaseURL := os.Getenv("WIREMOCK_URL")
-	if WireMockBaseURL == "" {
-		WireMockBaseURL = "http://localhost:8080"
-	}
-	client := client.NewWhop(
-		option.WithBaseURL(WireMockBaseURL),
-		option.WithToken("test-token"),
-	)
-	request := &whopsdk.RequestCardPresentOnboardingPaymentMethodTypesRequest{
-		Platform: whopsdk.RequestCardPresentOnboardingPaymentMethodTypesRequestPlatformIos,
-	}
-	_, invocationErr := client.PaymentMethodTypes.RequestCardPresentOnboarding(
-		context.TODO(),
-		request,
-		option.WithHTTPHeader(
-			http.Header{"X-Test-Id": []string{"TestPaymentMethodTypesRequestCardPresentOnboardingWithWireMock"}},
-		),
-	)
-
-	require.NoError(t, invocationErr, "Client method call should succeed")
-	VerifyRequestCount(t, "TestPaymentMethodTypesRequestCardPresentOnboardingWithWireMock", "POST", "/payment_method_types/card_present/onboarding", nil, 1)
-}
-
 func TestPaymentMethodTypesCreateCardPresentSessionWithWireMock(
 	t *testing.T,
 ) {
