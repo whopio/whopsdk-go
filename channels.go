@@ -292,14 +292,15 @@ var (
 	listChannelsRequestFieldPinned             = big.NewInt(1 << 13)
 	listChannelsRequestFieldViewed             = big.NewInt(1 << 14)
 	listChannelsRequestFieldRequested          = big.NewInt(1 << 15)
-	listChannelsRequestFieldOrder              = big.NewInt(1 << 16)
-	listChannelsRequestFieldIncludeMembers     = big.NewInt(1 << 17)
-	listChannelsRequestFieldIncludeLastMessage = big.NewInt(1 << 18)
-	listChannelsRequestFieldDirection          = big.NewInt(1 << 19)
-	listChannelsRequestFieldIncludeDeleted     = big.NewInt(1 << 20)
-	listChannelsRequestFieldUpdatedAfter       = big.NewInt(1 << 21)
-	listChannelsRequestFieldCreatedBefore      = big.NewInt(1 << 22)
-	listChannelsRequestFieldCreatedAfter       = big.NewInt(1 << 23)
+	listChannelsRequestFieldHasMessages        = big.NewInt(1 << 16)
+	listChannelsRequestFieldOrder              = big.NewInt(1 << 17)
+	listChannelsRequestFieldIncludeMembers     = big.NewInt(1 << 18)
+	listChannelsRequestFieldIncludeLastMessage = big.NewInt(1 << 19)
+	listChannelsRequestFieldDirection          = big.NewInt(1 << 20)
+	listChannelsRequestFieldIncludeDeleted     = big.NewInt(1 << 21)
+	listChannelsRequestFieldUpdatedAfter       = big.NewInt(1 << 22)
+	listChannelsRequestFieldCreatedBefore      = big.NewInt(1 << 23)
+	listChannelsRequestFieldCreatedAfter       = big.NewInt(1 << 24)
 )
 
 type ListChannelsRequest struct {
@@ -335,6 +336,8 @@ type ListChannelsRequest struct {
 	Viewed *bool `json:"-" url:"viewed,omitempty"`
 	// `true` returns your pending direct-message requests; `false` returns your accepted private channels. Requires `private` in `kind` and authenticating as a user. With `support` also in `kind`, `false` keeps support channels and `true` returns only pending requests.
 	Requested *bool `json:"-" url:"requested,omitempty"`
+	// `true` returns channels with a cached `last_message_at` timestamp. `false` returns channels without one. Omit to return both. Deleted or moderated messages may leave a timestamp. Pending messages may not set one.
+	HasMessages *bool `json:"-" url:"has_messages,omitempty"`
 	// The field to sort by. Defaults to `last_viewed_at` for community channels and `last_message_at` for private and support channels. Ties sort in a stable order. Cannot be supplied with updated_after.
 	Order *ListChannelsRequestOrder `json:"-" url:"order,omitempty"`
 	// Members to include for private and support channels, with their public profiles. `current` includes current members. `current_and_deleted` also includes former members, marked with `deleted_at`. Omit or pass `null` to leave out members.
@@ -345,7 +348,7 @@ type ListChannelsRequest struct {
 	Direction *ListChannelsRequestDirection `json:"-" url:"direction,omitempty"`
 	// Include redacted entries for deleted channels and your removed memberships. Use deleted_at to remove these channels from your cache.
 	IncludeDeleted *bool `json:"-" url:"include_deleted,omitempty"`
-	// Return channels where the channel or your membership changed at or after this ISO 8601 timestamp. Cannot be more than one hour old, including on subsequent pages. For older changes, reload channels without updated_after. Results use ascending synchronized_at order. Cannot be combined with order, direction, query, status, awaiting_reply, unread, pinned, viewed, requested, created_before, or created_after.
+	// Return channels where the channel or your membership changed at or after this ISO 8601 timestamp. Cannot be more than one hour old, including on subsequent pages. For older changes, reload channels without updated_after. Results use ascending synchronized_at order. Cannot be combined with order, direction, query, status, awaiting_reply, unread, pinned, viewed, requested, has_messages, created_before, or created_after.
 	UpdatedAfter *string `json:"-" url:"updated_after,omitempty"`
 	// Return only channels created before this ISO 8601 timestamp.
 	CreatedBefore *string `json:"-" url:"created_before,omitempty"`
@@ -475,6 +478,13 @@ func (l *ListChannelsRequest) SetViewed(viewed *bool) {
 func (l *ListChannelsRequest) SetRequested(requested *bool) {
 	l.Requested = requested
 	l.require(listChannelsRequestFieldRequested)
+}
+
+// SetHasMessages sets the HasMessages field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *ListChannelsRequest) SetHasMessages(hasMessages *bool) {
+	l.HasMessages = hasMessages
+	l.require(listChannelsRequestFieldHasMessages)
 }
 
 // SetOrder sets the Order field and marks it as non-optional;
