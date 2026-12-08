@@ -32846,6 +32846,20 @@ func TestEnumCreateCardsResponseStatus(t *testing.T) {
 		assert.Equal(t, CreateCardsResponseStatus("invited"), val, "enum value should match expected wire value")
 	})
 
+	t.Run("NewFromString_pending", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewCreateCardsResponseStatusFromString("pending")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, CreateCardsResponseStatus("pending"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_manual_review", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewCreateCardsResponseStatusFromString("manual_review")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, CreateCardsResponseStatus("manual_review"), val, "enum value should match expected wire value")
+	})
+
 	t.Run("NewFromString_denied", func(t *testing.T) {
 		t.Parallel()
 		val, err := NewCreateCardsResponseStatusFromString("denied")
@@ -33024,6 +33038,20 @@ func TestEnumListCardsResponseDataItemStatus(t *testing.T) {
 		val, err := NewListCardsResponseDataItemStatusFromString("invited")
 		assert.NoError(t, err, "valid enum value should not return error")
 		assert.Equal(t, ListCardsResponseDataItemStatus("invited"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_pending", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewListCardsResponseDataItemStatusFromString("pending")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ListCardsResponseDataItemStatus("pending"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_manual_review", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewListCardsResponseDataItemStatusFromString("manual_review")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ListCardsResponseDataItemStatus("manual_review"), val, "enum value should match expected wire value")
 	})
 
 	t.Run("NewFromString_denied", func(t *testing.T) {
@@ -33776,6 +33804,20 @@ func TestEnumPostCardCanceledPayloadDataStatus(t *testing.T) {
 		assert.Equal(t, PostCardCanceledPayloadDataStatus("invited"), val, "enum value should match expected wire value")
 	})
 
+	t.Run("NewFromString_pending", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewPostCardCanceledPayloadDataStatusFromString("pending")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, PostCardCanceledPayloadDataStatus("pending"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_manual_review", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewPostCardCanceledPayloadDataStatusFromString("manual_review")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, PostCardCanceledPayloadDataStatus("manual_review"), val, "enum value should match expected wire value")
+	})
+
 	t.Run("NewFromString_denied", func(t *testing.T) {
 		t.Parallel()
 		val, err := NewPostCardCanceledPayloadDataStatusFromString("denied")
@@ -34000,6 +34042,20 @@ func TestEnumPostCardCreatedPayloadDataStatus(t *testing.T) {
 		assert.Equal(t, PostCardCreatedPayloadDataStatus("invited"), val, "enum value should match expected wire value")
 	})
 
+	t.Run("NewFromString_pending", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewPostCardCreatedPayloadDataStatusFromString("pending")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, PostCardCreatedPayloadDataStatus("pending"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_manual_review", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewPostCardCreatedPayloadDataStatusFromString("manual_review")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, PostCardCreatedPayloadDataStatus("manual_review"), val, "enum value should match expected wire value")
+	})
+
 	t.Run("NewFromString_denied", func(t *testing.T) {
 		t.Parallel()
 		val, err := NewPostCardCreatedPayloadDataStatusFromString("denied")
@@ -34222,6 +34278,20 @@ func TestEnumPostCardFrozenPayloadDataStatus(t *testing.T) {
 		val, err := NewPostCardFrozenPayloadDataStatusFromString("invited")
 		assert.NoError(t, err, "valid enum value should not return error")
 		assert.Equal(t, PostCardFrozenPayloadDataStatus("invited"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_pending", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewPostCardFrozenPayloadDataStatusFromString("pending")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, PostCardFrozenPayloadDataStatus("pending"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_manual_review", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewPostCardFrozenPayloadDataStatusFromString("manual_review")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, PostCardFrozenPayloadDataStatus("manual_review"), val, "enum value should match expected wire value")
 	})
 
 	t.Run("NewFromString_denied", func(t *testing.T) {
@@ -34668,6 +34738,20 @@ func TestEnumPostCardUpdatedPayloadDataStatus(t *testing.T) {
 		assert.Equal(t, PostCardUpdatedPayloadDataStatus("invited"), val, "enum value should match expected wire value")
 	})
 
+	t.Run("NewFromString_pending", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewPostCardUpdatedPayloadDataStatusFromString("pending")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, PostCardUpdatedPayloadDataStatus("pending"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_manual_review", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewPostCardUpdatedPayloadDataStatusFromString("manual_review")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, PostCardUpdatedPayloadDataStatus("manual_review"), val, "enum value should match expected wire value")
+	})
+
 	t.Run("NewFromString_denied", func(t *testing.T) {
 		t.Parallel()
 		val, err := NewPostCardUpdatedPayloadDataStatusFromString("denied")
@@ -34868,6 +34952,20 @@ func TestEnumRetrieveCardsResponseStatus(t *testing.T) {
 		val, err := NewRetrieveCardsResponseStatusFromString("invited")
 		assert.NoError(t, err, "valid enum value should not return error")
 		assert.Equal(t, RetrieveCardsResponseStatus("invited"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_pending", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewRetrieveCardsResponseStatusFromString("pending")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, RetrieveCardsResponseStatus("pending"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_manual_review", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewRetrieveCardsResponseStatusFromString("manual_review")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, RetrieveCardsResponseStatus("manual_review"), val, "enum value should match expected wire value")
 	})
 
 	t.Run("NewFromString_denied", func(t *testing.T) {
@@ -35091,6 +35189,20 @@ func TestEnumUpdateCardsResponseStatus(t *testing.T) {
 		val, err := NewUpdateCardsResponseStatusFromString("invited")
 		assert.NoError(t, err, "valid enum value should not return error")
 		assert.Equal(t, UpdateCardsResponseStatus("invited"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_pending", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewUpdateCardsResponseStatusFromString("pending")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, UpdateCardsResponseStatus("pending"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_manual_review", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewUpdateCardsResponseStatusFromString("manual_review")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, UpdateCardsResponseStatus("manual_review"), val, "enum value should match expected wire value")
 	})
 
 	t.Run("NewFromString_denied", func(t *testing.T) {

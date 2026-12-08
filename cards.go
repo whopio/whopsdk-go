@@ -665,7 +665,7 @@ type CreateCardsResponse struct {
 	Secrets *CreateCardsResponseSecrets `json:"secrets,omitempty" url:"secrets,omitempty"`
 	// Total spend in the last 30 days, in cents.
 	SpentLastMonth *int `json:"spent_last_month,omitempty" url:"spent_last_month,omitempty"`
-	// The card status. `denied` means the issuer declined the cardholder, so the card will never be issued.
+	// The card status. `frozen` cards decline every purchase until unfrozen. `invited`, `pending` and `manual_review` mean the card is waiting for the cardholder to finish onboarding or review. `denied` means the issuer declined the cardholder, so the card will never be issued.
 	Status *CreateCardsResponseStatus `json:"status,omitempty" url:"status,omitempty"`
 	// The card type.
 	Type *CreateCardsResponseType `json:"type,omitempty" url:"type,omitempty"`
@@ -1514,15 +1514,17 @@ func (c *CreateCardsResponseSecrets) String() string {
 	return fmt.Sprintf("%#v", c)
 }
 
-// The card status. `denied` means the issuer declined the cardholder, so the card will never be issued.
+// The card status. `frozen` cards decline every purchase until unfrozen. `invited`, `pending` and `manual_review` mean the card is waiting for the cardholder to finish onboarding or review. `denied` means the issuer declined the cardholder, so the card will never be issued.
 type CreateCardsResponseStatus string
 
 const (
-	CreateCardsResponseStatusActive   CreateCardsResponseStatus = "active"
-	CreateCardsResponseStatusFrozen   CreateCardsResponseStatus = "frozen"
-	CreateCardsResponseStatusCanceled CreateCardsResponseStatus = "canceled"
-	CreateCardsResponseStatusInvited  CreateCardsResponseStatus = "invited"
-	CreateCardsResponseStatusDenied   CreateCardsResponseStatus = "denied"
+	CreateCardsResponseStatusActive       CreateCardsResponseStatus = "active"
+	CreateCardsResponseStatusFrozen       CreateCardsResponseStatus = "frozen"
+	CreateCardsResponseStatusCanceled     CreateCardsResponseStatus = "canceled"
+	CreateCardsResponseStatusInvited      CreateCardsResponseStatus = "invited"
+	CreateCardsResponseStatusPending      CreateCardsResponseStatus = "pending"
+	CreateCardsResponseStatusManualReview CreateCardsResponseStatus = "manual_review"
+	CreateCardsResponseStatusDenied       CreateCardsResponseStatus = "denied"
 )
 
 func NewCreateCardsResponseStatusFromString(s string) (CreateCardsResponseStatus, error) {
@@ -1535,6 +1537,10 @@ func NewCreateCardsResponseStatusFromString(s string) (CreateCardsResponseStatus
 		return CreateCardsResponseStatusCanceled, nil
 	case "invited":
 		return CreateCardsResponseStatusInvited, nil
+	case "pending":
+		return CreateCardsResponseStatusPending, nil
+	case "manual_review":
+		return CreateCardsResponseStatusManualReview, nil
 	case "denied":
 		return CreateCardsResponseStatusDenied, nil
 	}
@@ -1721,7 +1727,7 @@ type ListCardsResponseDataItem struct {
 	Secrets *ListCardsResponseDataItemSecrets `json:"secrets,omitempty" url:"secrets,omitempty"`
 	// Total spend in the last 30 days, in cents.
 	SpentLastMonth *int `json:"spent_last_month,omitempty" url:"spent_last_month,omitempty"`
-	// The card status. `denied` means the issuer declined the cardholder, so the card will never be issued.
+	// The card status. `frozen` cards decline every purchase until unfrozen. `invited`, `pending` and `manual_review` mean the card is waiting for the cardholder to finish onboarding or review. `denied` means the issuer declined the cardholder, so the card will never be issued.
 	Status *ListCardsResponseDataItemStatus `json:"status,omitempty" url:"status,omitempty"`
 	// The card type.
 	Type *ListCardsResponseDataItemType `json:"type,omitempty" url:"type,omitempty"`
@@ -2570,15 +2576,17 @@ func (l *ListCardsResponseDataItemSecrets) String() string {
 	return fmt.Sprintf("%#v", l)
 }
 
-// The card status. `denied` means the issuer declined the cardholder, so the card will never be issued.
+// The card status. `frozen` cards decline every purchase until unfrozen. `invited`, `pending` and `manual_review` mean the card is waiting for the cardholder to finish onboarding or review. `denied` means the issuer declined the cardholder, so the card will never be issued.
 type ListCardsResponseDataItemStatus string
 
 const (
-	ListCardsResponseDataItemStatusActive   ListCardsResponseDataItemStatus = "active"
-	ListCardsResponseDataItemStatusFrozen   ListCardsResponseDataItemStatus = "frozen"
-	ListCardsResponseDataItemStatusCanceled ListCardsResponseDataItemStatus = "canceled"
-	ListCardsResponseDataItemStatusInvited  ListCardsResponseDataItemStatus = "invited"
-	ListCardsResponseDataItemStatusDenied   ListCardsResponseDataItemStatus = "denied"
+	ListCardsResponseDataItemStatusActive       ListCardsResponseDataItemStatus = "active"
+	ListCardsResponseDataItemStatusFrozen       ListCardsResponseDataItemStatus = "frozen"
+	ListCardsResponseDataItemStatusCanceled     ListCardsResponseDataItemStatus = "canceled"
+	ListCardsResponseDataItemStatusInvited      ListCardsResponseDataItemStatus = "invited"
+	ListCardsResponseDataItemStatusPending      ListCardsResponseDataItemStatus = "pending"
+	ListCardsResponseDataItemStatusManualReview ListCardsResponseDataItemStatus = "manual_review"
+	ListCardsResponseDataItemStatusDenied       ListCardsResponseDataItemStatus = "denied"
 )
 
 func NewListCardsResponseDataItemStatusFromString(s string) (ListCardsResponseDataItemStatus, error) {
@@ -2591,6 +2599,10 @@ func NewListCardsResponseDataItemStatusFromString(s string) (ListCardsResponseDa
 		return ListCardsResponseDataItemStatusCanceled, nil
 	case "invited":
 		return ListCardsResponseDataItemStatusInvited, nil
+	case "pending":
+		return ListCardsResponseDataItemStatusPending, nil
+	case "manual_review":
+		return ListCardsResponseDataItemStatusManualReview, nil
 	case "denied":
 		return ListCardsResponseDataItemStatusDenied, nil
 	}
@@ -4837,7 +4849,7 @@ type PostCardCanceledPayloadData struct {
 	Secrets *PostCardCanceledPayloadDataSecrets `json:"secrets,omitempty" url:"secrets,omitempty"`
 	// Total spend in the last 30 days, in cents.
 	SpentLastMonth *int `json:"spent_last_month,omitempty" url:"spent_last_month,omitempty"`
-	// The card status. `denied` means the issuer declined the cardholder, so the card will never be issued.
+	// The card status. `frozen` cards decline every purchase until unfrozen. `invited`, `pending` and `manual_review` mean the card is waiting for the cardholder to finish onboarding or review. `denied` means the issuer declined the cardholder, so the card will never be issued.
 	Status *PostCardCanceledPayloadDataStatus `json:"status,omitempty" url:"status,omitempty"`
 	// The card type.
 	Type *PostCardCanceledPayloadDataType `json:"type,omitempty" url:"type,omitempty"`
@@ -5686,15 +5698,17 @@ func (p *PostCardCanceledPayloadDataSecrets) String() string {
 	return fmt.Sprintf("%#v", p)
 }
 
-// The card status. `denied` means the issuer declined the cardholder, so the card will never be issued.
+// The card status. `frozen` cards decline every purchase until unfrozen. `invited`, `pending` and `manual_review` mean the card is waiting for the cardholder to finish onboarding or review. `denied` means the issuer declined the cardholder, so the card will never be issued.
 type PostCardCanceledPayloadDataStatus string
 
 const (
-	PostCardCanceledPayloadDataStatusActive   PostCardCanceledPayloadDataStatus = "active"
-	PostCardCanceledPayloadDataStatusFrozen   PostCardCanceledPayloadDataStatus = "frozen"
-	PostCardCanceledPayloadDataStatusCanceled PostCardCanceledPayloadDataStatus = "canceled"
-	PostCardCanceledPayloadDataStatusInvited  PostCardCanceledPayloadDataStatus = "invited"
-	PostCardCanceledPayloadDataStatusDenied   PostCardCanceledPayloadDataStatus = "denied"
+	PostCardCanceledPayloadDataStatusActive       PostCardCanceledPayloadDataStatus = "active"
+	PostCardCanceledPayloadDataStatusFrozen       PostCardCanceledPayloadDataStatus = "frozen"
+	PostCardCanceledPayloadDataStatusCanceled     PostCardCanceledPayloadDataStatus = "canceled"
+	PostCardCanceledPayloadDataStatusInvited      PostCardCanceledPayloadDataStatus = "invited"
+	PostCardCanceledPayloadDataStatusPending      PostCardCanceledPayloadDataStatus = "pending"
+	PostCardCanceledPayloadDataStatusManualReview PostCardCanceledPayloadDataStatus = "manual_review"
+	PostCardCanceledPayloadDataStatusDenied       PostCardCanceledPayloadDataStatus = "denied"
 )
 
 func NewPostCardCanceledPayloadDataStatusFromString(s string) (PostCardCanceledPayloadDataStatus, error) {
@@ -5707,6 +5721,10 @@ func NewPostCardCanceledPayloadDataStatusFromString(s string) (PostCardCanceledP
 		return PostCardCanceledPayloadDataStatusCanceled, nil
 	case "invited":
 		return PostCardCanceledPayloadDataStatusInvited, nil
+	case "pending":
+		return PostCardCanceledPayloadDataStatusPending, nil
+	case "manual_review":
+		return PostCardCanceledPayloadDataStatusManualReview, nil
 	case "denied":
 		return PostCardCanceledPayloadDataStatusDenied, nil
 	}
@@ -6073,7 +6091,7 @@ type PostCardCreatedPayloadData struct {
 	Secrets *PostCardCreatedPayloadDataSecrets `json:"secrets,omitempty" url:"secrets,omitempty"`
 	// Total spend in the last 30 days, in cents.
 	SpentLastMonth *int `json:"spent_last_month,omitempty" url:"spent_last_month,omitempty"`
-	// The card status. `denied` means the issuer declined the cardholder, so the card will never be issued.
+	// The card status. `frozen` cards decline every purchase until unfrozen. `invited`, `pending` and `manual_review` mean the card is waiting for the cardholder to finish onboarding or review. `denied` means the issuer declined the cardholder, so the card will never be issued.
 	Status *PostCardCreatedPayloadDataStatus `json:"status,omitempty" url:"status,omitempty"`
 	// The card type.
 	Type *PostCardCreatedPayloadDataType `json:"type,omitempty" url:"type,omitempty"`
@@ -6922,15 +6940,17 @@ func (p *PostCardCreatedPayloadDataSecrets) String() string {
 	return fmt.Sprintf("%#v", p)
 }
 
-// The card status. `denied` means the issuer declined the cardholder, so the card will never be issued.
+// The card status. `frozen` cards decline every purchase until unfrozen. `invited`, `pending` and `manual_review` mean the card is waiting for the cardholder to finish onboarding or review. `denied` means the issuer declined the cardholder, so the card will never be issued.
 type PostCardCreatedPayloadDataStatus string
 
 const (
-	PostCardCreatedPayloadDataStatusActive   PostCardCreatedPayloadDataStatus = "active"
-	PostCardCreatedPayloadDataStatusFrozen   PostCardCreatedPayloadDataStatus = "frozen"
-	PostCardCreatedPayloadDataStatusCanceled PostCardCreatedPayloadDataStatus = "canceled"
-	PostCardCreatedPayloadDataStatusInvited  PostCardCreatedPayloadDataStatus = "invited"
-	PostCardCreatedPayloadDataStatusDenied   PostCardCreatedPayloadDataStatus = "denied"
+	PostCardCreatedPayloadDataStatusActive       PostCardCreatedPayloadDataStatus = "active"
+	PostCardCreatedPayloadDataStatusFrozen       PostCardCreatedPayloadDataStatus = "frozen"
+	PostCardCreatedPayloadDataStatusCanceled     PostCardCreatedPayloadDataStatus = "canceled"
+	PostCardCreatedPayloadDataStatusInvited      PostCardCreatedPayloadDataStatus = "invited"
+	PostCardCreatedPayloadDataStatusPending      PostCardCreatedPayloadDataStatus = "pending"
+	PostCardCreatedPayloadDataStatusManualReview PostCardCreatedPayloadDataStatus = "manual_review"
+	PostCardCreatedPayloadDataStatusDenied       PostCardCreatedPayloadDataStatus = "denied"
 )
 
 func NewPostCardCreatedPayloadDataStatusFromString(s string) (PostCardCreatedPayloadDataStatus, error) {
@@ -6943,6 +6963,10 @@ func NewPostCardCreatedPayloadDataStatusFromString(s string) (PostCardCreatedPay
 		return PostCardCreatedPayloadDataStatusCanceled, nil
 	case "invited":
 		return PostCardCreatedPayloadDataStatusInvited, nil
+	case "pending":
+		return PostCardCreatedPayloadDataStatusPending, nil
+	case "manual_review":
+		return PostCardCreatedPayloadDataStatusManualReview, nil
 	case "denied":
 		return PostCardCreatedPayloadDataStatusDenied, nil
 	}
@@ -7309,7 +7333,7 @@ type PostCardFrozenPayloadData struct {
 	Secrets *PostCardFrozenPayloadDataSecrets `json:"secrets,omitempty" url:"secrets,omitempty"`
 	// Total spend in the last 30 days, in cents.
 	SpentLastMonth *int `json:"spent_last_month,omitempty" url:"spent_last_month,omitempty"`
-	// The card status. `denied` means the issuer declined the cardholder, so the card will never be issued.
+	// The card status. `frozen` cards decline every purchase until unfrozen. `invited`, `pending` and `manual_review` mean the card is waiting for the cardholder to finish onboarding or review. `denied` means the issuer declined the cardholder, so the card will never be issued.
 	Status *PostCardFrozenPayloadDataStatus `json:"status,omitempty" url:"status,omitempty"`
 	// The card type.
 	Type *PostCardFrozenPayloadDataType `json:"type,omitempty" url:"type,omitempty"`
@@ -8158,15 +8182,17 @@ func (p *PostCardFrozenPayloadDataSecrets) String() string {
 	return fmt.Sprintf("%#v", p)
 }
 
-// The card status. `denied` means the issuer declined the cardholder, so the card will never be issued.
+// The card status. `frozen` cards decline every purchase until unfrozen. `invited`, `pending` and `manual_review` mean the card is waiting for the cardholder to finish onboarding or review. `denied` means the issuer declined the cardholder, so the card will never be issued.
 type PostCardFrozenPayloadDataStatus string
 
 const (
-	PostCardFrozenPayloadDataStatusActive   PostCardFrozenPayloadDataStatus = "active"
-	PostCardFrozenPayloadDataStatusFrozen   PostCardFrozenPayloadDataStatus = "frozen"
-	PostCardFrozenPayloadDataStatusCanceled PostCardFrozenPayloadDataStatus = "canceled"
-	PostCardFrozenPayloadDataStatusInvited  PostCardFrozenPayloadDataStatus = "invited"
-	PostCardFrozenPayloadDataStatusDenied   PostCardFrozenPayloadDataStatus = "denied"
+	PostCardFrozenPayloadDataStatusActive       PostCardFrozenPayloadDataStatus = "active"
+	PostCardFrozenPayloadDataStatusFrozen       PostCardFrozenPayloadDataStatus = "frozen"
+	PostCardFrozenPayloadDataStatusCanceled     PostCardFrozenPayloadDataStatus = "canceled"
+	PostCardFrozenPayloadDataStatusInvited      PostCardFrozenPayloadDataStatus = "invited"
+	PostCardFrozenPayloadDataStatusPending      PostCardFrozenPayloadDataStatus = "pending"
+	PostCardFrozenPayloadDataStatusManualReview PostCardFrozenPayloadDataStatus = "manual_review"
+	PostCardFrozenPayloadDataStatusDenied       PostCardFrozenPayloadDataStatus = "denied"
 )
 
 func NewPostCardFrozenPayloadDataStatusFromString(s string) (PostCardFrozenPayloadDataStatus, error) {
@@ -8179,6 +8205,10 @@ func NewPostCardFrozenPayloadDataStatusFromString(s string) (PostCardFrozenPaylo
 		return PostCardFrozenPayloadDataStatusCanceled, nil
 	case "invited":
 		return PostCardFrozenPayloadDataStatusInvited, nil
+	case "pending":
+		return PostCardFrozenPayloadDataStatusPending, nil
+	case "manual_review":
+		return PostCardFrozenPayloadDataStatusManualReview, nil
 	case "denied":
 		return PostCardFrozenPayloadDataStatusDenied, nil
 	}
@@ -9875,7 +9905,7 @@ type PostCardUpdatedPayloadData struct {
 	Secrets *PostCardUpdatedPayloadDataSecrets `json:"secrets,omitempty" url:"secrets,omitempty"`
 	// Total spend in the last 30 days, in cents.
 	SpentLastMonth *int `json:"spent_last_month,omitempty" url:"spent_last_month,omitempty"`
-	// The card status. `denied` means the issuer declined the cardholder, so the card will never be issued.
+	// The card status. `frozen` cards decline every purchase until unfrozen. `invited`, `pending` and `manual_review` mean the card is waiting for the cardholder to finish onboarding or review. `denied` means the issuer declined the cardholder, so the card will never be issued.
 	Status *PostCardUpdatedPayloadDataStatus `json:"status,omitempty" url:"status,omitempty"`
 	// The card type.
 	Type *PostCardUpdatedPayloadDataType `json:"type,omitempty" url:"type,omitempty"`
@@ -10724,15 +10754,17 @@ func (p *PostCardUpdatedPayloadDataSecrets) String() string {
 	return fmt.Sprintf("%#v", p)
 }
 
-// The card status. `denied` means the issuer declined the cardholder, so the card will never be issued.
+// The card status. `frozen` cards decline every purchase until unfrozen. `invited`, `pending` and `manual_review` mean the card is waiting for the cardholder to finish onboarding or review. `denied` means the issuer declined the cardholder, so the card will never be issued.
 type PostCardUpdatedPayloadDataStatus string
 
 const (
-	PostCardUpdatedPayloadDataStatusActive   PostCardUpdatedPayloadDataStatus = "active"
-	PostCardUpdatedPayloadDataStatusFrozen   PostCardUpdatedPayloadDataStatus = "frozen"
-	PostCardUpdatedPayloadDataStatusCanceled PostCardUpdatedPayloadDataStatus = "canceled"
-	PostCardUpdatedPayloadDataStatusInvited  PostCardUpdatedPayloadDataStatus = "invited"
-	PostCardUpdatedPayloadDataStatusDenied   PostCardUpdatedPayloadDataStatus = "denied"
+	PostCardUpdatedPayloadDataStatusActive       PostCardUpdatedPayloadDataStatus = "active"
+	PostCardUpdatedPayloadDataStatusFrozen       PostCardUpdatedPayloadDataStatus = "frozen"
+	PostCardUpdatedPayloadDataStatusCanceled     PostCardUpdatedPayloadDataStatus = "canceled"
+	PostCardUpdatedPayloadDataStatusInvited      PostCardUpdatedPayloadDataStatus = "invited"
+	PostCardUpdatedPayloadDataStatusPending      PostCardUpdatedPayloadDataStatus = "pending"
+	PostCardUpdatedPayloadDataStatusManualReview PostCardUpdatedPayloadDataStatus = "manual_review"
+	PostCardUpdatedPayloadDataStatusDenied       PostCardUpdatedPayloadDataStatus = "denied"
 )
 
 func NewPostCardUpdatedPayloadDataStatusFromString(s string) (PostCardUpdatedPayloadDataStatus, error) {
@@ -10745,6 +10777,10 @@ func NewPostCardUpdatedPayloadDataStatusFromString(s string) (PostCardUpdatedPay
 		return PostCardUpdatedPayloadDataStatusCanceled, nil
 	case "invited":
 		return PostCardUpdatedPayloadDataStatusInvited, nil
+	case "pending":
+		return PostCardUpdatedPayloadDataStatusPending, nil
+	case "manual_review":
+		return PostCardUpdatedPayloadDataStatusManualReview, nil
 	case "denied":
 		return PostCardUpdatedPayloadDataStatusDenied, nil
 	}
@@ -10865,7 +10901,7 @@ type RetrieveCardsResponse struct {
 	Secrets *RetrieveCardsResponseSecrets `json:"secrets,omitempty" url:"secrets,omitempty"`
 	// Total spend in the last 30 days, in cents.
 	SpentLastMonth *int `json:"spent_last_month,omitempty" url:"spent_last_month,omitempty"`
-	// The card status. `denied` means the issuer declined the cardholder, so the card will never be issued.
+	// The card status. `frozen` cards decline every purchase until unfrozen. `invited`, `pending` and `manual_review` mean the card is waiting for the cardholder to finish onboarding or review. `denied` means the issuer declined the cardholder, so the card will never be issued.
 	Status *RetrieveCardsResponseStatus `json:"status,omitempty" url:"status,omitempty"`
 	// The card type.
 	Type *RetrieveCardsResponseType `json:"type,omitempty" url:"type,omitempty"`
@@ -11714,15 +11750,17 @@ func (r *RetrieveCardsResponseSecrets) String() string {
 	return fmt.Sprintf("%#v", r)
 }
 
-// The card status. `denied` means the issuer declined the cardholder, so the card will never be issued.
+// The card status. `frozen` cards decline every purchase until unfrozen. `invited`, `pending` and `manual_review` mean the card is waiting for the cardholder to finish onboarding or review. `denied` means the issuer declined the cardholder, so the card will never be issued.
 type RetrieveCardsResponseStatus string
 
 const (
-	RetrieveCardsResponseStatusActive   RetrieveCardsResponseStatus = "active"
-	RetrieveCardsResponseStatusFrozen   RetrieveCardsResponseStatus = "frozen"
-	RetrieveCardsResponseStatusCanceled RetrieveCardsResponseStatus = "canceled"
-	RetrieveCardsResponseStatusInvited  RetrieveCardsResponseStatus = "invited"
-	RetrieveCardsResponseStatusDenied   RetrieveCardsResponseStatus = "denied"
+	RetrieveCardsResponseStatusActive       RetrieveCardsResponseStatus = "active"
+	RetrieveCardsResponseStatusFrozen       RetrieveCardsResponseStatus = "frozen"
+	RetrieveCardsResponseStatusCanceled     RetrieveCardsResponseStatus = "canceled"
+	RetrieveCardsResponseStatusInvited      RetrieveCardsResponseStatus = "invited"
+	RetrieveCardsResponseStatusPending      RetrieveCardsResponseStatus = "pending"
+	RetrieveCardsResponseStatusManualReview RetrieveCardsResponseStatus = "manual_review"
+	RetrieveCardsResponseStatusDenied       RetrieveCardsResponseStatus = "denied"
 )
 
 func NewRetrieveCardsResponseStatusFromString(s string) (RetrieveCardsResponseStatus, error) {
@@ -11735,6 +11773,10 @@ func NewRetrieveCardsResponseStatusFromString(s string) (RetrieveCardsResponseSt
 		return RetrieveCardsResponseStatusCanceled, nil
 	case "invited":
 		return RetrieveCardsResponseStatusInvited, nil
+	case "pending":
+		return RetrieveCardsResponseStatusPending, nil
+	case "manual_review":
+		return RetrieveCardsResponseStatusManualReview, nil
 	case "denied":
 		return RetrieveCardsResponseStatusDenied, nil
 	}
@@ -12176,7 +12218,7 @@ type UpdateCardsResponse struct {
 	Secrets *UpdateCardsResponseSecrets `json:"secrets,omitempty" url:"secrets,omitempty"`
 	// Total spend in the last 30 days, in cents.
 	SpentLastMonth *int `json:"spent_last_month,omitempty" url:"spent_last_month,omitempty"`
-	// The card status. `denied` means the issuer declined the cardholder, so the card will never be issued.
+	// The card status. `frozen` cards decline every purchase until unfrozen. `invited`, `pending` and `manual_review` mean the card is waiting for the cardholder to finish onboarding or review. `denied` means the issuer declined the cardholder, so the card will never be issued.
 	Status *UpdateCardsResponseStatus `json:"status,omitempty" url:"status,omitempty"`
 	// The card type.
 	Type *UpdateCardsResponseType `json:"type,omitempty" url:"type,omitempty"`
@@ -13025,15 +13067,17 @@ func (u *UpdateCardsResponseSecrets) String() string {
 	return fmt.Sprintf("%#v", u)
 }
 
-// The card status. `denied` means the issuer declined the cardholder, so the card will never be issued.
+// The card status. `frozen` cards decline every purchase until unfrozen. `invited`, `pending` and `manual_review` mean the card is waiting for the cardholder to finish onboarding or review. `denied` means the issuer declined the cardholder, so the card will never be issued.
 type UpdateCardsResponseStatus string
 
 const (
-	UpdateCardsResponseStatusActive   UpdateCardsResponseStatus = "active"
-	UpdateCardsResponseStatusFrozen   UpdateCardsResponseStatus = "frozen"
-	UpdateCardsResponseStatusCanceled UpdateCardsResponseStatus = "canceled"
-	UpdateCardsResponseStatusInvited  UpdateCardsResponseStatus = "invited"
-	UpdateCardsResponseStatusDenied   UpdateCardsResponseStatus = "denied"
+	UpdateCardsResponseStatusActive       UpdateCardsResponseStatus = "active"
+	UpdateCardsResponseStatusFrozen       UpdateCardsResponseStatus = "frozen"
+	UpdateCardsResponseStatusCanceled     UpdateCardsResponseStatus = "canceled"
+	UpdateCardsResponseStatusInvited      UpdateCardsResponseStatus = "invited"
+	UpdateCardsResponseStatusPending      UpdateCardsResponseStatus = "pending"
+	UpdateCardsResponseStatusManualReview UpdateCardsResponseStatus = "manual_review"
+	UpdateCardsResponseStatusDenied       UpdateCardsResponseStatus = "denied"
 )
 
 func NewUpdateCardsResponseStatusFromString(s string) (UpdateCardsResponseStatus, error) {
@@ -13046,6 +13090,10 @@ func NewUpdateCardsResponseStatusFromString(s string) (UpdateCardsResponseStatus
 		return UpdateCardsResponseStatusCanceled, nil
 	case "invited":
 		return UpdateCardsResponseStatusInvited, nil
+	case "pending":
+		return UpdateCardsResponseStatusPending, nil
+	case "manual_review":
+		return UpdateCardsResponseStatusManualReview, nil
 	case "denied":
 		return UpdateCardsResponseStatusDenied, nil
 	}
