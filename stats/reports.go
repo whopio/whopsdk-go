@@ -11,23 +11,24 @@ import (
 )
 
 var (
-	buildReportsRequestFieldMetrics     = big.NewInt(1 << 0)
-	buildReportsRequestFieldMode        = big.NewInt(1 << 1)
-	buildReportsRequestFieldAccountID   = big.NewInt(1 << 2)
-	buildReportsRequestFieldAccountIDs  = big.NewInt(1 << 3)
-	buildReportsRequestFieldUserID      = big.NewInt(1 << 4)
-	buildReportsRequestFieldPeriod      = big.NewInt(1 << 5)
-	buildReportsRequestFieldFrom        = big.NewInt(1 << 6)
-	buildReportsRequestFieldTo          = big.NewInt(1 << 7)
-	buildReportsRequestFieldCompareTo   = big.NewInt(1 << 8)
-	buildReportsRequestFieldBreakdownBy = big.NewInt(1 << 9)
-	buildReportsRequestFieldWindow      = big.NewInt(1 << 10)
-	buildReportsRequestFieldAggregation = big.NewInt(1 << 11)
-	buildReportsRequestFieldInterval    = big.NewInt(1 << 12)
-	buildReportsRequestFieldOrder       = big.NewInt(1 << 13)
-	buildReportsRequestFieldDirection   = big.NewInt(1 << 14)
-	buildReportsRequestFieldFirst       = big.NewInt(1 << 15)
-	buildReportsRequestFieldAfter       = big.NewInt(1 << 16)
+	buildReportsRequestFieldMetrics        = big.NewInt(1 << 0)
+	buildReportsRequestFieldMode           = big.NewInt(1 << 1)
+	buildReportsRequestFieldAccountID      = big.NewInt(1 << 2)
+	buildReportsRequestFieldAccountIDs     = big.NewInt(1 << 3)
+	buildReportsRequestFieldUserID         = big.NewInt(1 << 4)
+	buildReportsRequestFieldPeriod         = big.NewInt(1 << 5)
+	buildReportsRequestFieldFrom           = big.NewInt(1 << 6)
+	buildReportsRequestFieldTo             = big.NewInt(1 << 7)
+	buildReportsRequestFieldCompareTo      = big.NewInt(1 << 8)
+	buildReportsRequestFieldBreakdownBy    = big.NewInt(1 << 9)
+	buildReportsRequestFieldBreakdownLimit = big.NewInt(1 << 10)
+	buildReportsRequestFieldWindow         = big.NewInt(1 << 11)
+	buildReportsRequestFieldAggregation    = big.NewInt(1 << 12)
+	buildReportsRequestFieldInterval       = big.NewInt(1 << 13)
+	buildReportsRequestFieldOrder          = big.NewInt(1 << 14)
+	buildReportsRequestFieldDirection      = big.NewInt(1 << 15)
+	buildReportsRequestFieldFirst          = big.NewInt(1 << 16)
+	buildReportsRequestFieldAfter          = big.NewInt(1 << 17)
 )
 
 type BuildReportsRequest struct {
@@ -77,6 +78,8 @@ type BuildReportsRequest struct {
 	// | `status` | Status of the records a metric counts, such as `pending` or `completed`. |
 	// | `tier` | Partner tier of a payout: `first`, `second`, `blueprint` or `deal_participants`. |
 	BreakdownBy *string `json:"-" url:"breakdown_by,omitempty"`
+	// With `breakdown_by`, how many values keep a row of their own: the largest by the metric over the period, from 1 to 500. The rest are summed into one more row, whose property has a `null` `id`. Takes one metric and no `compare_to`.
+	BreakdownLimit *int `json:"-" url:"breakdown_limit,omitempty"`
 	// Trailing span that each value includes, such as `30d`. Each metric must have the window.
 	Window *string `json:"-" url:"window,omitempty"`
 	// How each metric becomes one value over the period. Defaults to the first aggregation of each metric.
@@ -173,6 +176,13 @@ func (b *BuildReportsRequest) SetCompareTo(compareTo *BuildReportsRequestCompare
 func (b *BuildReportsRequest) SetBreakdownBy(breakdownBy *string) {
 	b.BreakdownBy = breakdownBy
 	b.require(buildReportsRequestFieldBreakdownBy)
+}
+
+// SetBreakdownLimit sets the BreakdownLimit field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (b *BuildReportsRequest) SetBreakdownLimit(breakdownLimit *int) {
+	b.BreakdownLimit = breakdownLimit
+	b.require(buildReportsRequestFieldBreakdownLimit)
 }
 
 // SetWindow sets the Window field and marks it as non-optional;

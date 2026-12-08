@@ -2317,6 +2317,14 @@ func TestSettersInvoice(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetPdfDownloadURL", func(t *testing.T) {
+		obj := &Invoice{}
+		var fernTestValuePdfDownloadURL *string
+		obj.SetPdfDownloadURL(fernTestValuePdfDownloadURL)
+		assert.Equal(t, fernTestValuePdfDownloadURL, obj.PdfDownloadURL)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 	t.Run("SetQuote", func(t *testing.T) {
 		obj := &Invoice{}
 		var fernTestValueQuote *InvoiceQuote
@@ -3264,6 +3272,39 @@ func TestGettersInvoice(t *testing.T) {
 			}
 		}()
 		_ = obj.GetPaymentMethodID() // Should return zero value
+	})
+
+	t.Run("GetPdfDownloadURL", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &Invoice{}
+		var expected *string
+		obj.PdfDownloadURL = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetPdfDownloadURL(), "getter should return the property value")
+	})
+
+	t.Run("GetPdfDownloadURL_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &Invoice{}
+		obj.PdfDownloadURL = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetPdfDownloadURL(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetPdfDownloadURL_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *Invoice
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetPdfDownloadURL() // Should return zero value
 	})
 
 	t.Run("GetQuote", func(t *testing.T) {
@@ -4526,6 +4567,37 @@ func TestSettersMarkExplicitInvoice(t *testing.T) {
 
 		// Act
 		obj.SetPaymentMethodID(fernTestValuePaymentMethodID)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetPdfDownloadURL_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &Invoice{}
+		var fernTestValuePdfDownloadURL *string
+
+		// Act
+		obj.SetPdfDownloadURL(fernTestValuePdfDownloadURL)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -18377,6 +18449,7 @@ func TestRequiredNullableRoundTripInvoice(t *testing.T) {
 		"paid_at",
 		"payment_method_configuration",
 		"payment_method_id",
+		"pdf_download_url",
 		"quote",
 		"scheduled_charge_at",
 		"scheduled_collection_method",
@@ -18395,7 +18468,7 @@ func TestRequiredNullableRoundTripInvoice(t *testing.T) {
 	t.Run("NullPreserved", func(t *testing.T) {
 		t.Parallel()
 		var obj Invoice
-		require.NoError(t, json.Unmarshal([]byte(`{"billing_address":null,"checkout_link":null,"customer_name":null,"due_at":null,"email_address":null,"invoice_prefix":null,"issued_at":null,"mailing_address_id":null,"member_id":null,"membership_id":null,"memo":null,"paid_at":null,"payment_method_configuration":null,"payment_method_id":null,"quote":null,"scheduled_charge_at":null,"scheduled_collection_method":null,"scheduled_send_at":null,"subscription_starts_at":null,"tax_amount":null}`), &obj))
+		require.NoError(t, json.Unmarshal([]byte(`{"billing_address":null,"checkout_link":null,"customer_name":null,"due_at":null,"email_address":null,"invoice_prefix":null,"issued_at":null,"mailing_address_id":null,"member_id":null,"membership_id":null,"memo":null,"paid_at":null,"payment_method_configuration":null,"payment_method_id":null,"pdf_download_url":null,"quote":null,"scheduled_charge_at":null,"scheduled_collection_method":null,"scheduled_send_at":null,"subscription_starts_at":null,"tax_amount":null}`), &obj))
 		result := marshalToMap(t, &obj)
 		for _, key := range requiredNullableKeys {
 			value, ok := result[key]

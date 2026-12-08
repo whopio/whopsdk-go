@@ -850,20 +850,21 @@ var (
 	invoiceFieldPaidAt                     = big.NewInt(1 << 25)
 	invoiceFieldPaymentMethodConfiguration = big.NewInt(1 << 26)
 	invoiceFieldPaymentMethodID            = big.NewInt(1 << 27)
-	invoiceFieldQuote                      = big.NewInt(1 << 28)
-	invoiceFieldRecipientEmails            = big.NewInt(1 << 29)
-	invoiceFieldScheduledChargeAt          = big.NewInt(1 << 30)
-	invoiceFieldScheduledCollectionMethod  = big.NewInt(1 << 31)
-	invoiceFieldScheduledSendAt            = big.NewInt(1 << 32)
-	invoiceFieldSendsOnDueDate             = big.NewInt(1 << 33)
-	invoiceFieldStatus                     = big.NewInt(1 << 34)
-	invoiceFieldSubscriptionStartsAt       = big.NewInt(1 << 35)
-	invoiceFieldSubtotal                   = big.NewInt(1 << 36)
-	invoiceFieldTaxAmount                  = big.NewInt(1 << 37)
-	invoiceFieldTimeZone                   = big.NewInt(1 << 38)
-	invoiceFieldTotal                      = big.NewInt(1 << 39)
-	invoiceFieldTotalsStatus               = big.NewInt(1 << 40)
-	invoiceFieldUpdatedAt                  = big.NewInt(1 << 41)
+	invoiceFieldPdfDownloadURL             = big.NewInt(1 << 28)
+	invoiceFieldQuote                      = big.NewInt(1 << 29)
+	invoiceFieldRecipientEmails            = big.NewInt(1 << 30)
+	invoiceFieldScheduledChargeAt          = big.NewInt(1 << 31)
+	invoiceFieldScheduledCollectionMethod  = big.NewInt(1 << 32)
+	invoiceFieldScheduledSendAt            = big.NewInt(1 << 33)
+	invoiceFieldSendsOnDueDate             = big.NewInt(1 << 34)
+	invoiceFieldStatus                     = big.NewInt(1 << 35)
+	invoiceFieldSubscriptionStartsAt       = big.NewInt(1 << 36)
+	invoiceFieldSubtotal                   = big.NewInt(1 << 37)
+	invoiceFieldTaxAmount                  = big.NewInt(1 << 38)
+	invoiceFieldTimeZone                   = big.NewInt(1 << 39)
+	invoiceFieldTotal                      = big.NewInt(1 << 40)
+	invoiceFieldTotalsStatus               = big.NewInt(1 << 41)
+	invoiceFieldUpdatedAt                  = big.NewInt(1 << 42)
 )
 
 // invoiceNullableFields maps the wire names of Invoice's nullable fields (required or optional) to their field bits.
@@ -882,6 +883,7 @@ var invoiceNullableFields = map[string]*big.Int{
 	"paid_at":                      invoiceFieldPaidAt,
 	"payment_method_configuration": invoiceFieldPaymentMethodConfiguration,
 	"payment_method_id":            invoiceFieldPaymentMethodID,
+	"pdf_download_url":             invoiceFieldPdfDownloadURL,
 	"quote":                        invoiceFieldQuote,
 	"scheduled_charge_at":          invoiceFieldScheduledChargeAt,
 	"scheduled_collection_method":  invoiceFieldScheduledCollectionMethod,
@@ -928,6 +930,8 @@ type Invoice struct {
 	// The payment methods the customer can choose from when paying through the invoice's checkout link. It takes precedence over the invoice's variants and the account. `null` when the invoice uses its variants' payment methods.
 	PaymentMethodConfiguration *CheckoutSessionPaymentMethodConfiguration `json:"payment_method_configuration,omitempty" url:"payment_method_configuration,omitempty"`
 	PaymentMethodID            *string                                    `json:"payment_method_id,omitempty" url:"payment_method_id,omitempty"`
+	// A durable link that downloads this invoice as a PDF. Unlike a checkout link it keeps working after the invoice is paid, so you can share it with the customer for their records. The PDF shows the customer's name, email, and billing address, so anyone with the link can see them. Present once the invoice is issued, to team members who can read the customer's details. `null` while the invoice is a draft or when you cannot read those details. Also `null` on an unauthenticated read with the invoice or quote token.
+	PdfDownloadURL *string `json:"pdf_download_url,omitempty" url:"pdf_download_url,omitempty"`
 	// The quote this draft was emailed as: when it was sent and signed, its deposit, and the invoices that bill it. `null` until the draft is first sent with `send_as` set to `quote`. That send also sets the deposit, so an invoice without a quote has no deposit.
 	Quote           *InvoiceQuote `json:"quote,omitempty" url:"quote,omitempty"`
 	RecipientEmails []string      `json:"recipient_emails" url:"recipient_emails"`
@@ -1152,6 +1156,13 @@ func (i *Invoice) GetPaymentMethodID() *string {
 		return nil
 	}
 	return i.PaymentMethodID
+}
+
+func (i *Invoice) GetPdfDownloadURL() *string {
+	if i == nil {
+		return nil
+	}
+	return i.PdfDownloadURL
 }
 
 func (i *Invoice) GetQuote() *InvoiceQuote {
@@ -1462,6 +1473,13 @@ func (i *Invoice) SetPaymentMethodConfiguration(paymentMethodConfiguration *Chec
 func (i *Invoice) SetPaymentMethodID(paymentMethodID *string) {
 	i.PaymentMethodID = paymentMethodID
 	i.require(invoiceFieldPaymentMethodID)
+}
+
+// SetPdfDownloadURL sets the PdfDownloadURL field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *Invoice) SetPdfDownloadURL(pdfDownloadURL *string) {
+	i.PdfDownloadURL = pdfDownloadURL
+	i.require(invoiceFieldPdfDownloadURL)
 }
 
 // SetQuote sets the Quote field and marks it as non-optional;

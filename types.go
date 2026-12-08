@@ -78730,13 +78730,21 @@ func (s *StatsCohorts) String() string {
 var (
 	statsCohortsCohortsItemFieldCohort = big.NewInt(1 << 0)
 	statsCohortsCohortsItemFieldPoints = big.NewInt(1 << 1)
+	statsCohortsCohortsItemFieldSize   = big.NewInt(1 << 2)
 )
+
+// statsCohortsCohortsItemNullableFields maps the wire names of StatsCohortsCohortsItem's nullable fields (required or optional) to their field bits.
+var statsCohortsCohortsItemNullableFields = map[string]*big.Int{
+	"size": statsCohortsCohortsItemFieldSize,
+}
 
 type StatsCohortsCohortsItem struct {
 	// UTC date that the cohort starts, as `YYYY-MM-DD`.
 	Cohort string `json:"cohort" url:"cohort"`
 	// One point for each age that the cohort has reached, by column key. A metric with no rows for the cohort is `null`. In a cohort it has rows for, an age with no rows is `0`.
 	Points []*StatsCohortsCohortsItemPointsItem `json:"points" url:"points"`
+	// How many accounts the cohort holds: those whose anchor falls in it and, with filters, that have rows of the metric in the values named. `null` across Whop (`mode=global`), for an anchor whose cohorts overlap, and for a read with filters that names several metrics. A live read does not update it.
+	Size *int `json:"size,omitempty" url:"size,omitempty"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -78757,6 +78765,13 @@ func (s *StatsCohortsCohortsItem) GetPoints() []*StatsCohortsCohortsItemPointsIt
 		return nil
 	}
 	return s.Points
+}
+
+func (s *StatsCohortsCohortsItem) GetSize() *int {
+	if s == nil {
+		return nil
+	}
+	return s.Size
 }
 
 func (s *StatsCohortsCohortsItem) GetExtraProperties() map[string]interface{} {
@@ -78789,6 +78804,13 @@ func (s *StatsCohortsCohortsItem) SetPoints(points []*StatsCohortsCohortsItemPoi
 	s.require(statsCohortsCohortsItemFieldPoints)
 }
 
+// SetSize sets the Size field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *StatsCohortsCohortsItem) SetSize(size *int) {
+	s.Size = size
+	s.require(statsCohortsCohortsItemFieldSize)
+}
+
 func (s *StatsCohortsCohortsItem) UnmarshalJSON(data []byte) error {
 	type unmarshaler StatsCohortsCohortsItem
 	var value unmarshaler
@@ -78801,6 +78823,13 @@ func (s *StatsCohortsCohortsItem) UnmarshalJSON(data []byte) error {
 		return err
 	}
 	s.extraProperties = extraProperties
+	presentFields, err := internal.ExplicitFieldsFromJSON(data, statsCohortsCohortsItemNullableFields)
+	if err != nil {
+		return err
+	}
+	if presentFields != nil {
+		s.require(presentFields)
+	}
 	s.rawJSON = json.RawMessage(data)
 	return nil
 }
@@ -79504,12 +79533,13 @@ var (
 
 // statsPropertyValueNullableFields maps the wire names of StatsPropertyValue's nullable fields (required or optional) to their field bits.
 var statsPropertyValueNullableFields = map[string]*big.Int{
+	"id":   statsPropertyValueFieldID,
 	"name": statsPropertyValueFieldName,
 }
 
 type StatsPropertyValue struct {
-	// Value of the property, such as `payments` for `source`.
-	ID string `json:"id" url:"id"`
+	// Value of the property, such as `payments` for `source`. `null` for the row that `breakdown_limit` sums the rest into.
+	ID *string `json:"id,omitempty" url:"id,omitempty"`
 	// Name of the value.
 	Name *string `json:"name,omitempty" url:"name,omitempty"`
 
@@ -79520,9 +79550,9 @@ type StatsPropertyValue struct {
 	rawJSON         json.RawMessage
 }
 
-func (s *StatsPropertyValue) GetID() string {
+func (s *StatsPropertyValue) GetID() *string {
 	if s == nil {
-		return ""
+		return nil
 	}
 	return s.ID
 }
@@ -79552,7 +79582,7 @@ func (s *StatsPropertyValue) require(field *big.Int) {
 
 // SetID sets the ID field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (s *StatsPropertyValue) SetID(id string) {
+func (s *StatsPropertyValue) SetID(id *string) {
 	s.ID = id
 	s.require(statsPropertyValueFieldID)
 }
@@ -79868,18 +79898,11 @@ func (s *StatsReportPeriodsItem) String() string {
 
 // One column of a stats row. A property is an object with its `id` and `name`. A `currency` metric is a Money object. Other metrics are numbers. `null` when a metric has no value for the row.
 type StatsReportValue struct {
-	StatsPropertyValue *StatsPropertyValue
 	Money              *Money
+	StatsPropertyValue *StatsPropertyValue
 	Double             float64
 
 	typ string
-}
-
-func (s *StatsReportValue) GetStatsPropertyValue() *StatsPropertyValue {
-	if s == nil {
-		return nil
-	}
-	return s.StatsPropertyValue
 }
 
 func (s *StatsReportValue) GetMoney() *Money {
@@ -79887,6 +79910,13 @@ func (s *StatsReportValue) GetMoney() *Money {
 		return nil
 	}
 	return s.Money
+}
+
+func (s *StatsReportValue) GetStatsPropertyValue() *StatsPropertyValue {
+	if s == nil {
+		return nil
+	}
+	return s.StatsPropertyValue
 }
 
 func (s *StatsReportValue) GetDouble() float64 {
@@ -79897,19 +79927,19 @@ func (s *StatsReportValue) GetDouble() float64 {
 }
 
 func (s *StatsReportValue) UnmarshalJSON(data []byte) error {
-	if internal.MatchesObjectKeys(data, []string{"id", "name"}, []string{"id"}) {
-		valueStatsPropertyValue := new(StatsPropertyValue)
-		if err := json.Unmarshal(data, &valueStatsPropertyValue); err == nil {
-			s.typ = "StatsPropertyValue"
-			s.StatsPropertyValue = valueStatsPropertyValue
-			return nil
-		}
-	}
 	if internal.MatchesObjectKeys(data, []string{"amount", "currency", "decimals", "display_decimals"}, []string{"amount", "currency", "decimals", "display_decimals"}) {
 		valueMoney := new(Money)
 		if err := json.Unmarshal(data, &valueMoney); err == nil {
 			s.typ = "Money"
 			s.Money = valueMoney
+			return nil
+		}
+	}
+	if internal.MatchesObjectKeys(data, []string{"id", "name"}, []string{}) {
+		valueStatsPropertyValue := new(StatsPropertyValue)
+		if err := json.Unmarshal(data, &valueStatsPropertyValue); err == nil {
+			s.typ = "StatsPropertyValue"
+			s.StatsPropertyValue = valueStatsPropertyValue
 			return nil
 		}
 	}
@@ -79919,14 +79949,6 @@ func (s *StatsReportValue) UnmarshalJSON(data []byte) error {
 		s.Double = valueDouble
 		return nil
 	}
-	if internal.HasObjectKeys(data, []string{"id"}) {
-		valueStatsPropertyValue := new(StatsPropertyValue)
-		if err := json.Unmarshal(data, &valueStatsPropertyValue); err == nil {
-			s.typ = "StatsPropertyValue"
-			s.StatsPropertyValue = valueStatsPropertyValue
-			return nil
-		}
-	}
 	if internal.HasObjectKeys(data, []string{"amount", "currency", "decimals", "display_decimals"}) {
 		valueMoney := new(Money)
 		if err := json.Unmarshal(data, &valueMoney); err == nil {
@@ -79935,27 +79957,27 @@ func (s *StatsReportValue) UnmarshalJSON(data []byte) error {
 			return nil
 		}
 	}
-	valueStatsPropertyValue := new(StatsPropertyValue)
-	if err := json.Unmarshal(data, &valueStatsPropertyValue); err == nil {
-		s.typ = "StatsPropertyValue"
-		s.StatsPropertyValue = valueStatsPropertyValue
-		return nil
-	}
 	valueMoney := new(Money)
 	if err := json.Unmarshal(data, &valueMoney); err == nil {
 		s.typ = "Money"
 		s.Money = valueMoney
 		return nil
 	}
+	valueStatsPropertyValue := new(StatsPropertyValue)
+	if err := json.Unmarshal(data, &valueStatsPropertyValue); err == nil {
+		s.typ = "StatsPropertyValue"
+		s.StatsPropertyValue = valueStatsPropertyValue
+		return nil
+	}
 	return fmt.Errorf("%s cannot be deserialized as a %T", data, s)
 }
 
 func (s StatsReportValue) MarshalJSON() ([]byte, error) {
-	if s.typ == "StatsPropertyValue" || s.StatsPropertyValue != nil {
-		return json.Marshal(s.StatsPropertyValue)
-	}
 	if s.typ == "Money" || s.Money != nil {
 		return json.Marshal(s.Money)
+	}
+	if s.typ == "StatsPropertyValue" || s.StatsPropertyValue != nil {
+		return json.Marshal(s.StatsPropertyValue)
 	}
 	if s.typ == "Double" || s.Double != 0 {
 		return json.Marshal(s.Double)
@@ -79964,17 +79986,17 @@ func (s StatsReportValue) MarshalJSON() ([]byte, error) {
 }
 
 type StatsReportValueVisitor interface {
-	VisitStatsPropertyValue(*StatsPropertyValue) error
 	VisitMoney(*Money) error
+	VisitStatsPropertyValue(*StatsPropertyValue) error
 	VisitDouble(float64) error
 }
 
 func (s *StatsReportValue) Accept(visitor StatsReportValueVisitor) error {
-	if s.typ == "StatsPropertyValue" || s.StatsPropertyValue != nil {
-		return visitor.VisitStatsPropertyValue(s.StatsPropertyValue)
-	}
 	if s.typ == "Money" || s.Money != nil {
 		return visitor.VisitMoney(s.Money)
+	}
+	if s.typ == "StatsPropertyValue" || s.StatsPropertyValue != nil {
+		return visitor.VisitStatsPropertyValue(s.StatsPropertyValue)
 	}
 	if s.typ == "Double" || s.Double != 0 {
 		return visitor.VisitDouble(s.Double)
@@ -86821,6 +86843,7 @@ const (
 	WebhookEventAdCampaignEvents                   WebhookEvent = "ad_campaign.events"
 	WebhookEventAdCampaignDeleted                  WebhookEvent = "ad_campaign.deleted"
 	WebhookEventAdCampaignClaimEnded               WebhookEvent = "ad_campaign.claim_ended"
+	WebhookEventAdCampaignClaimEnding              WebhookEvent = "ad_campaign.claim_ending"
 	WebhookEventAdGroupCreated                     WebhookEvent = "ad_group.created"
 	WebhookEventAdGroupUpdated                     WebhookEvent = "ad_group.updated"
 	WebhookEventAdGroupDeleted                     WebhookEvent = "ad_group.deleted"
@@ -87016,6 +87039,8 @@ func NewWebhookEventFromString(s string) (WebhookEvent, error) {
 		return WebhookEventAdCampaignDeleted, nil
 	case "ad_campaign.claim_ended":
 		return WebhookEventAdCampaignClaimEnded, nil
+	case "ad_campaign.claim_ending":
+		return WebhookEventAdCampaignClaimEnding, nil
 	case "ad_group.created":
 		return WebhookEventAdGroupCreated, nil
 	case "ad_group.updated":

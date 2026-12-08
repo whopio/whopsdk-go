@@ -12,18 +12,19 @@ import (
 )
 
 var (
-	buildTimeSeriesRequestFieldMetrics     = big.NewInt(1 << 0)
-	buildTimeSeriesRequestFieldMode        = big.NewInt(1 << 1)
-	buildTimeSeriesRequestFieldAccountID   = big.NewInt(1 << 2)
-	buildTimeSeriesRequestFieldAccountIDs  = big.NewInt(1 << 3)
-	buildTimeSeriesRequestFieldUserID      = big.NewInt(1 << 4)
-	buildTimeSeriesRequestFieldPeriod      = big.NewInt(1 << 5)
-	buildTimeSeriesRequestFieldFrom        = big.NewInt(1 << 6)
-	buildTimeSeriesRequestFieldTo          = big.NewInt(1 << 7)
-	buildTimeSeriesRequestFieldCompareTo   = big.NewInt(1 << 8)
-	buildTimeSeriesRequestFieldBreakdownBy = big.NewInt(1 << 9)
-	buildTimeSeriesRequestFieldWindow      = big.NewInt(1 << 10)
-	buildTimeSeriesRequestFieldInterval    = big.NewInt(1 << 11)
+	buildTimeSeriesRequestFieldMetrics        = big.NewInt(1 << 0)
+	buildTimeSeriesRequestFieldMode           = big.NewInt(1 << 1)
+	buildTimeSeriesRequestFieldAccountID      = big.NewInt(1 << 2)
+	buildTimeSeriesRequestFieldAccountIDs     = big.NewInt(1 << 3)
+	buildTimeSeriesRequestFieldUserID         = big.NewInt(1 << 4)
+	buildTimeSeriesRequestFieldPeriod         = big.NewInt(1 << 5)
+	buildTimeSeriesRequestFieldFrom           = big.NewInt(1 << 6)
+	buildTimeSeriesRequestFieldTo             = big.NewInt(1 << 7)
+	buildTimeSeriesRequestFieldCompareTo      = big.NewInt(1 << 8)
+	buildTimeSeriesRequestFieldBreakdownBy    = big.NewInt(1 << 9)
+	buildTimeSeriesRequestFieldBreakdownLimit = big.NewInt(1 << 10)
+	buildTimeSeriesRequestFieldWindow         = big.NewInt(1 << 11)
+	buildTimeSeriesRequestFieldInterval       = big.NewInt(1 << 12)
 )
 
 type BuildTimeSeriesRequest struct {
@@ -73,6 +74,8 @@ type BuildTimeSeriesRequest struct {
 	// | `status` | Status of the records a metric counts, such as `pending` or `completed`. |
 	// | `tier` | Partner tier of a payout: `first`, `second`, `blueprint` or `deal_participants`. |
 	BreakdownBy *string `json:"-" url:"breakdown_by,omitempty"`
+	// With `breakdown_by`, how many values keep a row of their own: the largest by the metric over the period, from 1 to 500. The rest are summed into one more row, whose property has a `null` `id`. Takes one metric and no `compare_to`.
+	BreakdownLimit *int `json:"-" url:"breakdown_limit,omitempty"`
 	// Trailing span that each value includes, such as `30d`. Each metric must have the window.
 	Window *string `json:"-" url:"window,omitempty"`
 	// Length of each row of the series. Each metric must have the interval.
@@ -159,6 +162,13 @@ func (b *BuildTimeSeriesRequest) SetCompareTo(compareTo *BuildTimeSeriesRequestC
 func (b *BuildTimeSeriesRequest) SetBreakdownBy(breakdownBy *string) {
 	b.BreakdownBy = breakdownBy
 	b.require(buildTimeSeriesRequestFieldBreakdownBy)
+}
+
+// SetBreakdownLimit sets the BreakdownLimit field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (b *BuildTimeSeriesRequest) SetBreakdownLimit(breakdownLimit *int) {
+	b.BreakdownLimit = breakdownLimit
+	b.require(buildTimeSeriesRequestFieldBreakdownLimit)
 }
 
 // SetWindow sets the Window field and marks it as non-optional;

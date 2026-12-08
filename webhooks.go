@@ -1404,6 +1404,7 @@ const (
 	WebhookEventsItemAdCampaignEvents                      WebhookEventsItem = "ad_campaign.events"
 	WebhookEventsItemAdCampaignDeleted                     WebhookEventsItem = "ad_campaign.deleted"
 	WebhookEventsItemAdCampaignClaimEnded                  WebhookEventsItem = "ad_campaign.claim_ended"
+	WebhookEventsItemAdCampaignClaimEnding                 WebhookEventsItem = "ad_campaign.claim_ending"
 	WebhookEventsItemAdGroupCreated                        WebhookEventsItem = "ad_group.created"
 	WebhookEventsItemAdGroupUpdated                        WebhookEventsItem = "ad_group.updated"
 	WebhookEventsItemAdGroupDeleted                        WebhookEventsItem = "ad_group.deleted"
@@ -1615,6 +1616,8 @@ func NewWebhookEventsItemFromString(s string) (WebhookEventsItem, error) {
 		return WebhookEventsItemAdCampaignDeleted, nil
 	case "ad_campaign.claim_ended":
 		return WebhookEventsItemAdCampaignClaimEnded, nil
+	case "ad_campaign.claim_ending":
+		return WebhookEventsItemAdCampaignClaimEnding, nil
 	case "ad_group.created":
 		return WebhookEventsItemAdGroupCreated, nil
 	case "ad_group.updated":
@@ -2198,6 +2201,7 @@ const (
 	WebhookListItemEventsItemAdCampaignEvents                      WebhookListItemEventsItem = "ad_campaign.events"
 	WebhookListItemEventsItemAdCampaignDeleted                     WebhookListItemEventsItem = "ad_campaign.deleted"
 	WebhookListItemEventsItemAdCampaignClaimEnded                  WebhookListItemEventsItem = "ad_campaign.claim_ended"
+	WebhookListItemEventsItemAdCampaignClaimEnding                 WebhookListItemEventsItem = "ad_campaign.claim_ending"
 	WebhookListItemEventsItemAdGroupCreated                        WebhookListItemEventsItem = "ad_group.created"
 	WebhookListItemEventsItemAdGroupUpdated                        WebhookListItemEventsItem = "ad_group.updated"
 	WebhookListItemEventsItemAdGroupDeleted                        WebhookListItemEventsItem = "ad_group.deleted"
@@ -2409,6 +2413,8 @@ func NewWebhookListItemEventsItemFromString(s string) (WebhookListItemEventsItem
 		return WebhookListItemEventsItemAdCampaignDeleted, nil
 	case "ad_campaign.claim_ended":
 		return WebhookListItemEventsItemAdCampaignClaimEnded, nil
+	case "ad_campaign.claim_ending":
+		return WebhookListItemEventsItemAdCampaignClaimEnding, nil
 	case "ad_group.created":
 		return WebhookListItemEventsItemAdGroupCreated, nil
 	case "ad_group.updated":
@@ -2584,6 +2590,7 @@ const (
 	WebhookTestableEventsItemAdCampaignEvents                      WebhookTestableEventsItem = "ad_campaign.events"
 	WebhookTestableEventsItemAdCampaignDeleted                     WebhookTestableEventsItem = "ad_campaign.deleted"
 	WebhookTestableEventsItemAdCampaignClaimEnded                  WebhookTestableEventsItem = "ad_campaign.claim_ended"
+	WebhookTestableEventsItemAdCampaignClaimEnding                 WebhookTestableEventsItem = "ad_campaign.claim_ending"
 	WebhookTestableEventsItemAdGroupCreated                        WebhookTestableEventsItem = "ad_group.created"
 	WebhookTestableEventsItemAdGroupUpdated                        WebhookTestableEventsItem = "ad_group.updated"
 	WebhookTestableEventsItemAdGroupDeleted                        WebhookTestableEventsItem = "ad_group.deleted"
@@ -2795,6 +2802,8 @@ func NewWebhookTestableEventsItemFromString(s string) (WebhookTestableEventsItem
 		return WebhookTestableEventsItemAdCampaignDeleted, nil
 	case "ad_campaign.claim_ended":
 		return WebhookTestableEventsItemAdCampaignClaimEnded, nil
+	case "ad_campaign.claim_ending":
+		return WebhookTestableEventsItemAdCampaignClaimEnding, nil
 	case "ad_group.created":
 		return WebhookTestableEventsItemAdGroupCreated, nil
 	case "ad_group.updated":
@@ -2966,6 +2975,7 @@ const (
 	CreateWebhooksRequestEventsItemAdCampaignEvents                   CreateWebhooksRequestEventsItem = "ad_campaign.events"
 	CreateWebhooksRequestEventsItemAdCampaignDeleted                  CreateWebhooksRequestEventsItem = "ad_campaign.deleted"
 	CreateWebhooksRequestEventsItemAdCampaignClaimEnded               CreateWebhooksRequestEventsItem = "ad_campaign.claim_ended"
+	CreateWebhooksRequestEventsItemAdCampaignClaimEnding              CreateWebhooksRequestEventsItem = "ad_campaign.claim_ending"
 	CreateWebhooksRequestEventsItemAdGroupCreated                     CreateWebhooksRequestEventsItem = "ad_group.created"
 	CreateWebhooksRequestEventsItemAdGroupUpdated                     CreateWebhooksRequestEventsItem = "ad_group.updated"
 	CreateWebhooksRequestEventsItemAdGroupDeleted                     CreateWebhooksRequestEventsItem = "ad_group.deleted"
@@ -3155,6 +3165,8 @@ func NewCreateWebhooksRequestEventsItemFromString(s string) (CreateWebhooksReque
 		return CreateWebhooksRequestEventsItemAdCampaignDeleted, nil
 	case "ad_campaign.claim_ended":
 		return CreateWebhooksRequestEventsItemAdCampaignClaimEnded, nil
+	case "ad_campaign.claim_ending":
+		return CreateWebhooksRequestEventsItemAdCampaignClaimEnding, nil
 	case "ad_group.created":
 		return CreateWebhooksRequestEventsItemAdGroupCreated, nil
 	case "ad_group.updated":
@@ -3401,6 +3413,7 @@ const (
 	ListDeliveriesWebhooksRequestEventsItemAdCampaignEvents                      ListDeliveriesWebhooksRequestEventsItem = "ad_campaign.events"
 	ListDeliveriesWebhooksRequestEventsItemAdCampaignDeleted                     ListDeliveriesWebhooksRequestEventsItem = "ad_campaign.deleted"
 	ListDeliveriesWebhooksRequestEventsItemAdCampaignClaimEnded                  ListDeliveriesWebhooksRequestEventsItem = "ad_campaign.claim_ended"
+	ListDeliveriesWebhooksRequestEventsItemAdCampaignClaimEnding                 ListDeliveriesWebhooksRequestEventsItem = "ad_campaign.claim_ending"
 	ListDeliveriesWebhooksRequestEventsItemAdGroupCreated                        ListDeliveriesWebhooksRequestEventsItem = "ad_group.created"
 	ListDeliveriesWebhooksRequestEventsItemAdGroupUpdated                        ListDeliveriesWebhooksRequestEventsItem = "ad_group.updated"
 	ListDeliveriesWebhooksRequestEventsItemAdGroupDeleted                        ListDeliveriesWebhooksRequestEventsItem = "ad_group.deleted"
@@ -3612,6 +3625,8 @@ func NewListDeliveriesWebhooksRequestEventsItemFromString(s string) (ListDeliver
 		return ListDeliveriesWebhooksRequestEventsItemAdCampaignDeleted, nil
 	case "ad_campaign.claim_ended":
 		return ListDeliveriesWebhooksRequestEventsItemAdCampaignClaimEnded, nil
+	case "ad_campaign.claim_ending":
+		return ListDeliveriesWebhooksRequestEventsItemAdCampaignClaimEnding, nil
 	case "ad_group.created":
 		return ListDeliveriesWebhooksRequestEventsItemAdGroupCreated, nil
 	case "ad_group.updated":
@@ -4631,6 +4646,7 @@ const (
 	UpdateWebhooksRequestEventsItemAdCampaignEvents                   UpdateWebhooksRequestEventsItem = "ad_campaign.events"
 	UpdateWebhooksRequestEventsItemAdCampaignDeleted                  UpdateWebhooksRequestEventsItem = "ad_campaign.deleted"
 	UpdateWebhooksRequestEventsItemAdCampaignClaimEnded               UpdateWebhooksRequestEventsItem = "ad_campaign.claim_ended"
+	UpdateWebhooksRequestEventsItemAdCampaignClaimEnding              UpdateWebhooksRequestEventsItem = "ad_campaign.claim_ending"
 	UpdateWebhooksRequestEventsItemAdGroupCreated                     UpdateWebhooksRequestEventsItem = "ad_group.created"
 	UpdateWebhooksRequestEventsItemAdGroupUpdated                     UpdateWebhooksRequestEventsItem = "ad_group.updated"
 	UpdateWebhooksRequestEventsItemAdGroupDeleted                     UpdateWebhooksRequestEventsItem = "ad_group.deleted"
@@ -4820,6 +4836,8 @@ func NewUpdateWebhooksRequestEventsItemFromString(s string) (UpdateWebhooksReque
 		return UpdateWebhooksRequestEventsItemAdCampaignDeleted, nil
 	case "ad_campaign.claim_ended":
 		return UpdateWebhooksRequestEventsItemAdCampaignClaimEnded, nil
+	case "ad_campaign.claim_ending":
+		return UpdateWebhooksRequestEventsItemAdCampaignClaimEnding, nil
 	case "ad_group.created":
 		return UpdateWebhooksRequestEventsItemAdGroupCreated, nil
 	case "ad_group.updated":
