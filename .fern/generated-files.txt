@@ -517,7 +517,6 @@ paymentmethods/client.go
 paymentmethods/payment_methods_test/payment_methods_test.go
 paymentmethods/raw_client.go
 paymentmethodtypes/client.go
-paymentmethodtypes/doc.go
 paymentmethodtypes/payment_method_types_test/payment_method_types_test.go
 paymentmethodtypes/raw_client.go
 paymentquotes/client.go

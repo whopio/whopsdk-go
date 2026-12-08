@@ -31084,7 +31084,7 @@ client.PaymentMethodDomains.Verify(
 </dl>
 </details>
 
-## Payment Method Types
+## PaymentMethodTypes
 <details><summary><code>client.PaymentMethodTypes.RetrieveCardPresentOnboarding() -> *whopsdk.CardPresentOnboarding</code></summary>
 <dl>
 <dd>
