@@ -944,18 +944,19 @@ func (a *AccountBalanceToken) String() string {
 }
 
 var (
-	accountCapabilitiesFieldAcceptBankPayments = big.NewInt(1 << 0)
-	accountCapabilitiesFieldAcceptBnplPayments = big.NewInt(1 << 1)
-	accountCapabilitiesFieldAcceptCardPayments = big.NewInt(1 << 2)
-	accountCapabilitiesFieldBankDeposit        = big.NewInt(1 << 3)
-	accountCapabilitiesFieldCardDeposit        = big.NewInt(1 << 4)
-	accountCapabilitiesFieldCardIssuing        = big.NewInt(1 << 5)
-	accountCapabilitiesFieldCryptoDeposit      = big.NewInt(1 << 6)
-	accountCapabilitiesFieldCryptoPayout       = big.NewInt(1 << 7)
-	accountCapabilitiesFieldInstantPayout      = big.NewInt(1 << 8)
-	accountCapabilitiesFieldRunAds             = big.NewInt(1 << 9)
-	accountCapabilitiesFieldStandardPayout     = big.NewInt(1 << 10)
-	accountCapabilitiesFieldTransfer           = big.NewInt(1 << 11)
+	accountCapabilitiesFieldAcceptBankPayments        = big.NewInt(1 << 0)
+	accountCapabilitiesFieldAcceptBnplPayments        = big.NewInt(1 << 1)
+	accountCapabilitiesFieldAcceptCardPayments        = big.NewInt(1 << 2)
+	accountCapabilitiesFieldAcceptCardPresentPayments = big.NewInt(1 << 3)
+	accountCapabilitiesFieldBankDeposit               = big.NewInt(1 << 4)
+	accountCapabilitiesFieldCardDeposit               = big.NewInt(1 << 5)
+	accountCapabilitiesFieldCardIssuing               = big.NewInt(1 << 6)
+	accountCapabilitiesFieldCryptoDeposit             = big.NewInt(1 << 7)
+	accountCapabilitiesFieldCryptoPayout              = big.NewInt(1 << 8)
+	accountCapabilitiesFieldInstantPayout             = big.NewInt(1 << 9)
+	accountCapabilitiesFieldRunAds                    = big.NewInt(1 << 10)
+	accountCapabilitiesFieldStandardPayout            = big.NewInt(1 << 11)
+	accountCapabilitiesFieldTransfer                  = big.NewInt(1 << 12)
 )
 
 type AccountCapabilities struct {
@@ -965,6 +966,8 @@ type AccountCapabilities struct {
 	AcceptBnplPayments AccountCapabilitiesAcceptBnplPayments `json:"accept_bnpl_payments" url:"accept_bnpl_payments"`
 	// Card payins, including Apple Pay and Google Pay
 	AcceptCardPayments AccountCapabilitiesAcceptCardPayments `json:"accept_card_payments" url:"accept_card_payments"`
+	// In-person card payments with Tap to Pay. Use the Tap to Pay readiness check for the status on a specific platform.
+	AcceptCardPresentPayments AccountCapabilitiesAcceptCardPresentPayments `json:"accept_card_present_payments" url:"accept_card_present_payments"`
 	// Deposits by bank wire or ACH to the account's virtual bank account
 	BankDeposit AccountCapabilitiesBankDeposit `json:"bank_deposit" url:"bank_deposit"`
 	// Balance top-ups by charging a stored payment method
@@ -1010,6 +1013,13 @@ func (a *AccountCapabilities) GetAcceptCardPayments() AccountCapabilitiesAcceptC
 		return ""
 	}
 	return a.AcceptCardPayments
+}
+
+func (a *AccountCapabilities) GetAcceptCardPresentPayments() AccountCapabilitiesAcceptCardPresentPayments {
+	if a == nil {
+		return ""
+	}
+	return a.AcceptCardPresentPayments
 }
 
 func (a *AccountCapabilities) GetBankDeposit() AccountCapabilitiesBankDeposit {
@@ -1110,6 +1120,13 @@ func (a *AccountCapabilities) SetAcceptBnplPayments(acceptBnplPayments AccountCa
 func (a *AccountCapabilities) SetAcceptCardPayments(acceptCardPayments AccountCapabilitiesAcceptCardPayments) {
 	a.AcceptCardPayments = acceptCardPayments
 	a.require(accountCapabilitiesFieldAcceptCardPayments)
+}
+
+// SetAcceptCardPresentPayments sets the AcceptCardPresentPayments field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AccountCapabilities) SetAcceptCardPresentPayments(acceptCardPresentPayments AccountCapabilitiesAcceptCardPresentPayments) {
+	a.AcceptCardPresentPayments = acceptCardPresentPayments
+	a.require(accountCapabilitiesFieldAcceptCardPresentPayments)
 }
 
 // SetBankDeposit sets the BankDeposit field and marks it as non-optional;
@@ -1292,6 +1309,32 @@ func NewAccountCapabilitiesAcceptCardPaymentsFromString(s string) (AccountCapabi
 }
 
 func (a AccountCapabilitiesAcceptCardPayments) Ptr() *AccountCapabilitiesAcceptCardPayments {
+	return &a
+}
+
+// In-person card payments with Tap to Pay. Use the Tap to Pay readiness check for the status on a specific platform.
+type AccountCapabilitiesAcceptCardPresentPayments string
+
+const (
+	AccountCapabilitiesAcceptCardPresentPaymentsActive   AccountCapabilitiesAcceptCardPresentPayments = "active"
+	AccountCapabilitiesAcceptCardPresentPaymentsInactive AccountCapabilitiesAcceptCardPresentPayments = "inactive"
+	AccountCapabilitiesAcceptCardPresentPaymentsPending  AccountCapabilitiesAcceptCardPresentPayments = "pending"
+)
+
+func NewAccountCapabilitiesAcceptCardPresentPaymentsFromString(s string) (AccountCapabilitiesAcceptCardPresentPayments, error) {
+	switch s {
+	case "active":
+		return AccountCapabilitiesAcceptCardPresentPaymentsActive, nil
+	case "inactive":
+		return AccountCapabilitiesAcceptCardPresentPaymentsInactive, nil
+	case "pending":
+		return AccountCapabilitiesAcceptCardPresentPaymentsPending, nil
+	}
+	var t AccountCapabilitiesAcceptCardPresentPayments
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (a AccountCapabilitiesAcceptCardPresentPayments) Ptr() *AccountCapabilitiesAcceptCardPresentPayments {
 	return &a
 }
 
@@ -4904,35 +4947,36 @@ var (
 	accountPreferencesFieldAffiliateProgram                        = big.NewInt(1 << 6)
 	accountPreferencesFieldAppleIapFeePayer                        = big.NewInt(1 << 7)
 	accountPreferencesFieldCancellationEmails                      = big.NewInt(1 << 8)
-	accountPreferencesFieldCardSurcharge                           = big.NewInt(1 << 9)
-	accountPreferencesFieldCardsAutoTopUp                          = big.NewInt(1 << 10)
-	accountPreferencesFieldCardsNotifications                      = big.NewInt(1 << 11)
-	accountPreferencesFieldCoversSubaccountNegativeBalances        = big.NewInt(1 << 12)
-	accountPreferencesFieldCustomerTracking                        = big.NewInt(1 << 13)
-	accountPreferencesFieldDisputeAlertAutoRefundLocked            = big.NewInt(1 << 14)
-	accountPreferencesFieldDisputeAlertAutoRefundMinimumUsd        = big.NewInt(1 << 15)
-	accountPreferencesFieldDisputeAlertAutoRefundThresholdUsd      = big.NewInt(1 << 16)
-	accountPreferencesFieldDisputeFighterEnabled                   = big.NewInt(1 << 17)
-	accountPreferencesFieldDisputeInsurance                        = big.NewInt(1 << 18)
-	accountPreferencesFieldEconomicIntelligence                    = big.NewInt(1 << 19)
-	accountPreferencesFieldEconomicIntelligenceAutoRenew           = big.NewInt(1 << 20)
-	accountPreferencesFieldEconomicIntelligenceEndsAt              = big.NewInt(1 << 21)
-	accountPreferencesFieldEconomicIntelligenceFeePercentage       = big.NewInt(1 << 22)
-	accountPreferencesFieldEconomicIntelligenceFirstRenewalAt      = big.NewInt(1 << 23)
-	accountPreferencesFieldEconomicIntelligenceOffers              = big.NewInt(1 << 24)
-	accountPreferencesFieldEconomicIntelligencePreviousPeriod      = big.NewInt(1 << 25)
-	accountPreferencesFieldFailedPaymentEmails                     = big.NewInt(1 << 26)
-	accountPreferencesFieldFeedbackOptions                         = big.NewInt(1 << 27)
-	accountPreferencesFieldMerchantOfRecord                        = big.NewInt(1 << 28)
-	accountPreferencesFieldOffSessionPaymentRules                  = big.NewInt(1 << 29)
-	accountPreferencesFieldPosReceipt                              = big.NewInt(1 << 30)
-	accountPreferencesFieldPreferredSettlementCurrency             = big.NewInt(1 << 31)
-	accountPreferencesFieldPreferredSettlementCurrencyChangeableAt = big.NewInt(1 << 32)
-	accountPreferencesFieldRenewalReminderEmails                   = big.NewInt(1 << 33)
-	accountPreferencesFieldReviewRequestEmails                     = big.NewInt(1 << 34)
-	accountPreferencesFieldSubaccountNotifications                 = big.NewInt(1 << 35)
-	accountPreferencesFieldSubaccountTeamViewOnly                  = big.NewInt(1 << 36)
-	accountPreferencesFieldSubscriptionFailureBehavior             = big.NewInt(1 << 37)
+	accountPreferencesFieldCardPresentEnabled                      = big.NewInt(1 << 9)
+	accountPreferencesFieldCardSurcharge                           = big.NewInt(1 << 10)
+	accountPreferencesFieldCardsAutoTopUp                          = big.NewInt(1 << 11)
+	accountPreferencesFieldCardsNotifications                      = big.NewInt(1 << 12)
+	accountPreferencesFieldCoversSubaccountNegativeBalances        = big.NewInt(1 << 13)
+	accountPreferencesFieldCustomerTracking                        = big.NewInt(1 << 14)
+	accountPreferencesFieldDisputeAlertAutoRefundLocked            = big.NewInt(1 << 15)
+	accountPreferencesFieldDisputeAlertAutoRefundMinimumUsd        = big.NewInt(1 << 16)
+	accountPreferencesFieldDisputeAlertAutoRefundThresholdUsd      = big.NewInt(1 << 17)
+	accountPreferencesFieldDisputeFighterEnabled                   = big.NewInt(1 << 18)
+	accountPreferencesFieldDisputeInsurance                        = big.NewInt(1 << 19)
+	accountPreferencesFieldEconomicIntelligence                    = big.NewInt(1 << 20)
+	accountPreferencesFieldEconomicIntelligenceAutoRenew           = big.NewInt(1 << 21)
+	accountPreferencesFieldEconomicIntelligenceEndsAt              = big.NewInt(1 << 22)
+	accountPreferencesFieldEconomicIntelligenceFeePercentage       = big.NewInt(1 << 23)
+	accountPreferencesFieldEconomicIntelligenceFirstRenewalAt      = big.NewInt(1 << 24)
+	accountPreferencesFieldEconomicIntelligenceOffers              = big.NewInt(1 << 25)
+	accountPreferencesFieldEconomicIntelligencePreviousPeriod      = big.NewInt(1 << 26)
+	accountPreferencesFieldFailedPaymentEmails                     = big.NewInt(1 << 27)
+	accountPreferencesFieldFeedbackOptions                         = big.NewInt(1 << 28)
+	accountPreferencesFieldMerchantOfRecord                        = big.NewInt(1 << 29)
+	accountPreferencesFieldOffSessionPaymentRules                  = big.NewInt(1 << 30)
+	accountPreferencesFieldPosReceipt                              = big.NewInt(1 << 31)
+	accountPreferencesFieldPreferredSettlementCurrency             = big.NewInt(1 << 32)
+	accountPreferencesFieldPreferredSettlementCurrencyChangeableAt = big.NewInt(1 << 33)
+	accountPreferencesFieldRenewalReminderEmails                   = big.NewInt(1 << 34)
+	accountPreferencesFieldReviewRequestEmails                     = big.NewInt(1 << 35)
+	accountPreferencesFieldSubaccountNotifications                 = big.NewInt(1 << 36)
+	accountPreferencesFieldSubaccountTeamViewOnly                  = big.NewInt(1 << 37)
+	accountPreferencesFieldSubscriptionFailureBehavior             = big.NewInt(1 << 38)
 )
 
 // accountPreferencesNullableFields maps the wire names of AccountPreferences's nullable fields (required or optional) to their field bits.
@@ -4970,6 +5014,8 @@ type AccountPreferences struct {
 	AppleIapFeePayer AccountPreferencesAppleIapFeePayer `json:"apple_iap_fee_payer" url:"apple_iap_fee_payer"`
 	// Whether Whop emails members when their membership is canceled or terminated. `true` by default. Set it to `false` to stop these emails while keeping the account's other customer emails. They also stop while the account's `send_customer_emails` is `false`.
 	CancellationEmails bool `json:"cancellation_emails" url:"cancellation_emails"`
+	// Whether Tap to Pay is on for the account. Set it to `true` to turn it on. Whop first checks the payment account that the account collects on, and returns an error when the account cannot take in-person payments. It can stay `false` when Whop does not offer Tap to Pay to the account. Setting it to `false` is not supported and returns a `400`. Read `capabilities.accept_card_present_payments` on the account for the status of in-person payments.
+	CardPresentEnabled bool `json:"card_present_enabled" url:"card_present_enabled"`
 	// The card surcharge a point of sale adds to credit card payments. Debit and prepaid cards never pay it.
 	CardSurcharge *CardSurchargePreferences `json:"card_surcharge" url:"card_surcharge"`
 	// Whether incoming funds are automatically moved to the account's cards balance. `false` when the account has no cards balance.
@@ -5095,6 +5141,13 @@ func (a *AccountPreferences) GetCancellationEmails() bool {
 		return false
 	}
 	return a.CancellationEmails
+}
+
+func (a *AccountPreferences) GetCardPresentEnabled() bool {
+	if a == nil {
+		return false
+	}
+	return a.CardPresentEnabled
 }
 
 func (a *AccountPreferences) GetCardSurcharge() *CardSurchargePreferences {
@@ -5377,6 +5430,13 @@ func (a *AccountPreferences) SetAppleIapFeePayer(appleIapFeePayer AccountPrefere
 func (a *AccountPreferences) SetCancellationEmails(cancellationEmails bool) {
 	a.CancellationEmails = cancellationEmails
 	a.require(accountPreferencesFieldCancellationEmails)
+}
+
+// SetCardPresentEnabled sets the CardPresentEnabled field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AccountPreferences) SetCardPresentEnabled(cardPresentEnabled bool) {
+	a.CardPresentEnabled = cardPresentEnabled
+	a.require(accountPreferencesFieldCardPresentEnabled)
 }
 
 // SetCardSurcharge sets the CardSurcharge field and marks it as non-optional;

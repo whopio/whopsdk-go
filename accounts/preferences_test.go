@@ -128,6 +128,14 @@ func TestSettersRetrievePreferencesResponse(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetCardPresentEnabled", func(t *testing.T) {
+		obj := &RetrievePreferencesResponse{}
+		var fernTestValueCardPresentEnabled bool
+		obj.SetCardPresentEnabled(fernTestValueCardPresentEnabled)
+		assert.Equal(t, fernTestValueCardPresentEnabled, obj.CardPresentEnabled)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 	t.Run("SetCardSurcharge", func(t *testing.T) {
 		obj := &RetrievePreferencesResponse{}
 		var fernTestValueCardSurcharge *v2.CardSurchargePreferences
@@ -618,6 +626,29 @@ func TestGettersRetrievePreferencesResponse(t *testing.T) {
 			}
 		}()
 		_ = obj.GetCancellationEmails() // Should return zero value
+	})
+
+	t.Run("GetCardPresentEnabled", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &RetrievePreferencesResponse{}
+		var expected bool
+		obj.CardPresentEnabled = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetCardPresentEnabled(), "getter should return the property value")
+	})
+
+	t.Run("GetCardPresentEnabled_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *RetrievePreferencesResponse
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetCardPresentEnabled() // Should return zero value
 	})
 
 	t.Run("GetCardSurcharge", func(t *testing.T) {
@@ -1706,6 +1737,37 @@ func TestSettersMarkExplicitRetrievePreferencesResponse(t *testing.T) {
 
 		// Act
 		obj.SetCancellationEmails(fernTestValueCancellationEmails)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetCardPresentEnabled_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &RetrievePreferencesResponse{}
+		var fernTestValueCardPresentEnabled bool
+
+		// Act
+		obj.SetCardPresentEnabled(fernTestValueCardPresentEnabled)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -8986,6 +9048,14 @@ func TestSettersUpdatePreferencesResponse(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetCardPresentEnabled", func(t *testing.T) {
+		obj := &UpdatePreferencesResponse{}
+		var fernTestValueCardPresentEnabled bool
+		obj.SetCardPresentEnabled(fernTestValueCardPresentEnabled)
+		assert.Equal(t, fernTestValueCardPresentEnabled, obj.CardPresentEnabled)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 	t.Run("SetCardSurcharge", func(t *testing.T) {
 		obj := &UpdatePreferencesResponse{}
 		var fernTestValueCardSurcharge *v2.CardSurchargePreferences
@@ -9476,6 +9546,29 @@ func TestGettersUpdatePreferencesResponse(t *testing.T) {
 			}
 		}()
 		_ = obj.GetCancellationEmails() // Should return zero value
+	})
+
+	t.Run("GetCardPresentEnabled", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &UpdatePreferencesResponse{}
+		var expected bool
+		obj.CardPresentEnabled = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetCardPresentEnabled(), "getter should return the property value")
+	})
+
+	t.Run("GetCardPresentEnabled_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *UpdatePreferencesResponse
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetCardPresentEnabled() // Should return zero value
 	})
 
 	t.Run("GetCardSurcharge", func(t *testing.T) {
@@ -10564,6 +10657,37 @@ func TestSettersMarkExplicitUpdatePreferencesResponse(t *testing.T) {
 
 		// Act
 		obj.SetCancellationEmails(fernTestValueCancellationEmails)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetCardPresentEnabled_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &UpdatePreferencesResponse{}
+		var fernTestValueCardPresentEnabled bool
+
+		// Act
+		obj.SetCardPresentEnabled(fernTestValueCardPresentEnabled)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -14620,6 +14744,14 @@ func TestSettersUpdatePreferencesRequest(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetCardPresentEnabled", func(t *testing.T) {
+		obj := &UpdatePreferencesRequest{}
+		var fernTestValueCardPresentEnabled *bool
+		obj.SetCardPresentEnabled(fernTestValueCardPresentEnabled)
+		assert.Equal(t, fernTestValueCardPresentEnabled, obj.CardPresentEnabled)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 	t.Run("SetCardSurcharge", func(t *testing.T) {
 		obj := &UpdatePreferencesRequest{}
 		var fernTestValueCardSurcharge *UpdatePreferencesRequestCardSurcharge
@@ -15039,6 +15171,37 @@ func TestSettersMarkExplicitUpdatePreferencesRequest(t *testing.T) {
 
 		// Act
 		obj.SetCancellationEmails(fernTestValueCancellationEmails)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetCardPresentEnabled_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &UpdatePreferencesRequest{}
+		var fernTestValueCardPresentEnabled *bool
+
+		// Act
+		obj.SetCardPresentEnabled(fernTestValueCardPresentEnabled)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)

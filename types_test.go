@@ -1782,6 +1782,14 @@ func TestSettersAccountCapabilities(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetAcceptCardPresentPayments", func(t *testing.T) {
+		obj := &AccountCapabilities{}
+		var fernTestValueAcceptCardPresentPayments AccountCapabilitiesAcceptCardPresentPayments
+		obj.SetAcceptCardPresentPayments(fernTestValueAcceptCardPresentPayments)
+		assert.Equal(t, fernTestValueAcceptCardPresentPayments, obj.AcceptCardPresentPayments)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 	t.Run("SetBankDeposit", func(t *testing.T) {
 		obj := &AccountCapabilities{}
 		var fernTestValueBankDeposit AccountCapabilitiesBankDeposit
@@ -1924,6 +1932,29 @@ func TestGettersAccountCapabilities(t *testing.T) {
 			}
 		}()
 		_ = obj.GetAcceptCardPayments() // Should return zero value
+	})
+
+	t.Run("GetAcceptCardPresentPayments", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AccountCapabilities{}
+		var expected AccountCapabilitiesAcceptCardPresentPayments
+		obj.AcceptCardPresentPayments = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetAcceptCardPresentPayments(), "getter should return the property value")
+	})
+
+	t.Run("GetAcceptCardPresentPayments_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AccountCapabilities
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetAcceptCardPresentPayments() // Should return zero value
 	})
 
 	t.Run("GetBankDeposit", func(t *testing.T) {
@@ -2206,6 +2237,37 @@ func TestSettersMarkExplicitAccountCapabilities(t *testing.T) {
 
 		// Act
 		obj.SetAcceptCardPayments(fernTestValueAcceptCardPayments)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetAcceptCardPresentPayments_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AccountCapabilities{}
+		var fernTestValueAcceptCardPresentPayments AccountCapabilitiesAcceptCardPresentPayments
+
+		// Act
+		obj.SetAcceptCardPresentPayments(fernTestValueAcceptCardPresentPayments)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -10103,6 +10165,14 @@ func TestSettersAccountPreferences(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetCardPresentEnabled", func(t *testing.T) {
+		obj := &AccountPreferences{}
+		var fernTestValueCardPresentEnabled bool
+		obj.SetCardPresentEnabled(fernTestValueCardPresentEnabled)
+		assert.Equal(t, fernTestValueCardPresentEnabled, obj.CardPresentEnabled)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 	t.Run("SetCardSurcharge", func(t *testing.T) {
 		obj := &AccountPreferences{}
 		var fernTestValueCardSurcharge *CardSurchargePreferences
@@ -10593,6 +10663,29 @@ func TestGettersAccountPreferences(t *testing.T) {
 			}
 		}()
 		_ = obj.GetCancellationEmails() // Should return zero value
+	})
+
+	t.Run("GetCardPresentEnabled", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AccountPreferences{}
+		var expected bool
+		obj.CardPresentEnabled = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetCardPresentEnabled(), "getter should return the property value")
+	})
+
+	t.Run("GetCardPresentEnabled_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AccountPreferences
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetCardPresentEnabled() // Should return zero value
 	})
 
 	t.Run("GetCardSurcharge", func(t *testing.T) {
@@ -11681,6 +11774,37 @@ func TestSettersMarkExplicitAccountPreferences(t *testing.T) {
 
 		// Act
 		obj.SetCancellationEmails(fernTestValueCancellationEmails)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetCardPresentEnabled_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AccountPreferences{}
+		var fernTestValueCardPresentEnabled bool
+
+		// Act
+		obj.SetCardPresentEnabled(fernTestValueCardPresentEnabled)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -203397,6 +203521,42 @@ func TestEnumAccountCapabilitiesAcceptCardPayments(t *testing.T) {
 
 	t.Run("Ptr", func(t *testing.T) {
 		val, err := NewAccountCapabilitiesAcceptCardPaymentsFromString("active")
+		assert.NoError(t, err)
+		ptr := val.Ptr()
+		assert.NotNil(t, ptr)
+		assert.Equal(t, val, *ptr)
+	})
+}
+
+func TestEnumAccountCapabilitiesAcceptCardPresentPayments(t *testing.T) {
+	t.Run("NewFromString_active", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountCapabilitiesAcceptCardPresentPaymentsFromString("active")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountCapabilitiesAcceptCardPresentPayments("active"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_inactive", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountCapabilitiesAcceptCardPresentPaymentsFromString("inactive")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountCapabilitiesAcceptCardPresentPayments("inactive"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_pending", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountCapabilitiesAcceptCardPresentPaymentsFromString("pending")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountCapabilitiesAcceptCardPresentPayments("pending"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_Invalid", func(t *testing.T) {
+		_, err := NewAccountCapabilitiesAcceptCardPresentPaymentsFromString("invalid_value_that_does_not_exist")
+		assert.Error(t, err)
+	})
+
+	t.Run("Ptr", func(t *testing.T) {
+		val, err := NewAccountCapabilitiesAcceptCardPresentPaymentsFromString("active")
 		assert.NoError(t, err)
 		ptr := val.Ptr()
 		assert.NotNil(t, ptr)
