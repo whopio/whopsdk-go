@@ -109,6 +109,14 @@ func TestSettersClaimClaimLinksResponse(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetClaimStatus", func(t *testing.T) {
+		obj := &ClaimClaimLinksResponse{}
+		var fernTestValueClaimStatus ClaimClaimLinksResponseClaimStatus
+		obj.SetClaimStatus(fernTestValueClaimStatus)
+		assert.Equal(t, fernTestValueClaimStatus, obj.ClaimStatus)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 	t.Run("SetClaimURL", func(t *testing.T) {
 		obj := &ClaimClaimLinksResponse{}
 		var fernTestValueClaimURL *string
@@ -245,6 +253,29 @@ func TestGettersClaimClaimLinksResponse(t *testing.T) {
 			}
 		}()
 		_ = obj.GetAmount() // Should return zero value
+	})
+
+	t.Run("GetClaimStatus", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ClaimClaimLinksResponse{}
+		var expected ClaimClaimLinksResponseClaimStatus
+		obj.ClaimStatus = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetClaimStatus(), "getter should return the property value")
+	})
+
+	t.Run("GetClaimStatus_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *ClaimClaimLinksResponse
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetClaimStatus() // Should return zero value
 	})
 
 	t.Run("GetClaimURL", func(t *testing.T) {
@@ -630,6 +661,37 @@ func TestSettersMarkExplicitClaimClaimLinksResponse(t *testing.T) {
 
 		// Act
 		obj.SetAmount(fernTestValueAmount)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetClaimStatus_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ClaimClaimLinksResponse{}
+		var fernTestValueClaimStatus ClaimClaimLinksResponseClaimStatus
+
+		// Act
+		obj.SetClaimStatus(fernTestValueClaimStatus)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -4211,6 +4273,42 @@ func TestStringRetrieveClaimLinksResponseSource(t *testing.T) {
 		var obj *RetrieveClaimLinksResponseSource
 		result := obj.String()
 		assert.Equal(t, "<nil>", result, "String() should return <nil> for nil receiver")
+	})
+}
+
+func TestEnumClaimClaimLinksResponseClaimStatus(t *testing.T) {
+	t.Run("NewFromString_succeeded", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewClaimClaimLinksResponseClaimStatusFromString("succeeded")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ClaimClaimLinksResponseClaimStatus("succeeded"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_pending", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewClaimClaimLinksResponseClaimStatusFromString("pending")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ClaimClaimLinksResponseClaimStatus("pending"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_in_review", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewClaimClaimLinksResponseClaimStatusFromString("in_review")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ClaimClaimLinksResponseClaimStatus("in_review"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_Invalid", func(t *testing.T) {
+		_, err := NewClaimClaimLinksResponseClaimStatusFromString("invalid_value_that_does_not_exist")
+		assert.Error(t, err)
+	})
+
+	t.Run("Ptr", func(t *testing.T) {
+		val, err := NewClaimClaimLinksResponseClaimStatusFromString("succeeded")
+		assert.NoError(t, err)
+		ptr := val.Ptr()
+		assert.NotNil(t, ptr)
+		assert.Equal(t, val, *ptr)
 	})
 }
 

@@ -68,20 +68,21 @@ func (r *RetrieveClaimLinksRequest) SetID(id string) {
 
 var (
 	claimClaimLinksResponseFieldAmount          = big.NewInt(1 << 0)
-	claimClaimLinksResponseFieldClaimURL        = big.NewInt(1 << 1)
-	claimClaimLinksResponseFieldClaimable       = big.NewInt(1 << 2)
-	claimClaimLinksResponseFieldCode            = big.NewInt(1 << 3)
-	claimClaimLinksResponseFieldCreatedAt       = big.NewInt(1 << 4)
-	claimClaimLinksResponseFieldCurrency        = big.NewInt(1 << 5)
-	claimClaimLinksResponseFieldExpiresAt       = big.NewInt(1 << 6)
-	claimClaimLinksResponseFieldID              = big.NewInt(1 << 7)
-	claimClaimLinksResponseFieldObject          = big.NewInt(1 << 8)
-	claimClaimLinksResponseFieldRedeemableCount = big.NewInt(1 << 9)
-	claimClaimLinksResponseFieldRedeemedCount   = big.NewInt(1 << 10)
-	claimClaimLinksResponseFieldRemainingClaims = big.NewInt(1 << 11)
-	claimClaimLinksResponseFieldSender          = big.NewInt(1 << 12)
-	claimClaimLinksResponseFieldSource          = big.NewInt(1 << 13)
-	claimClaimLinksResponseFieldStatus          = big.NewInt(1 << 14)
+	claimClaimLinksResponseFieldClaimStatus     = big.NewInt(1 << 1)
+	claimClaimLinksResponseFieldClaimURL        = big.NewInt(1 << 2)
+	claimClaimLinksResponseFieldClaimable       = big.NewInt(1 << 3)
+	claimClaimLinksResponseFieldCode            = big.NewInt(1 << 4)
+	claimClaimLinksResponseFieldCreatedAt       = big.NewInt(1 << 5)
+	claimClaimLinksResponseFieldCurrency        = big.NewInt(1 << 6)
+	claimClaimLinksResponseFieldExpiresAt       = big.NewInt(1 << 7)
+	claimClaimLinksResponseFieldID              = big.NewInt(1 << 8)
+	claimClaimLinksResponseFieldObject          = big.NewInt(1 << 9)
+	claimClaimLinksResponseFieldRedeemableCount = big.NewInt(1 << 10)
+	claimClaimLinksResponseFieldRedeemedCount   = big.NewInt(1 << 11)
+	claimClaimLinksResponseFieldRemainingClaims = big.NewInt(1 << 12)
+	claimClaimLinksResponseFieldSender          = big.NewInt(1 << 13)
+	claimClaimLinksResponseFieldSource          = big.NewInt(1 << 14)
+	claimClaimLinksResponseFieldStatus          = big.NewInt(1 << 15)
 )
 
 // claimClaimLinksResponseNullableFields maps the wire names of ClaimClaimLinksResponse's nullable fields (required or optional) to their field bits.
@@ -95,6 +96,8 @@ var claimClaimLinksResponseNullableFields = map[string]*big.Int{
 type ClaimClaimLinksResponse struct {
 	// Amount each claim receives.
 	Amount string `json:"amount" url:"amount"`
+	// Your claim of this link. `succeeded` means the money is in your balance. `pending` means an on-chain send is still finishing. `in_review` means Whop is checking the payment. After the check, the money reaches your balance, or the claim fails and the money goes back to the sender.
+	ClaimStatus ClaimClaimLinksResponseClaimStatus `json:"claim_status" url:"claim_status"`
 	// Shareable claim URL. Null when retrieving by ID without claim-link management access.
 	ClaimURL *string `json:"claim_url,omitempty" url:"claim_url,omitempty"`
 	// Whether this link can currently be claimed.
@@ -131,6 +134,13 @@ func (c *ClaimClaimLinksResponse) GetAmount() string {
 		return ""
 	}
 	return c.Amount
+}
+
+func (c *ClaimClaimLinksResponse) GetClaimStatus() ClaimClaimLinksResponseClaimStatus {
+	if c == nil {
+		return ""
+	}
+	return c.ClaimStatus
 }
 
 func (c *ClaimClaimLinksResponse) GetClaimURL() *string {
@@ -252,6 +262,13 @@ func (c *ClaimClaimLinksResponse) require(field *big.Int) {
 func (c *ClaimClaimLinksResponse) SetAmount(amount string) {
 	c.Amount = amount
 	c.require(claimClaimLinksResponseFieldAmount)
+}
+
+// SetClaimStatus sets the ClaimStatus field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *ClaimClaimLinksResponse) SetClaimStatus(claimStatus ClaimClaimLinksResponseClaimStatus) {
+	c.ClaimStatus = claimStatus
+	c.require(claimClaimLinksResponseFieldClaimStatus)
 }
 
 // SetClaimURL sets the ClaimURL field and marks it as non-optional;
@@ -411,6 +428,32 @@ func (c *ClaimClaimLinksResponse) String() string {
 		return value
 	}
 	return fmt.Sprintf("%#v", c)
+}
+
+// Your claim of this link. `succeeded` means the money is in your balance. `pending` means an on-chain send is still finishing. `in_review` means Whop is checking the payment. After the check, the money reaches your balance, or the claim fails and the money goes back to the sender.
+type ClaimClaimLinksResponseClaimStatus string
+
+const (
+	ClaimClaimLinksResponseClaimStatusSucceeded ClaimClaimLinksResponseClaimStatus = "succeeded"
+	ClaimClaimLinksResponseClaimStatusPending   ClaimClaimLinksResponseClaimStatus = "pending"
+	ClaimClaimLinksResponseClaimStatusInReview  ClaimClaimLinksResponseClaimStatus = "in_review"
+)
+
+func NewClaimClaimLinksResponseClaimStatusFromString(s string) (ClaimClaimLinksResponseClaimStatus, error) {
+	switch s {
+	case "succeeded":
+		return ClaimClaimLinksResponseClaimStatusSucceeded, nil
+	case "pending":
+		return ClaimClaimLinksResponseClaimStatusPending, nil
+	case "in_review":
+		return ClaimClaimLinksResponseClaimStatusInReview, nil
+	}
+	var t ClaimClaimLinksResponseClaimStatus
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (c ClaimClaimLinksResponseClaimStatus) Ptr() *ClaimClaimLinksResponseClaimStatus {
+	return &c
 }
 
 type ClaimClaimLinksResponseObject string

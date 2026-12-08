@@ -5226,7 +5226,7 @@
       },
       "response": {
         "status": 200,
-        "body": "{\n  \"amount\": \"25.00\",\n  \"claim_url\": \"https://whop.com/claim\",\n  \"claimable\": false,\n  \"code\": \"demoClaim123\",\n  \"created_at\": \"2026-01-01T12:00:00Z\",\n  \"currency\": \"usd\",\n  \"expires_at\": \"2024-01-15T09:30:00Z\",\n  \"id\": \"airdrp_xxxxxxxxxxxxxx\",\n  \"object\": \"claim_link\",\n  \"redeemable_count\": 1,\n  \"redeemed_count\": 1,\n  \"remaining_claims\": 0,\n  \"sender\": {\n    \"id\": \"biz_xxxxxxxxxxxxxx\",\n    \"logo_url\": \"logo_url\",\n    \"route\": \"biz_xxxxxxxxxxxxxx\",\n    \"title\": \"Shine Time Auto Detailing\",\n    \"object\": \"account\"\n  },\n  \"source\": {\n    \"account_id\": \"biz_xxxxxxxxxxxxxx\"\n  },\n  \"status\": \"pending\"\n}",
+        "body": "{\n  \"amount\": \"25.00\",\n  \"claim_status\": \"succeeded\",\n  \"claim_url\": \"https://whop.com/claim\",\n  \"claimable\": false,\n  \"code\": \"demoClaim123\",\n  \"created_at\": \"2026-01-01T12:00:00Z\",\n  \"currency\": \"usd\",\n  \"expires_at\": \"2024-01-15T09:30:00Z\",\n  \"id\": \"airdrp_xxxxxxxxxxxxxx\",\n  \"object\": \"claim_link\",\n  \"redeemable_count\": 1,\n  \"redeemed_count\": 1,\n  \"remaining_claims\": 0,\n  \"sender\": {\n    \"id\": \"biz_xxxxxxxxxxxxxx\",\n    \"logo_url\": \"logo_url\",\n    \"route\": \"biz_xxxxxxxxxxxxxx\",\n    \"title\": \"Shine Time Auto Detailing\",\n    \"object\": \"account\"\n  },\n  \"source\": {\n    \"account_id\": \"biz_xxxxxxxxxxxxxx\"\n  },\n  \"status\": \"pending\"\n}",
         "headers": {
           "Content-Type": "application/json"
         }
