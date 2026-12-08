@@ -642,7 +642,7 @@ type Webhook struct {
 	CreatedAt string `json:"created_at" url:"created_at"`
 	// When Whop automatically disabled this webhook, as an ISO 8601 timestamp. `null` unless the webhook was disabled by Whop; a webhook you disabled yourself has `enabled: false` and a `null` `disabled_at`.
 	DisabledAt *string `json:"disabled_at,omitempty" url:"disabled_at,omitempty"`
-	// Why Whop disabled this webhook. `delivery_failures` means every delivery failed for 3 days straight. `null` when `disabled_at` is `null`.
+	// Why Whop disabled this webhook. `delivery_failures` means every delivery failed for 3 days straight. `blocked_destination` means the URL resolved to a private or internal network address, which Whop never delivers to. `null` when `disabled_at` is `null`.
 	DisabledReason *WebhookDisabledReason `json:"disabled_reason,omitempty" url:"disabled_reason,omitempty"`
 	// Whether this webhook endpoint is currently active and receiving events.
 	Enabled bool                `json:"enabled" url:"enabled"`
@@ -1293,17 +1293,20 @@ func (w WebhookDeliveryStatus) Ptr() *WebhookDeliveryStatus {
 	return &w
 }
 
-// Why Whop disabled this webhook. `delivery_failures` means every delivery failed for 3 days straight. `null` when `disabled_at` is `null`.
+// Why Whop disabled this webhook. `delivery_failures` means every delivery failed for 3 days straight. `blocked_destination` means the URL resolved to a private or internal network address, which Whop never delivers to. `null` when `disabled_at` is `null`.
 type WebhookDisabledReason string
 
 const (
-	WebhookDisabledReasonDeliveryFailures WebhookDisabledReason = "delivery_failures"
+	WebhookDisabledReasonDeliveryFailures   WebhookDisabledReason = "delivery_failures"
+	WebhookDisabledReasonBlockedDestination WebhookDisabledReason = "blocked_destination"
 )
 
 func NewWebhookDisabledReasonFromString(s string) (WebhookDisabledReason, error) {
 	switch s {
 	case "delivery_failures":
 		return WebhookDisabledReasonDeliveryFailures, nil
+	case "blocked_destination":
+		return WebhookDisabledReasonBlockedDestination, nil
 	}
 	var t WebhookDisabledReason
 	return "", fmt.Errorf("%s is not a valid %T", s, t)
@@ -1742,7 +1745,7 @@ type WebhookListItem struct {
 	CreatedAt string `json:"created_at" url:"created_at"`
 	// When Whop automatically disabled this webhook, as an ISO 8601 timestamp. `null` unless the webhook was disabled by Whop; a webhook you disabled yourself has `enabled: false` and a `null` `disabled_at`.
 	DisabledAt *string `json:"disabled_at,omitempty" url:"disabled_at,omitempty"`
-	// Why Whop disabled this webhook. `delivery_failures` means every delivery failed for 3 days straight. `null` when `disabled_at` is `null`.
+	// Why Whop disabled this webhook. `delivery_failures` means every delivery failed for 3 days straight. `blocked_destination` means the URL resolved to a private or internal network address, which Whop never delivers to. `null` when `disabled_at` is `null`.
 	DisabledReason *WebhookListItemDisabledReason `json:"disabled_reason,omitempty" url:"disabled_reason,omitempty"`
 	// Whether this webhook endpoint is currently active and receiving events.
 	Enabled bool                        `json:"enabled" url:"enabled"`
@@ -2084,17 +2087,20 @@ func (w WebhookListItemAPIVersion) Ptr() *WebhookListItemAPIVersion {
 	return &w
 }
 
-// Why Whop disabled this webhook. `delivery_failures` means every delivery failed for 3 days straight. `null` when `disabled_at` is `null`.
+// Why Whop disabled this webhook. `delivery_failures` means every delivery failed for 3 days straight. `blocked_destination` means the URL resolved to a private or internal network address, which Whop never delivers to. `null` when `disabled_at` is `null`.
 type WebhookListItemDisabledReason string
 
 const (
-	WebhookListItemDisabledReasonDeliveryFailures WebhookListItemDisabledReason = "delivery_failures"
+	WebhookListItemDisabledReasonDeliveryFailures   WebhookListItemDisabledReason = "delivery_failures"
+	WebhookListItemDisabledReasonBlockedDestination WebhookListItemDisabledReason = "blocked_destination"
 )
 
 func NewWebhookListItemDisabledReasonFromString(s string) (WebhookListItemDisabledReason, error) {
 	switch s {
 	case "delivery_failures":
 		return WebhookListItemDisabledReasonDeliveryFailures, nil
+	case "blocked_destination":
+		return WebhookListItemDisabledReasonBlockedDestination, nil
 	}
 	var t WebhookListItemDisabledReason
 	return "", fmt.Errorf("%s is not a valid %T", s, t)
