@@ -136983,6 +136983,30 @@ func TestSettersReceiptLineItem(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetRefundedQuantity", func(t *testing.T) {
+		obj := &ReceiptLineItem{}
+		var fernTestValueRefundedQuantity float64
+		obj.SetRefundedQuantity(fernTestValueRefundedQuantity)
+		assert.Equal(t, fernTestValueRefundedQuantity, obj.RefundedQuantity)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetShippableQuantity", func(t *testing.T) {
+		obj := &ReceiptLineItem{}
+		var fernTestValueShippableQuantity float64
+		obj.SetShippableQuantity(fernTestValueShippableQuantity)
+		assert.Equal(t, fernTestValueShippableQuantity, obj.ShippableQuantity)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetShippedQuantity", func(t *testing.T) {
+		obj := &ReceiptLineItem{}
+		var fernTestValueShippedQuantity float64
+		obj.SetShippedQuantity(fernTestValueShippedQuantity)
+		assert.Equal(t, fernTestValueShippedQuantity, obj.ShippedQuantity)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 	t.Run("SetSku", func(t *testing.T) {
 		obj := &ReceiptLineItem{}
 		var fernTestValueSku *string
@@ -137204,6 +137228,75 @@ func TestGettersReceiptLineItem(t *testing.T) {
 			}
 		}()
 		_ = obj.GetQuantity() // Should return zero value
+	})
+
+	t.Run("GetRefundedQuantity", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ReceiptLineItem{}
+		var expected float64
+		obj.RefundedQuantity = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetRefundedQuantity(), "getter should return the property value")
+	})
+
+	t.Run("GetRefundedQuantity_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *ReceiptLineItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetRefundedQuantity() // Should return zero value
+	})
+
+	t.Run("GetShippableQuantity", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ReceiptLineItem{}
+		var expected float64
+		obj.ShippableQuantity = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetShippableQuantity(), "getter should return the property value")
+	})
+
+	t.Run("GetShippableQuantity_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *ReceiptLineItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetShippableQuantity() // Should return zero value
+	})
+
+	t.Run("GetShippedQuantity", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ReceiptLineItem{}
+		var expected float64
+		obj.ShippedQuantity = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetShippedQuantity(), "getter should return the property value")
+	})
+
+	t.Run("GetShippedQuantity_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *ReceiptLineItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetShippedQuantity() // Should return zero value
 	})
 
 	t.Run("GetSku", func(t *testing.T) {
@@ -137504,6 +137597,99 @@ func TestSettersMarkExplicitReceiptLineItem(t *testing.T) {
 
 		// Act
 		obj.SetQuantity(fernTestValueQuantity)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetRefundedQuantity_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ReceiptLineItem{}
+		var fernTestValueRefundedQuantity float64
+
+		// Act
+		obj.SetRefundedQuantity(fernTestValueRefundedQuantity)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetShippableQuantity_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ReceiptLineItem{}
+		var fernTestValueShippableQuantity float64
+
+		// Act
+		obj.SetShippableQuantity(fernTestValueShippableQuantity)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetShippedQuantity_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ReceiptLineItem{}
+		var fernTestValueShippedQuantity float64
+
+		// Act
+		obj.SetShippedQuantity(fernTestValueShippedQuantity)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
