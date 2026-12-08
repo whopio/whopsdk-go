@@ -1894,6 +1894,14 @@ func TestSettersMembership(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetCancelsAt", func(t *testing.T) {
+		obj := &Membership{}
+		var fernTestValueCancelsAt *string
+		obj.SetCancelsAt(fernTestValueCancelsAt)
+		assert.Equal(t, fernTestValueCancelsAt, obj.CancelsAt)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 	t.Run("SetCollectionMethod", func(t *testing.T) {
 		obj := &Membership{}
 		var fernTestValueCollectionMethod *MembershipCollectionMethod
@@ -2332,6 +2340,39 @@ func TestGettersMembership(t *testing.T) {
 			}
 		}()
 		_ = obj.GetCancellationReason() // Should return zero value
+	})
+
+	t.Run("GetCancelsAt", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &Membership{}
+		var expected *string
+		obj.CancelsAt = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetCancelsAt(), "getter should return the property value")
+	})
+
+	t.Run("GetCancelsAt_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &Membership{}
+		obj.CancelsAt = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetCancelsAt(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetCancelsAt_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *Membership
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetCancelsAt() // Should return zero value
 	})
 
 	t.Run("GetCollectionMethod", func(t *testing.T) {
@@ -3362,6 +3403,37 @@ func TestSettersMarkExplicitMembership(t *testing.T) {
 
 		// Act
 		obj.SetCancellationReason(fernTestValueCancellationReason)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetCancelsAt_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &Membership{}
+		var fernTestValueCancelsAt *string
+
+		// Act
+		obj.SetCancelsAt(fernTestValueCancelsAt)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -7811,6 +7883,14 @@ func TestSettersUpdateMembershipsRequest(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetCancelsAt", func(t *testing.T) {
+		obj := &UpdateMembershipsRequest{}
+		var fernTestValueCancelsAt *time.Time
+		obj.SetCancelsAt(fernTestValueCancelsAt)
+		assert.Equal(t, fernTestValueCancelsAt, obj.CancelsAt)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 	t.Run("SetCurrentPeriodEnd", func(t *testing.T) {
 		obj := &UpdateMembershipsRequest{}
 		var fernTestValueCurrentPeriodEnd *time.Time
@@ -7916,6 +7996,37 @@ func TestSettersMarkExplicitUpdateMembershipsRequest(t *testing.T) {
 
 		// Act
 		obj.SetCancelAtPeriodEnd(fernTestValueCancelAtPeriodEnd)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetCancelsAt_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &UpdateMembershipsRequest{}
+		var fernTestValueCancelsAt *time.Time
+
+		// Act
+		obj.SetCancelsAt(fernTestValueCancelsAt)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -8546,6 +8657,7 @@ func TestRequiredNullableRoundTripMembership(t *testing.T) {
 		"cancel_option",
 		"canceled_at",
 		"cancellation_reason",
+		"cancels_at",
 		"collection_method",
 		"current_period_end",
 		"current_period_start",
@@ -8576,7 +8688,7 @@ func TestRequiredNullableRoundTripMembership(t *testing.T) {
 	t.Run("NullPreserved", func(t *testing.T) {
 		t.Parallel()
 		var obj Membership
-		require.NoError(t, json.Unmarshal([]byte(`{"affiliate":null,"billing_period_days":null,"cancel_option":null,"canceled_at":null,"cancellation_reason":null,"collection_method":null,"current_period_end":null,"current_period_start":null,"expires_at":null,"external_accounts":null,"feedback_option":null,"license_key":null,"manage_url":null,"member":null,"member_id":null,"most_recent_action":null,"most_recent_action_at":null,"phone_number":null,"promo_code_id":null,"renewal_price":null,"split_pay_current_payments":null,"split_pay_required_payments":null,"user_id":null}`), &obj))
+		require.NoError(t, json.Unmarshal([]byte(`{"affiliate":null,"billing_period_days":null,"cancel_option":null,"canceled_at":null,"cancellation_reason":null,"cancels_at":null,"collection_method":null,"current_period_end":null,"current_period_start":null,"expires_at":null,"external_accounts":null,"feedback_option":null,"license_key":null,"manage_url":null,"member":null,"member_id":null,"most_recent_action":null,"most_recent_action_at":null,"phone_number":null,"promo_code_id":null,"renewal_price":null,"split_pay_current_payments":null,"split_pay_required_payments":null,"user_id":null}`), &obj))
 		result := marshalToMap(t, &obj)
 		for _, key := range requiredNullableKeys {
 			value, ok := result[key]

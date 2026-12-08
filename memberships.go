@@ -831,33 +831,34 @@ var (
 	membershipFieldCancelOption             = big.NewInt(1 << 4)
 	membershipFieldCanceledAt               = big.NewInt(1 << 5)
 	membershipFieldCancellationReason       = big.NewInt(1 << 6)
-	membershipFieldCollectionMethod         = big.NewInt(1 << 7)
-	membershipFieldCreatedAt                = big.NewInt(1 << 8)
-	membershipFieldCurrentPeriodEnd         = big.NewInt(1 << 9)
-	membershipFieldCurrentPeriodStart       = big.NewInt(1 << 10)
-	membershipFieldExpiresAt                = big.NewInt(1 << 11)
-	membershipFieldExternalAccounts         = big.NewInt(1 << 12)
-	membershipFieldFeedbackOption           = big.NewInt(1 << 13)
-	membershipFieldID                       = big.NewInt(1 << 14)
-	membershipFieldInitialPrice             = big.NewInt(1 << 15)
-	membershipFieldLicenseKey               = big.NewInt(1 << 16)
-	membershipFieldManageURL                = big.NewInt(1 << 17)
-	membershipFieldMember                   = big.NewInt(1 << 18)
-	membershipFieldMemberID                 = big.NewInt(1 << 19)
-	membershipFieldMetadata                 = big.NewInt(1 << 20)
-	membershipFieldMostRecentAction         = big.NewInt(1 << 21)
-	membershipFieldMostRecentActionAt       = big.NewInt(1 << 22)
-	membershipFieldPhoneNumber              = big.NewInt(1 << 23)
-	membershipFieldProduct                  = big.NewInt(1 << 24)
-	membershipFieldProductID                = big.NewInt(1 << 25)
-	membershipFieldPromoCodeID              = big.NewInt(1 << 26)
-	membershipFieldRenewalPrice             = big.NewInt(1 << 27)
-	membershipFieldSplitPayCurrentPayments  = big.NewInt(1 << 28)
-	membershipFieldSplitPayRequiredPayments = big.NewInt(1 << 29)
-	membershipFieldStatus                   = big.NewInt(1 << 30)
-	membershipFieldUpdatedAt                = big.NewInt(1 << 31)
-	membershipFieldUserID                   = big.NewInt(1 << 32)
-	membershipFieldVariantID                = big.NewInt(1 << 33)
+	membershipFieldCancelsAt                = big.NewInt(1 << 7)
+	membershipFieldCollectionMethod         = big.NewInt(1 << 8)
+	membershipFieldCreatedAt                = big.NewInt(1 << 9)
+	membershipFieldCurrentPeriodEnd         = big.NewInt(1 << 10)
+	membershipFieldCurrentPeriodStart       = big.NewInt(1 << 11)
+	membershipFieldExpiresAt                = big.NewInt(1 << 12)
+	membershipFieldExternalAccounts         = big.NewInt(1 << 13)
+	membershipFieldFeedbackOption           = big.NewInt(1 << 14)
+	membershipFieldID                       = big.NewInt(1 << 15)
+	membershipFieldInitialPrice             = big.NewInt(1 << 16)
+	membershipFieldLicenseKey               = big.NewInt(1 << 17)
+	membershipFieldManageURL                = big.NewInt(1 << 18)
+	membershipFieldMember                   = big.NewInt(1 << 19)
+	membershipFieldMemberID                 = big.NewInt(1 << 20)
+	membershipFieldMetadata                 = big.NewInt(1 << 21)
+	membershipFieldMostRecentAction         = big.NewInt(1 << 22)
+	membershipFieldMostRecentActionAt       = big.NewInt(1 << 23)
+	membershipFieldPhoneNumber              = big.NewInt(1 << 24)
+	membershipFieldProduct                  = big.NewInt(1 << 25)
+	membershipFieldProductID                = big.NewInt(1 << 26)
+	membershipFieldPromoCodeID              = big.NewInt(1 << 27)
+	membershipFieldRenewalPrice             = big.NewInt(1 << 28)
+	membershipFieldSplitPayCurrentPayments  = big.NewInt(1 << 29)
+	membershipFieldSplitPayRequiredPayments = big.NewInt(1 << 30)
+	membershipFieldStatus                   = big.NewInt(1 << 31)
+	membershipFieldUpdatedAt                = big.NewInt(1 << 32)
+	membershipFieldUserID                   = big.NewInt(1 << 33)
+	membershipFieldVariantID                = big.NewInt(1 << 34)
 )
 
 // membershipNullableFields maps the wire names of Membership's nullable fields (required or optional) to their field bits.
@@ -867,6 +868,7 @@ var membershipNullableFields = map[string]*big.Int{
 	"cancel_option":               membershipFieldCancelOption,
 	"canceled_at":                 membershipFieldCanceledAt,
 	"cancellation_reason":         membershipFieldCancellationReason,
+	"cancels_at":                  membershipFieldCancelsAt,
 	"collection_method":           membershipFieldCollectionMethod,
 	"current_period_end":          membershipFieldCurrentPeriodEnd,
 	"current_period_start":        membershipFieldCurrentPeriodStart,
@@ -902,6 +904,8 @@ type Membership struct {
 	CanceledAt *string `json:"canceled_at,omitempty" url:"canceled_at,omitempty"`
 	// Free-text explanation provided when canceling. `null` when no reason was provided.
 	CancellationReason *string `json:"cancellation_reason,omitempty" url:"cancellation_reason,omitempty"`
+	// The date after which the membership stops renewing, as an ISO 8601 timestamp. Renewals due before it still charge, and the membership cancels at the first renewal on or after it. A membership that also has `cancel_at_period_end` set ends at the end of the current period instead, and the date applies again if that cancellation is reversed. `null` when no date is set.
+	CancelsAt *string `json:"cancels_at,omitempty" url:"cancels_at,omitempty"`
 	// How renewals are collected. `charge_automatically` charges the saved payment method each period; `send_invoice` emails the buyer an invoice each period. `null` when not set.
 	CollectionMethod *MembershipCollectionMethod `json:"collection_method,omitempty" url:"collection_method,omitempty"`
 	// When the membership was created, as an ISO 8601 timestamp.
@@ -1010,6 +1014,13 @@ func (m *Membership) GetCancellationReason() *string {
 		return nil
 	}
 	return m.CancellationReason
+}
+
+func (m *Membership) GetCancelsAt() *string {
+	if m == nil {
+		return nil
+	}
+	return m.CancelsAt
 }
 
 func (m *Membership) GetCollectionMethod() *MembershipCollectionMethod {
@@ -1264,6 +1275,13 @@ func (m *Membership) SetCanceledAt(canceledAt *string) {
 func (m *Membership) SetCancellationReason(cancellationReason *string) {
 	m.CancellationReason = cancellationReason
 	m.require(membershipFieldCancellationReason)
+}
+
+// SetCancelsAt sets the CancelsAt field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (m *Membership) SetCancelsAt(cancelsAt *string) {
+	m.CancelsAt = cancelsAt
+	m.require(membershipFieldCancelsAt)
 }
 
 // SetCollectionMethod sets the CollectionMethod field and marks it as non-optional;
@@ -3928,10 +3946,11 @@ var (
 	updateMembershipsRequestFieldID                = big.NewInt(1 << 0)
 	updateMembershipsRequestFieldBillingPeriodDays = big.NewInt(1 << 1)
 	updateMembershipsRequestFieldCancelAtPeriodEnd = big.NewInt(1 << 2)
-	updateMembershipsRequestFieldCurrentPeriodEnd  = big.NewInt(1 << 3)
-	updateMembershipsRequestFieldMetadata          = big.NewInt(1 << 4)
-	updateMembershipsRequestFieldPaymentMethodID   = big.NewInt(1 << 5)
-	updateMembershipsRequestFieldRenewalPrice      = big.NewInt(1 << 6)
+	updateMembershipsRequestFieldCancelsAt         = big.NewInt(1 << 3)
+	updateMembershipsRequestFieldCurrentPeriodEnd  = big.NewInt(1 << 4)
+	updateMembershipsRequestFieldMetadata          = big.NewInt(1 << 5)
+	updateMembershipsRequestFieldPaymentMethodID   = big.NewInt(1 << 6)
+	updateMembershipsRequestFieldRenewalPrice      = big.NewInt(1 << 7)
 )
 
 type UpdateMembershipsRequest struct {
@@ -3941,6 +3960,8 @@ type UpdateMembershipsRequest struct {
 	BillingPeriodDays *int `json:"billing_period_days,omitempty" url:"-"`
 	// `true` cancels at the end of the current billing period (the customer keeps access until then); `false` reverses a pending cancellation.
 	CancelAtPeriodEnd *bool `json:"cancel_at_period_end,omitempty" url:"-"`
+	// The date after which the membership stops renewing, as an ISO 8601 timestamp. Renewals due before it still charge, and the membership cancels at the first renewal on or after it. It must be in the future. Pass `null` to remove the date. Only for active, trialing, or past-due renewing memberships billed by Whop that are not already canceling at period end. Canceling at period end later ends the membership sooner and keeps the date, which applies again if that cancellation is reversed. Requires the `member:manage` permission. Cannot be combined with `cancel_at_period_end`.
+	CancelsAt *time.Time `json:"cancels_at,omitempty" url:"-"`
 	// When the next renewal charges, as an ISO 8601 timestamp. A date without a time means midnight UTC. It must fall after today in UTC. Later renewals follow on from this date. Automatic renewals on a variant billed every 30, 60, 90 … 360 or 365 days stay on this day of the month, in UTC. When a month is shorter, they fall on its last day. Only for active or trialing renewing memberships billed by Whop whose payments are not paused. Can be combined only with `renewal_price`.
 	CurrentPeriodEnd *time.Time `json:"current_period_end,omitempty" url:"-"`
 	// Key-value pairs to merge into the membership's metadata. Pass an empty object to clear it.
@@ -3984,6 +4005,13 @@ func (u *UpdateMembershipsRequest) SetCancelAtPeriodEnd(cancelAtPeriodEnd *bool)
 	u.require(updateMembershipsRequestFieldCancelAtPeriodEnd)
 }
 
+// SetCancelsAt sets the CancelsAt field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateMembershipsRequest) SetCancelsAt(cancelsAt *time.Time) {
+	u.CancelsAt = cancelsAt
+	u.require(updateMembershipsRequestFieldCancelsAt)
+}
+
 // SetCurrentPeriodEnd sets the CurrentPeriodEnd field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
 func (u *UpdateMembershipsRequest) SetCurrentPeriodEnd(currentPeriodEnd *time.Time) {
@@ -4016,6 +4044,7 @@ func (u *UpdateMembershipsRequest) UnmarshalJSON(data []byte) error {
 	type embed UpdateMembershipsRequest
 	var body = struct {
 		embed
+		CancelsAt        *internal.DateTime `json:"cancels_at,omitempty"`
 		CurrentPeriodEnd *internal.DateTime `json:"current_period_end,omitempty"`
 	}{
 		embed: embed(*u),
@@ -4024,6 +4053,7 @@ func (u *UpdateMembershipsRequest) UnmarshalJSON(data []byte) error {
 		return err
 	}
 	*u = UpdateMembershipsRequest(body.embed)
+	u.CancelsAt = body.CancelsAt.TimePtr()
 	u.CurrentPeriodEnd = body.CurrentPeriodEnd.TimePtr()
 	return nil
 }
@@ -4032,9 +4062,11 @@ func (u *UpdateMembershipsRequest) MarshalJSON() ([]byte, error) {
 	type embed UpdateMembershipsRequest
 	var marshaler = struct {
 		embed
+		CancelsAt        *internal.DateTime `json:"cancels_at,omitempty"`
 		CurrentPeriodEnd *internal.DateTime `json:"current_period_end,omitempty"`
 	}{
 		embed:            embed(*u),
+		CancelsAt:        internal.NewOptionalDateTime(u.CancelsAt),
 		CurrentPeriodEnd: internal.NewOptionalDateTime(u.CurrentPeriodEnd),
 	}
 	explicitMarshaler := internal.HandleExplicitFields(marshaler, u.explicitFields)
