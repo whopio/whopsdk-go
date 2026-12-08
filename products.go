@@ -30,9 +30,10 @@ var (
 	createProductsRequestFieldRedirectPurchaseURL       = big.NewInt(1 << 16)
 	createProductsRequestFieldRoute                     = big.NewInt(1 << 17)
 	createProductsRequestFieldSendWelcomeMessage        = big.NewInt(1 << 18)
-	createProductsRequestFieldTitle                     = big.NewInt(1 << 19)
-	createProductsRequestFieldVisibility                = big.NewInt(1 << 20)
-	createProductsRequestFieldWeight                    = big.NewInt(1 << 21)
+	createProductsRequestFieldTaxCategory               = big.NewInt(1 << 19)
+	createProductsRequestFieldTitle                     = big.NewInt(1 << 20)
+	createProductsRequestFieldVisibility                = big.NewInt(1 << 21)
+	createProductsRequestFieldWeight                    = big.NewInt(1 << 22)
 )
 
 type CreateProductsRequest struct {
@@ -66,7 +67,7 @@ type CreateProductsRequest struct {
 	MemberAffiliateStatus *CreateProductsRequestMemberAffiliateStatus `json:"member_affiliate_status,omitempty" url:"-"`
 	// Custom key-value pairs to store on the product.
 	Metadata map[string]any `json:"metadata,omitempty" url:"-"`
-	// The unique identifier of the tax classification code. See the available [product categories](https://docs.numeral.com/essentials/product-categories).
+	// The tax code ID (`ptc_`), or the tax code itself, such as `SOFTWARE_B2B`. Whop uses it only on direct sales when the account's `tax_remitted_by` is `self`.
 	ProductTaxCodeID *string `json:"product_tax_code_id,omitempty" url:"-"`
 	// A URL to redirect the customer to after purchase.
 	RedirectPurchaseURL *string `json:"redirect_purchase_url,omitempty" url:"-"`
@@ -74,6 +75,8 @@ type CreateProductsRequest struct {
 	Route *string `json:"route,omitempty" url:"-"`
 	// Deprecated: use `/api/v1/automations` to welcome new members. Whether to send an automated welcome message in a support chat when a user joins this product.
 	SendWelcomeMessage *bool `json:"send_welcome_message,omitempty" url:"-"`
+	// What the product sells, which Whop uses to choose its tax code. See [Tax Categories](/api-reference/products/tax-categories) for what each value means. Omit to leave it unset. `null` returns a `400`.
+	TaxCategory *CreateProductsRequestTaxCategory `json:"tax_category,omitempty" url:"-"`
 	// The display name of the product. Maximum 80 characters.
 	Title string `json:"title" url:"-"`
 	// Whether the product is visible to customers.
@@ -225,6 +228,13 @@ func (c *CreateProductsRequest) SetRoute(route *string) {
 func (c *CreateProductsRequest) SetSendWelcomeMessage(sendWelcomeMessage *bool) {
 	c.SendWelcomeMessage = sendWelcomeMessage
 	c.require(createProductsRequestFieldSendWelcomeMessage)
+}
+
+// SetTaxCategory sets the TaxCategory field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateProductsRequest) SetTaxCategory(taxCategory *CreateProductsRequestTaxCategory) {
+	c.TaxCategory = taxCategory
+	c.require(createProductsRequestFieldTaxCategory)
 }
 
 // SetTitle sets the Title field and marks it as non-optional;
@@ -580,13 +590,15 @@ var (
 	productFieldProductTaxCode            = big.NewInt(1 << 25)
 	productFieldPublishedReviewsCount     = big.NewInt(1 << 26)
 	productFieldRoute                     = big.NewInt(1 << 27)
-	productFieldTitle                     = big.NewInt(1 << 28)
-	productFieldUpdatedAt                 = big.NewInt(1 << 29)
-	productFieldVariantAttributes         = big.NewInt(1 << 30)
-	productFieldVariants                  = big.NewInt(1 << 31)
-	productFieldVerified                  = big.NewInt(1 << 32)
-	productFieldVisibility                = big.NewInt(1 << 33)
-	productFieldWeight                    = big.NewInt(1 << 34)
+	productFieldTaxCategory               = big.NewInt(1 << 28)
+	productFieldTaxCategorySetBy          = big.NewInt(1 << 29)
+	productFieldTitle                     = big.NewInt(1 << 30)
+	productFieldUpdatedAt                 = big.NewInt(1 << 31)
+	productFieldVariantAttributes         = big.NewInt(1 << 32)
+	productFieldVariants                  = big.NewInt(1 << 33)
+	productFieldVerified                  = big.NewInt(1 << 34)
+	productFieldVisibility                = big.NewInt(1 << 35)
+	productFieldWeight                    = big.NewInt(1 << 36)
 )
 
 // productNullableFields maps the wire names of Product's nullable fields (required or optional) to their field bits.
@@ -608,6 +620,8 @@ var productNullableFields = map[string]*big.Int{
 	"metadata":                    productFieldMetadata,
 	"owner_user":                  productFieldOwnerUser,
 	"product_tax_code":            productFieldProductTaxCode,
+	"tax_category":                productFieldTaxCategory,
+	"tax_category_set_by":         productFieldTaxCategorySetBy,
 	"variant_attributes":          productFieldVariantAttributes,
 	"variants":                    productFieldVariants,
 	"visibility":                  productFieldVisibility,
@@ -662,12 +676,16 @@ type Product struct {
 	Metadata map[string]any `json:"metadata,omitempty" url:"metadata,omitempty"`
 	// User who owns the account selling this product.
 	OwnerUser map[string]any `json:"owner_user,omitempty" url:"owner_user,omitempty"`
-	// Tax classification code for this product, or `null` if no tax code is set.
+	// Tax classification code for this product, or `null` if no tax code is set. Whop uses it only on direct sales when the account's `tax_remitted_by` is `self`. See [Tax Categories](/api-reference/products/tax-categories).
 	ProductTaxCode map[string]any `json:"product_tax_code,omitempty" url:"product_tax_code,omitempty"`
 	// Published customer reviews for this product.
 	PublishedReviewsCount float64 `json:"published_reviews_count" url:"published_reviews_count"`
 	// URL slug for the product's public link.
 	Route string `json:"route" url:"route"`
+	// What the product sells, which Whop uses to choose its tax code. See [Tax Categories](/api-reference/products/tax-categories) for what each value means. `null` until a category is set.
+	TaxCategory *ProductTaxCategory `json:"tax_category,omitempty" url:"tax_category,omitempty"`
+	// Who set `tax_category`. `self` means the account set it and can change it. `whop` means Whop set it, and an update that sends a different category returns a `409`. `null` when `tax_category` is `null`.
+	TaxCategorySetBy *ProductTaxCategorySetBy `json:"tax_category_set_by,omitempty" url:"tax_category_set_by,omitempty"`
 	// Product display name shown to customers.
 	Title string `json:"title" url:"title"`
 	// When the product was last updated, as an ISO 8601 timestamp.
@@ -883,6 +901,20 @@ func (p *Product) GetRoute() string {
 		return ""
 	}
 	return p.Route
+}
+
+func (p *Product) GetTaxCategory() *ProductTaxCategory {
+	if p == nil {
+		return nil
+	}
+	return p.TaxCategory
+}
+
+func (p *Product) GetTaxCategorySetBy() *ProductTaxCategorySetBy {
+	if p == nil {
+		return nil
+	}
+	return p.TaxCategorySetBy
 }
 
 func (p *Product) GetTitle() string {
@@ -1144,6 +1176,20 @@ func (p *Product) SetPublishedReviewsCount(publishedReviewsCount float64) {
 func (p *Product) SetRoute(route string) {
 	p.Route = route
 	p.require(productFieldRoute)
+}
+
+// SetTaxCategory sets the TaxCategory field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *Product) SetTaxCategory(taxCategory *ProductTaxCategory) {
+	p.TaxCategory = taxCategory
+	p.require(productFieldTaxCategory)
+}
+
+// SetTaxCategorySetBy sets the TaxCategorySetBy field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *Product) SetTaxCategorySetBy(taxCategorySetBy *ProductTaxCategorySetBy) {
+	p.TaxCategorySetBy = taxCategorySetBy
+	p.require(productFieldTaxCategorySetBy)
 }
 
 // SetTitle sets the Title field and marks it as non-optional;
@@ -2751,6 +2797,100 @@ func (p ProductPublicVariantVisibility) Ptr() *ProductPublicVariantVisibility {
 	return &p
 }
 
+// What the product sells, which Whop uses to choose its tax code. See [Tax Categories](/api-reference/products/tax-categories) for what each value means. `null` until a category is set.
+type ProductTaxCategory string
+
+const (
+	ProductTaxCategoryCommunity                     ProductTaxCategory = "community"
+	ProductTaxCategoryPrerecorded                   ProductTaxCategory = "prerecorded"
+	ProductTaxCategoryDownloads                     ProductTaxCategory = "downloads"
+	ProductTaxCategoryNewsletter                    ProductTaxCategory = "newsletter"
+	ProductTaxCategoryBundle                        ProductTaxCategory = "bundle"
+	ProductTaxCategoryLivestreamBusiness            ProductTaxCategory = "livestream_business"
+	ProductTaxCategoryLivestreamPersonal            ProductTaxCategory = "livestream_personal"
+	ProductTaxCategoryLearningMembershipWithLibrary ProductTaxCategory = "learning_membership_with_library"
+	ProductTaxCategoryLearningMembershipLiveOnly    ProductTaxCategory = "learning_membership_live_only"
+	ProductTaxCategoryCoachingBusiness              ProductTaxCategory = "coaching_business"
+	ProductTaxCategoryCoachingPersonal              ProductTaxCategory = "coaching_personal"
+	ProductTaxCategorySoftwareBusiness              ProductTaxCategory = "software_business"
+	ProductTaxCategorySoftwarePersonal              ProductTaxCategory = "software_personal"
+	ProductTaxCategoryDoneForYou                    ProductTaxCategory = "done_for_you"
+	ProductTaxCategoryInPersonBusiness              ProductTaxCategory = "in_person_business"
+	ProductTaxCategoryInPersonSocial                ProductTaxCategory = "in_person_social"
+	ProductTaxCategoryPhysical                      ProductTaxCategory = "physical"
+	ProductTaxCategoryPhysicalBundle                ProductTaxCategory = "physical_bundle"
+)
+
+func NewProductTaxCategoryFromString(s string) (ProductTaxCategory, error) {
+	switch s {
+	case "community":
+		return ProductTaxCategoryCommunity, nil
+	case "prerecorded":
+		return ProductTaxCategoryPrerecorded, nil
+	case "downloads":
+		return ProductTaxCategoryDownloads, nil
+	case "newsletter":
+		return ProductTaxCategoryNewsletter, nil
+	case "bundle":
+		return ProductTaxCategoryBundle, nil
+	case "livestream_business":
+		return ProductTaxCategoryLivestreamBusiness, nil
+	case "livestream_personal":
+		return ProductTaxCategoryLivestreamPersonal, nil
+	case "learning_membership_with_library":
+		return ProductTaxCategoryLearningMembershipWithLibrary, nil
+	case "learning_membership_live_only":
+		return ProductTaxCategoryLearningMembershipLiveOnly, nil
+	case "coaching_business":
+		return ProductTaxCategoryCoachingBusiness, nil
+	case "coaching_personal":
+		return ProductTaxCategoryCoachingPersonal, nil
+	case "software_business":
+		return ProductTaxCategorySoftwareBusiness, nil
+	case "software_personal":
+		return ProductTaxCategorySoftwarePersonal, nil
+	case "done_for_you":
+		return ProductTaxCategoryDoneForYou, nil
+	case "in_person_business":
+		return ProductTaxCategoryInPersonBusiness, nil
+	case "in_person_social":
+		return ProductTaxCategoryInPersonSocial, nil
+	case "physical":
+		return ProductTaxCategoryPhysical, nil
+	case "physical_bundle":
+		return ProductTaxCategoryPhysicalBundle, nil
+	}
+	var t ProductTaxCategory
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (p ProductTaxCategory) Ptr() *ProductTaxCategory {
+	return &p
+}
+
+// Who set `tax_category`. `self` means the account set it and can change it. `whop` means Whop set it, and an update that sends a different category returns a `409`. `null` when `tax_category` is `null`.
+type ProductTaxCategorySetBy string
+
+const (
+	ProductTaxCategorySetBySelf ProductTaxCategorySetBy = "self"
+	ProductTaxCategorySetByWhop ProductTaxCategorySetBy = "whop"
+)
+
+func NewProductTaxCategorySetByFromString(s string) (ProductTaxCategorySetBy, error) {
+	switch s {
+	case "self":
+		return ProductTaxCategorySetBySelf, nil
+	case "whop":
+		return ProductTaxCategorySetByWhop, nil
+	}
+	var t ProductTaxCategorySetBy
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (p ProductTaxCategorySetBy) Ptr() *ProductTaxCategorySetBy {
+	return &p
+}
+
 var (
 	productWeightFieldUnit  = big.NewInt(1 << 0)
 	productWeightFieldValue = big.NewInt(1 << 1)
@@ -3258,6 +3398,77 @@ func NewCreateProductsRequestMemberAffiliateStatusFromString(s string) (CreatePr
 }
 
 func (c CreateProductsRequestMemberAffiliateStatus) Ptr() *CreateProductsRequestMemberAffiliateStatus {
+	return &c
+}
+
+// What the product sells, which Whop uses to choose its tax code. See [Tax Categories](/api-reference/products/tax-categories) for what each value means. Omit to leave it unset. `null` returns a `400`.
+type CreateProductsRequestTaxCategory string
+
+const (
+	CreateProductsRequestTaxCategoryCommunity                     CreateProductsRequestTaxCategory = "community"
+	CreateProductsRequestTaxCategoryPrerecorded                   CreateProductsRequestTaxCategory = "prerecorded"
+	CreateProductsRequestTaxCategoryDownloads                     CreateProductsRequestTaxCategory = "downloads"
+	CreateProductsRequestTaxCategoryNewsletter                    CreateProductsRequestTaxCategory = "newsletter"
+	CreateProductsRequestTaxCategoryBundle                        CreateProductsRequestTaxCategory = "bundle"
+	CreateProductsRequestTaxCategoryLivestreamBusiness            CreateProductsRequestTaxCategory = "livestream_business"
+	CreateProductsRequestTaxCategoryLivestreamPersonal            CreateProductsRequestTaxCategory = "livestream_personal"
+	CreateProductsRequestTaxCategoryLearningMembershipWithLibrary CreateProductsRequestTaxCategory = "learning_membership_with_library"
+	CreateProductsRequestTaxCategoryLearningMembershipLiveOnly    CreateProductsRequestTaxCategory = "learning_membership_live_only"
+	CreateProductsRequestTaxCategoryCoachingBusiness              CreateProductsRequestTaxCategory = "coaching_business"
+	CreateProductsRequestTaxCategoryCoachingPersonal              CreateProductsRequestTaxCategory = "coaching_personal"
+	CreateProductsRequestTaxCategorySoftwareBusiness              CreateProductsRequestTaxCategory = "software_business"
+	CreateProductsRequestTaxCategorySoftwarePersonal              CreateProductsRequestTaxCategory = "software_personal"
+	CreateProductsRequestTaxCategoryDoneForYou                    CreateProductsRequestTaxCategory = "done_for_you"
+	CreateProductsRequestTaxCategoryInPersonBusiness              CreateProductsRequestTaxCategory = "in_person_business"
+	CreateProductsRequestTaxCategoryInPersonSocial                CreateProductsRequestTaxCategory = "in_person_social"
+	CreateProductsRequestTaxCategoryPhysical                      CreateProductsRequestTaxCategory = "physical"
+	CreateProductsRequestTaxCategoryPhysicalBundle                CreateProductsRequestTaxCategory = "physical_bundle"
+)
+
+func NewCreateProductsRequestTaxCategoryFromString(s string) (CreateProductsRequestTaxCategory, error) {
+	switch s {
+	case "community":
+		return CreateProductsRequestTaxCategoryCommunity, nil
+	case "prerecorded":
+		return CreateProductsRequestTaxCategoryPrerecorded, nil
+	case "downloads":
+		return CreateProductsRequestTaxCategoryDownloads, nil
+	case "newsletter":
+		return CreateProductsRequestTaxCategoryNewsletter, nil
+	case "bundle":
+		return CreateProductsRequestTaxCategoryBundle, nil
+	case "livestream_business":
+		return CreateProductsRequestTaxCategoryLivestreamBusiness, nil
+	case "livestream_personal":
+		return CreateProductsRequestTaxCategoryLivestreamPersonal, nil
+	case "learning_membership_with_library":
+		return CreateProductsRequestTaxCategoryLearningMembershipWithLibrary, nil
+	case "learning_membership_live_only":
+		return CreateProductsRequestTaxCategoryLearningMembershipLiveOnly, nil
+	case "coaching_business":
+		return CreateProductsRequestTaxCategoryCoachingBusiness, nil
+	case "coaching_personal":
+		return CreateProductsRequestTaxCategoryCoachingPersonal, nil
+	case "software_business":
+		return CreateProductsRequestTaxCategorySoftwareBusiness, nil
+	case "software_personal":
+		return CreateProductsRequestTaxCategorySoftwarePersonal, nil
+	case "done_for_you":
+		return CreateProductsRequestTaxCategoryDoneForYou, nil
+	case "in_person_business":
+		return CreateProductsRequestTaxCategoryInPersonBusiness, nil
+	case "in_person_social":
+		return CreateProductsRequestTaxCategoryInPersonSocial, nil
+	case "physical":
+		return CreateProductsRequestTaxCategoryPhysical, nil
+	case "physical_bundle":
+		return CreateProductsRequestTaxCategoryPhysicalBundle, nil
+	}
+	var t CreateProductsRequestTaxCategory
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (c CreateProductsRequestTaxCategory) Ptr() *CreateProductsRequestTaxCategory {
 	return &c
 }
 
@@ -5571,6 +5782,77 @@ func (u *UpdateProductsRequestGalleryImagesItem) String() string {
 	return fmt.Sprintf("%#v", u)
 }
 
+// What the product sells, which Whop uses to choose its tax code. See [Tax Categories](/api-reference/products/tax-categories) for what each value means. Omit to keep the current category. Once set, a category can't be cleared, so `null` returns a `400`. Returns a `409` (`tax_category_set_by_whop`) when Whop set a different category.
+type UpdateProductsRequestTaxCategory string
+
+const (
+	UpdateProductsRequestTaxCategoryCommunity                     UpdateProductsRequestTaxCategory = "community"
+	UpdateProductsRequestTaxCategoryPrerecorded                   UpdateProductsRequestTaxCategory = "prerecorded"
+	UpdateProductsRequestTaxCategoryDownloads                     UpdateProductsRequestTaxCategory = "downloads"
+	UpdateProductsRequestTaxCategoryNewsletter                    UpdateProductsRequestTaxCategory = "newsletter"
+	UpdateProductsRequestTaxCategoryBundle                        UpdateProductsRequestTaxCategory = "bundle"
+	UpdateProductsRequestTaxCategoryLivestreamBusiness            UpdateProductsRequestTaxCategory = "livestream_business"
+	UpdateProductsRequestTaxCategoryLivestreamPersonal            UpdateProductsRequestTaxCategory = "livestream_personal"
+	UpdateProductsRequestTaxCategoryLearningMembershipWithLibrary UpdateProductsRequestTaxCategory = "learning_membership_with_library"
+	UpdateProductsRequestTaxCategoryLearningMembershipLiveOnly    UpdateProductsRequestTaxCategory = "learning_membership_live_only"
+	UpdateProductsRequestTaxCategoryCoachingBusiness              UpdateProductsRequestTaxCategory = "coaching_business"
+	UpdateProductsRequestTaxCategoryCoachingPersonal              UpdateProductsRequestTaxCategory = "coaching_personal"
+	UpdateProductsRequestTaxCategorySoftwareBusiness              UpdateProductsRequestTaxCategory = "software_business"
+	UpdateProductsRequestTaxCategorySoftwarePersonal              UpdateProductsRequestTaxCategory = "software_personal"
+	UpdateProductsRequestTaxCategoryDoneForYou                    UpdateProductsRequestTaxCategory = "done_for_you"
+	UpdateProductsRequestTaxCategoryInPersonBusiness              UpdateProductsRequestTaxCategory = "in_person_business"
+	UpdateProductsRequestTaxCategoryInPersonSocial                UpdateProductsRequestTaxCategory = "in_person_social"
+	UpdateProductsRequestTaxCategoryPhysical                      UpdateProductsRequestTaxCategory = "physical"
+	UpdateProductsRequestTaxCategoryPhysicalBundle                UpdateProductsRequestTaxCategory = "physical_bundle"
+)
+
+func NewUpdateProductsRequestTaxCategoryFromString(s string) (UpdateProductsRequestTaxCategory, error) {
+	switch s {
+	case "community":
+		return UpdateProductsRequestTaxCategoryCommunity, nil
+	case "prerecorded":
+		return UpdateProductsRequestTaxCategoryPrerecorded, nil
+	case "downloads":
+		return UpdateProductsRequestTaxCategoryDownloads, nil
+	case "newsletter":
+		return UpdateProductsRequestTaxCategoryNewsletter, nil
+	case "bundle":
+		return UpdateProductsRequestTaxCategoryBundle, nil
+	case "livestream_business":
+		return UpdateProductsRequestTaxCategoryLivestreamBusiness, nil
+	case "livestream_personal":
+		return UpdateProductsRequestTaxCategoryLivestreamPersonal, nil
+	case "learning_membership_with_library":
+		return UpdateProductsRequestTaxCategoryLearningMembershipWithLibrary, nil
+	case "learning_membership_live_only":
+		return UpdateProductsRequestTaxCategoryLearningMembershipLiveOnly, nil
+	case "coaching_business":
+		return UpdateProductsRequestTaxCategoryCoachingBusiness, nil
+	case "coaching_personal":
+		return UpdateProductsRequestTaxCategoryCoachingPersonal, nil
+	case "software_business":
+		return UpdateProductsRequestTaxCategorySoftwareBusiness, nil
+	case "software_personal":
+		return UpdateProductsRequestTaxCategorySoftwarePersonal, nil
+	case "done_for_you":
+		return UpdateProductsRequestTaxCategoryDoneForYou, nil
+	case "in_person_business":
+		return UpdateProductsRequestTaxCategoryInPersonBusiness, nil
+	case "in_person_social":
+		return UpdateProductsRequestTaxCategoryInPersonSocial, nil
+	case "physical":
+		return UpdateProductsRequestTaxCategoryPhysical, nil
+	case "physical_bundle":
+		return UpdateProductsRequestTaxCategoryPhysicalBundle, nil
+	}
+	var t UpdateProductsRequestTaxCategory
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (u UpdateProductsRequestTaxCategory) Ptr() *UpdateProductsRequestTaxCategory {
+	return &u
+}
+
 var (
 	updateProductsRequestWeightFieldUnit  = big.NewInt(1 << 0)
 	updateProductsRequestWeightFieldValue = big.NewInt(1 << 1)
@@ -5744,9 +6026,10 @@ var (
 	updateProductsRequestFieldMetadata           = big.NewInt(1 << 7)
 	updateProductsRequestFieldProductTaxCodeID   = big.NewInt(1 << 8)
 	updateProductsRequestFieldSendWelcomeMessage = big.NewInt(1 << 9)
-	updateProductsRequestFieldTitle              = big.NewInt(1 << 10)
-	updateProductsRequestFieldVisibility         = big.NewInt(1 << 11)
-	updateProductsRequestFieldWeight             = big.NewInt(1 << 12)
+	updateProductsRequestFieldTaxCategory        = big.NewInt(1 << 10)
+	updateProductsRequestFieldTitle              = big.NewInt(1 << 11)
+	updateProductsRequestFieldVisibility         = big.NewInt(1 << 12)
+	updateProductsRequestFieldWeight             = big.NewInt(1 << 13)
 )
 
 type UpdateProductsRequest struct {
@@ -5766,10 +6049,12 @@ type UpdateProductsRequest struct {
 	Labels []string `json:"labels,omitempty" url:"-"`
 	// Custom key-value pairs to store on the product.
 	Metadata map[string]any `json:"metadata,omitempty" url:"-"`
-	// The unique identifier of the tax classification code. See the available [product categories](https://docs.numeral.com/essentials/product-categories).
+	// The tax code ID (`ptc_`), or the tax code itself, such as `SOFTWARE_B2B`. Whop uses it only on direct sales when the account's `tax_remitted_by` is `self`.
 	ProductTaxCodeID *string `json:"product_tax_code_id,omitempty" url:"-"`
 	// Deprecated: use `/api/v1/automations` to welcome new members. Whether to send an automated welcome message in a support chat when a user joins this product.
 	SendWelcomeMessage *bool `json:"send_welcome_message,omitempty" url:"-"`
+	// What the product sells, which Whop uses to choose its tax code. See [Tax Categories](/api-reference/products/tax-categories) for what each value means. Omit to keep the current category. Once set, a category can't be cleared, so `null` returns a `400`. Returns a `409` (`tax_category_set_by_whop`) when Whop set a different category.
+	TaxCategory *UpdateProductsRequestTaxCategory `json:"tax_category,omitempty" url:"-"`
 	// The display name of the product. Maximum 80 characters.
 	Title *string `json:"title,omitempty" url:"-"`
 	// Whether the product is visible to customers.
@@ -5858,6 +6143,13 @@ func (u *UpdateProductsRequest) SetProductTaxCodeID(productTaxCodeID *string) {
 func (u *UpdateProductsRequest) SetSendWelcomeMessage(sendWelcomeMessage *bool) {
 	u.SendWelcomeMessage = sendWelcomeMessage
 	u.require(updateProductsRequestFieldSendWelcomeMessage)
+}
+
+// SetTaxCategory sets the TaxCategory field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateProductsRequest) SetTaxCategory(taxCategory *UpdateProductsRequestTaxCategory) {
+	u.TaxCategory = taxCategory
+	u.require(updateProductsRequestFieldTaxCategory)
 }
 
 // SetTitle sets the Title field and marks it as non-optional;

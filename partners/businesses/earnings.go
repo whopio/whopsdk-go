@@ -427,7 +427,7 @@ type ListEarningsResponseDataItem struct {
 	Product          *ListEarningsResponseDataItemProduct `json:"product,omitempty" url:"product,omitempty"`
 	// Estimated commission while awaiting settlement. Zero when a funded commission advance covers the earning. Null when no estimate is available or the earning has settled.
 	ProjectedCommissionAmountUsd *v2.Money `json:"projected_commission_amount_usd,omitempty" url:"projected_commission_amount_usd,omitempty"`
-	// The resource that generated the earning. For sales and ad spend earnings, it is the customer payment receipt. For transfer earnings, it is the balance transfer. For withdrawal earnings, it is the withdrawal. For card interchange earnings, it is the card transaction. For fixed reward earnings, it is the qualifying reward. For business referral earnings, it is the referred partner business's own commission.
+	// The resource that generated the earning. For sales and ad spend earnings, it is the customer payment receipt. For transfer earnings, it is the balance transfer. For withdrawal earnings, it is the withdrawal. For card interchange earnings, it is the card transaction. For Invest earnings, it is the trade. For fixed reward earnings, it is the qualifying reward. For business referral earnings, it is the referred partner business's own commission.
 	Resource *ListEarningsResponseDataItemResource `json:"resource,omitempty" url:"resource,omitempty"`
 	// Whether this earning is a second-tier (grandparent) commission.
 	SecondTier bool `json:"second_tier" url:"second_tier"`
@@ -1311,15 +1311,16 @@ func (l *ListEarningsResponseDataItemProduct) String() string {
 	return fmt.Sprintf("%#v", l)
 }
 
-// The resource that generated the earning. For sales and ad spend earnings, it is the customer payment receipt. For transfer earnings, it is the balance transfer. For withdrawal earnings, it is the withdrawal. For card interchange earnings, it is the card transaction. For fixed reward earnings, it is the qualifying reward. For business referral earnings, it is the referred partner business's own commission.
+// The resource that generated the earning. For sales and ad spend earnings, it is the customer payment receipt. For transfer earnings, it is the balance transfer. For withdrawal earnings, it is the withdrawal. For card interchange earnings, it is the card transaction. For Invest earnings, it is the trade. For fixed reward earnings, it is the qualifying reward. For business referral earnings, it is the referred partner business's own commission.
 type ListEarningsResponseDataItemResource struct {
 	ListEarningsResponseDataItemResourceAlternativePaymentMethodOptional *ListEarningsResponseDataItemResourceAlternativePaymentMethod
 	ListEarningsResponseDataItemResourceOne                              *ListEarningsResponseDataItemResourceOne
 	ListEarningsResponseDataItemResourceTwo                              *ListEarningsResponseDataItemResourceTwo
 	ListEarningsResponseDataItemResourceMerchantName                     *ListEarningsResponseDataItemResourceMerchantName
+	ListEarningsResponseDataItemResourceFour                             *ListEarningsResponseDataItemResourceFour
 	ListEarningsResponseDataItemResourceSlug                             *ListEarningsResponseDataItemResourceSlug
-	ListEarningsResponseDataItemResourceFive                             *ListEarningsResponseDataItemResourceFive
-	ListEarningsResponseDataItemResourceCreatedAt                        *ListEarningsResponseDataItemResourceCreatedAt
+	ListEarningsResponseDataItemResourceSix                              *ListEarningsResponseDataItemResourceSix
+	ListEarningsResponseDataItemResourceIncomeSource                     *ListEarningsResponseDataItemResourceIncomeSource
 
 	typ string
 }
@@ -1352,6 +1353,13 @@ func (l *ListEarningsResponseDataItemResource) GetListEarningsResponseDataItemRe
 	return l.ListEarningsResponseDataItemResourceMerchantName
 }
 
+func (l *ListEarningsResponseDataItemResource) GetListEarningsResponseDataItemResourceFour() *ListEarningsResponseDataItemResourceFour {
+	if l == nil {
+		return nil
+	}
+	return l.ListEarningsResponseDataItemResourceFour
+}
+
 func (l *ListEarningsResponseDataItemResource) GetListEarningsResponseDataItemResourceSlug() *ListEarningsResponseDataItemResourceSlug {
 	if l == nil {
 		return nil
@@ -1359,18 +1367,18 @@ func (l *ListEarningsResponseDataItemResource) GetListEarningsResponseDataItemRe
 	return l.ListEarningsResponseDataItemResourceSlug
 }
 
-func (l *ListEarningsResponseDataItemResource) GetListEarningsResponseDataItemResourceFive() *ListEarningsResponseDataItemResourceFive {
+func (l *ListEarningsResponseDataItemResource) GetListEarningsResponseDataItemResourceSix() *ListEarningsResponseDataItemResourceSix {
 	if l == nil {
 		return nil
 	}
-	return l.ListEarningsResponseDataItemResourceFive
+	return l.ListEarningsResponseDataItemResourceSix
 }
 
-func (l *ListEarningsResponseDataItemResource) GetListEarningsResponseDataItemResourceCreatedAt() *ListEarningsResponseDataItemResourceCreatedAt {
+func (l *ListEarningsResponseDataItemResource) GetListEarningsResponseDataItemResourceIncomeSource() *ListEarningsResponseDataItemResourceIncomeSource {
 	if l == nil {
 		return nil
 	}
-	return l.ListEarningsResponseDataItemResourceCreatedAt
+	return l.ListEarningsResponseDataItemResourceIncomeSource
 }
 
 func (l *ListEarningsResponseDataItemResource) UnmarshalJSON(data []byte) error {
@@ -1404,6 +1412,14 @@ func (l *ListEarningsResponseDataItemResource) UnmarshalJSON(data []byte) error 
 			return nil
 		}
 	}
+	if internal.MatchesObjectKeys(data, []string{"created_at", "id", "object"}, []string{"created_at", "id", "object"}) {
+		valueListEarningsResponseDataItemResourceFour := new(ListEarningsResponseDataItemResourceFour)
+		if err := json.Unmarshal(data, &valueListEarningsResponseDataItemResourceFour); err == nil {
+			l.typ = "ListEarningsResponseDataItemResourceFour"
+			l.ListEarningsResponseDataItemResourceFour = valueListEarningsResponseDataItemResourceFour
+			return nil
+		}
+	}
 	if internal.MatchesObjectKeys(data, []string{"business_id", "created_at", "id", "object", "slug"}, []string{"business_id", "created_at", "object"}) {
 		valueListEarningsResponseDataItemResourceSlug := new(ListEarningsResponseDataItemResourceSlug)
 		if err := json.Unmarshal(data, &valueListEarningsResponseDataItemResourceSlug); err == nil {
@@ -1413,18 +1429,18 @@ func (l *ListEarningsResponseDataItemResource) UnmarshalJSON(data []byte) error 
 		}
 	}
 	if internal.MatchesObjectKeys(data, []string{"business_id", "created_at", "id", "object"}, []string{"business_id", "created_at", "id", "object"}) {
-		valueListEarningsResponseDataItemResourceFive := new(ListEarningsResponseDataItemResourceFive)
-		if err := json.Unmarshal(data, &valueListEarningsResponseDataItemResourceFive); err == nil {
-			l.typ = "ListEarningsResponseDataItemResourceFive"
-			l.ListEarningsResponseDataItemResourceFive = valueListEarningsResponseDataItemResourceFive
+		valueListEarningsResponseDataItemResourceSix := new(ListEarningsResponseDataItemResourceSix)
+		if err := json.Unmarshal(data, &valueListEarningsResponseDataItemResourceSix); err == nil {
+			l.typ = "ListEarningsResponseDataItemResourceSix"
+			l.ListEarningsResponseDataItemResourceSix = valueListEarningsResponseDataItemResourceSix
 			return nil
 		}
 	}
 	if internal.MatchesObjectKeys(data, []string{"created_at", "id", "income_source", "object"}, []string{"created_at", "id", "income_source", "object"}) {
-		valueListEarningsResponseDataItemResourceCreatedAt := new(ListEarningsResponseDataItemResourceCreatedAt)
-		if err := json.Unmarshal(data, &valueListEarningsResponseDataItemResourceCreatedAt); err == nil {
-			l.typ = "ListEarningsResponseDataItemResourceCreatedAt"
-			l.ListEarningsResponseDataItemResourceCreatedAt = valueListEarningsResponseDataItemResourceCreatedAt
+		valueListEarningsResponseDataItemResourceIncomeSource := new(ListEarningsResponseDataItemResourceIncomeSource)
+		if err := json.Unmarshal(data, &valueListEarningsResponseDataItemResourceIncomeSource); err == nil {
+			l.typ = "ListEarningsResponseDataItemResourceIncomeSource"
+			l.ListEarningsResponseDataItemResourceIncomeSource = valueListEarningsResponseDataItemResourceIncomeSource
 			return nil
 		}
 	}
@@ -1452,6 +1468,14 @@ func (l *ListEarningsResponseDataItemResource) UnmarshalJSON(data []byte) error 
 			return nil
 		}
 	}
+	if internal.HasObjectKeys(data, []string{"created_at", "id", "object"}) {
+		valueListEarningsResponseDataItemResourceFour := new(ListEarningsResponseDataItemResourceFour)
+		if err := json.Unmarshal(data, &valueListEarningsResponseDataItemResourceFour); err == nil {
+			l.typ = "ListEarningsResponseDataItemResourceFour"
+			l.ListEarningsResponseDataItemResourceFour = valueListEarningsResponseDataItemResourceFour
+			return nil
+		}
+	}
 	if internal.HasObjectKeys(data, []string{"business_id", "created_at", "object"}) {
 		valueListEarningsResponseDataItemResourceSlug := new(ListEarningsResponseDataItemResourceSlug)
 		if err := json.Unmarshal(data, &valueListEarningsResponseDataItemResourceSlug); err == nil {
@@ -1461,18 +1485,18 @@ func (l *ListEarningsResponseDataItemResource) UnmarshalJSON(data []byte) error 
 		}
 	}
 	if internal.HasObjectKeys(data, []string{"business_id", "created_at", "id", "object"}) {
-		valueListEarningsResponseDataItemResourceFive := new(ListEarningsResponseDataItemResourceFive)
-		if err := json.Unmarshal(data, &valueListEarningsResponseDataItemResourceFive); err == nil {
-			l.typ = "ListEarningsResponseDataItemResourceFive"
-			l.ListEarningsResponseDataItemResourceFive = valueListEarningsResponseDataItemResourceFive
+		valueListEarningsResponseDataItemResourceSix := new(ListEarningsResponseDataItemResourceSix)
+		if err := json.Unmarshal(data, &valueListEarningsResponseDataItemResourceSix); err == nil {
+			l.typ = "ListEarningsResponseDataItemResourceSix"
+			l.ListEarningsResponseDataItemResourceSix = valueListEarningsResponseDataItemResourceSix
 			return nil
 		}
 	}
 	if internal.HasObjectKeys(data, []string{"created_at", "id", "income_source", "object"}) {
-		valueListEarningsResponseDataItemResourceCreatedAt := new(ListEarningsResponseDataItemResourceCreatedAt)
-		if err := json.Unmarshal(data, &valueListEarningsResponseDataItemResourceCreatedAt); err == nil {
-			l.typ = "ListEarningsResponseDataItemResourceCreatedAt"
-			l.ListEarningsResponseDataItemResourceCreatedAt = valueListEarningsResponseDataItemResourceCreatedAt
+		valueListEarningsResponseDataItemResourceIncomeSource := new(ListEarningsResponseDataItemResourceIncomeSource)
+		if err := json.Unmarshal(data, &valueListEarningsResponseDataItemResourceIncomeSource); err == nil {
+			l.typ = "ListEarningsResponseDataItemResourceIncomeSource"
+			l.ListEarningsResponseDataItemResourceIncomeSource = valueListEarningsResponseDataItemResourceIncomeSource
 			return nil
 		}
 	}
@@ -1494,22 +1518,28 @@ func (l *ListEarningsResponseDataItemResource) UnmarshalJSON(data []byte) error 
 		l.ListEarningsResponseDataItemResourceMerchantName = valueListEarningsResponseDataItemResourceMerchantName
 		return nil
 	}
+	valueListEarningsResponseDataItemResourceFour := new(ListEarningsResponseDataItemResourceFour)
+	if err := json.Unmarshal(data, &valueListEarningsResponseDataItemResourceFour); err == nil {
+		l.typ = "ListEarningsResponseDataItemResourceFour"
+		l.ListEarningsResponseDataItemResourceFour = valueListEarningsResponseDataItemResourceFour
+		return nil
+	}
 	valueListEarningsResponseDataItemResourceSlug := new(ListEarningsResponseDataItemResourceSlug)
 	if err := json.Unmarshal(data, &valueListEarningsResponseDataItemResourceSlug); err == nil {
 		l.typ = "ListEarningsResponseDataItemResourceSlug"
 		l.ListEarningsResponseDataItemResourceSlug = valueListEarningsResponseDataItemResourceSlug
 		return nil
 	}
-	valueListEarningsResponseDataItemResourceFive := new(ListEarningsResponseDataItemResourceFive)
-	if err := json.Unmarshal(data, &valueListEarningsResponseDataItemResourceFive); err == nil {
-		l.typ = "ListEarningsResponseDataItemResourceFive"
-		l.ListEarningsResponseDataItemResourceFive = valueListEarningsResponseDataItemResourceFive
+	valueListEarningsResponseDataItemResourceSix := new(ListEarningsResponseDataItemResourceSix)
+	if err := json.Unmarshal(data, &valueListEarningsResponseDataItemResourceSix); err == nil {
+		l.typ = "ListEarningsResponseDataItemResourceSix"
+		l.ListEarningsResponseDataItemResourceSix = valueListEarningsResponseDataItemResourceSix
 		return nil
 	}
-	valueListEarningsResponseDataItemResourceCreatedAt := new(ListEarningsResponseDataItemResourceCreatedAt)
-	if err := json.Unmarshal(data, &valueListEarningsResponseDataItemResourceCreatedAt); err == nil {
-		l.typ = "ListEarningsResponseDataItemResourceCreatedAt"
-		l.ListEarningsResponseDataItemResourceCreatedAt = valueListEarningsResponseDataItemResourceCreatedAt
+	valueListEarningsResponseDataItemResourceIncomeSource := new(ListEarningsResponseDataItemResourceIncomeSource)
+	if err := json.Unmarshal(data, &valueListEarningsResponseDataItemResourceIncomeSource); err == nil {
+		l.typ = "ListEarningsResponseDataItemResourceIncomeSource"
+		l.ListEarningsResponseDataItemResourceIncomeSource = valueListEarningsResponseDataItemResourceIncomeSource
 		return nil
 	}
 	return fmt.Errorf("%s cannot be deserialized as a %T", data, l)
@@ -1528,14 +1558,17 @@ func (l ListEarningsResponseDataItemResource) MarshalJSON() ([]byte, error) {
 	if l.typ == "ListEarningsResponseDataItemResourceMerchantName" || l.ListEarningsResponseDataItemResourceMerchantName != nil {
 		return json.Marshal(l.ListEarningsResponseDataItemResourceMerchantName)
 	}
+	if l.typ == "ListEarningsResponseDataItemResourceFour" || l.ListEarningsResponseDataItemResourceFour != nil {
+		return json.Marshal(l.ListEarningsResponseDataItemResourceFour)
+	}
 	if l.typ == "ListEarningsResponseDataItemResourceSlug" || l.ListEarningsResponseDataItemResourceSlug != nil {
 		return json.Marshal(l.ListEarningsResponseDataItemResourceSlug)
 	}
-	if l.typ == "ListEarningsResponseDataItemResourceFive" || l.ListEarningsResponseDataItemResourceFive != nil {
-		return json.Marshal(l.ListEarningsResponseDataItemResourceFive)
+	if l.typ == "ListEarningsResponseDataItemResourceSix" || l.ListEarningsResponseDataItemResourceSix != nil {
+		return json.Marshal(l.ListEarningsResponseDataItemResourceSix)
 	}
-	if l.typ == "ListEarningsResponseDataItemResourceCreatedAt" || l.ListEarningsResponseDataItemResourceCreatedAt != nil {
-		return json.Marshal(l.ListEarningsResponseDataItemResourceCreatedAt)
+	if l.typ == "ListEarningsResponseDataItemResourceIncomeSource" || l.ListEarningsResponseDataItemResourceIncomeSource != nil {
+		return json.Marshal(l.ListEarningsResponseDataItemResourceIncomeSource)
 	}
 	return nil, fmt.Errorf("type %T does not include a non-empty union type", l)
 }
@@ -1545,9 +1578,10 @@ type ListEarningsResponseDataItemResourceVisitor interface {
 	VisitListEarningsResponseDataItemResourceOne(*ListEarningsResponseDataItemResourceOne) error
 	VisitListEarningsResponseDataItemResourceTwo(*ListEarningsResponseDataItemResourceTwo) error
 	VisitListEarningsResponseDataItemResourceMerchantName(*ListEarningsResponseDataItemResourceMerchantName) error
+	VisitListEarningsResponseDataItemResourceFour(*ListEarningsResponseDataItemResourceFour) error
 	VisitListEarningsResponseDataItemResourceSlug(*ListEarningsResponseDataItemResourceSlug) error
-	VisitListEarningsResponseDataItemResourceFive(*ListEarningsResponseDataItemResourceFive) error
-	VisitListEarningsResponseDataItemResourceCreatedAt(*ListEarningsResponseDataItemResourceCreatedAt) error
+	VisitListEarningsResponseDataItemResourceSix(*ListEarningsResponseDataItemResourceSix) error
+	VisitListEarningsResponseDataItemResourceIncomeSource(*ListEarningsResponseDataItemResourceIncomeSource) error
 }
 
 func (l *ListEarningsResponseDataItemResource) Accept(visitor ListEarningsResponseDataItemResourceVisitor) error {
@@ -1563,14 +1597,17 @@ func (l *ListEarningsResponseDataItemResource) Accept(visitor ListEarningsRespon
 	if l.typ == "ListEarningsResponseDataItemResourceMerchantName" || l.ListEarningsResponseDataItemResourceMerchantName != nil {
 		return visitor.VisitListEarningsResponseDataItemResourceMerchantName(l.ListEarningsResponseDataItemResourceMerchantName)
 	}
+	if l.typ == "ListEarningsResponseDataItemResourceFour" || l.ListEarningsResponseDataItemResourceFour != nil {
+		return visitor.VisitListEarningsResponseDataItemResourceFour(l.ListEarningsResponseDataItemResourceFour)
+	}
 	if l.typ == "ListEarningsResponseDataItemResourceSlug" || l.ListEarningsResponseDataItemResourceSlug != nil {
 		return visitor.VisitListEarningsResponseDataItemResourceSlug(l.ListEarningsResponseDataItemResourceSlug)
 	}
-	if l.typ == "ListEarningsResponseDataItemResourceFive" || l.ListEarningsResponseDataItemResourceFive != nil {
-		return visitor.VisitListEarningsResponseDataItemResourceFive(l.ListEarningsResponseDataItemResourceFive)
+	if l.typ == "ListEarningsResponseDataItemResourceSix" || l.ListEarningsResponseDataItemResourceSix != nil {
+		return visitor.VisitListEarningsResponseDataItemResourceSix(l.ListEarningsResponseDataItemResourceSix)
 	}
-	if l.typ == "ListEarningsResponseDataItemResourceCreatedAt" || l.ListEarningsResponseDataItemResourceCreatedAt != nil {
-		return visitor.VisitListEarningsResponseDataItemResourceCreatedAt(l.ListEarningsResponseDataItemResourceCreatedAt)
+	if l.typ == "ListEarningsResponseDataItemResourceIncomeSource" || l.ListEarningsResponseDataItemResourceIncomeSource != nil {
+		return visitor.VisitListEarningsResponseDataItemResourceIncomeSource(l.ListEarningsResponseDataItemResourceIncomeSource)
 	}
 	return fmt.Errorf("type %T does not include a non-empty union type", l)
 }
@@ -1947,19 +1984,16 @@ func (l ListEarningsResponseDataItemResourceAlternativePaymentMethodObject) Ptr(
 }
 
 var (
-	listEarningsResponseDataItemResourceCreatedAtFieldCreatedAt    = big.NewInt(1 << 0)
-	listEarningsResponseDataItemResourceCreatedAtFieldID           = big.NewInt(1 << 1)
-	listEarningsResponseDataItemResourceCreatedAtFieldIncomeSource = big.NewInt(1 << 2)
-	listEarningsResponseDataItemResourceCreatedAtFieldObject       = big.NewInt(1 << 3)
+	listEarningsResponseDataItemResourceFourFieldCreatedAt = big.NewInt(1 << 0)
+	listEarningsResponseDataItemResourceFourFieldID        = big.NewInt(1 << 1)
+	listEarningsResponseDataItemResourceFourFieldObject    = big.NewInt(1 << 2)
 )
 
-type ListEarningsResponseDataItemResourceCreatedAt struct {
+type ListEarningsResponseDataItemResourceFour struct {
 	CreatedAt time.Time `json:"created_at" url:"created_at"`
-	// The referred partner business's own commission the share was paid on, prefixed `afpy_`.
-	ID string `json:"id" url:"id"`
-	// Which income source that commission is on.
-	IncomeSource ListEarningsResponseDataItemResourceCreatedAtIncomeSource `json:"income_source" url:"income_source"`
-	Object       ListEarningsResponseDataItemResourceCreatedAtObject       `json:"object" url:"object"`
+	// The trade the fee was charged on, prefixed `tint_`.
+	ID     string                                         `json:"id" url:"id"`
+	Object ListEarningsResponseDataItemResourceFourObject `json:"object" url:"object"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -1968,42 +2002,35 @@ type ListEarningsResponseDataItemResourceCreatedAt struct {
 	rawJSON         json.RawMessage
 }
 
-func (l *ListEarningsResponseDataItemResourceCreatedAt) GetCreatedAt() time.Time {
+func (l *ListEarningsResponseDataItemResourceFour) GetCreatedAt() time.Time {
 	if l == nil {
 		return time.Time{}
 	}
 	return l.CreatedAt
 }
 
-func (l *ListEarningsResponseDataItemResourceCreatedAt) GetID() string {
+func (l *ListEarningsResponseDataItemResourceFour) GetID() string {
 	if l == nil {
 		return ""
 	}
 	return l.ID
 }
 
-func (l *ListEarningsResponseDataItemResourceCreatedAt) GetIncomeSource() ListEarningsResponseDataItemResourceCreatedAtIncomeSource {
-	if l == nil {
-		return ""
-	}
-	return l.IncomeSource
-}
-
-func (l *ListEarningsResponseDataItemResourceCreatedAt) GetObject() ListEarningsResponseDataItemResourceCreatedAtObject {
+func (l *ListEarningsResponseDataItemResourceFour) GetObject() ListEarningsResponseDataItemResourceFourObject {
 	if l == nil {
 		return ""
 	}
 	return l.Object
 }
 
-func (l *ListEarningsResponseDataItemResourceCreatedAt) GetExtraProperties() map[string]interface{} {
+func (l *ListEarningsResponseDataItemResourceFour) GetExtraProperties() map[string]interface{} {
 	if l == nil {
 		return nil
 	}
 	return l.extraProperties
 }
 
-func (l *ListEarningsResponseDataItemResourceCreatedAt) require(field *big.Int) {
+func (l *ListEarningsResponseDataItemResourceFour) require(field *big.Int) {
 	next := new(big.Int)
 	if l.explicitFields != nil {
 		next.Set(l.explicitFields)
@@ -2014,34 +2041,27 @@ func (l *ListEarningsResponseDataItemResourceCreatedAt) require(field *big.Int) 
 
 // SetCreatedAt sets the CreatedAt field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (l *ListEarningsResponseDataItemResourceCreatedAt) SetCreatedAt(createdAt time.Time) {
+func (l *ListEarningsResponseDataItemResourceFour) SetCreatedAt(createdAt time.Time) {
 	l.CreatedAt = createdAt
-	l.require(listEarningsResponseDataItemResourceCreatedAtFieldCreatedAt)
+	l.require(listEarningsResponseDataItemResourceFourFieldCreatedAt)
 }
 
 // SetID sets the ID field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (l *ListEarningsResponseDataItemResourceCreatedAt) SetID(id string) {
+func (l *ListEarningsResponseDataItemResourceFour) SetID(id string) {
 	l.ID = id
-	l.require(listEarningsResponseDataItemResourceCreatedAtFieldID)
-}
-
-// SetIncomeSource sets the IncomeSource field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (l *ListEarningsResponseDataItemResourceCreatedAt) SetIncomeSource(incomeSource ListEarningsResponseDataItemResourceCreatedAtIncomeSource) {
-	l.IncomeSource = incomeSource
-	l.require(listEarningsResponseDataItemResourceCreatedAtFieldIncomeSource)
+	l.require(listEarningsResponseDataItemResourceFourFieldID)
 }
 
 // SetObject sets the Object field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (l *ListEarningsResponseDataItemResourceCreatedAt) SetObject(object ListEarningsResponseDataItemResourceCreatedAtObject) {
+func (l *ListEarningsResponseDataItemResourceFour) SetObject(object ListEarningsResponseDataItemResourceFourObject) {
 	l.Object = object
-	l.require(listEarningsResponseDataItemResourceCreatedAtFieldObject)
+	l.require(listEarningsResponseDataItemResourceFourFieldObject)
 }
 
-func (l *ListEarningsResponseDataItemResourceCreatedAt) UnmarshalJSON(data []byte) error {
-	type embed ListEarningsResponseDataItemResourceCreatedAt
+func (l *ListEarningsResponseDataItemResourceFour) UnmarshalJSON(data []byte) error {
+	type embed ListEarningsResponseDataItemResourceFour
 	var unmarshaler = struct {
 		embed
 		CreatedAt *internal.DateTime `json:"created_at"`
@@ -2051,7 +2071,7 @@ func (l *ListEarningsResponseDataItemResourceCreatedAt) UnmarshalJSON(data []byt
 	if err := json.Unmarshal(data, &unmarshaler); err != nil {
 		return err
 	}
-	*l = ListEarningsResponseDataItemResourceCreatedAt(unmarshaler.embed)
+	*l = ListEarningsResponseDataItemResourceFour(unmarshaler.embed)
 	l.CreatedAt = unmarshaler.CreatedAt.Time()
 	extraProperties, err := internal.ExtractExtraProperties(data, *l)
 	if err != nil {
@@ -2062,8 +2082,8 @@ func (l *ListEarningsResponseDataItemResourceCreatedAt) UnmarshalJSON(data []byt
 	return nil
 }
 
-func (l *ListEarningsResponseDataItemResourceCreatedAt) MarshalJSON() ([]byte, error) {
-	type embed ListEarningsResponseDataItemResourceCreatedAt
+func (l *ListEarningsResponseDataItemResourceFour) MarshalJSON() ([]byte, error) {
+	type embed ListEarningsResponseDataItemResourceFour
 	var marshaler = struct {
 		embed
 		CreatedAt *internal.DateTime `json:"created_at"`
@@ -2075,7 +2095,170 @@ func (l *ListEarningsResponseDataItemResourceCreatedAt) MarshalJSON() ([]byte, e
 	return json.Marshal(explicitMarshaler)
 }
 
-func (l *ListEarningsResponseDataItemResourceCreatedAt) String() string {
+func (l *ListEarningsResponseDataItemResourceFour) String() string {
+	if l == nil {
+		return "<nil>"
+	}
+	if len(l.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(l.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(l); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", l)
+}
+
+type ListEarningsResponseDataItemResourceFourObject string
+
+const (
+	ListEarningsResponseDataItemResourceFourObjectTrade ListEarningsResponseDataItemResourceFourObject = "trade"
+)
+
+func NewListEarningsResponseDataItemResourceFourObjectFromString(s string) (ListEarningsResponseDataItemResourceFourObject, error) {
+	switch s {
+	case "trade":
+		return ListEarningsResponseDataItemResourceFourObjectTrade, nil
+	}
+	var t ListEarningsResponseDataItemResourceFourObject
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (l ListEarningsResponseDataItemResourceFourObject) Ptr() *ListEarningsResponseDataItemResourceFourObject {
+	return &l
+}
+
+var (
+	listEarningsResponseDataItemResourceIncomeSourceFieldCreatedAt    = big.NewInt(1 << 0)
+	listEarningsResponseDataItemResourceIncomeSourceFieldID           = big.NewInt(1 << 1)
+	listEarningsResponseDataItemResourceIncomeSourceFieldIncomeSource = big.NewInt(1 << 2)
+	listEarningsResponseDataItemResourceIncomeSourceFieldObject       = big.NewInt(1 << 3)
+)
+
+type ListEarningsResponseDataItemResourceIncomeSource struct {
+	CreatedAt time.Time `json:"created_at" url:"created_at"`
+	// The referred partner business's own commission the share was paid on, prefixed `afpy_`.
+	ID string `json:"id" url:"id"`
+	// Which income source that commission is on.
+	IncomeSource ListEarningsResponseDataItemResourceIncomeSourceIncomeSource `json:"income_source" url:"income_source"`
+	Object       ListEarningsResponseDataItemResourceIncomeSourceObject       `json:"object" url:"object"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (l *ListEarningsResponseDataItemResourceIncomeSource) GetCreatedAt() time.Time {
+	if l == nil {
+		return time.Time{}
+	}
+	return l.CreatedAt
+}
+
+func (l *ListEarningsResponseDataItemResourceIncomeSource) GetID() string {
+	if l == nil {
+		return ""
+	}
+	return l.ID
+}
+
+func (l *ListEarningsResponseDataItemResourceIncomeSource) GetIncomeSource() ListEarningsResponseDataItemResourceIncomeSourceIncomeSource {
+	if l == nil {
+		return ""
+	}
+	return l.IncomeSource
+}
+
+func (l *ListEarningsResponseDataItemResourceIncomeSource) GetObject() ListEarningsResponseDataItemResourceIncomeSourceObject {
+	if l == nil {
+		return ""
+	}
+	return l.Object
+}
+
+func (l *ListEarningsResponseDataItemResourceIncomeSource) GetExtraProperties() map[string]interface{} {
+	if l == nil {
+		return nil
+	}
+	return l.extraProperties
+}
+
+func (l *ListEarningsResponseDataItemResourceIncomeSource) require(field *big.Int) {
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
+	}
+	next.Or(next, field)
+	l.explicitFields = next
+}
+
+// SetCreatedAt sets the CreatedAt field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *ListEarningsResponseDataItemResourceIncomeSource) SetCreatedAt(createdAt time.Time) {
+	l.CreatedAt = createdAt
+	l.require(listEarningsResponseDataItemResourceIncomeSourceFieldCreatedAt)
+}
+
+// SetID sets the ID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *ListEarningsResponseDataItemResourceIncomeSource) SetID(id string) {
+	l.ID = id
+	l.require(listEarningsResponseDataItemResourceIncomeSourceFieldID)
+}
+
+// SetIncomeSource sets the IncomeSource field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *ListEarningsResponseDataItemResourceIncomeSource) SetIncomeSource(incomeSource ListEarningsResponseDataItemResourceIncomeSourceIncomeSource) {
+	l.IncomeSource = incomeSource
+	l.require(listEarningsResponseDataItemResourceIncomeSourceFieldIncomeSource)
+}
+
+// SetObject sets the Object field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *ListEarningsResponseDataItemResourceIncomeSource) SetObject(object ListEarningsResponseDataItemResourceIncomeSourceObject) {
+	l.Object = object
+	l.require(listEarningsResponseDataItemResourceIncomeSourceFieldObject)
+}
+
+func (l *ListEarningsResponseDataItemResourceIncomeSource) UnmarshalJSON(data []byte) error {
+	type embed ListEarningsResponseDataItemResourceIncomeSource
+	var unmarshaler = struct {
+		embed
+		CreatedAt *internal.DateTime `json:"created_at"`
+	}{
+		embed: embed(*l),
+	}
+	if err := json.Unmarshal(data, &unmarshaler); err != nil {
+		return err
+	}
+	*l = ListEarningsResponseDataItemResourceIncomeSource(unmarshaler.embed)
+	l.CreatedAt = unmarshaler.CreatedAt.Time()
+	extraProperties, err := internal.ExtractExtraProperties(data, *l)
+	if err != nil {
+		return err
+	}
+	l.extraProperties = extraProperties
+	l.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (l *ListEarningsResponseDataItemResourceIncomeSource) MarshalJSON() ([]byte, error) {
+	type embed ListEarningsResponseDataItemResourceIncomeSource
+	var marshaler = struct {
+		embed
+		CreatedAt *internal.DateTime `json:"created_at"`
+	}{
+		embed:     embed(*l),
+		CreatedAt: internal.NewDateTime(l.CreatedAt),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, l.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (l *ListEarningsResponseDataItemResourceIncomeSource) String() string {
 	if l == nil {
 		return "<nil>"
 	}
@@ -2091,234 +2274,71 @@ func (l *ListEarningsResponseDataItemResourceCreatedAt) String() string {
 }
 
 // Which income source that commission is on.
-type ListEarningsResponseDataItemResourceCreatedAtIncomeSource string
+type ListEarningsResponseDataItemResourceIncomeSourceIncomeSource string
 
 const (
-	ListEarningsResponseDataItemResourceCreatedAtIncomeSourceSales                          ListEarningsResponseDataItemResourceCreatedAtIncomeSource = "sales"
-	ListEarningsResponseDataItemResourceCreatedAtIncomeSourceAdSpend                        ListEarningsResponseDataItemResourceCreatedAtIncomeSource = "ad_spend"
-	ListEarningsResponseDataItemResourceCreatedAtIncomeSourceTransfer                       ListEarningsResponseDataItemResourceCreatedAtIncomeSource = "transfer"
-	ListEarningsResponseDataItemResourceCreatedAtIncomeSourceCardInterchange                ListEarningsResponseDataItemResourceCreatedAtIncomeSource = "card_interchange"
-	ListEarningsResponseDataItemResourceCreatedAtIncomeSourceWithdrawal                     ListEarningsResponseDataItemResourceCreatedAtIncomeSource = "withdrawal"
-	ListEarningsResponseDataItemResourceCreatedAtIncomeSourceBusinessReferral               ListEarningsResponseDataItemResourceCreatedAtIncomeSource = "business_referral"
-	ListEarningsResponseDataItemResourceCreatedAtIncomeSourceOnboardingReward               ListEarningsResponseDataItemResourceCreatedAtIncomeSource = "onboarding_reward"
-	ListEarningsResponseDataItemResourceCreatedAtIncomeSourcePartnerReward                  ListEarningsResponseDataItemResourceCreatedAtIncomeSource = "partner_reward"
-	ListEarningsResponseDataItemResourceCreatedAtIncomeSourceVerifiedPartnerReferralPayback ListEarningsResponseDataItemResourceCreatedAtIncomeSource = "verified_partner_referral_payback"
-	ListEarningsResponseDataItemResourceCreatedAtIncomeSourceCommissionAdvance              ListEarningsResponseDataItemResourceCreatedAtIncomeSource = "commission_advance"
-	ListEarningsResponseDataItemResourceCreatedAtIncomeSourceInvest                         ListEarningsResponseDataItemResourceCreatedAtIncomeSource = "invest"
+	ListEarningsResponseDataItemResourceIncomeSourceIncomeSourceSales                          ListEarningsResponseDataItemResourceIncomeSourceIncomeSource = "sales"
+	ListEarningsResponseDataItemResourceIncomeSourceIncomeSourceAdSpend                        ListEarningsResponseDataItemResourceIncomeSourceIncomeSource = "ad_spend"
+	ListEarningsResponseDataItemResourceIncomeSourceIncomeSourceTransfer                       ListEarningsResponseDataItemResourceIncomeSourceIncomeSource = "transfer"
+	ListEarningsResponseDataItemResourceIncomeSourceIncomeSourceCardInterchange                ListEarningsResponseDataItemResourceIncomeSourceIncomeSource = "card_interchange"
+	ListEarningsResponseDataItemResourceIncomeSourceIncomeSourceWithdrawal                     ListEarningsResponseDataItemResourceIncomeSourceIncomeSource = "withdrawal"
+	ListEarningsResponseDataItemResourceIncomeSourceIncomeSourceBusinessReferral               ListEarningsResponseDataItemResourceIncomeSourceIncomeSource = "business_referral"
+	ListEarningsResponseDataItemResourceIncomeSourceIncomeSourceOnboardingReward               ListEarningsResponseDataItemResourceIncomeSourceIncomeSource = "onboarding_reward"
+	ListEarningsResponseDataItemResourceIncomeSourceIncomeSourcePartnerReward                  ListEarningsResponseDataItemResourceIncomeSourceIncomeSource = "partner_reward"
+	ListEarningsResponseDataItemResourceIncomeSourceIncomeSourceVerifiedPartnerReferralPayback ListEarningsResponseDataItemResourceIncomeSourceIncomeSource = "verified_partner_referral_payback"
+	ListEarningsResponseDataItemResourceIncomeSourceIncomeSourceCommissionAdvance              ListEarningsResponseDataItemResourceIncomeSourceIncomeSource = "commission_advance"
+	ListEarningsResponseDataItemResourceIncomeSourceIncomeSourceInvest                         ListEarningsResponseDataItemResourceIncomeSourceIncomeSource = "invest"
 )
 
-func NewListEarningsResponseDataItemResourceCreatedAtIncomeSourceFromString(s string) (ListEarningsResponseDataItemResourceCreatedAtIncomeSource, error) {
+func NewListEarningsResponseDataItemResourceIncomeSourceIncomeSourceFromString(s string) (ListEarningsResponseDataItemResourceIncomeSourceIncomeSource, error) {
 	switch s {
 	case "sales":
-		return ListEarningsResponseDataItemResourceCreatedAtIncomeSourceSales, nil
+		return ListEarningsResponseDataItemResourceIncomeSourceIncomeSourceSales, nil
 	case "ad_spend":
-		return ListEarningsResponseDataItemResourceCreatedAtIncomeSourceAdSpend, nil
+		return ListEarningsResponseDataItemResourceIncomeSourceIncomeSourceAdSpend, nil
 	case "transfer":
-		return ListEarningsResponseDataItemResourceCreatedAtIncomeSourceTransfer, nil
+		return ListEarningsResponseDataItemResourceIncomeSourceIncomeSourceTransfer, nil
 	case "card_interchange":
-		return ListEarningsResponseDataItemResourceCreatedAtIncomeSourceCardInterchange, nil
+		return ListEarningsResponseDataItemResourceIncomeSourceIncomeSourceCardInterchange, nil
 	case "withdrawal":
-		return ListEarningsResponseDataItemResourceCreatedAtIncomeSourceWithdrawal, nil
+		return ListEarningsResponseDataItemResourceIncomeSourceIncomeSourceWithdrawal, nil
 	case "business_referral":
-		return ListEarningsResponseDataItemResourceCreatedAtIncomeSourceBusinessReferral, nil
+		return ListEarningsResponseDataItemResourceIncomeSourceIncomeSourceBusinessReferral, nil
 	case "onboarding_reward":
-		return ListEarningsResponseDataItemResourceCreatedAtIncomeSourceOnboardingReward, nil
+		return ListEarningsResponseDataItemResourceIncomeSourceIncomeSourceOnboardingReward, nil
 	case "partner_reward":
-		return ListEarningsResponseDataItemResourceCreatedAtIncomeSourcePartnerReward, nil
+		return ListEarningsResponseDataItemResourceIncomeSourceIncomeSourcePartnerReward, nil
 	case "verified_partner_referral_payback":
-		return ListEarningsResponseDataItemResourceCreatedAtIncomeSourceVerifiedPartnerReferralPayback, nil
+		return ListEarningsResponseDataItemResourceIncomeSourceIncomeSourceVerifiedPartnerReferralPayback, nil
 	case "commission_advance":
-		return ListEarningsResponseDataItemResourceCreatedAtIncomeSourceCommissionAdvance, nil
+		return ListEarningsResponseDataItemResourceIncomeSourceIncomeSourceCommissionAdvance, nil
 	case "invest":
-		return ListEarningsResponseDataItemResourceCreatedAtIncomeSourceInvest, nil
+		return ListEarningsResponseDataItemResourceIncomeSourceIncomeSourceInvest, nil
 	}
-	var t ListEarningsResponseDataItemResourceCreatedAtIncomeSource
+	var t ListEarningsResponseDataItemResourceIncomeSourceIncomeSource
 	return "", fmt.Errorf("%s is not a valid %T", s, t)
 }
 
-func (l ListEarningsResponseDataItemResourceCreatedAtIncomeSource) Ptr() *ListEarningsResponseDataItemResourceCreatedAtIncomeSource {
+func (l ListEarningsResponseDataItemResourceIncomeSourceIncomeSource) Ptr() *ListEarningsResponseDataItemResourceIncomeSourceIncomeSource {
 	return &l
 }
 
-type ListEarningsResponseDataItemResourceCreatedAtObject string
+type ListEarningsResponseDataItemResourceIncomeSourceObject string
 
 const (
-	ListEarningsResponseDataItemResourceCreatedAtObjectCommission ListEarningsResponseDataItemResourceCreatedAtObject = "commission"
+	ListEarningsResponseDataItemResourceIncomeSourceObjectCommission ListEarningsResponseDataItemResourceIncomeSourceObject = "commission"
 )
 
-func NewListEarningsResponseDataItemResourceCreatedAtObjectFromString(s string) (ListEarningsResponseDataItemResourceCreatedAtObject, error) {
+func NewListEarningsResponseDataItemResourceIncomeSourceObjectFromString(s string) (ListEarningsResponseDataItemResourceIncomeSourceObject, error) {
 	switch s {
 	case "commission":
-		return ListEarningsResponseDataItemResourceCreatedAtObjectCommission, nil
+		return ListEarningsResponseDataItemResourceIncomeSourceObjectCommission, nil
 	}
-	var t ListEarningsResponseDataItemResourceCreatedAtObject
+	var t ListEarningsResponseDataItemResourceIncomeSourceObject
 	return "", fmt.Errorf("%s is not a valid %T", s, t)
 }
 
-func (l ListEarningsResponseDataItemResourceCreatedAtObject) Ptr() *ListEarningsResponseDataItemResourceCreatedAtObject {
-	return &l
-}
-
-var (
-	listEarningsResponseDataItemResourceFiveFieldBusinessID = big.NewInt(1 << 0)
-	listEarningsResponseDataItemResourceFiveFieldCreatedAt  = big.NewInt(1 << 1)
-	listEarningsResponseDataItemResourceFiveFieldID         = big.NewInt(1 << 2)
-	listEarningsResponseDataItemResourceFiveFieldObject     = big.NewInt(1 << 3)
-)
-
-type ListEarningsResponseDataItemResourceFive struct {
-	// The referred business that qualified.
-	BusinessID string    `json:"business_id" url:"business_id"`
-	CreatedAt  time.Time `json:"created_at" url:"created_at"`
-	// The referral link reward the business qualified for, prefixed `prwd_`.
-	ID     string                                         `json:"id" url:"id"`
-	Object ListEarningsResponseDataItemResourceFiveObject `json:"object" url:"object"`
-
-	// Private bitmask of fields set to an explicit value and therefore not to be omitted
-	explicitFields *big.Int `json:"-" url:"-"`
-
-	extraProperties map[string]interface{}
-	rawJSON         json.RawMessage
-}
-
-func (l *ListEarningsResponseDataItemResourceFive) GetBusinessID() string {
-	if l == nil {
-		return ""
-	}
-	return l.BusinessID
-}
-
-func (l *ListEarningsResponseDataItemResourceFive) GetCreatedAt() time.Time {
-	if l == nil {
-		return time.Time{}
-	}
-	return l.CreatedAt
-}
-
-func (l *ListEarningsResponseDataItemResourceFive) GetID() string {
-	if l == nil {
-		return ""
-	}
-	return l.ID
-}
-
-func (l *ListEarningsResponseDataItemResourceFive) GetObject() ListEarningsResponseDataItemResourceFiveObject {
-	if l == nil {
-		return ""
-	}
-	return l.Object
-}
-
-func (l *ListEarningsResponseDataItemResourceFive) GetExtraProperties() map[string]interface{} {
-	if l == nil {
-		return nil
-	}
-	return l.extraProperties
-}
-
-func (l *ListEarningsResponseDataItemResourceFive) require(field *big.Int) {
-	next := new(big.Int)
-	if l.explicitFields != nil {
-		next.Set(l.explicitFields)
-	}
-	next.Or(next, field)
-	l.explicitFields = next
-}
-
-// SetBusinessID sets the BusinessID field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (l *ListEarningsResponseDataItemResourceFive) SetBusinessID(businessID string) {
-	l.BusinessID = businessID
-	l.require(listEarningsResponseDataItemResourceFiveFieldBusinessID)
-}
-
-// SetCreatedAt sets the CreatedAt field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (l *ListEarningsResponseDataItemResourceFive) SetCreatedAt(createdAt time.Time) {
-	l.CreatedAt = createdAt
-	l.require(listEarningsResponseDataItemResourceFiveFieldCreatedAt)
-}
-
-// SetID sets the ID field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (l *ListEarningsResponseDataItemResourceFive) SetID(id string) {
-	l.ID = id
-	l.require(listEarningsResponseDataItemResourceFiveFieldID)
-}
-
-// SetObject sets the Object field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (l *ListEarningsResponseDataItemResourceFive) SetObject(object ListEarningsResponseDataItemResourceFiveObject) {
-	l.Object = object
-	l.require(listEarningsResponseDataItemResourceFiveFieldObject)
-}
-
-func (l *ListEarningsResponseDataItemResourceFive) UnmarshalJSON(data []byte) error {
-	type embed ListEarningsResponseDataItemResourceFive
-	var unmarshaler = struct {
-		embed
-		CreatedAt *internal.DateTime `json:"created_at"`
-	}{
-		embed: embed(*l),
-	}
-	if err := json.Unmarshal(data, &unmarshaler); err != nil {
-		return err
-	}
-	*l = ListEarningsResponseDataItemResourceFive(unmarshaler.embed)
-	l.CreatedAt = unmarshaler.CreatedAt.Time()
-	extraProperties, err := internal.ExtractExtraProperties(data, *l)
-	if err != nil {
-		return err
-	}
-	l.extraProperties = extraProperties
-	l.rawJSON = json.RawMessage(data)
-	return nil
-}
-
-func (l *ListEarningsResponseDataItemResourceFive) MarshalJSON() ([]byte, error) {
-	type embed ListEarningsResponseDataItemResourceFive
-	var marshaler = struct {
-		embed
-		CreatedAt *internal.DateTime `json:"created_at"`
-	}{
-		embed:     embed(*l),
-		CreatedAt: internal.NewDateTime(l.CreatedAt),
-	}
-	explicitMarshaler := internal.HandleExplicitFields(marshaler, l.explicitFields)
-	return json.Marshal(explicitMarshaler)
-}
-
-func (l *ListEarningsResponseDataItemResourceFive) String() string {
-	if l == nil {
-		return "<nil>"
-	}
-	if len(l.rawJSON) > 0 {
-		if value, err := internal.StringifyJSON(l.rawJSON); err == nil {
-			return value
-		}
-	}
-	if value, err := internal.StringifyJSON(l); err == nil {
-		return value
-	}
-	return fmt.Sprintf("%#v", l)
-}
-
-type ListEarningsResponseDataItemResourceFiveObject string
-
-const (
-	ListEarningsResponseDataItemResourceFiveObjectPartnerReward ListEarningsResponseDataItemResourceFiveObject = "partner_reward"
-)
-
-func NewListEarningsResponseDataItemResourceFiveObjectFromString(s string) (ListEarningsResponseDataItemResourceFiveObject, error) {
-	switch s {
-	case "partner_reward":
-		return ListEarningsResponseDataItemResourceFiveObjectPartnerReward, nil
-	}
-	var t ListEarningsResponseDataItemResourceFiveObject
-	return "", fmt.Errorf("%s is not a valid %T", s, t)
-}
-
-func (l ListEarningsResponseDataItemResourceFiveObject) Ptr() *ListEarningsResponseDataItemResourceFiveObject {
+func (l ListEarningsResponseDataItemResourceIncomeSourceObject) Ptr() *ListEarningsResponseDataItemResourceIncomeSourceObject {
 	return &l
 }
 
@@ -2670,6 +2690,169 @@ func NewListEarningsResponseDataItemResourceOneObjectFromString(s string) (ListE
 }
 
 func (l ListEarningsResponseDataItemResourceOneObject) Ptr() *ListEarningsResponseDataItemResourceOneObject {
+	return &l
+}
+
+var (
+	listEarningsResponseDataItemResourceSixFieldBusinessID = big.NewInt(1 << 0)
+	listEarningsResponseDataItemResourceSixFieldCreatedAt  = big.NewInt(1 << 1)
+	listEarningsResponseDataItemResourceSixFieldID         = big.NewInt(1 << 2)
+	listEarningsResponseDataItemResourceSixFieldObject     = big.NewInt(1 << 3)
+)
+
+type ListEarningsResponseDataItemResourceSix struct {
+	// The referred business that qualified.
+	BusinessID string    `json:"business_id" url:"business_id"`
+	CreatedAt  time.Time `json:"created_at" url:"created_at"`
+	// The referral link reward the business qualified for, prefixed `prwd_`.
+	ID     string                                        `json:"id" url:"id"`
+	Object ListEarningsResponseDataItemResourceSixObject `json:"object" url:"object"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (l *ListEarningsResponseDataItemResourceSix) GetBusinessID() string {
+	if l == nil {
+		return ""
+	}
+	return l.BusinessID
+}
+
+func (l *ListEarningsResponseDataItemResourceSix) GetCreatedAt() time.Time {
+	if l == nil {
+		return time.Time{}
+	}
+	return l.CreatedAt
+}
+
+func (l *ListEarningsResponseDataItemResourceSix) GetID() string {
+	if l == nil {
+		return ""
+	}
+	return l.ID
+}
+
+func (l *ListEarningsResponseDataItemResourceSix) GetObject() ListEarningsResponseDataItemResourceSixObject {
+	if l == nil {
+		return ""
+	}
+	return l.Object
+}
+
+func (l *ListEarningsResponseDataItemResourceSix) GetExtraProperties() map[string]interface{} {
+	if l == nil {
+		return nil
+	}
+	return l.extraProperties
+}
+
+func (l *ListEarningsResponseDataItemResourceSix) require(field *big.Int) {
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
+	}
+	next.Or(next, field)
+	l.explicitFields = next
+}
+
+// SetBusinessID sets the BusinessID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *ListEarningsResponseDataItemResourceSix) SetBusinessID(businessID string) {
+	l.BusinessID = businessID
+	l.require(listEarningsResponseDataItemResourceSixFieldBusinessID)
+}
+
+// SetCreatedAt sets the CreatedAt field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *ListEarningsResponseDataItemResourceSix) SetCreatedAt(createdAt time.Time) {
+	l.CreatedAt = createdAt
+	l.require(listEarningsResponseDataItemResourceSixFieldCreatedAt)
+}
+
+// SetID sets the ID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *ListEarningsResponseDataItemResourceSix) SetID(id string) {
+	l.ID = id
+	l.require(listEarningsResponseDataItemResourceSixFieldID)
+}
+
+// SetObject sets the Object field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *ListEarningsResponseDataItemResourceSix) SetObject(object ListEarningsResponseDataItemResourceSixObject) {
+	l.Object = object
+	l.require(listEarningsResponseDataItemResourceSixFieldObject)
+}
+
+func (l *ListEarningsResponseDataItemResourceSix) UnmarshalJSON(data []byte) error {
+	type embed ListEarningsResponseDataItemResourceSix
+	var unmarshaler = struct {
+		embed
+		CreatedAt *internal.DateTime `json:"created_at"`
+	}{
+		embed: embed(*l),
+	}
+	if err := json.Unmarshal(data, &unmarshaler); err != nil {
+		return err
+	}
+	*l = ListEarningsResponseDataItemResourceSix(unmarshaler.embed)
+	l.CreatedAt = unmarshaler.CreatedAt.Time()
+	extraProperties, err := internal.ExtractExtraProperties(data, *l)
+	if err != nil {
+		return err
+	}
+	l.extraProperties = extraProperties
+	l.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (l *ListEarningsResponseDataItemResourceSix) MarshalJSON() ([]byte, error) {
+	type embed ListEarningsResponseDataItemResourceSix
+	var marshaler = struct {
+		embed
+		CreatedAt *internal.DateTime `json:"created_at"`
+	}{
+		embed:     embed(*l),
+		CreatedAt: internal.NewDateTime(l.CreatedAt),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, l.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (l *ListEarningsResponseDataItemResourceSix) String() string {
+	if l == nil {
+		return "<nil>"
+	}
+	if len(l.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(l.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(l); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", l)
+}
+
+type ListEarningsResponseDataItemResourceSixObject string
+
+const (
+	ListEarningsResponseDataItemResourceSixObjectPartnerReward ListEarningsResponseDataItemResourceSixObject = "partner_reward"
+)
+
+func NewListEarningsResponseDataItemResourceSixObjectFromString(s string) (ListEarningsResponseDataItemResourceSixObject, error) {
+	switch s {
+	case "partner_reward":
+		return ListEarningsResponseDataItemResourceSixObjectPartnerReward, nil
+	}
+	var t ListEarningsResponseDataItemResourceSixObject
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (l ListEarningsResponseDataItemResourceSixObject) Ptr() *ListEarningsResponseDataItemResourceSixObject {
 	return &l
 }
 

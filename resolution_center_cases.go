@@ -3609,6 +3609,7 @@ const (
 	ListResolutionCenterCasesRequestPaymentMethodsItemInternationalBankWire  ListResolutionCenterCasesRequestPaymentMethodsItem = "international_bank_wire"
 	ListResolutionCenterCasesRequestPaymentMethodsItemKakaoPay               ListResolutionCenterCasesRequestPaymentMethodsItem = "kakao_pay"
 	ListResolutionCenterCasesRequestPaymentMethodsItemKlarna                 ListResolutionCenterCasesRequestPaymentMethodsItem = "klarna"
+	ListResolutionCenterCasesRequestPaymentMethodsItemKlarnaPayLater         ListResolutionCenterCasesRequestPaymentMethodsItem = "klarna_pay_later"
 	ListResolutionCenterCasesRequestPaymentMethodsItemKlarnaPayNow           ListResolutionCenterCasesRequestPaymentMethodsItem = "klarna_pay_now"
 	ListResolutionCenterCasesRequestPaymentMethodsItemKonbini                ListResolutionCenterCasesRequestPaymentMethodsItem = "konbini"
 	ListResolutionCenterCasesRequestPaymentMethodsItemKrCard                 ListResolutionCenterCasesRequestPaymentMethodsItem = "kr_card"
@@ -3905,6 +3906,8 @@ func NewListResolutionCenterCasesRequestPaymentMethodsItemFromString(s string) (
 		return ListResolutionCenterCasesRequestPaymentMethodsItemKakaoPay, nil
 	case "klarna":
 		return ListResolutionCenterCasesRequestPaymentMethodsItemKlarna, nil
+	case "klarna_pay_later":
+		return ListResolutionCenterCasesRequestPaymentMethodsItemKlarnaPayLater, nil
 	case "klarna_pay_now":
 		return ListResolutionCenterCasesRequestPaymentMethodsItemKlarnaPayNow, nil
 	case "konbini":
@@ -5552,6 +5555,7 @@ const (
 	SummaryResolutionCenterCasesRequestPaymentMethodsItemInternationalBankWire  SummaryResolutionCenterCasesRequestPaymentMethodsItem = "international_bank_wire"
 	SummaryResolutionCenterCasesRequestPaymentMethodsItemKakaoPay               SummaryResolutionCenterCasesRequestPaymentMethodsItem = "kakao_pay"
 	SummaryResolutionCenterCasesRequestPaymentMethodsItemKlarna                 SummaryResolutionCenterCasesRequestPaymentMethodsItem = "klarna"
+	SummaryResolutionCenterCasesRequestPaymentMethodsItemKlarnaPayLater         SummaryResolutionCenterCasesRequestPaymentMethodsItem = "klarna_pay_later"
 	SummaryResolutionCenterCasesRequestPaymentMethodsItemKlarnaPayNow           SummaryResolutionCenterCasesRequestPaymentMethodsItem = "klarna_pay_now"
 	SummaryResolutionCenterCasesRequestPaymentMethodsItemKonbini                SummaryResolutionCenterCasesRequestPaymentMethodsItem = "konbini"
 	SummaryResolutionCenterCasesRequestPaymentMethodsItemKrCard                 SummaryResolutionCenterCasesRequestPaymentMethodsItem = "kr_card"
@@ -5848,6 +5852,8 @@ func NewSummaryResolutionCenterCasesRequestPaymentMethodsItemFromString(s string
 		return SummaryResolutionCenterCasesRequestPaymentMethodsItemKakaoPay, nil
 	case "klarna":
 		return SummaryResolutionCenterCasesRequestPaymentMethodsItemKlarna, nil
+	case "klarna_pay_later":
+		return SummaryResolutionCenterCasesRequestPaymentMethodsItemKlarnaPayLater, nil
 	case "klarna_pay_now":
 		return SummaryResolutionCenterCasesRequestPaymentMethodsItemKlarnaPayNow, nil
 	case "konbini":

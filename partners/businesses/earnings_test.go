@@ -2758,6 +2758,39 @@ func TestGettersListEarningsResponseDataItemResource(t *testing.T) {
 		_ = obj.GetListEarningsResponseDataItemResourceMerchantName() // Should return zero value
 	})
 
+	t.Run("GetListEarningsResponseDataItemResourceFour", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ListEarningsResponseDataItemResource{}
+		var expected *ListEarningsResponseDataItemResourceFour
+		obj.ListEarningsResponseDataItemResourceFour = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetListEarningsResponseDataItemResourceFour(), "getter should return the property value")
+	})
+
+	t.Run("GetListEarningsResponseDataItemResourceFour_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ListEarningsResponseDataItemResource{}
+		obj.ListEarningsResponseDataItemResourceFour = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetListEarningsResponseDataItemResourceFour(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetListEarningsResponseDataItemResourceFour_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *ListEarningsResponseDataItemResource
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetListEarningsResponseDataItemResourceFour() // Should return zero value
+	})
+
 	t.Run("GetListEarningsResponseDataItemResourceSlug", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
@@ -2791,28 +2824,28 @@ func TestGettersListEarningsResponseDataItemResource(t *testing.T) {
 		_ = obj.GetListEarningsResponseDataItemResourceSlug() // Should return zero value
 	})
 
-	t.Run("GetListEarningsResponseDataItemResourceFive", func(t *testing.T) {
+	t.Run("GetListEarningsResponseDataItemResourceSix", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
 		obj := &ListEarningsResponseDataItemResource{}
-		var expected *ListEarningsResponseDataItemResourceFive
-		obj.ListEarningsResponseDataItemResourceFive = expected
+		var expected *ListEarningsResponseDataItemResourceSix
+		obj.ListEarningsResponseDataItemResourceSix = expected
 
 		// Act & Assert
-		assert.Equal(t, expected, obj.GetListEarningsResponseDataItemResourceFive(), "getter should return the property value")
+		assert.Equal(t, expected, obj.GetListEarningsResponseDataItemResourceSix(), "getter should return the property value")
 	})
 
-	t.Run("GetListEarningsResponseDataItemResourceFive_NilValue", func(t *testing.T) {
+	t.Run("GetListEarningsResponseDataItemResourceSix_NilValue", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
 		obj := &ListEarningsResponseDataItemResource{}
-		obj.ListEarningsResponseDataItemResourceFive = nil
+		obj.ListEarningsResponseDataItemResourceSix = nil
 
 		// Act & Assert
-		assert.Nil(t, obj.GetListEarningsResponseDataItemResourceFive(), "getter should return nil when property is nil")
+		assert.Nil(t, obj.GetListEarningsResponseDataItemResourceSix(), "getter should return nil when property is nil")
 	})
 
-	t.Run("GetListEarningsResponseDataItemResourceFive_NilReceiver", func(t *testing.T) {
+	t.Run("GetListEarningsResponseDataItemResourceSix_NilReceiver", func(t *testing.T) {
 		t.Parallel()
 		var obj *ListEarningsResponseDataItemResource
 		// Should not panic - getters should handle nil receiver gracefully
@@ -2821,31 +2854,31 @@ func TestGettersListEarningsResponseDataItemResource(t *testing.T) {
 				t.Errorf("Getter panicked on nil receiver: %v", r)
 			}
 		}()
-		_ = obj.GetListEarningsResponseDataItemResourceFive() // Should return zero value
+		_ = obj.GetListEarningsResponseDataItemResourceSix() // Should return zero value
 	})
 
-	t.Run("GetListEarningsResponseDataItemResourceCreatedAt", func(t *testing.T) {
+	t.Run("GetListEarningsResponseDataItemResourceIncomeSource", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
 		obj := &ListEarningsResponseDataItemResource{}
-		var expected *ListEarningsResponseDataItemResourceCreatedAt
-		obj.ListEarningsResponseDataItemResourceCreatedAt = expected
+		var expected *ListEarningsResponseDataItemResourceIncomeSource
+		obj.ListEarningsResponseDataItemResourceIncomeSource = expected
 
 		// Act & Assert
-		assert.Equal(t, expected, obj.GetListEarningsResponseDataItemResourceCreatedAt(), "getter should return the property value")
+		assert.Equal(t, expected, obj.GetListEarningsResponseDataItemResourceIncomeSource(), "getter should return the property value")
 	})
 
-	t.Run("GetListEarningsResponseDataItemResourceCreatedAt_NilValue", func(t *testing.T) {
+	t.Run("GetListEarningsResponseDataItemResourceIncomeSource_NilValue", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
 		obj := &ListEarningsResponseDataItemResource{}
-		obj.ListEarningsResponseDataItemResourceCreatedAt = nil
+		obj.ListEarningsResponseDataItemResourceIncomeSource = nil
 
 		// Act & Assert
-		assert.Nil(t, obj.GetListEarningsResponseDataItemResourceCreatedAt(), "getter should return nil when property is nil")
+		assert.Nil(t, obj.GetListEarningsResponseDataItemResourceIncomeSource(), "getter should return nil when property is nil")
 	})
 
-	t.Run("GetListEarningsResponseDataItemResourceCreatedAt_NilReceiver", func(t *testing.T) {
+	t.Run("GetListEarningsResponseDataItemResourceIncomeSource_NilReceiver", func(t *testing.T) {
 		t.Parallel()
 		var obj *ListEarningsResponseDataItemResource
 		// Should not panic - getters should handle nil receiver gracefully
@@ -2854,7 +2887,7 @@ func TestGettersListEarningsResponseDataItemResource(t *testing.T) {
 				t.Errorf("Getter panicked on nil receiver: %v", r)
 			}
 		}()
-		_ = obj.GetListEarningsResponseDataItemResourceCreatedAt() // Should return zero value
+		_ = obj.GetListEarningsResponseDataItemResourceIncomeSource() // Should return zero value
 	})
 
 }
@@ -3619,9 +3652,9 @@ func TestSettersMarkExplicitListEarningsResponseDataItemResourceAlternativePayme
 
 }
 
-func TestSettersListEarningsResponseDataItemResourceCreatedAt(t *testing.T) {
+func TestSettersListEarningsResponseDataItemResourceFour(t *testing.T) {
 	t.Run("SetCreatedAt", func(t *testing.T) {
-		obj := &ListEarningsResponseDataItemResourceCreatedAt{}
+		obj := &ListEarningsResponseDataItemResourceFour{}
 		var fernTestValueCreatedAt time.Time
 		obj.SetCreatedAt(fernTestValueCreatedAt)
 		assert.Equal(t, fernTestValueCreatedAt, obj.CreatedAt)
@@ -3629,24 +3662,16 @@ func TestSettersListEarningsResponseDataItemResourceCreatedAt(t *testing.T) {
 	})
 
 	t.Run("SetID", func(t *testing.T) {
-		obj := &ListEarningsResponseDataItemResourceCreatedAt{}
+		obj := &ListEarningsResponseDataItemResourceFour{}
 		var fernTestValueID string
 		obj.SetID(fernTestValueID)
 		assert.Equal(t, fernTestValueID, obj.ID)
 		assert.NotNil(t, obj.explicitFields)
 	})
 
-	t.Run("SetIncomeSource", func(t *testing.T) {
-		obj := &ListEarningsResponseDataItemResourceCreatedAt{}
-		var fernTestValueIncomeSource ListEarningsResponseDataItemResourceCreatedAtIncomeSource
-		obj.SetIncomeSource(fernTestValueIncomeSource)
-		assert.Equal(t, fernTestValueIncomeSource, obj.IncomeSource)
-		assert.NotNil(t, obj.explicitFields)
-	})
-
 	t.Run("SetObject", func(t *testing.T) {
-		obj := &ListEarningsResponseDataItemResourceCreatedAt{}
-		var fernTestValueObject ListEarningsResponseDataItemResourceCreatedAtObject
+		obj := &ListEarningsResponseDataItemResourceFour{}
+		var fernTestValueObject ListEarningsResponseDataItemResourceFourObject
 		obj.SetObject(fernTestValueObject)
 		assert.Equal(t, fernTestValueObject, obj.Object)
 		assert.NotNil(t, obj.explicitFields)
@@ -3654,11 +3679,11 @@ func TestSettersListEarningsResponseDataItemResourceCreatedAt(t *testing.T) {
 
 }
 
-func TestGettersListEarningsResponseDataItemResourceCreatedAt(t *testing.T) {
+func TestGettersListEarningsResponseDataItemResourceFour(t *testing.T) {
 	t.Run("GetCreatedAt", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &ListEarningsResponseDataItemResourceCreatedAt{}
+		obj := &ListEarningsResponseDataItemResourceFour{}
 		var expected time.Time
 		obj.CreatedAt = expected
 
@@ -3668,7 +3693,7 @@ func TestGettersListEarningsResponseDataItemResourceCreatedAt(t *testing.T) {
 
 	t.Run("GetCreatedAt_NilReceiver", func(t *testing.T) {
 		t.Parallel()
-		var obj *ListEarningsResponseDataItemResourceCreatedAt
+		var obj *ListEarningsResponseDataItemResourceFour
 		// Should not panic - getters should handle nil receiver gracefully
 		defer func() {
 			if r := recover(); r != nil {
@@ -3681,7 +3706,7 @@ func TestGettersListEarningsResponseDataItemResourceCreatedAt(t *testing.T) {
 	t.Run("GetID", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &ListEarningsResponseDataItemResourceCreatedAt{}
+		obj := &ListEarningsResponseDataItemResourceFour{}
 		var expected string
 		obj.ID = expected
 
@@ -3691,7 +3716,7 @@ func TestGettersListEarningsResponseDataItemResourceCreatedAt(t *testing.T) {
 
 	t.Run("GetID_NilReceiver", func(t *testing.T) {
 		t.Parallel()
-		var obj *ListEarningsResponseDataItemResourceCreatedAt
+		var obj *ListEarningsResponseDataItemResourceFour
 		// Should not panic - getters should handle nil receiver gracefully
 		defer func() {
 			if r := recover(); r != nil {
@@ -3701,34 +3726,11 @@ func TestGettersListEarningsResponseDataItemResourceCreatedAt(t *testing.T) {
 		_ = obj.GetID() // Should return zero value
 	})
 
-	t.Run("GetIncomeSource", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &ListEarningsResponseDataItemResourceCreatedAt{}
-		var expected ListEarningsResponseDataItemResourceCreatedAtIncomeSource
-		obj.IncomeSource = expected
-
-		// Act & Assert
-		assert.Equal(t, expected, obj.GetIncomeSource(), "getter should return the property value")
-	})
-
-	t.Run("GetIncomeSource_NilReceiver", func(t *testing.T) {
-		t.Parallel()
-		var obj *ListEarningsResponseDataItemResourceCreatedAt
-		// Should not panic - getters should handle nil receiver gracefully
-		defer func() {
-			if r := recover(); r != nil {
-				t.Errorf("Getter panicked on nil receiver: %v", r)
-			}
-		}()
-		_ = obj.GetIncomeSource() // Should return zero value
-	})
-
 	t.Run("GetObject", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &ListEarningsResponseDataItemResourceCreatedAt{}
-		var expected ListEarningsResponseDataItemResourceCreatedAtObject
+		obj := &ListEarningsResponseDataItemResourceFour{}
+		var expected ListEarningsResponseDataItemResourceFourObject
 		obj.Object = expected
 
 		// Act & Assert
@@ -3737,7 +3739,7 @@ func TestGettersListEarningsResponseDataItemResourceCreatedAt(t *testing.T) {
 
 	t.Run("GetObject_NilReceiver", func(t *testing.T) {
 		t.Parallel()
-		var obj *ListEarningsResponseDataItemResourceCreatedAt
+		var obj *ListEarningsResponseDataItemResourceFour
 		// Should not panic - getters should handle nil receiver gracefully
 		defer func() {
 			if r := recover(); r != nil {
@@ -3749,11 +3751,11 @@ func TestGettersListEarningsResponseDataItemResourceCreatedAt(t *testing.T) {
 
 }
 
-func TestSettersMarkExplicitListEarningsResponseDataItemResourceCreatedAt(t *testing.T) {
+func TestSettersMarkExplicitListEarningsResponseDataItemResourceFour(t *testing.T) {
 	t.Run("SetCreatedAt_MarksExplicit", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &ListEarningsResponseDataItemResourceCreatedAt{}
+		obj := &ListEarningsResponseDataItemResourceFour{}
 		var fernTestValueCreatedAt time.Time
 
 		// Act
@@ -3784,7 +3786,233 @@ func TestSettersMarkExplicitListEarningsResponseDataItemResourceCreatedAt(t *tes
 	t.Run("SetID_MarksExplicit", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &ListEarningsResponseDataItemResourceCreatedAt{}
+		obj := &ListEarningsResponseDataItemResourceFour{}
+		var fernTestValueID string
+
+		// Act
+		obj.SetID(fernTestValueID)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetObject_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ListEarningsResponseDataItemResourceFour{}
+		var fernTestValueObject ListEarningsResponseDataItemResourceFourObject
+
+		// Act
+		obj.SetObject(fernTestValueObject)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+}
+
+func TestSettersListEarningsResponseDataItemResourceIncomeSource(t *testing.T) {
+	t.Run("SetCreatedAt", func(t *testing.T) {
+		obj := &ListEarningsResponseDataItemResourceIncomeSource{}
+		var fernTestValueCreatedAt time.Time
+		obj.SetCreatedAt(fernTestValueCreatedAt)
+		assert.Equal(t, fernTestValueCreatedAt, obj.CreatedAt)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetID", func(t *testing.T) {
+		obj := &ListEarningsResponseDataItemResourceIncomeSource{}
+		var fernTestValueID string
+		obj.SetID(fernTestValueID)
+		assert.Equal(t, fernTestValueID, obj.ID)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetIncomeSource", func(t *testing.T) {
+		obj := &ListEarningsResponseDataItemResourceIncomeSource{}
+		var fernTestValueIncomeSource ListEarningsResponseDataItemResourceIncomeSourceIncomeSource
+		obj.SetIncomeSource(fernTestValueIncomeSource)
+		assert.Equal(t, fernTestValueIncomeSource, obj.IncomeSource)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetObject", func(t *testing.T) {
+		obj := &ListEarningsResponseDataItemResourceIncomeSource{}
+		var fernTestValueObject ListEarningsResponseDataItemResourceIncomeSourceObject
+		obj.SetObject(fernTestValueObject)
+		assert.Equal(t, fernTestValueObject, obj.Object)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+}
+
+func TestGettersListEarningsResponseDataItemResourceIncomeSource(t *testing.T) {
+	t.Run("GetCreatedAt", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ListEarningsResponseDataItemResourceIncomeSource{}
+		var expected time.Time
+		obj.CreatedAt = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetCreatedAt(), "getter should return the property value")
+	})
+
+	t.Run("GetCreatedAt_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *ListEarningsResponseDataItemResourceIncomeSource
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetCreatedAt() // Should return zero value
+	})
+
+	t.Run("GetID", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ListEarningsResponseDataItemResourceIncomeSource{}
+		var expected string
+		obj.ID = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetID(), "getter should return the property value")
+	})
+
+	t.Run("GetID_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *ListEarningsResponseDataItemResourceIncomeSource
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetID() // Should return zero value
+	})
+
+	t.Run("GetIncomeSource", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ListEarningsResponseDataItemResourceIncomeSource{}
+		var expected ListEarningsResponseDataItemResourceIncomeSourceIncomeSource
+		obj.IncomeSource = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetIncomeSource(), "getter should return the property value")
+	})
+
+	t.Run("GetIncomeSource_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *ListEarningsResponseDataItemResourceIncomeSource
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetIncomeSource() // Should return zero value
+	})
+
+	t.Run("GetObject", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ListEarningsResponseDataItemResourceIncomeSource{}
+		var expected ListEarningsResponseDataItemResourceIncomeSourceObject
+		obj.Object = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetObject(), "getter should return the property value")
+	})
+
+	t.Run("GetObject_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *ListEarningsResponseDataItemResourceIncomeSource
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetObject() // Should return zero value
+	})
+
+}
+
+func TestSettersMarkExplicitListEarningsResponseDataItemResourceIncomeSource(t *testing.T) {
+	t.Run("SetCreatedAt_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ListEarningsResponseDataItemResourceIncomeSource{}
+		var fernTestValueCreatedAt time.Time
+
+		// Act
+		obj.SetCreatedAt(fernTestValueCreatedAt)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetID_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ListEarningsResponseDataItemResourceIncomeSource{}
 		var fernTestValueID string
 
 		// Act
@@ -3815,8 +4043,8 @@ func TestSettersMarkExplicitListEarningsResponseDataItemResourceCreatedAt(t *tes
 	t.Run("SetIncomeSource_MarksExplicit", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &ListEarningsResponseDataItemResourceCreatedAt{}
-		var fernTestValueIncomeSource ListEarningsResponseDataItemResourceCreatedAtIncomeSource
+		obj := &ListEarningsResponseDataItemResourceIncomeSource{}
+		var fernTestValueIncomeSource ListEarningsResponseDataItemResourceIncomeSourceIncomeSource
 
 		// Act
 		obj.SetIncomeSource(fernTestValueIncomeSource)
@@ -3846,265 +4074,8 @@ func TestSettersMarkExplicitListEarningsResponseDataItemResourceCreatedAt(t *tes
 	t.Run("SetObject_MarksExplicit", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &ListEarningsResponseDataItemResourceCreatedAt{}
-		var fernTestValueObject ListEarningsResponseDataItemResourceCreatedAtObject
-
-		// Act
-		obj.SetObject(fernTestValueObject)
-
-		// Assert - object with explicitly set field can be marshaled/unmarshaled
-		bytes, err := json.Marshal(obj)
-		require.NoError(t, err, "marshaling should succeed for test setup")
-
-		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
-		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
-		if len(bytes) > 0 && bytes[0] == '{' {
-			// JSON object - unmarshal into map
-			var unmarshaled map[string]interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		} else {
-			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
-			var unmarshaled interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		}
-
-		// Note: This does not explicitly assert the presence of a specific JSON field
-		// It verifies that setting a field via setter allows successful JSON round-trip
-	})
-
-}
-
-func TestSettersListEarningsResponseDataItemResourceFive(t *testing.T) {
-	t.Run("SetBusinessID", func(t *testing.T) {
-		obj := &ListEarningsResponseDataItemResourceFive{}
-		var fernTestValueBusinessID string
-		obj.SetBusinessID(fernTestValueBusinessID)
-		assert.Equal(t, fernTestValueBusinessID, obj.BusinessID)
-		assert.NotNil(t, obj.explicitFields)
-	})
-
-	t.Run("SetCreatedAt", func(t *testing.T) {
-		obj := &ListEarningsResponseDataItemResourceFive{}
-		var fernTestValueCreatedAt time.Time
-		obj.SetCreatedAt(fernTestValueCreatedAt)
-		assert.Equal(t, fernTestValueCreatedAt, obj.CreatedAt)
-		assert.NotNil(t, obj.explicitFields)
-	})
-
-	t.Run("SetID", func(t *testing.T) {
-		obj := &ListEarningsResponseDataItemResourceFive{}
-		var fernTestValueID string
-		obj.SetID(fernTestValueID)
-		assert.Equal(t, fernTestValueID, obj.ID)
-		assert.NotNil(t, obj.explicitFields)
-	})
-
-	t.Run("SetObject", func(t *testing.T) {
-		obj := &ListEarningsResponseDataItemResourceFive{}
-		var fernTestValueObject ListEarningsResponseDataItemResourceFiveObject
-		obj.SetObject(fernTestValueObject)
-		assert.Equal(t, fernTestValueObject, obj.Object)
-		assert.NotNil(t, obj.explicitFields)
-	})
-
-}
-
-func TestGettersListEarningsResponseDataItemResourceFive(t *testing.T) {
-	t.Run("GetBusinessID", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &ListEarningsResponseDataItemResourceFive{}
-		var expected string
-		obj.BusinessID = expected
-
-		// Act & Assert
-		assert.Equal(t, expected, obj.GetBusinessID(), "getter should return the property value")
-	})
-
-	t.Run("GetBusinessID_NilReceiver", func(t *testing.T) {
-		t.Parallel()
-		var obj *ListEarningsResponseDataItemResourceFive
-		// Should not panic - getters should handle nil receiver gracefully
-		defer func() {
-			if r := recover(); r != nil {
-				t.Errorf("Getter panicked on nil receiver: %v", r)
-			}
-		}()
-		_ = obj.GetBusinessID() // Should return zero value
-	})
-
-	t.Run("GetCreatedAt", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &ListEarningsResponseDataItemResourceFive{}
-		var expected time.Time
-		obj.CreatedAt = expected
-
-		// Act & Assert
-		assert.Equal(t, expected, obj.GetCreatedAt(), "getter should return the property value")
-	})
-
-	t.Run("GetCreatedAt_NilReceiver", func(t *testing.T) {
-		t.Parallel()
-		var obj *ListEarningsResponseDataItemResourceFive
-		// Should not panic - getters should handle nil receiver gracefully
-		defer func() {
-			if r := recover(); r != nil {
-				t.Errorf("Getter panicked on nil receiver: %v", r)
-			}
-		}()
-		_ = obj.GetCreatedAt() // Should return zero value
-	})
-
-	t.Run("GetID", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &ListEarningsResponseDataItemResourceFive{}
-		var expected string
-		obj.ID = expected
-
-		// Act & Assert
-		assert.Equal(t, expected, obj.GetID(), "getter should return the property value")
-	})
-
-	t.Run("GetID_NilReceiver", func(t *testing.T) {
-		t.Parallel()
-		var obj *ListEarningsResponseDataItemResourceFive
-		// Should not panic - getters should handle nil receiver gracefully
-		defer func() {
-			if r := recover(); r != nil {
-				t.Errorf("Getter panicked on nil receiver: %v", r)
-			}
-		}()
-		_ = obj.GetID() // Should return zero value
-	})
-
-	t.Run("GetObject", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &ListEarningsResponseDataItemResourceFive{}
-		var expected ListEarningsResponseDataItemResourceFiveObject
-		obj.Object = expected
-
-		// Act & Assert
-		assert.Equal(t, expected, obj.GetObject(), "getter should return the property value")
-	})
-
-	t.Run("GetObject_NilReceiver", func(t *testing.T) {
-		t.Parallel()
-		var obj *ListEarningsResponseDataItemResourceFive
-		// Should not panic - getters should handle nil receiver gracefully
-		defer func() {
-			if r := recover(); r != nil {
-				t.Errorf("Getter panicked on nil receiver: %v", r)
-			}
-		}()
-		_ = obj.GetObject() // Should return zero value
-	})
-
-}
-
-func TestSettersMarkExplicitListEarningsResponseDataItemResourceFive(t *testing.T) {
-	t.Run("SetBusinessID_MarksExplicit", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &ListEarningsResponseDataItemResourceFive{}
-		var fernTestValueBusinessID string
-
-		// Act
-		obj.SetBusinessID(fernTestValueBusinessID)
-
-		// Assert - object with explicitly set field can be marshaled/unmarshaled
-		bytes, err := json.Marshal(obj)
-		require.NoError(t, err, "marshaling should succeed for test setup")
-
-		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
-		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
-		if len(bytes) > 0 && bytes[0] == '{' {
-			// JSON object - unmarshal into map
-			var unmarshaled map[string]interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		} else {
-			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
-			var unmarshaled interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		}
-
-		// Note: This does not explicitly assert the presence of a specific JSON field
-		// It verifies that setting a field via setter allows successful JSON round-trip
-	})
-
-	t.Run("SetCreatedAt_MarksExplicit", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &ListEarningsResponseDataItemResourceFive{}
-		var fernTestValueCreatedAt time.Time
-
-		// Act
-		obj.SetCreatedAt(fernTestValueCreatedAt)
-
-		// Assert - object with explicitly set field can be marshaled/unmarshaled
-		bytes, err := json.Marshal(obj)
-		require.NoError(t, err, "marshaling should succeed for test setup")
-
-		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
-		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
-		if len(bytes) > 0 && bytes[0] == '{' {
-			// JSON object - unmarshal into map
-			var unmarshaled map[string]interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		} else {
-			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
-			var unmarshaled interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		}
-
-		// Note: This does not explicitly assert the presence of a specific JSON field
-		// It verifies that setting a field via setter allows successful JSON round-trip
-	})
-
-	t.Run("SetID_MarksExplicit", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &ListEarningsResponseDataItemResourceFive{}
-		var fernTestValueID string
-
-		// Act
-		obj.SetID(fernTestValueID)
-
-		// Assert - object with explicitly set field can be marshaled/unmarshaled
-		bytes, err := json.Marshal(obj)
-		require.NoError(t, err, "marshaling should succeed for test setup")
-
-		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
-		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
-		if len(bytes) > 0 && bytes[0] == '{' {
-			// JSON object - unmarshal into map
-			var unmarshaled map[string]interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		} else {
-			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
-			var unmarshaled interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		}
-
-		// Note: This does not explicitly assert the presence of a specific JSON field
-		// It verifies that setting a field via setter allows successful JSON round-trip
-	})
-
-	t.Run("SetObject_MarksExplicit", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &ListEarningsResponseDataItemResourceFive{}
-		var fernTestValueObject ListEarningsResponseDataItemResourceFiveObject
+		obj := &ListEarningsResponseDataItemResourceIncomeSource{}
+		var fernTestValueObject ListEarningsResponseDataItemResourceIncomeSourceObject
 
 		// Act
 		obj.SetObject(fernTestValueObject)
@@ -4701,6 +4672,263 @@ func TestSettersMarkExplicitListEarningsResponseDataItemResourceOne(t *testing.T
 		// Arrange
 		obj := &ListEarningsResponseDataItemResourceOne{}
 		var fernTestValueObject ListEarningsResponseDataItemResourceOneObject
+
+		// Act
+		obj.SetObject(fernTestValueObject)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+}
+
+func TestSettersListEarningsResponseDataItemResourceSix(t *testing.T) {
+	t.Run("SetBusinessID", func(t *testing.T) {
+		obj := &ListEarningsResponseDataItemResourceSix{}
+		var fernTestValueBusinessID string
+		obj.SetBusinessID(fernTestValueBusinessID)
+		assert.Equal(t, fernTestValueBusinessID, obj.BusinessID)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetCreatedAt", func(t *testing.T) {
+		obj := &ListEarningsResponseDataItemResourceSix{}
+		var fernTestValueCreatedAt time.Time
+		obj.SetCreatedAt(fernTestValueCreatedAt)
+		assert.Equal(t, fernTestValueCreatedAt, obj.CreatedAt)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetID", func(t *testing.T) {
+		obj := &ListEarningsResponseDataItemResourceSix{}
+		var fernTestValueID string
+		obj.SetID(fernTestValueID)
+		assert.Equal(t, fernTestValueID, obj.ID)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetObject", func(t *testing.T) {
+		obj := &ListEarningsResponseDataItemResourceSix{}
+		var fernTestValueObject ListEarningsResponseDataItemResourceSixObject
+		obj.SetObject(fernTestValueObject)
+		assert.Equal(t, fernTestValueObject, obj.Object)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+}
+
+func TestGettersListEarningsResponseDataItemResourceSix(t *testing.T) {
+	t.Run("GetBusinessID", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ListEarningsResponseDataItemResourceSix{}
+		var expected string
+		obj.BusinessID = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetBusinessID(), "getter should return the property value")
+	})
+
+	t.Run("GetBusinessID_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *ListEarningsResponseDataItemResourceSix
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetBusinessID() // Should return zero value
+	})
+
+	t.Run("GetCreatedAt", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ListEarningsResponseDataItemResourceSix{}
+		var expected time.Time
+		obj.CreatedAt = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetCreatedAt(), "getter should return the property value")
+	})
+
+	t.Run("GetCreatedAt_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *ListEarningsResponseDataItemResourceSix
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetCreatedAt() // Should return zero value
+	})
+
+	t.Run("GetID", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ListEarningsResponseDataItemResourceSix{}
+		var expected string
+		obj.ID = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetID(), "getter should return the property value")
+	})
+
+	t.Run("GetID_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *ListEarningsResponseDataItemResourceSix
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetID() // Should return zero value
+	})
+
+	t.Run("GetObject", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ListEarningsResponseDataItemResourceSix{}
+		var expected ListEarningsResponseDataItemResourceSixObject
+		obj.Object = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetObject(), "getter should return the property value")
+	})
+
+	t.Run("GetObject_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *ListEarningsResponseDataItemResourceSix
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetObject() // Should return zero value
+	})
+
+}
+
+func TestSettersMarkExplicitListEarningsResponseDataItemResourceSix(t *testing.T) {
+	t.Run("SetBusinessID_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ListEarningsResponseDataItemResourceSix{}
+		var fernTestValueBusinessID string
+
+		// Act
+		obj.SetBusinessID(fernTestValueBusinessID)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetCreatedAt_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ListEarningsResponseDataItemResourceSix{}
+		var fernTestValueCreatedAt time.Time
+
+		// Act
+		obj.SetCreatedAt(fernTestValueCreatedAt)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetID_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ListEarningsResponseDataItemResourceSix{}
+		var fernTestValueID string
+
+		// Act
+		obj.SetID(fernTestValueID)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetObject_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ListEarningsResponseDataItemResourceSix{}
+		var fernTestValueObject ListEarningsResponseDataItemResourceSixObject
 
 		// Act
 		obj.SetObject(fernTestValueObject)
@@ -5833,11 +6061,11 @@ func TestJSONMarshalingListEarningsResponseDataItemResourceAlternativePaymentMet
 	})
 }
 
-func TestJSONMarshalingListEarningsResponseDataItemResourceCreatedAt(t *testing.T) {
+func TestJSONMarshalingListEarningsResponseDataItemResourceFour(t *testing.T) {
 	t.Run("MarshalUnmarshal", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &ListEarningsResponseDataItemResourceCreatedAt{}
+		obj := &ListEarningsResponseDataItemResourceFour{}
 
 		// Act - Marshal to JSON
 		data, err := json.Marshal(obj)
@@ -5846,31 +6074,31 @@ func TestJSONMarshalingListEarningsResponseDataItemResourceCreatedAt(t *testing.
 		assert.NotEmpty(t, data, "marshaled data should not be empty")
 
 		// Unmarshal back and verify round-trip
-		var unmarshaled ListEarningsResponseDataItemResourceCreatedAt
+		var unmarshaled ListEarningsResponseDataItemResourceFour
 		err = json.Unmarshal(data, &unmarshaled)
 		assert.NoError(t, err, "round-trip unmarshal should succeed")
 	})
 
 	t.Run("UnmarshalInvalidJSON", func(t *testing.T) {
 		t.Parallel()
-		var obj ListEarningsResponseDataItemResourceCreatedAt
+		var obj ListEarningsResponseDataItemResourceFour
 		err := json.Unmarshal([]byte(`{invalid json}`), &obj)
 		assert.Error(t, err, "unmarshaling invalid JSON should return an error")
 	})
 
 	t.Run("UnmarshalEmptyObject", func(t *testing.T) {
 		t.Parallel()
-		var obj ListEarningsResponseDataItemResourceCreatedAt
+		var obj ListEarningsResponseDataItemResourceFour
 		err := json.Unmarshal([]byte(`{}`), &obj)
 		assert.NoError(t, err, "unmarshaling empty object should succeed")
 	})
 }
 
-func TestJSONMarshalingListEarningsResponseDataItemResourceFive(t *testing.T) {
+func TestJSONMarshalingListEarningsResponseDataItemResourceIncomeSource(t *testing.T) {
 	t.Run("MarshalUnmarshal", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &ListEarningsResponseDataItemResourceFive{}
+		obj := &ListEarningsResponseDataItemResourceIncomeSource{}
 
 		// Act - Marshal to JSON
 		data, err := json.Marshal(obj)
@@ -5879,21 +6107,21 @@ func TestJSONMarshalingListEarningsResponseDataItemResourceFive(t *testing.T) {
 		assert.NotEmpty(t, data, "marshaled data should not be empty")
 
 		// Unmarshal back and verify round-trip
-		var unmarshaled ListEarningsResponseDataItemResourceFive
+		var unmarshaled ListEarningsResponseDataItemResourceIncomeSource
 		err = json.Unmarshal(data, &unmarshaled)
 		assert.NoError(t, err, "round-trip unmarshal should succeed")
 	})
 
 	t.Run("UnmarshalInvalidJSON", func(t *testing.T) {
 		t.Parallel()
-		var obj ListEarningsResponseDataItemResourceFive
+		var obj ListEarningsResponseDataItemResourceIncomeSource
 		err := json.Unmarshal([]byte(`{invalid json}`), &obj)
 		assert.Error(t, err, "unmarshaling invalid JSON should return an error")
 	})
 
 	t.Run("UnmarshalEmptyObject", func(t *testing.T) {
 		t.Parallel()
-		var obj ListEarningsResponseDataItemResourceFive
+		var obj ListEarningsResponseDataItemResourceIncomeSource
 		err := json.Unmarshal([]byte(`{}`), &obj)
 		assert.NoError(t, err, "unmarshaling empty object should succeed")
 	})
@@ -5960,6 +6188,39 @@ func TestJSONMarshalingListEarningsResponseDataItemResourceOne(t *testing.T) {
 	t.Run("UnmarshalEmptyObject", func(t *testing.T) {
 		t.Parallel()
 		var obj ListEarningsResponseDataItemResourceOne
+		err := json.Unmarshal([]byte(`{}`), &obj)
+		assert.NoError(t, err, "unmarshaling empty object should succeed")
+	})
+}
+
+func TestJSONMarshalingListEarningsResponseDataItemResourceSix(t *testing.T) {
+	t.Run("MarshalUnmarshal", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ListEarningsResponseDataItemResourceSix{}
+
+		// Act - Marshal to JSON
+		data, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed")
+		assert.NotNil(t, data, "marshaled data should not be nil")
+		assert.NotEmpty(t, data, "marshaled data should not be empty")
+
+		// Unmarshal back and verify round-trip
+		var unmarshaled ListEarningsResponseDataItemResourceSix
+		err = json.Unmarshal(data, &unmarshaled)
+		assert.NoError(t, err, "round-trip unmarshal should succeed")
+	})
+
+	t.Run("UnmarshalInvalidJSON", func(t *testing.T) {
+		t.Parallel()
+		var obj ListEarningsResponseDataItemResourceSix
+		err := json.Unmarshal([]byte(`{invalid json}`), &obj)
+		assert.Error(t, err, "unmarshaling invalid JSON should return an error")
+	})
+
+	t.Run("UnmarshalEmptyObject", func(t *testing.T) {
+		t.Parallel()
+		var obj ListEarningsResponseDataItemResourceSix
 		err := json.Unmarshal([]byte(`{}`), &obj)
 		assert.NoError(t, err, "unmarshaling empty object should succeed")
 	})
@@ -6537,33 +6798,33 @@ func TestStringListEarningsResponseDataItemResourceAlternativePaymentMethodAlter
 	})
 }
 
-func TestStringListEarningsResponseDataItemResourceCreatedAt(t *testing.T) {
+func TestStringListEarningsResponseDataItemResourceFour(t *testing.T) {
 	t.Run("StringMethod", func(t *testing.T) {
 		t.Parallel()
-		obj := &ListEarningsResponseDataItemResourceCreatedAt{}
+		obj := &ListEarningsResponseDataItemResourceFour{}
 		result := obj.String()
 		assert.NotEmpty(t, result, "String() should return a non-empty representation")
 	})
 
 	t.Run("StringMethod_NilReceiver", func(t *testing.T) {
 		t.Parallel()
-		var obj *ListEarningsResponseDataItemResourceCreatedAt
+		var obj *ListEarningsResponseDataItemResourceFour
 		result := obj.String()
 		assert.Equal(t, "<nil>", result, "String() should return <nil> for nil receiver")
 	})
 }
 
-func TestStringListEarningsResponseDataItemResourceFive(t *testing.T) {
+func TestStringListEarningsResponseDataItemResourceIncomeSource(t *testing.T) {
 	t.Run("StringMethod", func(t *testing.T) {
 		t.Parallel()
-		obj := &ListEarningsResponseDataItemResourceFive{}
+		obj := &ListEarningsResponseDataItemResourceIncomeSource{}
 		result := obj.String()
 		assert.NotEmpty(t, result, "String() should return a non-empty representation")
 	})
 
 	t.Run("StringMethod_NilReceiver", func(t *testing.T) {
 		t.Parallel()
-		var obj *ListEarningsResponseDataItemResourceFive
+		var obj *ListEarningsResponseDataItemResourceIncomeSource
 		result := obj.String()
 		assert.Equal(t, "<nil>", result, "String() should return <nil> for nil receiver")
 	})
@@ -6596,6 +6857,22 @@ func TestStringListEarningsResponseDataItemResourceOne(t *testing.T) {
 	t.Run("StringMethod_NilReceiver", func(t *testing.T) {
 		t.Parallel()
 		var obj *ListEarningsResponseDataItemResourceOne
+		result := obj.String()
+		assert.Equal(t, "<nil>", result, "String() should return <nil> for nil receiver")
+	})
+}
+
+func TestStringListEarningsResponseDataItemResourceSix(t *testing.T) {
+	t.Run("StringMethod", func(t *testing.T) {
+		t.Parallel()
+		obj := &ListEarningsResponseDataItemResourceSix{}
+		result := obj.String()
+		assert.NotEmpty(t, result, "String() should return a non-empty representation")
+	})
+
+	t.Run("StringMethod_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *ListEarningsResponseDataItemResourceSix
 		result := obj.String()
 		assert.Equal(t, "<nil>", result, "String() should return <nil> for nil receiver")
 	})
@@ -7028,91 +7305,113 @@ func TestEnumListEarningsResponseDataItemResourceAlternativePaymentMethodObject(
 	})
 }
 
-func TestEnumListEarningsResponseDataItemResourceCreatedAtIncomeSource(t *testing.T) {
+func TestEnumListEarningsResponseDataItemResourceFourObject(t *testing.T) {
+	t.Run("NewFromString_trade", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewListEarningsResponseDataItemResourceFourObjectFromString("trade")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ListEarningsResponseDataItemResourceFourObject("trade"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_Invalid", func(t *testing.T) {
+		_, err := NewListEarningsResponseDataItemResourceFourObjectFromString("invalid_value_that_does_not_exist")
+		assert.Error(t, err)
+	})
+
+	t.Run("Ptr", func(t *testing.T) {
+		val, err := NewListEarningsResponseDataItemResourceFourObjectFromString("trade")
+		assert.NoError(t, err)
+		ptr := val.Ptr()
+		assert.NotNil(t, ptr)
+		assert.Equal(t, val, *ptr)
+	})
+}
+
+func TestEnumListEarningsResponseDataItemResourceIncomeSourceIncomeSource(t *testing.T) {
 	t.Run("NewFromString_sales", func(t *testing.T) {
 		t.Parallel()
-		val, err := NewListEarningsResponseDataItemResourceCreatedAtIncomeSourceFromString("sales")
+		val, err := NewListEarningsResponseDataItemResourceIncomeSourceIncomeSourceFromString("sales")
 		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, ListEarningsResponseDataItemResourceCreatedAtIncomeSource("sales"), val, "enum value should match expected wire value")
+		assert.Equal(t, ListEarningsResponseDataItemResourceIncomeSourceIncomeSource("sales"), val, "enum value should match expected wire value")
 	})
 
 	t.Run("NewFromString_ad_spend", func(t *testing.T) {
 		t.Parallel()
-		val, err := NewListEarningsResponseDataItemResourceCreatedAtIncomeSourceFromString("ad_spend")
+		val, err := NewListEarningsResponseDataItemResourceIncomeSourceIncomeSourceFromString("ad_spend")
 		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, ListEarningsResponseDataItemResourceCreatedAtIncomeSource("ad_spend"), val, "enum value should match expected wire value")
+		assert.Equal(t, ListEarningsResponseDataItemResourceIncomeSourceIncomeSource("ad_spend"), val, "enum value should match expected wire value")
 	})
 
 	t.Run("NewFromString_transfer", func(t *testing.T) {
 		t.Parallel()
-		val, err := NewListEarningsResponseDataItemResourceCreatedAtIncomeSourceFromString("transfer")
+		val, err := NewListEarningsResponseDataItemResourceIncomeSourceIncomeSourceFromString("transfer")
 		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, ListEarningsResponseDataItemResourceCreatedAtIncomeSource("transfer"), val, "enum value should match expected wire value")
+		assert.Equal(t, ListEarningsResponseDataItemResourceIncomeSourceIncomeSource("transfer"), val, "enum value should match expected wire value")
 	})
 
 	t.Run("NewFromString_card_interchange", func(t *testing.T) {
 		t.Parallel()
-		val, err := NewListEarningsResponseDataItemResourceCreatedAtIncomeSourceFromString("card_interchange")
+		val, err := NewListEarningsResponseDataItemResourceIncomeSourceIncomeSourceFromString("card_interchange")
 		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, ListEarningsResponseDataItemResourceCreatedAtIncomeSource("card_interchange"), val, "enum value should match expected wire value")
+		assert.Equal(t, ListEarningsResponseDataItemResourceIncomeSourceIncomeSource("card_interchange"), val, "enum value should match expected wire value")
 	})
 
 	t.Run("NewFromString_withdrawal", func(t *testing.T) {
 		t.Parallel()
-		val, err := NewListEarningsResponseDataItemResourceCreatedAtIncomeSourceFromString("withdrawal")
+		val, err := NewListEarningsResponseDataItemResourceIncomeSourceIncomeSourceFromString("withdrawal")
 		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, ListEarningsResponseDataItemResourceCreatedAtIncomeSource("withdrawal"), val, "enum value should match expected wire value")
+		assert.Equal(t, ListEarningsResponseDataItemResourceIncomeSourceIncomeSource("withdrawal"), val, "enum value should match expected wire value")
 	})
 
 	t.Run("NewFromString_business_referral", func(t *testing.T) {
 		t.Parallel()
-		val, err := NewListEarningsResponseDataItemResourceCreatedAtIncomeSourceFromString("business_referral")
+		val, err := NewListEarningsResponseDataItemResourceIncomeSourceIncomeSourceFromString("business_referral")
 		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, ListEarningsResponseDataItemResourceCreatedAtIncomeSource("business_referral"), val, "enum value should match expected wire value")
+		assert.Equal(t, ListEarningsResponseDataItemResourceIncomeSourceIncomeSource("business_referral"), val, "enum value should match expected wire value")
 	})
 
 	t.Run("NewFromString_onboarding_reward", func(t *testing.T) {
 		t.Parallel()
-		val, err := NewListEarningsResponseDataItemResourceCreatedAtIncomeSourceFromString("onboarding_reward")
+		val, err := NewListEarningsResponseDataItemResourceIncomeSourceIncomeSourceFromString("onboarding_reward")
 		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, ListEarningsResponseDataItemResourceCreatedAtIncomeSource("onboarding_reward"), val, "enum value should match expected wire value")
+		assert.Equal(t, ListEarningsResponseDataItemResourceIncomeSourceIncomeSource("onboarding_reward"), val, "enum value should match expected wire value")
 	})
 
 	t.Run("NewFromString_partner_reward", func(t *testing.T) {
 		t.Parallel()
-		val, err := NewListEarningsResponseDataItemResourceCreatedAtIncomeSourceFromString("partner_reward")
+		val, err := NewListEarningsResponseDataItemResourceIncomeSourceIncomeSourceFromString("partner_reward")
 		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, ListEarningsResponseDataItemResourceCreatedAtIncomeSource("partner_reward"), val, "enum value should match expected wire value")
+		assert.Equal(t, ListEarningsResponseDataItemResourceIncomeSourceIncomeSource("partner_reward"), val, "enum value should match expected wire value")
 	})
 
 	t.Run("NewFromString_verified_partner_referral_payback", func(t *testing.T) {
 		t.Parallel()
-		val, err := NewListEarningsResponseDataItemResourceCreatedAtIncomeSourceFromString("verified_partner_referral_payback")
+		val, err := NewListEarningsResponseDataItemResourceIncomeSourceIncomeSourceFromString("verified_partner_referral_payback")
 		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, ListEarningsResponseDataItemResourceCreatedAtIncomeSource("verified_partner_referral_payback"), val, "enum value should match expected wire value")
+		assert.Equal(t, ListEarningsResponseDataItemResourceIncomeSourceIncomeSource("verified_partner_referral_payback"), val, "enum value should match expected wire value")
 	})
 
 	t.Run("NewFromString_commission_advance", func(t *testing.T) {
 		t.Parallel()
-		val, err := NewListEarningsResponseDataItemResourceCreatedAtIncomeSourceFromString("commission_advance")
+		val, err := NewListEarningsResponseDataItemResourceIncomeSourceIncomeSourceFromString("commission_advance")
 		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, ListEarningsResponseDataItemResourceCreatedAtIncomeSource("commission_advance"), val, "enum value should match expected wire value")
+		assert.Equal(t, ListEarningsResponseDataItemResourceIncomeSourceIncomeSource("commission_advance"), val, "enum value should match expected wire value")
 	})
 
 	t.Run("NewFromString_invest", func(t *testing.T) {
 		t.Parallel()
-		val, err := NewListEarningsResponseDataItemResourceCreatedAtIncomeSourceFromString("invest")
+		val, err := NewListEarningsResponseDataItemResourceIncomeSourceIncomeSourceFromString("invest")
 		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, ListEarningsResponseDataItemResourceCreatedAtIncomeSource("invest"), val, "enum value should match expected wire value")
+		assert.Equal(t, ListEarningsResponseDataItemResourceIncomeSourceIncomeSource("invest"), val, "enum value should match expected wire value")
 	})
 
 	t.Run("NewFromString_Invalid", func(t *testing.T) {
-		_, err := NewListEarningsResponseDataItemResourceCreatedAtIncomeSourceFromString("invalid_value_that_does_not_exist")
+		_, err := NewListEarningsResponseDataItemResourceIncomeSourceIncomeSourceFromString("invalid_value_that_does_not_exist")
 		assert.Error(t, err)
 	})
 
 	t.Run("Ptr", func(t *testing.T) {
-		val, err := NewListEarningsResponseDataItemResourceCreatedAtIncomeSourceFromString("sales")
+		val, err := NewListEarningsResponseDataItemResourceIncomeSourceIncomeSourceFromString("sales")
 		assert.NoError(t, err)
 		ptr := val.Ptr()
 		assert.NotNil(t, ptr)
@@ -7120,43 +7419,21 @@ func TestEnumListEarningsResponseDataItemResourceCreatedAtIncomeSource(t *testin
 	})
 }
 
-func TestEnumListEarningsResponseDataItemResourceCreatedAtObject(t *testing.T) {
+func TestEnumListEarningsResponseDataItemResourceIncomeSourceObject(t *testing.T) {
 	t.Run("NewFromString_commission", func(t *testing.T) {
 		t.Parallel()
-		val, err := NewListEarningsResponseDataItemResourceCreatedAtObjectFromString("commission")
+		val, err := NewListEarningsResponseDataItemResourceIncomeSourceObjectFromString("commission")
 		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, ListEarningsResponseDataItemResourceCreatedAtObject("commission"), val, "enum value should match expected wire value")
+		assert.Equal(t, ListEarningsResponseDataItemResourceIncomeSourceObject("commission"), val, "enum value should match expected wire value")
 	})
 
 	t.Run("NewFromString_Invalid", func(t *testing.T) {
-		_, err := NewListEarningsResponseDataItemResourceCreatedAtObjectFromString("invalid_value_that_does_not_exist")
+		_, err := NewListEarningsResponseDataItemResourceIncomeSourceObjectFromString("invalid_value_that_does_not_exist")
 		assert.Error(t, err)
 	})
 
 	t.Run("Ptr", func(t *testing.T) {
-		val, err := NewListEarningsResponseDataItemResourceCreatedAtObjectFromString("commission")
-		assert.NoError(t, err)
-		ptr := val.Ptr()
-		assert.NotNil(t, ptr)
-		assert.Equal(t, val, *ptr)
-	})
-}
-
-func TestEnumListEarningsResponseDataItemResourceFiveObject(t *testing.T) {
-	t.Run("NewFromString_partner_reward", func(t *testing.T) {
-		t.Parallel()
-		val, err := NewListEarningsResponseDataItemResourceFiveObjectFromString("partner_reward")
-		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, ListEarningsResponseDataItemResourceFiveObject("partner_reward"), val, "enum value should match expected wire value")
-	})
-
-	t.Run("NewFromString_Invalid", func(t *testing.T) {
-		_, err := NewListEarningsResponseDataItemResourceFiveObjectFromString("invalid_value_that_does_not_exist")
-		assert.Error(t, err)
-	})
-
-	t.Run("Ptr", func(t *testing.T) {
-		val, err := NewListEarningsResponseDataItemResourceFiveObjectFromString("partner_reward")
+		val, err := NewListEarningsResponseDataItemResourceIncomeSourceObjectFromString("commission")
 		assert.NoError(t, err)
 		ptr := val.Ptr()
 		assert.NotNil(t, ptr)
@@ -7201,6 +7478,28 @@ func TestEnumListEarningsResponseDataItemResourceOneObject(t *testing.T) {
 
 	t.Run("Ptr", func(t *testing.T) {
 		val, err := NewListEarningsResponseDataItemResourceOneObjectFromString("transfer")
+		assert.NoError(t, err)
+		ptr := val.Ptr()
+		assert.NotNil(t, ptr)
+		assert.Equal(t, val, *ptr)
+	})
+}
+
+func TestEnumListEarningsResponseDataItemResourceSixObject(t *testing.T) {
+	t.Run("NewFromString_partner_reward", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewListEarningsResponseDataItemResourceSixObjectFromString("partner_reward")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ListEarningsResponseDataItemResourceSixObject("partner_reward"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_Invalid", func(t *testing.T) {
+		_, err := NewListEarningsResponseDataItemResourceSixObjectFromString("invalid_value_that_does_not_exist")
+		assert.Error(t, err)
+	})
+
+	t.Run("Ptr", func(t *testing.T) {
+		val, err := NewListEarningsResponseDataItemResourceSixObjectFromString("partner_reward")
 		assert.NoError(t, err)
 		ptr := val.Ptr()
 		assert.NotNil(t, ptr)
@@ -7463,10 +7762,10 @@ func TestExtraPropertiesListEarningsResponseDataItemResourceAlternativePaymentMe
 	})
 }
 
-func TestExtraPropertiesListEarningsResponseDataItemResourceCreatedAt(t *testing.T) {
+func TestExtraPropertiesListEarningsResponseDataItemResourceFour(t *testing.T) {
 	t.Run("GetExtraProperties", func(t *testing.T) {
 		t.Parallel()
-		obj := &ListEarningsResponseDataItemResourceCreatedAt{}
+		obj := &ListEarningsResponseDataItemResourceFour{}
 		// Should not panic when calling GetExtraProperties()
 		defer func() {
 			if r := recover(); r != nil {
@@ -7480,16 +7779,16 @@ func TestExtraPropertiesListEarningsResponseDataItemResourceCreatedAt(t *testing
 
 	t.Run("GetExtraProperties_NilReceiver", func(t *testing.T) {
 		t.Parallel()
-		var obj *ListEarningsResponseDataItemResourceCreatedAt
+		var obj *ListEarningsResponseDataItemResourceFour
 		extraProps := obj.GetExtraProperties()
 		assert.Nil(t, extraProps, "nil receiver should return nil without panicking")
 	})
 }
 
-func TestExtraPropertiesListEarningsResponseDataItemResourceFive(t *testing.T) {
+func TestExtraPropertiesListEarningsResponseDataItemResourceIncomeSource(t *testing.T) {
 	t.Run("GetExtraProperties", func(t *testing.T) {
 		t.Parallel()
-		obj := &ListEarningsResponseDataItemResourceFive{}
+		obj := &ListEarningsResponseDataItemResourceIncomeSource{}
 		// Should not panic when calling GetExtraProperties()
 		defer func() {
 			if r := recover(); r != nil {
@@ -7503,7 +7802,7 @@ func TestExtraPropertiesListEarningsResponseDataItemResourceFive(t *testing.T) {
 
 	t.Run("GetExtraProperties_NilReceiver", func(t *testing.T) {
 		t.Parallel()
-		var obj *ListEarningsResponseDataItemResourceFive
+		var obj *ListEarningsResponseDataItemResourceIncomeSource
 		extraProps := obj.GetExtraProperties()
 		assert.Nil(t, extraProps, "nil receiver should return nil without panicking")
 	})
@@ -7550,6 +7849,29 @@ func TestExtraPropertiesListEarningsResponseDataItemResourceOne(t *testing.T) {
 	t.Run("GetExtraProperties_NilReceiver", func(t *testing.T) {
 		t.Parallel()
 		var obj *ListEarningsResponseDataItemResourceOne
+		extraProps := obj.GetExtraProperties()
+		assert.Nil(t, extraProps, "nil receiver should return nil without panicking")
+	})
+}
+
+func TestExtraPropertiesListEarningsResponseDataItemResourceSix(t *testing.T) {
+	t.Run("GetExtraProperties", func(t *testing.T) {
+		t.Parallel()
+		obj := &ListEarningsResponseDataItemResourceSix{}
+		// Should not panic when calling GetExtraProperties()
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("GetExtraProperties() panicked: %v", r)
+			}
+		}()
+		extraProps := obj.GetExtraProperties()
+		// Result can be nil or an empty/non-empty map
+		_ = extraProps
+	})
+
+	t.Run("GetExtraProperties_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *ListEarningsResponseDataItemResourceSix
 		extraProps := obj.GetExtraProperties()
 		assert.Nil(t, extraProps, "nil receiver should return nil without panicking")
 	})

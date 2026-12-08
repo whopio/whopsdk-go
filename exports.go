@@ -15,7 +15,8 @@ var (
 	createExportsRequestFieldColumns   = big.NewInt(1 << 1)
 	createExportsRequestFieldFilters   = big.NewInt(1 << 2)
 	createExportsRequestFieldResource  = big.NewInt(1 << 3)
-	createExportsRequestFieldTimezone  = big.NewInt(1 << 4)
+	createExportsRequestFieldSendEmail = big.NewInt(1 << 4)
+	createExportsRequestFieldTimezone  = big.NewInt(1 << 5)
 )
 
 type CreateExportsRequest struct {
@@ -27,6 +28,8 @@ type CreateExportsRequest struct {
 	Filters map[string]any `json:"filters,omitempty" url:"-"`
 	// The resource to export, e.g. `payouts`, `receipts`, or `members`.
 	Resource CreateExportsRequestResource `json:"resource" url:"-"`
+	// Whether to send an email when the export is ready. Defaults to `true`.
+	SendEmail *bool `json:"send_email,omitempty" url:"-"`
 	// IANA timezone for date columns, e.g. `America/New_York`. Defaults to `UTC`.
 	Timezone *string `json:"timezone,omitempty" url:"-"`
 
@@ -69,6 +72,13 @@ func (c *CreateExportsRequest) SetFilters(filters map[string]any) {
 func (c *CreateExportsRequest) SetResource(resource CreateExportsRequestResource) {
 	c.Resource = resource
 	c.require(createExportsRequestFieldResource)
+}
+
+// SetSendEmail sets the SendEmail field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateExportsRequest) SetSendEmail(sendEmail *bool) {
+	c.SendEmail = sendEmail
+	c.require(createExportsRequestFieldSendEmail)
 }
 
 // SetTimezone sets the Timezone field and marks it as non-optional;

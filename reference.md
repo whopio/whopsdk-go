@@ -2824,6 +2824,14 @@ client.AdGroups.List(
     
 </dd>
 </dl>
+
+<dl>
+<dd>
+
+**includeTotalCount:** `*bool` — Set to `true` to return the number of matching results in `page_info.total_count`. Send `first=0` as well to return the count without any results.
+    
+</dd>
+</dl>
 </dd>
 </dl>
 
@@ -3969,6 +3977,14 @@ client.Ads.List(
 <dd>
 
 **before:** `*string` — Return results before this cursor. Use `page_info.start_cursor` from the previous response to fetch the previous page.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**includeTotalCount:** `*bool` — Set to `true` to return the number of matching results in `page_info.total_count`. Send `first=0` as well to return the count without any results.
     
 </dd>
 </dl>
@@ -20591,7 +20607,7 @@ client.Experiments.Create(
 <dl>
 <dd>
 
-Evaluates experiments and feature flags for a subject and records an exposure. Pass `flag_key` to evaluate one flag, or omit it to evaluate every active flag in the account and related resource scope. Requires no authentication; when a credential resolves, its authentication method, API key ID, and signed-in user ID are recorded on the exposure event.
+Evaluates experiments and feature flags for a subject and records an exposure. Pass `flag_key` to evaluate one flag, or `flag_keys` to evaluate several flags in one request. Omit both to evaluate every active flag in the account and related resource scope. Requires no authentication. When a credential resolves, the exposure event records its authentication method, API key ID, and signed-in user ID.
 </dd>
 </dl>
 </dd>
@@ -20642,6 +20658,14 @@ client.Experiments.Exposures(
 <dd>
 
 **flagKey:** `*string` — Flag or experiment to evaluate — the flag_key handle or the `expt_` id. Omit to return all flags the caller qualifies for.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**flagKeys:** `*string` — Flags or experiments to evaluate in one request, as flag_key handles or `expt_` IDs. Each key gets the same evaluation and exposure as `flag_key`. The response leaves out a key it cannot assign to the subject. Do not send it with `flag_key`.
     
 </dd>
 </dl>
@@ -21354,6 +21378,14 @@ client.Exports.Create(
 <dd>
 
 **resource:** `whopsdk.CreateExportsRequestResource` — The resource to export, e.g. `payouts`, `receipts`, or `members`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**sendEmail:** `*bool` — Whether to send an email when the export is ready. Defaults to `true`.
     
 </dd>
 </dl>
@@ -33416,7 +33448,7 @@ client.Payments.Retrieve(
 <dl>
 <dd>
 
-Updates a payment's `shipping_address` or `return_url`.
+Updates a payment's `shipping_address`, `return_url` or `line_items`. On a paid payment with a shipping address, a line can move to another variant of the same product at the same price. The charge doesn't change. The shipping address and lines can change only in the 30 minutes after the membership's first paid payment.
 </dd>
 </dl>
 </dd>
@@ -33460,7 +33492,7 @@ client.Payments.Update(
 <dl>
 <dd>
 
-**lineItems:** `[]*whopsdk.UpdatePaymentsRequestLineItemsItem` — Only for a `card_present` payment taken in the US in USD. Replaces an in-person payment's line items after the card is read. On an open payment, update within 30 seconds of the card read, before the reader confirms it. On a `capture: false` payment, update before you capture it for the new `total`. Send every purchased line back by `id`. Added lines can be kept by `id`, added with `variant`, or removed by leaving them out. Added lines aren't taxed.
+**lineItems:** `[]*whopsdk.UpdatePaymentsRequestLineItemsItem` — The payment's line items. Send every line already on the payment back by `id`. On a paid payment that isn't `card_present`, `variant_id` moves a line to another variant of the same product. The payment must have a `shipping_address`. Lines can change only in the 30 minutes after the membership's first paid payment, or after this payment when it has no membership. The new variant must be one-time. It must have the same `initial_price`, `currency`, `application_fee_amount`, `tax_type` and `expiration_days` as the line's variant. When the payment has a promo code, the promo code must apply to both variants or to neither of them. The line keeps the amounts it was charged. The new variant gives up stock for the line's quantity, and the old variant gets that stock back. The membership's items move to the new variant too. A paid payment can't add or remove lines. A paid payment with a refund, a dispute or a shipment can't change its lines. A `card_present` payment taken in the US in USD adds lines with `variant` after the card is read. On an open payment, update within 30 seconds of the card read, before the reader confirms it. On a `capture: false` payment, update before you capture it for the new `total`. Added lines can be kept by `id`, added with `variant`, or removed by leaving them out. Added lines aren't taxed.
     
 </dd>
 </dl>
@@ -33476,7 +33508,7 @@ client.Payments.Update(
 <dl>
 <dd>
 
-**shippingAddress:** `*whopsdk.UpdatePaymentsRequestShippingAddress` — The complete new shipping address. It replaces the current address as a whole and is never merged with it, so send every field the address should have, including the ones that are not changing. Any field you leave out is cleared: sending only `city` leaves an address with nothing but a city. Pass null to remove the address, or omit `shipping_address` to leave it unchanged. It cannot change once a shipment exists for the payment.
+**shippingAddress:** `*whopsdk.UpdatePaymentsRequestShippingAddress` — The complete new shipping address. It replaces the current address as a whole and is never merged with it. Send every field the address should have, including the ones that are not changing. Any field you leave out is cleared: sending only `city` leaves an address with nothing but a city. Pass null to remove the address, or omit `shipping_address` to leave it unchanged. It cannot change once a shipment exists for the payment. It can change only in the 30 minutes after the membership's first paid payment, or after this payment when it has no membership.
     
 </dd>
 </dl>
@@ -37049,7 +37081,7 @@ client.Products.Create(
 <dl>
 <dd>
 
-**productTaxCodeID:** `*string` — The unique identifier of the tax classification code. See the available [product categories](https://docs.numeral.com/essentials/product-categories).
+**productTaxCodeID:** `*string` — The tax code ID (`ptc_`), or the tax code itself, such as `SOFTWARE_B2B`. Whop uses it only on direct sales when the account's `tax_remitted_by` is `self`.
     
 </dd>
 </dl>
@@ -37074,6 +37106,14 @@ client.Products.Create(
 <dd>
 
 **sendWelcomeMessage:** `*bool` — Deprecated: use `/api/v1/automations` to welcome new members. Whether to send an automated welcome message in a support chat when a user joins this product.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**taxCategory:** `*whopsdk.CreateProductsRequestTaxCategory` — What the product sells, which Whop uses to choose its tax code. See [Tax Categories](/api-reference/products/tax-categories) for what each value means. Omit to leave it unset. `null` returns a `400`.
     
 </dd>
 </dl>
@@ -37345,7 +37385,7 @@ client.Products.Update(
 <dl>
 <dd>
 
-**productTaxCodeID:** `*string` — The unique identifier of the tax classification code. See the available [product categories](https://docs.numeral.com/essentials/product-categories).
+**productTaxCodeID:** `*string` — The tax code ID (`ptc_`), or the tax code itself, such as `SOFTWARE_B2B`. Whop uses it only on direct sales when the account's `tax_remitted_by` is `self`.
     
 </dd>
 </dl>
@@ -37354,6 +37394,14 @@ client.Products.Update(
 <dd>
 
 **sendWelcomeMessage:** `*bool` — Deprecated: use `/api/v1/automations` to welcome new members. Whether to send an automated welcome message in a support chat when a user joins this product.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**taxCategory:** `*whopsdk.UpdateProductsRequestTaxCategory` — What the product sells, which Whop uses to choose its tax code. See [Tax Categories](/api-reference/products/tax-categories) for what each value means. Omit to keep the current category. Once set, a category can't be cleared, so `null` returns a `400`. Returns a `409` (`tax_category_set_by_whop`) when Whop set a different category.
     
 </dd>
 </dl>
@@ -48916,7 +48964,7 @@ client.Accounts.Preferences.Update(
 <dl>
 <dd>
 
-**cardPresentEnabled:** `*bool` — Set it to `true` to turn on Tap to Pay for the account. Whop first checks the payment account that the account collects on, and returns an error when the account cannot take in-person payments. Setting it to `false` is not supported and returns a `400`. Requires the `payout:account:update` scope on your API key.
+**cardPresentEnabled:** `*bool` — Set it to `true` to turn on Tap to Pay for the account. Whop first checks the payment account that the account collects on, and returns an error when the account cannot take in-person payments. Sending `true` again refreshes a `pending` account. Setting it to `false` is not supported and returns a `400`. Requires the `payout:account:update` scope on your API key.
     
 </dd>
 </dl>

@@ -163,6 +163,14 @@ func TestSettersCreateProductsRequest(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetTaxCategory", func(t *testing.T) {
+		obj := &CreateProductsRequest{}
+		var fernTestValueTaxCategory *CreateProductsRequestTaxCategory
+		obj.SetTaxCategory(fernTestValueTaxCategory)
+		assert.Equal(t, fernTestValueTaxCategory, obj.TaxCategory)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 	t.Run("SetTitle", func(t *testing.T) {
 		obj := &CreateProductsRequest{}
 		var fernTestValueTitle string
@@ -756,6 +764,37 @@ func TestSettersMarkExplicitCreateProductsRequest(t *testing.T) {
 
 		// Act
 		obj.SetSendWelcomeMessage(fernTestValueSendWelcomeMessage)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetTaxCategory_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateProductsRequest{}
+		var fernTestValueTaxCategory *CreateProductsRequestTaxCategory
+
+		// Act
+		obj.SetTaxCategory(fernTestValueTaxCategory)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -1942,6 +1981,22 @@ func TestSettersProduct(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetTaxCategory", func(t *testing.T) {
+		obj := &Product{}
+		var fernTestValueTaxCategory *ProductTaxCategory
+		obj.SetTaxCategory(fernTestValueTaxCategory)
+		assert.Equal(t, fernTestValueTaxCategory, obj.TaxCategory)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetTaxCategorySetBy", func(t *testing.T) {
+		obj := &Product{}
+		var fernTestValueTaxCategorySetBy *ProductTaxCategorySetBy
+		obj.SetTaxCategorySetBy(fernTestValueTaxCategorySetBy)
+		assert.Equal(t, fernTestValueTaxCategorySetBy, obj.TaxCategorySetBy)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 	t.Run("SetTitle", func(t *testing.T) {
 		obj := &Product{}
 		var fernTestValueTitle string
@@ -2843,6 +2898,72 @@ func TestGettersProduct(t *testing.T) {
 			}
 		}()
 		_ = obj.GetRoute() // Should return zero value
+	})
+
+	t.Run("GetTaxCategory", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &Product{}
+		var expected *ProductTaxCategory
+		obj.TaxCategory = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetTaxCategory(), "getter should return the property value")
+	})
+
+	t.Run("GetTaxCategory_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &Product{}
+		obj.TaxCategory = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetTaxCategory(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetTaxCategory_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *Product
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetTaxCategory() // Should return zero value
+	})
+
+	t.Run("GetTaxCategorySetBy", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &Product{}
+		var expected *ProductTaxCategorySetBy
+		obj.TaxCategorySetBy = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetTaxCategorySetBy(), "getter should return the property value")
+	})
+
+	t.Run("GetTaxCategorySetBy_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &Product{}
+		obj.TaxCategorySetBy = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetTaxCategorySetBy(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetTaxCategorySetBy_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *Product
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetTaxCategorySetBy() // Should return zero value
 	})
 
 	t.Run("GetTitle", func(t *testing.T) {
@@ -3894,6 +4015,68 @@ func TestSettersMarkExplicitProduct(t *testing.T) {
 
 		// Act
 		obj.SetRoute(fernTestValueRoute)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetTaxCategory_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &Product{}
+		var fernTestValueTaxCategory *ProductTaxCategory
+
+		// Act
+		obj.SetTaxCategory(fernTestValueTaxCategory)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetTaxCategorySetBy_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &Product{}
+		var fernTestValueTaxCategorySetBy *ProductTaxCategorySetBy
+
+		// Act
+		obj.SetTaxCategorySetBy(fernTestValueTaxCategorySetBy)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -12336,6 +12519,14 @@ func TestSettersUpdateProductsRequest(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetTaxCategory", func(t *testing.T) {
+		obj := &UpdateProductsRequest{}
+		var fernTestValueTaxCategory *UpdateProductsRequestTaxCategory
+		obj.SetTaxCategory(fernTestValueTaxCategory)
+		assert.Equal(t, fernTestValueTaxCategory, obj.TaxCategory)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 	t.Run("SetTitle", func(t *testing.T) {
 		obj := &UpdateProductsRequest{}
 		var fernTestValueTitle *string
@@ -12650,6 +12841,37 @@ func TestSettersMarkExplicitUpdateProductsRequest(t *testing.T) {
 
 		// Act
 		obj.SetSendWelcomeMessage(fernTestValueSendWelcomeMessage)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetTaxCategory_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &UpdateProductsRequest{}
+		var fernTestValueTaxCategory *UpdateProductsRequestTaxCategory
+
+		// Act
+		obj.SetTaxCategory(fernTestValueTaxCategory)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -13806,6 +14028,8 @@ func TestRequiredNullableRoundTripProduct(t *testing.T) {
 		"metadata",
 		"owner_user",
 		"product_tax_code",
+		"tax_category",
+		"tax_category_set_by",
 		"variant_attributes",
 		"variants",
 		"visibility",
@@ -13822,7 +14046,7 @@ func TestRequiredNullableRoundTripProduct(t *testing.T) {
 	t.Run("NullPreserved", func(t *testing.T) {
 		t.Parallel()
 		var obj Product
-		require.NoError(t, json.Unmarshal([]byte(`{"account":null,"custom_cta":null,"custom_cta_url":null,"custom_statement_descriptor":null,"default_variant":null,"description":null,"dimensions":null,"external_identifier":null,"global_affiliate_percentage":null,"global_affiliate_status":null,"headline":null,"logo_url":null,"member_affiliate_percentage":null,"member_affiliate_status":null,"metadata":null,"owner_user":null,"product_tax_code":null,"variant_attributes":null,"variants":null,"visibility":null,"weight":null}`), &obj))
+		require.NoError(t, json.Unmarshal([]byte(`{"account":null,"custom_cta":null,"custom_cta_url":null,"custom_statement_descriptor":null,"default_variant":null,"description":null,"dimensions":null,"external_identifier":null,"global_affiliate_percentage":null,"global_affiliate_status":null,"headline":null,"logo_url":null,"member_affiliate_percentage":null,"member_affiliate_status":null,"metadata":null,"owner_user":null,"product_tax_code":null,"tax_category":null,"tax_category_set_by":null,"variant_attributes":null,"variants":null,"visibility":null,"weight":null}`), &obj))
 		result := marshalToMap(t, &obj)
 		for _, key := range requiredNullableKeys {
 			value, ok := result[key]
@@ -14833,6 +15057,147 @@ func TestEnumCreateProductsRequestMemberAffiliateStatus(t *testing.T) {
 	})
 }
 
+func TestEnumCreateProductsRequestTaxCategory(t *testing.T) {
+	t.Run("NewFromString_community", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewCreateProductsRequestTaxCategoryFromString("community")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, CreateProductsRequestTaxCategory("community"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_prerecorded", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewCreateProductsRequestTaxCategoryFromString("prerecorded")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, CreateProductsRequestTaxCategory("prerecorded"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_downloads", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewCreateProductsRequestTaxCategoryFromString("downloads")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, CreateProductsRequestTaxCategory("downloads"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_newsletter", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewCreateProductsRequestTaxCategoryFromString("newsletter")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, CreateProductsRequestTaxCategory("newsletter"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_bundle", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewCreateProductsRequestTaxCategoryFromString("bundle")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, CreateProductsRequestTaxCategory("bundle"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_livestream_business", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewCreateProductsRequestTaxCategoryFromString("livestream_business")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, CreateProductsRequestTaxCategory("livestream_business"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_livestream_personal", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewCreateProductsRequestTaxCategoryFromString("livestream_personal")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, CreateProductsRequestTaxCategory("livestream_personal"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_learning_membership_with_library", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewCreateProductsRequestTaxCategoryFromString("learning_membership_with_library")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, CreateProductsRequestTaxCategory("learning_membership_with_library"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_learning_membership_live_only", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewCreateProductsRequestTaxCategoryFromString("learning_membership_live_only")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, CreateProductsRequestTaxCategory("learning_membership_live_only"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_coaching_business", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewCreateProductsRequestTaxCategoryFromString("coaching_business")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, CreateProductsRequestTaxCategory("coaching_business"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_coaching_personal", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewCreateProductsRequestTaxCategoryFromString("coaching_personal")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, CreateProductsRequestTaxCategory("coaching_personal"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_software_business", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewCreateProductsRequestTaxCategoryFromString("software_business")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, CreateProductsRequestTaxCategory("software_business"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_software_personal", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewCreateProductsRequestTaxCategoryFromString("software_personal")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, CreateProductsRequestTaxCategory("software_personal"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_done_for_you", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewCreateProductsRequestTaxCategoryFromString("done_for_you")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, CreateProductsRequestTaxCategory("done_for_you"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_in_person_business", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewCreateProductsRequestTaxCategoryFromString("in_person_business")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, CreateProductsRequestTaxCategory("in_person_business"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_in_person_social", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewCreateProductsRequestTaxCategoryFromString("in_person_social")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, CreateProductsRequestTaxCategory("in_person_social"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_physical", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewCreateProductsRequestTaxCategoryFromString("physical")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, CreateProductsRequestTaxCategory("physical"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_physical_bundle", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewCreateProductsRequestTaxCategoryFromString("physical_bundle")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, CreateProductsRequestTaxCategory("physical_bundle"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_Invalid", func(t *testing.T) {
+		_, err := NewCreateProductsRequestTaxCategoryFromString("invalid_value_that_does_not_exist")
+		assert.Error(t, err)
+	})
+
+	t.Run("Ptr", func(t *testing.T) {
+		val, err := NewCreateProductsRequestTaxCategoryFromString("community")
+		assert.NoError(t, err)
+		ptr := val.Ptr()
+		assert.NotNil(t, ptr)
+		assert.Equal(t, val, *ptr)
+	})
+}
+
 func TestEnumCreateProductsRequestWeightUnit(t *testing.T) {
 	t.Run("NewFromString_g", func(t *testing.T) {
 		t.Parallel()
@@ -15533,6 +15898,176 @@ func TestEnumProductPublicVariantVisibility(t *testing.T) {
 	})
 }
 
+func TestEnumProductTaxCategory(t *testing.T) {
+	t.Run("NewFromString_community", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewProductTaxCategoryFromString("community")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ProductTaxCategory("community"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_prerecorded", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewProductTaxCategoryFromString("prerecorded")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ProductTaxCategory("prerecorded"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_downloads", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewProductTaxCategoryFromString("downloads")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ProductTaxCategory("downloads"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_newsletter", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewProductTaxCategoryFromString("newsletter")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ProductTaxCategory("newsletter"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_bundle", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewProductTaxCategoryFromString("bundle")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ProductTaxCategory("bundle"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_livestream_business", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewProductTaxCategoryFromString("livestream_business")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ProductTaxCategory("livestream_business"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_livestream_personal", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewProductTaxCategoryFromString("livestream_personal")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ProductTaxCategory("livestream_personal"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_learning_membership_with_library", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewProductTaxCategoryFromString("learning_membership_with_library")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ProductTaxCategory("learning_membership_with_library"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_learning_membership_live_only", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewProductTaxCategoryFromString("learning_membership_live_only")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ProductTaxCategory("learning_membership_live_only"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_coaching_business", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewProductTaxCategoryFromString("coaching_business")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ProductTaxCategory("coaching_business"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_coaching_personal", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewProductTaxCategoryFromString("coaching_personal")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ProductTaxCategory("coaching_personal"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_software_business", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewProductTaxCategoryFromString("software_business")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ProductTaxCategory("software_business"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_software_personal", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewProductTaxCategoryFromString("software_personal")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ProductTaxCategory("software_personal"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_done_for_you", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewProductTaxCategoryFromString("done_for_you")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ProductTaxCategory("done_for_you"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_in_person_business", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewProductTaxCategoryFromString("in_person_business")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ProductTaxCategory("in_person_business"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_in_person_social", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewProductTaxCategoryFromString("in_person_social")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ProductTaxCategory("in_person_social"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_physical", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewProductTaxCategoryFromString("physical")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ProductTaxCategory("physical"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_physical_bundle", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewProductTaxCategoryFromString("physical_bundle")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ProductTaxCategory("physical_bundle"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_Invalid", func(t *testing.T) {
+		_, err := NewProductTaxCategoryFromString("invalid_value_that_does_not_exist")
+		assert.Error(t, err)
+	})
+
+	t.Run("Ptr", func(t *testing.T) {
+		val, err := NewProductTaxCategoryFromString("community")
+		assert.NoError(t, err)
+		ptr := val.Ptr()
+		assert.NotNil(t, ptr)
+		assert.Equal(t, val, *ptr)
+	})
+}
+
+func TestEnumProductTaxCategorySetBy(t *testing.T) {
+	t.Run("NewFromString_self", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewProductTaxCategorySetByFromString("self")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ProductTaxCategorySetBy("self"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_whop", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewProductTaxCategorySetByFromString("whop")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ProductTaxCategorySetBy("whop"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_Invalid", func(t *testing.T) {
+		_, err := NewProductTaxCategorySetByFromString("invalid_value_that_does_not_exist")
+		assert.Error(t, err)
+	})
+
+	t.Run("Ptr", func(t *testing.T) {
+		val, err := NewProductTaxCategorySetByFromString("self")
+		assert.NoError(t, err)
+		ptr := val.Ptr()
+		assert.NotNil(t, ptr)
+		assert.Equal(t, val, *ptr)
+	})
+}
+
 func TestEnumProductWeightUnit(t *testing.T) {
 	t.Run("NewFromString_g", func(t *testing.T) {
 		t.Parallel()
@@ -15619,6 +16154,147 @@ func TestEnumUpdateProductsRequestDimensionsUnit(t *testing.T) {
 
 	t.Run("Ptr", func(t *testing.T) {
 		val, err := NewUpdateProductsRequestDimensionsUnitFromString("mm")
+		assert.NoError(t, err)
+		ptr := val.Ptr()
+		assert.NotNil(t, ptr)
+		assert.Equal(t, val, *ptr)
+	})
+}
+
+func TestEnumUpdateProductsRequestTaxCategory(t *testing.T) {
+	t.Run("NewFromString_community", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewUpdateProductsRequestTaxCategoryFromString("community")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, UpdateProductsRequestTaxCategory("community"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_prerecorded", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewUpdateProductsRequestTaxCategoryFromString("prerecorded")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, UpdateProductsRequestTaxCategory("prerecorded"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_downloads", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewUpdateProductsRequestTaxCategoryFromString("downloads")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, UpdateProductsRequestTaxCategory("downloads"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_newsletter", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewUpdateProductsRequestTaxCategoryFromString("newsletter")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, UpdateProductsRequestTaxCategory("newsletter"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_bundle", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewUpdateProductsRequestTaxCategoryFromString("bundle")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, UpdateProductsRequestTaxCategory("bundle"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_livestream_business", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewUpdateProductsRequestTaxCategoryFromString("livestream_business")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, UpdateProductsRequestTaxCategory("livestream_business"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_livestream_personal", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewUpdateProductsRequestTaxCategoryFromString("livestream_personal")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, UpdateProductsRequestTaxCategory("livestream_personal"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_learning_membership_with_library", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewUpdateProductsRequestTaxCategoryFromString("learning_membership_with_library")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, UpdateProductsRequestTaxCategory("learning_membership_with_library"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_learning_membership_live_only", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewUpdateProductsRequestTaxCategoryFromString("learning_membership_live_only")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, UpdateProductsRequestTaxCategory("learning_membership_live_only"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_coaching_business", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewUpdateProductsRequestTaxCategoryFromString("coaching_business")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, UpdateProductsRequestTaxCategory("coaching_business"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_coaching_personal", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewUpdateProductsRequestTaxCategoryFromString("coaching_personal")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, UpdateProductsRequestTaxCategory("coaching_personal"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_software_business", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewUpdateProductsRequestTaxCategoryFromString("software_business")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, UpdateProductsRequestTaxCategory("software_business"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_software_personal", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewUpdateProductsRequestTaxCategoryFromString("software_personal")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, UpdateProductsRequestTaxCategory("software_personal"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_done_for_you", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewUpdateProductsRequestTaxCategoryFromString("done_for_you")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, UpdateProductsRequestTaxCategory("done_for_you"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_in_person_business", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewUpdateProductsRequestTaxCategoryFromString("in_person_business")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, UpdateProductsRequestTaxCategory("in_person_business"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_in_person_social", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewUpdateProductsRequestTaxCategoryFromString("in_person_social")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, UpdateProductsRequestTaxCategory("in_person_social"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_physical", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewUpdateProductsRequestTaxCategoryFromString("physical")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, UpdateProductsRequestTaxCategory("physical"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_physical_bundle", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewUpdateProductsRequestTaxCategoryFromString("physical_bundle")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, UpdateProductsRequestTaxCategory("physical_bundle"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_Invalid", func(t *testing.T) {
+		_, err := NewUpdateProductsRequestTaxCategoryFromString("invalid_value_that_does_not_exist")
+		assert.Error(t, err)
+	})
+
+	t.Run("Ptr", func(t *testing.T) {
+		val, err := NewUpdateProductsRequestTaxCategoryFromString("community")
 		assert.NoError(t, err)
 		ptr := val.Ptr()
 		assert.NotNil(t, ptr)

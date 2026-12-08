@@ -330,9 +330,10 @@ var (
 	exposuresExperimentsRequestFieldSubject         = big.NewInt(1 << 0)
 	exposuresExperimentsRequestFieldRelatedResource = big.NewInt(1 << 1)
 	exposuresExperimentsRequestFieldFlagKey         = big.NewInt(1 << 2)
-	exposuresExperimentsRequestFieldAccountID       = big.NewInt(1 << 3)
-	exposuresExperimentsRequestFieldProperties      = big.NewInt(1 << 4)
-	exposuresExperimentsRequestFieldLogExposure     = big.NewInt(1 << 5)
+	exposuresExperimentsRequestFieldFlagKeys        = big.NewInt(1 << 3)
+	exposuresExperimentsRequestFieldAccountID       = big.NewInt(1 << 4)
+	exposuresExperimentsRequestFieldProperties      = big.NewInt(1 << 5)
+	exposuresExperimentsRequestFieldLogExposure     = big.NewInt(1 << 6)
 )
 
 type ExposuresExperimentsRequest struct {
@@ -342,6 +343,8 @@ type ExposuresExperimentsRequest struct {
 	RelatedResource *ExperimentResourceReference `json:"-" url:"related_resource,omitempty"`
 	// Flag or experiment to evaluate — the flag_key handle or the `expt_` id. Omit to return all flags the caller qualifies for.
 	FlagKey *string `json:"-" url:"flag_key,omitempty"`
+	// Flags or experiments to evaluate in one request, as flag_key handles or `expt_` IDs. Each key gets the same evaluation and exposure as `flag_key`. The response leaves out a key it cannot assign to the subject. Do not send it with `flag_key`.
+	FlagKeys []*string `json:"-" url:"flag_keys,omitempty"`
 	// Owning account ID. Required when evaluating by flag_key or in a batch; optional for an expt_ ID.
 	AccountID *string `json:"-" url:"account_id,omitempty"`
 	// JSON-encoded scalar values that property targeting conditions match against. Numeric and boolean strings are coerced. Nested query keys such as properties[variant]=pro remain accepted for existing callers.
@@ -381,6 +384,13 @@ func (e *ExposuresExperimentsRequest) SetRelatedResource(relatedResource *Experi
 func (e *ExposuresExperimentsRequest) SetFlagKey(flagKey *string) {
 	e.FlagKey = flagKey
 	e.require(exposuresExperimentsRequestFieldFlagKey)
+}
+
+// SetFlagKeys sets the FlagKeys field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *ExposuresExperimentsRequest) SetFlagKeys(flagKeys []*string) {
+	e.FlagKeys = flagKeys
+	e.require(exposuresExperimentsRequestFieldFlagKeys)
 }
 
 // SetAccountID sets the AccountID field and marks it as non-optional;

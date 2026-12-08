@@ -966,7 +966,7 @@ type AccountCapabilities struct {
 	AcceptBnplPayments AccountCapabilitiesAcceptBnplPayments `json:"accept_bnpl_payments" url:"accept_bnpl_payments"`
 	// Card payins, including Apple Pay and Google Pay
 	AcceptCardPayments AccountCapabilitiesAcceptCardPayments `json:"accept_card_payments" url:"accept_card_payments"`
-	// In-person card payments with Tap to Pay. Use the Tap to Pay readiness check for the status on a specific platform.
+	// In-person card payments with Tap to Pay. Read `card_present_readiness` on the account for the status on each platform.
 	AcceptCardPresentPayments AccountCapabilitiesAcceptCardPresentPayments `json:"accept_card_present_payments" url:"accept_card_present_payments"`
 	// Deposits by bank wire or ACH to the account's virtual bank account
 	BankDeposit AccountCapabilitiesBankDeposit `json:"bank_deposit" url:"bank_deposit"`
@@ -1312,7 +1312,7 @@ func (a AccountCapabilitiesAcceptCardPayments) Ptr() *AccountCapabilitiesAcceptC
 	return &a
 }
 
-// In-person card payments with Tap to Pay. Use the Tap to Pay readiness check for the status on a specific platform.
+// In-person card payments with Tap to Pay. Read `card_present_readiness` on the account for the status on each platform.
 type AccountCapabilitiesAcceptCardPresentPayments string
 
 const (
@@ -5014,7 +5014,7 @@ type AccountPreferences struct {
 	AppleIapFeePayer AccountPreferencesAppleIapFeePayer `json:"apple_iap_fee_payer" url:"apple_iap_fee_payer"`
 	// Whether Whop emails members when their membership is canceled or terminated. `true` by default. Set it to `false` to stop these emails while keeping the account's other customer emails. They also stop while the account's `send_customer_emails` is `false`.
 	CancellationEmails bool `json:"cancellation_emails" url:"cancellation_emails"`
-	// Whether Tap to Pay is on for the account. Set it to `true` to turn it on. Whop first checks the payment account that the account collects on, and returns an error when the account cannot take in-person payments. It can stay `false` when Whop does not offer Tap to Pay to the account. Setting it to `false` is not supported and returns a `400`. Read `capabilities.accept_card_present_payments` on the account for the status of in-person payments.
+	// Whether Tap to Pay is on for the account. Set it to `true` to turn it on. Whop first checks the payment account that the account collects on, and returns an error when the account cannot take in-person payments. It can stay `false` when Whop does not offer Tap to Pay to the account. Setting it to `false` is not supported and returns a `400`. Read `card_present_readiness` on the account for the status on each platform.
 	CardPresentEnabled bool `json:"card_present_enabled" url:"card_present_enabled"`
 	// The card surcharge a point of sale adds to credit card payments. Debit and prepaid cards never pay it.
 	CardSurcharge *CardSurchargePreferences `json:"card_surcharge" url:"card_surcharge"`
@@ -23442,6 +23442,7 @@ const (
 	FinancingAccessChangeDisabledPaymentMethodsItemClaritypay       FinancingAccessChangeDisabledPaymentMethodsItem = "claritypay"
 	FinancingAccessChangeDisabledPaymentMethodsItemFlexPay          FinancingAccessChangeDisabledPaymentMethodsItem = "flex_pay"
 	FinancingAccessChangeDisabledPaymentMethodsItemKlarna           FinancingAccessChangeDisabledPaymentMethodsItem = "klarna"
+	FinancingAccessChangeDisabledPaymentMethodsItemKlarnaPayLater   FinancingAccessChangeDisabledPaymentMethodsItem = "klarna_pay_later"
 	FinancingAccessChangeDisabledPaymentMethodsItemKriya            FinancingAccessChangeDisabledPaymentMethodsItem = "kriya"
 	FinancingAccessChangeDisabledPaymentMethodsItemKueski           FinancingAccessChangeDisabledPaymentMethodsItem = "kueski"
 	FinancingAccessChangeDisabledPaymentMethodsItemMondu            FinancingAccessChangeDisabledPaymentMethodsItem = "mondu"
@@ -23478,6 +23479,8 @@ func NewFinancingAccessChangeDisabledPaymentMethodsItemFromString(s string) (Fin
 		return FinancingAccessChangeDisabledPaymentMethodsItemFlexPay, nil
 	case "klarna":
 		return FinancingAccessChangeDisabledPaymentMethodsItemKlarna, nil
+	case "klarna_pay_later":
+		return FinancingAccessChangeDisabledPaymentMethodsItemKlarnaPayLater, nil
 	case "kriya":
 		return FinancingAccessChangeDisabledPaymentMethodsItemKriya, nil
 	case "kueski":
@@ -63761,6 +63764,7 @@ const (
 	PaymentMethodTypesInternationalBankWire  PaymentMethodTypes = "international_bank_wire"
 	PaymentMethodTypesKakaoPay               PaymentMethodTypes = "kakao_pay"
 	PaymentMethodTypesKlarna                 PaymentMethodTypes = "klarna"
+	PaymentMethodTypesKlarnaPayLater         PaymentMethodTypes = "klarna_pay_later"
 	PaymentMethodTypesKlarnaPayNow           PaymentMethodTypes = "klarna_pay_now"
 	PaymentMethodTypesKonbini                PaymentMethodTypes = "konbini"
 	PaymentMethodTypesKrCard                 PaymentMethodTypes = "kr_card"
@@ -63959,6 +63963,8 @@ func NewPaymentMethodTypesFromString(s string) (PaymentMethodTypes, error) {
 		return PaymentMethodTypesKakaoPay, nil
 	case "klarna":
 		return PaymentMethodTypesKlarna, nil
+	case "klarna_pay_later":
+		return PaymentMethodTypesKlarnaPayLater, nil
 	case "klarna_pay_now":
 		return PaymentMethodTypesKlarnaPayNow, nil
 	case "konbini":
@@ -86958,6 +86964,7 @@ const (
 	WebhookEventAdCampaignDeleted                  WebhookEvent = "ad_campaign.deleted"
 	WebhookEventAdCampaignClaimEnded               WebhookEvent = "ad_campaign.claim_ended"
 	WebhookEventAdCampaignClaimEnding              WebhookEvent = "ad_campaign.claim_ending"
+	WebhookEventAdCampaignChangesSuggested         WebhookEvent = "ad_campaign.changes_suggested"
 	WebhookEventAdGroupCreated                     WebhookEvent = "ad_group.created"
 	WebhookEventAdGroupUpdated                     WebhookEvent = "ad_group.updated"
 	WebhookEventAdGroupDeleted                     WebhookEvent = "ad_group.deleted"
@@ -87155,6 +87162,8 @@ func NewWebhookEventFromString(s string) (WebhookEvent, error) {
 		return WebhookEventAdCampaignClaimEnded, nil
 	case "ad_campaign.claim_ending":
 		return WebhookEventAdCampaignClaimEnding, nil
+	case "ad_campaign.changes_suggested":
+		return WebhookEventAdCampaignChangesSuggested, nil
 	case "ad_group.created":
 		return WebhookEventAdGroupCreated, nil
 	case "ad_group.updated":

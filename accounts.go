@@ -853,79 +853,80 @@ var (
 	accountFieldCanTransferPendingBalanceToChildren = big.NewInt(1 << 6)
 	accountFieldCancellationPolicy                  = big.NewInt(1 << 7)
 	accountFieldCapabilities                        = big.NewInt(1 << 8)
-	accountFieldCards                               = big.NewInt(1 << 9)
-	accountFieldCollectVatID                        = big.NewInt(1 << 10)
-	accountFieldCompanyFormation                    = big.NewInt(1 << 11)
-	accountFieldCountry                             = big.NewInt(1 << 12)
-	accountFieldCreatedAt                           = big.NewInt(1 << 13)
-	accountFieldCustomersL30D                       = big.NewInt(1 << 14)
-	accountFieldDeletedAt                           = big.NewInt(1 << 15)
-	accountFieldDescription                         = big.NewInt(1 << 16)
-	accountFieldDisputeFighterEnabled               = big.NewInt(1 << 17)
-	accountFieldDisputeRate                         = big.NewInt(1 << 18)
-	accountFieldEconomicIntelligence                = big.NewInt(1 << 19)
-	accountFieldEmail                               = big.NewInt(1 << 20)
-	accountFieldEula                                = big.NewInt(1 << 21)
-	accountFieldExternalID                          = big.NewInt(1 << 22)
-	accountFieldFinancing                           = big.NewInt(1 << 23)
-	accountFieldFundsReleaseAt                      = big.NewInt(1 << 24)
-	accountFieldHomePreferences                     = big.NewInt(1 << 25)
-	accountFieldID                                  = big.NewInt(1 << 26)
-	accountFieldIndustryType                        = big.NewInt(1 << 27)
-	accountFieldInvoicePrefix                       = big.NewInt(1 << 28)
-	accountFieldLevel                               = big.NewInt(1 << 29)
-	accountFieldLogoURL                             = big.NewInt(1 << 30)
-	accountFieldMerchantOfRecord                    = big.NewInt(1 << 31)
-	accountFieldMetadata                            = big.NewInt(1 << 32)
-	accountFieldOnboardingType                      = big.NewInt(1 << 33)
-	accountFieldOpengraphImageURL                   = big.NewInt(1 << 34)
-	accountFieldOpengraphImageVariant               = big.NewInt(1 << 35)
-	accountFieldOrchestrationEnabled                = big.NewInt(1 << 36)
-	accountFieldOtherBusinessDescription            = big.NewInt(1 << 37)
-	accountFieldOtherIndustryDescription            = big.NewInt(1 << 38)
-	accountFieldOwner                               = big.NewInt(1 << 39)
-	accountFieldParentAccount                       = big.NewInt(1 << 40)
-	accountFieldPartner                             = big.NewInt(1 << 41)
-	accountFieldPaymentControls                     = big.NewInt(1 << 42)
-	accountFieldPaymentMethodConfiguration          = big.NewInt(1 << 43)
-	accountFieldPlatformCredits                     = big.NewInt(1 << 44)
-	accountFieldPrivacyPolicy                       = big.NewInt(1 << 45)
-	accountFieldProductTaxCode                      = big.NewInt(1 << 46)
-	accountFieldRecommendedActions                  = big.NewInt(1 << 47)
-	accountFieldReports                             = big.NewInt(1 << 48)
-	accountFieldRequire2Fa                          = big.NewInt(1 << 49)
-	accountFieldRequiredActions                     = big.NewInt(1 << 50)
-	accountFieldReturnPolicy                        = big.NewInt(1 << 51)
-	accountFieldRewards                             = big.NewInt(1 << 52)
-	accountFieldRoute                               = big.NewInt(1 << 53)
-	accountFieldSendCustomerEmails                  = big.NewInt(1 << 54)
-	accountFieldShippingPolicy                      = big.NewInt(1 << 55)
-	accountFieldShowJoinedWhops                     = big.NewInt(1 << 56)
-	accountFieldShowReviewsDtc                      = big.NewInt(1 << 57)
-	accountFieldShowUserDirectory                   = big.NewInt(1 << 58)
-	accountFieldSocialLinks                         = big.NewInt(1 << 59)
-	accountFieldStatementDescriptor                 = big.NewInt(1 << 60)
-	accountFieldStatus                              = big.NewInt(1 << 61)
-	accountFieldStatusReason                        = big.NewInt(1 << 62)
-	accountFieldStorePageConfig                     = big.NewInt(0).Lsh(big.NewInt(1), 63)
-	accountFieldTargetAudience                      = big.NewInt(0).Lsh(big.NewInt(1), 64)
-	accountFieldTaxCollectionEnabledStates          = big.NewInt(0).Lsh(big.NewInt(1), 65)
-	accountFieldTaxIdentifiers                      = big.NewInt(0).Lsh(big.NewInt(1), 66)
-	accountFieldTaxRemittedBy                       = big.NewInt(0).Lsh(big.NewInt(1), 67)
-	accountFieldTaxType                             = big.NewInt(0).Lsh(big.NewInt(1), 68)
-	accountFieldTermsOfService                      = big.NewInt(0).Lsh(big.NewInt(1), 69)
-	accountFieldThreeDsLevel                        = big.NewInt(0).Lsh(big.NewInt(1), 70)
-	accountFieldTitle                               = big.NewInt(0).Lsh(big.NewInt(1), 71)
-	accountFieldTotalEarnedUsd                      = big.NewInt(0).Lsh(big.NewInt(1), 72)
-	accountFieldTotalUsd                            = big.NewInt(0).Lsh(big.NewInt(1), 73)
-	accountFieldTrading                             = big.NewInt(0).Lsh(big.NewInt(1), 74)
-	accountFieldUseLogoAsOpengraphImageFallback     = big.NewInt(0).Lsh(big.NewInt(1), 75)
-	accountFieldVerification                        = big.NewInt(0).Lsh(big.NewInt(1), 76)
-	accountFieldVolumeL30DUsd                       = big.NewInt(0).Lsh(big.NewInt(1), 77)
-	accountFieldVolumeUsd                           = big.NewInt(0).Lsh(big.NewInt(1), 78)
-	accountFieldWallet                              = big.NewInt(0).Lsh(big.NewInt(1), 79)
-	accountFieldWebsite                             = big.NewInt(0).Lsh(big.NewInt(1), 80)
-	accountFieldWhopPartnerEnabledAt                = big.NewInt(0).Lsh(big.NewInt(1), 81)
+	accountFieldCardPresentReadiness                = big.NewInt(1 << 9)
+	accountFieldCards                               = big.NewInt(1 << 10)
+	accountFieldCollectVatID                        = big.NewInt(1 << 11)
+	accountFieldCompanyFormation                    = big.NewInt(1 << 12)
+	accountFieldCountry                             = big.NewInt(1 << 13)
+	accountFieldCreatedAt                           = big.NewInt(1 << 14)
+	accountFieldCustomersL30D                       = big.NewInt(1 << 15)
+	accountFieldDeletedAt                           = big.NewInt(1 << 16)
+	accountFieldDescription                         = big.NewInt(1 << 17)
+	accountFieldDisputeFighterEnabled               = big.NewInt(1 << 18)
+	accountFieldDisputeRate                         = big.NewInt(1 << 19)
+	accountFieldEconomicIntelligence                = big.NewInt(1 << 20)
+	accountFieldEmail                               = big.NewInt(1 << 21)
+	accountFieldEula                                = big.NewInt(1 << 22)
+	accountFieldExternalID                          = big.NewInt(1 << 23)
+	accountFieldFinancing                           = big.NewInt(1 << 24)
+	accountFieldFundsReleaseAt                      = big.NewInt(1 << 25)
+	accountFieldHomePreferences                     = big.NewInt(1 << 26)
+	accountFieldID                                  = big.NewInt(1 << 27)
+	accountFieldIndustryType                        = big.NewInt(1 << 28)
+	accountFieldInvoicePrefix                       = big.NewInt(1 << 29)
+	accountFieldLevel                               = big.NewInt(1 << 30)
+	accountFieldLogoURL                             = big.NewInt(1 << 31)
+	accountFieldMerchantOfRecord                    = big.NewInt(1 << 32)
+	accountFieldMetadata                            = big.NewInt(1 << 33)
+	accountFieldOnboardingType                      = big.NewInt(1 << 34)
+	accountFieldOpengraphImageURL                   = big.NewInt(1 << 35)
+	accountFieldOpengraphImageVariant               = big.NewInt(1 << 36)
+	accountFieldOrchestrationEnabled                = big.NewInt(1 << 37)
+	accountFieldOtherBusinessDescription            = big.NewInt(1 << 38)
+	accountFieldOtherIndustryDescription            = big.NewInt(1 << 39)
+	accountFieldOwner                               = big.NewInt(1 << 40)
+	accountFieldParentAccount                       = big.NewInt(1 << 41)
+	accountFieldPartner                             = big.NewInt(1 << 42)
+	accountFieldPaymentControls                     = big.NewInt(1 << 43)
+	accountFieldPaymentMethodConfiguration          = big.NewInt(1 << 44)
+	accountFieldPlatformCredits                     = big.NewInt(1 << 45)
+	accountFieldPrivacyPolicy                       = big.NewInt(1 << 46)
+	accountFieldProductTaxCode                      = big.NewInt(1 << 47)
+	accountFieldRecommendedActions                  = big.NewInt(1 << 48)
+	accountFieldReports                             = big.NewInt(1 << 49)
+	accountFieldRequire2Fa                          = big.NewInt(1 << 50)
+	accountFieldRequiredActions                     = big.NewInt(1 << 51)
+	accountFieldReturnPolicy                        = big.NewInt(1 << 52)
+	accountFieldRewards                             = big.NewInt(1 << 53)
+	accountFieldRoute                               = big.NewInt(1 << 54)
+	accountFieldSendCustomerEmails                  = big.NewInt(1 << 55)
+	accountFieldShippingPolicy                      = big.NewInt(1 << 56)
+	accountFieldShowJoinedWhops                     = big.NewInt(1 << 57)
+	accountFieldShowReviewsDtc                      = big.NewInt(1 << 58)
+	accountFieldShowUserDirectory                   = big.NewInt(1 << 59)
+	accountFieldSocialLinks                         = big.NewInt(1 << 60)
+	accountFieldStatementDescriptor                 = big.NewInt(1 << 61)
+	accountFieldStatus                              = big.NewInt(1 << 62)
+	accountFieldStatusReason                        = big.NewInt(0).Lsh(big.NewInt(1), 63)
+	accountFieldStorePageConfig                     = big.NewInt(0).Lsh(big.NewInt(1), 64)
+	accountFieldTargetAudience                      = big.NewInt(0).Lsh(big.NewInt(1), 65)
+	accountFieldTaxCollectionEnabledStates          = big.NewInt(0).Lsh(big.NewInt(1), 66)
+	accountFieldTaxIdentifiers                      = big.NewInt(0).Lsh(big.NewInt(1), 67)
+	accountFieldTaxRemittedBy                       = big.NewInt(0).Lsh(big.NewInt(1), 68)
+	accountFieldTaxType                             = big.NewInt(0).Lsh(big.NewInt(1), 69)
+	accountFieldTermsOfService                      = big.NewInt(0).Lsh(big.NewInt(1), 70)
+	accountFieldThreeDsLevel                        = big.NewInt(0).Lsh(big.NewInt(1), 71)
+	accountFieldTitle                               = big.NewInt(0).Lsh(big.NewInt(1), 72)
+	accountFieldTotalEarnedUsd                      = big.NewInt(0).Lsh(big.NewInt(1), 73)
+	accountFieldTotalUsd                            = big.NewInt(0).Lsh(big.NewInt(1), 74)
+	accountFieldTrading                             = big.NewInt(0).Lsh(big.NewInt(1), 75)
+	accountFieldUseLogoAsOpengraphImageFallback     = big.NewInt(0).Lsh(big.NewInt(1), 76)
+	accountFieldVerification                        = big.NewInt(0).Lsh(big.NewInt(1), 77)
+	accountFieldVolumeL30DUsd                       = big.NewInt(0).Lsh(big.NewInt(1), 78)
+	accountFieldVolumeUsd                           = big.NewInt(0).Lsh(big.NewInt(1), 79)
+	accountFieldWallet                              = big.NewInt(0).Lsh(big.NewInt(1), 80)
+	accountFieldWebsite                             = big.NewInt(0).Lsh(big.NewInt(1), 81)
+	accountFieldWhopPartnerEnabledAt                = big.NewInt(0).Lsh(big.NewInt(1), 82)
 )
 
 // accountNullableFields maps the wire names of Account's nullable fields (required or optional) to their field bits.
@@ -937,6 +938,7 @@ var accountNullableFields = map[string]*big.Int{
 	"business_type":                accountFieldBusinessType,
 	"cancellation_policy":          accountFieldCancellationPolicy,
 	"capabilities":                 accountFieldCapabilities,
+	"card_present_readiness":       accountFieldCardPresentReadiness,
 	"cards":                        accountFieldCards,
 	"country":                      accountFieldCountry,
 	"customers_l30d":               accountFieldCustomersL30D,
@@ -1003,7 +1005,8 @@ type Account struct {
 	// The account's cancellation policy document, or `null` if they have not published one.
 	CancellationPolicy *File `json:"cancellation_policy,omitempty" url:"cancellation_policy,omitempty"`
 	// Payment rails enabled for this account, each `active`, `inactive`, or `pending` (onboarding or review in progress). Computed only on `retrieve` and `me` for callers with `company:balance:read` scope; `null` otherwise.
-	Capabilities *AccountCapabilities `json:"capabilities,omitempty" url:"capabilities,omitempty"`
+	Capabilities         *AccountCapabilities           `json:"capabilities,omitempty" url:"capabilities,omitempty"`
+	CardPresentReadiness []*AccountCardPresentReadiness `json:"card_present_readiness,omitempty" url:"card_present_readiness,omitempty"`
 	// Whop Cards application details for the account. Returned on `list`, `retrieve`, and `me` for callers with `company:balance:read` scope; `null` otherwise, or when the account has no card application or blocking application review.
 	Cards *AccountCards `json:"cards,omitempty" url:"cards,omitempty"`
 	// The account's saved preference for offering optional buyer VAT/tax ID entry. Checkouts where Whop collects and remits tax offer entry automatically, regardless of this preference. Does not require a VAT ID to purchase.
@@ -1212,6 +1215,13 @@ func (a *Account) GetCapabilities() *AccountCapabilities {
 		return nil
 	}
 	return a.Capabilities
+}
+
+func (a *Account) GetCardPresentReadiness() []*AccountCardPresentReadiness {
+	if a == nil {
+		return nil
+	}
+	return a.CardPresentReadiness
 }
 
 func (a *Account) GetCards() *AccountCards {
@@ -1804,6 +1814,13 @@ func (a *Account) SetCapabilities(capabilities *AccountCapabilities) {
 	a.require(accountFieldCapabilities)
 }
 
+// SetCardPresentReadiness sets the CardPresentReadiness field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *Account) SetCardPresentReadiness(cardPresentReadiness []*AccountCardPresentReadiness) {
+	a.CardPresentReadiness = cardPresentReadiness
+	a.require(accountFieldCardPresentReadiness)
+}
+
 // SetCards sets the Cards field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
 func (a *Account) SetCards(cards *AccountCards) {
@@ -2362,6 +2379,178 @@ func (a *Account) String() string {
 		return value
 	}
 	return fmt.Sprintf("%#v", a)
+}
+
+var (
+	accountCardPresentReadinessFieldPlatform           = big.NewInt(1 << 0)
+	accountCardPresentReadinessFieldStatus             = big.NewInt(1 << 1)
+	accountCardPresentReadinessFieldSupportedCountries = big.NewInt(1 << 2)
+)
+
+type AccountCardPresentReadiness struct {
+	// The Tap to Pay platform this entry is for.
+	Platform AccountCardPresentReadinessPlatform `json:"platform" url:"platform"`
+	// Whether the account can collect in-person payments on this platform. `active`: the account can collect. `needs_onboarding`: the account is eligible but Tap to Pay is off. Turn it on with `card_present_enabled` in the account preferences. `pending`: Tap to Pay is on and Whop is still enabling card payments on the account. `unsupported`: the country, the account state, or the payment account does not allow it.
+	Status             AccountCardPresentReadinessStatus `json:"status" url:"status"`
+	SupportedCountries []string                          `json:"supported_countries" url:"supported_countries"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (a *AccountCardPresentReadiness) GetPlatform() AccountCardPresentReadinessPlatform {
+	if a == nil {
+		return ""
+	}
+	return a.Platform
+}
+
+func (a *AccountCardPresentReadiness) GetStatus() AccountCardPresentReadinessStatus {
+	if a == nil {
+		return ""
+	}
+	return a.Status
+}
+
+func (a *AccountCardPresentReadiness) GetSupportedCountries() []string {
+	if a == nil {
+		return nil
+	}
+	return a.SupportedCountries
+}
+
+func (a *AccountCardPresentReadiness) GetExtraProperties() map[string]interface{} {
+	if a == nil {
+		return nil
+	}
+	return a.extraProperties
+}
+
+func (a *AccountCardPresentReadiness) require(field *big.Int) {
+	next := new(big.Int)
+	if a.explicitFields != nil {
+		next.Set(a.explicitFields)
+	}
+	next.Or(next, field)
+	a.explicitFields = next
+}
+
+// SetPlatform sets the Platform field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AccountCardPresentReadiness) SetPlatform(platform AccountCardPresentReadinessPlatform) {
+	a.Platform = platform
+	a.require(accountCardPresentReadinessFieldPlatform)
+}
+
+// SetStatus sets the Status field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AccountCardPresentReadiness) SetStatus(status AccountCardPresentReadinessStatus) {
+	a.Status = status
+	a.require(accountCardPresentReadinessFieldStatus)
+}
+
+// SetSupportedCountries sets the SupportedCountries field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AccountCardPresentReadiness) SetSupportedCountries(supportedCountries []string) {
+	a.SupportedCountries = supportedCountries
+	a.require(accountCardPresentReadinessFieldSupportedCountries)
+}
+
+func (a *AccountCardPresentReadiness) UnmarshalJSON(data []byte) error {
+	type unmarshaler AccountCardPresentReadiness
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*a = AccountCardPresentReadiness(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *a)
+	if err != nil {
+		return err
+	}
+	a.extraProperties = extraProperties
+	a.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (a *AccountCardPresentReadiness) MarshalJSON() ([]byte, error) {
+	type embed AccountCardPresentReadiness
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*a),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, a.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (a *AccountCardPresentReadiness) String() string {
+	if a == nil {
+		return "<nil>"
+	}
+	if len(a.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(a.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(a); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", a)
+}
+
+// The Tap to Pay platform this entry is for.
+type AccountCardPresentReadinessPlatform string
+
+const (
+	AccountCardPresentReadinessPlatformIos     AccountCardPresentReadinessPlatform = "ios"
+	AccountCardPresentReadinessPlatformAndroid AccountCardPresentReadinessPlatform = "android"
+)
+
+func NewAccountCardPresentReadinessPlatformFromString(s string) (AccountCardPresentReadinessPlatform, error) {
+	switch s {
+	case "ios":
+		return AccountCardPresentReadinessPlatformIos, nil
+	case "android":
+		return AccountCardPresentReadinessPlatformAndroid, nil
+	}
+	var t AccountCardPresentReadinessPlatform
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (a AccountCardPresentReadinessPlatform) Ptr() *AccountCardPresentReadinessPlatform {
+	return &a
+}
+
+// Whether the account can collect in-person payments on this platform. `active`: the account can collect. `needs_onboarding`: the account is eligible but Tap to Pay is off. Turn it on with `card_present_enabled` in the account preferences. `pending`: Tap to Pay is on and Whop is still enabling card payments on the account. `unsupported`: the country, the account state, or the payment account does not allow it.
+type AccountCardPresentReadinessStatus string
+
+const (
+	AccountCardPresentReadinessStatusUnsupported     AccountCardPresentReadinessStatus = "unsupported"
+	AccountCardPresentReadinessStatusNeedsOnboarding AccountCardPresentReadinessStatus = "needs_onboarding"
+	AccountCardPresentReadinessStatusPending         AccountCardPresentReadinessStatus = "pending"
+	AccountCardPresentReadinessStatusActive          AccountCardPresentReadinessStatus = "active"
+)
+
+func NewAccountCardPresentReadinessStatusFromString(s string) (AccountCardPresentReadinessStatus, error) {
+	switch s {
+	case "unsupported":
+		return AccountCardPresentReadinessStatusUnsupported, nil
+	case "needs_onboarding":
+		return AccountCardPresentReadinessStatusNeedsOnboarding, nil
+	case "pending":
+		return AccountCardPresentReadinessStatusPending, nil
+	case "active":
+		return AccountCardPresentReadinessStatusActive, nil
+	}
+	var t AccountCardPresentReadinessStatus
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (a AccountCardPresentReadinessStatus) Ptr() *AccountCardPresentReadinessStatus {
+	return &a
 }
 
 var (

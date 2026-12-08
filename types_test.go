@@ -208863,6 +208863,13 @@ func TestEnumFinancingAccessChangeDisabledPaymentMethodsItem(t *testing.T) {
 		assert.Equal(t, FinancingAccessChangeDisabledPaymentMethodsItem("klarna"), val, "enum value should match expected wire value")
 	})
 
+	t.Run("NewFromString_klarna_pay_later", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewFinancingAccessChangeDisabledPaymentMethodsItemFromString("klarna_pay_later")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, FinancingAccessChangeDisabledPaymentMethodsItem("klarna_pay_later"), val, "enum value should match expected wire value")
+	})
+
 	t.Run("NewFromString_kriya", func(t *testing.T) {
 		t.Parallel()
 		val, err := NewFinancingAccessChangeDisabledPaymentMethodsItemFromString("kriya")
@@ -216468,6 +216475,13 @@ func TestEnumPaymentMethodTypes(t *testing.T) {
 		assert.Equal(t, PaymentMethodTypes("klarna"), val, "enum value should match expected wire value")
 	})
 
+	t.Run("NewFromString_klarna_pay_later", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewPaymentMethodTypesFromString("klarna_pay_later")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, PaymentMethodTypes("klarna_pay_later"), val, "enum value should match expected wire value")
+	})
+
 	t.Run("NewFromString_klarna_pay_now", func(t *testing.T) {
 		t.Parallel()
 		val, err := NewPaymentMethodTypesFromString("klarna_pay_now")
@@ -222097,6 +222111,13 @@ func TestEnumWebhookEvent(t *testing.T) {
 		val, err := NewWebhookEventFromString("ad_campaign.claim_ending")
 		assert.NoError(t, err, "valid enum value should not return error")
 		assert.Equal(t, WebhookEvent("ad_campaign.claim_ending"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_ad_campaign_changes_suggested", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewWebhookEventFromString("ad_campaign.changes_suggested")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, WebhookEvent("ad_campaign.changes_suggested"), val, "enum value should match expected wire value")
 	})
 
 	t.Run("NewFromString_ad_group_created", func(t *testing.T) {

@@ -316,25 +316,26 @@ func (d *DuplicateAdsRequest) MarshalJSON() ([]byte, error) {
 }
 
 var (
-	listAdsRequestFieldAccountID        = big.NewInt(1 << 0)
-	listAdsRequestFieldAdCampaignID     = big.NewInt(1 << 1)
-	listAdsRequestFieldAdCampaignIDs    = big.NewInt(1 << 2)
-	listAdsRequestFieldAdGroupID        = big.NewInt(1 << 3)
-	listAdsRequestFieldAdGroupIDs       = big.NewInt(1 << 4)
-	listAdsRequestFieldStatus           = big.NewInt(1 << 5)
-	listAdsRequestFieldQuery            = big.NewInt(1 << 6)
-	listAdsRequestFieldOrder            = big.NewInt(1 << 7)
-	listAdsRequestFieldDirection        = big.NewInt(1 << 8)
-	listAdsRequestFieldCreatedBefore    = big.NewInt(1 << 9)
-	listAdsRequestFieldCreatedAfter     = big.NewInt(1 << 10)
-	listAdsRequestFieldStatsFrom        = big.NewInt(1 << 11)
-	listAdsRequestFieldStatsTo          = big.NewInt(1 << 12)
-	listAdsRequestFieldTimeZone         = big.NewInt(1 << 13)
-	listAdsRequestFieldAttributionModel = big.NewInt(1 << 14)
-	listAdsRequestFieldFirst            = big.NewInt(1 << 15)
-	listAdsRequestFieldAfter            = big.NewInt(1 << 16)
-	listAdsRequestFieldLast             = big.NewInt(1 << 17)
-	listAdsRequestFieldBefore           = big.NewInt(1 << 18)
+	listAdsRequestFieldAccountID         = big.NewInt(1 << 0)
+	listAdsRequestFieldAdCampaignID      = big.NewInt(1 << 1)
+	listAdsRequestFieldAdCampaignIDs     = big.NewInt(1 << 2)
+	listAdsRequestFieldAdGroupID         = big.NewInt(1 << 3)
+	listAdsRequestFieldAdGroupIDs        = big.NewInt(1 << 4)
+	listAdsRequestFieldStatus            = big.NewInt(1 << 5)
+	listAdsRequestFieldQuery             = big.NewInt(1 << 6)
+	listAdsRequestFieldOrder             = big.NewInt(1 << 7)
+	listAdsRequestFieldDirection         = big.NewInt(1 << 8)
+	listAdsRequestFieldCreatedBefore     = big.NewInt(1 << 9)
+	listAdsRequestFieldCreatedAfter      = big.NewInt(1 << 10)
+	listAdsRequestFieldStatsFrom         = big.NewInt(1 << 11)
+	listAdsRequestFieldStatsTo           = big.NewInt(1 << 12)
+	listAdsRequestFieldTimeZone          = big.NewInt(1 << 13)
+	listAdsRequestFieldAttributionModel  = big.NewInt(1 << 14)
+	listAdsRequestFieldFirst             = big.NewInt(1 << 15)
+	listAdsRequestFieldAfter             = big.NewInt(1 << 16)
+	listAdsRequestFieldLast              = big.NewInt(1 << 17)
+	listAdsRequestFieldBefore            = big.NewInt(1 << 18)
+	listAdsRequestFieldIncludeTotalCount = big.NewInt(1 << 19)
 )
 
 type ListAdsRequest struct {
@@ -376,6 +377,8 @@ type ListAdsRequest struct {
 	Last *int `json:"-" url:"last,omitempty"`
 	// Return results before this cursor. Use `page_info.start_cursor` from the previous response to fetch the previous page.
 	Before *string `json:"-" url:"before,omitempty"`
+	// Set to `true` to return the number of matching results in `page_info.total_count`. Send `first=0` as well to return the count without any results.
+	IncludeTotalCount *bool `json:"-" url:"include_total_count,omitempty"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -521,6 +524,13 @@ func (l *ListAdsRequest) SetLast(last *int) {
 func (l *ListAdsRequest) SetBefore(before *string) {
 	l.Before = before
 	l.require(listAdsRequestFieldBefore)
+}
+
+// SetIncludeTotalCount sets the IncludeTotalCount field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *ListAdsRequest) SetIncludeTotalCount(includeTotalCount *bool) {
+	l.IncludeTotalCount = includeTotalCount
+	l.require(listAdsRequestFieldIncludeTotalCount)
 }
 
 var (
@@ -4790,16 +4800,19 @@ func (l *ListAdsResponse) String() string {
 }
 
 var (
-	listAdsResponsePageInfoFieldEndCursor       = big.NewInt(1 << 0)
-	listAdsResponsePageInfoFieldHasNextPage     = big.NewInt(1 << 1)
-	listAdsResponsePageInfoFieldHasPreviousPage = big.NewInt(1 << 2)
-	listAdsResponsePageInfoFieldStartCursor     = big.NewInt(1 << 3)
+	listAdsResponsePageInfoFieldEndCursor        = big.NewInt(1 << 0)
+	listAdsResponsePageInfoFieldHasNextPage      = big.NewInt(1 << 1)
+	listAdsResponsePageInfoFieldHasPreviousPage  = big.NewInt(1 << 2)
+	listAdsResponsePageInfoFieldStartCursor      = big.NewInt(1 << 3)
+	listAdsResponsePageInfoFieldTotalCount       = big.NewInt(1 << 4)
+	listAdsResponsePageInfoFieldTotalCountCapped = big.NewInt(1 << 5)
 )
 
 // listAdsResponsePageInfoNullableFields maps the wire names of ListAdsResponsePageInfo's nullable fields (required or optional) to their field bits.
 var listAdsResponsePageInfoNullableFields = map[string]*big.Int{
 	"end_cursor":   listAdsResponsePageInfoFieldEndCursor,
 	"start_cursor": listAdsResponsePageInfoFieldStartCursor,
+	"total_count":  listAdsResponsePageInfoFieldTotalCount,
 }
 
 type ListAdsResponsePageInfo struct {
@@ -4807,6 +4820,10 @@ type ListAdsResponsePageInfo struct {
 	HasNextPage     bool    `json:"has_next_page" url:"has_next_page"`
 	HasPreviousPage bool    `json:"has_previous_page" url:"has_previous_page"`
 	StartCursor     *string `json:"start_cursor,omitempty" url:"start_cursor,omitempty"`
+	// Number of results matching the filters, across every page. Counting stops at 10,000. `null` when `include_total_count` isn't `true`, or when the count ran out of time.
+	TotalCount *int `json:"total_count,omitempty" url:"total_count,omitempty"`
+	// Whether counting stopped at the limit. `true` means `total_count` is 10,000 or more.
+	TotalCountCapped bool `json:"total_count_capped" url:"total_count_capped"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -4841,6 +4858,20 @@ func (l *ListAdsResponsePageInfo) GetStartCursor() *string {
 		return nil
 	}
 	return l.StartCursor
+}
+
+func (l *ListAdsResponsePageInfo) GetTotalCount() *int {
+	if l == nil {
+		return nil
+	}
+	return l.TotalCount
+}
+
+func (l *ListAdsResponsePageInfo) GetTotalCountCapped() bool {
+	if l == nil {
+		return false
+	}
+	return l.TotalCountCapped
 }
 
 func (l *ListAdsResponsePageInfo) GetExtraProperties() map[string]interface{} {
@@ -4885,6 +4916,20 @@ func (l *ListAdsResponsePageInfo) SetHasPreviousPage(hasPreviousPage bool) {
 func (l *ListAdsResponsePageInfo) SetStartCursor(startCursor *string) {
 	l.StartCursor = startCursor
 	l.require(listAdsResponsePageInfoFieldStartCursor)
+}
+
+// SetTotalCount sets the TotalCount field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *ListAdsResponsePageInfo) SetTotalCount(totalCount *int) {
+	l.TotalCount = totalCount
+	l.require(listAdsResponsePageInfoFieldTotalCount)
+}
+
+// SetTotalCountCapped sets the TotalCountCapped field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *ListAdsResponsePageInfo) SetTotalCountCapped(totalCountCapped bool) {
+	l.TotalCountCapped = totalCountCapped
+	l.require(listAdsResponsePageInfoFieldTotalCountCapped)
 }
 
 func (l *ListAdsResponsePageInfo) UnmarshalJSON(data []byte) error {

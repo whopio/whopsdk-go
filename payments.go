@@ -5238,6 +5238,7 @@ const (
 	ListPaymentsRequestPaymentMethodsItemInternationalBankWire  ListPaymentsRequestPaymentMethodsItem = "international_bank_wire"
 	ListPaymentsRequestPaymentMethodsItemKakaoPay               ListPaymentsRequestPaymentMethodsItem = "kakao_pay"
 	ListPaymentsRequestPaymentMethodsItemKlarna                 ListPaymentsRequestPaymentMethodsItem = "klarna"
+	ListPaymentsRequestPaymentMethodsItemKlarnaPayLater         ListPaymentsRequestPaymentMethodsItem = "klarna_pay_later"
 	ListPaymentsRequestPaymentMethodsItemKlarnaPayNow           ListPaymentsRequestPaymentMethodsItem = "klarna_pay_now"
 	ListPaymentsRequestPaymentMethodsItemKonbini                ListPaymentsRequestPaymentMethodsItem = "konbini"
 	ListPaymentsRequestPaymentMethodsItemKrCard                 ListPaymentsRequestPaymentMethodsItem = "kr_card"
@@ -5534,6 +5535,8 @@ func NewListPaymentsRequestPaymentMethodsItemFromString(s string) (ListPaymentsR
 		return ListPaymentsRequestPaymentMethodsItemKakaoPay, nil
 	case "klarna":
 		return ListPaymentsRequestPaymentMethodsItemKlarna, nil
+	case "klarna_pay_later":
+		return ListPaymentsRequestPaymentMethodsItemKlarnaPayLater, nil
 	case "klarna_pay_now":
 		return ListPaymentsRequestPaymentMethodsItemKlarnaPayNow, nil
 	case "konbini":
@@ -8748,6 +8751,7 @@ const (
 	SummaryPaymentsRequestPaymentMethodsItemInternationalBankWire  SummaryPaymentsRequestPaymentMethodsItem = "international_bank_wire"
 	SummaryPaymentsRequestPaymentMethodsItemKakaoPay               SummaryPaymentsRequestPaymentMethodsItem = "kakao_pay"
 	SummaryPaymentsRequestPaymentMethodsItemKlarna                 SummaryPaymentsRequestPaymentMethodsItem = "klarna"
+	SummaryPaymentsRequestPaymentMethodsItemKlarnaPayLater         SummaryPaymentsRequestPaymentMethodsItem = "klarna_pay_later"
 	SummaryPaymentsRequestPaymentMethodsItemKlarnaPayNow           SummaryPaymentsRequestPaymentMethodsItem = "klarna_pay_now"
 	SummaryPaymentsRequestPaymentMethodsItemKonbini                SummaryPaymentsRequestPaymentMethodsItem = "konbini"
 	SummaryPaymentsRequestPaymentMethodsItemKrCard                 SummaryPaymentsRequestPaymentMethodsItem = "kr_card"
@@ -9044,6 +9048,8 @@ func NewSummaryPaymentsRequestPaymentMethodsItemFromString(s string) (SummaryPay
 		return SummaryPaymentsRequestPaymentMethodsItemKakaoPay, nil
 	case "klarna":
 		return SummaryPaymentsRequestPaymentMethodsItemKlarna, nil
+	case "klarna_pay_later":
+		return SummaryPaymentsRequestPaymentMethodsItemKlarnaPayLater, nil
 	case "klarna_pay_now":
 		return SummaryPaymentsRequestPaymentMethodsItemKlarnaPayNow, nil
 	case "konbini":
@@ -10139,8 +10145,9 @@ func (s *SummaryPaymentsResponseGroupsSubstatus) String() string {
 }
 
 var (
-	updatePaymentsRequestLineItemsItemFieldID      = big.NewInt(1 << 0)
-	updatePaymentsRequestLineItemsItemFieldVariant = big.NewInt(1 << 1)
+	updatePaymentsRequestLineItemsItemFieldID        = big.NewInt(1 << 0)
+	updatePaymentsRequestLineItemsItemFieldVariant   = big.NewInt(1 << 1)
+	updatePaymentsRequestLineItemsItemFieldVariantID = big.NewInt(1 << 2)
 )
 
 type UpdatePaymentsRequestLineItemsItem struct {
@@ -10148,6 +10155,8 @@ type UpdatePaymentsRequestLineItemsItem struct {
 	ID *string `json:"id,omitempty" url:"id,omitempty"`
 	// A line to add. Each product holds one added line, so a new line for the same product replaces it.
 	Variant *UpdatePaymentsRequestLineItemsItemVariant `json:"variant,omitempty" url:"variant,omitempty"`
+	// Variant ID, prefixed `plan_`, to move the line with this `id` to. Only on a paid payment that isn't `card_present`.
+	VariantID *string `json:"variant_id,omitempty" url:"variant_id,omitempty"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -10168,6 +10177,13 @@ func (u *UpdatePaymentsRequestLineItemsItem) GetVariant() *UpdatePaymentsRequest
 		return nil
 	}
 	return u.Variant
+}
+
+func (u *UpdatePaymentsRequestLineItemsItem) GetVariantID() *string {
+	if u == nil {
+		return nil
+	}
+	return u.VariantID
 }
 
 func (u *UpdatePaymentsRequestLineItemsItem) GetExtraProperties() map[string]interface{} {
@@ -10198,6 +10214,13 @@ func (u *UpdatePaymentsRequestLineItemsItem) SetID(id *string) {
 func (u *UpdatePaymentsRequestLineItemsItem) SetVariant(variant *UpdatePaymentsRequestLineItemsItemVariant) {
 	u.Variant = variant
 	u.require(updatePaymentsRequestLineItemsItemFieldVariant)
+}
+
+// SetVariantID sets the VariantID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdatePaymentsRequestLineItemsItem) SetVariantID(variantID *string) {
+	u.VariantID = variantID
+	u.require(updatePaymentsRequestLineItemsItemFieldVariantID)
 }
 
 func (u *UpdatePaymentsRequestLineItemsItem) UnmarshalJSON(data []byte) error {
@@ -10473,7 +10496,7 @@ var updatePaymentsRequestShippingAddressNullableFields = map[string]*big.Int{
 	"state":       updatePaymentsRequestShippingAddressFieldState,
 }
 
-// The complete new shipping address. It replaces the current address as a whole and is never merged with it, so send every field the address should have, including the ones that are not changing. Any field you leave out is cleared: sending only `city` leaves an address with nothing but a city. Pass null to remove the address, or omit `shipping_address` to leave it unchanged. It cannot change once a shipment exists for the payment.
+// The complete new shipping address. It replaces the current address as a whole and is never merged with it. Send every field the address should have, including the ones that are not changing. Any field you leave out is cleared: sending only `city` leaves an address with nothing but a city. Pass null to remove the address, or omit `shipping_address` to leave it unchanged. It cannot change once a shipment exists for the payment. It can change only in the 30 minutes after the membership's first paid payment, or after this payment when it has no membership.
 type UpdatePaymentsRequestShippingAddress struct {
 	// City name.
 	City *string `json:"city,omitempty" url:"city,omitempty"`
@@ -10670,11 +10693,11 @@ var (
 type UpdatePaymentsRequest struct {
 	// The payment, prefixed `pay_`.
 	ID string `json:"-" url:"-"`
-	// Only for a `card_present` payment taken in the US in USD. Replaces an in-person payment's line items after the card is read. On an open payment, update within 30 seconds of the card read, before the reader confirms it. On a `capture: false` payment, update before you capture it for the new `total`. Send every purchased line back by `id`. Added lines can be kept by `id`, added with `variant`, or removed by leaving them out. Added lines aren't taxed.
+	// The payment's line items. Send every line already on the payment back by `id`. On a paid payment that isn't `card_present`, `variant_id` moves a line to another variant of the same product. The payment must have a `shipping_address`. Lines can change only in the 30 minutes after the membership's first paid payment, or after this payment when it has no membership. The new variant must be one-time. It must have the same `initial_price`, `currency`, `application_fee_amount`, `tax_type` and `expiration_days` as the line's variant. When the payment has a promo code, the promo code must apply to both variants or to neither of them. The line keeps the amounts it was charged. The new variant gives up stock for the line's quantity, and the old variant gets that stock back. The membership's items move to the new variant too. A paid payment can't add or remove lines. A paid payment with a refund, a dispute or a shipment can't change its lines. A `card_present` payment taken in the US in USD adds lines with `variant` after the card is read. On an open payment, update within 30 seconds of the card read, before the reader confirms it. On a `capture: false` payment, update before you capture it for the new `total`. Added lines can be kept by `id`, added with `variant`, or removed by leaving them out. Added lines aren't taxed.
 	LineItems []*UpdatePaymentsRequestLineItemsItem `json:"line_items,omitempty" url:"-"`
 	// Where the buyer continues after completing an off-site step. An absolute https URL without credentials, at most 2,048 characters. Only for payments created with a `confirmation_token`, and only until the buyer has returned. Omit it to leave it unchanged.
 	ReturnURL *string `json:"return_url,omitempty" url:"-"`
-	// The complete new shipping address. It replaces the current address as a whole and is never merged with it, so send every field the address should have, including the ones that are not changing. Any field you leave out is cleared: sending only `city` leaves an address with nothing but a city. Pass null to remove the address, or omit `shipping_address` to leave it unchanged. It cannot change once a shipment exists for the payment.
+	// The complete new shipping address. It replaces the current address as a whole and is never merged with it. Send every field the address should have, including the ones that are not changing. Any field you leave out is cleared: sending only `city` leaves an address with nothing but a city. Pass null to remove the address, or omit `shipping_address` to leave it unchanged. It cannot change once a shipment exists for the payment. It can change only in the 30 minutes after the membership's first paid payment, or after this payment when it has no membership.
 	ShippingAddress *UpdatePaymentsRequestShippingAddress `json:"shipping_address,omitempty" url:"-"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted

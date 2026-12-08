@@ -26,7 +26,7 @@ type Client struct {
 
 func NewClient(options *core.RequestOptions) *Client {
 	if options.APIVersionDate == nil {
-		apiVersionDateDefault := "2026-12-08-1"
+		apiVersionDateDefault := "2026-12-08-2"
 		options.APIVersionDate = &apiVersionDateDefault
 	}
 	return &Client{
@@ -248,7 +248,7 @@ func (c *Client) Retrieve(
 	return response.Body, nil
 }
 
-// Updates a payment's `shipping_address` or `return_url`.
+// Updates a payment's `shipping_address`, `return_url` or `line_items`. On a paid payment with a shipping address, a line can move to another variant of the same product at the same price. The charge doesn't change. The shipping address and lines can change only in the 30 minutes after the membership's first paid payment.
 //
 // Example:
 //
