@@ -2184,6 +2184,145 @@ func (a AccountCustomerTrackingButtonTextColor) Ptr() *AccountCustomerTrackingBu
 }
 
 var (
+	accountDisputeInsuranceFieldEnrolled = big.NewInt(1 << 0)
+	accountDisputeInsuranceFieldStatus   = big.NewInt(1 << 1)
+)
+
+// accountDisputeInsuranceNullableFields maps the wire names of AccountDisputeInsurance's nullable fields (required or optional) to their field bits.
+var accountDisputeInsuranceNullableFields = map[string]*big.Int{
+	"status": accountDisputeInsuranceFieldStatus,
+}
+
+type AccountDisputeInsurance struct {
+	// Whether the account is enrolled in dispute insurance. While it is, Whop sends the account's card payments to an insurer for fraud review.
+	Enrolled bool `json:"enrolled" url:"enrolled"`
+	// Whether fraud disputes on the account's payments are covered yet. `calibrating`: the insurer is learning the account's payments after it enrolled, so no fraud dispute is covered yet. `active`: a fraud dispute is covered when the insurer approved its payment. Whop moves the account from `calibrating` to `active`. `null` when the account is not enrolled.
+	Status *AccountDisputeInsuranceStatus `json:"status,omitempty" url:"status,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (a *AccountDisputeInsurance) GetEnrolled() bool {
+	if a == nil {
+		return false
+	}
+	return a.Enrolled
+}
+
+func (a *AccountDisputeInsurance) GetStatus() *AccountDisputeInsuranceStatus {
+	if a == nil {
+		return nil
+	}
+	return a.Status
+}
+
+func (a *AccountDisputeInsurance) GetExtraProperties() map[string]interface{} {
+	if a == nil {
+		return nil
+	}
+	return a.extraProperties
+}
+
+func (a *AccountDisputeInsurance) require(field *big.Int) {
+	next := new(big.Int)
+	if a.explicitFields != nil {
+		next.Set(a.explicitFields)
+	}
+	next.Or(next, field)
+	a.explicitFields = next
+}
+
+// SetEnrolled sets the Enrolled field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AccountDisputeInsurance) SetEnrolled(enrolled bool) {
+	a.Enrolled = enrolled
+	a.require(accountDisputeInsuranceFieldEnrolled)
+}
+
+// SetStatus sets the Status field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AccountDisputeInsurance) SetStatus(status *AccountDisputeInsuranceStatus) {
+	a.Status = status
+	a.require(accountDisputeInsuranceFieldStatus)
+}
+
+func (a *AccountDisputeInsurance) UnmarshalJSON(data []byte) error {
+	type unmarshaler AccountDisputeInsurance
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*a = AccountDisputeInsurance(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *a)
+	if err != nil {
+		return err
+	}
+	a.extraProperties = extraProperties
+	presentFields, err := internal.ExplicitFieldsFromJSON(data, accountDisputeInsuranceNullableFields)
+	if err != nil {
+		return err
+	}
+	if presentFields != nil {
+		a.require(presentFields)
+	}
+	a.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (a *AccountDisputeInsurance) MarshalJSON() ([]byte, error) {
+	type embed AccountDisputeInsurance
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*a),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, a.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (a *AccountDisputeInsurance) String() string {
+	if a == nil {
+		return "<nil>"
+	}
+	if len(a.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(a.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(a); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", a)
+}
+
+// Whether fraud disputes on the account's payments are covered yet. `calibrating`: the insurer is learning the account's payments after it enrolled, so no fraud dispute is covered yet. `active`: a fraud dispute is covered when the insurer approved its payment. Whop moves the account from `calibrating` to `active`. `null` when the account is not enrolled.
+type AccountDisputeInsuranceStatus string
+
+const (
+	AccountDisputeInsuranceStatusCalibrating AccountDisputeInsuranceStatus = "calibrating"
+	AccountDisputeInsuranceStatusActive      AccountDisputeInsuranceStatus = "active"
+)
+
+func NewAccountDisputeInsuranceStatusFromString(s string) (AccountDisputeInsuranceStatus, error) {
+	switch s {
+	case "calibrating":
+		return AccountDisputeInsuranceStatusCalibrating, nil
+	case "active":
+		return AccountDisputeInsuranceStatusActive, nil
+	}
+	var t AccountDisputeInsuranceStatus
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (a AccountDisputeInsuranceStatus) Ptr() *AccountDisputeInsuranceStatus {
+	return &a
+}
+
+var (
 	accountEconomicIntelligenceOfferFieldAutoRenew     = big.NewInt(1 << 0)
 	accountEconomicIntelligenceOfferFieldDuration      = big.NewInt(1 << 1)
 	accountEconomicIntelligenceOfferFieldDurationUnit  = big.NewInt(1 << 2)
@@ -4774,7 +4913,7 @@ var (
 	accountPreferencesFieldDisputeAlertAutoRefundMinimumUsd        = big.NewInt(1 << 15)
 	accountPreferencesFieldDisputeAlertAutoRefundThresholdUsd      = big.NewInt(1 << 16)
 	accountPreferencesFieldDisputeFighterEnabled                   = big.NewInt(1 << 17)
-	accountPreferencesFieldDisputeInsuranceStatus                  = big.NewInt(1 << 18)
+	accountPreferencesFieldDisputeInsurance                        = big.NewInt(1 << 18)
 	accountPreferencesFieldEconomicIntelligence                    = big.NewInt(1 << 19)
 	accountPreferencesFieldEconomicIntelligenceAutoRenew           = big.NewInt(1 << 20)
 	accountPreferencesFieldEconomicIntelligenceEndsAt              = big.NewInt(1 << 21)
@@ -4801,7 +4940,7 @@ var accountPreferencesNullableFields = map[string]*big.Int{
 	"ads_payment_methods":                         accountPreferencesFieldAdsPaymentMethods,
 	"covers_subaccount_negative_balances":         accountPreferencesFieldCoversSubaccountNegativeBalances,
 	"customer_tracking":                           accountPreferencesFieldCustomerTracking,
-	"dispute_insurance_status":                    accountPreferencesFieldDisputeInsuranceStatus,
+	"dispute_insurance":                           accountPreferencesFieldDisputeInsurance,
 	"economic_intelligence_ends_at":               accountPreferencesFieldEconomicIntelligenceEndsAt,
 	"economic_intelligence_fee_percentage":        accountPreferencesFieldEconomicIntelligenceFeePercentage,
 	"economic_intelligence_first_renewal_at":      accountPreferencesFieldEconomicIntelligenceFirstRenewalAt,
@@ -4849,8 +4988,8 @@ type AccountPreferences struct {
 	DisputeAlertAutoRefundThresholdUsd int `json:"dispute_alert_auto_refund_threshold_usd" url:"dispute_alert_auto_refund_threshold_usd"`
 	// Whether Whop assembles and files the evidence response when this account's payments are disputed. Off by default; enabling it also opts the account into the success fee charged only on disputes it wins.
 	DisputeFighterEnabled bool `json:"dispute_fighter_enabled" url:"dispute_fighter_enabled"`
-	// Where the account's dispute insurance stands. `inactive`: the account is not enrolled. `training`: the account is enrolled and the insurer is learning its payments, so no dispute is covered yet. `active`: fraud disputes on payments the insurer approved are covered. Set it to `training` to enroll the account and accept the dispute insurance fee on each payment. Whop then sends the account's card payments to an insurer for fraud review. It cannot be set back, and only Whop moves it to `active`. `null` when dispute insurance is not available to the account.
-	DisputeInsuranceStatus *AccountPreferencesDisputeInsuranceStatus `json:"dispute_insurance_status,omitempty" url:"dispute_insurance_status,omitempty"`
+	// The account's dispute insurance. Set `enrolled` to `true` to enroll the account and accept the dispute insurance fee on each payment. Whop then sends the account's card payments to an insurer for fraud review. Set `enrolled` to `false` to leave: Whop stops sending the account's payments to the insurer, and payments made after that are not covered. `null` when dispute insurance is not available to the account.
+	DisputeInsurance *AccountDisputeInsurance `json:"dispute_insurance,omitempty" url:"dispute_insurance,omitempty"`
 	// Whether Economic Intelligence is on for the account. It turns off automatically at `economic_intelligence_ends_at`. While it is off, the account can't activate an experiment or run a recommendation.
 	EconomicIntelligence bool `json:"economic_intelligence" url:"economic_intelligence"`
 	// Whether Economic Intelligence renews itself every period, with no end date. Set it to `true` to turn Economic Intelligence on. Set it to `false` to stop renewing: Economic Intelligence stays on, and its fee is charged, until the end of the current period, shown in `economic_intelligence_ends_at`. Set it back to `true` before then to keep renewing.
@@ -5021,11 +5160,11 @@ func (a *AccountPreferences) GetDisputeFighterEnabled() bool {
 	return a.DisputeFighterEnabled
 }
 
-func (a *AccountPreferences) GetDisputeInsuranceStatus() *AccountPreferencesDisputeInsuranceStatus {
+func (a *AccountPreferences) GetDisputeInsurance() *AccountDisputeInsurance {
 	if a == nil {
 		return nil
 	}
-	return a.DisputeInsuranceStatus
+	return a.DisputeInsurance
 }
 
 func (a *AccountPreferences) GetEconomicIntelligence() bool {
@@ -5303,11 +5442,11 @@ func (a *AccountPreferences) SetDisputeFighterEnabled(disputeFighterEnabled bool
 	a.require(accountPreferencesFieldDisputeFighterEnabled)
 }
 
-// SetDisputeInsuranceStatus sets the DisputeInsuranceStatus field and marks it as non-optional;
+// SetDisputeInsurance sets the DisputeInsurance field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (a *AccountPreferences) SetDisputeInsuranceStatus(disputeInsuranceStatus *AccountPreferencesDisputeInsuranceStatus) {
-	a.DisputeInsuranceStatus = disputeInsuranceStatus
-	a.require(accountPreferencesFieldDisputeInsuranceStatus)
+func (a *AccountPreferences) SetDisputeInsurance(disputeInsurance *AccountDisputeInsurance) {
+	a.DisputeInsurance = disputeInsurance
+	a.require(accountPreferencesFieldDisputeInsurance)
 }
 
 // SetEconomicIntelligence sets the EconomicIntelligence field and marks it as non-optional;
@@ -5512,32 +5651,6 @@ func NewAccountPreferencesAppleIapFeePayerFromString(s string) (AccountPreferenc
 }
 
 func (a AccountPreferencesAppleIapFeePayer) Ptr() *AccountPreferencesAppleIapFeePayer {
-	return &a
-}
-
-// Where the account's dispute insurance stands. `inactive`: the account is not enrolled. `training`: the account is enrolled and the insurer is learning its payments, so no dispute is covered yet. `active`: fraud disputes on payments the insurer approved are covered. Set it to `training` to enroll the account and accept the dispute insurance fee on each payment. Whop then sends the account's card payments to an insurer for fraud review. It cannot be set back, and only Whop moves it to `active`. `null` when dispute insurance is not available to the account.
-type AccountPreferencesDisputeInsuranceStatus string
-
-const (
-	AccountPreferencesDisputeInsuranceStatusInactive AccountPreferencesDisputeInsuranceStatus = "inactive"
-	AccountPreferencesDisputeInsuranceStatusTraining AccountPreferencesDisputeInsuranceStatus = "training"
-	AccountPreferencesDisputeInsuranceStatusActive   AccountPreferencesDisputeInsuranceStatus = "active"
-)
-
-func NewAccountPreferencesDisputeInsuranceStatusFromString(s string) (AccountPreferencesDisputeInsuranceStatus, error) {
-	switch s {
-	case "inactive":
-		return AccountPreferencesDisputeInsuranceStatusInactive, nil
-	case "training":
-		return AccountPreferencesDisputeInsuranceStatusTraining, nil
-	case "active":
-		return AccountPreferencesDisputeInsuranceStatusActive, nil
-	}
-	var t AccountPreferencesDisputeInsuranceStatus
-	return "", fmt.Errorf("%s is not a valid %T", s, t)
-}
-
-func (a AccountPreferencesDisputeInsuranceStatus) Ptr() *AccountPreferencesDisputeInsuranceStatus {
 	return &a
 }
 

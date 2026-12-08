@@ -10798,6 +10798,14 @@ func TestSettersAccountPaymentControls(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetDisputeInsurance", func(t *testing.T) {
+		obj := &AccountPaymentControls{}
+		var fernTestValueDisputeInsurance *AccountDisputeInsurance
+		obj.SetDisputeInsurance(fernTestValueDisputeInsurance)
+		assert.Equal(t, fernTestValueDisputeInsurance, obj.DisputeInsurance)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 	t.Run("SetEnforce3Ds", func(t *testing.T) {
 		obj := &AccountPaymentControls{}
 		var fernTestValueEnforce3Ds bool
@@ -10953,6 +10961,39 @@ func TestGettersAccountPaymentControls(t *testing.T) {
 			}
 		}()
 		_ = obj.GetDisputeAlertFeeUsd() // Should return zero value
+	})
+
+	t.Run("GetDisputeInsurance", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AccountPaymentControls{}
+		var expected *AccountDisputeInsurance
+		obj.DisputeInsurance = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetDisputeInsurance(), "getter should return the property value")
+	})
+
+	t.Run("GetDisputeInsurance_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AccountPaymentControls{}
+		obj.DisputeInsurance = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetDisputeInsurance(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetDisputeInsurance_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AccountPaymentControls
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetDisputeInsurance() // Should return zero value
 	})
 
 	t.Run("GetEnforce3Ds", func(t *testing.T) {
@@ -11310,6 +11351,37 @@ func TestSettersMarkExplicitAccountPaymentControls(t *testing.T) {
 
 		// Act
 		obj.SetDisputeAlertFeeUsd(fernTestValueDisputeAlertFeeUsd)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetDisputeInsurance_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AccountPaymentControls{}
+		var fernTestValueDisputeInsurance *AccountDisputeInsurance
+
+		// Act
+		obj.SetDisputeInsurance(fernTestValueDisputeInsurance)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -22897,6 +22969,7 @@ func TestRequiredNullableRoundTripAccountPartner(t *testing.T) {
 func TestRequiredNullableRoundTripAccountPaymentControls(t *testing.T) {
 	requiredNullableKeys := []string{
 		"dispute_alert_fee_usd",
+		"dispute_insurance",
 		"undated_pending_reason",
 	}
 	marshalToMap := func(t *testing.T, obj *AccountPaymentControls) map[string]json.RawMessage {
@@ -22910,7 +22983,7 @@ func TestRequiredNullableRoundTripAccountPaymentControls(t *testing.T) {
 	t.Run("NullPreserved", func(t *testing.T) {
 		t.Parallel()
 		var obj AccountPaymentControls
-		require.NoError(t, json.Unmarshal([]byte(`{"dispute_alert_fee_usd":null,"undated_pending_reason":null}`), &obj))
+		require.NoError(t, json.Unmarshal([]byte(`{"dispute_alert_fee_usd":null,"dispute_insurance":null,"undated_pending_reason":null}`), &obj))
 		result := marshalToMap(t, &obj)
 		for _, key := range requiredNullableKeys {
 			value, ok := result[key]

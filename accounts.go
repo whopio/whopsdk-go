@@ -3931,22 +3931,24 @@ func (a AccountPartnerRewardStatus) Ptr() *AccountPartnerRewardStatus {
 var (
 	accountPaymentControlsFieldDisputeAlertAutoRefund          = big.NewInt(1 << 0)
 	accountPaymentControlsFieldDisputeAlertFeeUsd              = big.NewInt(1 << 1)
-	accountPaymentControlsFieldEnforce3Ds                      = big.NewInt(1 << 2)
-	accountPaymentControlsFieldFinancingDisabled               = big.NewInt(1 << 3)
-	accountPaymentControlsFieldHighRiskProcessingFeePercentage = big.NewInt(1 << 4)
-	accountPaymentControlsFieldPaymentMethodWarnings           = big.NewInt(1 << 5)
-	accountPaymentControlsFieldPendingAutoTopupFeePercentage   = big.NewInt(1 << 6)
-	accountPaymentControlsFieldPendingBalanceDelayDays         = big.NewInt(1 << 7)
-	accountPaymentControlsFieldReserve                         = big.NewInt(1 << 8)
-	accountPaymentControlsFieldResolutionCenterAutoRefund      = big.NewInt(1 << 9)
-	accountPaymentControlsFieldRestrictedPaymentMethods        = big.NewInt(1 << 10)
-	accountPaymentControlsFieldUndatedPendingReason            = big.NewInt(1 << 11)
-	accountPaymentControlsFieldWithdrawalSchedule              = big.NewInt(1 << 12)
+	accountPaymentControlsFieldDisputeInsurance                = big.NewInt(1 << 2)
+	accountPaymentControlsFieldEnforce3Ds                      = big.NewInt(1 << 3)
+	accountPaymentControlsFieldFinancingDisabled               = big.NewInt(1 << 4)
+	accountPaymentControlsFieldHighRiskProcessingFeePercentage = big.NewInt(1 << 5)
+	accountPaymentControlsFieldPaymentMethodWarnings           = big.NewInt(1 << 6)
+	accountPaymentControlsFieldPendingAutoTopupFeePercentage   = big.NewInt(1 << 7)
+	accountPaymentControlsFieldPendingBalanceDelayDays         = big.NewInt(1 << 8)
+	accountPaymentControlsFieldReserve                         = big.NewInt(1 << 9)
+	accountPaymentControlsFieldResolutionCenterAutoRefund      = big.NewInt(1 << 10)
+	accountPaymentControlsFieldRestrictedPaymentMethods        = big.NewInt(1 << 11)
+	accountPaymentControlsFieldUndatedPendingReason            = big.NewInt(1 << 12)
+	accountPaymentControlsFieldWithdrawalSchedule              = big.NewInt(1 << 13)
 )
 
 // accountPaymentControlsNullableFields maps the wire names of AccountPaymentControls's nullable fields (required or optional) to their field bits.
 var accountPaymentControlsNullableFields = map[string]*big.Int{
 	"dispute_alert_fee_usd":  accountPaymentControlsFieldDisputeAlertFeeUsd,
+	"dispute_insurance":      accountPaymentControlsFieldDisputeInsurance,
 	"undated_pending_reason": accountPaymentControlsFieldUndatedPendingReason,
 }
 
@@ -3955,6 +3957,8 @@ type AccountPaymentControls struct {
 	DisputeAlertAutoRefund *AccountDisputeAlertAutoRefundControl `json:"dispute_alert_auto_refund" url:"dispute_alert_auto_refund"`
 	// Fee charged for each dispute alert in USD. `null` when unavailable.
 	DisputeAlertFeeUsd *float64 `json:"dispute_alert_fee_usd,omitempty" url:"dispute_alert_fee_usd,omitempty"`
+	// The account's dispute insurance. Enroll or leave with `dispute_insurance` on `PATCH /accounts/{id}/preferences`. `null` when dispute insurance is not available to the account.
+	DisputeInsurance *AccountDisputeInsurance `json:"dispute_insurance,omitempty" url:"dispute_insurance,omitempty"`
 	// Whether 3-D Secure is forced on every card payment at checkout. The account cannot bypass it while set.
 	Enforce3Ds bool `json:"enforce_3ds" url:"enforce_3ds"`
 	// Whether payment health controls explicitly disable financing. This is independent of financing approval in `capabilities.accept_bnpl_payments`.
@@ -3995,6 +3999,13 @@ func (a *AccountPaymentControls) GetDisputeAlertFeeUsd() *float64 {
 		return nil
 	}
 	return a.DisputeAlertFeeUsd
+}
+
+func (a *AccountPaymentControls) GetDisputeInsurance() *AccountDisputeInsurance {
+	if a == nil {
+		return nil
+	}
+	return a.DisputeInsurance
 }
 
 func (a *AccountPaymentControls) GetEnforce3Ds() bool {
@@ -4102,6 +4113,13 @@ func (a *AccountPaymentControls) SetDisputeAlertAutoRefund(disputeAlertAutoRefun
 func (a *AccountPaymentControls) SetDisputeAlertFeeUsd(disputeAlertFeeUsd *float64) {
 	a.DisputeAlertFeeUsd = disputeAlertFeeUsd
 	a.require(accountPaymentControlsFieldDisputeAlertFeeUsd)
+}
+
+// SetDisputeInsurance sets the DisputeInsurance field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AccountPaymentControls) SetDisputeInsurance(disputeInsurance *AccountDisputeInsurance) {
+	a.DisputeInsurance = disputeInsurance
+	a.require(accountPaymentControlsFieldDisputeInsurance)
 }
 
 // SetEnforce3Ds sets the Enforce3Ds field and marks it as non-optional;

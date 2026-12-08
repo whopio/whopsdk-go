@@ -3641,6 +3641,149 @@ func TestSettersMarkExplicitAccountCustomerTracking(t *testing.T) {
 
 }
 
+func TestSettersAccountDisputeInsurance(t *testing.T) {
+	t.Run("SetEnrolled", func(t *testing.T) {
+		obj := &AccountDisputeInsurance{}
+		var fernTestValueEnrolled bool
+		obj.SetEnrolled(fernTestValueEnrolled)
+		assert.Equal(t, fernTestValueEnrolled, obj.Enrolled)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetStatus", func(t *testing.T) {
+		obj := &AccountDisputeInsurance{}
+		var fernTestValueStatus *AccountDisputeInsuranceStatus
+		obj.SetStatus(fernTestValueStatus)
+		assert.Equal(t, fernTestValueStatus, obj.Status)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+}
+
+func TestGettersAccountDisputeInsurance(t *testing.T) {
+	t.Run("GetEnrolled", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AccountDisputeInsurance{}
+		var expected bool
+		obj.Enrolled = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetEnrolled(), "getter should return the property value")
+	})
+
+	t.Run("GetEnrolled_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AccountDisputeInsurance
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetEnrolled() // Should return zero value
+	})
+
+	t.Run("GetStatus", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AccountDisputeInsurance{}
+		var expected *AccountDisputeInsuranceStatus
+		obj.Status = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetStatus(), "getter should return the property value")
+	})
+
+	t.Run("GetStatus_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AccountDisputeInsurance{}
+		obj.Status = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetStatus(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetStatus_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AccountDisputeInsurance
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetStatus() // Should return zero value
+	})
+
+}
+
+func TestSettersMarkExplicitAccountDisputeInsurance(t *testing.T) {
+	t.Run("SetEnrolled_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AccountDisputeInsurance{}
+		var fernTestValueEnrolled bool
+
+		// Act
+		obj.SetEnrolled(fernTestValueEnrolled)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetStatus_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AccountDisputeInsurance{}
+		var fernTestValueStatus *AccountDisputeInsuranceStatus
+
+		// Act
+		obj.SetStatus(fernTestValueStatus)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+}
+
 func TestSettersAccountEconomicIntelligenceOffer(t *testing.T) {
 	t.Run("SetAutoRenew", func(t *testing.T) {
 		obj := &AccountEconomicIntelligenceOffer{}
@@ -10032,11 +10175,11 @@ func TestSettersAccountPreferences(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
-	t.Run("SetDisputeInsuranceStatus", func(t *testing.T) {
+	t.Run("SetDisputeInsurance", func(t *testing.T) {
 		obj := &AccountPreferences{}
-		var fernTestValueDisputeInsuranceStatus *AccountPreferencesDisputeInsuranceStatus
-		obj.SetDisputeInsuranceStatus(fernTestValueDisputeInsuranceStatus)
-		assert.Equal(t, fernTestValueDisputeInsuranceStatus, obj.DisputeInsuranceStatus)
+		var fernTestValueDisputeInsurance *AccountDisputeInsurance
+		obj.SetDisputeInsurance(fernTestValueDisputeInsurance)
+		assert.Equal(t, fernTestValueDisputeInsurance, obj.DisputeInsurance)
 		assert.NotNil(t, obj.explicitFields)
 	})
 
@@ -10689,28 +10832,28 @@ func TestGettersAccountPreferences(t *testing.T) {
 		_ = obj.GetDisputeFighterEnabled() // Should return zero value
 	})
 
-	t.Run("GetDisputeInsuranceStatus", func(t *testing.T) {
+	t.Run("GetDisputeInsurance", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
 		obj := &AccountPreferences{}
-		var expected *AccountPreferencesDisputeInsuranceStatus
-		obj.DisputeInsuranceStatus = expected
+		var expected *AccountDisputeInsurance
+		obj.DisputeInsurance = expected
 
 		// Act & Assert
-		assert.Equal(t, expected, obj.GetDisputeInsuranceStatus(), "getter should return the property value")
+		assert.Equal(t, expected, obj.GetDisputeInsurance(), "getter should return the property value")
 	})
 
-	t.Run("GetDisputeInsuranceStatus_NilValue", func(t *testing.T) {
+	t.Run("GetDisputeInsurance_NilValue", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
 		obj := &AccountPreferences{}
-		obj.DisputeInsuranceStatus = nil
+		obj.DisputeInsurance = nil
 
 		// Act & Assert
-		assert.Nil(t, obj.GetDisputeInsuranceStatus(), "getter should return nil when property is nil")
+		assert.Nil(t, obj.GetDisputeInsurance(), "getter should return nil when property is nil")
 	})
 
-	t.Run("GetDisputeInsuranceStatus_NilReceiver", func(t *testing.T) {
+	t.Run("GetDisputeInsurance_NilReceiver", func(t *testing.T) {
 		t.Parallel()
 		var obj *AccountPreferences
 		// Should not panic - getters should handle nil receiver gracefully
@@ -10719,7 +10862,7 @@ func TestGettersAccountPreferences(t *testing.T) {
 				t.Errorf("Getter panicked on nil receiver: %v", r)
 			}
 		}()
-		_ = obj.GetDisputeInsuranceStatus() // Should return zero value
+		_ = obj.GetDisputeInsurance() // Should return zero value
 	})
 
 	t.Run("GetEconomicIntelligence", func(t *testing.T) {
@@ -11840,14 +11983,14 @@ func TestSettersMarkExplicitAccountPreferences(t *testing.T) {
 		// It verifies that setting a field via setter allows successful JSON round-trip
 	})
 
-	t.Run("SetDisputeInsuranceStatus_MarksExplicit", func(t *testing.T) {
+	t.Run("SetDisputeInsurance_MarksExplicit", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
 		obj := &AccountPreferences{}
-		var fernTestValueDisputeInsuranceStatus *AccountPreferencesDisputeInsuranceStatus
+		var fernTestValueDisputeInsurance *AccountDisputeInsurance
 
 		// Act
-		obj.SetDisputeInsuranceStatus(fernTestValueDisputeInsuranceStatus)
+		obj.SetDisputeInsurance(fernTestValueDisputeInsurance)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -170733,6 +170876,39 @@ func TestJSONMarshalingAccountCustomerTracking(t *testing.T) {
 	})
 }
 
+func TestJSONMarshalingAccountDisputeInsurance(t *testing.T) {
+	t.Run("MarshalUnmarshal", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AccountDisputeInsurance{}
+
+		// Act - Marshal to JSON
+		data, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed")
+		assert.NotNil(t, data, "marshaled data should not be nil")
+		assert.NotEmpty(t, data, "marshaled data should not be empty")
+
+		// Unmarshal back and verify round-trip
+		var unmarshaled AccountDisputeInsurance
+		err = json.Unmarshal(data, &unmarshaled)
+		assert.NoError(t, err, "round-trip unmarshal should succeed")
+	})
+
+	t.Run("UnmarshalInvalidJSON", func(t *testing.T) {
+		t.Parallel()
+		var obj AccountDisputeInsurance
+		err := json.Unmarshal([]byte(`{invalid json}`), &obj)
+		assert.Error(t, err, "unmarshaling invalid JSON should return an error")
+	})
+
+	t.Run("UnmarshalEmptyObject", func(t *testing.T) {
+		t.Parallel()
+		var obj AccountDisputeInsurance
+		err := json.Unmarshal([]byte(`{}`), &obj)
+		assert.NoError(t, err, "unmarshaling empty object should succeed")
+	})
+}
+
 func TestJSONMarshalingAccountEconomicIntelligenceOffer(t *testing.T) {
 	t.Run("MarshalUnmarshal", func(t *testing.T) {
 		t.Parallel()
@@ -184682,6 +184858,49 @@ func TestRequiredNullableRoundTripAccountCustomerTracking(t *testing.T) {
 	})
 }
 
+func TestRequiredNullableRoundTripAccountDisputeInsurance(t *testing.T) {
+	requiredNullableKeys := []string{
+		"status",
+	}
+	marshalToMap := func(t *testing.T, obj *AccountDisputeInsurance) map[string]json.RawMessage {
+		data, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed")
+		var result map[string]json.RawMessage
+		require.NoError(t, json.Unmarshal(data, &result), "marshaled data should be a JSON object")
+		return result
+	}
+
+	t.Run("NullPreserved", func(t *testing.T) {
+		t.Parallel()
+		var obj AccountDisputeInsurance
+		require.NoError(t, json.Unmarshal([]byte(`{"status":null}`), &obj))
+		result := marshalToMap(t, &obj)
+		for _, key := range requiredNullableKeys {
+			value, ok := result[key]
+			require.True(t, ok, "required nullable field %q received as null should be present in the output", key)
+			assert.Equal(t, "null", string(value), "required nullable field %q received as null should be null in the output", key)
+		}
+	})
+
+	t.Run("AbsentStaysAbsent", func(t *testing.T) {
+		t.Parallel()
+		var obj AccountDisputeInsurance
+		require.NoError(t, json.Unmarshal([]byte(`{}`), &obj))
+		result := marshalToMap(t, &obj)
+		for _, key := range requiredNullableKeys {
+			assert.NotContains(t, result, key, "required nullable field %q absent from the input should be absent from the output", key)
+		}
+	})
+
+	t.Run("FreshValueOmits", func(t *testing.T) {
+		t.Parallel()
+		result := marshalToMap(t, &AccountDisputeInsurance{})
+		for _, key := range requiredNullableKeys {
+			assert.NotContains(t, result, key, "required nullable field %q should be omitted from a freshly constructed value", key)
+		}
+	})
+}
+
 func TestRequiredNullableRoundTripAccountFee(t *testing.T) {
 	requiredNullableKeys := []string{
 		"ends_at",
@@ -184961,7 +185180,7 @@ func TestRequiredNullableRoundTripAccountPreferences(t *testing.T) {
 		"ads_payment_methods",
 		"covers_subaccount_negative_balances",
 		"customer_tracking",
-		"dispute_insurance_status",
+		"dispute_insurance",
 		"economic_intelligence_ends_at",
 		"economic_intelligence_fee_percentage",
 		"economic_intelligence_first_renewal_at",
@@ -184983,7 +185202,7 @@ func TestRequiredNullableRoundTripAccountPreferences(t *testing.T) {
 	t.Run("NullPreserved", func(t *testing.T) {
 		t.Parallel()
 		var obj AccountPreferences
-		require.NoError(t, json.Unmarshal([]byte(`{"ads_payment_methods":null,"covers_subaccount_negative_balances":null,"customer_tracking":null,"dispute_insurance_status":null,"economic_intelligence_ends_at":null,"economic_intelligence_fee_percentage":null,"economic_intelligence_first_renewal_at":null,"economic_intelligence_previous_period":null,"merchant_of_record":null,"preferred_settlement_currency":null,"preferred_settlement_currency_changeable_at":null,"subaccount_notifications":null,"subaccount_team_view_only":null}`), &obj))
+		require.NoError(t, json.Unmarshal([]byte(`{"ads_payment_methods":null,"covers_subaccount_negative_balances":null,"customer_tracking":null,"dispute_insurance":null,"economic_intelligence_ends_at":null,"economic_intelligence_fee_percentage":null,"economic_intelligence_first_renewal_at":null,"economic_intelligence_previous_period":null,"merchant_of_record":null,"preferred_settlement_currency":null,"preferred_settlement_currency_changeable_at":null,"subaccount_notifications":null,"subaccount_team_view_only":null}`), &obj))
 		result := marshalToMap(t, &obj)
 		for _, key := range requiredNullableKeys {
 			value, ok := result[key]
@@ -196099,6 +196318,22 @@ func TestStringAccountCustomerTracking(t *testing.T) {
 	})
 }
 
+func TestStringAccountDisputeInsurance(t *testing.T) {
+	t.Run("StringMethod", func(t *testing.T) {
+		t.Parallel()
+		obj := &AccountDisputeInsurance{}
+		result := obj.String()
+		assert.NotEmpty(t, result, "String() should return a non-empty representation")
+	})
+
+	t.Run("StringMethod_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AccountDisputeInsurance
+		result := obj.String()
+		assert.Equal(t, "<nil>", result, "String() should return <nil> for nil receiver")
+	})
+}
+
 func TestStringAccountEconomicIntelligenceOffer(t *testing.T) {
 	t.Run("StringMethod", func(t *testing.T) {
 		t.Parallel()
@@ -203567,6 +203802,35 @@ func TestEnumAccountCustomerTrackingButtonTextColor(t *testing.T) {
 	})
 }
 
+func TestEnumAccountDisputeInsuranceStatus(t *testing.T) {
+	t.Run("NewFromString_calibrating", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountDisputeInsuranceStatusFromString("calibrating")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountDisputeInsuranceStatus("calibrating"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_active", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountDisputeInsuranceStatusFromString("active")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountDisputeInsuranceStatus("active"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_Invalid", func(t *testing.T) {
+		_, err := NewAccountDisputeInsuranceStatusFromString("invalid_value_that_does_not_exist")
+		assert.Error(t, err)
+	})
+
+	t.Run("Ptr", func(t *testing.T) {
+		val, err := NewAccountDisputeInsuranceStatusFromString("calibrating")
+		assert.NoError(t, err)
+		ptr := val.Ptr()
+		assert.NotNil(t, ptr)
+		assert.Equal(t, val, *ptr)
+	})
+}
+
 func TestEnumAccountEconomicIntelligenceOfferDurationUnit(t *testing.T) {
 	t.Run("NewFromString_hours", func(t *testing.T) {
 		t.Parallel()
@@ -204039,42 +204303,6 @@ func TestEnumAccountPreferencesAppleIapFeePayer(t *testing.T) {
 
 	t.Run("Ptr", func(t *testing.T) {
 		val, err := NewAccountPreferencesAppleIapFeePayerFromString("buyer")
-		assert.NoError(t, err)
-		ptr := val.Ptr()
-		assert.NotNil(t, ptr)
-		assert.Equal(t, val, *ptr)
-	})
-}
-
-func TestEnumAccountPreferencesDisputeInsuranceStatus(t *testing.T) {
-	t.Run("NewFromString_inactive", func(t *testing.T) {
-		t.Parallel()
-		val, err := NewAccountPreferencesDisputeInsuranceStatusFromString("inactive")
-		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, AccountPreferencesDisputeInsuranceStatus("inactive"), val, "enum value should match expected wire value")
-	})
-
-	t.Run("NewFromString_training", func(t *testing.T) {
-		t.Parallel()
-		val, err := NewAccountPreferencesDisputeInsuranceStatusFromString("training")
-		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, AccountPreferencesDisputeInsuranceStatus("training"), val, "enum value should match expected wire value")
-	})
-
-	t.Run("NewFromString_active", func(t *testing.T) {
-		t.Parallel()
-		val, err := NewAccountPreferencesDisputeInsuranceStatusFromString("active")
-		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, AccountPreferencesDisputeInsuranceStatus("active"), val, "enum value should match expected wire value")
-	})
-
-	t.Run("NewFromString_Invalid", func(t *testing.T) {
-		_, err := NewAccountPreferencesDisputeInsuranceStatusFromString("invalid_value_that_does_not_exist")
-		assert.Error(t, err)
-	})
-
-	t.Run("Ptr", func(t *testing.T) {
-		val, err := NewAccountPreferencesDisputeInsuranceStatusFromString("inactive")
 		assert.NoError(t, err)
 		ptr := val.Ptr()
 		assert.NotNil(t, ptr)
@@ -221769,6 +221997,29 @@ func TestExtraPropertiesAccountCustomerTracking(t *testing.T) {
 	t.Run("GetExtraProperties_NilReceiver", func(t *testing.T) {
 		t.Parallel()
 		var obj *AccountCustomerTracking
+		extraProps := obj.GetExtraProperties()
+		assert.Nil(t, extraProps, "nil receiver should return nil without panicking")
+	})
+}
+
+func TestExtraPropertiesAccountDisputeInsurance(t *testing.T) {
+	t.Run("GetExtraProperties", func(t *testing.T) {
+		t.Parallel()
+		obj := &AccountDisputeInsurance{}
+		// Should not panic when calling GetExtraProperties()
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("GetExtraProperties() panicked: %v", r)
+			}
+		}()
+		extraProps := obj.GetExtraProperties()
+		// Result can be nil or an empty/non-empty map
+		_ = extraProps
+	})
+
+	t.Run("GetExtraProperties_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AccountDisputeInsurance
 		extraProps := obj.GetExtraProperties()
 		assert.Nil(t, extraProps, "nil receiver should return nil without panicking")
 	})
