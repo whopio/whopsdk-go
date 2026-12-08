@@ -210762,6 +210762,20 @@ func TestEnumLedgerActivityLineType(t *testing.T) {
 		assert.Equal(t, LedgerActivityLineType("economic_intelligence_percentage_fee"), val, "enum value should match expected wire value")
 	})
 
+	t.Run("NewFromString_economic_intelligence_income_expense", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewLedgerActivityLineTypeFromString("economic_intelligence_income_expense")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, LedgerActivityLineType("economic_intelligence_income_expense"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_economic_intelligence_income_receipt", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewLedgerActivityLineTypeFromString("economic_intelligence_income_receipt")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, LedgerActivityLineType("economic_intelligence_income_receipt"), val, "enum value should match expected wire value")
+	})
+
 	t.Run("NewFromString_high_risk_merchant_fee", func(t *testing.T) {
 		t.Parallel()
 		val, err := NewLedgerActivityLineTypeFromString("high_risk_merchant_fee")

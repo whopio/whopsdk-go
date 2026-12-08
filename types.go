@@ -29204,6 +29204,8 @@ const (
 	LedgerActivityLineTypeThreeDsFixedFee                             LedgerActivityLineType = "three_ds_fixed_fee"
 	LedgerActivityLineTypeWhopProcessingFee                           LedgerActivityLineType = "whop_processing_fee"
 	LedgerActivityLineTypeEconomicIntelligencePercentageFee           LedgerActivityLineType = "economic_intelligence_percentage_fee"
+	LedgerActivityLineTypeEconomicIntelligenceIncomeExpense           LedgerActivityLineType = "economic_intelligence_income_expense"
+	LedgerActivityLineTypeEconomicIntelligenceIncomeReceipt           LedgerActivityLineType = "economic_intelligence_income_receipt"
 	LedgerActivityLineTypeHighRiskMerchantFee                         LedgerActivityLineType = "high_risk_merchant_fee"
 	LedgerActivityLineTypeDisputeInsuranceFee                         LedgerActivityLineType = "dispute_insurance_fee"
 	LedgerActivityLineTypeFraudPreventionFee                          LedgerActivityLineType = "fraud_prevention_fee"
@@ -29595,6 +29597,10 @@ func NewLedgerActivityLineTypeFromString(s string) (LedgerActivityLineType, erro
 		return LedgerActivityLineTypeWhopProcessingFee, nil
 	case "economic_intelligence_percentage_fee":
 		return LedgerActivityLineTypeEconomicIntelligencePercentageFee, nil
+	case "economic_intelligence_income_expense":
+		return LedgerActivityLineTypeEconomicIntelligenceIncomeExpense, nil
+	case "economic_intelligence_income_receipt":
+		return LedgerActivityLineTypeEconomicIntelligenceIncomeReceipt, nil
 	case "high_risk_merchant_fee":
 		return LedgerActivityLineTypeHighRiskMerchantFee, nil
 	case "dispute_insurance_fee":

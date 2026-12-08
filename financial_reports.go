@@ -2033,6 +2033,8 @@ const (
 	RetrieveFinancialReportsResponseRowsItemLineCategoryDisputeSettlementReversal                   RetrieveFinancialReportsResponseRowsItemLineCategory = "dispute_settlement_reversal"
 	RetrieveFinancialReportsResponseRowsItemLineCategoryDisputeUnreconciledClearing                 RetrieveFinancialReportsResponseRowsItemLineCategory = "dispute_unreconciled_clearing"
 	RetrieveFinancialReportsResponseRowsItemLineCategoryDisputeUnreconciledReversal                 RetrieveFinancialReportsResponseRowsItemLineCategory = "dispute_unreconciled_reversal"
+	RetrieveFinancialReportsResponseRowsItemLineCategoryEconomicIntelligenceIncomeExpense           RetrieveFinancialReportsResponseRowsItemLineCategory = "economic_intelligence_income_expense"
+	RetrieveFinancialReportsResponseRowsItemLineCategoryEconomicIntelligenceIncomeReceipt           RetrieveFinancialReportsResponseRowsItemLineCategory = "economic_intelligence_income_receipt"
 	RetrieveFinancialReportsResponseRowsItemLineCategoryEconomicIntelligencePercentageFee           RetrieveFinancialReportsResponseRowsItemLineCategory = "economic_intelligence_percentage_fee"
 	RetrieveFinancialReportsResponseRowsItemLineCategoryExternalAccountConnectionFee                RetrieveFinancialReportsResponseRowsItemLineCategory = "external_account_connection_fee"
 	RetrieveFinancialReportsResponseRowsItemLineCategoryExternalCardLoadDeposit                     RetrieveFinancialReportsResponseRowsItemLineCategory = "external_card_load_deposit"
@@ -2490,6 +2492,10 @@ func NewRetrieveFinancialReportsResponseRowsItemLineCategoryFromString(s string)
 		return RetrieveFinancialReportsResponseRowsItemLineCategoryDisputeUnreconciledClearing, nil
 	case "dispute_unreconciled_reversal":
 		return RetrieveFinancialReportsResponseRowsItemLineCategoryDisputeUnreconciledReversal, nil
+	case "economic_intelligence_income_expense":
+		return RetrieveFinancialReportsResponseRowsItemLineCategoryEconomicIntelligenceIncomeExpense, nil
+	case "economic_intelligence_income_receipt":
+		return RetrieveFinancialReportsResponseRowsItemLineCategoryEconomicIntelligenceIncomeReceipt, nil
 	case "economic_intelligence_percentage_fee":
 		return RetrieveFinancialReportsResponseRowsItemLineCategoryEconomicIntelligencePercentageFee, nil
 	case "external_account_connection_fee":
