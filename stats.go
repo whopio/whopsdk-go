@@ -1480,9 +1480,12 @@ func (l ListStatsResponseDataItemAggregationsItem) Ptr() *ListStatsResponseDataI
 }
 
 var (
-	listStatsResponseDataItemCohortAnchorsItemFieldAnchor    = big.NewInt(1 << 0)
-	listStatsResponseDataItemCohortAnchorsItemFieldIntervals = big.NewInt(1 << 1)
-	listStatsResponseDataItemCohortAnchorsItemFieldMode      = big.NewInt(1 << 2)
+	listStatsResponseDataItemCohortAnchorsItemFieldAnchor             = big.NewInt(1 << 0)
+	listStatsResponseDataItemCohortAnchorsItemFieldIntervals          = big.NewInt(1 << 1)
+	listStatsResponseDataItemCohortAnchorsItemFieldIsOverlapping      = big.NewInt(1 << 2)
+	listStatsResponseDataItemCohortAnchorsItemFieldMode               = big.NewInt(1 << 3)
+	listStatsResponseDataItemCohortAnchorsItemFieldOneValueProperties = big.NewInt(1 << 4)
+	listStatsResponseDataItemCohortAnchorsItemFieldProperties         = big.NewInt(1 << 5)
 )
 
 type ListStatsResponseDataItemCohortAnchorsItem struct {
@@ -1490,8 +1493,14 @@ type ListStatsResponseDataItemCohortAnchorsItem struct {
 	Anchor string `json:"anchor" url:"anchor"`
 	// Values of `interval` that the cohorts take.
 	Intervals []string `json:"intervals" url:"intervals"`
+	// Whether an owner can be in more than one cohort, such as each interval it is active in. When true, the values of different cohorts must not be added up.
+	IsOverlapping bool `json:"is_overlapping" url:"is_overlapping"`
 	// Value of `mode` that the cohorts take.
 	Mode ListStatsResponseDataItemCohortAnchorsItemMode `json:"mode" url:"mode"`
+	// Keys in `properties` that a filter must name one value of. Filtered by one of them, the cohorts start an owner at its own time in that value. For `source`, that is its first network volume from that source. Without the filter, they start an owner at its time in any value.
+	OneValueProperties []string `json:"one_value_properties" url:"one_value_properties"`
+	// Keys of the properties that filter the cohorts. A cohort read that filters by another property returns a 400 error. Empty when the cohorts take no filter.
+	Properties []string `json:"properties" url:"properties"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -1514,11 +1523,32 @@ func (l *ListStatsResponseDataItemCohortAnchorsItem) GetIntervals() []string {
 	return l.Intervals
 }
 
+func (l *ListStatsResponseDataItemCohortAnchorsItem) GetIsOverlapping() bool {
+	if l == nil {
+		return false
+	}
+	return l.IsOverlapping
+}
+
 func (l *ListStatsResponseDataItemCohortAnchorsItem) GetMode() ListStatsResponseDataItemCohortAnchorsItemMode {
 	if l == nil {
 		return ""
 	}
 	return l.Mode
+}
+
+func (l *ListStatsResponseDataItemCohortAnchorsItem) GetOneValueProperties() []string {
+	if l == nil {
+		return nil
+	}
+	return l.OneValueProperties
+}
+
+func (l *ListStatsResponseDataItemCohortAnchorsItem) GetProperties() []string {
+	if l == nil {
+		return nil
+	}
+	return l.Properties
 }
 
 func (l *ListStatsResponseDataItemCohortAnchorsItem) GetExtraProperties() map[string]interface{} {
@@ -1551,11 +1581,32 @@ func (l *ListStatsResponseDataItemCohortAnchorsItem) SetIntervals(intervals []st
 	l.require(listStatsResponseDataItemCohortAnchorsItemFieldIntervals)
 }
 
+// SetIsOverlapping sets the IsOverlapping field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *ListStatsResponseDataItemCohortAnchorsItem) SetIsOverlapping(isOverlapping bool) {
+	l.IsOverlapping = isOverlapping
+	l.require(listStatsResponseDataItemCohortAnchorsItemFieldIsOverlapping)
+}
+
 // SetMode sets the Mode field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
 func (l *ListStatsResponseDataItemCohortAnchorsItem) SetMode(mode ListStatsResponseDataItemCohortAnchorsItemMode) {
 	l.Mode = mode
 	l.require(listStatsResponseDataItemCohortAnchorsItemFieldMode)
+}
+
+// SetOneValueProperties sets the OneValueProperties field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *ListStatsResponseDataItemCohortAnchorsItem) SetOneValueProperties(oneValueProperties []string) {
+	l.OneValueProperties = oneValueProperties
+	l.require(listStatsResponseDataItemCohortAnchorsItemFieldOneValueProperties)
+}
+
+// SetProperties sets the Properties field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *ListStatsResponseDataItemCohortAnchorsItem) SetProperties(properties []string) {
+	l.Properties = properties
+	l.require(listStatsResponseDataItemCohortAnchorsItemFieldProperties)
 }
 
 func (l *ListStatsResponseDataItemCohortAnchorsItem) UnmarshalJSON(data []byte) error {
