@@ -63,6 +63,44 @@ func (c *CreateVerificationsRequest) MarshalJSON() ([]byte, error) {
 }
 
 var (
+	deleteVerificationsRequestFieldID        = big.NewInt(1 << 0)
+	deleteVerificationsRequestFieldAccountID = big.NewInt(1 << 1)
+)
+
+type DeleteVerificationsRequest struct {
+	// Verification profile ID, prefixed `idpf_`.
+	ID string `json:"-" url:"-"`
+	// Account ID, prefixed `biz_`. Pass it to unlink the verification from this account only.
+	AccountID *string `json:"-" url:"account_id,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+}
+
+func (d *DeleteVerificationsRequest) require(field *big.Int) {
+	next := new(big.Int)
+	if d.explicitFields != nil {
+		next.Set(d.explicitFields)
+	}
+	next.Or(next, field)
+	d.explicitFields = next
+}
+
+// SetID sets the ID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (d *DeleteVerificationsRequest) SetID(id string) {
+	d.ID = id
+	d.require(deleteVerificationsRequestFieldID)
+}
+
+// SetAccountID sets the AccountID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (d *DeleteVerificationsRequest) SetAccountID(accountID *string) {
+	d.AccountID = accountID
+	d.require(deleteVerificationsRequestFieldAccountID)
+}
+
+var (
 	listVerificationsRequestFieldAccountID          = big.NewInt(1 << 0)
 	listVerificationsRequestFieldUserID             = big.NewInt(1 << 1)
 	listVerificationsRequestFieldIncludeSubaccounts = big.NewInt(1 << 2)
@@ -2496,28 +2534,29 @@ func (c *CreateVerificationsRequestBodyIndividualDocuments) String() string {
 var (
 	createVerificationsResponseFieldAccountIDs           = big.NewInt(1 << 0)
 	createVerificationsResponseFieldAddress              = big.NewInt(1 << 1)
-	createVerificationsResponseFieldBusinessName         = big.NewInt(1 << 2)
-	createVerificationsResponseFieldBusinessStructure    = big.NewInt(1 << 3)
-	createVerificationsResponseFieldCountry              = big.NewInt(1 << 4)
-	createVerificationsResponseFieldCreatedAt            = big.NewInt(1 << 5)
-	createVerificationsResponseFieldDateOfBirth          = big.NewInt(1 << 6)
-	createVerificationsResponseFieldEmail                = big.NewInt(1 << 7)
-	createVerificationsResponseFieldFirstName            = big.NewInt(1 << 8)
-	createVerificationsResponseFieldID                   = big.NewInt(1 << 9)
-	createVerificationsResponseFieldIdentityDocument     = big.NewInt(1 << 10)
-	createVerificationsResponseFieldIncorporationDate    = big.NewInt(1 << 11)
-	createVerificationsResponseFieldKind                 = big.NewInt(1 << 12)
-	createVerificationsResponseFieldLastName             = big.NewInt(1 << 13)
-	createVerificationsResponseFieldOwners               = big.NewInt(1 << 14)
-	createVerificationsResponseFieldPhone                = big.NewInt(1 << 15)
-	createVerificationsResponseFieldPlaceOfIncorporation = big.NewInt(1 << 16)
-	createVerificationsResponseFieldRegistrationNumber   = big.NewInt(1 << 17)
-	createVerificationsResponseFieldRequestedInformation = big.NewInt(1 << 18)
-	createVerificationsResponseFieldRequiredDocuments    = big.NewInt(1 << 19)
-	createVerificationsResponseFieldSelfie               = big.NewInt(1 << 20)
-	createVerificationsResponseFieldSessionURL           = big.NewInt(1 << 21)
-	createVerificationsResponseFieldStatus               = big.NewInt(1 << 22)
-	createVerificationsResponseFieldUpdatedAt            = big.NewInt(1 << 23)
+	createVerificationsResponseFieldAvailableActions     = big.NewInt(1 << 2)
+	createVerificationsResponseFieldBusinessName         = big.NewInt(1 << 3)
+	createVerificationsResponseFieldBusinessStructure    = big.NewInt(1 << 4)
+	createVerificationsResponseFieldCountry              = big.NewInt(1 << 5)
+	createVerificationsResponseFieldCreatedAt            = big.NewInt(1 << 6)
+	createVerificationsResponseFieldDateOfBirth          = big.NewInt(1 << 7)
+	createVerificationsResponseFieldEmail                = big.NewInt(1 << 8)
+	createVerificationsResponseFieldFirstName            = big.NewInt(1 << 9)
+	createVerificationsResponseFieldID                   = big.NewInt(1 << 10)
+	createVerificationsResponseFieldIdentityDocument     = big.NewInt(1 << 11)
+	createVerificationsResponseFieldIncorporationDate    = big.NewInt(1 << 12)
+	createVerificationsResponseFieldKind                 = big.NewInt(1 << 13)
+	createVerificationsResponseFieldLastName             = big.NewInt(1 << 14)
+	createVerificationsResponseFieldOwners               = big.NewInt(1 << 15)
+	createVerificationsResponseFieldPhone                = big.NewInt(1 << 16)
+	createVerificationsResponseFieldPlaceOfIncorporation = big.NewInt(1 << 17)
+	createVerificationsResponseFieldRegistrationNumber   = big.NewInt(1 << 18)
+	createVerificationsResponseFieldRequestedInformation = big.NewInt(1 << 19)
+	createVerificationsResponseFieldRequiredDocuments    = big.NewInt(1 << 20)
+	createVerificationsResponseFieldSelfie               = big.NewInt(1 << 21)
+	createVerificationsResponseFieldSessionURL           = big.NewInt(1 << 22)
+	createVerificationsResponseFieldStatus               = big.NewInt(1 << 23)
+	createVerificationsResponseFieldUpdatedAt            = big.NewInt(1 << 24)
 )
 
 // createVerificationsResponseNullableFields maps the wire names of CreateVerificationsResponse's nullable fields (required or optional) to their field bits.
@@ -2544,6 +2583,8 @@ type CreateVerificationsResponse struct {
 	AccountIDs []string `json:"account_ids" url:"account_ids"`
 	// Address on the verification profile. `null` when no address is set.
 	Address *CreateVerificationsResponseAddress `json:"address,omitempty" url:"address,omitempty"`
+	// Actions you can take on this verification. Use `DELETE` to unlink it when the list includes `unlink`. Use `PATCH` to edit approved details when the list includes `update_details`.
+	AvailableActions []CreateVerificationsResponseAvailableActionsItem `json:"available_actions" url:"available_actions"`
 	// Legal business name.
 	BusinessName *string `json:"business_name,omitempty" url:"business_name,omitempty"`
 	// Legal entity structure of the business, such as `private_corporation` or `sole_proprietorship`. Supported values vary by country of incorporation — see [Business structures](/developer/verification/business-structures).
@@ -2605,6 +2646,13 @@ func (c *CreateVerificationsResponse) GetAddress() *CreateVerificationsResponseA
 		return nil
 	}
 	return c.Address
+}
+
+func (c *CreateVerificationsResponse) GetAvailableActions() []CreateVerificationsResponseAvailableActionsItem {
+	if c == nil {
+		return nil
+	}
+	return c.AvailableActions
 }
 
 func (c *CreateVerificationsResponse) GetBusinessName() *string {
@@ -2789,6 +2837,13 @@ func (c *CreateVerificationsResponse) SetAccountIDs(accountIDs []string) {
 func (c *CreateVerificationsResponse) SetAddress(address *CreateVerificationsResponseAddress) {
 	c.Address = address
 	c.require(createVerificationsResponseFieldAddress)
+}
+
+// SetAvailableActions sets the AvailableActions field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateVerificationsResponse) SetAvailableActions(availableActions []CreateVerificationsResponseAvailableActionsItem) {
+	c.AvailableActions = availableActions
+	c.require(createVerificationsResponseFieldAvailableActions)
 }
 
 // SetBusinessName sets the BusinessName field and marks it as non-optional;
@@ -3180,6 +3235,28 @@ func (c *CreateVerificationsResponseAddress) String() string {
 		return value
 	}
 	return fmt.Sprintf("%#v", c)
+}
+
+type CreateVerificationsResponseAvailableActionsItem string
+
+const (
+	CreateVerificationsResponseAvailableActionsItemUnlink        CreateVerificationsResponseAvailableActionsItem = "unlink"
+	CreateVerificationsResponseAvailableActionsItemUpdateDetails CreateVerificationsResponseAvailableActionsItem = "update_details"
+)
+
+func NewCreateVerificationsResponseAvailableActionsItemFromString(s string) (CreateVerificationsResponseAvailableActionsItem, error) {
+	switch s {
+	case "unlink":
+		return CreateVerificationsResponseAvailableActionsItemUnlink, nil
+	case "update_details":
+		return CreateVerificationsResponseAvailableActionsItemUpdateDetails, nil
+	}
+	var t CreateVerificationsResponseAvailableActionsItem
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (c CreateVerificationsResponseAvailableActionsItem) Ptr() *CreateVerificationsResponseAvailableActionsItem {
+	return &c
 }
 
 var (
@@ -4928,6 +5005,110 @@ func (c CreateVerificationsResponseStatus) Ptr() *CreateVerificationsResponseSta
 	return &c
 }
 
+var (
+	deleteVerificationsResponseFieldDeleted = big.NewInt(1 << 0)
+	deleteVerificationsResponseFieldID      = big.NewInt(1 << 1)
+)
+
+type DeleteVerificationsResponse struct {
+	// Always `true`.
+	Deleted bool `json:"deleted" url:"deleted"`
+	// Verification profile ID, prefixed `idpf_`.
+	ID string `json:"id" url:"id"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (d *DeleteVerificationsResponse) GetDeleted() bool {
+	if d == nil {
+		return false
+	}
+	return d.Deleted
+}
+
+func (d *DeleteVerificationsResponse) GetID() string {
+	if d == nil {
+		return ""
+	}
+	return d.ID
+}
+
+func (d *DeleteVerificationsResponse) GetExtraProperties() map[string]interface{} {
+	if d == nil {
+		return nil
+	}
+	return d.extraProperties
+}
+
+func (d *DeleteVerificationsResponse) require(field *big.Int) {
+	next := new(big.Int)
+	if d.explicitFields != nil {
+		next.Set(d.explicitFields)
+	}
+	next.Or(next, field)
+	d.explicitFields = next
+}
+
+// SetDeleted sets the Deleted field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (d *DeleteVerificationsResponse) SetDeleted(deleted bool) {
+	d.Deleted = deleted
+	d.require(deleteVerificationsResponseFieldDeleted)
+}
+
+// SetID sets the ID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (d *DeleteVerificationsResponse) SetID(id string) {
+	d.ID = id
+	d.require(deleteVerificationsResponseFieldID)
+}
+
+func (d *DeleteVerificationsResponse) UnmarshalJSON(data []byte) error {
+	type unmarshaler DeleteVerificationsResponse
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*d = DeleteVerificationsResponse(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *d)
+	if err != nil {
+		return err
+	}
+	d.extraProperties = extraProperties
+	d.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (d *DeleteVerificationsResponse) MarshalJSON() ([]byte, error) {
+	type embed DeleteVerificationsResponse
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*d),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, d.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (d *DeleteVerificationsResponse) String() string {
+	if d == nil {
+		return "<nil>"
+	}
+	if len(d.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(d.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(d); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", d)
+}
+
 type ListVerificationsRequestDirection string
 
 const (
@@ -5077,28 +5258,29 @@ func (l *ListVerificationsResponse) String() string {
 var (
 	listVerificationsResponseDataItemFieldAccountIDs           = big.NewInt(1 << 0)
 	listVerificationsResponseDataItemFieldAddress              = big.NewInt(1 << 1)
-	listVerificationsResponseDataItemFieldBusinessName         = big.NewInt(1 << 2)
-	listVerificationsResponseDataItemFieldBusinessStructure    = big.NewInt(1 << 3)
-	listVerificationsResponseDataItemFieldCountry              = big.NewInt(1 << 4)
-	listVerificationsResponseDataItemFieldCreatedAt            = big.NewInt(1 << 5)
-	listVerificationsResponseDataItemFieldDateOfBirth          = big.NewInt(1 << 6)
-	listVerificationsResponseDataItemFieldEmail                = big.NewInt(1 << 7)
-	listVerificationsResponseDataItemFieldFirstName            = big.NewInt(1 << 8)
-	listVerificationsResponseDataItemFieldID                   = big.NewInt(1 << 9)
-	listVerificationsResponseDataItemFieldIdentityDocument     = big.NewInt(1 << 10)
-	listVerificationsResponseDataItemFieldIncorporationDate    = big.NewInt(1 << 11)
-	listVerificationsResponseDataItemFieldKind                 = big.NewInt(1 << 12)
-	listVerificationsResponseDataItemFieldLastName             = big.NewInt(1 << 13)
-	listVerificationsResponseDataItemFieldOwners               = big.NewInt(1 << 14)
-	listVerificationsResponseDataItemFieldPhone                = big.NewInt(1 << 15)
-	listVerificationsResponseDataItemFieldPlaceOfIncorporation = big.NewInt(1 << 16)
-	listVerificationsResponseDataItemFieldRegistrationNumber   = big.NewInt(1 << 17)
-	listVerificationsResponseDataItemFieldRequestedInformation = big.NewInt(1 << 18)
-	listVerificationsResponseDataItemFieldRequiredDocuments    = big.NewInt(1 << 19)
-	listVerificationsResponseDataItemFieldSelfie               = big.NewInt(1 << 20)
-	listVerificationsResponseDataItemFieldSessionURL           = big.NewInt(1 << 21)
-	listVerificationsResponseDataItemFieldStatus               = big.NewInt(1 << 22)
-	listVerificationsResponseDataItemFieldUpdatedAt            = big.NewInt(1 << 23)
+	listVerificationsResponseDataItemFieldAvailableActions     = big.NewInt(1 << 2)
+	listVerificationsResponseDataItemFieldBusinessName         = big.NewInt(1 << 3)
+	listVerificationsResponseDataItemFieldBusinessStructure    = big.NewInt(1 << 4)
+	listVerificationsResponseDataItemFieldCountry              = big.NewInt(1 << 5)
+	listVerificationsResponseDataItemFieldCreatedAt            = big.NewInt(1 << 6)
+	listVerificationsResponseDataItemFieldDateOfBirth          = big.NewInt(1 << 7)
+	listVerificationsResponseDataItemFieldEmail                = big.NewInt(1 << 8)
+	listVerificationsResponseDataItemFieldFirstName            = big.NewInt(1 << 9)
+	listVerificationsResponseDataItemFieldID                   = big.NewInt(1 << 10)
+	listVerificationsResponseDataItemFieldIdentityDocument     = big.NewInt(1 << 11)
+	listVerificationsResponseDataItemFieldIncorporationDate    = big.NewInt(1 << 12)
+	listVerificationsResponseDataItemFieldKind                 = big.NewInt(1 << 13)
+	listVerificationsResponseDataItemFieldLastName             = big.NewInt(1 << 14)
+	listVerificationsResponseDataItemFieldOwners               = big.NewInt(1 << 15)
+	listVerificationsResponseDataItemFieldPhone                = big.NewInt(1 << 16)
+	listVerificationsResponseDataItemFieldPlaceOfIncorporation = big.NewInt(1 << 17)
+	listVerificationsResponseDataItemFieldRegistrationNumber   = big.NewInt(1 << 18)
+	listVerificationsResponseDataItemFieldRequestedInformation = big.NewInt(1 << 19)
+	listVerificationsResponseDataItemFieldRequiredDocuments    = big.NewInt(1 << 20)
+	listVerificationsResponseDataItemFieldSelfie               = big.NewInt(1 << 21)
+	listVerificationsResponseDataItemFieldSessionURL           = big.NewInt(1 << 22)
+	listVerificationsResponseDataItemFieldStatus               = big.NewInt(1 << 23)
+	listVerificationsResponseDataItemFieldUpdatedAt            = big.NewInt(1 << 24)
 )
 
 // listVerificationsResponseDataItemNullableFields maps the wire names of ListVerificationsResponseDataItem's nullable fields (required or optional) to their field bits.
@@ -5125,6 +5307,8 @@ type ListVerificationsResponseDataItem struct {
 	AccountIDs []string `json:"account_ids" url:"account_ids"`
 	// Address on the verification profile. `null` when no address is set.
 	Address *ListVerificationsResponseDataItemAddress `json:"address,omitempty" url:"address,omitempty"`
+	// Actions you can take on this verification. Use `DELETE` to unlink it when the list includes `unlink`. Use `PATCH` to edit approved details when the list includes `update_details`.
+	AvailableActions []ListVerificationsResponseDataItemAvailableActionsItem `json:"available_actions" url:"available_actions"`
 	// Legal business name.
 	BusinessName *string `json:"business_name,omitempty" url:"business_name,omitempty"`
 	// Legal entity structure of the business, such as `private_corporation` or `sole_proprietorship`. Supported values vary by country of incorporation — see [Business structures](/developer/verification/business-structures).
@@ -5186,6 +5370,13 @@ func (l *ListVerificationsResponseDataItem) GetAddress() *ListVerificationsRespo
 		return nil
 	}
 	return l.Address
+}
+
+func (l *ListVerificationsResponseDataItem) GetAvailableActions() []ListVerificationsResponseDataItemAvailableActionsItem {
+	if l == nil {
+		return nil
+	}
+	return l.AvailableActions
 }
 
 func (l *ListVerificationsResponseDataItem) GetBusinessName() *string {
@@ -5370,6 +5561,13 @@ func (l *ListVerificationsResponseDataItem) SetAccountIDs(accountIDs []string) {
 func (l *ListVerificationsResponseDataItem) SetAddress(address *ListVerificationsResponseDataItemAddress) {
 	l.Address = address
 	l.require(listVerificationsResponseDataItemFieldAddress)
+}
+
+// SetAvailableActions sets the AvailableActions field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *ListVerificationsResponseDataItem) SetAvailableActions(availableActions []ListVerificationsResponseDataItemAvailableActionsItem) {
+	l.AvailableActions = availableActions
+	l.require(listVerificationsResponseDataItemFieldAvailableActions)
 }
 
 // SetBusinessName sets the BusinessName field and marks it as non-optional;
@@ -5761,6 +5959,28 @@ func (l *ListVerificationsResponseDataItemAddress) String() string {
 		return value
 	}
 	return fmt.Sprintf("%#v", l)
+}
+
+type ListVerificationsResponseDataItemAvailableActionsItem string
+
+const (
+	ListVerificationsResponseDataItemAvailableActionsItemUnlink        ListVerificationsResponseDataItemAvailableActionsItem = "unlink"
+	ListVerificationsResponseDataItemAvailableActionsItemUpdateDetails ListVerificationsResponseDataItemAvailableActionsItem = "update_details"
+)
+
+func NewListVerificationsResponseDataItemAvailableActionsItemFromString(s string) (ListVerificationsResponseDataItemAvailableActionsItem, error) {
+	switch s {
+	case "unlink":
+		return ListVerificationsResponseDataItemAvailableActionsItemUnlink, nil
+	case "update_details":
+		return ListVerificationsResponseDataItemAvailableActionsItemUpdateDetails, nil
+	}
+	var t ListVerificationsResponseDataItemAvailableActionsItem
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (l ListVerificationsResponseDataItemAvailableActionsItem) Ptr() *ListVerificationsResponseDataItemAvailableActionsItem {
+	return &l
 }
 
 var (
@@ -8278,28 +8498,29 @@ func (p PostVerificationSucceededPayloadType) Ptr() *PostVerificationSucceededPa
 var (
 	retrieveVerificationsResponseFieldAccountIDs           = big.NewInt(1 << 0)
 	retrieveVerificationsResponseFieldAddress              = big.NewInt(1 << 1)
-	retrieveVerificationsResponseFieldBusinessName         = big.NewInt(1 << 2)
-	retrieveVerificationsResponseFieldBusinessStructure    = big.NewInt(1 << 3)
-	retrieveVerificationsResponseFieldCountry              = big.NewInt(1 << 4)
-	retrieveVerificationsResponseFieldCreatedAt            = big.NewInt(1 << 5)
-	retrieveVerificationsResponseFieldDateOfBirth          = big.NewInt(1 << 6)
-	retrieveVerificationsResponseFieldEmail                = big.NewInt(1 << 7)
-	retrieveVerificationsResponseFieldFirstName            = big.NewInt(1 << 8)
-	retrieveVerificationsResponseFieldID                   = big.NewInt(1 << 9)
-	retrieveVerificationsResponseFieldIdentityDocument     = big.NewInt(1 << 10)
-	retrieveVerificationsResponseFieldIncorporationDate    = big.NewInt(1 << 11)
-	retrieveVerificationsResponseFieldKind                 = big.NewInt(1 << 12)
-	retrieveVerificationsResponseFieldLastName             = big.NewInt(1 << 13)
-	retrieveVerificationsResponseFieldOwners               = big.NewInt(1 << 14)
-	retrieveVerificationsResponseFieldPhone                = big.NewInt(1 << 15)
-	retrieveVerificationsResponseFieldPlaceOfIncorporation = big.NewInt(1 << 16)
-	retrieveVerificationsResponseFieldRegistrationNumber   = big.NewInt(1 << 17)
-	retrieveVerificationsResponseFieldRequestedInformation = big.NewInt(1 << 18)
-	retrieveVerificationsResponseFieldRequiredDocuments    = big.NewInt(1 << 19)
-	retrieveVerificationsResponseFieldSelfie               = big.NewInt(1 << 20)
-	retrieveVerificationsResponseFieldSessionURL           = big.NewInt(1 << 21)
-	retrieveVerificationsResponseFieldStatus               = big.NewInt(1 << 22)
-	retrieveVerificationsResponseFieldUpdatedAt            = big.NewInt(1 << 23)
+	retrieveVerificationsResponseFieldAvailableActions     = big.NewInt(1 << 2)
+	retrieveVerificationsResponseFieldBusinessName         = big.NewInt(1 << 3)
+	retrieveVerificationsResponseFieldBusinessStructure    = big.NewInt(1 << 4)
+	retrieveVerificationsResponseFieldCountry              = big.NewInt(1 << 5)
+	retrieveVerificationsResponseFieldCreatedAt            = big.NewInt(1 << 6)
+	retrieveVerificationsResponseFieldDateOfBirth          = big.NewInt(1 << 7)
+	retrieveVerificationsResponseFieldEmail                = big.NewInt(1 << 8)
+	retrieveVerificationsResponseFieldFirstName            = big.NewInt(1 << 9)
+	retrieveVerificationsResponseFieldID                   = big.NewInt(1 << 10)
+	retrieveVerificationsResponseFieldIdentityDocument     = big.NewInt(1 << 11)
+	retrieveVerificationsResponseFieldIncorporationDate    = big.NewInt(1 << 12)
+	retrieveVerificationsResponseFieldKind                 = big.NewInt(1 << 13)
+	retrieveVerificationsResponseFieldLastName             = big.NewInt(1 << 14)
+	retrieveVerificationsResponseFieldOwners               = big.NewInt(1 << 15)
+	retrieveVerificationsResponseFieldPhone                = big.NewInt(1 << 16)
+	retrieveVerificationsResponseFieldPlaceOfIncorporation = big.NewInt(1 << 17)
+	retrieveVerificationsResponseFieldRegistrationNumber   = big.NewInt(1 << 18)
+	retrieveVerificationsResponseFieldRequestedInformation = big.NewInt(1 << 19)
+	retrieveVerificationsResponseFieldRequiredDocuments    = big.NewInt(1 << 20)
+	retrieveVerificationsResponseFieldSelfie               = big.NewInt(1 << 21)
+	retrieveVerificationsResponseFieldSessionURL           = big.NewInt(1 << 22)
+	retrieveVerificationsResponseFieldStatus               = big.NewInt(1 << 23)
+	retrieveVerificationsResponseFieldUpdatedAt            = big.NewInt(1 << 24)
 )
 
 // retrieveVerificationsResponseNullableFields maps the wire names of RetrieveVerificationsResponse's nullable fields (required or optional) to their field bits.
@@ -8326,6 +8547,8 @@ type RetrieveVerificationsResponse struct {
 	AccountIDs []string `json:"account_ids" url:"account_ids"`
 	// Address on the verification profile. `null` when no address is set.
 	Address *RetrieveVerificationsResponseAddress `json:"address,omitempty" url:"address,omitempty"`
+	// Actions you can take on this verification. Use `DELETE` to unlink it when the list includes `unlink`. Use `PATCH` to edit approved details when the list includes `update_details`.
+	AvailableActions []RetrieveVerificationsResponseAvailableActionsItem `json:"available_actions" url:"available_actions"`
 	// Legal business name.
 	BusinessName *string `json:"business_name,omitempty" url:"business_name,omitempty"`
 	// Legal entity structure of the business, such as `private_corporation` or `sole_proprietorship`. Supported values vary by country of incorporation — see [Business structures](/developer/verification/business-structures).
@@ -8387,6 +8610,13 @@ func (r *RetrieveVerificationsResponse) GetAddress() *RetrieveVerificationsRespo
 		return nil
 	}
 	return r.Address
+}
+
+func (r *RetrieveVerificationsResponse) GetAvailableActions() []RetrieveVerificationsResponseAvailableActionsItem {
+	if r == nil {
+		return nil
+	}
+	return r.AvailableActions
 }
 
 func (r *RetrieveVerificationsResponse) GetBusinessName() *string {
@@ -8571,6 +8801,13 @@ func (r *RetrieveVerificationsResponse) SetAccountIDs(accountIDs []string) {
 func (r *RetrieveVerificationsResponse) SetAddress(address *RetrieveVerificationsResponseAddress) {
 	r.Address = address
 	r.require(retrieveVerificationsResponseFieldAddress)
+}
+
+// SetAvailableActions sets the AvailableActions field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (r *RetrieveVerificationsResponse) SetAvailableActions(availableActions []RetrieveVerificationsResponseAvailableActionsItem) {
+	r.AvailableActions = availableActions
+	r.require(retrieveVerificationsResponseFieldAvailableActions)
 }
 
 // SetBusinessName sets the BusinessName field and marks it as non-optional;
@@ -8962,6 +9199,28 @@ func (r *RetrieveVerificationsResponseAddress) String() string {
 		return value
 	}
 	return fmt.Sprintf("%#v", r)
+}
+
+type RetrieveVerificationsResponseAvailableActionsItem string
+
+const (
+	RetrieveVerificationsResponseAvailableActionsItemUnlink        RetrieveVerificationsResponseAvailableActionsItem = "unlink"
+	RetrieveVerificationsResponseAvailableActionsItemUpdateDetails RetrieveVerificationsResponseAvailableActionsItem = "update_details"
+)
+
+func NewRetrieveVerificationsResponseAvailableActionsItemFromString(s string) (RetrieveVerificationsResponseAvailableActionsItem, error) {
+	switch s {
+	case "unlink":
+		return RetrieveVerificationsResponseAvailableActionsItemUnlink, nil
+	case "update_details":
+		return RetrieveVerificationsResponseAvailableActionsItemUpdateDetails, nil
+	}
+	var t RetrieveVerificationsResponseAvailableActionsItem
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (r RetrieveVerificationsResponseAvailableActionsItem) Ptr() *RetrieveVerificationsResponseAvailableActionsItem {
+	return &r
 }
 
 var (
@@ -13954,28 +14213,29 @@ func (u UpdateVerificationsRequestBodyPersonalAddressRequestedInformationItemVal
 var (
 	updateVerificationsResponseFieldAccountIDs           = big.NewInt(1 << 0)
 	updateVerificationsResponseFieldAddress              = big.NewInt(1 << 1)
-	updateVerificationsResponseFieldBusinessName         = big.NewInt(1 << 2)
-	updateVerificationsResponseFieldBusinessStructure    = big.NewInt(1 << 3)
-	updateVerificationsResponseFieldCountry              = big.NewInt(1 << 4)
-	updateVerificationsResponseFieldCreatedAt            = big.NewInt(1 << 5)
-	updateVerificationsResponseFieldDateOfBirth          = big.NewInt(1 << 6)
-	updateVerificationsResponseFieldEmail                = big.NewInt(1 << 7)
-	updateVerificationsResponseFieldFirstName            = big.NewInt(1 << 8)
-	updateVerificationsResponseFieldID                   = big.NewInt(1 << 9)
-	updateVerificationsResponseFieldIdentityDocument     = big.NewInt(1 << 10)
-	updateVerificationsResponseFieldIncorporationDate    = big.NewInt(1 << 11)
-	updateVerificationsResponseFieldKind                 = big.NewInt(1 << 12)
-	updateVerificationsResponseFieldLastName             = big.NewInt(1 << 13)
-	updateVerificationsResponseFieldOwners               = big.NewInt(1 << 14)
-	updateVerificationsResponseFieldPhone                = big.NewInt(1 << 15)
-	updateVerificationsResponseFieldPlaceOfIncorporation = big.NewInt(1 << 16)
-	updateVerificationsResponseFieldRegistrationNumber   = big.NewInt(1 << 17)
-	updateVerificationsResponseFieldRequestedInformation = big.NewInt(1 << 18)
-	updateVerificationsResponseFieldRequiredDocuments    = big.NewInt(1 << 19)
-	updateVerificationsResponseFieldSelfie               = big.NewInt(1 << 20)
-	updateVerificationsResponseFieldSessionURL           = big.NewInt(1 << 21)
-	updateVerificationsResponseFieldStatus               = big.NewInt(1 << 22)
-	updateVerificationsResponseFieldUpdatedAt            = big.NewInt(1 << 23)
+	updateVerificationsResponseFieldAvailableActions     = big.NewInt(1 << 2)
+	updateVerificationsResponseFieldBusinessName         = big.NewInt(1 << 3)
+	updateVerificationsResponseFieldBusinessStructure    = big.NewInt(1 << 4)
+	updateVerificationsResponseFieldCountry              = big.NewInt(1 << 5)
+	updateVerificationsResponseFieldCreatedAt            = big.NewInt(1 << 6)
+	updateVerificationsResponseFieldDateOfBirth          = big.NewInt(1 << 7)
+	updateVerificationsResponseFieldEmail                = big.NewInt(1 << 8)
+	updateVerificationsResponseFieldFirstName            = big.NewInt(1 << 9)
+	updateVerificationsResponseFieldID                   = big.NewInt(1 << 10)
+	updateVerificationsResponseFieldIdentityDocument     = big.NewInt(1 << 11)
+	updateVerificationsResponseFieldIncorporationDate    = big.NewInt(1 << 12)
+	updateVerificationsResponseFieldKind                 = big.NewInt(1 << 13)
+	updateVerificationsResponseFieldLastName             = big.NewInt(1 << 14)
+	updateVerificationsResponseFieldOwners               = big.NewInt(1 << 15)
+	updateVerificationsResponseFieldPhone                = big.NewInt(1 << 16)
+	updateVerificationsResponseFieldPlaceOfIncorporation = big.NewInt(1 << 17)
+	updateVerificationsResponseFieldRegistrationNumber   = big.NewInt(1 << 18)
+	updateVerificationsResponseFieldRequestedInformation = big.NewInt(1 << 19)
+	updateVerificationsResponseFieldRequiredDocuments    = big.NewInt(1 << 20)
+	updateVerificationsResponseFieldSelfie               = big.NewInt(1 << 21)
+	updateVerificationsResponseFieldSessionURL           = big.NewInt(1 << 22)
+	updateVerificationsResponseFieldStatus               = big.NewInt(1 << 23)
+	updateVerificationsResponseFieldUpdatedAt            = big.NewInt(1 << 24)
 )
 
 // updateVerificationsResponseNullableFields maps the wire names of UpdateVerificationsResponse's nullable fields (required or optional) to their field bits.
@@ -14002,6 +14262,8 @@ type UpdateVerificationsResponse struct {
 	AccountIDs []string `json:"account_ids" url:"account_ids"`
 	// Address on the verification profile. `null` when no address is set.
 	Address *UpdateVerificationsResponseAddress `json:"address,omitempty" url:"address,omitempty"`
+	// Actions you can take on this verification. Use `DELETE` to unlink it when the list includes `unlink`. Use `PATCH` to edit approved details when the list includes `update_details`.
+	AvailableActions []UpdateVerificationsResponseAvailableActionsItem `json:"available_actions" url:"available_actions"`
 	// Legal business name.
 	BusinessName *string `json:"business_name,omitempty" url:"business_name,omitempty"`
 	// Legal entity structure of the business, such as `private_corporation` or `sole_proprietorship`. Supported values vary by country of incorporation — see [Business structures](/developer/verification/business-structures).
@@ -14063,6 +14325,13 @@ func (u *UpdateVerificationsResponse) GetAddress() *UpdateVerificationsResponseA
 		return nil
 	}
 	return u.Address
+}
+
+func (u *UpdateVerificationsResponse) GetAvailableActions() []UpdateVerificationsResponseAvailableActionsItem {
+	if u == nil {
+		return nil
+	}
+	return u.AvailableActions
 }
 
 func (u *UpdateVerificationsResponse) GetBusinessName() *string {
@@ -14247,6 +14516,13 @@ func (u *UpdateVerificationsResponse) SetAccountIDs(accountIDs []string) {
 func (u *UpdateVerificationsResponse) SetAddress(address *UpdateVerificationsResponseAddress) {
 	u.Address = address
 	u.require(updateVerificationsResponseFieldAddress)
+}
+
+// SetAvailableActions sets the AvailableActions field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateVerificationsResponse) SetAvailableActions(availableActions []UpdateVerificationsResponseAvailableActionsItem) {
+	u.AvailableActions = availableActions
+	u.require(updateVerificationsResponseFieldAvailableActions)
 }
 
 // SetBusinessName sets the BusinessName field and marks it as non-optional;
@@ -14638,6 +14914,28 @@ func (u *UpdateVerificationsResponseAddress) String() string {
 		return value
 	}
 	return fmt.Sprintf("%#v", u)
+}
+
+type UpdateVerificationsResponseAvailableActionsItem string
+
+const (
+	UpdateVerificationsResponseAvailableActionsItemUnlink        UpdateVerificationsResponseAvailableActionsItem = "unlink"
+	UpdateVerificationsResponseAvailableActionsItemUpdateDetails UpdateVerificationsResponseAvailableActionsItem = "update_details"
+)
+
+func NewUpdateVerificationsResponseAvailableActionsItemFromString(s string) (UpdateVerificationsResponseAvailableActionsItem, error) {
+	switch s {
+	case "unlink":
+		return UpdateVerificationsResponseAvailableActionsItemUnlink, nil
+	case "update_details":
+		return UpdateVerificationsResponseAvailableActionsItemUpdateDetails, nil
+	}
+	var t UpdateVerificationsResponseAvailableActionsItem
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (u UpdateVerificationsResponseAvailableActionsItem) Ptr() *UpdateVerificationsResponseAvailableActionsItem {
+	return &u
 }
 
 var (

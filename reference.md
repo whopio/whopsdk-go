@@ -46630,6 +46630,74 @@ client.Verifications.Retrieve(
 </dl>
 </details>
 
+<details><summary><code>client.Verifications.Delete(ID) -> *whopsdk.DeleteVerificationsResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Unlinks a verification from the accounts where you have write access. The verification and its provider records stay on file. You can unlink a verification when its `available_actions` include `unlink`.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```go
+request := &whopsdk.DeleteVerificationsRequest{
+    ID: "id",
+}
+client.Verifications.Delete(
+    context.TODO(),
+    request,
+)
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**id:** `string` — Verification profile ID, prefixed `idpf_`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**accountID:** `*string` — Account ID, prefixed `biz_`. Pass it to unlink the verification from this account only.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 <details><summary><code>client.Verifications.Update(ID, request) -> *whopsdk.UpdateVerificationsResponse</code></summary>
 <dl>
 <dd>

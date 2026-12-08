@@ -155,6 +155,32 @@ func TestVerificationsRetrieveWithWireMock(
 	VerifyRequestCount(t, "TestVerificationsRetrieveWithWireMock", "GET", "/verifications/id", nil, 1)
 }
 
+func TestVerificationsDeleteWithWireMock(
+	t *testing.T,
+) {
+	WireMockBaseURL := os.Getenv("WIREMOCK_URL")
+	if WireMockBaseURL == "" {
+		WireMockBaseURL = "http://localhost:8080"
+	}
+	client := client.NewWhop(
+		option.WithBaseURL(WireMockBaseURL),
+		option.WithToken("test-token"),
+	)
+	request := &whopsdk.DeleteVerificationsRequest{
+		ID: "id",
+	}
+	_, invocationErr := client.Verifications.Delete(
+		context.TODO(),
+		request,
+		option.WithHTTPHeader(
+			http.Header{"X-Test-Id": []string{"TestVerificationsDeleteWithWireMock"}},
+		),
+	)
+
+	require.NoError(t, invocationErr, "Client method call should succeed")
+	VerifyRequestCount(t, "TestVerificationsDeleteWithWireMock", "DELETE", "/verifications/id", nil, 1)
+}
+
 func TestVerificationsUpdateWithWireMock(
 	t *testing.T,
 ) {
