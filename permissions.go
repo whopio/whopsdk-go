@@ -229,6 +229,7 @@ const (
 	PermissionActionPartnerCommissionAdvanceAccept    PermissionAction = "partner:commission_advance:accept"
 	PermissionActionPartnerCommissionAdvanceUpdate    PermissionAction = "partner:commission_advance:update"
 	PermissionActionPartnerCreate                     PermissionAction = "partner:create"
+	PermissionActionPartnerDealParticipantsUpdate     PermissionAction = "partner:deal_participants:update"
 	PermissionActionPartnerEmailRead                  PermissionAction = "partner:email:read"
 	PermissionActionPartnerFeesUpdate                 PermissionAction = "partner:fees:update"
 	PermissionActionPartnerHandoff                    PermissionAction = "partner:handoff"
@@ -713,6 +714,8 @@ func NewPermissionActionFromString(s string) (PermissionAction, error) {
 		return PermissionActionPartnerCommissionAdvanceUpdate, nil
 	case "partner:create":
 		return PermissionActionPartnerCreate, nil
+	case "partner:deal_participants:update":
+		return PermissionActionPartnerDealParticipantsUpdate, nil
 	case "partner:email:read":
 		return PermissionActionPartnerEmailRead, nil
 	case "partner:fees:update":

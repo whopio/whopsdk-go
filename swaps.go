@@ -527,7 +527,7 @@ type CreateQuoteSwapsResponse struct {
 	FromToken map[string]any `json:"from_token" url:"from_token"`
 	// Metadata from the request.
 	Metadata map[string]any `json:"metadata" url:"metadata"`
-	// Mid-market exchange rate for a fiat pair, before the FX charge, as a decimal string. `rate` is after the FX charge. `null` for a crypto pair.
+	// Mid-market exchange rate for a fiat pair, as a decimal string: the midpoint of the latest market bid and ask, or Whop's reference rate when no recent market quote is available. `rate` is the rate the swap fills at, after the FX charge. `null` for a crypto pair.
 	MidMarketRate *string                        `json:"mid_market_rate,omitempty" url:"mid_market_rate,omitempty"`
 	Object        CreateQuoteSwapsResponseObject `json:"object" url:"object"`
 	// Quoted exchange rate.
