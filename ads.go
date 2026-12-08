@@ -622,14 +622,17 @@ func (r *ReportIssuesAdsRequest) MarshalJSON() ([]byte, error) {
 
 var (
 	reportStatsAdsRequestFieldAdID          = big.NewInt(1 << 0)
-	reportStatsAdsRequestFieldHourStartedAt = big.NewInt(1 << 1)
-	reportStatsAdsRequestFieldImpressions   = big.NewInt(1 << 2)
-	reportStatsAdsRequestFieldSpend         = big.NewInt(1 << 3)
+	reportStatsAdsRequestFieldBreakdowns    = big.NewInt(1 << 1)
+	reportStatsAdsRequestFieldHourStartedAt = big.NewInt(1 << 2)
+	reportStatsAdsRequestFieldImpressions   = big.NewInt(1 << 3)
+	reportStatsAdsRequestFieldSpend         = big.NewInt(1 << 4)
 )
 
 type ReportStatsAdsRequest struct {
 	// The ad's ID, prefixed `ad_`: the campaign's ad or the runner's copy of it.
 	AdID string `json:"ad_id" url:"-"`
+	// The ad's hour split by audience or placement, such as by gender or age. Each entry is one value of one dimension, with its spend and impressions so far. A dimension sent replaces what the hour held for it, and a value left out of it drops to zero. A dimension not sent keeps what it held. A dimension's values can add up to less than the hour's totals, but not more.
+	Breakdowns []*ReportStatsAdsRequestBreakdownsItem `json:"breakdowns,omitempty" url:"-"`
 	// Start of the hour, on the hour, for an hour that has already started.
 	HourStartedAt time.Time `json:"hour_started_at" url:"-"`
 	// The ad's impressions in the hour so far. Zero when left out.
@@ -655,6 +658,13 @@ func (r *ReportStatsAdsRequest) require(field *big.Int) {
 func (r *ReportStatsAdsRequest) SetAdID(adID string) {
 	r.AdID = adID
 	r.require(reportStatsAdsRequestFieldAdID)
+}
+
+// SetBreakdowns sets the Breakdowns field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (r *ReportStatsAdsRequest) SetBreakdowns(breakdowns []*ReportStatsAdsRequestBreakdownsItem) {
+	r.Breakdowns = breakdowns
+	r.require(reportStatsAdsRequestFieldBreakdowns)
 }
 
 // SetHourStartedAt sets the HourStartedAt field and marks it as non-optional;
@@ -3165,10 +3175,11 @@ var (
 	adStatFieldAdCampaignID  = big.NewInt(1 << 0)
 	adStatFieldAdGroupID     = big.NewInt(1 << 1)
 	adStatFieldAdID          = big.NewInt(1 << 2)
-	adStatFieldClicks        = big.NewInt(1 << 3)
-	adStatFieldHourStartedAt = big.NewInt(1 << 4)
-	adStatFieldImpressions   = big.NewInt(1 << 5)
-	adStatFieldSpend         = big.NewInt(1 << 6)
+	adStatFieldBreakdowns    = big.NewInt(1 << 3)
+	adStatFieldClicks        = big.NewInt(1 << 4)
+	adStatFieldHourStartedAt = big.NewInt(1 << 5)
+	adStatFieldImpressions   = big.NewInt(1 << 6)
+	adStatFieldSpend         = big.NewInt(1 << 7)
 )
 
 type AdStat struct {
@@ -3177,7 +3188,8 @@ type AdStat struct {
 	// The ID of the ad's ad group, prefixed `adgrp_`.
 	AdGroupID string `json:"ad_group_id" url:"ad_group_id"`
 	// The ad's ID, prefixed `ad_`, as sent.
-	AdID string `json:"ad_id" url:"ad_id"`
+	AdID       string             `json:"ad_id" url:"ad_id"`
+	Breakdowns []*AdStatBreakdown `json:"breakdowns" url:"breakdowns"`
 	// Always 0. Whop stores no clicks for a runner's hour: an ad's clicks are its Whop pixel page views, counted when its stats are shown.
 	Clicks int `json:"clicks" url:"clicks"`
 	// Start of the hour, as an ISO 8601 timestamp.
@@ -3213,6 +3225,13 @@ func (a *AdStat) GetAdID() string {
 		return ""
 	}
 	return a.AdID
+}
+
+func (a *AdStat) GetBreakdowns() []*AdStatBreakdown {
+	if a == nil {
+		return nil
+	}
+	return a.Breakdowns
 }
 
 func (a *AdStat) GetClicks() int {
@@ -3278,6 +3297,13 @@ func (a *AdStat) SetAdGroupID(adGroupID string) {
 func (a *AdStat) SetAdID(adID string) {
 	a.AdID = adID
 	a.require(adStatFieldAdID)
+}
+
+// SetBreakdowns sets the Breakdowns field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AdStat) SetBreakdowns(breakdowns []*AdStatBreakdown) {
+	a.Breakdowns = breakdowns
+	a.require(adStatFieldBreakdowns)
 }
 
 // SetClicks sets the Clicks field and marks it as non-optional;
@@ -3348,6 +3374,179 @@ func (a *AdStat) String() string {
 		return value
 	}
 	return fmt.Sprintf("%#v", a)
+}
+
+var (
+	adStatBreakdownFieldDimension   = big.NewInt(1 << 0)
+	adStatBreakdownFieldImpressions = big.NewInt(1 << 1)
+	adStatBreakdownFieldSpend       = big.NewInt(1 << 2)
+	adStatBreakdownFieldValue       = big.NewInt(1 << 3)
+)
+
+type AdStatBreakdown struct {
+	// What the hour is broken down by.
+	Dimension AdStatBreakdownDimension `json:"dimension" url:"dimension"`
+	// The impressions recorded for this value in the hour.
+	Impressions int `json:"impressions" url:"impressions"`
+	// The spend recorded for this value in the hour, exactly as reported.
+	Spend *Money `json:"spend" url:"spend"`
+	// The dimension's value, from Whop's list for that dimension. A country is its ISO 3166-1 alpha-2 code.
+	Value string `json:"value" url:"value"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (a *AdStatBreakdown) GetDimension() AdStatBreakdownDimension {
+	if a == nil {
+		return ""
+	}
+	return a.Dimension
+}
+
+func (a *AdStatBreakdown) GetImpressions() int {
+	if a == nil {
+		return 0
+	}
+	return a.Impressions
+}
+
+func (a *AdStatBreakdown) GetSpend() *Money {
+	if a == nil {
+		return nil
+	}
+	return a.Spend
+}
+
+func (a *AdStatBreakdown) GetValue() string {
+	if a == nil {
+		return ""
+	}
+	return a.Value
+}
+
+func (a *AdStatBreakdown) GetExtraProperties() map[string]interface{} {
+	if a == nil {
+		return nil
+	}
+	return a.extraProperties
+}
+
+func (a *AdStatBreakdown) require(field *big.Int) {
+	next := new(big.Int)
+	if a.explicitFields != nil {
+		next.Set(a.explicitFields)
+	}
+	next.Or(next, field)
+	a.explicitFields = next
+}
+
+// SetDimension sets the Dimension field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AdStatBreakdown) SetDimension(dimension AdStatBreakdownDimension) {
+	a.Dimension = dimension
+	a.require(adStatBreakdownFieldDimension)
+}
+
+// SetImpressions sets the Impressions field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AdStatBreakdown) SetImpressions(impressions int) {
+	a.Impressions = impressions
+	a.require(adStatBreakdownFieldImpressions)
+}
+
+// SetSpend sets the Spend field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AdStatBreakdown) SetSpend(spend *Money) {
+	a.Spend = spend
+	a.require(adStatBreakdownFieldSpend)
+}
+
+// SetValue sets the Value field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AdStatBreakdown) SetValue(value string) {
+	a.Value = value
+	a.require(adStatBreakdownFieldValue)
+}
+
+func (a *AdStatBreakdown) UnmarshalJSON(data []byte) error {
+	type unmarshaler AdStatBreakdown
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*a = AdStatBreakdown(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *a)
+	if err != nil {
+		return err
+	}
+	a.extraProperties = extraProperties
+	a.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (a *AdStatBreakdown) MarshalJSON() ([]byte, error) {
+	type embed AdStatBreakdown
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*a),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, a.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (a *AdStatBreakdown) String() string {
+	if a == nil {
+		return "<nil>"
+	}
+	if len(a.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(a.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(a); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", a)
+}
+
+// What the hour is broken down by.
+type AdStatBreakdownDimension string
+
+const (
+	AdStatBreakdownDimensionAge             AdStatBreakdownDimension = "age"
+	AdStatBreakdownDimensionGender          AdStatBreakdownDimension = "gender"
+	AdStatBreakdownDimensionCountry         AdStatBreakdownDimension = "country"
+	AdStatBreakdownDimensionDevice          AdStatBreakdownDimension = "device"
+	AdStatBreakdownDimensionOperatingSystem AdStatBreakdownDimension = "operating_system"
+	AdStatBreakdownDimensionPlacement       AdStatBreakdownDimension = "placement"
+)
+
+func NewAdStatBreakdownDimensionFromString(s string) (AdStatBreakdownDimension, error) {
+	switch s {
+	case "age":
+		return AdStatBreakdownDimensionAge, nil
+	case "gender":
+		return AdStatBreakdownDimensionGender, nil
+	case "country":
+		return AdStatBreakdownDimensionCountry, nil
+	case "device":
+		return AdStatBreakdownDimensionDevice, nil
+	case "operating_system":
+		return AdStatBreakdownDimensionOperatingSystem, nil
+	case "placement":
+		return AdStatBreakdownDimensionPlacement, nil
+	}
+	var t AdStatBreakdownDimension
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (a AdStatBreakdownDimension) Ptr() *AdStatBreakdownDimension {
+	return &a
 }
 
 // Whether the ad is enabled. `active` and `paused` are set by you; `in_review` and `rejected` come from ad review.
@@ -5851,6 +6050,305 @@ func (r *ReportIssuesAdsResponse) String() string {
 		return value
 	}
 	return fmt.Sprintf("%#v", r)
+}
+
+var (
+	reportStatsAdsRequestBreakdownsItemFieldDimension   = big.NewInt(1 << 0)
+	reportStatsAdsRequestBreakdownsItemFieldImpressions = big.NewInt(1 << 1)
+	reportStatsAdsRequestBreakdownsItemFieldSpend       = big.NewInt(1 << 2)
+	reportStatsAdsRequestBreakdownsItemFieldValue       = big.NewInt(1 << 3)
+)
+
+type ReportStatsAdsRequestBreakdownsItem struct {
+	// What the entry is broken down by.
+	Dimension ReportStatsAdsRequestBreakdownsItemDimension `json:"dimension" url:"dimension"`
+	// This value's impressions in the hour so far. Zero when left out.
+	Impressions *ReportStatsAdsRequestBreakdownsItemImpressions `json:"impressions,omitempty" url:"impressions,omitempty"`
+	// The USD to be paid for this value in the hour so far, to the cent, like the hour's own `spend`.
+	Spend *ReportStatsAdsRequestBreakdownsItemSpend `json:"spend" url:"spend"`
+	// One of Whop's values for the dimension, such as `female` or `25-34`. Send a country as its ISO 3166-1 alpha-2 code. A value outside the list is refused, and the error names the values the dimension takes.
+	Value string `json:"value" url:"value"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (r *ReportStatsAdsRequestBreakdownsItem) GetDimension() ReportStatsAdsRequestBreakdownsItemDimension {
+	if r == nil {
+		return ""
+	}
+	return r.Dimension
+}
+
+func (r *ReportStatsAdsRequestBreakdownsItem) GetImpressions() *ReportStatsAdsRequestBreakdownsItemImpressions {
+	if r == nil {
+		return nil
+	}
+	return r.Impressions
+}
+
+func (r *ReportStatsAdsRequestBreakdownsItem) GetSpend() *ReportStatsAdsRequestBreakdownsItemSpend {
+	if r == nil {
+		return nil
+	}
+	return r.Spend
+}
+
+func (r *ReportStatsAdsRequestBreakdownsItem) GetValue() string {
+	if r == nil {
+		return ""
+	}
+	return r.Value
+}
+
+func (r *ReportStatsAdsRequestBreakdownsItem) GetExtraProperties() map[string]interface{} {
+	if r == nil {
+		return nil
+	}
+	return r.extraProperties
+}
+
+func (r *ReportStatsAdsRequestBreakdownsItem) require(field *big.Int) {
+	next := new(big.Int)
+	if r.explicitFields != nil {
+		next.Set(r.explicitFields)
+	}
+	next.Or(next, field)
+	r.explicitFields = next
+}
+
+// SetDimension sets the Dimension field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (r *ReportStatsAdsRequestBreakdownsItem) SetDimension(dimension ReportStatsAdsRequestBreakdownsItemDimension) {
+	r.Dimension = dimension
+	r.require(reportStatsAdsRequestBreakdownsItemFieldDimension)
+}
+
+// SetImpressions sets the Impressions field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (r *ReportStatsAdsRequestBreakdownsItem) SetImpressions(impressions *ReportStatsAdsRequestBreakdownsItemImpressions) {
+	r.Impressions = impressions
+	r.require(reportStatsAdsRequestBreakdownsItemFieldImpressions)
+}
+
+// SetSpend sets the Spend field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (r *ReportStatsAdsRequestBreakdownsItem) SetSpend(spend *ReportStatsAdsRequestBreakdownsItemSpend) {
+	r.Spend = spend
+	r.require(reportStatsAdsRequestBreakdownsItemFieldSpend)
+}
+
+// SetValue sets the Value field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (r *ReportStatsAdsRequestBreakdownsItem) SetValue(value string) {
+	r.Value = value
+	r.require(reportStatsAdsRequestBreakdownsItemFieldValue)
+}
+
+func (r *ReportStatsAdsRequestBreakdownsItem) UnmarshalJSON(data []byte) error {
+	type unmarshaler ReportStatsAdsRequestBreakdownsItem
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*r = ReportStatsAdsRequestBreakdownsItem(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *r)
+	if err != nil {
+		return err
+	}
+	r.extraProperties = extraProperties
+	r.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (r *ReportStatsAdsRequestBreakdownsItem) MarshalJSON() ([]byte, error) {
+	type embed ReportStatsAdsRequestBreakdownsItem
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*r),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, r.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (r *ReportStatsAdsRequestBreakdownsItem) String() string {
+	if r == nil {
+		return "<nil>"
+	}
+	if len(r.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(r.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(r); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", r)
+}
+
+// What the entry is broken down by.
+type ReportStatsAdsRequestBreakdownsItemDimension string
+
+const (
+	ReportStatsAdsRequestBreakdownsItemDimensionAge             ReportStatsAdsRequestBreakdownsItemDimension = "age"
+	ReportStatsAdsRequestBreakdownsItemDimensionGender          ReportStatsAdsRequestBreakdownsItemDimension = "gender"
+	ReportStatsAdsRequestBreakdownsItemDimensionCountry         ReportStatsAdsRequestBreakdownsItemDimension = "country"
+	ReportStatsAdsRequestBreakdownsItemDimensionDevice          ReportStatsAdsRequestBreakdownsItemDimension = "device"
+	ReportStatsAdsRequestBreakdownsItemDimensionOperatingSystem ReportStatsAdsRequestBreakdownsItemDimension = "operating_system"
+	ReportStatsAdsRequestBreakdownsItemDimensionPlacement       ReportStatsAdsRequestBreakdownsItemDimension = "placement"
+)
+
+func NewReportStatsAdsRequestBreakdownsItemDimensionFromString(s string) (ReportStatsAdsRequestBreakdownsItemDimension, error) {
+	switch s {
+	case "age":
+		return ReportStatsAdsRequestBreakdownsItemDimensionAge, nil
+	case "gender":
+		return ReportStatsAdsRequestBreakdownsItemDimensionGender, nil
+	case "country":
+		return ReportStatsAdsRequestBreakdownsItemDimensionCountry, nil
+	case "device":
+		return ReportStatsAdsRequestBreakdownsItemDimensionDevice, nil
+	case "operating_system":
+		return ReportStatsAdsRequestBreakdownsItemDimensionOperatingSystem, nil
+	case "placement":
+		return ReportStatsAdsRequestBreakdownsItemDimensionPlacement, nil
+	}
+	var t ReportStatsAdsRequestBreakdownsItemDimension
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (r ReportStatsAdsRequestBreakdownsItemDimension) Ptr() *ReportStatsAdsRequestBreakdownsItemDimension {
+	return &r
+}
+
+// This value's impressions in the hour so far. Zero when left out.
+type ReportStatsAdsRequestBreakdownsItemImpressions struct {
+	Integer int
+	String  string
+
+	typ string
+}
+
+func (r *ReportStatsAdsRequestBreakdownsItemImpressions) GetInteger() int {
+	if r == nil {
+		return 0
+	}
+	return r.Integer
+}
+
+func (r *ReportStatsAdsRequestBreakdownsItemImpressions) GetString() string {
+	if r == nil {
+		return ""
+	}
+	return r.String
+}
+
+func (r *ReportStatsAdsRequestBreakdownsItemImpressions) UnmarshalJSON(data []byte) error {
+	var valueInteger int
+	if err := json.Unmarshal(data, &valueInteger); err == nil {
+		r.typ = "Integer"
+		r.Integer = valueInteger
+		return nil
+	}
+	var valueString string
+	if err := json.Unmarshal(data, &valueString); err == nil {
+		r.typ = "String"
+		r.String = valueString
+		return nil
+	}
+	return fmt.Errorf("%s cannot be deserialized as a %T", data, r)
+}
+
+func (r ReportStatsAdsRequestBreakdownsItemImpressions) MarshalJSON() ([]byte, error) {
+	if r.typ == "Integer" || r.Integer != 0 {
+		return json.Marshal(r.Integer)
+	}
+	if r.typ == "String" || r.String != "" {
+		return json.Marshal(r.String)
+	}
+	return nil, fmt.Errorf("type %T does not include a non-empty union type", r)
+}
+
+type ReportStatsAdsRequestBreakdownsItemImpressionsVisitor interface {
+	VisitInteger(int) error
+	VisitString(string) error
+}
+
+func (r *ReportStatsAdsRequestBreakdownsItemImpressions) Accept(visitor ReportStatsAdsRequestBreakdownsItemImpressionsVisitor) error {
+	if r.typ == "Integer" || r.Integer != 0 {
+		return visitor.VisitInteger(r.Integer)
+	}
+	if r.typ == "String" || r.String != "" {
+		return visitor.VisitString(r.String)
+	}
+	return fmt.Errorf("type %T does not include a non-empty union type", r)
+}
+
+// The USD to be paid for this value in the hour so far, to the cent, like the hour's own `spend`.
+type ReportStatsAdsRequestBreakdownsItemSpend struct {
+	Double float64
+	String string
+
+	typ string
+}
+
+func (r *ReportStatsAdsRequestBreakdownsItemSpend) GetDouble() float64 {
+	if r == nil {
+		return 0
+	}
+	return r.Double
+}
+
+func (r *ReportStatsAdsRequestBreakdownsItemSpend) GetString() string {
+	if r == nil {
+		return ""
+	}
+	return r.String
+}
+
+func (r *ReportStatsAdsRequestBreakdownsItemSpend) UnmarshalJSON(data []byte) error {
+	var valueDouble float64
+	if err := json.Unmarshal(data, &valueDouble); err == nil {
+		r.typ = "Double"
+		r.Double = valueDouble
+		return nil
+	}
+	var valueString string
+	if err := json.Unmarshal(data, &valueString); err == nil {
+		r.typ = "String"
+		r.String = valueString
+		return nil
+	}
+	return fmt.Errorf("%s cannot be deserialized as a %T", data, r)
+}
+
+func (r ReportStatsAdsRequestBreakdownsItemSpend) MarshalJSON() ([]byte, error) {
+	if r.typ == "Double" || r.Double != 0 {
+		return json.Marshal(r.Double)
+	}
+	if r.typ == "String" || r.String != "" {
+		return json.Marshal(r.String)
+	}
+	return nil, fmt.Errorf("type %T does not include a non-empty union type", r)
+}
+
+type ReportStatsAdsRequestBreakdownsItemSpendVisitor interface {
+	VisitDouble(float64) error
+	VisitString(string) error
+}
+
+func (r *ReportStatsAdsRequestBreakdownsItemSpend) Accept(visitor ReportStatsAdsRequestBreakdownsItemSpendVisitor) error {
+	if r.typ == "Double" || r.Double != 0 {
+		return visitor.VisitDouble(r.Double)
+	}
+	if r.typ == "String" || r.String != "" {
+		return visitor.VisitString(r.String)
+	}
+	return fmt.Errorf("type %T does not include a non-empty union type", r)
 }
 
 // The ad's impressions in the hour so far. Zero when left out.
