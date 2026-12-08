@@ -148,24 +148,25 @@ func (d *DeleteAiChatsRequest) SetID(id string) {
 }
 
 var (
-	listAiChatsRequestFieldAfter           = big.NewInt(1 << 0)
-	listAiChatsRequestFieldBefore          = big.NewInt(1 << 1)
-	listAiChatsRequestFieldFirst           = big.NewInt(1 << 2)
-	listAiChatsRequestFieldLast            = big.NewInt(1 << 3)
+	listAiChatsRequestFieldFirst           = big.NewInt(1 << 0)
+	listAiChatsRequestFieldAfter           = big.NewInt(1 << 1)
+	listAiChatsRequestFieldLast            = big.NewInt(1 << 2)
+	listAiChatsRequestFieldBefore          = big.NewInt(1 << 3)
 	listAiChatsRequestFieldAgentIdentifier = big.NewInt(1 << 4)
 	listAiChatsRequestFieldAccountID       = big.NewInt(1 << 5)
 	listAiChatsRequestFieldOnlyActiveCrons = big.NewInt(1 << 6)
 )
 
 type ListAiChatsRequest struct {
-	// Returns the elements in the list that come after the specified cursor.
-	After *string `json:"-" url:"after,omitempty"`
-	// Returns the elements in the list that come before the specified cursor.
-	Before *string `json:"-" url:"before,omitempty"`
-	// Returns the first _n_ elements from the list.
+	// Number of results to return from the start of the range.
 	First *int `json:"-" url:"first,omitempty"`
-	// Returns the last _n_ elements from the list.
-	Last            *int                    `json:"-" url:"last,omitempty"`
+	// Return results after this cursor. Use `page_info.end_cursor` from the previous response to fetch the next page.
+	After *string `json:"-" url:"after,omitempty"`
+	// Number of results to return from the end of the range.
+	Last *int `json:"-" url:"last,omitempty"`
+	// Return results before this cursor. Use `page_info.start_cursor` from the previous response to fetch the previous page.
+	Before *string `json:"-" url:"before,omitempty"`
+	// Only return chats handled by this agent.
 	AgentIdentifier *AiChatAgentIdentifiers `json:"-" url:"agent_identifier,omitempty"`
 	// Only return chats associated with this business account.
 	AccountID *string `json:"-" url:"account_id,omitempty"`
@@ -185,20 +186,6 @@ func (l *ListAiChatsRequest) require(field *big.Int) {
 	l.explicitFields = next
 }
 
-// SetAfter sets the After field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (l *ListAiChatsRequest) SetAfter(after *string) {
-	l.After = after
-	l.require(listAiChatsRequestFieldAfter)
-}
-
-// SetBefore sets the Before field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (l *ListAiChatsRequest) SetBefore(before *string) {
-	l.Before = before
-	l.require(listAiChatsRequestFieldBefore)
-}
-
 // SetFirst sets the First field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
 func (l *ListAiChatsRequest) SetFirst(first *int) {
@@ -206,11 +193,25 @@ func (l *ListAiChatsRequest) SetFirst(first *int) {
 	l.require(listAiChatsRequestFieldFirst)
 }
 
+// SetAfter sets the After field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *ListAiChatsRequest) SetAfter(after *string) {
+	l.After = after
+	l.require(listAiChatsRequestFieldAfter)
+}
+
 // SetLast sets the Last field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
 func (l *ListAiChatsRequest) SetLast(last *int) {
 	l.Last = last
 	l.require(listAiChatsRequestFieldLast)
+}
+
+// SetBefore sets the Before field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *ListAiChatsRequest) SetBefore(before *string) {
+	l.Before = before
+	l.require(listAiChatsRequestFieldBefore)
 }
 
 // SetAgentIdentifier sets the AgentIdentifier field and marks it as non-optional;
@@ -580,7 +581,6 @@ var aiChatListItemNullableFields = map[string]*big.Int{
 	"title":           aiChatListItemFieldTitle,
 }
 
-// An AI-powered chat conversation belonging to a user, with optional scheduled automation.
 type AiChatListItem struct {
 	// The AI agent that handles this chat. Set when the chat is created and fixed for its lifetime.
 	AgentIdentifier AiChatAgentIdentifiers `json:"agent_identifier" url:"agent_identifier"`
@@ -835,7 +835,6 @@ var (
 	aiChatListItemUserFieldID = big.NewInt(1 << 0)
 )
 
-// The user who owns this AI chat conversation.
 type AiChatListItemUser struct {
 	// The unique identifier for the user.
 	ID string `json:"id" url:"id"`
@@ -1149,12 +1148,9 @@ var (
 	listAiChatsResponseFieldPageInfo = big.NewInt(1 << 1)
 )
 
-// The connection type for AiChat.
 type ListAiChatsResponse struct {
-	// A list of nodes.
-	Data []*AiChatListItem `json:"data" url:"data"`
-	// Information to aid in pagination.
-	PageInfo *PageInfo `json:"page_info" url:"page_info"`
+	Data     []*AiChatListItem            `json:"data" url:"data"`
+	PageInfo *ListAiChatsResponsePageInfo `json:"page_info" url:"page_info"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -1170,7 +1166,7 @@ func (l *ListAiChatsResponse) GetData() []*AiChatListItem {
 	return l.Data
 }
 
-func (l *ListAiChatsResponse) GetPageInfo() *PageInfo {
+func (l *ListAiChatsResponse) GetPageInfo() *ListAiChatsResponsePageInfo {
 	if l == nil {
 		return nil
 	}
@@ -1202,7 +1198,7 @@ func (l *ListAiChatsResponse) SetData(data []*AiChatListItem) {
 
 // SetPageInfo sets the PageInfo field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (l *ListAiChatsResponse) SetPageInfo(pageInfo *PageInfo) {
+func (l *ListAiChatsResponse) SetPageInfo(pageInfo *ListAiChatsResponsePageInfo) {
 	l.PageInfo = pageInfo
 	l.require(listAiChatsResponseFieldPageInfo)
 }
@@ -1235,6 +1231,153 @@ func (l *ListAiChatsResponse) MarshalJSON() ([]byte, error) {
 }
 
 func (l *ListAiChatsResponse) String() string {
+	if l == nil {
+		return "<nil>"
+	}
+	if len(l.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(l.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(l); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", l)
+}
+
+var (
+	listAiChatsResponsePageInfoFieldEndCursor       = big.NewInt(1 << 0)
+	listAiChatsResponsePageInfoFieldHasNextPage     = big.NewInt(1 << 1)
+	listAiChatsResponsePageInfoFieldHasPreviousPage = big.NewInt(1 << 2)
+	listAiChatsResponsePageInfoFieldStartCursor     = big.NewInt(1 << 3)
+)
+
+// listAiChatsResponsePageInfoNullableFields maps the wire names of ListAiChatsResponsePageInfo's nullable fields (required or optional) to their field bits.
+var listAiChatsResponsePageInfoNullableFields = map[string]*big.Int{
+	"end_cursor":   listAiChatsResponsePageInfoFieldEndCursor,
+	"start_cursor": listAiChatsResponsePageInfoFieldStartCursor,
+}
+
+type ListAiChatsResponsePageInfo struct {
+	EndCursor       *string `json:"end_cursor,omitempty" url:"end_cursor,omitempty"`
+	HasNextPage     bool    `json:"has_next_page" url:"has_next_page"`
+	HasPreviousPage bool    `json:"has_previous_page" url:"has_previous_page"`
+	StartCursor     *string `json:"start_cursor,omitempty" url:"start_cursor,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (l *ListAiChatsResponsePageInfo) GetEndCursor() *string {
+	if l == nil {
+		return nil
+	}
+	return l.EndCursor
+}
+
+func (l *ListAiChatsResponsePageInfo) GetHasNextPage() bool {
+	if l == nil {
+		return false
+	}
+	return l.HasNextPage
+}
+
+func (l *ListAiChatsResponsePageInfo) GetHasPreviousPage() bool {
+	if l == nil {
+		return false
+	}
+	return l.HasPreviousPage
+}
+
+func (l *ListAiChatsResponsePageInfo) GetStartCursor() *string {
+	if l == nil {
+		return nil
+	}
+	return l.StartCursor
+}
+
+func (l *ListAiChatsResponsePageInfo) GetExtraProperties() map[string]interface{} {
+	if l == nil {
+		return nil
+	}
+	return l.extraProperties
+}
+
+func (l *ListAiChatsResponsePageInfo) require(field *big.Int) {
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
+	}
+	next.Or(next, field)
+	l.explicitFields = next
+}
+
+// SetEndCursor sets the EndCursor field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *ListAiChatsResponsePageInfo) SetEndCursor(endCursor *string) {
+	l.EndCursor = endCursor
+	l.require(listAiChatsResponsePageInfoFieldEndCursor)
+}
+
+// SetHasNextPage sets the HasNextPage field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *ListAiChatsResponsePageInfo) SetHasNextPage(hasNextPage bool) {
+	l.HasNextPage = hasNextPage
+	l.require(listAiChatsResponsePageInfoFieldHasNextPage)
+}
+
+// SetHasPreviousPage sets the HasPreviousPage field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *ListAiChatsResponsePageInfo) SetHasPreviousPage(hasPreviousPage bool) {
+	l.HasPreviousPage = hasPreviousPage
+	l.require(listAiChatsResponsePageInfoFieldHasPreviousPage)
+}
+
+// SetStartCursor sets the StartCursor field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *ListAiChatsResponsePageInfo) SetStartCursor(startCursor *string) {
+	l.StartCursor = startCursor
+	l.require(listAiChatsResponsePageInfoFieldStartCursor)
+}
+
+func (l *ListAiChatsResponsePageInfo) UnmarshalJSON(data []byte) error {
+	type unmarshaler ListAiChatsResponsePageInfo
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*l = ListAiChatsResponsePageInfo(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *l)
+	if err != nil {
+		return err
+	}
+	l.extraProperties = extraProperties
+	presentFields, err := internal.ExplicitFieldsFromJSON(data, listAiChatsResponsePageInfoNullableFields)
+	if err != nil {
+		return err
+	}
+	if presentFields != nil {
+		l.require(presentFields)
+	}
+	l.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (l *ListAiChatsResponsePageInfo) MarshalJSON() ([]byte, error) {
+	type embed ListAiChatsResponsePageInfo
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*l),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, l.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (l *ListAiChatsResponsePageInfo) String() string {
 	if l == nil {
 		return "<nil>"
 	}

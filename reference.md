@@ -5437,9 +5437,6 @@ client.Affiliates.Unarchive(
 <dd>
 
 Returns a paginated list of AI chat threads for the current authenticated user.
-
-Required permissions:
- - `ai_chat:read`
 </dd>
 </dl>
 </dd>
@@ -5454,14 +5451,7 @@ Required permissions:
 <dd>
 
 ```go
-request := &whopsdk.ListAiChatsRequest{
-    First: whopsdk.Int(
-        42,
-    ),
-    Last: whopsdk.Int(
-        42,
-    ),
-}
+request := &whopsdk.ListAiChatsRequest{}
 client.AiChats.List(
     context.TODO(),
     request,
@@ -5480,7 +5470,7 @@ client.AiChats.List(
 <dl>
 <dd>
 
-**after:** `*string` — Returns the elements in the list that come after the specified cursor.
+**first:** `*int` — Number of results to return from the start of the range.
     
 </dd>
 </dl>
@@ -5488,7 +5478,7 @@ client.AiChats.List(
 <dl>
 <dd>
 
-**before:** `*string` — Returns the elements in the list that come before the specified cursor.
+**after:** `*string` — Return results after this cursor. Use `page_info.end_cursor` from the previous response to fetch the next page.
     
 </dd>
 </dl>
@@ -5496,7 +5486,7 @@ client.AiChats.List(
 <dl>
 <dd>
 
-**first:** `*int` — Returns the first _n_ elements from the list.
+**last:** `*int` — Number of results to return from the end of the range.
     
 </dd>
 </dl>
@@ -5504,7 +5494,7 @@ client.AiChats.List(
 <dl>
 <dd>
 
-**last:** `*int` — Returns the last _n_ elements from the list.
+**before:** `*string` — Return results before this cursor. Use `page_info.start_cursor` from the previous response to fetch the previous page.
     
 </dd>
 </dl>
@@ -5512,7 +5502,7 @@ client.AiChats.List(
 <dl>
 <dd>
 
-**agentIdentifier:** `*whopsdk.AiChatAgentIdentifiers` 
+**agentIdentifier:** `*whopsdk.AiChatAgentIdentifiers` — Only return chats handled by this agent.
     
 </dd>
 </dl>

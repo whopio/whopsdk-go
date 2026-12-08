@@ -88,14 +88,7 @@ func TestAiChatsListWithWireMock(
 		option.WithBaseURL(WireMockBaseURL),
 		option.WithToken("test-token"),
 	)
-	request := &whopsdk.ListAiChatsRequest{
-		First: whopsdk.Int(
-			42,
-		),
-		Last: whopsdk.Int(
-			42,
-		),
-	}
+	request := &whopsdk.ListAiChatsRequest{}
 	_, invocationErr := client.AiChats.List(
 		context.TODO(),
 		request,
@@ -105,7 +98,7 @@ func TestAiChatsListWithWireMock(
 	)
 
 	require.NoError(t, invocationErr, "Client method call should succeed")
-	VerifyRequestCount(t, "TestAiChatsListWithWireMock", "GET", "/ai_chats", map[string]interface{}{"first": "42", "last": "42"}, 1)
+	VerifyRequestCount(t, "TestAiChatsListWithWireMock", "GET", "/ai_chats", nil, 1)
 }
 
 func TestAiChatsCreateWithWireMock(

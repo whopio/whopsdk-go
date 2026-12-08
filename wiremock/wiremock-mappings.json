@@ -1836,19 +1836,11 @@
           "Authorization": {
             "matches": "Bearer .+"
           }
-        },
-        "queryParameters": {
-          "first": {
-            "equalTo": "42"
-          },
-          "last": {
-            "equalTo": "42"
-          }
         }
       },
       "response": {
         "status": 200,
-        "body": "{\n  \"data\": [\n    {\n      \"agent_identifier\": \"general\",\n      \"blended_token_usage\": \"123.45\",\n      \"created_at\": \"2023-12-01T05:00:00Z\",\n      \"id\": \"aich_xxxxxxxxxxxxx\",\n      \"last_message_at\": \"2023-12-01T05:00:00Z\",\n      \"message_count\": 42,\n      \"notification_preference\": \"all\",\n      \"title\": \"Weekly Revenue Analysis\",\n      \"updated_at\": \"2023-12-01T05:00:00Z\",\n      \"user\": {\n        \"id\": \"user_xxxxxxxxxxxxx\"\n      }\n    }\n  ],\n  \"page_info\": {\n    \"end_cursor\": \"end_cursor\",\n    \"has_next_page\": true,\n    \"has_previous_page\": true,\n    \"start_cursor\": \"start_cursor\"\n  }\n}",
+        "body": "{\n  \"data\": [\n    {\n      \"agent_identifier\": \"general\",\n      \"blended_token_usage\": \"1200\",\n      \"created_at\": \"2026-01-01T12:00:00Z\",\n      \"id\": \"aich_xxxxxxxxxxxxxx\",\n      \"last_message_at\": \"2026-01-01T12:00:00Z\",\n      \"message_count\": 4,\n      \"notification_preference\": \"all\",\n      \"title\": \"Refund help\",\n      \"updated_at\": \"2026-01-01T12:00:00Z\",\n      \"user\": {\n        \"id\": \"user_xxxxxxxxxxxxxx\"\n      }\n    }\n  ],\n  \"page_info\": {\n    \"end_cursor\": \"end_cursor\",\n    \"has_next_page\": false,\n    \"has_previous_page\": false,\n    \"start_cursor\": \"WyJjdXJzb3IiLDFd\"\n  }\n}",
         "headers": {
           "Content-Type": "application/json"
         }
