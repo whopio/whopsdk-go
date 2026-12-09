@@ -94,11 +94,11 @@ type CreateImportsRequest struct {
 	FileIDs []string `json:"file_ids,omitempty" url:"-"`
 	// Whether imported products are visible on the storefront.
 	ProductsVisible *bool `json:"products_visible,omitempty" url:"-"`
-	// Where to import from. File sources (`jobber`, `housecall_pro`, `servicetitan`, `csv_customers`) take `file_ids`, store sources like `shopify` take `url`, and `stripe` takes neither.
+	// Where to import from. File sources (`jobber`, `housecall_pro`, `servicetitan`, `csv_customers`) take `file_ids`, and store sources like `shopify` take `url`.
 	Source CreateImportsRequestSource `json:"source" url:"-"`
 	// Which data types to preview. Defaults to all the source has.
 	Types []CreateImportsRequestTypesItem `json:"types,omitempty" url:"-"`
-	// The store or creator page address. Required for store sources (every source except the file sources and `stripe`).
+	// The store or creator page address. Required for store sources (every source except the file sources).
 	URL *string `json:"url,omitempty" url:"-"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
@@ -337,12 +337,12 @@ type Import struct {
 	Source ImportSource `json:"source" url:"source"`
 	// When the import started writing, as an ISO 8601 timestamp.
 	StartedAt *string `json:"started_at,omitempty" url:"started_at,omitempty"`
-	// `previewing` reads the source. `ready` has a preview and waits for you to start it. `running` writes the data. `awaiting_transfer` is a Stripe import that wrote everything it could and waits for Stripe to send the saved cards, which subscriptions and payment methods need. `completed` and `failed` are final.
+	// `previewing` reads the source. `ready` has a preview and waits for you to start it. `running` writes the data. `completed` and `failed` are final.
 	Status ImportStatus      `json:"status" url:"status"`
 	Types  []ImportTypesItem `json:"types" url:"types"`
 	// When the import last changed, as an ISO 8601 timestamp.
 	UpdatedAt string `json:"updated_at" url:"updated_at"`
-	// The store or creator page address. Null for file and Stripe sources.
+	// The store or creator page address. Null for file sources.
 	URL *string `json:"url,omitempty" url:"url,omitempty"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
@@ -803,12 +803,11 @@ func (i *ImportCount) String() string {
 type ImportCountType string
 
 const (
-	ImportCountTypeCustomers      ImportCountType = "customers"
-	ImportCountTypeProducts       ImportCountType = "products"
-	ImportCountTypeQuotes         ImportCountType = "quotes"
-	ImportCountTypeInvoices       ImportCountType = "invoices"
-	ImportCountTypeSubscriptions  ImportCountType = "subscriptions"
-	ImportCountTypePaymentMethods ImportCountType = "payment_methods"
+	ImportCountTypeCustomers     ImportCountType = "customers"
+	ImportCountTypeProducts      ImportCountType = "products"
+	ImportCountTypeQuotes        ImportCountType = "quotes"
+	ImportCountTypeInvoices      ImportCountType = "invoices"
+	ImportCountTypeSubscriptions ImportCountType = "subscriptions"
 )
 
 func NewImportCountTypeFromString(s string) (ImportCountType, error) {
@@ -823,8 +822,6 @@ func NewImportCountTypeFromString(s string) (ImportCountType, error) {
 		return ImportCountTypeInvoices, nil
 	case "subscriptions":
 		return ImportCountTypeSubscriptions, nil
-	case "payment_methods":
-		return ImportCountTypePaymentMethods, nil
 	}
 	var t ImportCountType
 	return "", fmt.Errorf("%s is not a valid %T", s, t)
@@ -959,12 +956,11 @@ func (i *ImportFailure) String() string {
 type ImportFailureType string
 
 const (
-	ImportFailureTypeCustomers      ImportFailureType = "customers"
-	ImportFailureTypeProducts       ImportFailureType = "products"
-	ImportFailureTypeQuotes         ImportFailureType = "quotes"
-	ImportFailureTypeInvoices       ImportFailureType = "invoices"
-	ImportFailureTypeSubscriptions  ImportFailureType = "subscriptions"
-	ImportFailureTypePaymentMethods ImportFailureType = "payment_methods"
+	ImportFailureTypeCustomers     ImportFailureType = "customers"
+	ImportFailureTypeProducts      ImportFailureType = "products"
+	ImportFailureTypeQuotes        ImportFailureType = "quotes"
+	ImportFailureTypeInvoices      ImportFailureType = "invoices"
+	ImportFailureTypeSubscriptions ImportFailureType = "subscriptions"
 )
 
 func NewImportFailureTypeFromString(s string) (ImportFailureType, error) {
@@ -979,8 +975,6 @@ func NewImportFailureTypeFromString(s string) (ImportFailureType, error) {
 		return ImportFailureTypeInvoices, nil
 	case "subscriptions":
 		return ImportFailureTypeSubscriptions, nil
-	case "payment_methods":
-		return ImportFailureTypePaymentMethods, nil
 	}
 	var t ImportFailureType
 	return "", fmt.Errorf("%s is not a valid %T", s, t)
@@ -1098,12 +1092,11 @@ func (i *ImportPreview) String() string {
 type ImportPreviewType string
 
 const (
-	ImportPreviewTypeCustomers      ImportPreviewType = "customers"
-	ImportPreviewTypeProducts       ImportPreviewType = "products"
-	ImportPreviewTypeQuotes         ImportPreviewType = "quotes"
-	ImportPreviewTypeInvoices       ImportPreviewType = "invoices"
-	ImportPreviewTypeSubscriptions  ImportPreviewType = "subscriptions"
-	ImportPreviewTypePaymentMethods ImportPreviewType = "payment_methods"
+	ImportPreviewTypeCustomers     ImportPreviewType = "customers"
+	ImportPreviewTypeProducts      ImportPreviewType = "products"
+	ImportPreviewTypeQuotes        ImportPreviewType = "quotes"
+	ImportPreviewTypeInvoices      ImportPreviewType = "invoices"
+	ImportPreviewTypeSubscriptions ImportPreviewType = "subscriptions"
 )
 
 func NewImportPreviewTypeFromString(s string) (ImportPreviewType, error) {
@@ -1118,8 +1111,6 @@ func NewImportPreviewTypeFromString(s string) (ImportPreviewType, error) {
 		return ImportPreviewTypeInvoices, nil
 	case "subscriptions":
 		return ImportPreviewTypeSubscriptions, nil
-	case "payment_methods":
-		return ImportPreviewTypePaymentMethods, nil
 	}
 	var t ImportPreviewType
 	return "", fmt.Errorf("%s is not a valid %T", s, t)
@@ -1137,7 +1128,6 @@ const (
 	ImportSourceHousecallPro ImportSource = "housecall_pro"
 	ImportSourceServicetitan ImportSource = "servicetitan"
 	ImportSourceCsvCustomers ImportSource = "csv_customers"
-	ImportSourceStripe       ImportSource = "stripe"
 	ImportSourceShopify      ImportSource = "shopify"
 	ImportSourceWoocommerce  ImportSource = "woocommerce"
 	ImportSourceGumroad      ImportSource = "gumroad"
@@ -1164,8 +1154,6 @@ func NewImportSourceFromString(s string) (ImportSource, error) {
 		return ImportSourceServicetitan, nil
 	case "csv_customers":
 		return ImportSourceCsvCustomers, nil
-	case "stripe":
-		return ImportSourceStripe, nil
 	case "shopify":
 		return ImportSourceShopify, nil
 	case "woocommerce":
@@ -1203,16 +1191,15 @@ func (i ImportSource) Ptr() *ImportSource {
 	return &i
 }
 
-// `previewing` reads the source. `ready` has a preview and waits for you to start it. `running` writes the data. `awaiting_transfer` is a Stripe import that wrote everything it could and waits for Stripe to send the saved cards, which subscriptions and payment methods need. `completed` and `failed` are final.
+// `previewing` reads the source. `ready` has a preview and waits for you to start it. `running` writes the data. `completed` and `failed` are final.
 type ImportStatus string
 
 const (
-	ImportStatusPreviewing       ImportStatus = "previewing"
-	ImportStatusReady            ImportStatus = "ready"
-	ImportStatusRunning          ImportStatus = "running"
-	ImportStatusAwaitingTransfer ImportStatus = "awaiting_transfer"
-	ImportStatusCompleted        ImportStatus = "completed"
-	ImportStatusFailed           ImportStatus = "failed"
+	ImportStatusPreviewing ImportStatus = "previewing"
+	ImportStatusReady      ImportStatus = "ready"
+	ImportStatusRunning    ImportStatus = "running"
+	ImportStatusCompleted  ImportStatus = "completed"
+	ImportStatusFailed     ImportStatus = "failed"
 )
 
 func NewImportStatusFromString(s string) (ImportStatus, error) {
@@ -1223,8 +1210,6 @@ func NewImportStatusFromString(s string) (ImportStatus, error) {
 		return ImportStatusReady, nil
 	case "running":
 		return ImportStatusRunning, nil
-	case "awaiting_transfer":
-		return ImportStatusAwaitingTransfer, nil
 	case "completed":
 		return ImportStatusCompleted, nil
 	case "failed":
@@ -1242,12 +1227,11 @@ func (i ImportStatus) Ptr() *ImportStatus {
 type ImportTypesItem string
 
 const (
-	ImportTypesItemCustomers      ImportTypesItem = "customers"
-	ImportTypesItemProducts       ImportTypesItem = "products"
-	ImportTypesItemQuotes         ImportTypesItem = "quotes"
-	ImportTypesItemInvoices       ImportTypesItem = "invoices"
-	ImportTypesItemSubscriptions  ImportTypesItem = "subscriptions"
-	ImportTypesItemPaymentMethods ImportTypesItem = "payment_methods"
+	ImportTypesItemCustomers     ImportTypesItem = "customers"
+	ImportTypesItemProducts      ImportTypesItem = "products"
+	ImportTypesItemQuotes        ImportTypesItem = "quotes"
+	ImportTypesItemInvoices      ImportTypesItem = "invoices"
+	ImportTypesItemSubscriptions ImportTypesItem = "subscriptions"
 )
 
 func NewImportTypesItemFromString(s string) (ImportTypesItem, error) {
@@ -1262,8 +1246,6 @@ func NewImportTypesItemFromString(s string) (ImportTypesItem, error) {
 		return ImportTypesItemInvoices, nil
 	case "subscriptions":
 		return ImportTypesItemSubscriptions, nil
-	case "payment_methods":
-		return ImportTypesItemPaymentMethods, nil
 	}
 	var t ImportTypesItem
 	return "", fmt.Errorf("%s is not a valid %T", s, t)
@@ -1276,12 +1258,11 @@ func (i ImportTypesItem) Ptr() *ImportTypesItem {
 type ConfirmImportsRequestTypesItem string
 
 const (
-	ConfirmImportsRequestTypesItemCustomers      ConfirmImportsRequestTypesItem = "customers"
-	ConfirmImportsRequestTypesItemProducts       ConfirmImportsRequestTypesItem = "products"
-	ConfirmImportsRequestTypesItemQuotes         ConfirmImportsRequestTypesItem = "quotes"
-	ConfirmImportsRequestTypesItemInvoices       ConfirmImportsRequestTypesItem = "invoices"
-	ConfirmImportsRequestTypesItemSubscriptions  ConfirmImportsRequestTypesItem = "subscriptions"
-	ConfirmImportsRequestTypesItemPaymentMethods ConfirmImportsRequestTypesItem = "payment_methods"
+	ConfirmImportsRequestTypesItemCustomers     ConfirmImportsRequestTypesItem = "customers"
+	ConfirmImportsRequestTypesItemProducts      ConfirmImportsRequestTypesItem = "products"
+	ConfirmImportsRequestTypesItemQuotes        ConfirmImportsRequestTypesItem = "quotes"
+	ConfirmImportsRequestTypesItemInvoices      ConfirmImportsRequestTypesItem = "invoices"
+	ConfirmImportsRequestTypesItemSubscriptions ConfirmImportsRequestTypesItem = "subscriptions"
 )
 
 func NewConfirmImportsRequestTypesItemFromString(s string) (ConfirmImportsRequestTypesItem, error) {
@@ -1296,8 +1277,6 @@ func NewConfirmImportsRequestTypesItemFromString(s string) (ConfirmImportsReques
 		return ConfirmImportsRequestTypesItemInvoices, nil
 	case "subscriptions":
 		return ConfirmImportsRequestTypesItemSubscriptions, nil
-	case "payment_methods":
-		return ConfirmImportsRequestTypesItemPaymentMethods, nil
 	}
 	var t ConfirmImportsRequestTypesItem
 	return "", fmt.Errorf("%s is not a valid %T", s, t)
@@ -1307,7 +1286,7 @@ func (c ConfirmImportsRequestTypesItem) Ptr() *ConfirmImportsRequestTypesItem {
 	return &c
 }
 
-// Where to import from. File sources (`jobber`, `housecall_pro`, `servicetitan`, `csv_customers`) take `file_ids`, store sources like `shopify` take `url`, and `stripe` takes neither.
+// Where to import from. File sources (`jobber`, `housecall_pro`, `servicetitan`, `csv_customers`) take `file_ids`, and store sources like `shopify` take `url`.
 type CreateImportsRequestSource string
 
 const (
@@ -1315,7 +1294,6 @@ const (
 	CreateImportsRequestSourceHousecallPro CreateImportsRequestSource = "housecall_pro"
 	CreateImportsRequestSourceServicetitan CreateImportsRequestSource = "servicetitan"
 	CreateImportsRequestSourceCsvCustomers CreateImportsRequestSource = "csv_customers"
-	CreateImportsRequestSourceStripe       CreateImportsRequestSource = "stripe"
 	CreateImportsRequestSourceShopify      CreateImportsRequestSource = "shopify"
 	CreateImportsRequestSourceWoocommerce  CreateImportsRequestSource = "woocommerce"
 	CreateImportsRequestSourceGumroad      CreateImportsRequestSource = "gumroad"
@@ -1342,8 +1320,6 @@ func NewCreateImportsRequestSourceFromString(s string) (CreateImportsRequestSour
 		return CreateImportsRequestSourceServicetitan, nil
 	case "csv_customers":
 		return CreateImportsRequestSourceCsvCustomers, nil
-	case "stripe":
-		return CreateImportsRequestSourceStripe, nil
 	case "shopify":
 		return CreateImportsRequestSourceShopify, nil
 	case "woocommerce":
@@ -1384,12 +1360,11 @@ func (c CreateImportsRequestSource) Ptr() *CreateImportsRequestSource {
 type CreateImportsRequestTypesItem string
 
 const (
-	CreateImportsRequestTypesItemCustomers      CreateImportsRequestTypesItem = "customers"
-	CreateImportsRequestTypesItemProducts       CreateImportsRequestTypesItem = "products"
-	CreateImportsRequestTypesItemQuotes         CreateImportsRequestTypesItem = "quotes"
-	CreateImportsRequestTypesItemInvoices       CreateImportsRequestTypesItem = "invoices"
-	CreateImportsRequestTypesItemSubscriptions  CreateImportsRequestTypesItem = "subscriptions"
-	CreateImportsRequestTypesItemPaymentMethods CreateImportsRequestTypesItem = "payment_methods"
+	CreateImportsRequestTypesItemCustomers     CreateImportsRequestTypesItem = "customers"
+	CreateImportsRequestTypesItemProducts      CreateImportsRequestTypesItem = "products"
+	CreateImportsRequestTypesItemQuotes        CreateImportsRequestTypesItem = "quotes"
+	CreateImportsRequestTypesItemInvoices      CreateImportsRequestTypesItem = "invoices"
+	CreateImportsRequestTypesItemSubscriptions CreateImportsRequestTypesItem = "subscriptions"
 )
 
 func NewCreateImportsRequestTypesItemFromString(s string) (CreateImportsRequestTypesItem, error) {
@@ -1404,8 +1379,6 @@ func NewCreateImportsRequestTypesItemFromString(s string) (CreateImportsRequestT
 		return CreateImportsRequestTypesItemInvoices, nil
 	case "subscriptions":
 		return CreateImportsRequestTypesItemSubscriptions, nil
-	case "payment_methods":
-		return CreateImportsRequestTypesItemPaymentMethods, nil
 	}
 	var t CreateImportsRequestTypesItem
 	return "", fmt.Errorf("%s is not a valid %T", s, t)

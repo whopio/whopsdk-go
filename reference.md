@@ -24610,7 +24610,7 @@ client.Imports.Create(
 <dl>
 <dd>
 
-**source:** `whopsdk.CreateImportsRequestSource` — Where to import from. File sources (`jobber`, `housecall_pro`, `servicetitan`, `csv_customers`) take `file_ids`, store sources like `shopify` take `url`, and `stripe` takes neither.
+**source:** `whopsdk.CreateImportsRequestSource` — Where to import from. File sources (`jobber`, `housecall_pro`, `servicetitan`, `csv_customers`) take `file_ids`, and store sources like `shopify` take `url`.
     
 </dd>
 </dl>
@@ -24626,7 +24626,7 @@ client.Imports.Create(
 <dl>
 <dd>
 
-**url:** `*string` — The store or creator page address. Required for store sources (every source except the file sources and `stripe`).
+**url:** `*string` — The store or creator page address. Required for store sources (every source except the file sources).
     
 </dd>
 </dl>

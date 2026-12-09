@@ -3274,13 +3274,6 @@ func TestEnumConfirmImportsRequestTypesItem(t *testing.T) {
 		assert.Equal(t, ConfirmImportsRequestTypesItem("subscriptions"), val, "enum value should match expected wire value")
 	})
 
-	t.Run("NewFromString_payment_methods", func(t *testing.T) {
-		t.Parallel()
-		val, err := NewConfirmImportsRequestTypesItemFromString("payment_methods")
-		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, ConfirmImportsRequestTypesItem("payment_methods"), val, "enum value should match expected wire value")
-	})
-
 	t.Run("NewFromString_Invalid", func(t *testing.T) {
 		_, err := NewConfirmImportsRequestTypesItemFromString("invalid_value_that_does_not_exist")
 		assert.Error(t, err)
@@ -3322,13 +3315,6 @@ func TestEnumCreateImportsRequestSource(t *testing.T) {
 		val, err := NewCreateImportsRequestSourceFromString("csv_customers")
 		assert.NoError(t, err, "valid enum value should not return error")
 		assert.Equal(t, CreateImportsRequestSource("csv_customers"), val, "enum value should match expected wire value")
-	})
-
-	t.Run("NewFromString_stripe", func(t *testing.T) {
-		t.Parallel()
-		val, err := NewCreateImportsRequestSourceFromString("stripe")
-		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, CreateImportsRequestSource("stripe"), val, "enum value should match expected wire value")
 	})
 
 	t.Run("NewFromString_shopify", func(t *testing.T) {
@@ -3479,13 +3465,6 @@ func TestEnumCreateImportsRequestTypesItem(t *testing.T) {
 		assert.Equal(t, CreateImportsRequestTypesItem("subscriptions"), val, "enum value should match expected wire value")
 	})
 
-	t.Run("NewFromString_payment_methods", func(t *testing.T) {
-		t.Parallel()
-		val, err := NewCreateImportsRequestTypesItemFromString("payment_methods")
-		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, CreateImportsRequestTypesItem("payment_methods"), val, "enum value should match expected wire value")
-	})
-
 	t.Run("NewFromString_Invalid", func(t *testing.T) {
 		_, err := NewCreateImportsRequestTypesItemFromString("invalid_value_that_does_not_exist")
 		assert.Error(t, err)
@@ -3534,13 +3513,6 @@ func TestEnumImportCountType(t *testing.T) {
 		val, err := NewImportCountTypeFromString("subscriptions")
 		assert.NoError(t, err, "valid enum value should not return error")
 		assert.Equal(t, ImportCountType("subscriptions"), val, "enum value should match expected wire value")
-	})
-
-	t.Run("NewFromString_payment_methods", func(t *testing.T) {
-		t.Parallel()
-		val, err := NewImportCountTypeFromString("payment_methods")
-		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, ImportCountType("payment_methods"), val, "enum value should match expected wire value")
 	})
 
 	t.Run("NewFromString_Invalid", func(t *testing.T) {
@@ -3593,13 +3565,6 @@ func TestEnumImportFailureType(t *testing.T) {
 		assert.Equal(t, ImportFailureType("subscriptions"), val, "enum value should match expected wire value")
 	})
 
-	t.Run("NewFromString_payment_methods", func(t *testing.T) {
-		t.Parallel()
-		val, err := NewImportFailureTypeFromString("payment_methods")
-		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, ImportFailureType("payment_methods"), val, "enum value should match expected wire value")
-	})
-
 	t.Run("NewFromString_Invalid", func(t *testing.T) {
 		_, err := NewImportFailureTypeFromString("invalid_value_that_does_not_exist")
 		assert.Error(t, err)
@@ -3650,13 +3615,6 @@ func TestEnumImportPreviewType(t *testing.T) {
 		assert.Equal(t, ImportPreviewType("subscriptions"), val, "enum value should match expected wire value")
 	})
 
-	t.Run("NewFromString_payment_methods", func(t *testing.T) {
-		t.Parallel()
-		val, err := NewImportPreviewTypeFromString("payment_methods")
-		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, ImportPreviewType("payment_methods"), val, "enum value should match expected wire value")
-	})
-
 	t.Run("NewFromString_Invalid", func(t *testing.T) {
 		_, err := NewImportPreviewTypeFromString("invalid_value_that_does_not_exist")
 		assert.Error(t, err)
@@ -3698,13 +3656,6 @@ func TestEnumImportSource(t *testing.T) {
 		val, err := NewImportSourceFromString("csv_customers")
 		assert.NoError(t, err, "valid enum value should not return error")
 		assert.Equal(t, ImportSource("csv_customers"), val, "enum value should match expected wire value")
-	})
-
-	t.Run("NewFromString_stripe", func(t *testing.T) {
-		t.Parallel()
-		val, err := NewImportSourceFromString("stripe")
-		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, ImportSource("stripe"), val, "enum value should match expected wire value")
 	})
 
 	t.Run("NewFromString_shopify", func(t *testing.T) {
@@ -3841,13 +3792,6 @@ func TestEnumImportStatus(t *testing.T) {
 		assert.Equal(t, ImportStatus("running"), val, "enum value should match expected wire value")
 	})
 
-	t.Run("NewFromString_awaiting_transfer", func(t *testing.T) {
-		t.Parallel()
-		val, err := NewImportStatusFromString("awaiting_transfer")
-		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, ImportStatus("awaiting_transfer"), val, "enum value should match expected wire value")
-	})
-
 	t.Run("NewFromString_completed", func(t *testing.T) {
 		t.Parallel()
 		val, err := NewImportStatusFromString("completed")
@@ -3910,13 +3854,6 @@ func TestEnumImportTypesItem(t *testing.T) {
 		val, err := NewImportTypesItemFromString("subscriptions")
 		assert.NoError(t, err, "valid enum value should not return error")
 		assert.Equal(t, ImportTypesItem("subscriptions"), val, "enum value should match expected wire value")
-	})
-
-	t.Run("NewFromString_payment_methods", func(t *testing.T) {
-		t.Parallel()
-		val, err := NewImportTypesItemFromString("payment_methods")
-		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, ImportTypesItem("payment_methods"), val, "enum value should match expected wire value")
 	})
 
 	t.Run("NewFromString_Invalid", func(t *testing.T) {
