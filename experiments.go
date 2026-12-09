@@ -98,7 +98,7 @@ var (
 type CreateExperimentsRequest struct {
 	// Owning account ID. Required; ownership cannot change.
 	AccountID string `json:"account_id" url:"-"`
-	// Randomization unit, and the only identity the assignment is keyed on — evaluation fails rather than falling back to another. `user` (default) uses `subject[user_id]`; `account` uses `subject[account_id]`, so every user of an account gets the same arm; `anonymous` uses the anonymous id and survives sign-in. Fixed after creation.
+	// Randomization unit, and the only identity the assignment is keyed on. Evaluation fails rather than falling back to another identity. `user` (default) uses `subject[user_id]`. `account` uses `subject[account_id]`, so every user of an account gets the same arm. `anonymous` uses the anonymous id and survives sign-in. `member` uses `subject[member_id]`, the member of the account the subject is, with or without a user. Fixed after creation.
 	BucketBy *CreateExperimentsRequestBucketBy `json:"bucket_by,omitempty" url:"-"`
 	Control  *CreateExperimentsRequestControl  `json:"control,omitempty" url:"-"`
 	// How the experiment is decided. `autopilot` ends it as soon as a result is outside the margin of error, shipping the arm that won or keeping control if it lost. If its window passes with no clear result, `autopilot` keeps control. `require_approval` leaves every arm serving for the owner to end. Omit to leave it to the owner. Not accepted on feature flags.
@@ -337,7 +337,7 @@ var (
 )
 
 type ExposuresExperimentsRequest struct {
-	// Bucketing subject: the user, account, or anonymous ID the experiment's `bucket_by` assigns on. Only the identity matching `bucket_by` is used; when it is missing, evaluating a single flag fails and a batch omits that experiment. Subjects outside every treatment range receive `control`. `subject[account_id]` also enables account-level targeting rules. Experiment ownership comes from the top-level `account_id`.
+	// Bucketing subject: the user, member, account, or anonymous ID the experiment's `bucket_by` assigns on. Only the identity matching `bucket_by` is used. When it is missing, evaluating a single flag fails and a batch omits that experiment. Subjects outside every treatment range receive `control`. `subject[account_id]` also enables account-level targeting rules. Experiment ownership comes from the top-level `account_id`.
 	Subject *ExposuresExperimentsRequestSubject `json:"-" url:"subject,omitempty"`
 	// Restricts batch evaluation to this related resource; omitted batches contain only unbound experiments.
 	RelatedResource *ExperimentResourceReference `json:"-" url:"related_resource,omitempty"`
@@ -2869,12 +2869,14 @@ func (e *ExperimentVariantsItem) String() string {
 var (
 	exposuresExperimentsRequestSubjectFieldAccountID   = big.NewInt(1 << 0)
 	exposuresExperimentsRequestSubjectFieldAnonymousID = big.NewInt(1 << 1)
-	exposuresExperimentsRequestSubjectFieldUserID      = big.NewInt(1 << 2)
+	exposuresExperimentsRequestSubjectFieldMemberID    = big.NewInt(1 << 2)
+	exposuresExperimentsRequestSubjectFieldUserID      = big.NewInt(1 << 3)
 )
 
 type ExposuresExperimentsRequestSubject struct {
 	AccountID   *string `json:"account_id,omitempty" url:"account_id,omitempty"`
 	AnonymousID *string `json:"anonymous_id,omitempty" url:"anonymous_id,omitempty"`
+	MemberID    *string `json:"member_id,omitempty" url:"member_id,omitempty"`
 	UserID      *string `json:"user_id,omitempty" url:"user_id,omitempty"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
@@ -2896,6 +2898,13 @@ func (e *ExposuresExperimentsRequestSubject) GetAnonymousID() *string {
 		return nil
 	}
 	return e.AnonymousID
+}
+
+func (e *ExposuresExperimentsRequestSubject) GetMemberID() *string {
+	if e == nil {
+		return nil
+	}
+	return e.MemberID
 }
 
 func (e *ExposuresExperimentsRequestSubject) GetUserID() *string {
@@ -2933,6 +2942,13 @@ func (e *ExposuresExperimentsRequestSubject) SetAccountID(accountID *string) {
 func (e *ExposuresExperimentsRequestSubject) SetAnonymousID(anonymousID *string) {
 	e.AnonymousID = anonymousID
 	e.require(exposuresExperimentsRequestSubjectFieldAnonymousID)
+}
+
+// SetMemberID sets the MemberID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *ExposuresExperimentsRequestSubject) SetMemberID(memberID *string) {
+	e.MemberID = memberID
+	e.require(exposuresExperimentsRequestSubjectFieldMemberID)
 }
 
 // SetUserID sets the UserID field and marks it as non-optional;
@@ -2984,13 +3000,14 @@ func (e *ExposuresExperimentsRequestSubject) String() string {
 	return fmt.Sprintf("%#v", e)
 }
 
-// Randomization unit, and the only identity the assignment is keyed on — evaluation fails rather than falling back to another. `user` (default) uses `subject[user_id]`; `account` uses `subject[account_id]`, so every user of an account gets the same arm; `anonymous` uses the anonymous id and survives sign-in. Fixed after creation.
+// Randomization unit, and the only identity the assignment is keyed on. Evaluation fails rather than falling back to another identity. `user` (default) uses `subject[user_id]`. `account` uses `subject[account_id]`, so every user of an account gets the same arm. `anonymous` uses the anonymous id and survives sign-in. `member` uses `subject[member_id]`, the member of the account the subject is, with or without a user. Fixed after creation.
 type CreateExperimentsRequestBucketBy string
 
 const (
 	CreateExperimentsRequestBucketByUser      CreateExperimentsRequestBucketBy = "user"
 	CreateExperimentsRequestBucketByAccount   CreateExperimentsRequestBucketBy = "account"
 	CreateExperimentsRequestBucketByAnonymous CreateExperimentsRequestBucketBy = "anonymous"
+	CreateExperimentsRequestBucketByMember    CreateExperimentsRequestBucketBy = "member"
 )
 
 func NewCreateExperimentsRequestBucketByFromString(s string) (CreateExperimentsRequestBucketBy, error) {
@@ -3001,6 +3018,8 @@ func NewCreateExperimentsRequestBucketByFromString(s string) (CreateExperimentsR
 		return CreateExperimentsRequestBucketByAccount, nil
 	case "anonymous":
 		return CreateExperimentsRequestBucketByAnonymous, nil
+	case "member":
+		return CreateExperimentsRequestBucketByMember, nil
 	}
 	var t CreateExperimentsRequestBucketBy
 	return "", fmt.Errorf("%s is not a valid %T", s, t)

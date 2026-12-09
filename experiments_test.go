@@ -6236,6 +6236,14 @@ func TestSettersExposuresExperimentsRequestSubject(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetMemberID", func(t *testing.T) {
+		obj := &ExposuresExperimentsRequestSubject{}
+		var fernTestValueMemberID *string
+		obj.SetMemberID(fernTestValueMemberID)
+		assert.Equal(t, fernTestValueMemberID, obj.MemberID)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 	t.Run("SetUserID", func(t *testing.T) {
 		obj := &ExposuresExperimentsRequestSubject{}
 		var fernTestValueUserID *string
@@ -6313,6 +6321,39 @@ func TestGettersExposuresExperimentsRequestSubject(t *testing.T) {
 		_ = obj.GetAnonymousID() // Should return zero value
 	})
 
+	t.Run("GetMemberID", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ExposuresExperimentsRequestSubject{}
+		var expected *string
+		obj.MemberID = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetMemberID(), "getter should return the property value")
+	})
+
+	t.Run("GetMemberID_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ExposuresExperimentsRequestSubject{}
+		obj.MemberID = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetMemberID(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetMemberID_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *ExposuresExperimentsRequestSubject
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetMemberID() // Should return zero value
+	})
+
 	t.Run("GetUserID", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
@@ -6388,6 +6429,37 @@ func TestSettersMarkExplicitExposuresExperimentsRequestSubject(t *testing.T) {
 
 		// Act
 		obj.SetAnonymousID(fernTestValueAnonymousID)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetMemberID_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ExposuresExperimentsRequestSubject{}
+		var fernTestValueMemberID *string
+
+		// Act
+		obj.SetMemberID(fernTestValueMemberID)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -11211,6 +11283,13 @@ func TestEnumCreateExperimentsRequestBucketBy(t *testing.T) {
 		val, err := NewCreateExperimentsRequestBucketByFromString("anonymous")
 		assert.NoError(t, err, "valid enum value should not return error")
 		assert.Equal(t, CreateExperimentsRequestBucketBy("anonymous"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_member", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewCreateExperimentsRequestBucketByFromString("member")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, CreateExperimentsRequestBucketBy("member"), val, "enum value should match expected wire value")
 	})
 
 	t.Run("NewFromString_Invalid", func(t *testing.T) {
