@@ -2097,7 +2097,7 @@ type CreateTransfersResponseTransfer struct {
 	Amount *Money `json:"amount,omitempty" url:"amount,omitempty"`
 	// When the transfer was created.
 	CreatedAt time.Time `json:"created_at" url:"created_at"`
-	// Business account or user receiving the transfer.
+	// Business account or user receiving the transfer. Null on Capital funding transfers.
 	Destination *CreateTransfersResponseTransferDestination `json:"destination,omitempty" url:"destination,omitempty"`
 	// Recorded failure time. Null unless the transfer has failed.
 	FailedAt *time.Time `json:"failed_at,omitempty" url:"failed_at,omitempty"`
@@ -2113,7 +2113,7 @@ type CreateTransfersResponseTransfer struct {
 	Metadata map[string]any `json:"metadata" url:"metadata"`
 	// Transfer note.
 	Notes *string `json:"notes,omitempty" url:"notes,omitempty"`
-	// Business account or user sending the transfer.
+	// Business account or user sending the transfer. Null on Capital funding transfers.
 	Origin *CreateTransfersResponseTransferOrigin `json:"origin,omitempty" url:"origin,omitempty"`
 	// Current transfer status. A transfer can be created `processing`. Most settle a few seconds later. A transfer held for review settles when the review decides. Most reviews decide within a minute. A few take several hours. Poll Retrieve Transfer or listen for the `transfer.completed` and `transfer.failed` webhooks instead of treating the create response as final. `succeeded` and `failed` are final.
 	Status CreateTransfersResponseTransferStatus `json:"status" url:"status"`
@@ -2439,7 +2439,7 @@ var createTransfersResponseTransferDestinationNullableFields = map[string]*big.I
 	"name":     createTransfersResponseTransferDestinationFieldName,
 }
 
-// Business account or user receiving the transfer.
+// Business account or user receiving the transfer. Null on Capital funding transfers.
 type CreateTransfersResponseTransferDestination struct {
 	// Account or user ID.
 	ID string `json:"id" url:"id"`
@@ -2614,7 +2614,7 @@ var createTransfersResponseTransferOriginNullableFields = map[string]*big.Int{
 	"name":     createTransfersResponseTransferOriginFieldName,
 }
 
-// Business account or user sending the transfer.
+// Business account or user sending the transfer. Null on Capital funding transfers.
 type CreateTransfersResponseTransferOrigin struct {
 	// Account or user ID.
 	ID string `json:"id" url:"id"`
@@ -3666,7 +3666,7 @@ type ListTransfersResponseDataItem struct {
 	Amount *Money `json:"amount,omitempty" url:"amount,omitempty"`
 	// When the transfer was created.
 	CreatedAt time.Time `json:"created_at" url:"created_at"`
-	// Business account or user receiving the transfer.
+	// Business account or user receiving the transfer. Null on Capital funding transfers.
 	Destination *ListTransfersResponseDataItemDestination `json:"destination,omitempty" url:"destination,omitempty"`
 	// Recorded failure time. Null unless the transfer has failed.
 	FailedAt *time.Time `json:"failed_at,omitempty" url:"failed_at,omitempty"`
@@ -3684,7 +3684,7 @@ type ListTransfersResponseDataItem struct {
 	Notes *string `json:"notes,omitempty" url:"notes,omitempty"`
 	// The object type.
 	Object ListTransfersResponseDataItemObject `json:"object" url:"object"`
-	// Business account or user sending the transfer.
+	// Business account or user sending the transfer. Null on Capital funding transfers.
 	Origin *ListTransfersResponseDataItemOrigin `json:"origin,omitempty" url:"origin,omitempty"`
 	// Current transfer status. A transfer can be created `processing`. Most settle a few seconds later. A transfer held for review settles when the review decides. Most reviews decide within a minute. A few take several hours. Poll Retrieve Transfer or listen for the `transfer.completed` and `transfer.failed` webhooks instead of treating the create response as final. `succeeded` and `failed` are final.
 	Status ListTransfersResponseDataItemStatus `json:"status" url:"status"`
@@ -4024,7 +4024,7 @@ var listTransfersResponseDataItemDestinationNullableFields = map[string]*big.Int
 	"name":     listTransfersResponseDataItemDestinationFieldName,
 }
 
-// Business account or user receiving the transfer.
+// Business account or user receiving the transfer. Null on Capital funding transfers.
 type ListTransfersResponseDataItemDestination struct {
 	// Account or user ID.
 	ID string `json:"id" url:"id"`
@@ -4219,7 +4219,7 @@ var listTransfersResponseDataItemOriginNullableFields = map[string]*big.Int{
 	"name":     listTransfersResponseDataItemOriginFieldName,
 }
 
-// Business account or user sending the transfer.
+// Business account or user sending the transfer. Null on Capital funding transfers.
 type ListTransfersResponseDataItemOrigin struct {
 	// Account or user ID.
 	ID string `json:"id" url:"id"`
@@ -4840,7 +4840,7 @@ type PostTransferCompletedPayloadData struct {
 	Amount *Money `json:"amount,omitempty" url:"amount,omitempty"`
 	// When the transfer was created.
 	CreatedAt time.Time `json:"created_at" url:"created_at"`
-	// Business account or user receiving the transfer.
+	// Business account or user receiving the transfer. Null on Capital funding transfers.
 	Destination *PostTransferCompletedPayloadDataDestination `json:"destination,omitempty" url:"destination,omitempty"`
 	// Recorded failure time. Null unless the transfer has failed.
 	FailedAt *time.Time `json:"failed_at,omitempty" url:"failed_at,omitempty"`
@@ -4858,7 +4858,7 @@ type PostTransferCompletedPayloadData struct {
 	Notes *string `json:"notes,omitempty" url:"notes,omitempty"`
 	// The object type.
 	Object PostTransferCompletedPayloadDataObject `json:"object" url:"object"`
-	// Business account or user sending the transfer.
+	// Business account or user sending the transfer. Null on Capital funding transfers.
 	Origin *PostTransferCompletedPayloadDataOrigin `json:"origin,omitempty" url:"origin,omitempty"`
 	// Current transfer status. A transfer can be created `processing`. Most settle a few seconds later. A transfer held for review settles when the review decides. Most reviews decide within a minute. A few take several hours. Poll Retrieve Transfer or listen for the `transfer.completed` and `transfer.failed` webhooks instead of treating the create response as final. `succeeded` and `failed` are final.
 	Status PostTransferCompletedPayloadDataStatus `json:"status" url:"status"`
@@ -5198,7 +5198,7 @@ var postTransferCompletedPayloadDataDestinationNullableFields = map[string]*big.
 	"name":     postTransferCompletedPayloadDataDestinationFieldName,
 }
 
-// Business account or user receiving the transfer.
+// Business account or user receiving the transfer. Null on Capital funding transfers.
 type PostTransferCompletedPayloadDataDestination struct {
 	// Account or user ID.
 	ID string `json:"id" url:"id"`
@@ -5393,7 +5393,7 @@ var postTransferCompletedPayloadDataOriginNullableFields = map[string]*big.Int{
 	"name":     postTransferCompletedPayloadDataOriginFieldName,
 }
 
-// Business account or user sending the transfer.
+// Business account or user sending the transfer. Null on Capital funding transfers.
 type PostTransferCompletedPayloadDataOrigin struct {
 	// Account or user ID.
 	ID string `json:"id" url:"id"`
@@ -5887,7 +5887,7 @@ type PostTransferCreatedPayloadData struct {
 	Amount *Money `json:"amount,omitempty" url:"amount,omitempty"`
 	// When the transfer was created.
 	CreatedAt time.Time `json:"created_at" url:"created_at"`
-	// Business account or user receiving the transfer.
+	// Business account or user receiving the transfer. Null on Capital funding transfers.
 	Destination *PostTransferCreatedPayloadDataDestination `json:"destination,omitempty" url:"destination,omitempty"`
 	// Recorded failure time. Null unless the transfer has failed.
 	FailedAt *time.Time `json:"failed_at,omitempty" url:"failed_at,omitempty"`
@@ -5905,7 +5905,7 @@ type PostTransferCreatedPayloadData struct {
 	Notes *string `json:"notes,omitempty" url:"notes,omitempty"`
 	// The object type.
 	Object PostTransferCreatedPayloadDataObject `json:"object" url:"object"`
-	// Business account or user sending the transfer.
+	// Business account or user sending the transfer. Null on Capital funding transfers.
 	Origin *PostTransferCreatedPayloadDataOrigin `json:"origin,omitempty" url:"origin,omitempty"`
 	// Current transfer status. A transfer can be created `processing`. Most settle a few seconds later. A transfer held for review settles when the review decides. Most reviews decide within a minute. A few take several hours. Poll Retrieve Transfer or listen for the `transfer.completed` and `transfer.failed` webhooks instead of treating the create response as final. `succeeded` and `failed` are final.
 	Status PostTransferCreatedPayloadDataStatus `json:"status" url:"status"`
@@ -6245,7 +6245,7 @@ var postTransferCreatedPayloadDataDestinationNullableFields = map[string]*big.In
 	"name":     postTransferCreatedPayloadDataDestinationFieldName,
 }
 
-// Business account or user receiving the transfer.
+// Business account or user receiving the transfer. Null on Capital funding transfers.
 type PostTransferCreatedPayloadDataDestination struct {
 	// Account or user ID.
 	ID string `json:"id" url:"id"`
@@ -6440,7 +6440,7 @@ var postTransferCreatedPayloadDataOriginNullableFields = map[string]*big.Int{
 	"name":     postTransferCreatedPayloadDataOriginFieldName,
 }
 
-// Business account or user sending the transfer.
+// Business account or user sending the transfer. Null on Capital funding transfers.
 type PostTransferCreatedPayloadDataOrigin struct {
 	// Account or user ID.
 	ID string `json:"id" url:"id"`
@@ -6934,7 +6934,7 @@ type PostTransferFailedPayloadData struct {
 	Amount *Money `json:"amount,omitempty" url:"amount,omitempty"`
 	// When the transfer was created.
 	CreatedAt time.Time `json:"created_at" url:"created_at"`
-	// Business account or user receiving the transfer.
+	// Business account or user receiving the transfer. Null on Capital funding transfers.
 	Destination *PostTransferFailedPayloadDataDestination `json:"destination,omitempty" url:"destination,omitempty"`
 	// Recorded failure time. Null unless the transfer has failed.
 	FailedAt *time.Time `json:"failed_at,omitempty" url:"failed_at,omitempty"`
@@ -6952,7 +6952,7 @@ type PostTransferFailedPayloadData struct {
 	Notes *string `json:"notes,omitempty" url:"notes,omitempty"`
 	// The object type.
 	Object PostTransferFailedPayloadDataObject `json:"object" url:"object"`
-	// Business account or user sending the transfer.
+	// Business account or user sending the transfer. Null on Capital funding transfers.
 	Origin *PostTransferFailedPayloadDataOrigin `json:"origin,omitempty" url:"origin,omitempty"`
 	// Current transfer status. A transfer can be created `processing`. Most settle a few seconds later. A transfer held for review settles when the review decides. Most reviews decide within a minute. A few take several hours. Poll Retrieve Transfer or listen for the `transfer.completed` and `transfer.failed` webhooks instead of treating the create response as final. `succeeded` and `failed` are final.
 	Status PostTransferFailedPayloadDataStatus `json:"status" url:"status"`
@@ -7292,7 +7292,7 @@ var postTransferFailedPayloadDataDestinationNullableFields = map[string]*big.Int
 	"name":     postTransferFailedPayloadDataDestinationFieldName,
 }
 
-// Business account or user receiving the transfer.
+// Business account or user receiving the transfer. Null on Capital funding transfers.
 type PostTransferFailedPayloadDataDestination struct {
 	// Account or user ID.
 	ID string `json:"id" url:"id"`
@@ -7487,7 +7487,7 @@ var postTransferFailedPayloadDataOriginNullableFields = map[string]*big.Int{
 	"name":     postTransferFailedPayloadDataOriginFieldName,
 }
 
-// Business account or user sending the transfer.
+// Business account or user sending the transfer. Null on Capital funding transfers.
 type PostTransferFailedPayloadDataOrigin struct {
 	// Account or user ID.
 	ID string `json:"id" url:"id"`
@@ -7734,7 +7734,7 @@ type RetrieveTransfersResponse struct {
 	Amount *Money `json:"amount,omitempty" url:"amount,omitempty"`
 	// When the transfer was created.
 	CreatedAt time.Time `json:"created_at" url:"created_at"`
-	// Business account or user receiving the transfer.
+	// Business account or user receiving the transfer. Null on Capital funding transfers.
 	Destination *RetrieveTransfersResponseDestination `json:"destination,omitempty" url:"destination,omitempty"`
 	// Recorded failure time. Null unless the transfer has failed.
 	FailedAt *time.Time `json:"failed_at,omitempty" url:"failed_at,omitempty"`
@@ -7752,7 +7752,7 @@ type RetrieveTransfersResponse struct {
 	Notes *string `json:"notes,omitempty" url:"notes,omitempty"`
 	// The object type.
 	Object RetrieveTransfersResponseObject `json:"object" url:"object"`
-	// Business account or user sending the transfer.
+	// Business account or user sending the transfer. Null on Capital funding transfers.
 	Origin *RetrieveTransfersResponseOrigin `json:"origin,omitempty" url:"origin,omitempty"`
 	// Current transfer status. A transfer can be created `processing`. Most settle a few seconds later. A transfer held for review settles when the review decides. Most reviews decide within a minute. A few take several hours. Poll Retrieve Transfer or listen for the `transfer.completed` and `transfer.failed` webhooks instead of treating the create response as final. `succeeded` and `failed` are final.
 	Status RetrieveTransfersResponseStatus `json:"status" url:"status"`
@@ -8092,7 +8092,7 @@ var retrieveTransfersResponseDestinationNullableFields = map[string]*big.Int{
 	"name":     retrieveTransfersResponseDestinationFieldName,
 }
 
-// Business account or user receiving the transfer.
+// Business account or user receiving the transfer. Null on Capital funding transfers.
 type RetrieveTransfersResponseDestination struct {
 	// Account or user ID.
 	ID string `json:"id" url:"id"`
@@ -8287,7 +8287,7 @@ var retrieveTransfersResponseOriginNullableFields = map[string]*big.Int{
 	"name":     retrieveTransfersResponseOriginFieldName,
 }
 
-// Business account or user sending the transfer.
+// Business account or user sending the transfer. Null on Capital funding transfers.
 type RetrieveTransfersResponseOrigin struct {
 	// Account or user ID.
 	ID string `json:"id" url:"id"`

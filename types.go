@@ -33629,7 +33629,7 @@ type LedgerActivitySource struct {
 	PayoutDestination *LedgerActivitySourcePayoutDestination `json:"payout_destination,omitempty" url:"payout_destination,omitempty"`
 	// Saved payout destination nickname (payout sources only).
 	PayoutTokenNickname *string `json:"payout_token_nickname,omitempty" url:"payout_token_nickname,omitempty"`
-	// Why the activity happened. On transfer sources this is the transfer reason, for example pool_top_up or bounty_return. On payout sources it explains why the payout was canceled, denied, or failed (requires payout:withdrawal:read); null while the payout is progressing normally.
+	// Why the activity happened. On transfer sources this is the transfer reason, for example pool_top_up or bounty_return. A capital_transfer reason marks Capital funding, whose counterparty resource is null. On payout sources it explains why the payout was canceled, denied, or failed (requires payout:withdrawal:read), and it is null while the payout is progressing normally.
 	Reason *string `json:"reason,omitempty" url:"reason,omitempty"`
 	// Whether this payout is currently held for manual risk review (payout sources only; requires payout:withdrawal:read).
 	RiskReviewHold *bool `json:"risk_review_hold,omitempty" url:"risk_review_hold,omitempty"`
