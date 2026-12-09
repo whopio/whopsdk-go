@@ -2136,6 +2136,7 @@ const (
 	ExperimentResourceReferenceObjectPlan                  ExperimentResourceReferenceObject = "plan"
 	ExperimentResourceReferenceObjectAccount               ExperimentResourceReferenceObject = "account"
 	ExperimentResourceReferenceObjectCheckoutConfiguration ExperimentResourceReferenceObject = "checkout_configuration"
+	ExperimentResourceReferenceObjectAutomation            ExperimentResourceReferenceObject = "automation"
 )
 
 func NewExperimentResourceReferenceObjectFromString(s string) (ExperimentResourceReferenceObject, error) {
@@ -2152,6 +2153,8 @@ func NewExperimentResourceReferenceObjectFromString(s string) (ExperimentResourc
 		return ExperimentResourceReferenceObjectAccount, nil
 	case "checkout_configuration":
 		return ExperimentResourceReferenceObjectCheckoutConfiguration, nil
+	case "automation":
+		return ExperimentResourceReferenceObjectAutomation, nil
 	}
 	var t ExperimentResourceReferenceObject
 	return "", fmt.Errorf("%s is not a valid %T", s, t)
