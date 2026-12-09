@@ -704,6 +704,14 @@ func TestSettersListDomainsRequest(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetAuditType", func(t *testing.T) {
+		obj := &ListDomainsRequest{}
+		var fernTestValueAuditType *ListDomainsRequestAuditType
+		obj.SetAuditType(fernTestValueAuditType)
+		assert.Equal(t, fernTestValueAuditType, obj.AuditType)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 }
 
 func TestSettersMarkExplicitListDomainsRequest(t *testing.T) {
@@ -1335,6 +1343,37 @@ func TestSettersMarkExplicitListDomainsRequest(t *testing.T) {
 
 		// Act
 		obj.SetTransfer(fernTestValueTransfer)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetAuditType_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ListDomainsRequest{}
+		var fernTestValueAuditType *ListDomainsRequestAuditType
+
+		// Act
+		obj.SetAuditType(fernTestValueAuditType)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -5710,9 +5749,17 @@ func TestSettersMarkExplicitDomainOwner(t *testing.T) {
 }
 
 func TestSettersDomainPixel(t *testing.T) {
+	t.Run("SetAudit", func(t *testing.T) {
+		obj := &DomainPixel{}
+		var fernTestValueAudit *DomainPixelAudit
+		obj.SetAudit(fernTestValueAudit)
+		assert.Equal(t, fernTestValueAudit, obj.Audit)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 	t.Run("SetState", func(t *testing.T) {
 		obj := &DomainPixel{}
-		var fernTestValueState DomainPixelState
+		var fernTestValueState *DomainPixelState
 		obj.SetState(fernTestValueState)
 		assert.Equal(t, fernTestValueState, obj.State)
 		assert.NotNil(t, obj.explicitFields)
@@ -5721,15 +5768,58 @@ func TestSettersDomainPixel(t *testing.T) {
 }
 
 func TestGettersDomainPixel(t *testing.T) {
+	t.Run("GetAudit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &DomainPixel{}
+		var expected *DomainPixelAudit
+		obj.Audit = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetAudit(), "getter should return the property value")
+	})
+
+	t.Run("GetAudit_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &DomainPixel{}
+		obj.Audit = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetAudit(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetAudit_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *DomainPixel
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetAudit() // Should return zero value
+	})
+
 	t.Run("GetState", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
 		obj := &DomainPixel{}
-		var expected DomainPixelState
+		var expected *DomainPixelState
 		obj.State = expected
 
 		// Act & Assert
 		assert.Equal(t, expected, obj.GetState(), "getter should return the property value")
+	})
+
+	t.Run("GetState_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &DomainPixel{}
+		obj.State = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetState(), "getter should return nil when property is nil")
 	})
 
 	t.Run("GetState_NilReceiver", func(t *testing.T) {
@@ -5747,14 +5837,1504 @@ func TestGettersDomainPixel(t *testing.T) {
 }
 
 func TestSettersMarkExplicitDomainPixel(t *testing.T) {
+	t.Run("SetAudit_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &DomainPixel{}
+		var fernTestValueAudit *DomainPixelAudit
+
+		// Act
+		obj.SetAudit(fernTestValueAudit)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
 	t.Run("SetState_MarksExplicit", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
 		obj := &DomainPixel{}
-		var fernTestValueState DomainPixelState
+		var fernTestValueState *DomainPixelState
 
 		// Act
 		obj.SetState(fernTestValueState)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+}
+
+func TestSettersDomainPixelAudit(t *testing.T) {
+	t.Run("SetCheckedAt", func(t *testing.T) {
+		obj := &DomainPixelAudit{}
+		var fernTestValueCheckedAt string
+		obj.SetCheckedAt(fernTestValueCheckedAt)
+		assert.Equal(t, fernTestValueCheckedAt, obj.CheckedAt)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetFixPrompt", func(t *testing.T) {
+		obj := &DomainPixelAudit{}
+		var fernTestValueFixPrompt *string
+		obj.SetFixPrompt(fernTestValueFixPrompt)
+		assert.Equal(t, fernTestValueFixPrompt, obj.FixPrompt)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetFixes", func(t *testing.T) {
+		obj := &DomainPixelAudit{}
+		var fernTestValueFixes []*DomainPixelAuditFix
+		obj.SetFixes(fernTestValueFixes)
+		assert.Equal(t, fernTestValueFixes, obj.Fixes)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetHeadline", func(t *testing.T) {
+		obj := &DomainPixelAudit{}
+		var fernTestValueHeadline *string
+		obj.SetHeadline(fernTestValueHeadline)
+		assert.Equal(t, fernTestValueHeadline, obj.Headline)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetNextCheckAt", func(t *testing.T) {
+		obj := &DomainPixelAudit{}
+		var fernTestValueNextCheckAt *string
+		obj.SetNextCheckAt(fernTestValueNextCheckAt)
+		assert.Equal(t, fernTestValueNextCheckAt, obj.NextCheckAt)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetPagesChecked", func(t *testing.T) {
+		obj := &DomainPixelAudit{}
+		var fernTestValuePagesChecked []string
+		obj.SetPagesChecked(fernTestValuePagesChecked)
+		assert.Equal(t, fernTestValuePagesChecked, obj.PagesChecked)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetRecordings", func(t *testing.T) {
+		obj := &DomainPixelAudit{}
+		var fernTestValueRecordings []*DomainPixelAuditRecording
+		obj.SetRecordings(fernTestValueRecordings)
+		assert.Equal(t, fernTestValueRecordings, obj.Recordings)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetStatus", func(t *testing.T) {
+		obj := &DomainPixelAudit{}
+		var fernTestValueStatus DomainPixelAuditStatus
+		obj.SetStatus(fernTestValueStatus)
+		assert.Equal(t, fernTestValueStatus, obj.Status)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetVerdict", func(t *testing.T) {
+		obj := &DomainPixelAudit{}
+		var fernTestValueVerdict DomainPixelAuditVerdict
+		obj.SetVerdict(fernTestValueVerdict)
+		assert.Equal(t, fernTestValueVerdict, obj.Verdict)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetWhopWebsiteID", func(t *testing.T) {
+		obj := &DomainPixelAudit{}
+		var fernTestValueWhopWebsiteID *string
+		obj.SetWhopWebsiteID(fernTestValueWhopWebsiteID)
+		assert.Equal(t, fernTestValueWhopWebsiteID, obj.WhopWebsiteID)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+}
+
+func TestGettersDomainPixelAudit(t *testing.T) {
+	t.Run("GetCheckedAt", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &DomainPixelAudit{}
+		var expected string
+		obj.CheckedAt = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetCheckedAt(), "getter should return the property value")
+	})
+
+	t.Run("GetCheckedAt_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *DomainPixelAudit
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetCheckedAt() // Should return zero value
+	})
+
+	t.Run("GetFixPrompt", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &DomainPixelAudit{}
+		var expected *string
+		obj.FixPrompt = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetFixPrompt(), "getter should return the property value")
+	})
+
+	t.Run("GetFixPrompt_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &DomainPixelAudit{}
+		obj.FixPrompt = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetFixPrompt(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetFixPrompt_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *DomainPixelAudit
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetFixPrompt() // Should return zero value
+	})
+
+	t.Run("GetFixes", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &DomainPixelAudit{}
+		var expected []*DomainPixelAuditFix
+		obj.Fixes = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetFixes(), "getter should return the property value")
+	})
+
+	t.Run("GetFixes_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &DomainPixelAudit{}
+		obj.Fixes = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetFixes(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetFixes_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *DomainPixelAudit
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetFixes() // Should return zero value
+	})
+
+	t.Run("GetHeadline", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &DomainPixelAudit{}
+		var expected *string
+		obj.Headline = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetHeadline(), "getter should return the property value")
+	})
+
+	t.Run("GetHeadline_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &DomainPixelAudit{}
+		obj.Headline = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetHeadline(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetHeadline_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *DomainPixelAudit
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetHeadline() // Should return zero value
+	})
+
+	t.Run("GetNextCheckAt", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &DomainPixelAudit{}
+		var expected *string
+		obj.NextCheckAt = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetNextCheckAt(), "getter should return the property value")
+	})
+
+	t.Run("GetNextCheckAt_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &DomainPixelAudit{}
+		obj.NextCheckAt = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetNextCheckAt(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetNextCheckAt_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *DomainPixelAudit
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetNextCheckAt() // Should return zero value
+	})
+
+	t.Run("GetPagesChecked", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &DomainPixelAudit{}
+		var expected []string
+		obj.PagesChecked = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetPagesChecked(), "getter should return the property value")
+	})
+
+	t.Run("GetPagesChecked_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &DomainPixelAudit{}
+		obj.PagesChecked = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetPagesChecked(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetPagesChecked_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *DomainPixelAudit
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetPagesChecked() // Should return zero value
+	})
+
+	t.Run("GetRecordings", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &DomainPixelAudit{}
+		var expected []*DomainPixelAuditRecording
+		obj.Recordings = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetRecordings(), "getter should return the property value")
+	})
+
+	t.Run("GetRecordings_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &DomainPixelAudit{}
+		obj.Recordings = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetRecordings(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetRecordings_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *DomainPixelAudit
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetRecordings() // Should return zero value
+	})
+
+	t.Run("GetStatus", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &DomainPixelAudit{}
+		var expected DomainPixelAuditStatus
+		obj.Status = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetStatus(), "getter should return the property value")
+	})
+
+	t.Run("GetStatus_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *DomainPixelAudit
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetStatus() // Should return zero value
+	})
+
+	t.Run("GetVerdict", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &DomainPixelAudit{}
+		var expected DomainPixelAuditVerdict
+		obj.Verdict = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetVerdict(), "getter should return the property value")
+	})
+
+	t.Run("GetVerdict_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *DomainPixelAudit
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetVerdict() // Should return zero value
+	})
+
+	t.Run("GetWhopWebsiteID", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &DomainPixelAudit{}
+		var expected *string
+		obj.WhopWebsiteID = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetWhopWebsiteID(), "getter should return the property value")
+	})
+
+	t.Run("GetWhopWebsiteID_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &DomainPixelAudit{}
+		obj.WhopWebsiteID = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetWhopWebsiteID(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetWhopWebsiteID_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *DomainPixelAudit
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetWhopWebsiteID() // Should return zero value
+	})
+
+}
+
+func TestSettersMarkExplicitDomainPixelAudit(t *testing.T) {
+	t.Run("SetCheckedAt_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &DomainPixelAudit{}
+		var fernTestValueCheckedAt string
+
+		// Act
+		obj.SetCheckedAt(fernTestValueCheckedAt)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetFixPrompt_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &DomainPixelAudit{}
+		var fernTestValueFixPrompt *string
+
+		// Act
+		obj.SetFixPrompt(fernTestValueFixPrompt)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetFixes_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &DomainPixelAudit{}
+		var fernTestValueFixes []*DomainPixelAuditFix
+
+		// Act
+		obj.SetFixes(fernTestValueFixes)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetHeadline_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &DomainPixelAudit{}
+		var fernTestValueHeadline *string
+
+		// Act
+		obj.SetHeadline(fernTestValueHeadline)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetNextCheckAt_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &DomainPixelAudit{}
+		var fernTestValueNextCheckAt *string
+
+		// Act
+		obj.SetNextCheckAt(fernTestValueNextCheckAt)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetPagesChecked_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &DomainPixelAudit{}
+		var fernTestValuePagesChecked []string
+
+		// Act
+		obj.SetPagesChecked(fernTestValuePagesChecked)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetRecordings_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &DomainPixelAudit{}
+		var fernTestValueRecordings []*DomainPixelAuditRecording
+
+		// Act
+		obj.SetRecordings(fernTestValueRecordings)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetStatus_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &DomainPixelAudit{}
+		var fernTestValueStatus DomainPixelAuditStatus
+
+		// Act
+		obj.SetStatus(fernTestValueStatus)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetVerdict_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &DomainPixelAudit{}
+		var fernTestValueVerdict DomainPixelAuditVerdict
+
+		// Act
+		obj.SetVerdict(fernTestValueVerdict)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetWhopWebsiteID_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &DomainPixelAudit{}
+		var fernTestValueWhopWebsiteID *string
+
+		// Act
+		obj.SetWhopWebsiteID(fernTestValueWhopWebsiteID)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+}
+
+func TestSettersDomainPixelAuditFix(t *testing.T) {
+	t.Run("SetCampaignIDs", func(t *testing.T) {
+		obj := &DomainPixelAuditFix{}
+		var fernTestValueCampaignIDs []string
+		obj.SetCampaignIDs(fernTestValueCampaignIDs)
+		assert.Equal(t, fernTestValueCampaignIDs, obj.CampaignIDs)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetLastSpendDate", func(t *testing.T) {
+		obj := &DomainPixelAuditFix{}
+		var fernTestValueLastSpendDate *string
+		obj.SetLastSpendDate(fernTestValueLastSpendDate)
+		assert.Equal(t, fernTestValueLastSpendDate, obj.LastSpendDate)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetRecordingID", func(t *testing.T) {
+		obj := &DomainPixelAuditFix{}
+		var fernTestValueRecordingID *string
+		obj.SetRecordingID(fernTestValueRecordingID)
+		assert.Equal(t, fernTestValueRecordingID, obj.RecordingID)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetRecordingSeconds", func(t *testing.T) {
+		obj := &DomainPixelAuditFix{}
+		var fernTestValueRecordingSeconds *float64
+		obj.SetRecordingSeconds(fernTestValueRecordingSeconds)
+		assert.Equal(t, fernTestValueRecordingSeconds, obj.RecordingSeconds)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetSelector", func(t *testing.T) {
+		obj := &DomainPixelAuditFix{}
+		var fernTestValueSelector *string
+		obj.SetSelector(fernTestValueSelector)
+		assert.Equal(t, fernTestValueSelector, obj.Selector)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetSentence", func(t *testing.T) {
+		obj := &DomainPixelAuditFix{}
+		var fernTestValueSentence string
+		obj.SetSentence(fernTestValueSentence)
+		assert.Equal(t, fernTestValueSentence, obj.Sentence)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetSpend", func(t *testing.T) {
+		obj := &DomainPixelAuditFix{}
+		var fernTestValueSpend *Money
+		obj.SetSpend(fernTestValueSpend)
+		assert.Equal(t, fernTestValueSpend, obj.Spend)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetTitle", func(t *testing.T) {
+		obj := &DomainPixelAuditFix{}
+		var fernTestValueTitle string
+		obj.SetTitle(fernTestValueTitle)
+		assert.Equal(t, fernTestValueTitle, obj.Title)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+}
+
+func TestGettersDomainPixelAuditFix(t *testing.T) {
+	t.Run("GetCampaignIDs", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &DomainPixelAuditFix{}
+		var expected []string
+		obj.CampaignIDs = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetCampaignIDs(), "getter should return the property value")
+	})
+
+	t.Run("GetCampaignIDs_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &DomainPixelAuditFix{}
+		obj.CampaignIDs = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetCampaignIDs(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetCampaignIDs_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *DomainPixelAuditFix
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetCampaignIDs() // Should return zero value
+	})
+
+	t.Run("GetLastSpendDate", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &DomainPixelAuditFix{}
+		var expected *string
+		obj.LastSpendDate = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetLastSpendDate(), "getter should return the property value")
+	})
+
+	t.Run("GetLastSpendDate_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &DomainPixelAuditFix{}
+		obj.LastSpendDate = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetLastSpendDate(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetLastSpendDate_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *DomainPixelAuditFix
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetLastSpendDate() // Should return zero value
+	})
+
+	t.Run("GetRecordingID", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &DomainPixelAuditFix{}
+		var expected *string
+		obj.RecordingID = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetRecordingID(), "getter should return the property value")
+	})
+
+	t.Run("GetRecordingID_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &DomainPixelAuditFix{}
+		obj.RecordingID = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetRecordingID(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetRecordingID_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *DomainPixelAuditFix
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetRecordingID() // Should return zero value
+	})
+
+	t.Run("GetRecordingSeconds", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &DomainPixelAuditFix{}
+		var expected *float64
+		obj.RecordingSeconds = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetRecordingSeconds(), "getter should return the property value")
+	})
+
+	t.Run("GetRecordingSeconds_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &DomainPixelAuditFix{}
+		obj.RecordingSeconds = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetRecordingSeconds(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetRecordingSeconds_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *DomainPixelAuditFix
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetRecordingSeconds() // Should return zero value
+	})
+
+	t.Run("GetSelector", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &DomainPixelAuditFix{}
+		var expected *string
+		obj.Selector = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetSelector(), "getter should return the property value")
+	})
+
+	t.Run("GetSelector_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &DomainPixelAuditFix{}
+		obj.Selector = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetSelector(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetSelector_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *DomainPixelAuditFix
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetSelector() // Should return zero value
+	})
+
+	t.Run("GetSentence", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &DomainPixelAuditFix{}
+		var expected string
+		obj.Sentence = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetSentence(), "getter should return the property value")
+	})
+
+	t.Run("GetSentence_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *DomainPixelAuditFix
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetSentence() // Should return zero value
+	})
+
+	t.Run("GetSpend", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &DomainPixelAuditFix{}
+		var expected *Money
+		obj.Spend = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetSpend(), "getter should return the property value")
+	})
+
+	t.Run("GetSpend_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &DomainPixelAuditFix{}
+		obj.Spend = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetSpend(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetSpend_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *DomainPixelAuditFix
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetSpend() // Should return zero value
+	})
+
+	t.Run("GetTitle", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &DomainPixelAuditFix{}
+		var expected string
+		obj.Title = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetTitle(), "getter should return the property value")
+	})
+
+	t.Run("GetTitle_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *DomainPixelAuditFix
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetTitle() // Should return zero value
+	})
+
+}
+
+func TestSettersMarkExplicitDomainPixelAuditFix(t *testing.T) {
+	t.Run("SetCampaignIDs_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &DomainPixelAuditFix{}
+		var fernTestValueCampaignIDs []string
+
+		// Act
+		obj.SetCampaignIDs(fernTestValueCampaignIDs)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetLastSpendDate_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &DomainPixelAuditFix{}
+		var fernTestValueLastSpendDate *string
+
+		// Act
+		obj.SetLastSpendDate(fernTestValueLastSpendDate)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetRecordingID_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &DomainPixelAuditFix{}
+		var fernTestValueRecordingID *string
+
+		// Act
+		obj.SetRecordingID(fernTestValueRecordingID)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetRecordingSeconds_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &DomainPixelAuditFix{}
+		var fernTestValueRecordingSeconds *float64
+
+		// Act
+		obj.SetRecordingSeconds(fernTestValueRecordingSeconds)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetSelector_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &DomainPixelAuditFix{}
+		var fernTestValueSelector *string
+
+		// Act
+		obj.SetSelector(fernTestValueSelector)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetSentence_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &DomainPixelAuditFix{}
+		var fernTestValueSentence string
+
+		// Act
+		obj.SetSentence(fernTestValueSentence)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetSpend_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &DomainPixelAuditFix{}
+		var fernTestValueSpend *Money
+
+		// Act
+		obj.SetSpend(fernTestValueSpend)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetTitle_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &DomainPixelAuditFix{}
+		var fernTestValueTitle string
+
+		// Act
+		obj.SetTitle(fernTestValueTitle)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+}
+
+func TestSettersDomainPixelAuditRecording(t *testing.T) {
+	t.Run("SetDurationSeconds", func(t *testing.T) {
+		obj := &DomainPixelAuditRecording{}
+		var fernTestValueDurationSeconds float64
+		obj.SetDurationSeconds(fernTestValueDurationSeconds)
+		assert.Equal(t, fernTestValueDurationSeconds, obj.DurationSeconds)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetID", func(t *testing.T) {
+		obj := &DomainPixelAuditRecording{}
+		var fernTestValueID string
+		obj.SetID(fernTestValueID)
+		assert.Equal(t, fernTestValueID, obj.ID)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetURL", func(t *testing.T) {
+		obj := &DomainPixelAuditRecording{}
+		var fernTestValueURL string
+		obj.SetURL(fernTestValueURL)
+		assert.Equal(t, fernTestValueURL, obj.URL)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+}
+
+func TestGettersDomainPixelAuditRecording(t *testing.T) {
+	t.Run("GetDurationSeconds", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &DomainPixelAuditRecording{}
+		var expected float64
+		obj.DurationSeconds = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetDurationSeconds(), "getter should return the property value")
+	})
+
+	t.Run("GetDurationSeconds_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *DomainPixelAuditRecording
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetDurationSeconds() // Should return zero value
+	})
+
+	t.Run("GetID", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &DomainPixelAuditRecording{}
+		var expected string
+		obj.ID = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetID(), "getter should return the property value")
+	})
+
+	t.Run("GetID_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *DomainPixelAuditRecording
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetID() // Should return zero value
+	})
+
+	t.Run("GetURL", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &DomainPixelAuditRecording{}
+		var expected string
+		obj.URL = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetURL(), "getter should return the property value")
+	})
+
+	t.Run("GetURL_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *DomainPixelAuditRecording
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetURL() // Should return zero value
+	})
+
+}
+
+func TestSettersMarkExplicitDomainPixelAuditRecording(t *testing.T) {
+	t.Run("SetDurationSeconds_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &DomainPixelAuditRecording{}
+		var fernTestValueDurationSeconds float64
+
+		// Act
+		obj.SetDurationSeconds(fernTestValueDurationSeconds)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetID_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &DomainPixelAuditRecording{}
+		var fernTestValueID string
+
+		// Act
+		obj.SetID(fernTestValueID)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetURL_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &DomainPixelAuditRecording{}
+		var fernTestValueURL string
+
+		// Act
+		obj.SetURL(fernTestValueURL)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -12353,6 +13933,105 @@ func TestJSONMarshalingDomainPixel(t *testing.T) {
 	})
 }
 
+func TestJSONMarshalingDomainPixelAudit(t *testing.T) {
+	t.Run("MarshalUnmarshal", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &DomainPixelAudit{}
+
+		// Act - Marshal to JSON
+		data, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed")
+		assert.NotNil(t, data, "marshaled data should not be nil")
+		assert.NotEmpty(t, data, "marshaled data should not be empty")
+
+		// Unmarshal back and verify round-trip
+		var unmarshaled DomainPixelAudit
+		err = json.Unmarshal(data, &unmarshaled)
+		assert.NoError(t, err, "round-trip unmarshal should succeed")
+	})
+
+	t.Run("UnmarshalInvalidJSON", func(t *testing.T) {
+		t.Parallel()
+		var obj DomainPixelAudit
+		err := json.Unmarshal([]byte(`{invalid json}`), &obj)
+		assert.Error(t, err, "unmarshaling invalid JSON should return an error")
+	})
+
+	t.Run("UnmarshalEmptyObject", func(t *testing.T) {
+		t.Parallel()
+		var obj DomainPixelAudit
+		err := json.Unmarshal([]byte(`{}`), &obj)
+		assert.NoError(t, err, "unmarshaling empty object should succeed")
+	})
+}
+
+func TestJSONMarshalingDomainPixelAuditFix(t *testing.T) {
+	t.Run("MarshalUnmarshal", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &DomainPixelAuditFix{}
+
+		// Act - Marshal to JSON
+		data, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed")
+		assert.NotNil(t, data, "marshaled data should not be nil")
+		assert.NotEmpty(t, data, "marshaled data should not be empty")
+
+		// Unmarshal back and verify round-trip
+		var unmarshaled DomainPixelAuditFix
+		err = json.Unmarshal(data, &unmarshaled)
+		assert.NoError(t, err, "round-trip unmarshal should succeed")
+	})
+
+	t.Run("UnmarshalInvalidJSON", func(t *testing.T) {
+		t.Parallel()
+		var obj DomainPixelAuditFix
+		err := json.Unmarshal([]byte(`{invalid json}`), &obj)
+		assert.Error(t, err, "unmarshaling invalid JSON should return an error")
+	})
+
+	t.Run("UnmarshalEmptyObject", func(t *testing.T) {
+		t.Parallel()
+		var obj DomainPixelAuditFix
+		err := json.Unmarshal([]byte(`{}`), &obj)
+		assert.NoError(t, err, "unmarshaling empty object should succeed")
+	})
+}
+
+func TestJSONMarshalingDomainPixelAuditRecording(t *testing.T) {
+	t.Run("MarshalUnmarshal", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &DomainPixelAuditRecording{}
+
+		// Act - Marshal to JSON
+		data, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed")
+		assert.NotNil(t, data, "marshaled data should not be nil")
+		assert.NotEmpty(t, data, "marshaled data should not be empty")
+
+		// Unmarshal back and verify round-trip
+		var unmarshaled DomainPixelAuditRecording
+		err = json.Unmarshal(data, &unmarshaled)
+		assert.NoError(t, err, "round-trip unmarshal should succeed")
+	})
+
+	t.Run("UnmarshalInvalidJSON", func(t *testing.T) {
+		t.Parallel()
+		var obj DomainPixelAuditRecording
+		err := json.Unmarshal([]byte(`{invalid json}`), &obj)
+		assert.Error(t, err, "unmarshaling invalid JSON should return an error")
+	})
+
+	t.Run("UnmarshalEmptyObject", func(t *testing.T) {
+		t.Parallel()
+		var obj DomainPixelAuditRecording
+		err := json.Unmarshal([]byte(`{}`), &obj)
+		assert.NoError(t, err, "unmarshaling empty object should succeed")
+	})
+}
+
 func TestJSONMarshalingDomainPlatform(t *testing.T) {
 	t.Run("MarshalUnmarshal", func(t *testing.T) {
 		t.Parallel()
@@ -13389,6 +15068,143 @@ func TestRequiredNullableRoundTripDomainOwner(t *testing.T) {
 	t.Run("FreshValueOmits", func(t *testing.T) {
 		t.Parallel()
 		result := marshalToMap(t, &DomainOwner{})
+		for _, key := range requiredNullableKeys {
+			assert.NotContains(t, result, key, "required nullable field %q should be omitted from a freshly constructed value", key)
+		}
+	})
+}
+
+func TestRequiredNullableRoundTripDomainPixel(t *testing.T) {
+	requiredNullableKeys := []string{
+		"audit",
+		"state",
+	}
+	marshalToMap := func(t *testing.T, obj *DomainPixel) map[string]json.RawMessage {
+		data, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed")
+		var result map[string]json.RawMessage
+		require.NoError(t, json.Unmarshal(data, &result), "marshaled data should be a JSON object")
+		return result
+	}
+
+	t.Run("NullPreserved", func(t *testing.T) {
+		t.Parallel()
+		var obj DomainPixel
+		require.NoError(t, json.Unmarshal([]byte(`{"audit":null,"state":null}`), &obj))
+		result := marshalToMap(t, &obj)
+		for _, key := range requiredNullableKeys {
+			value, ok := result[key]
+			require.True(t, ok, "required nullable field %q received as null should be present in the output", key)
+			assert.Equal(t, "null", string(value), "required nullable field %q received as null should be null in the output", key)
+		}
+	})
+
+	t.Run("AbsentStaysAbsent", func(t *testing.T) {
+		t.Parallel()
+		var obj DomainPixel
+		require.NoError(t, json.Unmarshal([]byte(`{}`), &obj))
+		result := marshalToMap(t, &obj)
+		for _, key := range requiredNullableKeys {
+			assert.NotContains(t, result, key, "required nullable field %q absent from the input should be absent from the output", key)
+		}
+	})
+
+	t.Run("FreshValueOmits", func(t *testing.T) {
+		t.Parallel()
+		result := marshalToMap(t, &DomainPixel{})
+		for _, key := range requiredNullableKeys {
+			assert.NotContains(t, result, key, "required nullable field %q should be omitted from a freshly constructed value", key)
+		}
+	})
+}
+
+func TestRequiredNullableRoundTripDomainPixelAudit(t *testing.T) {
+	requiredNullableKeys := []string{
+		"fix_prompt",
+		"headline",
+		"next_check_at",
+		"whop_website_id",
+	}
+	marshalToMap := func(t *testing.T, obj *DomainPixelAudit) map[string]json.RawMessage {
+		data, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed")
+		var result map[string]json.RawMessage
+		require.NoError(t, json.Unmarshal(data, &result), "marshaled data should be a JSON object")
+		return result
+	}
+
+	t.Run("NullPreserved", func(t *testing.T) {
+		t.Parallel()
+		var obj DomainPixelAudit
+		require.NoError(t, json.Unmarshal([]byte(`{"fix_prompt":null,"headline":null,"next_check_at":null,"whop_website_id":null}`), &obj))
+		result := marshalToMap(t, &obj)
+		for _, key := range requiredNullableKeys {
+			value, ok := result[key]
+			require.True(t, ok, "required nullable field %q received as null should be present in the output", key)
+			assert.Equal(t, "null", string(value), "required nullable field %q received as null should be null in the output", key)
+		}
+	})
+
+	t.Run("AbsentStaysAbsent", func(t *testing.T) {
+		t.Parallel()
+		var obj DomainPixelAudit
+		require.NoError(t, json.Unmarshal([]byte(`{}`), &obj))
+		result := marshalToMap(t, &obj)
+		for _, key := range requiredNullableKeys {
+			assert.NotContains(t, result, key, "required nullable field %q absent from the input should be absent from the output", key)
+		}
+	})
+
+	t.Run("FreshValueOmits", func(t *testing.T) {
+		t.Parallel()
+		result := marshalToMap(t, &DomainPixelAudit{})
+		for _, key := range requiredNullableKeys {
+			assert.NotContains(t, result, key, "required nullable field %q should be omitted from a freshly constructed value", key)
+		}
+	})
+}
+
+func TestRequiredNullableRoundTripDomainPixelAuditFix(t *testing.T) {
+	requiredNullableKeys := []string{
+		"last_spend_date",
+		"recording_id",
+		"recording_seconds",
+		"selector",
+		"spend",
+	}
+	marshalToMap := func(t *testing.T, obj *DomainPixelAuditFix) map[string]json.RawMessage {
+		data, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed")
+		var result map[string]json.RawMessage
+		require.NoError(t, json.Unmarshal(data, &result), "marshaled data should be a JSON object")
+		return result
+	}
+
+	t.Run("NullPreserved", func(t *testing.T) {
+		t.Parallel()
+		var obj DomainPixelAuditFix
+		require.NoError(t, json.Unmarshal([]byte(`{"last_spend_date":null,"recording_id":null,"recording_seconds":null,"selector":null,"spend":null}`), &obj))
+		result := marshalToMap(t, &obj)
+		for _, key := range requiredNullableKeys {
+			value, ok := result[key]
+			require.True(t, ok, "required nullable field %q received as null should be present in the output", key)
+			assert.Equal(t, "null", string(value), "required nullable field %q received as null should be null in the output", key)
+		}
+	})
+
+	t.Run("AbsentStaysAbsent", func(t *testing.T) {
+		t.Parallel()
+		var obj DomainPixelAuditFix
+		require.NoError(t, json.Unmarshal([]byte(`{}`), &obj))
+		result := marshalToMap(t, &obj)
+		for _, key := range requiredNullableKeys {
+			assert.NotContains(t, result, key, "required nullable field %q absent from the input should be absent from the output", key)
+		}
+	})
+
+	t.Run("FreshValueOmits", func(t *testing.T) {
+		t.Parallel()
+		result := marshalToMap(t, &DomainPixelAuditFix{})
 		for _, key := range requiredNullableKeys {
 			assert.NotContains(t, result, key, "required nullable field %q should be omitted from a freshly constructed value", key)
 		}
@@ -14501,6 +16317,54 @@ func TestStringDomainPixel(t *testing.T) {
 	})
 }
 
+func TestStringDomainPixelAudit(t *testing.T) {
+	t.Run("StringMethod", func(t *testing.T) {
+		t.Parallel()
+		obj := &DomainPixelAudit{}
+		result := obj.String()
+		assert.NotEmpty(t, result, "String() should return a non-empty representation")
+	})
+
+	t.Run("StringMethod_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *DomainPixelAudit
+		result := obj.String()
+		assert.Equal(t, "<nil>", result, "String() should return <nil> for nil receiver")
+	})
+}
+
+func TestStringDomainPixelAuditFix(t *testing.T) {
+	t.Run("StringMethod", func(t *testing.T) {
+		t.Parallel()
+		obj := &DomainPixelAuditFix{}
+		result := obj.String()
+		assert.NotEmpty(t, result, "String() should return a non-empty representation")
+	})
+
+	t.Run("StringMethod_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *DomainPixelAuditFix
+		result := obj.String()
+		assert.Equal(t, "<nil>", result, "String() should return <nil> for nil receiver")
+	})
+}
+
+func TestStringDomainPixelAuditRecording(t *testing.T) {
+	t.Run("StringMethod", func(t *testing.T) {
+		t.Parallel()
+		obj := &DomainPixelAuditRecording{}
+		result := obj.String()
+		assert.NotEmpty(t, result, "String() should return a non-empty representation")
+	})
+
+	t.Run("StringMethod_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *DomainPixelAuditRecording
+		result := obj.String()
+		assert.Equal(t, "<nil>", result, "String() should return <nil> for nil receiver")
+	})
+}
+
 func TestStringDomainPlatform(t *testing.T) {
 	t.Run("StringMethod", func(t *testing.T) {
 		t.Parallel()
@@ -15459,6 +17323,71 @@ func TestEnumDomainListItemStatus(t *testing.T) {
 	})
 }
 
+func TestEnumDomainPixelAuditStatus(t *testing.T) {
+	t.Run("NewFromString_running", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewDomainPixelAuditStatusFromString("running")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, DomainPixelAuditStatus("running"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_idle", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewDomainPixelAuditStatusFromString("idle")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, DomainPixelAuditStatus("idle"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_Invalid", func(t *testing.T) {
+		_, err := NewDomainPixelAuditStatusFromString("invalid_value_that_does_not_exist")
+		assert.Error(t, err)
+	})
+
+	t.Run("Ptr", func(t *testing.T) {
+		val, err := NewDomainPixelAuditStatusFromString("running")
+		assert.NoError(t, err)
+		ptr := val.Ptr()
+		assert.NotNil(t, ptr)
+		assert.Equal(t, val, *ptr)
+	})
+}
+
+func TestEnumDomainPixelAuditVerdict(t *testing.T) {
+	t.Run("NewFromString_healthy", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewDomainPixelAuditVerdictFromString("healthy")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, DomainPixelAuditVerdict("healthy"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_issues_found", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewDomainPixelAuditVerdictFromString("issues_found")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, DomainPixelAuditVerdict("issues_found"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_needs_review", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewDomainPixelAuditVerdictFromString("needs_review")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, DomainPixelAuditVerdict("needs_review"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_Invalid", func(t *testing.T) {
+		_, err := NewDomainPixelAuditVerdictFromString("invalid_value_that_does_not_exist")
+		assert.Error(t, err)
+	})
+
+	t.Run("Ptr", func(t *testing.T) {
+		val, err := NewDomainPixelAuditVerdictFromString("healthy")
+		assert.NoError(t, err)
+		ptr := val.Ptr()
+		assert.NotNil(t, ptr)
+		assert.Equal(t, val, *ptr)
+	})
+}
+
 func TestEnumDomainPixelState(t *testing.T) {
 	t.Run("NewFromString_pending", func(t *testing.T) {
 		t.Parallel()
@@ -15968,6 +17897,28 @@ func TestEnumListDomainsRequestApplePay(t *testing.T) {
 
 	t.Run("Ptr", func(t *testing.T) {
 		val, err := NewListDomainsRequestApplePayFromString("pending")
+		assert.NoError(t, err)
+		ptr := val.Ptr()
+		assert.NotNil(t, ptr)
+		assert.Equal(t, val, *ptr)
+	})
+}
+
+func TestEnumListDomainsRequestAuditType(t *testing.T) {
+	t.Run("NewFromString_pixel", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewListDomainsRequestAuditTypeFromString("pixel")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ListDomainsRequestAuditType("pixel"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_Invalid", func(t *testing.T) {
+		_, err := NewListDomainsRequestAuditTypeFromString("invalid_value_that_does_not_exist")
+		assert.Error(t, err)
+	})
+
+	t.Run("Ptr", func(t *testing.T) {
+		val, err := NewListDomainsRequestAuditTypeFromString("pixel")
 		assert.NoError(t, err)
 		ptr := val.Ptr()
 		assert.NotNil(t, ptr)
@@ -17044,6 +18995,75 @@ func TestExtraPropertiesDomainPixel(t *testing.T) {
 	t.Run("GetExtraProperties_NilReceiver", func(t *testing.T) {
 		t.Parallel()
 		var obj *DomainPixel
+		extraProps := obj.GetExtraProperties()
+		assert.Nil(t, extraProps, "nil receiver should return nil without panicking")
+	})
+}
+
+func TestExtraPropertiesDomainPixelAudit(t *testing.T) {
+	t.Run("GetExtraProperties", func(t *testing.T) {
+		t.Parallel()
+		obj := &DomainPixelAudit{}
+		// Should not panic when calling GetExtraProperties()
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("GetExtraProperties() panicked: %v", r)
+			}
+		}()
+		extraProps := obj.GetExtraProperties()
+		// Result can be nil or an empty/non-empty map
+		_ = extraProps
+	})
+
+	t.Run("GetExtraProperties_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *DomainPixelAudit
+		extraProps := obj.GetExtraProperties()
+		assert.Nil(t, extraProps, "nil receiver should return nil without panicking")
+	})
+}
+
+func TestExtraPropertiesDomainPixelAuditFix(t *testing.T) {
+	t.Run("GetExtraProperties", func(t *testing.T) {
+		t.Parallel()
+		obj := &DomainPixelAuditFix{}
+		// Should not panic when calling GetExtraProperties()
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("GetExtraProperties() panicked: %v", r)
+			}
+		}()
+		extraProps := obj.GetExtraProperties()
+		// Result can be nil or an empty/non-empty map
+		_ = extraProps
+	})
+
+	t.Run("GetExtraProperties_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *DomainPixelAuditFix
+		extraProps := obj.GetExtraProperties()
+		assert.Nil(t, extraProps, "nil receiver should return nil without panicking")
+	})
+}
+
+func TestExtraPropertiesDomainPixelAuditRecording(t *testing.T) {
+	t.Run("GetExtraProperties", func(t *testing.T) {
+		t.Parallel()
+		obj := &DomainPixelAuditRecording{}
+		// Should not panic when calling GetExtraProperties()
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("GetExtraProperties() panicked: %v", r)
+			}
+		}()
+		extraProps := obj.GetExtraProperties()
+		// Result can be nil or an empty/non-empty map
+		_ = extraProps
+	})
+
+	t.Run("GetExtraProperties_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *DomainPixelAuditRecording
 		extraProps := obj.GetExtraProperties()
 		assert.Nil(t, extraProps, "nil receiver should return nil without panicking")
 	})

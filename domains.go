@@ -237,6 +237,7 @@ var (
 	listDomainsRequestFieldPixel        = big.NewInt(1 << 18)
 	listDomainsRequestFieldEmail        = big.NewInt(1 << 19)
 	listDomainsRequestFieldTransfer     = big.NewInt(1 << 20)
+	listDomainsRequestFieldAuditType    = big.NewInt(1 << 21)
 )
 
 type ListDomainsRequest struct {
@@ -282,6 +283,8 @@ type ListDomainsRequest struct {
 	Email *ListDomainsRequestEmail `json:"-" url:"email,omitempty"`
 	// Only domains with transfer in this state, such as `ready`, or `any` for every domain that has transfer.
 	Transfer *ListDomainsRequestTransfer `json:"-" url:"transfer,omitempty"`
+	// Only domains with a finished audit of this kind, such as `pixel`.
+	AuditType *ListDomainsRequestAuditType `json:"-" url:"audit_type,omitempty"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -443,6 +446,13 @@ func (l *ListDomainsRequest) SetTransfer(transfer *ListDomainsRequestTransfer) {
 	l.require(listDomainsRequestFieldTransfer)
 }
 
+// SetAuditType sets the AuditType field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *ListDomainsRequest) SetAuditType(auditType *ListDomainsRequestAuditType) {
+	l.AuditType = auditType
+	l.require(listDomainsRequestFieldAuditType)
+}
+
 var (
 	retrieveDomainsRequestFieldID = big.NewInt(1 << 0)
 )
@@ -537,7 +547,7 @@ type Domain struct {
 	Metadata map[string]string `json:"metadata" url:"metadata"`
 	// The account that has proven it owns this hostname on Whop, which can be your own. `null` when no account has.
 	OwnedBy *DomainOwner `json:"owned_by,omitempty" url:"owned_by,omitempty"`
-	// Tracking page views on the domain with the Whop pixel. `null` when not tracked or not visible to you.
+	// Tracking page views on the domain with the Whop pixel, and its latest audit. `null` when neither is on the domain or not visible to you.
 	Pixel *DomainPixel `json:"pixel,omitempty" url:"pixel,omitempty"`
 	// An address on a zone Whop runs, such as example.whop.site, that follows its app's route. `null` for other domains or when not visible to you.
 	Platform *DomainPlatform `json:"platform,omitempty" url:"platform,omitempty"`
@@ -1902,7 +1912,7 @@ type DomainListItem struct {
 	Metadata map[string]any `json:"metadata" url:"metadata"`
 	// The account that has proven it owns this hostname on Whop, which can be your own. `null` when no account has.
 	OwnedBy *DomainOwner `json:"owned_by,omitempty" url:"owned_by,omitempty"`
-	// Tracking page views on the domain with the Whop pixel. `null` when not tracked or not visible to you.
+	// Tracking page views on the domain with the Whop pixel, and its latest audit. `null` when neither is on the domain or not visible to you.
 	Pixel *DomainPixel `json:"pixel,omitempty" url:"pixel,omitempty"`
 	// An address on a zone Whop runs, such as example.whop.site, that follows its app's route. `null` for other domains or when not visible to you.
 	Platform *DomainPlatform `json:"platform,omitempty" url:"platform,omitempty"`
@@ -2458,12 +2468,21 @@ func (d *DomainOwner) String() string {
 }
 
 var (
-	domainPixelFieldState = big.NewInt(1 << 0)
+	domainPixelFieldAudit = big.NewInt(1 << 0)
+	domainPixelFieldState = big.NewInt(1 << 1)
 )
 
+// domainPixelNullableFields maps the wire names of DomainPixel's nullable fields (required or optional) to their field bits.
+var domainPixelNullableFields = map[string]*big.Int{
+	"audit": domainPixelFieldAudit,
+	"state": domainPixelFieldState,
+}
+
 type DomainPixel struct {
-	// `ready` while the Whop pixel recorded a page view on the domain in the last 7 days. `pending` until a pixel you asked for records its first one, and `action_required` once it goes 7 days without one; its issue says what to do.
-	State DomainPixelState `json:"state" url:"state"`
+	// The latest audit of what the domain's site reports to the Whop pixel about visits and sales, with what to fix. Checking the domain starts a new one. `null` when the site has no audit, or in a list of domains.
+	Audit *DomainPixelAudit `json:"audit,omitempty" url:"audit,omitempty"`
+	// `ready` while the Whop pixel recorded a page view on the domain in the last 7 days. `pending` until a pixel you asked for records its first one, and `action_required` once it goes 7 days without one. Its issue says what to do. `null` when the domain keeps an audit but isn't tracked with the pixel.
+	State *DomainPixelState `json:"state,omitempty" url:"state,omitempty"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -2472,9 +2491,16 @@ type DomainPixel struct {
 	rawJSON         json.RawMessage
 }
 
-func (d *DomainPixel) GetState() DomainPixelState {
+func (d *DomainPixel) GetAudit() *DomainPixelAudit {
 	if d == nil {
-		return ""
+		return nil
+	}
+	return d.Audit
+}
+
+func (d *DomainPixel) GetState() *DomainPixelState {
+	if d == nil {
+		return nil
 	}
 	return d.State
 }
@@ -2495,9 +2521,16 @@ func (d *DomainPixel) require(field *big.Int) {
 	d.explicitFields = next
 }
 
+// SetAudit sets the Audit field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (d *DomainPixel) SetAudit(audit *DomainPixelAudit) {
+	d.Audit = audit
+	d.require(domainPixelFieldAudit)
+}
+
 // SetState sets the State field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (d *DomainPixel) SetState(state DomainPixelState) {
+func (d *DomainPixel) SetState(state *DomainPixelState) {
 	d.State = state
 	d.require(domainPixelFieldState)
 }
@@ -2514,6 +2547,13 @@ func (d *DomainPixel) UnmarshalJSON(data []byte) error {
 		return err
 	}
 	d.extraProperties = extraProperties
+	presentFields, err := internal.ExplicitFieldsFromJSON(data, domainPixelNullableFields)
+	if err != nil {
+		return err
+	}
+	if presentFields != nil {
+		d.require(presentFields)
+	}
 	d.rawJSON = json.RawMessage(data)
 	return nil
 }
@@ -2544,7 +2584,650 @@ func (d *DomainPixel) String() string {
 	return fmt.Sprintf("%#v", d)
 }
 
-// `ready` while the Whop pixel recorded a page view on the domain in the last 7 days. `pending` until a pixel you asked for records its first one, and `action_required` once it goes 7 days without one; its issue says what to do.
+var (
+	domainPixelAuditFieldCheckedAt     = big.NewInt(1 << 0)
+	domainPixelAuditFieldFixPrompt     = big.NewInt(1 << 1)
+	domainPixelAuditFieldFixes         = big.NewInt(1 << 2)
+	domainPixelAuditFieldHeadline      = big.NewInt(1 << 3)
+	domainPixelAuditFieldNextCheckAt   = big.NewInt(1 << 4)
+	domainPixelAuditFieldPagesChecked  = big.NewInt(1 << 5)
+	domainPixelAuditFieldRecordings    = big.NewInt(1 << 6)
+	domainPixelAuditFieldStatus        = big.NewInt(1 << 7)
+	domainPixelAuditFieldVerdict       = big.NewInt(1 << 8)
+	domainPixelAuditFieldWhopWebsiteID = big.NewInt(1 << 9)
+)
+
+// domainPixelAuditNullableFields maps the wire names of DomainPixelAudit's nullable fields (required or optional) to their field bits.
+var domainPixelAuditNullableFields = map[string]*big.Int{
+	"fix_prompt":      domainPixelAuditFieldFixPrompt,
+	"headline":        domainPixelAuditFieldHeadline,
+	"next_check_at":   domainPixelAuditFieldNextCheckAt,
+	"whop_website_id": domainPixelAuditFieldWhopWebsiteID,
+}
+
+type DomainPixelAudit struct {
+	// When the latest audit finished, as an ISO 8601 timestamp.
+	CheckedAt string `json:"checked_at" url:"checked_at"`
+	// Step-by-step instructions for the AI assistant or developer that edits the site, with the code to add. `null` when there is nothing to fix.
+	FixPrompt *string                `json:"fix_prompt,omitempty" url:"fix_prompt,omitempty"`
+	Fixes     []*DomainPixelAuditFix `json:"fixes" url:"fixes"`
+	// What the latest audit found, in one plain sentence for the account's owner, with the account's own numbers.
+	Headline *string `json:"headline,omitempty" url:"headline,omitempty"`
+	// When checking the domain can start a new audit, as an ISO 8601 timestamp. A site is audited at most once an hour. `null` when the next check can start one now.
+	NextCheckAt  *string                      `json:"next_check_at,omitempty" url:"next_check_at,omitempty"`
+	PagesChecked []string                     `json:"pages_checked" url:"pages_checked"`
+	Recordings   []*DomainPixelAuditRecording `json:"recordings" url:"recordings"`
+	// Whether an audit is running now. `running`: a new audit is checking the site, and its result replaces this one when it finishes. `idle`: no audit is running.
+	Status DomainPixelAuditStatus `json:"status" url:"status"`
+	// The result of the latest audit. `healthy`: tracking works on the pages checked. `issues_found`: the audit proved problems the account has to fix. `needs_review`: the audit found likely problems it could not prove.
+	Verdict DomainPixelAuditVerdict `json:"verdict" url:"verdict"`
+	// The ID of the account's Whop website, prefixed `app_`, when the audit checked a page it serves. `null` when the checked pages are hosted elsewhere.
+	WhopWebsiteID *string `json:"whop_website_id,omitempty" url:"whop_website_id,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (d *DomainPixelAudit) GetCheckedAt() string {
+	if d == nil {
+		return ""
+	}
+	return d.CheckedAt
+}
+
+func (d *DomainPixelAudit) GetFixPrompt() *string {
+	if d == nil {
+		return nil
+	}
+	return d.FixPrompt
+}
+
+func (d *DomainPixelAudit) GetFixes() []*DomainPixelAuditFix {
+	if d == nil {
+		return nil
+	}
+	return d.Fixes
+}
+
+func (d *DomainPixelAudit) GetHeadline() *string {
+	if d == nil {
+		return nil
+	}
+	return d.Headline
+}
+
+func (d *DomainPixelAudit) GetNextCheckAt() *string {
+	if d == nil {
+		return nil
+	}
+	return d.NextCheckAt
+}
+
+func (d *DomainPixelAudit) GetPagesChecked() []string {
+	if d == nil {
+		return nil
+	}
+	return d.PagesChecked
+}
+
+func (d *DomainPixelAudit) GetRecordings() []*DomainPixelAuditRecording {
+	if d == nil {
+		return nil
+	}
+	return d.Recordings
+}
+
+func (d *DomainPixelAudit) GetStatus() DomainPixelAuditStatus {
+	if d == nil {
+		return ""
+	}
+	return d.Status
+}
+
+func (d *DomainPixelAudit) GetVerdict() DomainPixelAuditVerdict {
+	if d == nil {
+		return ""
+	}
+	return d.Verdict
+}
+
+func (d *DomainPixelAudit) GetWhopWebsiteID() *string {
+	if d == nil {
+		return nil
+	}
+	return d.WhopWebsiteID
+}
+
+func (d *DomainPixelAudit) GetExtraProperties() map[string]interface{} {
+	if d == nil {
+		return nil
+	}
+	return d.extraProperties
+}
+
+func (d *DomainPixelAudit) require(field *big.Int) {
+	next := new(big.Int)
+	if d.explicitFields != nil {
+		next.Set(d.explicitFields)
+	}
+	next.Or(next, field)
+	d.explicitFields = next
+}
+
+// SetCheckedAt sets the CheckedAt field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (d *DomainPixelAudit) SetCheckedAt(checkedAt string) {
+	d.CheckedAt = checkedAt
+	d.require(domainPixelAuditFieldCheckedAt)
+}
+
+// SetFixPrompt sets the FixPrompt field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (d *DomainPixelAudit) SetFixPrompt(fixPrompt *string) {
+	d.FixPrompt = fixPrompt
+	d.require(domainPixelAuditFieldFixPrompt)
+}
+
+// SetFixes sets the Fixes field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (d *DomainPixelAudit) SetFixes(fixes []*DomainPixelAuditFix) {
+	d.Fixes = fixes
+	d.require(domainPixelAuditFieldFixes)
+}
+
+// SetHeadline sets the Headline field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (d *DomainPixelAudit) SetHeadline(headline *string) {
+	d.Headline = headline
+	d.require(domainPixelAuditFieldHeadline)
+}
+
+// SetNextCheckAt sets the NextCheckAt field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (d *DomainPixelAudit) SetNextCheckAt(nextCheckAt *string) {
+	d.NextCheckAt = nextCheckAt
+	d.require(domainPixelAuditFieldNextCheckAt)
+}
+
+// SetPagesChecked sets the PagesChecked field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (d *DomainPixelAudit) SetPagesChecked(pagesChecked []string) {
+	d.PagesChecked = pagesChecked
+	d.require(domainPixelAuditFieldPagesChecked)
+}
+
+// SetRecordings sets the Recordings field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (d *DomainPixelAudit) SetRecordings(recordings []*DomainPixelAuditRecording) {
+	d.Recordings = recordings
+	d.require(domainPixelAuditFieldRecordings)
+}
+
+// SetStatus sets the Status field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (d *DomainPixelAudit) SetStatus(status DomainPixelAuditStatus) {
+	d.Status = status
+	d.require(domainPixelAuditFieldStatus)
+}
+
+// SetVerdict sets the Verdict field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (d *DomainPixelAudit) SetVerdict(verdict DomainPixelAuditVerdict) {
+	d.Verdict = verdict
+	d.require(domainPixelAuditFieldVerdict)
+}
+
+// SetWhopWebsiteID sets the WhopWebsiteID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (d *DomainPixelAudit) SetWhopWebsiteID(whopWebsiteID *string) {
+	d.WhopWebsiteID = whopWebsiteID
+	d.require(domainPixelAuditFieldWhopWebsiteID)
+}
+
+func (d *DomainPixelAudit) UnmarshalJSON(data []byte) error {
+	type unmarshaler DomainPixelAudit
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*d = DomainPixelAudit(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *d)
+	if err != nil {
+		return err
+	}
+	d.extraProperties = extraProperties
+	presentFields, err := internal.ExplicitFieldsFromJSON(data, domainPixelAuditNullableFields)
+	if err != nil {
+		return err
+	}
+	if presentFields != nil {
+		d.require(presentFields)
+	}
+	d.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (d *DomainPixelAudit) MarshalJSON() ([]byte, error) {
+	type embed DomainPixelAudit
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*d),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, d.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (d *DomainPixelAudit) String() string {
+	if d == nil {
+		return "<nil>"
+	}
+	if len(d.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(d.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(d); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", d)
+}
+
+var (
+	domainPixelAuditFixFieldCampaignIDs      = big.NewInt(1 << 0)
+	domainPixelAuditFixFieldLastSpendDate    = big.NewInt(1 << 1)
+	domainPixelAuditFixFieldRecordingID      = big.NewInt(1 << 2)
+	domainPixelAuditFixFieldRecordingSeconds = big.NewInt(1 << 3)
+	domainPixelAuditFixFieldSelector         = big.NewInt(1 << 4)
+	domainPixelAuditFixFieldSentence         = big.NewInt(1 << 5)
+	domainPixelAuditFixFieldSpend            = big.NewInt(1 << 6)
+	domainPixelAuditFixFieldTitle            = big.NewInt(1 << 7)
+)
+
+// domainPixelAuditFixNullableFields maps the wire names of DomainPixelAuditFix's nullable fields (required or optional) to their field bits.
+var domainPixelAuditFixNullableFields = map[string]*big.Int{
+	"last_spend_date":   domainPixelAuditFixFieldLastSpendDate,
+	"recording_id":      domainPixelAuditFixFieldRecordingID,
+	"recording_seconds": domainPixelAuditFixFieldRecordingSeconds,
+	"selector":          domainPixelAuditFixFieldSelector,
+	"spend":             domainPixelAuditFixFieldSpend,
+}
+
+type DomainPixelAuditFix struct {
+	CampaignIDs []string `json:"campaign_ids" url:"campaign_ids"`
+	// The last day those campaigns spent, as an ISO 8601 date. `null` when they spent nothing in the last 30 days.
+	LastSpendDate *string `json:"last_spend_date,omitempty" url:"last_spend_date,omitempty"`
+	// The recording that shows the problem, from `recordings`. `null` when no recording shows it.
+	RecordingID *string `json:"recording_id,omitempty" url:"recording_id,omitempty"`
+	// How many seconds into that recording the problem shows.
+	RecordingSeconds *float64 `json:"recording_seconds,omitempty" url:"recording_seconds,omitempty"`
+	// A CSS selector for the element at fault on the recorded page, when there is one.
+	Selector *string `json:"selector,omitempty" url:"selector,omitempty"`
+	// What goes wrong and how big it is, in one plain sentence with the account's own numbers.
+	Sentence string `json:"sentence" url:"sentence"`
+	// What the campaigns this problem costs spent in the last 30 days. `null` when it costs no campaign.
+	Spend *Money `json:"spend,omitempty" url:"spend,omitempty"`
+	// The problem in a few plain words.
+	Title string `json:"title" url:"title"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (d *DomainPixelAuditFix) GetCampaignIDs() []string {
+	if d == nil {
+		return nil
+	}
+	return d.CampaignIDs
+}
+
+func (d *DomainPixelAuditFix) GetLastSpendDate() *string {
+	if d == nil {
+		return nil
+	}
+	return d.LastSpendDate
+}
+
+func (d *DomainPixelAuditFix) GetRecordingID() *string {
+	if d == nil {
+		return nil
+	}
+	return d.RecordingID
+}
+
+func (d *DomainPixelAuditFix) GetRecordingSeconds() *float64 {
+	if d == nil {
+		return nil
+	}
+	return d.RecordingSeconds
+}
+
+func (d *DomainPixelAuditFix) GetSelector() *string {
+	if d == nil {
+		return nil
+	}
+	return d.Selector
+}
+
+func (d *DomainPixelAuditFix) GetSentence() string {
+	if d == nil {
+		return ""
+	}
+	return d.Sentence
+}
+
+func (d *DomainPixelAuditFix) GetSpend() *Money {
+	if d == nil {
+		return nil
+	}
+	return d.Spend
+}
+
+func (d *DomainPixelAuditFix) GetTitle() string {
+	if d == nil {
+		return ""
+	}
+	return d.Title
+}
+
+func (d *DomainPixelAuditFix) GetExtraProperties() map[string]interface{} {
+	if d == nil {
+		return nil
+	}
+	return d.extraProperties
+}
+
+func (d *DomainPixelAuditFix) require(field *big.Int) {
+	next := new(big.Int)
+	if d.explicitFields != nil {
+		next.Set(d.explicitFields)
+	}
+	next.Or(next, field)
+	d.explicitFields = next
+}
+
+// SetCampaignIDs sets the CampaignIDs field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (d *DomainPixelAuditFix) SetCampaignIDs(campaignIDs []string) {
+	d.CampaignIDs = campaignIDs
+	d.require(domainPixelAuditFixFieldCampaignIDs)
+}
+
+// SetLastSpendDate sets the LastSpendDate field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (d *DomainPixelAuditFix) SetLastSpendDate(lastSpendDate *string) {
+	d.LastSpendDate = lastSpendDate
+	d.require(domainPixelAuditFixFieldLastSpendDate)
+}
+
+// SetRecordingID sets the RecordingID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (d *DomainPixelAuditFix) SetRecordingID(recordingID *string) {
+	d.RecordingID = recordingID
+	d.require(domainPixelAuditFixFieldRecordingID)
+}
+
+// SetRecordingSeconds sets the RecordingSeconds field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (d *DomainPixelAuditFix) SetRecordingSeconds(recordingSeconds *float64) {
+	d.RecordingSeconds = recordingSeconds
+	d.require(domainPixelAuditFixFieldRecordingSeconds)
+}
+
+// SetSelector sets the Selector field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (d *DomainPixelAuditFix) SetSelector(selector *string) {
+	d.Selector = selector
+	d.require(domainPixelAuditFixFieldSelector)
+}
+
+// SetSentence sets the Sentence field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (d *DomainPixelAuditFix) SetSentence(sentence string) {
+	d.Sentence = sentence
+	d.require(domainPixelAuditFixFieldSentence)
+}
+
+// SetSpend sets the Spend field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (d *DomainPixelAuditFix) SetSpend(spend *Money) {
+	d.Spend = spend
+	d.require(domainPixelAuditFixFieldSpend)
+}
+
+// SetTitle sets the Title field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (d *DomainPixelAuditFix) SetTitle(title string) {
+	d.Title = title
+	d.require(domainPixelAuditFixFieldTitle)
+}
+
+func (d *DomainPixelAuditFix) UnmarshalJSON(data []byte) error {
+	type unmarshaler DomainPixelAuditFix
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*d = DomainPixelAuditFix(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *d)
+	if err != nil {
+		return err
+	}
+	d.extraProperties = extraProperties
+	presentFields, err := internal.ExplicitFieldsFromJSON(data, domainPixelAuditFixNullableFields)
+	if err != nil {
+		return err
+	}
+	if presentFields != nil {
+		d.require(presentFields)
+	}
+	d.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (d *DomainPixelAuditFix) MarshalJSON() ([]byte, error) {
+	type embed DomainPixelAuditFix
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*d),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, d.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (d *DomainPixelAuditFix) String() string {
+	if d == nil {
+		return "<nil>"
+	}
+	if len(d.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(d.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(d); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", d)
+}
+
+var (
+	domainPixelAuditRecordingFieldDurationSeconds = big.NewInt(1 << 0)
+	domainPixelAuditRecordingFieldID              = big.NewInt(1 << 1)
+	domainPixelAuditRecordingFieldURL             = big.NewInt(1 << 2)
+)
+
+type DomainPixelAuditRecording struct {
+	// How long the recording runs, in seconds.
+	DurationSeconds float64 `json:"duration_seconds" url:"duration_seconds"`
+	// The ID fixes use to point at this recording.
+	ID string `json:"id" url:"id"`
+	// A link to the recording's browser events as JSON, valid for an hour.
+	URL string `json:"url" url:"url"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (d *DomainPixelAuditRecording) GetDurationSeconds() float64 {
+	if d == nil {
+		return 0
+	}
+	return d.DurationSeconds
+}
+
+func (d *DomainPixelAuditRecording) GetID() string {
+	if d == nil {
+		return ""
+	}
+	return d.ID
+}
+
+func (d *DomainPixelAuditRecording) GetURL() string {
+	if d == nil {
+		return ""
+	}
+	return d.URL
+}
+
+func (d *DomainPixelAuditRecording) GetExtraProperties() map[string]interface{} {
+	if d == nil {
+		return nil
+	}
+	return d.extraProperties
+}
+
+func (d *DomainPixelAuditRecording) require(field *big.Int) {
+	next := new(big.Int)
+	if d.explicitFields != nil {
+		next.Set(d.explicitFields)
+	}
+	next.Or(next, field)
+	d.explicitFields = next
+}
+
+// SetDurationSeconds sets the DurationSeconds field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (d *DomainPixelAuditRecording) SetDurationSeconds(durationSeconds float64) {
+	d.DurationSeconds = durationSeconds
+	d.require(domainPixelAuditRecordingFieldDurationSeconds)
+}
+
+// SetID sets the ID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (d *DomainPixelAuditRecording) SetID(id string) {
+	d.ID = id
+	d.require(domainPixelAuditRecordingFieldID)
+}
+
+// SetURL sets the URL field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (d *DomainPixelAuditRecording) SetURL(url string) {
+	d.URL = url
+	d.require(domainPixelAuditRecordingFieldURL)
+}
+
+func (d *DomainPixelAuditRecording) UnmarshalJSON(data []byte) error {
+	type unmarshaler DomainPixelAuditRecording
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*d = DomainPixelAuditRecording(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *d)
+	if err != nil {
+		return err
+	}
+	d.extraProperties = extraProperties
+	d.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (d *DomainPixelAuditRecording) MarshalJSON() ([]byte, error) {
+	type embed DomainPixelAuditRecording
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*d),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, d.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (d *DomainPixelAuditRecording) String() string {
+	if d == nil {
+		return "<nil>"
+	}
+	if len(d.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(d.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(d); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", d)
+}
+
+// Whether an audit is running now. `running`: a new audit is checking the site, and its result replaces this one when it finishes. `idle`: no audit is running.
+type DomainPixelAuditStatus string
+
+const (
+	DomainPixelAuditStatusRunning DomainPixelAuditStatus = "running"
+	DomainPixelAuditStatusIdle    DomainPixelAuditStatus = "idle"
+)
+
+func NewDomainPixelAuditStatusFromString(s string) (DomainPixelAuditStatus, error) {
+	switch s {
+	case "running":
+		return DomainPixelAuditStatusRunning, nil
+	case "idle":
+		return DomainPixelAuditStatusIdle, nil
+	}
+	var t DomainPixelAuditStatus
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (d DomainPixelAuditStatus) Ptr() *DomainPixelAuditStatus {
+	return &d
+}
+
+// The result of the latest audit. `healthy`: tracking works on the pages checked. `issues_found`: the audit proved problems the account has to fix. `needs_review`: the audit found likely problems it could not prove.
+type DomainPixelAuditVerdict string
+
+const (
+	DomainPixelAuditVerdictHealthy     DomainPixelAuditVerdict = "healthy"
+	DomainPixelAuditVerdictIssuesFound DomainPixelAuditVerdict = "issues_found"
+	DomainPixelAuditVerdictNeedsReview DomainPixelAuditVerdict = "needs_review"
+)
+
+func NewDomainPixelAuditVerdictFromString(s string) (DomainPixelAuditVerdict, error) {
+	switch s {
+	case "healthy":
+		return DomainPixelAuditVerdictHealthy, nil
+	case "issues_found":
+		return DomainPixelAuditVerdictIssuesFound, nil
+	case "needs_review":
+		return DomainPixelAuditVerdictNeedsReview, nil
+	}
+	var t DomainPixelAuditVerdict
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (d DomainPixelAuditVerdict) Ptr() *DomainPixelAuditVerdict {
+	return &d
+}
+
+// `ready` while the Whop pixel recorded a page view on the domain in the last 7 days. `pending` until a pixel you asked for records its first one, and `action_required` once it goes 7 days without one. Its issue says what to do. `null` when the domain keeps an audit but isn't tracked with the pixel.
 type DomainPixelState string
 
 const (
@@ -5116,6 +5799,25 @@ func NewListDomainsRequestApplePayFromString(s string) (ListDomainsRequestAppleP
 }
 
 func (l ListDomainsRequestApplePay) Ptr() *ListDomainsRequestApplePay {
+	return &l
+}
+
+type ListDomainsRequestAuditType string
+
+const (
+	ListDomainsRequestAuditTypePixel ListDomainsRequestAuditType = "pixel"
+)
+
+func NewListDomainsRequestAuditTypeFromString(s string) (ListDomainsRequestAuditType, error) {
+	switch s {
+	case "pixel":
+		return ListDomainsRequestAuditTypePixel, nil
+	}
+	var t ListDomainsRequestAuditType
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (l ListDomainsRequestAuditType) Ptr() *ListDomainsRequestAuditType {
 	return &l
 }
 
