@@ -107,7 +107,7 @@ type CreateExperimentsRequest struct {
 	FlagKey string `json:"flag_key" url:"-"`
 	// Required for full experiments; rejected on feature flags. Structure it as "If we [change] for [cohort], then [measurable behavior] will [increase/decrease], resulting in [business outcome], because [evidence]. Created by [name]." Evidence should be something real — a baseline number, a funnel breakdown — not a guess, and [name] is you, not something to leave blank.
 	Hypothesis *string `json:"hypothesis,omitempty" url:"-"`
-	// `experiment` assigns its subjects to arms and takes `variants`. `beforeafter` compares a change with the period before it: it assigns nobody and needs `target_stats`. Defaults to `experiment`.
+	// `experiment` assigns its subjects to arms and takes `variants`. `beforeafter` compares a change with the period before it: it assigns nobody and reads `target_stats`, or its `related_resource`'s primary stats when left out. Defaults to `experiment`.
 	Kind *CreateExperimentsRequestKind `json:"kind,omitempty" url:"-"`
 	// Up to 20 key-value pairs you can attach to the experiment for your own use, such as which pages it changes. Keys are at most 40 characters and values at most 500.
 	Metadata map[string]string `json:"metadata,omitempty" url:"-"`
@@ -3138,7 +3138,7 @@ func (c CreateExperimentsRequestDecisionMode) Ptr() *CreateExperimentsRequestDec
 	return &c
 }
 
-// `experiment` assigns its subjects to arms and takes `variants`. `beforeafter` compares a change with the period before it: it assigns nobody and needs `target_stats`. Defaults to `experiment`.
+// `experiment` assigns its subjects to arms and takes `variants`. `beforeafter` compares a change with the period before it: it assigns nobody and reads `target_stats`, or its `related_resource`'s primary stats when left out. Defaults to `experiment`.
 type CreateExperimentsRequestKind string
 
 const (
