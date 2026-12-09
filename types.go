@@ -48266,41 +48266,38 @@ var (
 	paymentFieldPaymentRuleMatches               = big.NewInt(1 << 38)
 	paymentFieldPaymentsFailed                   = big.NewInt(1 << 39)
 	paymentFieldPresentmentRefundedAmount        = big.NewInt(1 << 40)
-	paymentFieldPresentmentTaxAmount             = big.NewInt(1 << 41)
-	paymentFieldPresentmentTotal                 = big.NewInt(1 << 42)
-	paymentFieldProductID                        = big.NewInt(1 << 43)
-	paymentFieldPromoCodeID                      = big.NewInt(1 << 44)
-	paymentFieldQuoteID                          = big.NewInt(1 << 45)
-	paymentFieldRecoveryURL                      = big.NewInt(1 << 46)
-	paymentFieldRefundable                       = big.NewInt(1 << 47)
-	paymentFieldRefundedAmount                   = big.NewInt(1 << 48)
-	paymentFieldRefundedAt                       = big.NewInt(1 << 49)
-	paymentFieldResolutionCenterIneligibleReason = big.NewInt(1 << 50)
-	paymentFieldResponseDueAt                    = big.NewInt(1 << 51)
-	paymentFieldRetryable                        = big.NewInt(1 << 52)
-	paymentFieldRiskScore                        = big.NewInt(1 << 53)
-	paymentFieldRiskSignals                      = big.NewInt(1 << 54)
-	paymentFieldSettlementTimeAt                 = big.NewInt(1 << 55)
-	paymentFieldShipmentID                       = big.NewInt(1 << 56)
-	paymentFieldShippingAddress                  = big.NewInt(1 << 57)
-	paymentFieldStatementDescriptor              = big.NewInt(1 << 58)
-	paymentFieldStatus                           = big.NewInt(1 << 59)
-	paymentFieldSubstatus                        = big.NewInt(1 << 60)
-	paymentFieldSubtotal                         = big.NewInt(1 << 61)
-	paymentFieldSurcharge                        = big.NewInt(1 << 62)
-	paymentFieldTaxAmount                        = big.NewInt(0).Lsh(big.NewInt(1), 63)
-	paymentFieldTaxBehavior                      = big.NewInt(0).Lsh(big.NewInt(1), 64)
-	paymentFieldTaxRefundedAmount                = big.NewInt(0).Lsh(big.NewInt(1), 65)
-	paymentFieldThreeDsVerified                  = big.NewInt(0).Lsh(big.NewInt(1), 66)
-	paymentFieldTotal                            = big.NewInt(0).Lsh(big.NewInt(1), 67)
-	paymentFieldUpdatedAt                        = big.NewInt(0).Lsh(big.NewInt(1), 68)
-	paymentFieldUsdTotal                         = big.NewInt(0).Lsh(big.NewInt(1), 69)
-	paymentFieldUser                             = big.NewInt(0).Lsh(big.NewInt(1), 70)
-	paymentFieldUserAgent                        = big.NewInt(0).Lsh(big.NewInt(1), 71)
-	paymentFieldVariantID                        = big.NewInt(0).Lsh(big.NewInt(1), 72)
-	paymentFieldVerificationChecks               = big.NewInt(0).Lsh(big.NewInt(1), 73)
-	paymentFieldVoidable                         = big.NewInt(0).Lsh(big.NewInt(1), 74)
-	paymentFieldWuid                             = big.NewInt(0).Lsh(big.NewInt(1), 75)
+	paymentFieldPresentmentTotal                 = big.NewInt(1 << 41)
+	paymentFieldProductID                        = big.NewInt(1 << 42)
+	paymentFieldPromoCodeID                      = big.NewInt(1 << 43)
+	paymentFieldQuoteID                          = big.NewInt(1 << 44)
+	paymentFieldRecoveryURL                      = big.NewInt(1 << 45)
+	paymentFieldRefundable                       = big.NewInt(1 << 46)
+	paymentFieldRefundedAmount                   = big.NewInt(1 << 47)
+	paymentFieldRefundedAt                       = big.NewInt(1 << 48)
+	paymentFieldResolutionCenterIneligibleReason = big.NewInt(1 << 49)
+	paymentFieldResponseDueAt                    = big.NewInt(1 << 50)
+	paymentFieldRetryable                        = big.NewInt(1 << 51)
+	paymentFieldRiskScore                        = big.NewInt(1 << 52)
+	paymentFieldRiskSignals                      = big.NewInt(1 << 53)
+	paymentFieldSettlementTimeAt                 = big.NewInt(1 << 54)
+	paymentFieldShipmentID                       = big.NewInt(1 << 55)
+	paymentFieldShippingAddress                  = big.NewInt(1 << 56)
+	paymentFieldStatementDescriptor              = big.NewInt(1 << 57)
+	paymentFieldStatus                           = big.NewInt(1 << 58)
+	paymentFieldSubstatus                        = big.NewInt(1 << 59)
+	paymentFieldSubtotal                         = big.NewInt(1 << 60)
+	paymentFieldSurcharge                        = big.NewInt(1 << 61)
+	paymentFieldTax                              = big.NewInt(1 << 62)
+	paymentFieldThreeDsVerified                  = big.NewInt(0).Lsh(big.NewInt(1), 63)
+	paymentFieldTotal                            = big.NewInt(0).Lsh(big.NewInt(1), 64)
+	paymentFieldUpdatedAt                        = big.NewInt(0).Lsh(big.NewInt(1), 65)
+	paymentFieldUsdTotal                         = big.NewInt(0).Lsh(big.NewInt(1), 66)
+	paymentFieldUser                             = big.NewInt(0).Lsh(big.NewInt(1), 67)
+	paymentFieldUserAgent                        = big.NewInt(0).Lsh(big.NewInt(1), 68)
+	paymentFieldVariantID                        = big.NewInt(0).Lsh(big.NewInt(1), 69)
+	paymentFieldVerificationChecks               = big.NewInt(0).Lsh(big.NewInt(1), 70)
+	paymentFieldVoidable                         = big.NewInt(0).Lsh(big.NewInt(1), 71)
+	paymentFieldWuid                             = big.NewInt(0).Lsh(big.NewInt(1), 72)
 )
 
 // paymentNullableFields maps the wire names of Payment's nullable fields (required or optional) to their field bits.
@@ -48337,7 +48334,6 @@ var paymentNullableFields = map[string]*big.Int{
 	"payment_method_id":                   paymentFieldPaymentMethodID,
 	"payment_method_type":                 paymentFieldPaymentMethodType,
 	"presentment_refunded_amount":         paymentFieldPresentmentRefundedAmount,
-	"presentment_tax_amount":              paymentFieldPresentmentTaxAmount,
 	"presentment_total":                   paymentFieldPresentmentTotal,
 	"product_id":                          paymentFieldProductID,
 	"promo_code_id":                       paymentFieldPromoCodeID,
@@ -48355,8 +48351,6 @@ var paymentNullableFields = map[string]*big.Int{
 	"statement_descriptor":                paymentFieldStatementDescriptor,
 	"subtotal":                            paymentFieldSubtotal,
 	"surcharge":                           paymentFieldSurcharge,
-	"tax_amount":                          paymentFieldTaxAmount,
-	"tax_behavior":                        paymentFieldTaxBehavior,
 	"total":                               paymentFieldTotal,
 	"usd_total":                           paymentFieldUsdTotal,
 	"user":                                paymentFieldUser,
@@ -48446,15 +48440,13 @@ type Payment struct {
 	PaymentsFailed float64 `json:"payments_failed" url:"payments_failed"`
 	// How much has been refunded so far, in the currency presented to the buyer. Zero when nothing has been refunded.
 	PresentmentRefundedAmount *Money `json:"presentment_refunded_amount,omitempty" url:"presentment_refunded_amount,omitempty"`
-	// The sales tax or VAT collected, in the currency presented to the buyer. Null when no tax applied.
-	PresentmentTaxAmount *Money `json:"presentment_tax_amount,omitempty" url:"presentment_tax_amount,omitempty"`
 	// The account-facing total in the currency presented to the buyer, before conversion into the settlement currency. Excludes buyer fees.
 	PresentmentTotal *Money `json:"presentment_total,omitempty" url:"presentment_total,omitempty"`
 	// The product the variant belongs to, prefixed `prod_`. Null for a variant with no product.
 	ProductID *string `json:"product_id,omitempty" url:"product_id,omitempty"`
 	// The promo code applied at checkout, prefixed `promo_`, or null.
 	PromoCodeID *string `json:"promo_code_id,omitempty" url:"promo_code_id,omitempty"`
-	// The payment quote this payment charged, prefixed `pq_`: its purchase, promo code and `tax_amount` are the quote's. Null when the payment named no quote and tax was calculated at charge time.
+	// The payment quote this payment charged, prefixed `pq_`: its purchase, promo code and `tax.amount` are the quote's. Null when the payment named no quote and tax was calculated at charge time.
 	QuoteID *string `json:"quote_id,omitempty" url:"quote_id,omitempty"`
 	// Whop-hosted URL where the buyer can sign in and complete 3D Secure for an off-session charge the bank challenged — a subscription renewal or a saved-card payment. Null when recovery is unavailable, you lack `member:basic:read`, or in list responses. Retrieve the payment for it.
 	RecoveryURL *string `json:"recovery_url,omitempty" url:"recovery_url,omitempty"`
@@ -48491,12 +48483,8 @@ type Payment struct {
 	Subtotal *Money `json:"subtotal,omitempty" url:"subtotal,omitempty"`
 	// The card surcharge the buyer pays for paying by credit card. It is included in `total` and `amount_charged`, and appears in `line_items` as a line of its own. Null when the payment has no surcharge.
 	Surcharge *Money `json:"surcharge,omitempty" url:"surcharge,omitempty"`
-	// The sales tax or VAT collected. Null when no tax applied.
-	TaxAmount *Money `json:"tax_amount,omitempty" url:"tax_amount,omitempty"`
-	// Whether `tax_amount` was added on top of the price (`exclusive`) or was already inside it (`inclusive`).
-	TaxBehavior *ReceiptTaxBehaviors `json:"tax_behavior,omitempty" url:"tax_behavior,omitempty"`
-	// How much of the collected tax has been returned to the buyer so far. Zero when the payment carried no tax, or when nothing has been refunded.
-	TaxRefundedAmount *Money `json:"tax_refunded_amount" url:"tax_refunded_amount"`
+	// Tax details for the payment, including collected amounts, refunded tax, behavior, and jurisdiction breakdown.
+	Tax *PaymentTax `json:"tax" url:"tax"`
 	// True when the buyer completed 3D Secure for this payment.
 	ThreeDsVerified bool `json:"three_ds_verified" url:"three_ds_verified"`
 	// The account-facing total: the price after discounts, plus any tax added on top. Excludes buyer fees, which the buyer pays above this amount — so this is not necessarily what the buyer's statement shows; `amount_charged` is what the buyer is charged.
@@ -48812,13 +48800,6 @@ func (p *Payment) GetPresentmentRefundedAmount() *Money {
 	return p.PresentmentRefundedAmount
 }
 
-func (p *Payment) GetPresentmentTaxAmount() *Money {
-	if p == nil {
-		return nil
-	}
-	return p.PresentmentTaxAmount
-}
-
 func (p *Payment) GetPresentmentTotal() *Money {
 	if p == nil {
 		return nil
@@ -48966,25 +48947,11 @@ func (p *Payment) GetSurcharge() *Money {
 	return p.Surcharge
 }
 
-func (p *Payment) GetTaxAmount() *Money {
+func (p *Payment) GetTax() *PaymentTax {
 	if p == nil {
 		return nil
 	}
-	return p.TaxAmount
-}
-
-func (p *Payment) GetTaxBehavior() *ReceiptTaxBehaviors {
-	if p == nil {
-		return nil
-	}
-	return p.TaxBehavior
-}
-
-func (p *Payment) GetTaxRefundedAmount() *Money {
-	if p == nil {
-		return nil
-	}
-	return p.TaxRefundedAmount
+	return p.Tax
 }
 
 func (p *Payment) GetThreeDsVerified() bool {
@@ -49360,13 +49327,6 @@ func (p *Payment) SetPresentmentRefundedAmount(presentmentRefundedAmount *Money)
 	p.require(paymentFieldPresentmentRefundedAmount)
 }
 
-// SetPresentmentTaxAmount sets the PresentmentTaxAmount field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *Payment) SetPresentmentTaxAmount(presentmentTaxAmount *Money) {
-	p.PresentmentTaxAmount = presentmentTaxAmount
-	p.require(paymentFieldPresentmentTaxAmount)
-}
-
 // SetPresentmentTotal sets the PresentmentTotal field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
 func (p *Payment) SetPresentmentTotal(presentmentTotal *Money) {
@@ -49514,25 +49474,11 @@ func (p *Payment) SetSurcharge(surcharge *Money) {
 	p.require(paymentFieldSurcharge)
 }
 
-// SetTaxAmount sets the TaxAmount field and marks it as non-optional;
+// SetTax sets the Tax field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (p *Payment) SetTaxAmount(taxAmount *Money) {
-	p.TaxAmount = taxAmount
-	p.require(paymentFieldTaxAmount)
-}
-
-// SetTaxBehavior sets the TaxBehavior field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *Payment) SetTaxBehavior(taxBehavior *ReceiptTaxBehaviors) {
-	p.TaxBehavior = taxBehavior
-	p.require(paymentFieldTaxBehavior)
-}
-
-// SetTaxRefundedAmount sets the TaxRefundedAmount field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *Payment) SetTaxRefundedAmount(taxRefundedAmount *Money) {
-	p.TaxRefundedAmount = taxRefundedAmount
-	p.require(paymentFieldTaxRefundedAmount)
+func (p *Payment) SetTax(tax *PaymentTax) {
+	p.Tax = tax
+	p.require(paymentFieldTax)
 }
 
 // SetThreeDsVerified sets the ThreeDsVerified field and marks it as non-optional;
@@ -66317,6 +66263,435 @@ func NewPaymentRuleMatchActionFromString(s string) (PaymentRuleMatchAction, erro
 }
 
 func (p PaymentRuleMatchAction) Ptr() *PaymentRuleMatchAction {
+	return &p
+}
+
+var (
+	paymentTaxFieldAmount            = big.NewInt(1 << 0)
+	paymentTaxFieldBehavior          = big.NewInt(1 << 1)
+	paymentTaxFieldBreakdown         = big.NewInt(1 << 2)
+	paymentTaxFieldChargedAmount     = big.NewInt(1 << 3)
+	paymentTaxFieldPresentmentAmount = big.NewInt(1 << 4)
+	paymentTaxFieldRefundedAmount    = big.NewInt(1 << 5)
+)
+
+// paymentTaxNullableFields maps the wire names of PaymentTax's nullable fields (required or optional) to their field bits.
+var paymentTaxNullableFields = map[string]*big.Int{
+	"amount":             paymentTaxFieldAmount,
+	"behavior":           paymentTaxFieldBehavior,
+	"breakdown":          paymentTaxFieldBreakdown,
+	"charged_amount":     paymentTaxFieldChargedAmount,
+	"presentment_amount": paymentTaxFieldPresentmentAmount,
+}
+
+type PaymentTax struct {
+	// Total tax collected in the settlement `currency`, including any tax on buyer fees. Equals `charged_amount` when no currency conversion occurred. Refunds do not reduce this amount. Zero when tax calculated to zero. `null` when no tax amount was recorded.
+	Amount *Money `json:"amount,omitempty" url:"amount,omitempty"`
+	// How tax relates to `subtotal` and `total`. With `inclusive`, tax is already inside `subtotal` and `total`. With `exclusive`, tax is outside `subtotal` and added on top into `total`. `null` when no tax behavior was recorded.
+	Behavior  *ReceiptTaxBehaviors      `json:"behavior,omitempty" url:"behavior,omitempty"`
+	Breakdown []*PaymentTaxJurisdiction `json:"breakdown,omitempty" url:"breakdown,omitempty"`
+	// Total tax collected in the currency of `amount_charged`, including any tax on buyer fees. Equals `amount` when no currency conversion occurred. Equals `presentment_amount` when recorded and buyer fees carry no tax. The `amount` values in `breakdown` sum to this figure. Refunds do not reduce this amount. Zero when tax calculated to zero. `null` when no tax amount was recorded.
+	ChargedAmount *Money `json:"charged_amount,omitempty" url:"charged_amount,omitempty"`
+	// Tax collected on the items, in the currency displayed to the buyer (`presentment_total` and `amount_charged`). Excludes tax on buyer fees. Equals `charged_amount` when buyer fees carry no tax and this field is recorded. Refunds do not reduce this amount. Zero when tax calculated to zero. `null` when no presentment tax amount was recorded.
+	PresentmentAmount *Money `json:"presentment_amount,omitempty" url:"presentment_amount,omitempty"`
+	// Collected tax returned to the buyer so far, in the settlement `currency`. Matches the currency of `tax.amount` and the payment's `refunded_amount`. Refunds increase this field and leave `amount`, `charged_amount`, `presentment_amount`, and `breakdown` unchanged. Zero when no tax was collected or refunded.
+	RefundedAmount *Money `json:"refunded_amount" url:"refunded_amount"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (p *PaymentTax) GetAmount() *Money {
+	if p == nil {
+		return nil
+	}
+	return p.Amount
+}
+
+func (p *PaymentTax) GetBehavior() *ReceiptTaxBehaviors {
+	if p == nil {
+		return nil
+	}
+	return p.Behavior
+}
+
+func (p *PaymentTax) GetBreakdown() []*PaymentTaxJurisdiction {
+	if p == nil {
+		return nil
+	}
+	return p.Breakdown
+}
+
+func (p *PaymentTax) GetChargedAmount() *Money {
+	if p == nil {
+		return nil
+	}
+	return p.ChargedAmount
+}
+
+func (p *PaymentTax) GetPresentmentAmount() *Money {
+	if p == nil {
+		return nil
+	}
+	return p.PresentmentAmount
+}
+
+func (p *PaymentTax) GetRefundedAmount() *Money {
+	if p == nil {
+		return nil
+	}
+	return p.RefundedAmount
+}
+
+func (p *PaymentTax) GetExtraProperties() map[string]interface{} {
+	if p == nil {
+		return nil
+	}
+	return p.extraProperties
+}
+
+func (p *PaymentTax) require(field *big.Int) {
+	next := new(big.Int)
+	if p.explicitFields != nil {
+		next.Set(p.explicitFields)
+	}
+	next.Or(next, field)
+	p.explicitFields = next
+}
+
+// SetAmount sets the Amount field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PaymentTax) SetAmount(amount *Money) {
+	p.Amount = amount
+	p.require(paymentTaxFieldAmount)
+}
+
+// SetBehavior sets the Behavior field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PaymentTax) SetBehavior(behavior *ReceiptTaxBehaviors) {
+	p.Behavior = behavior
+	p.require(paymentTaxFieldBehavior)
+}
+
+// SetBreakdown sets the Breakdown field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PaymentTax) SetBreakdown(breakdown []*PaymentTaxJurisdiction) {
+	p.Breakdown = breakdown
+	p.require(paymentTaxFieldBreakdown)
+}
+
+// SetChargedAmount sets the ChargedAmount field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PaymentTax) SetChargedAmount(chargedAmount *Money) {
+	p.ChargedAmount = chargedAmount
+	p.require(paymentTaxFieldChargedAmount)
+}
+
+// SetPresentmentAmount sets the PresentmentAmount field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PaymentTax) SetPresentmentAmount(presentmentAmount *Money) {
+	p.PresentmentAmount = presentmentAmount
+	p.require(paymentTaxFieldPresentmentAmount)
+}
+
+// SetRefundedAmount sets the RefundedAmount field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PaymentTax) SetRefundedAmount(refundedAmount *Money) {
+	p.RefundedAmount = refundedAmount
+	p.require(paymentTaxFieldRefundedAmount)
+}
+
+func (p *PaymentTax) UnmarshalJSON(data []byte) error {
+	type unmarshaler PaymentTax
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*p = PaymentTax(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *p)
+	if err != nil {
+		return err
+	}
+	p.extraProperties = extraProperties
+	presentFields, err := internal.ExplicitFieldsFromJSON(data, paymentTaxNullableFields)
+	if err != nil {
+		return err
+	}
+	if presentFields != nil {
+		p.require(presentFields)
+	}
+	p.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (p *PaymentTax) MarshalJSON() ([]byte, error) {
+	type embed PaymentTax
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*p),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, p.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (p *PaymentTax) String() string {
+	if p == nil {
+		return "<nil>"
+	}
+	if len(p.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(p.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(p); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", p)
+}
+
+var (
+	paymentTaxJurisdictionFieldAmount        = big.NewInt(1 << 0)
+	paymentTaxJurisdictionFieldLabel         = big.NewInt(1 << 1)
+	paymentTaxJurisdictionFieldLevel         = big.NewInt(1 << 2)
+	paymentTaxJurisdictionFieldName          = big.NewInt(1 << 3)
+	paymentTaxJurisdictionFieldPercentage    = big.NewInt(1 << 4)
+	paymentTaxJurisdictionFieldTaxKind       = big.NewInt(1 << 5)
+	paymentTaxJurisdictionFieldTaxableAmount = big.NewInt(1 << 6)
+)
+
+// paymentTaxJurisdictionNullableFields maps the wire names of PaymentTaxJurisdiction's nullable fields (required or optional) to their field bits.
+var paymentTaxJurisdictionNullableFields = map[string]*big.Int{
+	"label":      paymentTaxJurisdictionFieldLabel,
+	"level":      paymentTaxJurisdictionFieldLevel,
+	"percentage": paymentTaxJurisdictionFieldPercentage,
+	"tax_kind":   paymentTaxJurisdictionFieldTaxKind,
+}
+
+type PaymentTaxJurisdiction struct {
+	// Tax collected at this rate, in the currency of `amount_charged`. All row `amount` values in `tax.breakdown` sum to `tax.charged_amount`. Unchanged after refunds.
+	Amount *Money `json:"amount" url:"amount"`
+	// Name that the tax provider gives the rate, for example `GENERAL STATE SALES TAX`. `null` when the tax provider names none.
+	Label *string `json:"label,omitempty" url:"label,omitempty"`
+	// Level of the jurisdiction that charges the tax. `null` when the tax provider reports no level, or a level outside this list.
+	Level *PaymentTaxJurisdictionLevel `json:"level,omitempty" url:"level,omitempty"`
+	// Name of the jurisdiction as the tax provider reports it, for example `Illinois` or `Chicago`. A country can appear as its ISO 3166-1 alpha-2 code.
+	Name string `json:"name" url:"name"`
+	// Tax rate as a percentage, where `6.25` means 6.25%. `null` when the tax provider reports no rate.
+	Percentage *float64 `json:"percentage,omitempty" url:"percentage,omitempty"`
+	// Kind of tax, for example `sales`, `vat` or `gst`. `null` when the tax provider names none.
+	TaxKind *string `json:"tax_kind,omitempty" url:"tax_kind,omitempty"`
+	// Pre-tax amount that this jurisdiction rate applies to, in the currency of `amount_charged`. Unchanged after refunds.
+	TaxableAmount *Money `json:"taxable_amount" url:"taxable_amount"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (p *PaymentTaxJurisdiction) GetAmount() *Money {
+	if p == nil {
+		return nil
+	}
+	return p.Amount
+}
+
+func (p *PaymentTaxJurisdiction) GetLabel() *string {
+	if p == nil {
+		return nil
+	}
+	return p.Label
+}
+
+func (p *PaymentTaxJurisdiction) GetLevel() *PaymentTaxJurisdictionLevel {
+	if p == nil {
+		return nil
+	}
+	return p.Level
+}
+
+func (p *PaymentTaxJurisdiction) GetName() string {
+	if p == nil {
+		return ""
+	}
+	return p.Name
+}
+
+func (p *PaymentTaxJurisdiction) GetPercentage() *float64 {
+	if p == nil {
+		return nil
+	}
+	return p.Percentage
+}
+
+func (p *PaymentTaxJurisdiction) GetTaxKind() *string {
+	if p == nil {
+		return nil
+	}
+	return p.TaxKind
+}
+
+func (p *PaymentTaxJurisdiction) GetTaxableAmount() *Money {
+	if p == nil {
+		return nil
+	}
+	return p.TaxableAmount
+}
+
+func (p *PaymentTaxJurisdiction) GetExtraProperties() map[string]interface{} {
+	if p == nil {
+		return nil
+	}
+	return p.extraProperties
+}
+
+func (p *PaymentTaxJurisdiction) require(field *big.Int) {
+	next := new(big.Int)
+	if p.explicitFields != nil {
+		next.Set(p.explicitFields)
+	}
+	next.Or(next, field)
+	p.explicitFields = next
+}
+
+// SetAmount sets the Amount field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PaymentTaxJurisdiction) SetAmount(amount *Money) {
+	p.Amount = amount
+	p.require(paymentTaxJurisdictionFieldAmount)
+}
+
+// SetLabel sets the Label field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PaymentTaxJurisdiction) SetLabel(label *string) {
+	p.Label = label
+	p.require(paymentTaxJurisdictionFieldLabel)
+}
+
+// SetLevel sets the Level field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PaymentTaxJurisdiction) SetLevel(level *PaymentTaxJurisdictionLevel) {
+	p.Level = level
+	p.require(paymentTaxJurisdictionFieldLevel)
+}
+
+// SetName sets the Name field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PaymentTaxJurisdiction) SetName(name string) {
+	p.Name = name
+	p.require(paymentTaxJurisdictionFieldName)
+}
+
+// SetPercentage sets the Percentage field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PaymentTaxJurisdiction) SetPercentage(percentage *float64) {
+	p.Percentage = percentage
+	p.require(paymentTaxJurisdictionFieldPercentage)
+}
+
+// SetTaxKind sets the TaxKind field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PaymentTaxJurisdiction) SetTaxKind(taxKind *string) {
+	p.TaxKind = taxKind
+	p.require(paymentTaxJurisdictionFieldTaxKind)
+}
+
+// SetTaxableAmount sets the TaxableAmount field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PaymentTaxJurisdiction) SetTaxableAmount(taxableAmount *Money) {
+	p.TaxableAmount = taxableAmount
+	p.require(paymentTaxJurisdictionFieldTaxableAmount)
+}
+
+func (p *PaymentTaxJurisdiction) UnmarshalJSON(data []byte) error {
+	type unmarshaler PaymentTaxJurisdiction
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*p = PaymentTaxJurisdiction(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *p)
+	if err != nil {
+		return err
+	}
+	p.extraProperties = extraProperties
+	presentFields, err := internal.ExplicitFieldsFromJSON(data, paymentTaxJurisdictionNullableFields)
+	if err != nil {
+		return err
+	}
+	if presentFields != nil {
+		p.require(presentFields)
+	}
+	p.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (p *PaymentTaxJurisdiction) MarshalJSON() ([]byte, error) {
+	type embed PaymentTaxJurisdiction
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*p),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, p.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (p *PaymentTaxJurisdiction) String() string {
+	if p == nil {
+		return "<nil>"
+	}
+	if len(p.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(p.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(p); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", p)
+}
+
+// Level of the jurisdiction that charges the tax. `null` when the tax provider reports no level, or a level outside this list.
+type PaymentTaxJurisdictionLevel string
+
+const (
+	PaymentTaxJurisdictionLevelCountry  PaymentTaxJurisdictionLevel = "country"
+	PaymentTaxJurisdictionLevelState    PaymentTaxJurisdictionLevel = "state"
+	PaymentTaxJurisdictionLevelProvince PaymentTaxJurisdictionLevel = "province"
+	PaymentTaxJurisdictionLevelCounty   PaymentTaxJurisdictionLevel = "county"
+	PaymentTaxJurisdictionLevelCity     PaymentTaxJurisdictionLevel = "city"
+	PaymentTaxJurisdictionLevelDistrict PaymentTaxJurisdictionLevel = "district"
+	PaymentTaxJurisdictionLevelSpecial  PaymentTaxJurisdictionLevel = "special"
+)
+
+func NewPaymentTaxJurisdictionLevelFromString(s string) (PaymentTaxJurisdictionLevel, error) {
+	switch s {
+	case "country":
+		return PaymentTaxJurisdictionLevelCountry, nil
+	case "state":
+		return PaymentTaxJurisdictionLevelState, nil
+	case "province":
+		return PaymentTaxJurisdictionLevelProvince, nil
+	case "county":
+		return PaymentTaxJurisdictionLevelCounty, nil
+	case "city":
+		return PaymentTaxJurisdictionLevelCity, nil
+	case "district":
+		return PaymentTaxJurisdictionLevelDistrict, nil
+	case "special":
+		return PaymentTaxJurisdictionLevelSpecial, nil
+	}
+	var t PaymentTaxJurisdictionLevel
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (p PaymentTaxJurisdictionLevel) Ptr() *PaymentTaxJurisdictionLevel {
 	return &p
 }
 
