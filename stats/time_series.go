@@ -12,23 +12,24 @@ import (
 )
 
 var (
-	buildTimeSeriesRequestFieldMetrics        = big.NewInt(1 << 0)
-	buildTimeSeriesRequestFieldMode           = big.NewInt(1 << 1)
-	buildTimeSeriesRequestFieldAccountID      = big.NewInt(1 << 2)
-	buildTimeSeriesRequestFieldAccountIDs     = big.NewInt(1 << 3)
-	buildTimeSeriesRequestFieldUserID         = big.NewInt(1 << 4)
-	buildTimeSeriesRequestFieldPeriod         = big.NewInt(1 << 5)
-	buildTimeSeriesRequestFieldFrom           = big.NewInt(1 << 6)
-	buildTimeSeriesRequestFieldTo             = big.NewInt(1 << 7)
-	buildTimeSeriesRequestFieldCompareTo      = big.NewInt(1 << 8)
-	buildTimeSeriesRequestFieldBreakdownBy    = big.NewInt(1 << 9)
-	buildTimeSeriesRequestFieldBreakdownLimit = big.NewInt(1 << 10)
-	buildTimeSeriesRequestFieldWindow         = big.NewInt(1 << 11)
-	buildTimeSeriesRequestFieldInterval       = big.NewInt(1 << 12)
+	buildTimeSeriesRequestFieldMetric            = big.NewInt(1 << 0)
+	buildTimeSeriesRequestFieldAdditionalMetrics = big.NewInt(1 << 1)
+	buildTimeSeriesRequestFieldMode              = big.NewInt(1 << 2)
+	buildTimeSeriesRequestFieldAccountID         = big.NewInt(1 << 3)
+	buildTimeSeriesRequestFieldAccountIDs        = big.NewInt(1 << 4)
+	buildTimeSeriesRequestFieldUserID            = big.NewInt(1 << 5)
+	buildTimeSeriesRequestFieldPeriod            = big.NewInt(1 << 6)
+	buildTimeSeriesRequestFieldFrom              = big.NewInt(1 << 7)
+	buildTimeSeriesRequestFieldTo                = big.NewInt(1 << 8)
+	buildTimeSeriesRequestFieldCompareTo         = big.NewInt(1 << 9)
+	buildTimeSeriesRequestFieldBreakdownBy       = big.NewInt(1 << 10)
+	buildTimeSeriesRequestFieldBreakdownLimit    = big.NewInt(1 << 11)
+	buildTimeSeriesRequestFieldWindow            = big.NewInt(1 << 12)
+	buildTimeSeriesRequestFieldInterval          = big.NewInt(1 << 13)
 )
 
 type BuildTimeSeriesRequest struct {
-	// Comma-separated keys of 1 to 10 metrics. List the metrics with `GET /stats`.
+	// Key of the primary metric to read. List the metrics with `GET /stats`.
 	//
 	// | Metric | Description |
 	// | --- | --- |
@@ -39,7 +40,9 @@ type BuildTimeSeriesRequest struct {
 	// | `member_count` | Number of members of the account, without drafted members. By `metadata_key`, the number of the account's newest 50,000 members that have each metadata key, for at most 500 keys. Filtered by `metadata_key`, the number of those newest members that have at least one of the keys. |
 	// | `network_volume_usd` | Network volume in US dollars. With mode=global, across Whop. With mode=platforms and account_id, of the connected accounts of that platform. With mode=partners and account_id, of the businesses that the team of that partner organization referred. It counts each referred business from the UTC day the organization first referred it, also after the referral expires. Without a mode, of the account named. |
 	// | `partners_payouts_usd` | What partners are paid on businesses' sales and other income, in US dollars, at the time each payout was created. A payout counts at its projected amount until it settles, then at the amount paid. It counts first tier, second tier, blueprint and deal participant payouts that are awaiting settlement, pending or completed, commission advances included. With mode=global, across Whop. With mode=partners and account_id, the payouts credited to that partner organization, each under the business it was earned on or that business's parent. |
-	Metrics string `json:"-" url:"metrics"`
+	Metric string `json:"-" url:"-"`
+	// Comma-separated keys of additional metrics to read alongside `metric`. A request can read at most 10 metrics in total, including `metric`.
+	AdditionalMetrics *string `json:"-" url:"additional_metrics,omitempty"`
 	// Whose figures to read. Each metric must have the mode. Defaults to `owner`, the account or user named.
 	Mode *BuildTimeSeriesRequestMode `json:"-" url:"mode,omitempty"`
 	// Account to read, prefixed `biz_`. Defaults to the account of your credential.
@@ -94,11 +97,18 @@ func (b *BuildTimeSeriesRequest) require(field *big.Int) {
 	b.explicitFields = next
 }
 
-// SetMetrics sets the Metrics field and marks it as non-optional;
+// SetMetric sets the Metric field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (b *BuildTimeSeriesRequest) SetMetrics(metrics string) {
-	b.Metrics = metrics
-	b.require(buildTimeSeriesRequestFieldMetrics)
+func (b *BuildTimeSeriesRequest) SetMetric(metric string) {
+	b.Metric = metric
+	b.require(buildTimeSeriesRequestFieldMetric)
+}
+
+// SetAdditionalMetrics sets the AdditionalMetrics field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (b *BuildTimeSeriesRequest) SetAdditionalMetrics(additionalMetrics *string) {
+	b.AdditionalMetrics = additionalMetrics
+	b.require(buildTimeSeriesRequestFieldAdditionalMetrics)
 }
 
 // SetMode sets the Mode field and marks it as non-optional;

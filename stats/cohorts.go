@@ -11,20 +11,21 @@ import (
 )
 
 var (
-	buildCohortsRequestFieldMetrics   = big.NewInt(1 << 0)
-	buildCohortsRequestFieldMode      = big.NewInt(1 << 1)
-	buildCohortsRequestFieldAccountID = big.NewInt(1 << 2)
-	buildCohortsRequestFieldUserID    = big.NewInt(1 << 3)
-	buildCohortsRequestFieldPeriod    = big.NewInt(1 << 4)
-	buildCohortsRequestFieldFrom      = big.NewInt(1 << 5)
-	buildCohortsRequestFieldTo        = big.NewInt(1 << 6)
-	buildCohortsRequestFieldAnchor    = big.NewInt(1 << 7)
-	buildCohortsRequestFieldInterval  = big.NewInt(1 << 8)
-	buildCohortsRequestFieldAges      = big.NewInt(1 << 9)
+	buildCohortsRequestFieldMetric            = big.NewInt(1 << 0)
+	buildCohortsRequestFieldAdditionalMetrics = big.NewInt(1 << 1)
+	buildCohortsRequestFieldMode              = big.NewInt(1 << 2)
+	buildCohortsRequestFieldAccountID         = big.NewInt(1 << 3)
+	buildCohortsRequestFieldUserID            = big.NewInt(1 << 4)
+	buildCohortsRequestFieldPeriod            = big.NewInt(1 << 5)
+	buildCohortsRequestFieldFrom              = big.NewInt(1 << 6)
+	buildCohortsRequestFieldTo                = big.NewInt(1 << 7)
+	buildCohortsRequestFieldAnchor            = big.NewInt(1 << 8)
+	buildCohortsRequestFieldInterval          = big.NewInt(1 << 9)
+	buildCohortsRequestFieldAges              = big.NewInt(1 << 10)
 )
 
 type BuildCohortsRequest struct {
-	// Comma-separated keys of 1 to 10 metrics. List the metrics with `GET /stats`.
+	// Key of the primary metric to read. List the metrics with `GET /stats`.
 	//
 	// | Metric | Description |
 	// | --- | --- |
@@ -35,7 +36,9 @@ type BuildCohortsRequest struct {
 	// | `member_count` | Number of members of the account, without drafted members. By `metadata_key`, the number of the account's newest 50,000 members that have each metadata key, for at most 500 keys. Filtered by `metadata_key`, the number of those newest members that have at least one of the keys. |
 	// | `network_volume_usd` | Network volume in US dollars. With mode=global, across Whop. With mode=platforms and account_id, of the connected accounts of that platform. With mode=partners and account_id, of the businesses that the team of that partner organization referred. It counts each referred business from the UTC day the organization first referred it, also after the referral expires. Without a mode, of the account named. |
 	// | `partners_payouts_usd` | What partners are paid on businesses' sales and other income, in US dollars, at the time each payout was created. A payout counts at its projected amount until it settles, then at the amount paid. It counts first tier, second tier, blueprint and deal participant payouts that are awaiting settlement, pending or completed, commission advances included. With mode=global, across Whop. With mode=partners and account_id, the payouts credited to that partner organization, each under the business it was earned on or that business's parent. |
-	Metrics string `json:"-" url:"metrics"`
+	Metric string `json:"-" url:"-"`
+	// Comma-separated keys of additional metrics to read alongside `metric`. A request can read at most 10 metrics in total, including `metric`.
+	AdditionalMetrics *string `json:"-" url:"additional_metrics,omitempty"`
 	// Whose figures to read. Each metric must have the mode. Defaults to `owner`, the account or user named.
 	Mode *BuildCohortsRequestMode `json:"-" url:"mode,omitempty"`
 	// Account to read, prefixed `biz_`. Defaults to the account of your credential.
@@ -68,11 +71,18 @@ func (b *BuildCohortsRequest) require(field *big.Int) {
 	b.explicitFields = next
 }
 
-// SetMetrics sets the Metrics field and marks it as non-optional;
+// SetMetric sets the Metric field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (b *BuildCohortsRequest) SetMetrics(metrics string) {
-	b.Metrics = metrics
-	b.require(buildCohortsRequestFieldMetrics)
+func (b *BuildCohortsRequest) SetMetric(metric string) {
+	b.Metric = metric
+	b.require(buildCohortsRequestFieldMetric)
+}
+
+// SetAdditionalMetrics sets the AdditionalMetrics field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (b *BuildCohortsRequest) SetAdditionalMetrics(additionalMetrics *string) {
+	b.AdditionalMetrics = additionalMetrics
+	b.require(buildCohortsRequestFieldAdditionalMetrics)
 }
 
 // SetMode sets the Mode field and marks it as non-optional;

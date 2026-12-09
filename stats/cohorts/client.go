@@ -21,7 +21,7 @@ type Client struct {
 
 func NewClient(options *core.RequestOptions) *Client {
 	if options.APIVersionDate == nil {
-		apiVersionDateDefault := "2026-12-08-3"
+		apiVersionDateDefault := "2026-12-08-4"
 		options.APIVersionDate = &apiVersionDateDefault
 	}
 	return &Client{
@@ -38,12 +38,12 @@ func NewClient(options *core.RequestOptions) *Client {
 	}
 }
 
-// Builds cohorts of the metrics you name. A cohort is the owners whose anchor falls in the same interval. Each point is the value of the cohort at one age. An age is a whole interval since the start of the cohort. List the anchors and intervals of each metric with `GET /stats`.
+// Builds cohorts of the metric in the path and any `additional_metrics`. A cohort is the owners whose anchor falls in the same interval. Each point is the value of the cohort at one age. An age is a whole interval since the start of the cohort. List the anchors and intervals of each metric with `GET /stats`.
 //
 // Example:
 //
 //	request := &stats.BuildCohortsRequest{
-//	    Metrics: "metrics",
+//	    Metric: "metric",
 //	    Anchor: "first_network_volume_usd",
 //	    Interval: stats.BuildCohortsRequestIntervalDay,
 //	    Ages: whopsdk.String(

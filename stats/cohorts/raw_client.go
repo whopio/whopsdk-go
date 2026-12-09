@@ -51,7 +51,10 @@ func (r *RawClient) Build(
 		),
 		"https://api.whop.com/api/v1",
 	)
-	endpointURL := baseURL + "/stats/cohorts"
+	endpointURL := internal.EncodeURL(
+		baseURL+"/stats/%v/cohorts",
+		request.Metric,
+	)
 	queryParams, err := internal.QueryValues(request)
 	if err != nil {
 		return nil, err

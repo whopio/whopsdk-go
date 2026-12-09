@@ -21,7 +21,7 @@ type Client struct {
 
 func NewClient(options *core.RequestOptions) *Client {
 	if options.APIVersionDate == nil {
-		apiVersionDateDefault := "2026-12-08-3"
+		apiVersionDateDefault := "2026-12-08-4"
 		options.APIVersionDate = &apiVersionDateDefault
 	}
 	return &Client{
@@ -36,33 +36,6 @@ func NewClient(options *core.RequestOptions) *Client {
 			},
 		),
 	}
-}
-
-// Builds a report of the metrics you name, with one value for each metric over the period. With `breakdown_by`, each period has one row for each value of the property, ranked by `order`. To get a value for each interval, use `GET /stats/time_series`.
-//
-// Example:
-//
-//	request := &stats.BuildReportsRequest{
-//	    Metrics: "metrics",
-//	}
-//	client.Stats.Reports.Build(
-//	    context.TODO(),
-//	    request,
-//	)
-func (c *Client) Build(
-	ctx context.Context,
-	request *stats.BuildReportsRequest,
-	opts ...option.RequestOption,
-) (*stats.BuildReportsResponse, error) {
-	response, err := c.WithRawResponse.Build(
-		ctx,
-		request,
-		opts...,
-	)
-	if err != nil {
-		return nil, err
-	}
-	return response.Body, nil
 }
 
 // The revenue lines charged to the businesses that the team of a partner business referred. Each row shows the commission paid to the partner business on that line. Lines that share an income source show the whole commission of that source. A team member who is not an owner sees only the referrals of their own team. While a day of the window is still being read, `commission` and `paid` are `null` on every row. A line may be missing. The days fill within minutes, so read the report again.
@@ -107,6 +80,33 @@ func (c *Client) PlatformTrends(
 	opts ...option.RequestOption,
 ) (*stats.PlatformTrendsReportsResponse, error) {
 	response, err := c.WithRawResponse.PlatformTrends(
+		ctx,
+		request,
+		opts...,
+	)
+	if err != nil {
+		return nil, err
+	}
+	return response.Body, nil
+}
+
+// Builds a report of the metric in the path and any `additional_metrics`, with one value for each metric over the period. With `breakdown_by`, each period has one row for each value of the property, ranked by `order`. To get a value for each interval, use `GET /stats/{metric}/time_series`.
+//
+// Example:
+//
+//	request := &stats.BuildReportsRequest{
+//	    Metric: "metric",
+//	}
+//	client.Stats.Reports.Build(
+//	    context.TODO(),
+//	    request,
+//	)
+func (c *Client) Build(
+	ctx context.Context,
+	request *stats.BuildReportsRequest,
+	opts ...option.RequestOption,
+) (*stats.BuildReportsResponse, error) {
+	response, err := c.WithRawResponse.Build(
 		ctx,
 		request,
 		opts...,

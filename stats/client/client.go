@@ -16,9 +16,9 @@ import (
 
 type Client struct {
 	WithRawResponse *RawClient
-	Cohorts         *cohorts.Client
 	Reports         *reports.Client
 	TimeSeries      *timeseries.Client
+	Cohorts         *cohorts.Client
 
 	options *core.RequestOptions
 	baseURL string
@@ -27,13 +27,13 @@ type Client struct {
 
 func NewClient(options *core.RequestOptions) *Client {
 	if options.APIVersionDate == nil {
-		apiVersionDateDefault := "2026-12-08-3"
+		apiVersionDateDefault := "2026-12-08-4"
 		options.APIVersionDate = &apiVersionDateDefault
 	}
 	return &Client{
-		Cohorts:         cohorts.NewClient(options),
 		Reports:         reports.NewClient(options),
 		TimeSeries:      timeseries.NewClient(options),
+		Cohorts:         cohorts.NewClient(options),
 		WithRawResponse: NewRawClient(options),
 		options:         options,
 		baseURL:         options.BaseURL,
@@ -47,7 +47,7 @@ func NewClient(options *core.RequestOptions) *Client {
 	}
 }
 
-// Lists the metrics that `GET /stats/time_series`, `GET /stats/reports` and `GET /stats/cohorts` read, with the unit, intervals, aggregations, properties, modes and cohort anchors of each.
+// Lists the metrics that `GET /stats/{metric}/time_series`, `GET /stats/{metric}/reports` and `GET /stats/{metric}/cohorts` read, with the unit, intervals, aggregations, properties, modes and cohort anchors of each.
 //
 // Example:
 //

@@ -14,13 +14,13 @@ var ErrorCodes internal.ErrorCodes = internal.ErrorCodes{
 			APIError: apiError,
 		}
 	},
-	401: func(apiError *core.APIError) error {
-		return &whopsdk.UnauthorizedError{
+	403: func(apiError *core.APIError) error {
+		return &whopsdk.ForbiddenError{
 			APIError: apiError,
 		}
 	},
-	403: func(apiError *core.APIError) error {
-		return &whopsdk.ForbiddenError{
+	401: func(apiError *core.APIError) error {
+		return &whopsdk.UnauthorizedError{
 			APIError: apiError,
 		}
 	},

@@ -77,32 +77,6 @@ func VerifyRequestCount(
 	require.Equal(t, expected, len(result.Requests))
 }
 
-func TestStatsReportsBuildWithWireMock(
-	t *testing.T,
-) {
-	WireMockBaseURL := os.Getenv("WIREMOCK_URL")
-	if WireMockBaseURL == "" {
-		WireMockBaseURL = "http://localhost:8080"
-	}
-	client := client.NewWhop(
-		option.WithBaseURL(WireMockBaseURL),
-		option.WithToken("test-token"),
-	)
-	request := &stats.BuildReportsRequest{
-		Metrics: "metrics",
-	}
-	_, invocationErr := client.Stats.Reports.Build(
-		context.TODO(),
-		request,
-		option.WithHTTPHeader(
-			http.Header{"X-Test-Id": []string{"TestStatsReportsBuildWithWireMock"}},
-		),
-	)
-
-	require.NoError(t, invocationErr, "Client method call should succeed")
-	VerifyRequestCount(t, "TestStatsReportsBuildWithWireMock", "GET", "/stats/reports", map[string]interface{}{"metrics": "metrics"}, 1)
-}
-
 func TestStatsReportsPartnerRevenueLinesWithWireMock(
 	t *testing.T,
 ) {
@@ -151,4 +125,30 @@ func TestStatsReportsPlatformTrendsWithWireMock(
 
 	require.NoError(t, invocationErr, "Client method call should succeed")
 	VerifyRequestCount(t, "TestStatsReportsPlatformTrendsWithWireMock", "GET", "/stats/reports/platform_trends", nil, 1)
+}
+
+func TestStatsReportsBuildWithWireMock(
+	t *testing.T,
+) {
+	WireMockBaseURL := os.Getenv("WIREMOCK_URL")
+	if WireMockBaseURL == "" {
+		WireMockBaseURL = "http://localhost:8080"
+	}
+	client := client.NewWhop(
+		option.WithBaseURL(WireMockBaseURL),
+		option.WithToken("test-token"),
+	)
+	request := &stats.BuildReportsRequest{
+		Metric: "metric",
+	}
+	_, invocationErr := client.Stats.Reports.Build(
+		context.TODO(),
+		request,
+		option.WithHTTPHeader(
+			http.Header{"X-Test-Id": []string{"TestStatsReportsBuildWithWireMock"}},
+		),
+	)
+
+	require.NoError(t, invocationErr, "Client method call should succeed")
+	VerifyRequestCount(t, "TestStatsReportsBuildWithWireMock", "GET", "/stats/metric/reports", nil, 1)
 }

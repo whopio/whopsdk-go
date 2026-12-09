@@ -17362,7 +17362,7 @@
       },
       "response": {
         "status": 200,
-        "body": "{\n  \"data\": [\n    {\n      \"api_version\": \"v1\",\n      \"api_version_date\": \"2026-12-08-3\",\n      \"child_resource_events\": false,\n      \"consecutive_failures\": 0,\n      \"created_at\": \"2026-01-01T12:00:00.000Z\",\n      \"disabled_at\": \"2026-01-01T12:00:00.000Z\",\n      \"disabled_reason\": \"delivery_failures\",\n      \"enabled\": false,\n      \"events\": [\n        \"account.updated\"\n      ],\n      \"failing_since\": \"2026-01-01T12:00:00.000Z\",\n      \"id\": \"hook_xxxxxxxxxxxxxx\",\n      \"last_failure_at\": \"2026-01-01T12:00:00.000Z\",\n      \"resource_id\": \"biz_xxxxxxxxxxxxxx\",\n      \"title\": \"title\",\n      \"url\": \"https://shinetime.example/whop\",\n      \"webhook_secret\": \"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\"\n    }\n  ],\n  \"page_info\": {\n    \"end_cursor\": \"end_cursor\",\n    \"has_next_page\": false,\n    \"has_previous_page\": false,\n    \"start_cursor\": \"WyJjdXJzb3IiLDFd\"\n  }\n}",
+        "body": "{\n  \"data\": [\n    {\n      \"api_version\": \"v1\",\n      \"api_version_date\": \"2026-12-08-4\",\n      \"child_resource_events\": false,\n      \"consecutive_failures\": 0,\n      \"created_at\": \"2026-01-01T12:00:00.000Z\",\n      \"disabled_at\": \"2026-01-01T12:00:00.000Z\",\n      \"disabled_reason\": \"delivery_failures\",\n      \"enabled\": false,\n      \"events\": [\n        \"account.updated\"\n      ],\n      \"failing_since\": \"2026-01-01T12:00:00.000Z\",\n      \"id\": \"hook_xxxxxxxxxxxxxx\",\n      \"last_failure_at\": \"2026-01-01T12:00:00.000Z\",\n      \"resource_id\": \"biz_xxxxxxxxxxxxxx\",\n      \"title\": \"title\",\n      \"url\": \"https://shinetime.example/whop\",\n      \"webhook_secret\": \"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\"\n    }\n  ],\n  \"page_info\": {\n    \"end_cursor\": \"end_cursor\",\n    \"has_next_page\": false,\n    \"has_previous_page\": false,\n    \"start_cursor\": \"WyJjdXJzb3IiLDFd\"\n  }\n}",
         "headers": {
           "Content-Type": "application/json"
         }
@@ -17394,7 +17394,7 @@
       },
       "response": {
         "status": 200,
-        "body": "{\n  \"api_version\": \"v1\",\n  \"api_version_date\": \"2026-12-08-3\",\n  \"child_resource_events\": false,\n  \"consecutive_failures\": 9,\n  \"created_at\": \"2026-01-01T12:00:00.000Z\",\n  \"disabled_at\": \"2026-01-01T12:00:00.000Z\",\n  \"disabled_reason\": \"delivery_failures\",\n  \"enabled\": false,\n  \"events\": [\n    \"account.updated\"\n  ],\n  \"failing_since\": \"2026-01-01T12:00:00.000Z\",\n  \"id\": \"hook_xxxxxxxxxxxxxx\",\n  \"last_failure_at\": \"2026-01-01T12:00:00.000Z\",\n  \"resource_id\": \"biz_xxxxxxxxxxxxxx\",\n  \"testable_events\": [\n    \"account.updated\"\n  ],\n  \"title\": \"Production\",\n  \"url\": \"https://example.com/hooks\",\n  \"webhook_secret\": \"ws_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\"\n}",
+        "body": "{\n  \"api_version\": \"v1\",\n  \"api_version_date\": \"2026-12-08-4\",\n  \"child_resource_events\": false,\n  \"consecutive_failures\": 9,\n  \"created_at\": \"2026-01-01T12:00:00.000Z\",\n  \"disabled_at\": \"2026-01-01T12:00:00.000Z\",\n  \"disabled_reason\": \"delivery_failures\",\n  \"enabled\": false,\n  \"events\": [\n    \"account.updated\"\n  ],\n  \"failing_since\": \"2026-01-01T12:00:00.000Z\",\n  \"id\": \"hook_xxxxxxxxxxxxxx\",\n  \"last_failure_at\": \"2026-01-01T12:00:00.000Z\",\n  \"resource_id\": \"biz_xxxxxxxxxxxxxx\",\n  \"testable_events\": [\n    \"account.updated\"\n  ],\n  \"title\": \"Production\",\n  \"url\": \"https://example.com/hooks\",\n  \"webhook_secret\": \"ws_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\"\n}",
         "headers": {
           "Content-Type": "application/json"
         }
@@ -17430,7 +17430,7 @@
       },
       "response": {
         "status": 200,
-        "body": "{\n  \"api_version\": \"v1\",\n  \"api_version_date\": \"2026-12-08-3\",\n  \"child_resource_events\": false,\n  \"consecutive_failures\": 9,\n  \"created_at\": \"2026-01-01T12:00:00.000Z\",\n  \"disabled_at\": \"2026-01-01T12:00:00.000Z\",\n  \"disabled_reason\": \"delivery_failures\",\n  \"enabled\": false,\n  \"events\": [\n    \"account.updated\"\n  ],\n  \"failing_since\": \"2026-01-01T12:00:00.000Z\",\n  \"id\": \"hook_xxxxxxxxxxxxxx\",\n  \"last_failure_at\": \"2026-01-01T12:00:00.000Z\",\n  \"resource_id\": \"biz_xxxxxxxxxxxxxx\",\n  \"testable_events\": [\n    \"account.updated\"\n  ],\n  \"title\": \"Production\",\n  \"url\": \"https://example.com/hooks\",\n  \"webhook_secret\": \"ws_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\"\n}",
+        "body": "{\n  \"api_version\": \"v1\",\n  \"api_version_date\": \"2026-12-08-4\",\n  \"child_resource_events\": false,\n  \"consecutive_failures\": 9,\n  \"created_at\": \"2026-01-01T12:00:00.000Z\",\n  \"disabled_at\": \"2026-01-01T12:00:00.000Z\",\n  \"disabled_reason\": \"delivery_failures\",\n  \"enabled\": false,\n  \"events\": [\n    \"account.updated\"\n  ],\n  \"failing_since\": \"2026-01-01T12:00:00.000Z\",\n  \"id\": \"hook_xxxxxxxxxxxxxx\",\n  \"last_failure_at\": \"2026-01-01T12:00:00.000Z\",\n  \"resource_id\": \"biz_xxxxxxxxxxxxxx\",\n  \"testable_events\": [\n    \"account.updated\"\n  ],\n  \"title\": \"Production\",\n  \"url\": \"https://example.com/hooks\",\n  \"webhook_secret\": \"ws_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\"\n}",
         "headers": {
           "Content-Type": "application/json"
         }
@@ -17502,7 +17502,7 @@
       },
       "response": {
         "status": 200,
-        "body": "{\n  \"api_version\": \"v1\",\n  \"api_version_date\": \"2026-12-08-3\",\n  \"child_resource_events\": false,\n  \"consecutive_failures\": 9,\n  \"created_at\": \"2026-01-01T12:00:00.000Z\",\n  \"disabled_at\": \"2026-01-01T12:00:00.000Z\",\n  \"disabled_reason\": \"delivery_failures\",\n  \"enabled\": false,\n  \"events\": [\n    \"account.updated\"\n  ],\n  \"failing_since\": \"2026-01-01T12:00:00.000Z\",\n  \"id\": \"hook_xxxxxxxxxxxxxx\",\n  \"last_failure_at\": \"2026-01-01T12:00:00.000Z\",\n  \"resource_id\": \"biz_xxxxxxxxxxxxxx\",\n  \"testable_events\": [\n    \"account.updated\"\n  ],\n  \"title\": \"Production\",\n  \"url\": \"https://example.com/hooks\",\n  \"webhook_secret\": \"ws_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\"\n}",
+        "body": "{\n  \"api_version\": \"v1\",\n  \"api_version_date\": \"2026-12-08-4\",\n  \"child_resource_events\": false,\n  \"consecutive_failures\": 9,\n  \"created_at\": \"2026-01-01T12:00:00.000Z\",\n  \"disabled_at\": \"2026-01-01T12:00:00.000Z\",\n  \"disabled_reason\": \"delivery_failures\",\n  \"enabled\": false,\n  \"events\": [\n    \"account.updated\"\n  ],\n  \"failing_since\": \"2026-01-01T12:00:00.000Z\",\n  \"id\": \"hook_xxxxxxxxxxxxxx\",\n  \"last_failure_at\": \"2026-01-01T12:00:00.000Z\",\n  \"resource_id\": \"biz_xxxxxxxxxxxxxx\",\n  \"testable_events\": [\n    \"account.updated\"\n  ],\n  \"title\": \"Production\",\n  \"url\": \"https://example.com/hooks\",\n  \"webhook_secret\": \"ws_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\"\n}",
         "headers": {
           "Content-Type": "application/json"
         }
@@ -19060,89 +19060,6 @@
       }
     },
     {
-      "id": "b8228d91-4434-4e92-abea-bcc399fc273e",
-      "name": "Build Cohorts - default",
-      "request": {
-        "urlPathTemplate": "/stats/cohorts",
-        "method": "GET",
-        "headers": {
-          "Authorization": {
-            "matches": "Bearer .+"
-          }
-        },
-        "queryParameters": {
-          "metrics": {
-            "equalTo": "metrics"
-          },
-          "anchor": {
-            "equalTo": "first_network_volume_usd"
-          },
-          "interval": {
-            "equalTo": "day"
-          },
-          "ages": {
-            "equalTo": "0,1,2,3,6"
-          }
-        }
-      },
-      "response": {
-        "status": 200,
-        "body": "{\n  \"data\": {\n    \"anchor\": \"first_network_volume_usd\",\n    \"cohorts\": [\n      {\n        \"cohort\": \"2026-01-01\",\n        \"points\": [\n          {\n            \"age\": 0,\n            \"complete\": true,\n            \"from\": \"2026-01-01T12:00:00.000Z\",\n            \"to\": \"2026-01-01T12:00:00.000Z\"\n          }\n        ],\n        \"size\": null\n      }\n    ],\n    \"columns\": [\n      {\n        \"key\": \"network_volume_usd\",\n        \"type\": \"property\"\n      }\n    ],\n    \"data_as_of\": \"2026-01-01T12:00:00.000Z\",\n    \"interval\": \"month\"\n  }\n}",
-        "headers": {
-          "Content-Type": "application/json"
-        }
-      },
-      "uuid": "b8228d91-4434-4e92-abea-bcc399fc273e",
-      "persistent": true,
-      "priority": 3,
-      "metadata": {
-        "mocklab": {
-          "created": {
-            "at": "2020-01-01T00:00:00.000Z",
-            "via": "SYSTEM"
-          }
-        }
-      },
-      "postServeActions": []
-    },
-    {
-      "id": "7724a58e-530b-40b1-a024-70598cdcc828",
-      "name": "Build Report - default",
-      "request": {
-        "urlPathTemplate": "/stats/reports",
-        "method": "GET",
-        "headers": {
-          "Authorization": {
-            "matches": "Bearer .+"
-          }
-        },
-        "queryParameters": {
-          "metrics": {
-            "equalTo": "metrics"
-          }
-        }
-      },
-      "response": {
-        "status": 200,
-        "body": "{\n  \"data\": {\n    \"breakdown_by\": \"source\",\n    \"columns\": [\n      {\n        \"key\": \"network_volume_usd\",\n        \"type\": \"property\"\n      }\n    ],\n    \"data_as_of\": \"2026-01-01T12:00:00.000Z\",\n    \"periods\": [\n      {\n        \"period\": {\n          \"from\": \"2026-01-01T12:00:00.000Z\",\n          \"key\": \"30d\",\n          \"time_zone\": \"Etc/UTC\",\n          \"to\": \"2026-01-01T12:00:00.000Z\"\n        },\n        \"rows\": [\n          {\n            \"network_volume_usd\": {\n              \"amount\": \"300.00\",\n              \"currency\": \"usd\",\n              \"decimals\": 2,\n              \"display_decimals\": 2\n            },\n            \"source\": {\n              \"id\": \"payments\",\n              \"name\": \"Payments\"\n            }\n          }\n        ]\n      }\n    ]\n  },\n  \"page_info\": {\n    \"end_cursor\": \"end_cursor\",\n    \"has_next_page\": false,\n    \"has_previous_page\": false,\n    \"start_cursor\": \"MQ\"\n  }\n}",
-        "headers": {
-          "Content-Type": "application/json"
-        }
-      },
-      "uuid": "7724a58e-530b-40b1-a024-70598cdcc828",
-      "persistent": true,
-      "priority": 3,
-      "metadata": {
-        "mocklab": {
-          "created": {
-            "at": "2020-01-01T00:00:00.000Z",
-            "via": "SYSTEM"
-          }
-        }
-      },
-      "postServeActions": []
-    },
-    {
       "id": "297d91f7-e9d8-49d4-bf03-e52d50d418d2",
       "name": "Retrieve Partner Revenue Lines - default",
       "request": {
@@ -19212,33 +19129,30 @@
       "postServeActions": []
     },
     {
-      "id": "11614fc7-9f69-40c4-a3c9-f9aa9391c5d6",
-      "name": "Build Time Series - default",
+      "id": "be071bc4-d0b6-4874-8a3f-48ff91de859e",
+      "name": "Build Report - default",
       "request": {
-        "urlPathTemplate": "/stats/time_series",
+        "urlPathTemplate": "/stats/{metric}/reports",
         "method": "GET",
         "headers": {
           "Authorization": {
             "matches": "Bearer .+"
           }
         },
-        "queryParameters": {
-          "metrics": {
-            "equalTo": "metrics"
-          },
-          "interval": {
-            "equalTo": "hour"
+        "pathParameters": {
+          "metric": {
+            "equalTo": "metric"
           }
         }
       },
       "response": {
         "status": 200,
-        "body": "{\n  \"data\": {\n    \"breakdown_by\": \"source\",\n    \"columns\": [\n      {\n        \"key\": \"network_volume_usd\",\n        \"type\": \"property\"\n      }\n    ],\n    \"data_as_of\": \"2026-01-01T12:00:00.000Z\",\n    \"interval\": \"day\",\n    \"periods\": [\n      {\n        \"period\": {\n          \"from\": \"2026-01-01T12:00:00.000Z\",\n          \"key\": \"30d\",\n          \"time_zone\": \"Etc/UTC\",\n          \"to\": \"2026-01-01T12:00:00.000Z\"\n        },\n        \"rows\": [\n          {\n            \"interval_start\": \"2026-01-01T12:00:00.000Z\"\n          }\n        ]\n      }\n    ]\n  }\n}",
+        "body": "{\n  \"data\": {\n    \"breakdown_by\": \"source\",\n    \"columns\": [\n      {\n        \"key\": \"network_volume_usd\",\n        \"type\": \"property\"\n      }\n    ],\n    \"data_as_of\": \"2026-01-01T12:00:00.000Z\",\n    \"periods\": [\n      {\n        \"period\": {\n          \"from\": \"2026-01-01T12:00:00.000Z\",\n          \"key\": \"30d\",\n          \"time_zone\": \"Etc/UTC\",\n          \"to\": \"2026-01-01T12:00:00.000Z\"\n        },\n        \"rows\": [\n          {\n            \"network_volume_usd\": {\n              \"amount\": \"300.00\",\n              \"currency\": \"usd\",\n              \"decimals\": 2,\n              \"display_decimals\": 2\n            },\n            \"source\": {\n              \"id\": \"payments\",\n              \"name\": \"Payments\"\n            }\n          }\n        ]\n      }\n    ]\n  },\n  \"page_info\": {\n    \"end_cursor\": \"end_cursor\",\n    \"has_next_page\": false,\n    \"has_previous_page\": false,\n    \"start_cursor\": \"MQ\"\n  }\n}",
         "headers": {
           "Content-Type": "application/json"
         }
       },
-      "uuid": "11614fc7-9f69-40c4-a3c9-f9aa9391c5d6",
+      "uuid": "be071bc4-d0b6-4874-8a3f-48ff91de859e",
       "persistent": true,
       "priority": 3,
       "metadata": {
@@ -19248,8 +19162,7 @@
             "via": "SYSTEM"
           }
         }
-      },
-      "postServeActions": []
+      }
     },
     {
       "id": "5c689939-2fc1-4f33-85a4-17db9dffab4d",
@@ -19319,6 +19232,94 @@
         }
       },
       "uuid": "5c689939-2fc1-4f33-85a4-17db9dffab4d",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
+      "id": "6fe28fb8-252d-4430-929a-83c871fb94a0",
+      "name": "Build Time Series - default",
+      "request": {
+        "urlPathTemplate": "/stats/{metric}/time_series",
+        "method": "GET",
+        "headers": {
+          "Authorization": {
+            "matches": "Bearer .+"
+          }
+        },
+        "pathParameters": {
+          "metric": {
+            "equalTo": "metric"
+          }
+        },
+        "queryParameters": {
+          "interval": {
+            "equalTo": "hour"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "{\n  \"data\": {\n    \"breakdown_by\": \"source\",\n    \"columns\": [\n      {\n        \"key\": \"network_volume_usd\",\n        \"type\": \"property\"\n      }\n    ],\n    \"data_as_of\": \"2026-01-01T12:00:00.000Z\",\n    \"interval\": \"day\",\n    \"periods\": [\n      {\n        \"period\": {\n          \"from\": \"2026-01-01T12:00:00.000Z\",\n          \"key\": \"30d\",\n          \"time_zone\": \"Etc/UTC\",\n          \"to\": \"2026-01-01T12:00:00.000Z\"\n        },\n        \"rows\": [\n          {\n            \"interval_start\": \"2026-01-01T12:00:00.000Z\"\n          }\n        ]\n      }\n    ]\n  }\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "6fe28fb8-252d-4430-929a-83c871fb94a0",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
+      "id": "5c6be6f4-fb5a-499c-ac5d-306892c4f32c",
+      "name": "Build Cohorts - default",
+      "request": {
+        "urlPathTemplate": "/stats/{metric}/cohorts",
+        "method": "GET",
+        "headers": {
+          "Authorization": {
+            "matches": "Bearer .+"
+          }
+        },
+        "pathParameters": {
+          "metric": {
+            "equalTo": "metric"
+          }
+        },
+        "queryParameters": {
+          "anchor": {
+            "equalTo": "first_network_volume_usd"
+          },
+          "interval": {
+            "equalTo": "day"
+          },
+          "ages": {
+            "equalTo": "0,1,2,3,6"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "{\n  \"data\": {\n    \"anchor\": \"first_network_volume_usd\",\n    \"cohorts\": [\n      {\n        \"cohort\": \"2026-01-01\",\n        \"points\": [\n          {\n            \"age\": 0,\n            \"complete\": true,\n            \"from\": \"2026-01-01T12:00:00.000Z\",\n            \"to\": \"2026-01-01T12:00:00.000Z\"\n          }\n        ],\n        \"size\": null\n      }\n    ],\n    \"columns\": [\n      {\n        \"key\": \"network_volume_usd\",\n        \"type\": \"property\"\n      }\n    ],\n    \"data_as_of\": \"2026-01-01T12:00:00.000Z\",\n    \"interval\": \"month\"\n  }\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "5c6be6f4-fb5a-499c-ac5d-306892c4f32c",
       "persistent": true,
       "priority": 3,
       "metadata": {

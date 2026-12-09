@@ -78711,7 +78711,7 @@ type StatsCohorts struct {
 	Anchor string `json:"anchor" url:"anchor"`
 	// One entry for each cohort that has data, oldest first.
 	Cohorts []*StatsCohortsCohortsItem `json:"cohorts" url:"cohorts"`
-	// Each requested metric, in the order of `metrics`.
+	// The path metric first, then any `additional_metrics` in order.
 	Columns []*StatsColumn `json:"columns" url:"columns"`
 	// When the data was read, as an ISO 8601 timestamp.
 	DataAsOf string `json:"data_as_of" url:"data_as_of"`

@@ -1207,7 +1207,7 @@ var listStatsResponseDataItemNullableFields = map[string]*big.Int{
 type ListStatsResponseDataItem struct {
 	// Aggregations of the metric over a period. The first is the default. Empty when the metric has one value for the full period.
 	Aggregations []ListStatsResponseDataItemAggregationsItem `json:"aggregations" url:"aggregations"`
-	// Cohorts that `GET /stats/cohorts` builds from the metric. Empty when it builds none.
+	// Cohorts that `GET /stats/{metric}/cohorts` builds from the metric. Empty when it builds none.
 	CohortAnchors []*ListStatsResponseDataItemCohortAnchorsItem `json:"cohort_anchors" url:"cohort_anchors"`
 	// Values of `window` that the metric takes. Empty when it takes none.
 	CumulativeWindows []string `json:"cumulative_windows" url:"cumulative_windows"`
@@ -1217,7 +1217,7 @@ type ListStatsResponseDataItem struct {
 	Intervals []string `json:"intervals" url:"intervals"`
 	// Whether a time series or report of the metric can get live updates. A read that also names a metric that is not live gets no live updates. With `breakdown_by` or the `average` aggregation, a live update reads the values again after a change.
 	IsLive bool `json:"is_live" url:"is_live"`
-	// Key of the metric. Pass it in `metrics`.
+	// Key of the metric. Pass it as `metric` in the path, or in `additional_metrics`.
 	Key string `json:"key" url:"key"`
 	// Params that each value of `mode` takes to name whose figures a read covers.
 	ModeParams []*ListStatsResponseDataItemModeParamsItem `json:"mode_params" url:"mode_params"`

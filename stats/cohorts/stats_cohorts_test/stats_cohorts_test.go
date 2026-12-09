@@ -90,7 +90,7 @@ func TestStatsCohortsBuildWithWireMock(
 		option.WithToken("test-token"),
 	)
 	request := &stats.BuildCohortsRequest{
-		Metrics:  "metrics",
+		Metric:   "metric",
 		Anchor:   "first_network_volume_usd",
 		Interval: stats.BuildCohortsRequestIntervalDay,
 		Ages: whopsdk.String(
@@ -106,5 +106,5 @@ func TestStatsCohortsBuildWithWireMock(
 	)
 
 	require.NoError(t, invocationErr, "Client method call should succeed")
-	VerifyRequestCount(t, "TestStatsCohortsBuildWithWireMock", "GET", "/stats/cohorts", map[string]interface{}{"metrics": "metrics", "anchor": "first_network_volume_usd", "interval": "day", "ages": "0,1,2,3,6"}, 1)
+	VerifyRequestCount(t, "TestStatsCohortsBuildWithWireMock", "GET", "/stats/metric/cohorts", map[string]interface{}{"anchor": "first_network_volume_usd", "interval": "day", "ages": "0,1,2,3,6"}, 1)
 }

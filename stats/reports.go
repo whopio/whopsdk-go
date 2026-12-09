@@ -11,28 +11,29 @@ import (
 )
 
 var (
-	buildReportsRequestFieldMetrics        = big.NewInt(1 << 0)
-	buildReportsRequestFieldMode           = big.NewInt(1 << 1)
-	buildReportsRequestFieldAccountID      = big.NewInt(1 << 2)
-	buildReportsRequestFieldAccountIDs     = big.NewInt(1 << 3)
-	buildReportsRequestFieldUserID         = big.NewInt(1 << 4)
-	buildReportsRequestFieldPeriod         = big.NewInt(1 << 5)
-	buildReportsRequestFieldFrom           = big.NewInt(1 << 6)
-	buildReportsRequestFieldTo             = big.NewInt(1 << 7)
-	buildReportsRequestFieldCompareTo      = big.NewInt(1 << 8)
-	buildReportsRequestFieldBreakdownBy    = big.NewInt(1 << 9)
-	buildReportsRequestFieldBreakdownLimit = big.NewInt(1 << 10)
-	buildReportsRequestFieldWindow         = big.NewInt(1 << 11)
-	buildReportsRequestFieldAggregation    = big.NewInt(1 << 12)
-	buildReportsRequestFieldInterval       = big.NewInt(1 << 13)
-	buildReportsRequestFieldOrder          = big.NewInt(1 << 14)
-	buildReportsRequestFieldDirection      = big.NewInt(1 << 15)
-	buildReportsRequestFieldFirst          = big.NewInt(1 << 16)
-	buildReportsRequestFieldAfter          = big.NewInt(1 << 17)
+	buildReportsRequestFieldMetric            = big.NewInt(1 << 0)
+	buildReportsRequestFieldAdditionalMetrics = big.NewInt(1 << 1)
+	buildReportsRequestFieldMode              = big.NewInt(1 << 2)
+	buildReportsRequestFieldAccountID         = big.NewInt(1 << 3)
+	buildReportsRequestFieldAccountIDs        = big.NewInt(1 << 4)
+	buildReportsRequestFieldUserID            = big.NewInt(1 << 5)
+	buildReportsRequestFieldPeriod            = big.NewInt(1 << 6)
+	buildReportsRequestFieldFrom              = big.NewInt(1 << 7)
+	buildReportsRequestFieldTo                = big.NewInt(1 << 8)
+	buildReportsRequestFieldCompareTo         = big.NewInt(1 << 9)
+	buildReportsRequestFieldBreakdownBy       = big.NewInt(1 << 10)
+	buildReportsRequestFieldBreakdownLimit    = big.NewInt(1 << 11)
+	buildReportsRequestFieldWindow            = big.NewInt(1 << 12)
+	buildReportsRequestFieldAggregation       = big.NewInt(1 << 13)
+	buildReportsRequestFieldInterval          = big.NewInt(1 << 14)
+	buildReportsRequestFieldOrder             = big.NewInt(1 << 15)
+	buildReportsRequestFieldDirection         = big.NewInt(1 << 16)
+	buildReportsRequestFieldFirst             = big.NewInt(1 << 17)
+	buildReportsRequestFieldAfter             = big.NewInt(1 << 18)
 )
 
 type BuildReportsRequest struct {
-	// Comma-separated keys of 1 to 10 metrics. List the metrics with `GET /stats`.
+	// Key of the primary metric to read. List the metrics with `GET /stats`.
 	//
 	// | Metric | Description |
 	// | --- | --- |
@@ -43,7 +44,9 @@ type BuildReportsRequest struct {
 	// | `member_count` | Number of members of the account, without drafted members. By `metadata_key`, the number of the account's newest 50,000 members that have each metadata key, for at most 500 keys. Filtered by `metadata_key`, the number of those newest members that have at least one of the keys. |
 	// | `network_volume_usd` | Network volume in US dollars. With mode=global, across Whop. With mode=platforms and account_id, of the connected accounts of that platform. With mode=partners and account_id, of the businesses that the team of that partner organization referred. It counts each referred business from the UTC day the organization first referred it, also after the referral expires. Without a mode, of the account named. |
 	// | `partners_payouts_usd` | What partners are paid on businesses' sales and other income, in US dollars, at the time each payout was created. A payout counts at its projected amount until it settles, then at the amount paid. It counts first tier, second tier, blueprint and deal participant payouts that are awaiting settlement, pending or completed, commission advances included. With mode=global, across Whop. With mode=partners and account_id, the payouts credited to that partner organization, each under the business it was earned on or that business's parent. |
-	Metrics string `json:"-" url:"metrics"`
+	Metric string `json:"-" url:"-"`
+	// Comma-separated keys of additional metrics to read alongside `metric`. A request can read at most 10 metrics in total, including `metric`.
+	AdditionalMetrics *string `json:"-" url:"additional_metrics,omitempty"`
 	// Whose figures to read. Each metric must have the mode. Defaults to `owner`, the account or user named.
 	Mode *BuildReportsRequestMode `json:"-" url:"mode,omitempty"`
 	// Account to read, prefixed `biz_`. Defaults to the account of your credential.
@@ -86,7 +89,7 @@ type BuildReportsRequest struct {
 	Aggregation *BuildReportsRequestAggregation `json:"-" url:"aggregation,omitempty"`
 	// Interval that `aggregation=average` divides by, such as `day`. Required with `average`. Not used with other aggregations.
 	Interval *string `json:"-" url:"interval,omitempty"`
-	// Metric that ranks the rows, by its value in the first period. Defaults to the first metric.
+	// Metric that ranks the rows, by its value in the first period. Defaults to the path metric.
 	Order *string `json:"-" url:"order,omitempty"`
 	// Direction of the ranking. Defaults to `desc`.
 	Direction *BuildReportsRequestDirection `json:"-" url:"direction,omitempty"`
@@ -108,11 +111,18 @@ func (b *BuildReportsRequest) require(field *big.Int) {
 	b.explicitFields = next
 }
 
-// SetMetrics sets the Metrics field and marks it as non-optional;
+// SetMetric sets the Metric field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (b *BuildReportsRequest) SetMetrics(metrics string) {
-	b.Metrics = metrics
-	b.require(buildReportsRequestFieldMetrics)
+func (b *BuildReportsRequest) SetMetric(metric string) {
+	b.Metric = metric
+	b.require(buildReportsRequestFieldMetric)
+}
+
+// SetAdditionalMetrics sets the AdditionalMetrics field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (b *BuildReportsRequest) SetAdditionalMetrics(additionalMetrics *string) {
+	b.AdditionalMetrics = additionalMetrics
+	b.require(buildReportsRequestFieldAdditionalMetrics)
 }
 
 // SetMode sets the Mode field and marks it as non-optional;

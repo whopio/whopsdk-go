@@ -21,7 +21,7 @@ type Client struct {
 
 func NewClient(options *core.RequestOptions) *Client {
 	if options.APIVersionDate == nil {
-		apiVersionDateDefault := "2026-12-08-3"
+		apiVersionDateDefault := "2026-12-08-4"
 		options.APIVersionDate = &apiVersionDateDefault
 	}
 	return &Client{
@@ -36,34 +36,6 @@ func NewClient(options *core.RequestOptions) *Client {
 			},
 		),
 	}
-}
-
-// Builds a time series of the metrics you name. Each period has one row for each interval. With `breakdown_by`, each period has one row for each interval and value of the property. To get one value for each metric over the period, use `GET /stats/reports`.
-//
-// Example:
-//
-//	request := &stats.BuildTimeSeriesRequest{
-//	    Metrics: "metrics",
-//	    Interval: stats.BuildTimeSeriesRequestIntervalHour,
-//	}
-//	client.Stats.TimeSeries.Build(
-//	    context.TODO(),
-//	    request,
-//	)
-func (c *Client) Build(
-	ctx context.Context,
-	request *stats.BuildTimeSeriesRequest,
-	opts ...option.RequestOption,
-) (*stats.BuildTimeSeriesResponse, error) {
-	response, err := c.WithRawResponse.Build(
-		ctx,
-		request,
-		opts...,
-	)
-	if err != nil {
-		return nil, err
-	}
-	return response.Body, nil
 }
 
 // Retrieves a metric as a series of points over a time range for an account or user. For an aggregate that is not bucketed over time, use a report from `GET /stats/reports`. The `market_prices` metric and `mode=public` reads are public and require no authentication. Each metric takes its own scope: most need `stats:read`, the earnings, markup revenue and `platform_markup_amount` metrics need `company:balance:read`, `markup_earning_estimate` needs `company:update_child_fees`, `ad_delivery`, `ad_campaign_score`, `people` and `events` also accept `ad_campaign:read`, and `cashback` and `cashback_qualified_spend` also accept `payout:account:read`.
@@ -110,6 +82,34 @@ func (c *Client) Retrieve(
 	opts ...option.RequestOption,
 ) (*stats.RetrieveTimeSeriesResponse, error) {
 	response, err := c.WithRawResponse.Retrieve(
+		ctx,
+		request,
+		opts...,
+	)
+	if err != nil {
+		return nil, err
+	}
+	return response.Body, nil
+}
+
+// Builds a time series of the metric in the path and any `additional_metrics`. Each period has one row for each interval. With `breakdown_by`, each period has one row for each interval and value of the property. To get one value for each metric over the period, use `GET /stats/{metric}/reports`.
+//
+// Example:
+//
+//	request := &stats.BuildTimeSeriesRequest{
+//	    Metric: "metric",
+//	    Interval: stats.BuildTimeSeriesRequestIntervalHour,
+//	}
+//	client.Stats.TimeSeries.Build(
+//	    context.TODO(),
+//	    request,
+//	)
+func (c *Client) Build(
+	ctx context.Context,
+	request *stats.BuildTimeSeriesRequest,
+	opts ...option.RequestOption,
+) (*stats.BuildTimeSeriesResponse, error) {
+	response, err := c.WithRawResponse.Build(
 		ctx,
 		request,
 		opts...,

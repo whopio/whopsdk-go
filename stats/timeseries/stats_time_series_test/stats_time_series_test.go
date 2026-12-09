@@ -78,33 +78,6 @@ func VerifyRequestCount(
 	require.Equal(t, expected, len(result.Requests))
 }
 
-func TestStatsTimeSeriesBuildWithWireMock(
-	t *testing.T,
-) {
-	WireMockBaseURL := os.Getenv("WIREMOCK_URL")
-	if WireMockBaseURL == "" {
-		WireMockBaseURL = "http://localhost:8080"
-	}
-	client := client.NewWhop(
-		option.WithBaseURL(WireMockBaseURL),
-		option.WithToken("test-token"),
-	)
-	request := &stats.BuildTimeSeriesRequest{
-		Metrics:  "metrics",
-		Interval: stats.BuildTimeSeriesRequestIntervalHour,
-	}
-	_, invocationErr := client.Stats.TimeSeries.Build(
-		context.TODO(),
-		request,
-		option.WithHTTPHeader(
-			http.Header{"X-Test-Id": []string{"TestStatsTimeSeriesBuildWithWireMock"}},
-		),
-	)
-
-	require.NoError(t, invocationErr, "Client method call should succeed")
-	VerifyRequestCount(t, "TestStatsTimeSeriesBuildWithWireMock", "GET", "/stats/time_series", map[string]interface{}{"metrics": "metrics", "interval": "hour"}, 1)
-}
-
 func TestStatsTimeSeriesRetrieveWithWireMock(
 	t *testing.T,
 ) {
@@ -156,4 +129,31 @@ func TestStatsTimeSeriesRetrieveWithWireMock(
 
 	require.NoError(t, invocationErr, "Client method call should succeed")
 	VerifyRequestCount(t, "TestStatsTimeSeriesRetrieveWithWireMock", "GET", "/stats/time_series/metric", map[string]interface{}{"from": "from", "to": "to", "ad_campaign_ids": "adcamp_xxxxxxxxxxxxxx", "ad_group_ids": "adgrp_xxxxxxxxxxxxxx", "ad_ids": "ad_xxxxxxxxxxxxxx", "account_ids": "biz_xxxxxxxxxxxxxx", "runner_ids": "user_xxxxxxxxxxxxxx"}, 1)
+}
+
+func TestStatsTimeSeriesBuildWithWireMock(
+	t *testing.T,
+) {
+	WireMockBaseURL := os.Getenv("WIREMOCK_URL")
+	if WireMockBaseURL == "" {
+		WireMockBaseURL = "http://localhost:8080"
+	}
+	client := client.NewWhop(
+		option.WithBaseURL(WireMockBaseURL),
+		option.WithToken("test-token"),
+	)
+	request := &stats.BuildTimeSeriesRequest{
+		Metric:   "metric",
+		Interval: stats.BuildTimeSeriesRequestIntervalHour,
+	}
+	_, invocationErr := client.Stats.TimeSeries.Build(
+		context.TODO(),
+		request,
+		option.WithHTTPHeader(
+			http.Header{"X-Test-Id": []string{"TestStatsTimeSeriesBuildWithWireMock"}},
+		),
+	)
+
+	require.NoError(t, invocationErr, "Client method call should succeed")
+	VerifyRequestCount(t, "TestStatsTimeSeriesBuildWithWireMock", "GET", "/stats/metric/time_series", map[string]interface{}{"interval": "hour"}, 1)
 }

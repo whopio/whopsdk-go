@@ -11,11 +11,19 @@ import (
 )
 
 func TestSettersBuildReportsRequest(t *testing.T) {
-	t.Run("SetMetrics", func(t *testing.T) {
+	t.Run("SetMetric", func(t *testing.T) {
 		obj := &BuildReportsRequest{}
-		var fernTestValueMetrics string
-		obj.SetMetrics(fernTestValueMetrics)
-		assert.Equal(t, fernTestValueMetrics, obj.Metrics)
+		var fernTestValueMetric string
+		obj.SetMetric(fernTestValueMetric)
+		assert.Equal(t, fernTestValueMetric, obj.Metric)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetAdditionalMetrics", func(t *testing.T) {
+		obj := &BuildReportsRequest{}
+		var fernTestValueAdditionalMetrics *string
+		obj.SetAdditionalMetrics(fernTestValueAdditionalMetrics)
+		assert.Equal(t, fernTestValueAdditionalMetrics, obj.AdditionalMetrics)
 		assert.NotNil(t, obj.explicitFields)
 	})
 
@@ -158,14 +166,45 @@ func TestSettersBuildReportsRequest(t *testing.T) {
 }
 
 func TestSettersMarkExplicitBuildReportsRequest(t *testing.T) {
-	t.Run("SetMetrics_MarksExplicit", func(t *testing.T) {
+	t.Run("SetMetric_MarksExplicit", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
 		obj := &BuildReportsRequest{}
-		var fernTestValueMetrics string
+		var fernTestValueMetric string
 
 		// Act
-		obj.SetMetrics(fernTestValueMetrics)
+		obj.SetMetric(fernTestValueMetric)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetAdditionalMetrics_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &BuildReportsRequest{}
+		var fernTestValueAdditionalMetrics *string
+
+		// Act
+		obj.SetAdditionalMetrics(fernTestValueAdditionalMetrics)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
