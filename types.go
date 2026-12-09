@@ -49827,17 +49827,18 @@ var (
 	paymentBankTransferFieldBankCode                    = big.NewInt(1 << 7)
 	paymentBankTransferFieldBankCodeLabel               = big.NewInt(1 << 8)
 	paymentBankTransferFieldBankName                    = big.NewInt(1 << 9)
-	paymentBankTransferFieldBeneficiaryDocument         = big.NewInt(1 << 10)
-	paymentBankTransferFieldBeneficiaryDocumentType     = big.NewInt(1 << 11)
-	paymentBankTransferFieldBeneficiaryName             = big.NewInt(1 << 12)
-	paymentBankTransferFieldDocumentURL                 = big.NewInt(1 << 13)
-	paymentBankTransferFieldExpiresAt                   = big.NewInt(1 << 14)
-	paymentBankTransferFieldInstructions                = big.NewInt(1 << 15)
-	paymentBankTransferFieldIntermediaryBic             = big.NewInt(1 << 16)
-	paymentBankTransferFieldReference                   = big.NewInt(1 << 17)
-	paymentBankTransferFieldRoutingNumber               = big.NewInt(1 << 18)
-	paymentBankTransferFieldSecondaryAccountNumber      = big.NewInt(1 << 19)
-	paymentBankTransferFieldSecondaryAccountNumberLabel = big.NewInt(1 << 20)
+	paymentBankTransferFieldBeneficiaryAddress          = big.NewInt(1 << 10)
+	paymentBankTransferFieldBeneficiaryDocument         = big.NewInt(1 << 11)
+	paymentBankTransferFieldBeneficiaryDocumentType     = big.NewInt(1 << 12)
+	paymentBankTransferFieldBeneficiaryName             = big.NewInt(1 << 13)
+	paymentBankTransferFieldDocumentURL                 = big.NewInt(1 << 14)
+	paymentBankTransferFieldExpiresAt                   = big.NewInt(1 << 15)
+	paymentBankTransferFieldInstructions                = big.NewInt(1 << 16)
+	paymentBankTransferFieldIntermediaryBic             = big.NewInt(1 << 17)
+	paymentBankTransferFieldReference                   = big.NewInt(1 << 18)
+	paymentBankTransferFieldRoutingNumber               = big.NewInt(1 << 19)
+	paymentBankTransferFieldSecondaryAccountNumber      = big.NewInt(1 << 20)
+	paymentBankTransferFieldSecondaryAccountNumberLabel = big.NewInt(1 << 21)
 )
 
 type PaymentBankTransfer struct {
@@ -49861,6 +49862,8 @@ type PaymentBankTransfer struct {
 	BankCodeLabel *string `json:"bank_code_label,omitempty" url:"bank_code_label,omitempty"`
 	// The receiving bank's name.
 	BankName *string `json:"bank_name,omitempty" url:"bank_name,omitempty"`
+	// The account holder's address, which the buyer's bank may ask for alongside `beneficiary_name`.
+	BeneficiaryAddress *string `json:"beneficiary_address,omitempty" url:"beneficiary_address,omitempty"`
 	// The account holder's tax or identity document number, where the local system needs it to send.
 	BeneficiaryDocument *string `json:"beneficiary_document,omitempty" url:"beneficiary_document,omitempty"`
 	// What kind of document `beneficiary_document` is, in the local system's own vocabulary.
@@ -49959,6 +49962,13 @@ func (p *PaymentBankTransfer) GetBankName() *string {
 		return nil
 	}
 	return p.BankName
+}
+
+func (p *PaymentBankTransfer) GetBeneficiaryAddress() *string {
+	if p == nil {
+		return nil
+	}
+	return p.BeneficiaryAddress
 }
 
 func (p *PaymentBankTransfer) GetBeneficiaryDocument() *string {
@@ -50122,6 +50132,13 @@ func (p *PaymentBankTransfer) SetBankCodeLabel(bankCodeLabel *string) {
 func (p *PaymentBankTransfer) SetBankName(bankName *string) {
 	p.BankName = bankName
 	p.require(paymentBankTransferFieldBankName)
+}
+
+// SetBeneficiaryAddress sets the BeneficiaryAddress field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PaymentBankTransfer) SetBeneficiaryAddress(beneficiaryAddress *string) {
+	p.BeneficiaryAddress = beneficiaryAddress
+	p.require(paymentBankTransferFieldBeneficiaryAddress)
 }
 
 // SetBeneficiaryDocument sets the BeneficiaryDocument field and marks it as non-optional;
