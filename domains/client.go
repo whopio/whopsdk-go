@@ -245,7 +245,7 @@ func (c *Client) Update(
 	return response.Body, nil
 }
 
-// Checks the domain's DNS, payment, and provider state again now instead of at its next scheduled check. When the domain has a pixel audit, it also starts a new audit of its site. A site is audited at most once an hour, as `pixel.audit.next_check_at` shows. Returns the domain as saved. Retrieve it again to see the result. With `domain:read` instead of `domain:manage`, it only starts the pixel audit.
+// Checks the domain's DNS, payment, and provider state again now instead of at its next scheduled check. With `pixel_audit`, it also starts a new audit of the site's pixel. Returns the domain as saved. Retrieve it again to see the result.
 //
 // Example:
 //

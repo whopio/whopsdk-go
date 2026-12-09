@@ -11,12 +11,15 @@ import (
 )
 
 var (
-	checkDomainsRequestFieldID = big.NewInt(1 << 0)
+	checkDomainsRequestFieldID         = big.NewInt(1 << 0)
+	checkDomainsRequestFieldPixelAudit = big.NewInt(1 << 1)
 )
 
 type CheckDomainsRequest struct {
 	// Domain ID, prefixed `dom_`.
 	ID string `json:"-" url:"-"`
+	// Whether to also start a new pixel audit of a site Whop has audited before. A site is audited at most once an hour, as `pixel.audit.next_check_at` shows. With `domain:read` but not `domain:manage`, the check only starts the audit.
+	PixelAudit *bool `json:"pixel_audit,omitempty" url:"-"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -36,6 +39,34 @@ func (c *CheckDomainsRequest) require(field *big.Int) {
 func (c *CheckDomainsRequest) SetID(id string) {
 	c.ID = id
 	c.require(checkDomainsRequestFieldID)
+}
+
+// SetPixelAudit sets the PixelAudit field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CheckDomainsRequest) SetPixelAudit(pixelAudit *bool) {
+	c.PixelAudit = pixelAudit
+	c.require(checkDomainsRequestFieldPixelAudit)
+}
+
+func (c *CheckDomainsRequest) UnmarshalJSON(data []byte) error {
+	type unmarshaler CheckDomainsRequest
+	var body unmarshaler
+	if err := json.Unmarshal(data, &body); err != nil {
+		return err
+	}
+	*c = CheckDomainsRequest(body)
+	return nil
+}
+
+func (c *CheckDomainsRequest) MarshalJSON() ([]byte, error) {
+	type embed CheckDomainsRequest
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*c),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, c.explicitFields)
+	return json.Marshal(explicitMarshaler)
 }
 
 var (
@@ -2479,7 +2510,7 @@ var domainPixelNullableFields = map[string]*big.Int{
 }
 
 type DomainPixel struct {
-	// The latest audit of what the domain's site reports to the Whop pixel about visits and sales, with what to fix. Checking the domain starts a new one. `null` when the site has no audit, or in a list of domains.
+	// The latest audit of what the domain's site reports to the Whop pixel about visits and sales, with what to fix. Checking the domain with `pixel_audit` starts a new one. `null` when the site has no audit, or in a list of domains.
 	Audit *DomainPixelAudit `json:"audit,omitempty" url:"audit,omitempty"`
 	// `ready` while the Whop pixel recorded a page view on the domain in the last 7 days. `pending` until a pixel you asked for records its first one, and `action_required` once it goes 7 days without one. Its issue says what to do. `null` when the domain keeps an audit but isn't tracked with the pixel.
 	State *DomainPixelState `json:"state,omitempty" url:"state,omitempty"`
@@ -2613,7 +2644,7 @@ type DomainPixelAudit struct {
 	Fixes     []*DomainPixelAuditFix `json:"fixes" url:"fixes"`
 	// What the latest audit found, in one plain sentence for the account's owner, with the account's own numbers.
 	Headline *string `json:"headline,omitempty" url:"headline,omitempty"`
-	// When checking the domain can start a new audit, as an ISO 8601 timestamp. A site is audited at most once an hour. `null` when the next check can start one now.
+	// When checking the domain with `pixel_audit` can start a new audit, as an ISO 8601 timestamp. A site is audited at most once an hour. `null` when the next check can start one now.
 	NextCheckAt  *string                      `json:"next_check_at,omitempty" url:"next_check_at,omitempty"`
 	PagesChecked []string                     `json:"pages_checked" url:"pages_checked"`
 	Recordings   []*DomainPixelAuditRecording `json:"recordings" url:"recordings"`
