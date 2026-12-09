@@ -4471,6 +4471,8 @@ const (
 	AccountPaymentControlsRestrictedPaymentMethodsItemCardInstallmentsTwelve    AccountPaymentControlsRestrictedPaymentMethodsItem = "card_installments_twelve"
 	AccountPaymentControlsRestrictedPaymentMethodsItemOney3X                    AccountPaymentControlsRestrictedPaymentMethodsItem = "oney_3x"
 	AccountPaymentControlsRestrictedPaymentMethodsItemOney4X                    AccountPaymentControlsRestrictedPaymentMethodsItem = "oney_4x"
+	AccountPaymentControlsRestrictedPaymentMethodsItemAlma3X                    AccountPaymentControlsRestrictedPaymentMethodsItem = "alma_3x"
+	AccountPaymentControlsRestrictedPaymentMethodsItemAlma4X                    AccountPaymentControlsRestrictedPaymentMethodsItem = "alma_4x"
 	AccountPaymentControlsRestrictedPaymentMethodsItemKlarnaPayNow              AccountPaymentControlsRestrictedPaymentMethodsItem = "klarna_pay_now"
 	AccountPaymentControlsRestrictedPaymentMethodsItemUsBankAccount             AccountPaymentControlsRestrictedPaymentMethodsItem = "us_bank_account"
 	AccountPaymentControlsRestrictedPaymentMethodsItemSepaDebit                 AccountPaymentControlsRestrictedPaymentMethodsItem = "sepa_debit"
@@ -4549,6 +4551,10 @@ func NewAccountPaymentControlsRestrictedPaymentMethodsItemFromString(s string) (
 		return AccountPaymentControlsRestrictedPaymentMethodsItemOney3X, nil
 	case "oney_4x":
 		return AccountPaymentControlsRestrictedPaymentMethodsItemOney4X, nil
+	case "alma_3x":
+		return AccountPaymentControlsRestrictedPaymentMethodsItemAlma3X, nil
+	case "alma_4x":
+		return AccountPaymentControlsRestrictedPaymentMethodsItemAlma4X, nil
 	case "klarna_pay_now":
 		return AccountPaymentControlsRestrictedPaymentMethodsItemKlarnaPayNow, nil
 	case "us_bank_account":

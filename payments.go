@@ -5191,6 +5191,8 @@ const (
 	ListPaymentsRequestPaymentMethodsItemAlipay                 ListPaymentsRequestPaymentMethodsItem = "alipay"
 	ListPaymentsRequestPaymentMethodsItemAlipayhk               ListPaymentsRequestPaymentMethodsItem = "alipayhk"
 	ListPaymentsRequestPaymentMethodsItemAlma                   ListPaymentsRequestPaymentMethodsItem = "alma"
+	ListPaymentsRequestPaymentMethodsItemAlma3X                 ListPaymentsRequestPaymentMethodsItem = "alma_3x"
+	ListPaymentsRequestPaymentMethodsItemAlma4X                 ListPaymentsRequestPaymentMethodsItem = "alma_4x"
 	ListPaymentsRequestPaymentMethodsItemAmazonPay              ListPaymentsRequestPaymentMethodsItem = "amazon_pay"
 	ListPaymentsRequestPaymentMethodsItemApple                  ListPaymentsRequestPaymentMethodsItem = "apple"
 	ListPaymentsRequestPaymentMethodsItemApplePay               ListPaymentsRequestPaymentMethodsItem = "apple_pay"
@@ -5441,6 +5443,10 @@ func NewListPaymentsRequestPaymentMethodsItemFromString(s string) (ListPaymentsR
 		return ListPaymentsRequestPaymentMethodsItemAlipayhk, nil
 	case "alma":
 		return ListPaymentsRequestPaymentMethodsItemAlma, nil
+	case "alma_3x":
+		return ListPaymentsRequestPaymentMethodsItemAlma3X, nil
+	case "alma_4x":
+		return ListPaymentsRequestPaymentMethodsItemAlma4X, nil
 	case "amazon_pay":
 		return ListPaymentsRequestPaymentMethodsItemAmazonPay, nil
 	case "apple":
@@ -8704,6 +8710,8 @@ const (
 	SummaryPaymentsRequestPaymentMethodsItemAlipay                 SummaryPaymentsRequestPaymentMethodsItem = "alipay"
 	SummaryPaymentsRequestPaymentMethodsItemAlipayhk               SummaryPaymentsRequestPaymentMethodsItem = "alipayhk"
 	SummaryPaymentsRequestPaymentMethodsItemAlma                   SummaryPaymentsRequestPaymentMethodsItem = "alma"
+	SummaryPaymentsRequestPaymentMethodsItemAlma3X                 SummaryPaymentsRequestPaymentMethodsItem = "alma_3x"
+	SummaryPaymentsRequestPaymentMethodsItemAlma4X                 SummaryPaymentsRequestPaymentMethodsItem = "alma_4x"
 	SummaryPaymentsRequestPaymentMethodsItemAmazonPay              SummaryPaymentsRequestPaymentMethodsItem = "amazon_pay"
 	SummaryPaymentsRequestPaymentMethodsItemApple                  SummaryPaymentsRequestPaymentMethodsItem = "apple"
 	SummaryPaymentsRequestPaymentMethodsItemApplePay               SummaryPaymentsRequestPaymentMethodsItem = "apple_pay"
@@ -8954,6 +8962,10 @@ func NewSummaryPaymentsRequestPaymentMethodsItemFromString(s string) (SummaryPay
 		return SummaryPaymentsRequestPaymentMethodsItemAlipayhk, nil
 	case "alma":
 		return SummaryPaymentsRequestPaymentMethodsItemAlma, nil
+	case "alma_3x":
+		return SummaryPaymentsRequestPaymentMethodsItemAlma3X, nil
+	case "alma_4x":
+		return SummaryPaymentsRequestPaymentMethodsItemAlma4X, nil
 	case "amazon_pay":
 		return SummaryPaymentsRequestPaymentMethodsItemAmazonPay, nil
 	case "apple":

@@ -23437,6 +23437,8 @@ const (
 	FinancingAccessChangeDisabledPaymentMethodsItemAffirm           FinancingAccessChangeDisabledPaymentMethodsItem = "affirm"
 	FinancingAccessChangeDisabledPaymentMethodsItemAfterpayClearpay FinancingAccessChangeDisabledPaymentMethodsItem = "afterpay_clearpay"
 	FinancingAccessChangeDisabledPaymentMethodsItemAlma             FinancingAccessChangeDisabledPaymentMethodsItem = "alma"
+	FinancingAccessChangeDisabledPaymentMethodsItemAlma3X           FinancingAccessChangeDisabledPaymentMethodsItem = "alma_3x"
+	FinancingAccessChangeDisabledPaymentMethodsItemAlma4X           FinancingAccessChangeDisabledPaymentMethodsItem = "alma_4x"
 	FinancingAccessChangeDisabledPaymentMethodsItemBillie           FinancingAccessChangeDisabledPaymentMethodsItem = "billie"
 	FinancingAccessChangeDisabledPaymentMethodsItemCapchasePay      FinancingAccessChangeDisabledPaymentMethodsItem = "capchase_pay"
 	FinancingAccessChangeDisabledPaymentMethodsItemClaritypay       FinancingAccessChangeDisabledPaymentMethodsItem = "claritypay"
@@ -23469,6 +23471,10 @@ func NewFinancingAccessChangeDisabledPaymentMethodsItemFromString(s string) (Fin
 		return FinancingAccessChangeDisabledPaymentMethodsItemAfterpayClearpay, nil
 	case "alma":
 		return FinancingAccessChangeDisabledPaymentMethodsItemAlma, nil
+	case "alma_3x":
+		return FinancingAccessChangeDisabledPaymentMethodsItemAlma3X, nil
+	case "alma_4x":
+		return FinancingAccessChangeDisabledPaymentMethodsItemAlma4X, nil
 	case "billie":
 		return FinancingAccessChangeDisabledPaymentMethodsItemBillie, nil
 	case "capchase_pay":
@@ -24402,6 +24408,7 @@ const (
 	FinancingProviderProviderAddi             FinancingProviderProvider = "addi"
 	FinancingProviderProviderKlarna           FinancingProviderProvider = "klarna"
 	FinancingProviderProviderOney             FinancingProviderProvider = "oney"
+	FinancingProviderProviderAlma             FinancingProviderProvider = "alma"
 	FinancingProviderProviderSplitit          FinancingProviderProvider = "splitit"
 	FinancingProviderProviderClaritypay       FinancingProviderProvider = "claritypay"
 	FinancingProviderProviderFlexPay          FinancingProviderProvider = "flex_pay"
@@ -24427,6 +24434,8 @@ func NewFinancingProviderProviderFromString(s string) (FinancingProviderProvider
 		return FinancingProviderProviderKlarna, nil
 	case "oney":
 		return FinancingProviderProviderOney, nil
+	case "alma":
+		return FinancingProviderProviderAlma, nil
 	case "splitit":
 		return FinancingProviderProviderSplitit, nil
 	case "claritypay":
@@ -63669,6 +63678,8 @@ const (
 	PaymentMethodTypesAlipay                 PaymentMethodTypes = "alipay"
 	PaymentMethodTypesAlipayhk               PaymentMethodTypes = "alipayhk"
 	PaymentMethodTypesAlma                   PaymentMethodTypes = "alma"
+	PaymentMethodTypesAlma3X                 PaymentMethodTypes = "alma_3x"
+	PaymentMethodTypesAlma4X                 PaymentMethodTypes = "alma_4x"
 	PaymentMethodTypesAmazonPay              PaymentMethodTypes = "amazon_pay"
 	PaymentMethodTypesApple                  PaymentMethodTypes = "apple"
 	PaymentMethodTypesApplePay               PaymentMethodTypes = "apple_pay"
@@ -63821,6 +63832,10 @@ func NewPaymentMethodTypesFromString(s string) (PaymentMethodTypes, error) {
 		return PaymentMethodTypesAlipayhk, nil
 	case "alma":
 		return PaymentMethodTypesAlma, nil
+	case "alma_3x":
+		return PaymentMethodTypesAlma3X, nil
+	case "alma_4x":
+		return PaymentMethodTypesAlma4X, nil
 	case "amazon_pay":
 		return PaymentMethodTypesAmazonPay, nil
 	case "apple":

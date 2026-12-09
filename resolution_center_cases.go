@@ -3562,6 +3562,8 @@ const (
 	ListResolutionCenterCasesRequestPaymentMethodsItemAlipay                 ListResolutionCenterCasesRequestPaymentMethodsItem = "alipay"
 	ListResolutionCenterCasesRequestPaymentMethodsItemAlipayhk               ListResolutionCenterCasesRequestPaymentMethodsItem = "alipayhk"
 	ListResolutionCenterCasesRequestPaymentMethodsItemAlma                   ListResolutionCenterCasesRequestPaymentMethodsItem = "alma"
+	ListResolutionCenterCasesRequestPaymentMethodsItemAlma3X                 ListResolutionCenterCasesRequestPaymentMethodsItem = "alma_3x"
+	ListResolutionCenterCasesRequestPaymentMethodsItemAlma4X                 ListResolutionCenterCasesRequestPaymentMethodsItem = "alma_4x"
 	ListResolutionCenterCasesRequestPaymentMethodsItemAmazonPay              ListResolutionCenterCasesRequestPaymentMethodsItem = "amazon_pay"
 	ListResolutionCenterCasesRequestPaymentMethodsItemApple                  ListResolutionCenterCasesRequestPaymentMethodsItem = "apple"
 	ListResolutionCenterCasesRequestPaymentMethodsItemApplePay               ListResolutionCenterCasesRequestPaymentMethodsItem = "apple_pay"
@@ -3812,6 +3814,10 @@ func NewListResolutionCenterCasesRequestPaymentMethodsItemFromString(s string) (
 		return ListResolutionCenterCasesRequestPaymentMethodsItemAlipayhk, nil
 	case "alma":
 		return ListResolutionCenterCasesRequestPaymentMethodsItemAlma, nil
+	case "alma_3x":
+		return ListResolutionCenterCasesRequestPaymentMethodsItemAlma3X, nil
+	case "alma_4x":
+		return ListResolutionCenterCasesRequestPaymentMethodsItemAlma4X, nil
 	case "amazon_pay":
 		return ListResolutionCenterCasesRequestPaymentMethodsItemAmazonPay, nil
 	case "apple":
@@ -5508,6 +5514,8 @@ const (
 	SummaryResolutionCenterCasesRequestPaymentMethodsItemAlipay                 SummaryResolutionCenterCasesRequestPaymentMethodsItem = "alipay"
 	SummaryResolutionCenterCasesRequestPaymentMethodsItemAlipayhk               SummaryResolutionCenterCasesRequestPaymentMethodsItem = "alipayhk"
 	SummaryResolutionCenterCasesRequestPaymentMethodsItemAlma                   SummaryResolutionCenterCasesRequestPaymentMethodsItem = "alma"
+	SummaryResolutionCenterCasesRequestPaymentMethodsItemAlma3X                 SummaryResolutionCenterCasesRequestPaymentMethodsItem = "alma_3x"
+	SummaryResolutionCenterCasesRequestPaymentMethodsItemAlma4X                 SummaryResolutionCenterCasesRequestPaymentMethodsItem = "alma_4x"
 	SummaryResolutionCenterCasesRequestPaymentMethodsItemAmazonPay              SummaryResolutionCenterCasesRequestPaymentMethodsItem = "amazon_pay"
 	SummaryResolutionCenterCasesRequestPaymentMethodsItemApple                  SummaryResolutionCenterCasesRequestPaymentMethodsItem = "apple"
 	SummaryResolutionCenterCasesRequestPaymentMethodsItemApplePay               SummaryResolutionCenterCasesRequestPaymentMethodsItem = "apple_pay"
@@ -5758,6 +5766,10 @@ func NewSummaryResolutionCenterCasesRequestPaymentMethodsItemFromString(s string
 		return SummaryResolutionCenterCasesRequestPaymentMethodsItemAlipayhk, nil
 	case "alma":
 		return SummaryResolutionCenterCasesRequestPaymentMethodsItemAlma, nil
+	case "alma_3x":
+		return SummaryResolutionCenterCasesRequestPaymentMethodsItemAlma3X, nil
+	case "alma_4x":
+		return SummaryResolutionCenterCasesRequestPaymentMethodsItemAlma4X, nil
 	case "amazon_pay":
 		return SummaryResolutionCenterCasesRequestPaymentMethodsItemAmazonPay, nil
 	case "apple":
