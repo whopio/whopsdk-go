@@ -27609,7 +27609,7 @@ client.Memberships.Update(
 <dl>
 <dd>
 
-Applies a promo code to an `active` or `trialing` membership that does not already have one and has exactly one recurring item, for Stripe-billed memberships and memberships billed by Whop's billing engine. The discount lands on the next invoice and follows the code's duration (`once`, `repeating`, or `forever`).
+Applies a promo code to an `active` or `trialing` membership that has no promo code and exactly one recurring item. It works for Stripe-billed memberships and memberships billed by Whop's billing engine. The discount lands on the next invoice and follows the code's duration (`once`, `repeating`, or `forever`). The membership's buyer can apply only the `code` in the membership's `cancel_discount`, when they accept it instead of canceling. A buyer's scoped token needs `membership:cancel`. Returns a `cancel_discount_unavailable` error when the membership has no cancellation discount to apply. Returns a `cancel_discount_changed` conflict when the membership's cancellation discount is no longer the one sent.
 </dd>
 </dl>
 </dd>
@@ -27626,7 +27626,7 @@ Applies a promo code to an `active` or `trialing` membership that does not alrea
 ```go
 request := &whopsdk.ApplyPromoCodeMembershipsRequest{
     ID: "id",
-    PromoCode: "SAVE20",
+    PromoCode: "STAY40",
 }
 client.Memberships.ApplyPromoCode(
     context.TODO(),
@@ -27654,7 +27654,7 @@ client.Memberships.ApplyPromoCode(
 <dl>
 <dd>
 
-**promoCode:** `string` — The promo code to apply, as customers enter it at checkout (for example `SAVE20`). Its stock, variant eligibility, and expiry are checked as at checkout.
+**promoCode:** `string` — The promo code to apply, as customers enter it at checkout (for example `SAVE20`). Its stock, variant eligibility, and expiry are checked as at checkout. A buyer sends the `code` from the membership's `cancel_discount`. That code gets the cancellation discount checks, not the checkout checks.
     
 </dd>
 </dl>

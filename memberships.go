@@ -18,7 +18,7 @@ var (
 type ApplyPromoCodeMembershipsRequest struct {
 	// Membership ID (`mem_` tag).
 	ID string `json:"-" url:"-"`
-	// The promo code to apply, as customers enter it at checkout (for example `SAVE20`). Its stock, variant eligibility, and expiry are checked as at checkout.
+	// The promo code to apply, as customers enter it at checkout (for example `SAVE20`). Its stock, variant eligibility, and expiry are checked as at checkout. A buyer sends the `code` from the membership's `cancel_discount`. That code gets the cancellation discount checks, not the checkout checks.
 	PromoCode string `json:"promo_code" url:"-"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
@@ -828,43 +828,45 @@ var (
 	membershipFieldAffiliate                = big.NewInt(1 << 1)
 	membershipFieldBillingPeriodDays        = big.NewInt(1 << 2)
 	membershipFieldCancelAtPeriodEnd        = big.NewInt(1 << 3)
-	membershipFieldCancelOption             = big.NewInt(1 << 4)
-	membershipFieldCanceledAt               = big.NewInt(1 << 5)
-	membershipFieldCancellationReason       = big.NewInt(1 << 6)
-	membershipFieldCancelsAt                = big.NewInt(1 << 7)
-	membershipFieldCollectionMethod         = big.NewInt(1 << 8)
-	membershipFieldCreatedAt                = big.NewInt(1 << 9)
-	membershipFieldCurrentPeriodEnd         = big.NewInt(1 << 10)
-	membershipFieldCurrentPeriodStart       = big.NewInt(1 << 11)
-	membershipFieldExpiresAt                = big.NewInt(1 << 12)
-	membershipFieldExternalAccounts         = big.NewInt(1 << 13)
-	membershipFieldFeedbackOption           = big.NewInt(1 << 14)
-	membershipFieldID                       = big.NewInt(1 << 15)
-	membershipFieldInitialPrice             = big.NewInt(1 << 16)
-	membershipFieldLicenseKey               = big.NewInt(1 << 17)
-	membershipFieldManageURL                = big.NewInt(1 << 18)
-	membershipFieldMember                   = big.NewInt(1 << 19)
-	membershipFieldMemberID                 = big.NewInt(1 << 20)
-	membershipFieldMetadata                 = big.NewInt(1 << 21)
-	membershipFieldMostRecentAction         = big.NewInt(1 << 22)
-	membershipFieldMostRecentActionAt       = big.NewInt(1 << 23)
-	membershipFieldPhoneNumber              = big.NewInt(1 << 24)
-	membershipFieldProduct                  = big.NewInt(1 << 25)
-	membershipFieldProductID                = big.NewInt(1 << 26)
-	membershipFieldPromoCodeID              = big.NewInt(1 << 27)
-	membershipFieldRenewalPrice             = big.NewInt(1 << 28)
-	membershipFieldSplitPayCurrentPayments  = big.NewInt(1 << 29)
-	membershipFieldSplitPayRequiredPayments = big.NewInt(1 << 30)
-	membershipFieldStatus                   = big.NewInt(1 << 31)
-	membershipFieldUpdatedAt                = big.NewInt(1 << 32)
-	membershipFieldUserID                   = big.NewInt(1 << 33)
-	membershipFieldVariantID                = big.NewInt(1 << 34)
+	membershipFieldCancelDiscount           = big.NewInt(1 << 4)
+	membershipFieldCancelOption             = big.NewInt(1 << 5)
+	membershipFieldCanceledAt               = big.NewInt(1 << 6)
+	membershipFieldCancellationReason       = big.NewInt(1 << 7)
+	membershipFieldCancelsAt                = big.NewInt(1 << 8)
+	membershipFieldCollectionMethod         = big.NewInt(1 << 9)
+	membershipFieldCreatedAt                = big.NewInt(1 << 10)
+	membershipFieldCurrentPeriodEnd         = big.NewInt(1 << 11)
+	membershipFieldCurrentPeriodStart       = big.NewInt(1 << 12)
+	membershipFieldExpiresAt                = big.NewInt(1 << 13)
+	membershipFieldExternalAccounts         = big.NewInt(1 << 14)
+	membershipFieldFeedbackOption           = big.NewInt(1 << 15)
+	membershipFieldID                       = big.NewInt(1 << 16)
+	membershipFieldInitialPrice             = big.NewInt(1 << 17)
+	membershipFieldLicenseKey               = big.NewInt(1 << 18)
+	membershipFieldManageURL                = big.NewInt(1 << 19)
+	membershipFieldMember                   = big.NewInt(1 << 20)
+	membershipFieldMemberID                 = big.NewInt(1 << 21)
+	membershipFieldMetadata                 = big.NewInt(1 << 22)
+	membershipFieldMostRecentAction         = big.NewInt(1 << 23)
+	membershipFieldMostRecentActionAt       = big.NewInt(1 << 24)
+	membershipFieldPhoneNumber              = big.NewInt(1 << 25)
+	membershipFieldProduct                  = big.NewInt(1 << 26)
+	membershipFieldProductID                = big.NewInt(1 << 27)
+	membershipFieldPromoCodeID              = big.NewInt(1 << 28)
+	membershipFieldRenewalPrice             = big.NewInt(1 << 29)
+	membershipFieldSplitPayCurrentPayments  = big.NewInt(1 << 30)
+	membershipFieldSplitPayRequiredPayments = big.NewInt(1 << 31)
+	membershipFieldStatus                   = big.NewInt(1 << 32)
+	membershipFieldUpdatedAt                = big.NewInt(1 << 33)
+	membershipFieldUserID                   = big.NewInt(1 << 34)
+	membershipFieldVariantID                = big.NewInt(1 << 35)
 )
 
 // membershipNullableFields maps the wire names of Membership's nullable fields (required or optional) to their field bits.
 var membershipNullableFields = map[string]*big.Int{
 	"affiliate":                   membershipFieldAffiliate,
 	"billing_period_days":         membershipFieldBillingPeriodDays,
+	"cancel_discount":             membershipFieldCancelDiscount,
 	"cancel_option":               membershipFieldCancelOption,
 	"canceled_at":                 membershipFieldCanceledAt,
 	"cancellation_reason":         membershipFieldCancellationReason,
@@ -898,6 +900,8 @@ type Membership struct {
 	BillingPeriodDays *int `json:"billing_period_days,omitempty" url:"billing_period_days,omitempty"`
 	// Whether the membership is set to cancel when the current billing period ends. Only meaningful for recurring variants.
 	CancelAtPeriodEnd bool `json:"cancel_at_period_end" url:"cancel_at_period_end"`
+	// Cancellation discount the buyer can accept instead of canceling. `null` unless the caller is the buyer, and always in webhooks. Also `null` when the membership can't take it now. For example, a cancellation is scheduled, a promo code is applied, or the buyer can't cancel an installment plan.
+	CancelDiscount *MembershipCancelDiscount `json:"cancel_discount,omitempty" url:"cancel_discount,omitempty"`
 	// The category the member picked for why they canceled. `null` when no category was picked.
 	CancelOption *MembershipCancelOption `json:"cancel_option,omitempty" url:"cancel_option,omitempty"`
 	// When cancellation was requested, or when the membership was canceled if no request time is recorded, as an ISO 8601 timestamp. `null` when neither is recorded.
@@ -993,6 +997,13 @@ func (m *Membership) GetCancelAtPeriodEnd() bool {
 		return false
 	}
 	return m.CancelAtPeriodEnd
+}
+
+func (m *Membership) GetCancelDiscount() *MembershipCancelDiscount {
+	if m == nil {
+		return nil
+	}
+	return m.CancelDiscount
 }
 
 func (m *Membership) GetCancelOption() *MembershipCancelOption {
@@ -1254,6 +1265,13 @@ func (m *Membership) SetBillingPeriodDays(billingPeriodDays *int) {
 func (m *Membership) SetCancelAtPeriodEnd(cancelAtPeriodEnd bool) {
 	m.CancelAtPeriodEnd = cancelAtPeriodEnd
 	m.require(membershipFieldCancelAtPeriodEnd)
+}
+
+// SetCancelDiscount sets the CancelDiscount field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (m *Membership) SetCancelDiscount(cancelDiscount *MembershipCancelDiscount) {
+	m.CancelDiscount = cancelDiscount
+	m.require(membershipFieldCancelDiscount)
 }
 
 // SetCancelOption sets the CancelOption field and marks it as non-optional;
@@ -1814,6 +1832,191 @@ func NewMembershipAffiliateCommissionTypeFromString(s string) (MembershipAffilia
 
 func (m MembershipAffiliateCommissionType) Ptr() *MembershipAffiliateCommissionType {
 	return &m
+}
+
+var (
+	membershipCancelDiscountFieldCode                   = big.NewInt(1 << 0)
+	membershipCancelDiscountFieldDiscountedPayments     = big.NewInt(1 << 1)
+	membershipCancelDiscountFieldDiscountedRenewalPrice = big.NewInt(1 << 2)
+	membershipCancelDiscountFieldPercentage             = big.NewInt(1 << 3)
+	membershipCancelDiscountFieldPromoCodeID            = big.NewInt(1 << 4)
+	membershipCancelDiscountFieldRenewalPrice           = big.NewInt(1 << 5)
+)
+
+// membershipCancelDiscountNullableFields maps the wire names of MembershipCancelDiscount's nullable fields (required or optional) to their field bits.
+var membershipCancelDiscountNullableFields = map[string]*big.Int{
+	"discounted_payments": membershipCancelDiscountFieldDiscountedPayments,
+	"percentage":          membershipCancelDiscountFieldPercentage,
+}
+
+type MembershipCancelDiscount struct {
+	// The code that gives the discount. Send it as `promo_code` to `apply_promo_code` to apply the discount.
+	Code string `json:"code" url:"code"`
+	// How many upcoming payments the discount covers, starting with the next one. `null` when it covers every future payment.
+	DiscountedPayments *int `json:"discounted_payments,omitempty" url:"discounted_payments,omitempty"`
+	// The renewal price for each payment that the discount covers.
+	DiscountedRenewalPrice *Money `json:"discounted_renewal_price" url:"discounted_renewal_price"`
+	// The discount as a percentage, rounded to a whole number. For example, `40` is 40% off. `null` for a fixed-amount discount.
+	Percentage *int `json:"percentage,omitempty" url:"percentage,omitempty"`
+	// The promo code that gives the discount, prefixed `promo_`.
+	PromoCodeID string `json:"promo_code_id" url:"promo_code_id"`
+	// The renewal price before the discount.
+	RenewalPrice *Money `json:"renewal_price" url:"renewal_price"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (m *MembershipCancelDiscount) GetCode() string {
+	if m == nil {
+		return ""
+	}
+	return m.Code
+}
+
+func (m *MembershipCancelDiscount) GetDiscountedPayments() *int {
+	if m == nil {
+		return nil
+	}
+	return m.DiscountedPayments
+}
+
+func (m *MembershipCancelDiscount) GetDiscountedRenewalPrice() *Money {
+	if m == nil {
+		return nil
+	}
+	return m.DiscountedRenewalPrice
+}
+
+func (m *MembershipCancelDiscount) GetPercentage() *int {
+	if m == nil {
+		return nil
+	}
+	return m.Percentage
+}
+
+func (m *MembershipCancelDiscount) GetPromoCodeID() string {
+	if m == nil {
+		return ""
+	}
+	return m.PromoCodeID
+}
+
+func (m *MembershipCancelDiscount) GetRenewalPrice() *Money {
+	if m == nil {
+		return nil
+	}
+	return m.RenewalPrice
+}
+
+func (m *MembershipCancelDiscount) GetExtraProperties() map[string]interface{} {
+	if m == nil {
+		return nil
+	}
+	return m.extraProperties
+}
+
+func (m *MembershipCancelDiscount) require(field *big.Int) {
+	next := new(big.Int)
+	if m.explicitFields != nil {
+		next.Set(m.explicitFields)
+	}
+	next.Or(next, field)
+	m.explicitFields = next
+}
+
+// SetCode sets the Code field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (m *MembershipCancelDiscount) SetCode(code string) {
+	m.Code = code
+	m.require(membershipCancelDiscountFieldCode)
+}
+
+// SetDiscountedPayments sets the DiscountedPayments field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (m *MembershipCancelDiscount) SetDiscountedPayments(discountedPayments *int) {
+	m.DiscountedPayments = discountedPayments
+	m.require(membershipCancelDiscountFieldDiscountedPayments)
+}
+
+// SetDiscountedRenewalPrice sets the DiscountedRenewalPrice field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (m *MembershipCancelDiscount) SetDiscountedRenewalPrice(discountedRenewalPrice *Money) {
+	m.DiscountedRenewalPrice = discountedRenewalPrice
+	m.require(membershipCancelDiscountFieldDiscountedRenewalPrice)
+}
+
+// SetPercentage sets the Percentage field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (m *MembershipCancelDiscount) SetPercentage(percentage *int) {
+	m.Percentage = percentage
+	m.require(membershipCancelDiscountFieldPercentage)
+}
+
+// SetPromoCodeID sets the PromoCodeID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (m *MembershipCancelDiscount) SetPromoCodeID(promoCodeID string) {
+	m.PromoCodeID = promoCodeID
+	m.require(membershipCancelDiscountFieldPromoCodeID)
+}
+
+// SetRenewalPrice sets the RenewalPrice field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (m *MembershipCancelDiscount) SetRenewalPrice(renewalPrice *Money) {
+	m.RenewalPrice = renewalPrice
+	m.require(membershipCancelDiscountFieldRenewalPrice)
+}
+
+func (m *MembershipCancelDiscount) UnmarshalJSON(data []byte) error {
+	type unmarshaler MembershipCancelDiscount
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*m = MembershipCancelDiscount(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *m)
+	if err != nil {
+		return err
+	}
+	m.extraProperties = extraProperties
+	presentFields, err := internal.ExplicitFieldsFromJSON(data, membershipCancelDiscountNullableFields)
+	if err != nil {
+		return err
+	}
+	if presentFields != nil {
+		m.require(presentFields)
+	}
+	m.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (m *MembershipCancelDiscount) MarshalJSON() ([]byte, error) {
+	type embed MembershipCancelDiscount
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*m),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, m.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (m *MembershipCancelDiscount) String() string {
+	if m == nil {
+		return "<nil>"
+	}
+	if len(m.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(m.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(m); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", m)
 }
 
 // The category the member picked for why they canceled. `null` when no category was picked.

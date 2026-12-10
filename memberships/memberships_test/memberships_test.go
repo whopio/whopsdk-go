@@ -214,7 +214,7 @@ func TestMembershipsApplyPromoCodeWithWireMock(
 	)
 	request := &whopsdk.ApplyPromoCodeMembershipsRequest{
 		ID:        "id",
-		PromoCode: "SAVE20",
+		PromoCode: "STAY40",
 	}
 	_, invocationErr := client.Memberships.ApplyPromoCode(
 		context.TODO(),
