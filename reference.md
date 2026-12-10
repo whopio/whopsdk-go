@@ -19270,7 +19270,7 @@ client.Events.List(
 <dl>
 <dd>
 
-Tracks a conversion or engagement event for an account, such as a lead or a sign-up, so it can be attributed to the ads and links that drove it. Send server-side events with an API key that has `event:create`; the browser pixel calls this without authentication.
+Records what an actor did, such as a page view, a lead or a purchase. Whop attributes it to the ads and links that drove it. Send one event, or up to 100 events in `events`. Whop accepts all of them or none. A server sends events with an API key. A browser sends them with no credential, as the Whop Pixel does. Whop sets the event time, the IP address and the location.
 </dd>
 </dl>
 </dd>
@@ -19285,9 +19285,11 @@ Tracks a conversion or engagement event for an account, such as a lead or a sign
 <dd>
 
 ```go
-request := &whopsdk.CreateEventsRequest{
-    AccountID: "biz_xxxxxxxxxxxxxx",
-    EventName: "coating_deposit_paid",
+request := &whopsdk.CreateEventsRequestBody{
+    EventInput: &whopsdk.EventInput{
+        AccountID: "biz_xxxxxxxxxxxxxx",
+        Type: whopsdk.EventInputTypeView,
+    },
 }
 client.Events.Create(
     context.TODO(),
@@ -19307,163 +19309,7 @@ client.Events.Create(
 <dl>
 <dd>
 
-**accountID:** `string` — The account to associate with this event.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**actionSource:** `*whopsdk.CreateEventsRequestActionSource` — Where the event originated.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**appBuildID:** `*string` — The build of the hosted app that served the page where the event occurred.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**appID:** `*string` — The hosted app that served the page where the event occurred.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**context:** `*whopsdk.CreateEventsRequestContext` — Tracking and attribution context.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**currency:** `*whopsdk.CreateEventsRequestCurrency` — ISO 4217 currency code.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**customName:** `*string` — Custom event name when event_name is 'custom'. Maximum 35 chars for this value.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**duration:** `*int` — For 'leave' events: milliseconds the visitor spent on the page.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**eventID:** `*string` — Client-provided identifier for deduplication. Generated if omitted.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**eventName:** `string` 
-
-The type of event.
-
-Use a standard event (lead, submit_application, contact, complete_registration, schedule, view_content, add_to_cart, initiate_checkout) or pass your own name directly for a custom event.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**eventTime:** `*time.Time` — When the event occurred. Defaults to now.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**productID:** `*string` — The product associated with the event.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**referrerURL:** `*string` — The referring URL.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**resumed:** `*bool` — For 'page' events: true when the page was restored from the back/forward cache.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**source:** `*string` — For 'identify' events: where the identity was captured (url, form, manual, iframe).
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**title:** `*string` — For 'page' events: the document title.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**url:** `*string` — The URL where the event occurred.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**user:** `*whopsdk.CreateEventsRequestUser` — User identity and profile data.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**value:** `*float64` — Monetary value associated with the event.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**variantID:** `*string` — The variant associated with the event.
+**request:** `*whopsdk.CreateEventsRequestBody` 
     
 </dd>
 </dl>

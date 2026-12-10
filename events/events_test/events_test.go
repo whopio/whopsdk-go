@@ -112,9 +112,11 @@ func TestEventsCreateWithWireMock(
 		option.WithBaseURL(WireMockBaseURL),
 		option.WithToken("test-token"),
 	)
-	request := &whopsdk.CreateEventsRequest{
-		AccountID: "biz_xxxxxxxxxxxxxx",
-		EventName: "coating_deposit_paid",
+	request := &whopsdk.CreateEventsRequestBody{
+		EventInput: &whopsdk.EventInput{
+			AccountID: "biz_xxxxxxxxxxxxxx",
+			Type:      whopsdk.EventInputTypeView,
+		},
 	}
 	_, invocationErr := client.Events.Create(
 		context.TODO(),

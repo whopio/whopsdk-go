@@ -22,7 +22,7 @@ type Client struct {
 
 func NewClient(options *core.RequestOptions) *Client {
 	if options.APIVersionDate == nil {
-		apiVersionDateDefault := "2026-12-09"
+		apiVersionDateDefault := "2026-12-09-1"
 		options.APIVersionDate = &apiVersionDateDefault
 	}
 	return &Client{
@@ -119,13 +119,15 @@ func (c *Client) List(
 	return pager.GetPage(ctx, request.After)
 }
 
-// Tracks a conversion or engagement event for an account, such as a lead or a sign-up, so it can be attributed to the ads and links that drove it. Send server-side events with an API key that has `event:create`; the browser pixel calls this without authentication.
+// Records what an actor did, such as a page view, a lead or a purchase. Whop attributes it to the ads and links that drove it. Send one event, or up to 100 events in `events`. Whop accepts all of them or none. A server sends events with an API key. A browser sends them with no credential, as the Whop Pixel does. Whop sets the event time, the IP address and the location.
 //
 // Example:
 //
-//	request := &whopsdk.CreateEventsRequest{
-//	    AccountID: "biz_xxxxxxxxxxxxxx",
-//	    EventName: "coating_deposit_paid",
+//	request := &whopsdk.CreateEventsRequestBody{
+//	    EventInput: &whopsdk.EventInput{
+//	        AccountID: "biz_xxxxxxxxxxxxxx",
+//	        Type: whopsdk.EventInputTypeView,
+//	    },
 //	}
 //	client.Events.Create(
 //	    context.TODO(),
@@ -133,7 +135,7 @@ func (c *Client) List(
 //	)
 func (c *Client) Create(
 	ctx context.Context,
-	request *whopsdk.CreateEventsRequest,
+	request *whopsdk.CreateEventsRequestBody,
 	opts ...option.RequestOption,
 ) (*whopsdk.CreateEventsResponse, error) {
 	response, err := c.WithRawResponse.Create(

@@ -11,255 +11,6 @@ import (
 )
 
 var (
-	createEventsRequestFieldAccountID    = big.NewInt(1 << 0)
-	createEventsRequestFieldActionSource = big.NewInt(1 << 1)
-	createEventsRequestFieldAppBuildID   = big.NewInt(1 << 2)
-	createEventsRequestFieldAppID        = big.NewInt(1 << 3)
-	createEventsRequestFieldContext      = big.NewInt(1 << 4)
-	createEventsRequestFieldCurrency     = big.NewInt(1 << 5)
-	createEventsRequestFieldCustomName   = big.NewInt(1 << 6)
-	createEventsRequestFieldDuration     = big.NewInt(1 << 7)
-	createEventsRequestFieldEventID      = big.NewInt(1 << 8)
-	createEventsRequestFieldEventName    = big.NewInt(1 << 9)
-	createEventsRequestFieldEventTime    = big.NewInt(1 << 10)
-	createEventsRequestFieldProductID    = big.NewInt(1 << 11)
-	createEventsRequestFieldReferrerURL  = big.NewInt(1 << 12)
-	createEventsRequestFieldResumed      = big.NewInt(1 << 13)
-	createEventsRequestFieldSource       = big.NewInt(1 << 14)
-	createEventsRequestFieldTitle        = big.NewInt(1 << 15)
-	createEventsRequestFieldURL          = big.NewInt(1 << 16)
-	createEventsRequestFieldUser         = big.NewInt(1 << 17)
-	createEventsRequestFieldValue        = big.NewInt(1 << 18)
-	createEventsRequestFieldVariantID    = big.NewInt(1 << 19)
-)
-
-type CreateEventsRequest struct {
-	// The account to associate with this event.
-	AccountID string `json:"account_id" url:"-"`
-	// Where the event originated.
-	ActionSource *CreateEventsRequestActionSource `json:"action_source,omitempty" url:"-"`
-	// The build of the hosted app that served the page where the event occurred.
-	AppBuildID *string `json:"app_build_id,omitempty" url:"-"`
-	// The hosted app that served the page where the event occurred.
-	AppID *string `json:"app_id,omitempty" url:"-"`
-	// Tracking and attribution context.
-	Context *CreateEventsRequestContext `json:"context,omitempty" url:"-"`
-	// ISO 4217 currency code.
-	Currency *CreateEventsRequestCurrency `json:"currency,omitempty" url:"-"`
-	// Custom event name when event_name is 'custom'. Maximum 35 chars for this value.
-	CustomName *string `json:"custom_name,omitempty" url:"-"`
-	// For 'leave' events: milliseconds the visitor spent on the page.
-	Duration *int `json:"duration,omitempty" url:"-"`
-	// Client-provided identifier for deduplication. Generated if omitted.
-	EventID *string `json:"event_id,omitempty" url:"-"`
-	// The type of event.
-	//
-	// Use a standard event (lead, submit_application, contact, complete_registration, schedule, view_content, add_to_cart, initiate_checkout) or pass your own name directly for a custom event.
-	EventName string `json:"event_name" url:"-"`
-	// When the event occurred. Defaults to now.
-	EventTime *time.Time `json:"event_time,omitempty" url:"-"`
-	// The product associated with the event.
-	ProductID *string `json:"product_id,omitempty" url:"-"`
-	// The referring URL.
-	ReferrerURL *string `json:"referrer_url,omitempty" url:"-"`
-	// For 'page' events: true when the page was restored from the back/forward cache.
-	Resumed *bool `json:"resumed,omitempty" url:"-"`
-	// For 'identify' events: where the identity was captured (url, form, manual, iframe).
-	Source *string `json:"source,omitempty" url:"-"`
-	// For 'page' events: the document title.
-	Title *string `json:"title,omitempty" url:"-"`
-	// The URL where the event occurred.
-	URL *string `json:"url,omitempty" url:"-"`
-	// User identity and profile data.
-	User *CreateEventsRequestUser `json:"user,omitempty" url:"-"`
-	// Monetary value associated with the event.
-	Value *float64 `json:"value,omitempty" url:"-"`
-	// The variant associated with the event.
-	VariantID *string `json:"variant_id,omitempty" url:"-"`
-
-	// Private bitmask of fields set to an explicit value and therefore not to be omitted
-	explicitFields *big.Int `json:"-" url:"-"`
-}
-
-func (c *CreateEventsRequest) require(field *big.Int) {
-	next := new(big.Int)
-	if c.explicitFields != nil {
-		next.Set(c.explicitFields)
-	}
-	next.Or(next, field)
-	c.explicitFields = next
-}
-
-// SetAccountID sets the AccountID field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (c *CreateEventsRequest) SetAccountID(accountID string) {
-	c.AccountID = accountID
-	c.require(createEventsRequestFieldAccountID)
-}
-
-// SetActionSource sets the ActionSource field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (c *CreateEventsRequest) SetActionSource(actionSource *CreateEventsRequestActionSource) {
-	c.ActionSource = actionSource
-	c.require(createEventsRequestFieldActionSource)
-}
-
-// SetAppBuildID sets the AppBuildID field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (c *CreateEventsRequest) SetAppBuildID(appBuildID *string) {
-	c.AppBuildID = appBuildID
-	c.require(createEventsRequestFieldAppBuildID)
-}
-
-// SetAppID sets the AppID field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (c *CreateEventsRequest) SetAppID(appID *string) {
-	c.AppID = appID
-	c.require(createEventsRequestFieldAppID)
-}
-
-// SetContext sets the Context field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (c *CreateEventsRequest) SetContext(context *CreateEventsRequestContext) {
-	c.Context = context
-	c.require(createEventsRequestFieldContext)
-}
-
-// SetCurrency sets the Currency field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (c *CreateEventsRequest) SetCurrency(currency *CreateEventsRequestCurrency) {
-	c.Currency = currency
-	c.require(createEventsRequestFieldCurrency)
-}
-
-// SetCustomName sets the CustomName field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (c *CreateEventsRequest) SetCustomName(customName *string) {
-	c.CustomName = customName
-	c.require(createEventsRequestFieldCustomName)
-}
-
-// SetDuration sets the Duration field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (c *CreateEventsRequest) SetDuration(duration *int) {
-	c.Duration = duration
-	c.require(createEventsRequestFieldDuration)
-}
-
-// SetEventID sets the EventID field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (c *CreateEventsRequest) SetEventID(eventID *string) {
-	c.EventID = eventID
-	c.require(createEventsRequestFieldEventID)
-}
-
-// SetEventName sets the EventName field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (c *CreateEventsRequest) SetEventName(eventName string) {
-	c.EventName = eventName
-	c.require(createEventsRequestFieldEventName)
-}
-
-// SetEventTime sets the EventTime field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (c *CreateEventsRequest) SetEventTime(eventTime *time.Time) {
-	c.EventTime = eventTime
-	c.require(createEventsRequestFieldEventTime)
-}
-
-// SetProductID sets the ProductID field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (c *CreateEventsRequest) SetProductID(productID *string) {
-	c.ProductID = productID
-	c.require(createEventsRequestFieldProductID)
-}
-
-// SetReferrerURL sets the ReferrerURL field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (c *CreateEventsRequest) SetReferrerURL(referrerURL *string) {
-	c.ReferrerURL = referrerURL
-	c.require(createEventsRequestFieldReferrerURL)
-}
-
-// SetResumed sets the Resumed field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (c *CreateEventsRequest) SetResumed(resumed *bool) {
-	c.Resumed = resumed
-	c.require(createEventsRequestFieldResumed)
-}
-
-// SetSource sets the Source field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (c *CreateEventsRequest) SetSource(source *string) {
-	c.Source = source
-	c.require(createEventsRequestFieldSource)
-}
-
-// SetTitle sets the Title field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (c *CreateEventsRequest) SetTitle(title *string) {
-	c.Title = title
-	c.require(createEventsRequestFieldTitle)
-}
-
-// SetURL sets the URL field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (c *CreateEventsRequest) SetURL(url *string) {
-	c.URL = url
-	c.require(createEventsRequestFieldURL)
-}
-
-// SetUser sets the User field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (c *CreateEventsRequest) SetUser(user *CreateEventsRequestUser) {
-	c.User = user
-	c.require(createEventsRequestFieldUser)
-}
-
-// SetValue sets the Value field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (c *CreateEventsRequest) SetValue(value *float64) {
-	c.Value = value
-	c.require(createEventsRequestFieldValue)
-}
-
-// SetVariantID sets the VariantID field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (c *CreateEventsRequest) SetVariantID(variantID *string) {
-	c.VariantID = variantID
-	c.require(createEventsRequestFieldVariantID)
-}
-
-func (c *CreateEventsRequest) UnmarshalJSON(data []byte) error {
-	type embed CreateEventsRequest
-	var body = struct {
-		embed
-		EventTime *internal.DateTime `json:"event_time,omitempty"`
-	}{
-		embed: embed(*c),
-	}
-	if err := json.Unmarshal(data, &body); err != nil {
-		return err
-	}
-	*c = CreateEventsRequest(body.embed)
-	c.EventTime = body.EventTime.TimePtr()
-	return nil
-}
-
-func (c *CreateEventsRequest) MarshalJSON() ([]byte, error) {
-	type embed CreateEventsRequest
-	var marshaler = struct {
-		embed
-		EventTime *internal.DateTime `json:"event_time,omitempty"`
-	}{
-		embed:     embed(*c),
-		EventTime: internal.NewOptionalDateTime(c.EventTime),
-	}
-	explicitMarshaler := internal.HandleExplicitFields(marshaler, c.explicitFields)
-	return json.Marshal(explicitMarshaler)
-}
-
-var (
 	listEventsRequestFieldIdentifier       = big.NewInt(1 << 0)
 	listEventsRequestFieldAccountID        = big.NewInt(1 << 1)
 	listEventsRequestFieldFrom             = big.NewInt(1 << 2)
@@ -526,6 +277,3527 @@ func (p *PulseEventsRequest) SetBefore(before *string) {
 }
 
 var (
+	eventInputFieldAccountID         = big.NewInt(1 << 0)
+	eventInputFieldActor             = big.NewInt(1 << 1)
+	eventInputFieldAddress           = big.NewInt(1 << 2)
+	eventInputFieldAppliedSampleRate = big.NewInt(1 << 3)
+	eventInputFieldClient            = big.NewInt(1 << 4)
+	eventInputFieldDeduplicationKey  = big.NewInt(1 << 5)
+	eventInputFieldDevice            = big.NewInt(1 << 6)
+	eventInputFieldDurationMs        = big.NewInt(1 << 7)
+	eventInputFieldError             = big.NewInt(1 << 8)
+	eventInputFieldItems             = big.NewInt(1 << 9)
+	eventInputFieldMetadata          = big.NewInt(1 << 10)
+	eventInputFieldName              = big.NewInt(1 << 11)
+	eventInputFieldNetwork           = big.NewInt(1 << 12)
+	eventInputFieldOccurredAt        = big.NewInt(1 << 13)
+	eventInputFieldOutcome           = big.NewInt(1 << 14)
+	eventInputFieldPage              = big.NewInt(1 << 15)
+	eventInputFieldPerformance       = big.NewInt(1 << 16)
+	eventInputFieldSentAt            = big.NewInt(1 << 17)
+	eventInputFieldSource            = big.NewInt(1 << 18)
+	eventInputFieldSubject           = big.NewInt(1 << 19)
+	eventInputFieldTargetElement     = big.NewInt(1 << 20)
+	eventInputFieldText              = big.NewInt(1 << 21)
+	eventInputFieldType              = big.NewInt(1 << 22)
+	eventInputFieldValue             = big.NewInt(1 << 23)
+)
+
+// One event: an actor did something, and the event says what it means.
+type EventInput struct {
+	// The account the event belongs to, prefixed `biz_`.
+	AccountID string `json:"account_id" url:"account_id"`
+	// The person who did the act, and what you know about them.
+	Actor *EventInputActor `json:"actor,omitempty" url:"actor,omitempty"`
+	// The postal address that the event is about, such as the billing address of a purchase.
+	Address *EventInputAddress `json:"address,omitempty" url:"address,omitempty"`
+	// The share of events that the client kept, from 0 to 1. Leave it out when the client sends every event.
+	AppliedSampleRate *float64 `json:"applied_sample_rate,omitempty" url:"applied_sample_rate,omitempty"`
+	// The software that the actor used.
+	Client *EventInputClient `json:"client,omitempty" url:"client,omitempty"`
+	// Your ID for this fact, such as an order number. Send the same key when a browser and a server report one fact. Whop merges the events of an account that have the same key.
+	DeduplicationKey *string `json:"deduplication_key,omitempty" url:"deduplication_key,omitempty"`
+	// The device that ran the client.
+	Device *EventInputDevice `json:"device,omitempty" url:"device,omitempty"`
+	// How long the act took, in milliseconds, such as the watch time of an `impression`. On a `log` event named `load`, the time until the page showed its content and took input.
+	DurationMs *int `json:"duration_ms,omitempty" url:"duration_ms,omitempty"`
+	// Why the act failed, or the error that the client saw. Send it with the `failure` outcome, or on a `log` event named `error`.
+	Error *EventInputError `json:"error,omitempty" url:"error,omitempty"`
+	// The lines that the event is about, such as the lines of a cart or a purchase. The event's `value` is the total of the lines.
+	Items []*EventInputItemsItem `json:"items,omitempty" url:"items,omitempty"`
+	// Other properties of the event, keyed in snake_case, such as `plan_interval`. A key never repeats a field of the event. Each key has up to 64 characters.
+	Metadata map[string]string `json:"metadata,omitempty" url:"metadata,omitempty"`
+	// What the event means, in snake_case, such as `lead` or `purchase`. Use a standard name when one applies, else your own name. It never repeats `type`.
+	Name *string `json:"name,omitempty" url:"name,omitempty"`
+	// The client's connection, as the client rates it. Whop sets the IP address and the location from the request.
+	Network *EventInputNetwork `json:"network,omitempty" url:"network,omitempty"`
+	// When the event happened, as an ISO 8601 timestamp by the sender's clock. It must be in the last 5 minutes. Leave it out to use the time that Whop received the event.
+	OccurredAt *time.Time `json:"occurred_at,omitempty" url:"occurred_at,omitempty"`
+	// Whether the act succeeded. Leave it out when the act has no result, or when you do not know it.
+	Outcome *EventInputOutcome `json:"outcome,omitempty" url:"outcome,omitempty"`
+	// The page on the web, or the screen in an app. Sizes are in logical pixels.
+	Page *EventInputPage `json:"page,omitempty" url:"page,omitempty"`
+	// How fast a page or a screen loaded. Times count from the start of the load, in milliseconds. Leave out a number that is not final, or that the client does not measure.
+	Performance *EventInputPerformance `json:"performance,omitempty" url:"performance,omitempty"`
+	// When the client sent the event, as an ISO 8601 timestamp by the client's clock. Send it with `occurred_at` when the client holds events before it sends them. Whop uses the two times to correct the client's clock.
+	SentAt *time.Time `json:"sent_at,omitempty" url:"sent_at,omitempty"`
+	// The library that built the event.
+	Source *EventInputSource `json:"source,omitempty" url:"source,omitempty"`
+	// The main thing that the actor acted on, such as the product of a product page.
+	Subject *EventInputSubject `json:"subject,omitempty" url:"subject,omitempty"`
+	// The element of an `impression` or a `click`. Positions and sizes are in logical pixels from the top-left corner of the page content.
+	TargetElement *EventInputTargetElement `json:"target_element,omitempty" url:"target_element,omitempty"`
+	// The main words that the actor wrote, such as a search term or the message of a form. Never send text that a system or a model wrote.
+	Text *string `json:"text,omitempty" url:"text,omitempty"`
+	// What the actor did. A `view` is a page or a screen that became visible. A `submit` is input that the actor confirmed, such as a form. A `create` is a thing that the actor made, such as an order. A `log` is a fact that software recorded when nobody acted, such as an error.
+	Type EventInputType `json:"type" url:"type"`
+	// What the event is worth, such as the price of a purchase. An event has one value.
+	Value *EventInputValue `json:"value,omitempty" url:"value,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (e *EventInput) GetAccountID() string {
+	if e == nil {
+		return ""
+	}
+	return e.AccountID
+}
+
+func (e *EventInput) GetActor() *EventInputActor {
+	if e == nil {
+		return nil
+	}
+	return e.Actor
+}
+
+func (e *EventInput) GetAddress() *EventInputAddress {
+	if e == nil {
+		return nil
+	}
+	return e.Address
+}
+
+func (e *EventInput) GetAppliedSampleRate() *float64 {
+	if e == nil {
+		return nil
+	}
+	return e.AppliedSampleRate
+}
+
+func (e *EventInput) GetClient() *EventInputClient {
+	if e == nil {
+		return nil
+	}
+	return e.Client
+}
+
+func (e *EventInput) GetDeduplicationKey() *string {
+	if e == nil {
+		return nil
+	}
+	return e.DeduplicationKey
+}
+
+func (e *EventInput) GetDevice() *EventInputDevice {
+	if e == nil {
+		return nil
+	}
+	return e.Device
+}
+
+func (e *EventInput) GetDurationMs() *int {
+	if e == nil {
+		return nil
+	}
+	return e.DurationMs
+}
+
+func (e *EventInput) GetError() *EventInputError {
+	if e == nil {
+		return nil
+	}
+	return e.Error
+}
+
+func (e *EventInput) GetItems() []*EventInputItemsItem {
+	if e == nil {
+		return nil
+	}
+	return e.Items
+}
+
+func (e *EventInput) GetMetadata() map[string]string {
+	if e == nil {
+		return nil
+	}
+	return e.Metadata
+}
+
+func (e *EventInput) GetName() *string {
+	if e == nil {
+		return nil
+	}
+	return e.Name
+}
+
+func (e *EventInput) GetNetwork() *EventInputNetwork {
+	if e == nil {
+		return nil
+	}
+	return e.Network
+}
+
+func (e *EventInput) GetOccurredAt() *time.Time {
+	if e == nil {
+		return nil
+	}
+	return e.OccurredAt
+}
+
+func (e *EventInput) GetOutcome() *EventInputOutcome {
+	if e == nil {
+		return nil
+	}
+	return e.Outcome
+}
+
+func (e *EventInput) GetPage() *EventInputPage {
+	if e == nil {
+		return nil
+	}
+	return e.Page
+}
+
+func (e *EventInput) GetPerformance() *EventInputPerformance {
+	if e == nil {
+		return nil
+	}
+	return e.Performance
+}
+
+func (e *EventInput) GetSentAt() *time.Time {
+	if e == nil {
+		return nil
+	}
+	return e.SentAt
+}
+
+func (e *EventInput) GetSource() *EventInputSource {
+	if e == nil {
+		return nil
+	}
+	return e.Source
+}
+
+func (e *EventInput) GetSubject() *EventInputSubject {
+	if e == nil {
+		return nil
+	}
+	return e.Subject
+}
+
+func (e *EventInput) GetTargetElement() *EventInputTargetElement {
+	if e == nil {
+		return nil
+	}
+	return e.TargetElement
+}
+
+func (e *EventInput) GetText() *string {
+	if e == nil {
+		return nil
+	}
+	return e.Text
+}
+
+func (e *EventInput) GetType() EventInputType {
+	if e == nil {
+		return ""
+	}
+	return e.Type
+}
+
+func (e *EventInput) GetValue() *EventInputValue {
+	if e == nil {
+		return nil
+	}
+	return e.Value
+}
+
+func (e *EventInput) GetExtraProperties() map[string]interface{} {
+	if e == nil {
+		return nil
+	}
+	return e.extraProperties
+}
+
+func (e *EventInput) require(field *big.Int) {
+	next := new(big.Int)
+	if e.explicitFields != nil {
+		next.Set(e.explicitFields)
+	}
+	next.Or(next, field)
+	e.explicitFields = next
+}
+
+// SetAccountID sets the AccountID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventInput) SetAccountID(accountID string) {
+	e.AccountID = accountID
+	e.require(eventInputFieldAccountID)
+}
+
+// SetActor sets the Actor field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventInput) SetActor(actor *EventInputActor) {
+	e.Actor = actor
+	e.require(eventInputFieldActor)
+}
+
+// SetAddress sets the Address field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventInput) SetAddress(address *EventInputAddress) {
+	e.Address = address
+	e.require(eventInputFieldAddress)
+}
+
+// SetAppliedSampleRate sets the AppliedSampleRate field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventInput) SetAppliedSampleRate(appliedSampleRate *float64) {
+	e.AppliedSampleRate = appliedSampleRate
+	e.require(eventInputFieldAppliedSampleRate)
+}
+
+// SetClient sets the Client field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventInput) SetClient(client *EventInputClient) {
+	e.Client = client
+	e.require(eventInputFieldClient)
+}
+
+// SetDeduplicationKey sets the DeduplicationKey field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventInput) SetDeduplicationKey(deduplicationKey *string) {
+	e.DeduplicationKey = deduplicationKey
+	e.require(eventInputFieldDeduplicationKey)
+}
+
+// SetDevice sets the Device field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventInput) SetDevice(device *EventInputDevice) {
+	e.Device = device
+	e.require(eventInputFieldDevice)
+}
+
+// SetDurationMs sets the DurationMs field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventInput) SetDurationMs(durationMs *int) {
+	e.DurationMs = durationMs
+	e.require(eventInputFieldDurationMs)
+}
+
+// SetError sets the Error field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventInput) SetError(error_ *EventInputError) {
+	e.Error = error_
+	e.require(eventInputFieldError)
+}
+
+// SetItems sets the Items field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventInput) SetItems(items []*EventInputItemsItem) {
+	e.Items = items
+	e.require(eventInputFieldItems)
+}
+
+// SetMetadata sets the Metadata field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventInput) SetMetadata(metadata map[string]string) {
+	e.Metadata = metadata
+	e.require(eventInputFieldMetadata)
+}
+
+// SetName sets the Name field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventInput) SetName(name *string) {
+	e.Name = name
+	e.require(eventInputFieldName)
+}
+
+// SetNetwork sets the Network field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventInput) SetNetwork(network *EventInputNetwork) {
+	e.Network = network
+	e.require(eventInputFieldNetwork)
+}
+
+// SetOccurredAt sets the OccurredAt field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventInput) SetOccurredAt(occurredAt *time.Time) {
+	e.OccurredAt = occurredAt
+	e.require(eventInputFieldOccurredAt)
+}
+
+// SetOutcome sets the Outcome field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventInput) SetOutcome(outcome *EventInputOutcome) {
+	e.Outcome = outcome
+	e.require(eventInputFieldOutcome)
+}
+
+// SetPage sets the Page field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventInput) SetPage(page *EventInputPage) {
+	e.Page = page
+	e.require(eventInputFieldPage)
+}
+
+// SetPerformance sets the Performance field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventInput) SetPerformance(performance *EventInputPerformance) {
+	e.Performance = performance
+	e.require(eventInputFieldPerformance)
+}
+
+// SetSentAt sets the SentAt field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventInput) SetSentAt(sentAt *time.Time) {
+	e.SentAt = sentAt
+	e.require(eventInputFieldSentAt)
+}
+
+// SetSource sets the Source field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventInput) SetSource(source *EventInputSource) {
+	e.Source = source
+	e.require(eventInputFieldSource)
+}
+
+// SetSubject sets the Subject field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventInput) SetSubject(subject *EventInputSubject) {
+	e.Subject = subject
+	e.require(eventInputFieldSubject)
+}
+
+// SetTargetElement sets the TargetElement field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventInput) SetTargetElement(targetElement *EventInputTargetElement) {
+	e.TargetElement = targetElement
+	e.require(eventInputFieldTargetElement)
+}
+
+// SetText sets the Text field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventInput) SetText(text *string) {
+	e.Text = text
+	e.require(eventInputFieldText)
+}
+
+// SetType sets the Type field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventInput) SetType(type_ EventInputType) {
+	e.Type = type_
+	e.require(eventInputFieldType)
+}
+
+// SetValue sets the Value field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventInput) SetValue(value *EventInputValue) {
+	e.Value = value
+	e.require(eventInputFieldValue)
+}
+
+func (e *EventInput) UnmarshalJSON(data []byte) error {
+	type embed EventInput
+	var unmarshaler = struct {
+		embed
+		OccurredAt *internal.DateTime `json:"occurred_at,omitempty"`
+		SentAt     *internal.DateTime `json:"sent_at,omitempty"`
+	}{
+		embed: embed(*e),
+	}
+	if err := json.Unmarshal(data, &unmarshaler); err != nil {
+		return err
+	}
+	*e = EventInput(unmarshaler.embed)
+	e.OccurredAt = unmarshaler.OccurredAt.TimePtr()
+	e.SentAt = unmarshaler.SentAt.TimePtr()
+	extraProperties, err := internal.ExtractExtraProperties(data, *e)
+	if err != nil {
+		return err
+	}
+	e.extraProperties = extraProperties
+	e.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (e *EventInput) MarshalJSON() ([]byte, error) {
+	type embed EventInput
+	var marshaler = struct {
+		embed
+		OccurredAt *internal.DateTime `json:"occurred_at,omitempty"`
+		SentAt     *internal.DateTime `json:"sent_at,omitempty"`
+	}{
+		embed:      embed(*e),
+		OccurredAt: internal.NewOptionalDateTime(e.OccurredAt),
+		SentAt:     internal.NewOptionalDateTime(e.SentAt),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, e.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (e *EventInput) String() string {
+	if e == nil {
+		return "<nil>"
+	}
+	if len(e.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(e.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(e); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", e)
+}
+
+var (
+	eventInputActorFieldAnonymousID = big.NewInt(1 << 0)
+	eventInputActorFieldEmail       = big.NewInt(1 << 1)
+	eventInputActorFieldFirstName   = big.NewInt(1 << 2)
+	eventInputActorFieldGender      = big.NewInt(1 << 3)
+	eventInputActorFieldID          = big.NewInt(1 << 4)
+	eventInputActorFieldIdentifiers = big.NewInt(1 << 5)
+	eventInputActorFieldLastName    = big.NewInt(1 << 6)
+	eventInputActorFieldPhone       = big.NewInt(1 << 7)
+	eventInputActorFieldSessionID   = big.NewInt(1 << 8)
+)
+
+// The person who did the act, and what you know about them.
+type EventInputActor struct {
+	// The client's ID for the person, such as the visitor ID of the Whop Pixel. Set it before sign-in and keep it after sign-in.
+	AnonymousID *string `json:"anonymous_id,omitempty" url:"anonymous_id,omitempty"`
+	// The person's email address, as given. Send it also when it is only probable. Never send the email address of another person.
+	Email *string `json:"email,omitempty" url:"email,omitempty"`
+	// The person's first name.
+	FirstName *string `json:"first_name,omitempty" url:"first_name,omitempty"`
+	// The gender that the person gave.
+	Gender *EventInputActorGender `json:"gender,omitempty" url:"gender,omitempty"`
+	// The person's Whop user ID, prefixed `user_`.
+	ID *string `json:"id,omitempty" url:"id,omitempty"`
+	// Other IDs of the person, keyed by kind, such as `fbp`, `fbc`, `gclid`, `ttclid` or `external_id`. `external_id` is your own ID for the person. Each key has up to 64 characters.
+	Identifiers map[string]string `json:"identifiers,omitempty" url:"identifiers,omitempty"`
+	// The person's last name.
+	LastName *string `json:"last_name,omitempty" url:"last_name,omitempty"`
+	// The person's phone number, as given.
+	Phone *string `json:"phone,omitempty" url:"phone,omitempty"`
+	// The client's ID for the session. Start a new session after 30 minutes with no event, and after 24 hours.
+	SessionID *string `json:"session_id,omitempty" url:"session_id,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (e *EventInputActor) GetAnonymousID() *string {
+	if e == nil {
+		return nil
+	}
+	return e.AnonymousID
+}
+
+func (e *EventInputActor) GetEmail() *string {
+	if e == nil {
+		return nil
+	}
+	return e.Email
+}
+
+func (e *EventInputActor) GetFirstName() *string {
+	if e == nil {
+		return nil
+	}
+	return e.FirstName
+}
+
+func (e *EventInputActor) GetGender() *EventInputActorGender {
+	if e == nil {
+		return nil
+	}
+	return e.Gender
+}
+
+func (e *EventInputActor) GetID() *string {
+	if e == nil {
+		return nil
+	}
+	return e.ID
+}
+
+func (e *EventInputActor) GetIdentifiers() map[string]string {
+	if e == nil {
+		return nil
+	}
+	return e.Identifiers
+}
+
+func (e *EventInputActor) GetLastName() *string {
+	if e == nil {
+		return nil
+	}
+	return e.LastName
+}
+
+func (e *EventInputActor) GetPhone() *string {
+	if e == nil {
+		return nil
+	}
+	return e.Phone
+}
+
+func (e *EventInputActor) GetSessionID() *string {
+	if e == nil {
+		return nil
+	}
+	return e.SessionID
+}
+
+func (e *EventInputActor) GetExtraProperties() map[string]interface{} {
+	if e == nil {
+		return nil
+	}
+	return e.extraProperties
+}
+
+func (e *EventInputActor) require(field *big.Int) {
+	next := new(big.Int)
+	if e.explicitFields != nil {
+		next.Set(e.explicitFields)
+	}
+	next.Or(next, field)
+	e.explicitFields = next
+}
+
+// SetAnonymousID sets the AnonymousID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventInputActor) SetAnonymousID(anonymousID *string) {
+	e.AnonymousID = anonymousID
+	e.require(eventInputActorFieldAnonymousID)
+}
+
+// SetEmail sets the Email field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventInputActor) SetEmail(email *string) {
+	e.Email = email
+	e.require(eventInputActorFieldEmail)
+}
+
+// SetFirstName sets the FirstName field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventInputActor) SetFirstName(firstName *string) {
+	e.FirstName = firstName
+	e.require(eventInputActorFieldFirstName)
+}
+
+// SetGender sets the Gender field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventInputActor) SetGender(gender *EventInputActorGender) {
+	e.Gender = gender
+	e.require(eventInputActorFieldGender)
+}
+
+// SetID sets the ID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventInputActor) SetID(id *string) {
+	e.ID = id
+	e.require(eventInputActorFieldID)
+}
+
+// SetIdentifiers sets the Identifiers field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventInputActor) SetIdentifiers(identifiers map[string]string) {
+	e.Identifiers = identifiers
+	e.require(eventInputActorFieldIdentifiers)
+}
+
+// SetLastName sets the LastName field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventInputActor) SetLastName(lastName *string) {
+	e.LastName = lastName
+	e.require(eventInputActorFieldLastName)
+}
+
+// SetPhone sets the Phone field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventInputActor) SetPhone(phone *string) {
+	e.Phone = phone
+	e.require(eventInputActorFieldPhone)
+}
+
+// SetSessionID sets the SessionID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventInputActor) SetSessionID(sessionID *string) {
+	e.SessionID = sessionID
+	e.require(eventInputActorFieldSessionID)
+}
+
+func (e *EventInputActor) UnmarshalJSON(data []byte) error {
+	type unmarshaler EventInputActor
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*e = EventInputActor(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *e)
+	if err != nil {
+		return err
+	}
+	e.extraProperties = extraProperties
+	e.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (e *EventInputActor) MarshalJSON() ([]byte, error) {
+	type embed EventInputActor
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*e),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, e.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (e *EventInputActor) String() string {
+	if e == nil {
+		return "<nil>"
+	}
+	if len(e.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(e.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(e); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", e)
+}
+
+// The gender that the person gave.
+type EventInputActorGender string
+
+const (
+	EventInputActorGenderMale   EventInputActorGender = "male"
+	EventInputActorGenderFemale EventInputActorGender = "female"
+)
+
+func NewEventInputActorGenderFromString(s string) (EventInputActorGender, error) {
+	switch s {
+	case "male":
+		return EventInputActorGenderMale, nil
+	case "female":
+		return EventInputActorGenderFemale, nil
+	}
+	var t EventInputActorGender
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (e EventInputActorGender) Ptr() *EventInputActorGender {
+	return &e
+}
+
+var (
+	eventInputAddressFieldCity       = big.NewInt(1 << 0)
+	eventInputAddressFieldCountry    = big.NewInt(1 << 1)
+	eventInputAddressFieldLine1      = big.NewInt(1 << 2)
+	eventInputAddressFieldLine2      = big.NewInt(1 << 3)
+	eventInputAddressFieldPostalCode = big.NewInt(1 << 4)
+	eventInputAddressFieldRegion     = big.NewInt(1 << 5)
+)
+
+// The postal address that the event is about, such as the billing address of a purchase.
+type EventInputAddress struct {
+	// The city.
+	City *string `json:"city,omitempty" url:"city,omitempty"`
+	// The ISO 3166-1 alpha-2 country code, such as `US`.
+	Country *string `json:"country,omitempty" url:"country,omitempty"`
+	// The first line of the address.
+	Line1 *string `json:"line1,omitempty" url:"line1,omitempty"`
+	// The second line of the address.
+	Line2 *string `json:"line2,omitempty" url:"line2,omitempty"`
+	// The postal code.
+	PostalCode *string `json:"postal_code,omitempty" url:"postal_code,omitempty"`
+	// The state, province, prefecture or county.
+	Region *string `json:"region,omitempty" url:"region,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (e *EventInputAddress) GetCity() *string {
+	if e == nil {
+		return nil
+	}
+	return e.City
+}
+
+func (e *EventInputAddress) GetCountry() *string {
+	if e == nil {
+		return nil
+	}
+	return e.Country
+}
+
+func (e *EventInputAddress) GetLine1() *string {
+	if e == nil {
+		return nil
+	}
+	return e.Line1
+}
+
+func (e *EventInputAddress) GetLine2() *string {
+	if e == nil {
+		return nil
+	}
+	return e.Line2
+}
+
+func (e *EventInputAddress) GetPostalCode() *string {
+	if e == nil {
+		return nil
+	}
+	return e.PostalCode
+}
+
+func (e *EventInputAddress) GetRegion() *string {
+	if e == nil {
+		return nil
+	}
+	return e.Region
+}
+
+func (e *EventInputAddress) GetExtraProperties() map[string]interface{} {
+	if e == nil {
+		return nil
+	}
+	return e.extraProperties
+}
+
+func (e *EventInputAddress) require(field *big.Int) {
+	next := new(big.Int)
+	if e.explicitFields != nil {
+		next.Set(e.explicitFields)
+	}
+	next.Or(next, field)
+	e.explicitFields = next
+}
+
+// SetCity sets the City field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventInputAddress) SetCity(city *string) {
+	e.City = city
+	e.require(eventInputAddressFieldCity)
+}
+
+// SetCountry sets the Country field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventInputAddress) SetCountry(country *string) {
+	e.Country = country
+	e.require(eventInputAddressFieldCountry)
+}
+
+// SetLine1 sets the Line1 field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventInputAddress) SetLine1(line1 *string) {
+	e.Line1 = line1
+	e.require(eventInputAddressFieldLine1)
+}
+
+// SetLine2 sets the Line2 field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventInputAddress) SetLine2(line2 *string) {
+	e.Line2 = line2
+	e.require(eventInputAddressFieldLine2)
+}
+
+// SetPostalCode sets the PostalCode field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventInputAddress) SetPostalCode(postalCode *string) {
+	e.PostalCode = postalCode
+	e.require(eventInputAddressFieldPostalCode)
+}
+
+// SetRegion sets the Region field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventInputAddress) SetRegion(region *string) {
+	e.Region = region
+	e.require(eventInputAddressFieldRegion)
+}
+
+func (e *EventInputAddress) UnmarshalJSON(data []byte) error {
+	type unmarshaler EventInputAddress
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*e = EventInputAddress(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *e)
+	if err != nil {
+		return err
+	}
+	e.extraProperties = extraProperties
+	e.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (e *EventInputAddress) MarshalJSON() ([]byte, error) {
+	type embed EventInputAddress
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*e),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, e.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (e *EventInputAddress) String() string {
+	if e == nil {
+		return "<nil>"
+	}
+	if len(e.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(e.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(e); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", e)
+}
+
+var (
+	eventInputClientFieldType    = big.NewInt(1 << 0)
+	eventInputClientFieldVersion = big.NewInt(1 << 1)
+)
+
+// The software that the actor used.
+type EventInputClient struct {
+	// The kind of software.
+	Type *EventInputClientType `json:"type,omitempty" url:"type,omitempty"`
+	// The version of the app, or the release of the web build, such as `4.12.0`.
+	Version *string `json:"version,omitempty" url:"version,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (e *EventInputClient) GetType() *EventInputClientType {
+	if e == nil {
+		return nil
+	}
+	return e.Type
+}
+
+func (e *EventInputClient) GetVersion() *string {
+	if e == nil {
+		return nil
+	}
+	return e.Version
+}
+
+func (e *EventInputClient) GetExtraProperties() map[string]interface{} {
+	if e == nil {
+		return nil
+	}
+	return e.extraProperties
+}
+
+func (e *EventInputClient) require(field *big.Int) {
+	next := new(big.Int)
+	if e.explicitFields != nil {
+		next.Set(e.explicitFields)
+	}
+	next.Or(next, field)
+	e.explicitFields = next
+}
+
+// SetType sets the Type field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventInputClient) SetType(type_ *EventInputClientType) {
+	e.Type = type_
+	e.require(eventInputClientFieldType)
+}
+
+// SetVersion sets the Version field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventInputClient) SetVersion(version *string) {
+	e.Version = version
+	e.require(eventInputClientFieldVersion)
+}
+
+func (e *EventInputClient) UnmarshalJSON(data []byte) error {
+	type unmarshaler EventInputClient
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*e = EventInputClient(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *e)
+	if err != nil {
+		return err
+	}
+	e.extraProperties = extraProperties
+	e.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (e *EventInputClient) MarshalJSON() ([]byte, error) {
+	type embed EventInputClient
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*e),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, e.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (e *EventInputClient) String() string {
+	if e == nil {
+		return "<nil>"
+	}
+	if len(e.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(e.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(e); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", e)
+}
+
+// The kind of software.
+type EventInputClientType string
+
+const (
+	EventInputClientTypeWeb EventInputClientType = "web"
+	EventInputClientTypeApp EventInputClientType = "app"
+	EventInputClientTypeCli EventInputClientType = "cli"
+)
+
+func NewEventInputClientTypeFromString(s string) (EventInputClientType, error) {
+	switch s {
+	case "web":
+		return EventInputClientTypeWeb, nil
+	case "app":
+		return EventInputClientTypeApp, nil
+	case "cli":
+		return EventInputClientTypeCli, nil
+	}
+	var t EventInputClientType
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (e EventInputClientType) Ptr() *EventInputClientType {
+	return &e
+}
+
+var (
+	eventInputDeviceFieldHardwareConcurrency = big.NewInt(1 << 0)
+	eventInputDeviceFieldID                  = big.NewInt(1 << 1)
+	eventInputDeviceFieldLocale              = big.NewInt(1 << 2)
+	eventInputDeviceFieldLocation            = big.NewInt(1 << 3)
+	eventInputDeviceFieldMemoryGb            = big.NewInt(1 << 4)
+	eventInputDeviceFieldModel               = big.NewInt(1 << 5)
+	eventInputDeviceFieldOs                  = big.NewInt(1 << 6)
+	eventInputDeviceFieldOsVersion           = big.NewInt(1 << 7)
+	eventInputDeviceFieldScreenHeight        = big.NewInt(1 << 8)
+	eventInputDeviceFieldScreenWidth         = big.NewInt(1 << 9)
+	eventInputDeviceFieldTimezone            = big.NewInt(1 << 10)
+	eventInputDeviceFieldUserAgent           = big.NewInt(1 << 11)
+)
+
+// The device that ran the client.
+type EventInputDevice struct {
+	// The number of logical processors that the client can use.
+	HardwareConcurrency *int `json:"hardware_concurrency,omitempty" url:"hardware_concurrency,omitempty"`
+	// An ID that the client makes and keeps on the device.
+	ID *string `json:"id,omitempty" url:"id,omitempty"`
+	// The BCP 47 language tag, such as `en-US`.
+	Locale *string `json:"locale,omitempty" url:"locale,omitempty"`
+	// Where the device was when the event happened, as its location services report it. Send it only after the person allows location access. Whop sets the location of the IP address itself.
+	Location *EventInputDeviceLocation `json:"location,omitempty" url:"location,omitempty"`
+	// The memory of the device, in gigabytes.
+	MemoryGb *float64 `json:"memory_gb,omitempty" url:"memory_gb,omitempty"`
+	// The hardware model, such as `iPhone16,2`.
+	Model *string `json:"model,omitempty" url:"model,omitempty"`
+	// The operating system, such as `iOS`, `Android`, `macOS` or `Windows`.
+	Os *string `json:"os,omitempty" url:"os,omitempty"`
+	// The version of the operating system.
+	OsVersion *string `json:"os_version,omitempty" url:"os_version,omitempty"`
+	// The height of the screen, in logical pixels.
+	ScreenHeight *int `json:"screen_height,omitempty" url:"screen_height,omitempty"`
+	// The width of the screen, in logical pixels.
+	ScreenWidth *int `json:"screen_width,omitempty" url:"screen_width,omitempty"`
+	// The IANA time zone, such as `America/New_York`.
+	Timezone *string `json:"timezone,omitempty" url:"timezone,omitempty"`
+	// The `User-Agent` header of the client. When a client sends the event with no credential, Whop reads it from the request if you leave it out.
+	UserAgent *string `json:"user_agent,omitempty" url:"user_agent,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (e *EventInputDevice) GetHardwareConcurrency() *int {
+	if e == nil {
+		return nil
+	}
+	return e.HardwareConcurrency
+}
+
+func (e *EventInputDevice) GetID() *string {
+	if e == nil {
+		return nil
+	}
+	return e.ID
+}
+
+func (e *EventInputDevice) GetLocale() *string {
+	if e == nil {
+		return nil
+	}
+	return e.Locale
+}
+
+func (e *EventInputDevice) GetLocation() *EventInputDeviceLocation {
+	if e == nil {
+		return nil
+	}
+	return e.Location
+}
+
+func (e *EventInputDevice) GetMemoryGb() *float64 {
+	if e == nil {
+		return nil
+	}
+	return e.MemoryGb
+}
+
+func (e *EventInputDevice) GetModel() *string {
+	if e == nil {
+		return nil
+	}
+	return e.Model
+}
+
+func (e *EventInputDevice) GetOs() *string {
+	if e == nil {
+		return nil
+	}
+	return e.Os
+}
+
+func (e *EventInputDevice) GetOsVersion() *string {
+	if e == nil {
+		return nil
+	}
+	return e.OsVersion
+}
+
+func (e *EventInputDevice) GetScreenHeight() *int {
+	if e == nil {
+		return nil
+	}
+	return e.ScreenHeight
+}
+
+func (e *EventInputDevice) GetScreenWidth() *int {
+	if e == nil {
+		return nil
+	}
+	return e.ScreenWidth
+}
+
+func (e *EventInputDevice) GetTimezone() *string {
+	if e == nil {
+		return nil
+	}
+	return e.Timezone
+}
+
+func (e *EventInputDevice) GetUserAgent() *string {
+	if e == nil {
+		return nil
+	}
+	return e.UserAgent
+}
+
+func (e *EventInputDevice) GetExtraProperties() map[string]interface{} {
+	if e == nil {
+		return nil
+	}
+	return e.extraProperties
+}
+
+func (e *EventInputDevice) require(field *big.Int) {
+	next := new(big.Int)
+	if e.explicitFields != nil {
+		next.Set(e.explicitFields)
+	}
+	next.Or(next, field)
+	e.explicitFields = next
+}
+
+// SetHardwareConcurrency sets the HardwareConcurrency field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventInputDevice) SetHardwareConcurrency(hardwareConcurrency *int) {
+	e.HardwareConcurrency = hardwareConcurrency
+	e.require(eventInputDeviceFieldHardwareConcurrency)
+}
+
+// SetID sets the ID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventInputDevice) SetID(id *string) {
+	e.ID = id
+	e.require(eventInputDeviceFieldID)
+}
+
+// SetLocale sets the Locale field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventInputDevice) SetLocale(locale *string) {
+	e.Locale = locale
+	e.require(eventInputDeviceFieldLocale)
+}
+
+// SetLocation sets the Location field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventInputDevice) SetLocation(location *EventInputDeviceLocation) {
+	e.Location = location
+	e.require(eventInputDeviceFieldLocation)
+}
+
+// SetMemoryGb sets the MemoryGb field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventInputDevice) SetMemoryGb(memoryGb *float64) {
+	e.MemoryGb = memoryGb
+	e.require(eventInputDeviceFieldMemoryGb)
+}
+
+// SetModel sets the Model field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventInputDevice) SetModel(model *string) {
+	e.Model = model
+	e.require(eventInputDeviceFieldModel)
+}
+
+// SetOs sets the Os field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventInputDevice) SetOs(os *string) {
+	e.Os = os
+	e.require(eventInputDeviceFieldOs)
+}
+
+// SetOsVersion sets the OsVersion field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventInputDevice) SetOsVersion(osVersion *string) {
+	e.OsVersion = osVersion
+	e.require(eventInputDeviceFieldOsVersion)
+}
+
+// SetScreenHeight sets the ScreenHeight field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventInputDevice) SetScreenHeight(screenHeight *int) {
+	e.ScreenHeight = screenHeight
+	e.require(eventInputDeviceFieldScreenHeight)
+}
+
+// SetScreenWidth sets the ScreenWidth field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventInputDevice) SetScreenWidth(screenWidth *int) {
+	e.ScreenWidth = screenWidth
+	e.require(eventInputDeviceFieldScreenWidth)
+}
+
+// SetTimezone sets the Timezone field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventInputDevice) SetTimezone(timezone *string) {
+	e.Timezone = timezone
+	e.require(eventInputDeviceFieldTimezone)
+}
+
+// SetUserAgent sets the UserAgent field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventInputDevice) SetUserAgent(userAgent *string) {
+	e.UserAgent = userAgent
+	e.require(eventInputDeviceFieldUserAgent)
+}
+
+func (e *EventInputDevice) UnmarshalJSON(data []byte) error {
+	type unmarshaler EventInputDevice
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*e = EventInputDevice(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *e)
+	if err != nil {
+		return err
+	}
+	e.extraProperties = extraProperties
+	e.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (e *EventInputDevice) MarshalJSON() ([]byte, error) {
+	type embed EventInputDevice
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*e),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, e.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (e *EventInputDevice) String() string {
+	if e == nil {
+		return "<nil>"
+	}
+	if len(e.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(e.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(e); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", e)
+}
+
+var (
+	eventInputDeviceLocationFieldAccuracyMeters = big.NewInt(1 << 0)
+	eventInputDeviceLocationFieldLatitude       = big.NewInt(1 << 1)
+	eventInputDeviceLocationFieldLongitude      = big.NewInt(1 << 2)
+)
+
+// Where the device was when the event happened, as its location services report it. Send it only after the person allows location access. Whop sets the location of the IP address itself.
+type EventInputDeviceLocation struct {
+	// The radius around the point, in meters, that holds the true position, as the device estimates it.
+	AccuracyMeters *float64 `json:"accuracy_meters,omitempty" url:"accuracy_meters,omitempty"`
+	// Degrees north of the equator.
+	Latitude float64 `json:"latitude" url:"latitude"`
+	// Degrees east of the prime meridian.
+	Longitude float64 `json:"longitude" url:"longitude"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (e *EventInputDeviceLocation) GetAccuracyMeters() *float64 {
+	if e == nil {
+		return nil
+	}
+	return e.AccuracyMeters
+}
+
+func (e *EventInputDeviceLocation) GetLatitude() float64 {
+	if e == nil {
+		return 0
+	}
+	return e.Latitude
+}
+
+func (e *EventInputDeviceLocation) GetLongitude() float64 {
+	if e == nil {
+		return 0
+	}
+	return e.Longitude
+}
+
+func (e *EventInputDeviceLocation) GetExtraProperties() map[string]interface{} {
+	if e == nil {
+		return nil
+	}
+	return e.extraProperties
+}
+
+func (e *EventInputDeviceLocation) require(field *big.Int) {
+	next := new(big.Int)
+	if e.explicitFields != nil {
+		next.Set(e.explicitFields)
+	}
+	next.Or(next, field)
+	e.explicitFields = next
+}
+
+// SetAccuracyMeters sets the AccuracyMeters field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventInputDeviceLocation) SetAccuracyMeters(accuracyMeters *float64) {
+	e.AccuracyMeters = accuracyMeters
+	e.require(eventInputDeviceLocationFieldAccuracyMeters)
+}
+
+// SetLatitude sets the Latitude field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventInputDeviceLocation) SetLatitude(latitude float64) {
+	e.Latitude = latitude
+	e.require(eventInputDeviceLocationFieldLatitude)
+}
+
+// SetLongitude sets the Longitude field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventInputDeviceLocation) SetLongitude(longitude float64) {
+	e.Longitude = longitude
+	e.require(eventInputDeviceLocationFieldLongitude)
+}
+
+func (e *EventInputDeviceLocation) UnmarshalJSON(data []byte) error {
+	type unmarshaler EventInputDeviceLocation
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*e = EventInputDeviceLocation(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *e)
+	if err != nil {
+		return err
+	}
+	e.extraProperties = extraProperties
+	e.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (e *EventInputDeviceLocation) MarshalJSON() ([]byte, error) {
+	type embed EventInputDeviceLocation
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*e),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, e.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (e *EventInputDeviceLocation) String() string {
+	if e == nil {
+		return "<nil>"
+	}
+	if len(e.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(e.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(e); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", e)
+}
+
+var (
+	eventInputErrorFieldCode       = big.NewInt(1 << 0)
+	eventInputErrorFieldIsHandled  = big.NewInt(1 << 1)
+	eventInputErrorFieldMessage    = big.NewInt(1 << 2)
+	eventInputErrorFieldStackTrace = big.NewInt(1 << 3)
+	eventInputErrorFieldType       = big.NewInt(1 << 4)
+)
+
+// Why the act failed, or the error that the client saw. Send it with the `failure` outcome, or on a `log` event named `error`.
+type EventInputError struct {
+	// A stable code in snake_case to group errors on, such as `card_declined`.
+	Code string `json:"code" url:"code"`
+	// Whether the code caught the exception.
+	IsHandled *bool `json:"is_handled,omitempty" url:"is_handled,omitempty"`
+	// The message of the exception.
+	Message *string `json:"message,omitempty" url:"message,omitempty"`
+	// The stack trace, as the runtime formats it.
+	StackTrace *string `json:"stack_trace,omitempty" url:"stack_trace,omitempty"`
+	// The class of the exception, as the runtime names it, such as `TypeError`.
+	Type *string `json:"type,omitempty" url:"type,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (e *EventInputError) GetCode() string {
+	if e == nil {
+		return ""
+	}
+	return e.Code
+}
+
+func (e *EventInputError) GetIsHandled() *bool {
+	if e == nil {
+		return nil
+	}
+	return e.IsHandled
+}
+
+func (e *EventInputError) GetMessage() *string {
+	if e == nil {
+		return nil
+	}
+	return e.Message
+}
+
+func (e *EventInputError) GetStackTrace() *string {
+	if e == nil {
+		return nil
+	}
+	return e.StackTrace
+}
+
+func (e *EventInputError) GetType() *string {
+	if e == nil {
+		return nil
+	}
+	return e.Type
+}
+
+func (e *EventInputError) GetExtraProperties() map[string]interface{} {
+	if e == nil {
+		return nil
+	}
+	return e.extraProperties
+}
+
+func (e *EventInputError) require(field *big.Int) {
+	next := new(big.Int)
+	if e.explicitFields != nil {
+		next.Set(e.explicitFields)
+	}
+	next.Or(next, field)
+	e.explicitFields = next
+}
+
+// SetCode sets the Code field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventInputError) SetCode(code string) {
+	e.Code = code
+	e.require(eventInputErrorFieldCode)
+}
+
+// SetIsHandled sets the IsHandled field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventInputError) SetIsHandled(isHandled *bool) {
+	e.IsHandled = isHandled
+	e.require(eventInputErrorFieldIsHandled)
+}
+
+// SetMessage sets the Message field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventInputError) SetMessage(message *string) {
+	e.Message = message
+	e.require(eventInputErrorFieldMessage)
+}
+
+// SetStackTrace sets the StackTrace field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventInputError) SetStackTrace(stackTrace *string) {
+	e.StackTrace = stackTrace
+	e.require(eventInputErrorFieldStackTrace)
+}
+
+// SetType sets the Type field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventInputError) SetType(type_ *string) {
+	e.Type = type_
+	e.require(eventInputErrorFieldType)
+}
+
+func (e *EventInputError) UnmarshalJSON(data []byte) error {
+	type unmarshaler EventInputError
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*e = EventInputError(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *e)
+	if err != nil {
+		return err
+	}
+	e.extraProperties = extraProperties
+	e.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (e *EventInputError) MarshalJSON() ([]byte, error) {
+	type embed EventInputError
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*e),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, e.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (e *EventInputError) String() string {
+	if e == nil {
+		return "<nil>"
+	}
+	if len(e.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(e.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(e); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", e)
+}
+
+var (
+	eventInputItemsItemFieldQuantity = big.NewInt(1 << 0)
+	eventInputItemsItemFieldResource = big.NewInt(1 << 1)
+	eventInputItemsItemFieldTitle    = big.NewInt(1 << 2)
+	eventInputItemsItemFieldValue    = big.NewInt(1 << 3)
+)
+
+type EventInputItemsItem struct {
+	// How many units. Leave it out for one unit.
+	Quantity *int `json:"quantity,omitempty" url:"quantity,omitempty"`
+	// The thing in the line, such as a variant.
+	Resource *EventInputItemsItemResource `json:"resource" url:"resource"`
+	// The name of the thing. Send it only for a thing outside Whop.
+	Title *string `json:"title,omitempty" url:"title,omitempty"`
+	// What the line is worth for all its units, in the kind and the unit of the event's `value`.
+	Value *EventInputItemsItemValue `json:"value,omitempty" url:"value,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (e *EventInputItemsItem) GetQuantity() *int {
+	if e == nil {
+		return nil
+	}
+	return e.Quantity
+}
+
+func (e *EventInputItemsItem) GetResource() *EventInputItemsItemResource {
+	if e == nil {
+		return nil
+	}
+	return e.Resource
+}
+
+func (e *EventInputItemsItem) GetTitle() *string {
+	if e == nil {
+		return nil
+	}
+	return e.Title
+}
+
+func (e *EventInputItemsItem) GetValue() *EventInputItemsItemValue {
+	if e == nil {
+		return nil
+	}
+	return e.Value
+}
+
+func (e *EventInputItemsItem) GetExtraProperties() map[string]interface{} {
+	if e == nil {
+		return nil
+	}
+	return e.extraProperties
+}
+
+func (e *EventInputItemsItem) require(field *big.Int) {
+	next := new(big.Int)
+	if e.explicitFields != nil {
+		next.Set(e.explicitFields)
+	}
+	next.Or(next, field)
+	e.explicitFields = next
+}
+
+// SetQuantity sets the Quantity field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventInputItemsItem) SetQuantity(quantity *int) {
+	e.Quantity = quantity
+	e.require(eventInputItemsItemFieldQuantity)
+}
+
+// SetResource sets the Resource field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventInputItemsItem) SetResource(resource *EventInputItemsItemResource) {
+	e.Resource = resource
+	e.require(eventInputItemsItemFieldResource)
+}
+
+// SetTitle sets the Title field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventInputItemsItem) SetTitle(title *string) {
+	e.Title = title
+	e.require(eventInputItemsItemFieldTitle)
+}
+
+// SetValue sets the Value field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventInputItemsItem) SetValue(value *EventInputItemsItemValue) {
+	e.Value = value
+	e.require(eventInputItemsItemFieldValue)
+}
+
+func (e *EventInputItemsItem) UnmarshalJSON(data []byte) error {
+	type unmarshaler EventInputItemsItem
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*e = EventInputItemsItem(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *e)
+	if err != nil {
+		return err
+	}
+	e.extraProperties = extraProperties
+	e.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (e *EventInputItemsItem) MarshalJSON() ([]byte, error) {
+	type embed EventInputItemsItem
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*e),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, e.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (e *EventInputItemsItem) String() string {
+	if e == nil {
+		return "<nil>"
+	}
+	if len(e.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(e.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(e); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", e)
+}
+
+var (
+	eventInputItemsItemResourceFieldID           = big.NewInt(1 << 0)
+	eventInputItemsItemResourceFieldResourceType = big.NewInt(1 << 1)
+)
+
+// The thing in the line, such as a variant.
+type EventInputItemsItemResource struct {
+	// The ID of the thing. A Whop thing takes its Whop ID, such as `prod_xxxxxxxxxxxxx`. A thing outside Whop takes the ID from your own system.
+	ID string `json:"id" url:"id"`
+	// The kind of thing, in snake_case, such as `product`, `variant` or `payment`. A thing outside Whop takes your own name for its kind, such as `sku`.
+	ResourceType string `json:"resource_type" url:"resource_type"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (e *EventInputItemsItemResource) GetID() string {
+	if e == nil {
+		return ""
+	}
+	return e.ID
+}
+
+func (e *EventInputItemsItemResource) GetResourceType() string {
+	if e == nil {
+		return ""
+	}
+	return e.ResourceType
+}
+
+func (e *EventInputItemsItemResource) GetExtraProperties() map[string]interface{} {
+	if e == nil {
+		return nil
+	}
+	return e.extraProperties
+}
+
+func (e *EventInputItemsItemResource) require(field *big.Int) {
+	next := new(big.Int)
+	if e.explicitFields != nil {
+		next.Set(e.explicitFields)
+	}
+	next.Or(next, field)
+	e.explicitFields = next
+}
+
+// SetID sets the ID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventInputItemsItemResource) SetID(id string) {
+	e.ID = id
+	e.require(eventInputItemsItemResourceFieldID)
+}
+
+// SetResourceType sets the ResourceType field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventInputItemsItemResource) SetResourceType(resourceType string) {
+	e.ResourceType = resourceType
+	e.require(eventInputItemsItemResourceFieldResourceType)
+}
+
+func (e *EventInputItemsItemResource) UnmarshalJSON(data []byte) error {
+	type unmarshaler EventInputItemsItemResource
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*e = EventInputItemsItemResource(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *e)
+	if err != nil {
+		return err
+	}
+	e.extraProperties = extraProperties
+	e.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (e *EventInputItemsItemResource) MarshalJSON() ([]byte, error) {
+	type embed EventInputItemsItemResource
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*e),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, e.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (e *EventInputItemsItemResource) String() string {
+	if e == nil {
+		return "<nil>"
+	}
+	if len(e.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(e.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(e); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", e)
+}
+
+var (
+	eventInputItemsItemValueFieldAmount = big.NewInt(1 << 0)
+	eventInputItemsItemValueFieldKind   = big.NewInt(1 << 1)
+	eventInputItemsItemValueFieldUnit   = big.NewInt(1 << 2)
+)
+
+// What the line is worth for all its units, in the kind and the unit of the event's `value`.
+type EventInputItemsItemValue struct {
+	// The amount, in `unit`. Money is in major units, so 29.99 USD is `29.99`.
+	Amount float64 `json:"amount" url:"amount"`
+	// What the amount measures. Use `currency` for money.
+	Kind EventInputItemsItemValueKind `json:"kind" url:"kind"`
+	// The unit of `amount`. Money takes an ISO 4217 currency code, such as `USD`. A `count` takes the thing counted in the singular, such as `seat`. Each other kind takes one of its units, such as `second`, `meter`, `byte`, `gram`, `joule`, `liter` or `square_meter`.
+	Unit string `json:"unit" url:"unit"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (e *EventInputItemsItemValue) GetAmount() float64 {
+	if e == nil {
+		return 0
+	}
+	return e.Amount
+}
+
+func (e *EventInputItemsItemValue) GetKind() EventInputItemsItemValueKind {
+	if e == nil {
+		return ""
+	}
+	return e.Kind
+}
+
+func (e *EventInputItemsItemValue) GetUnit() string {
+	if e == nil {
+		return ""
+	}
+	return e.Unit
+}
+
+func (e *EventInputItemsItemValue) GetExtraProperties() map[string]interface{} {
+	if e == nil {
+		return nil
+	}
+	return e.extraProperties
+}
+
+func (e *EventInputItemsItemValue) require(field *big.Int) {
+	next := new(big.Int)
+	if e.explicitFields != nil {
+		next.Set(e.explicitFields)
+	}
+	next.Or(next, field)
+	e.explicitFields = next
+}
+
+// SetAmount sets the Amount field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventInputItemsItemValue) SetAmount(amount float64) {
+	e.Amount = amount
+	e.require(eventInputItemsItemValueFieldAmount)
+}
+
+// SetKind sets the Kind field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventInputItemsItemValue) SetKind(kind EventInputItemsItemValueKind) {
+	e.Kind = kind
+	e.require(eventInputItemsItemValueFieldKind)
+}
+
+// SetUnit sets the Unit field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventInputItemsItemValue) SetUnit(unit string) {
+	e.Unit = unit
+	e.require(eventInputItemsItemValueFieldUnit)
+}
+
+func (e *EventInputItemsItemValue) UnmarshalJSON(data []byte) error {
+	type unmarshaler EventInputItemsItemValue
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*e = EventInputItemsItemValue(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *e)
+	if err != nil {
+		return err
+	}
+	e.extraProperties = extraProperties
+	e.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (e *EventInputItemsItemValue) MarshalJSON() ([]byte, error) {
+	type embed EventInputItemsItemValue
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*e),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, e.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (e *EventInputItemsItemValue) String() string {
+	if e == nil {
+		return "<nil>"
+	}
+	if len(e.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(e.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(e); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", e)
+}
+
+// What the amount measures. Use `currency` for money.
+type EventInputItemsItemValueKind string
+
+const (
+	EventInputItemsItemValueKindCurrency EventInputItemsItemValueKind = "currency"
+	EventInputItemsItemValueKindTime     EventInputItemsItemValueKind = "time"
+	EventInputItemsItemValueKindDistance EventInputItemsItemValueKind = "distance"
+	EventInputItemsItemValueKindCount    EventInputItemsItemValueKind = "count"
+	EventInputItemsItemValueKindDataSize EventInputItemsItemValueKind = "data_size"
+	EventInputItemsItemValueKindMass     EventInputItemsItemValueKind = "mass"
+	EventInputItemsItemValueKindEnergy   EventInputItemsItemValueKind = "energy"
+	EventInputItemsItemValueKindVolume   EventInputItemsItemValueKind = "volume"
+	EventInputItemsItemValueKindArea     EventInputItemsItemValueKind = "area"
+)
+
+func NewEventInputItemsItemValueKindFromString(s string) (EventInputItemsItemValueKind, error) {
+	switch s {
+	case "currency":
+		return EventInputItemsItemValueKindCurrency, nil
+	case "time":
+		return EventInputItemsItemValueKindTime, nil
+	case "distance":
+		return EventInputItemsItemValueKindDistance, nil
+	case "count":
+		return EventInputItemsItemValueKindCount, nil
+	case "data_size":
+		return EventInputItemsItemValueKindDataSize, nil
+	case "mass":
+		return EventInputItemsItemValueKindMass, nil
+	case "energy":
+		return EventInputItemsItemValueKindEnergy, nil
+	case "volume":
+		return EventInputItemsItemValueKindVolume, nil
+	case "area":
+		return EventInputItemsItemValueKindArea, nil
+	}
+	var t EventInputItemsItemValueKind
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (e EventInputItemsItemValueKind) Ptr() *EventInputItemsItemValueKind {
+	return &e
+}
+
+var (
+	eventInputNetworkFieldDownlinkMbps  = big.NewInt(1 << 0)
+	eventInputNetworkFieldEffectiveType = big.NewInt(1 << 1)
+	eventInputNetworkFieldRttMs         = big.NewInt(1 << 2)
+)
+
+// The client's connection, as the client rates it. Whop sets the IP address and the location from the request.
+type EventInputNetwork struct {
+	// The download speed that the client estimates, in megabits per second.
+	DownlinkMbps *float64 `json:"downlink_mbps,omitempty" url:"downlink_mbps,omitempty"`
+	// The class of the connection, as the Network Information API reports it.
+	EffectiveType *EventInputNetworkEffectiveType `json:"effective_type,omitempty" url:"effective_type,omitempty"`
+	// The round-trip time that the client estimates, in milliseconds.
+	RttMs *int `json:"rtt_ms,omitempty" url:"rtt_ms,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (e *EventInputNetwork) GetDownlinkMbps() *float64 {
+	if e == nil {
+		return nil
+	}
+	return e.DownlinkMbps
+}
+
+func (e *EventInputNetwork) GetEffectiveType() *EventInputNetworkEffectiveType {
+	if e == nil {
+		return nil
+	}
+	return e.EffectiveType
+}
+
+func (e *EventInputNetwork) GetRttMs() *int {
+	if e == nil {
+		return nil
+	}
+	return e.RttMs
+}
+
+func (e *EventInputNetwork) GetExtraProperties() map[string]interface{} {
+	if e == nil {
+		return nil
+	}
+	return e.extraProperties
+}
+
+func (e *EventInputNetwork) require(field *big.Int) {
+	next := new(big.Int)
+	if e.explicitFields != nil {
+		next.Set(e.explicitFields)
+	}
+	next.Or(next, field)
+	e.explicitFields = next
+}
+
+// SetDownlinkMbps sets the DownlinkMbps field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventInputNetwork) SetDownlinkMbps(downlinkMbps *float64) {
+	e.DownlinkMbps = downlinkMbps
+	e.require(eventInputNetworkFieldDownlinkMbps)
+}
+
+// SetEffectiveType sets the EffectiveType field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventInputNetwork) SetEffectiveType(effectiveType *EventInputNetworkEffectiveType) {
+	e.EffectiveType = effectiveType
+	e.require(eventInputNetworkFieldEffectiveType)
+}
+
+// SetRttMs sets the RttMs field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventInputNetwork) SetRttMs(rttMs *int) {
+	e.RttMs = rttMs
+	e.require(eventInputNetworkFieldRttMs)
+}
+
+func (e *EventInputNetwork) UnmarshalJSON(data []byte) error {
+	type unmarshaler EventInputNetwork
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*e = EventInputNetwork(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *e)
+	if err != nil {
+		return err
+	}
+	e.extraProperties = extraProperties
+	e.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (e *EventInputNetwork) MarshalJSON() ([]byte, error) {
+	type embed EventInputNetwork
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*e),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, e.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (e *EventInputNetwork) String() string {
+	if e == nil {
+		return "<nil>"
+	}
+	if len(e.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(e.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(e); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", e)
+}
+
+// The class of the connection, as the Network Information API reports it.
+type EventInputNetworkEffectiveType string
+
+const (
+	EventInputNetworkEffectiveTypeSlow2G EventInputNetworkEffectiveType = "slow-2g"
+	EventInputNetworkEffectiveTypeTwoG   EventInputNetworkEffectiveType = "2g"
+	EventInputNetworkEffectiveTypeThreeG EventInputNetworkEffectiveType = "3g"
+	EventInputNetworkEffectiveTypeFourG  EventInputNetworkEffectiveType = "4g"
+)
+
+func NewEventInputNetworkEffectiveTypeFromString(s string) (EventInputNetworkEffectiveType, error) {
+	switch s {
+	case "slow-2g":
+		return EventInputNetworkEffectiveTypeSlow2G, nil
+	case "2g":
+		return EventInputNetworkEffectiveTypeTwoG, nil
+	case "3g":
+		return EventInputNetworkEffectiveTypeThreeG, nil
+	case "4g":
+		return EventInputNetworkEffectiveTypeFourG, nil
+	}
+	var t EventInputNetworkEffectiveType
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (e EventInputNetworkEffectiveType) Ptr() *EventInputNetworkEffectiveType {
+	return &e
+}
+
+// Whether the act succeeded. Leave it out when the act has no result, or when you do not know it.
+type EventInputOutcome string
+
+const (
+	EventInputOutcomeSuccess EventInputOutcome = "success"
+	EventInputOutcomeFailure EventInputOutcome = "failure"
+)
+
+func NewEventInputOutcomeFromString(s string) (EventInputOutcome, error) {
+	switch s {
+	case "success":
+		return EventInputOutcomeSuccess, nil
+	case "failure":
+		return EventInputOutcomeFailure, nil
+	}
+	var t EventInputOutcome
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (e EventInputOutcome) Ptr() *EventInputOutcome {
+	return &e
+}
+
+var (
+	eventInputPageFieldContentHeight  = big.NewInt(1 << 0)
+	eventInputPageFieldContentWidth   = big.NewInt(1 << 1)
+	eventInputPageFieldReferrerURL    = big.NewInt(1 << 2)
+	eventInputPageFieldTitle          = big.NewInt(1 << 3)
+	eventInputPageFieldURL            = big.NewInt(1 << 4)
+	eventInputPageFieldURLTemplate    = big.NewInt(1 << 5)
+	eventInputPageFieldViewportHeight = big.NewInt(1 << 6)
+	eventInputPageFieldViewportWidth  = big.NewInt(1 << 7)
+)
+
+// The page on the web, or the screen in an app. Sizes are in logical pixels.
+type EventInputPage struct {
+	// The height of all the content, including the part outside the visible window.
+	ContentHeight *int `json:"content_height,omitempty" url:"content_height,omitempty"`
+	// The width of all the content, including the part outside the visible window.
+	ContentWidth *int `json:"content_width,omitempty" url:"content_width,omitempty"`
+	// The URL of the previous page.
+	ReferrerURL *string `json:"referrer_url,omitempty" url:"referrer_url,omitempty"`
+	// The title of the page.
+	Title *string `json:"title,omitempty" url:"title,omitempty"`
+	// The full URL of the page, with the query string. Whop reads UTM parameters and ad click IDs from it.
+	URL *string `json:"url,omitempty" url:"url,omitempty"`
+	// The route template of the page, with parameters in place of IDs, such as `/products/:id`. In an app, the name of the screen.
+	URLTemplate *string `json:"url_template,omitempty" url:"url_template,omitempty"`
+	// The height of the visible part of the window.
+	ViewportHeight *int `json:"viewport_height,omitempty" url:"viewport_height,omitempty"`
+	// The width of the visible part of the window.
+	ViewportWidth *int `json:"viewport_width,omitempty" url:"viewport_width,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (e *EventInputPage) GetContentHeight() *int {
+	if e == nil {
+		return nil
+	}
+	return e.ContentHeight
+}
+
+func (e *EventInputPage) GetContentWidth() *int {
+	if e == nil {
+		return nil
+	}
+	return e.ContentWidth
+}
+
+func (e *EventInputPage) GetReferrerURL() *string {
+	if e == nil {
+		return nil
+	}
+	return e.ReferrerURL
+}
+
+func (e *EventInputPage) GetTitle() *string {
+	if e == nil {
+		return nil
+	}
+	return e.Title
+}
+
+func (e *EventInputPage) GetURL() *string {
+	if e == nil {
+		return nil
+	}
+	return e.URL
+}
+
+func (e *EventInputPage) GetURLTemplate() *string {
+	if e == nil {
+		return nil
+	}
+	return e.URLTemplate
+}
+
+func (e *EventInputPage) GetViewportHeight() *int {
+	if e == nil {
+		return nil
+	}
+	return e.ViewportHeight
+}
+
+func (e *EventInputPage) GetViewportWidth() *int {
+	if e == nil {
+		return nil
+	}
+	return e.ViewportWidth
+}
+
+func (e *EventInputPage) GetExtraProperties() map[string]interface{} {
+	if e == nil {
+		return nil
+	}
+	return e.extraProperties
+}
+
+func (e *EventInputPage) require(field *big.Int) {
+	next := new(big.Int)
+	if e.explicitFields != nil {
+		next.Set(e.explicitFields)
+	}
+	next.Or(next, field)
+	e.explicitFields = next
+}
+
+// SetContentHeight sets the ContentHeight field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventInputPage) SetContentHeight(contentHeight *int) {
+	e.ContentHeight = contentHeight
+	e.require(eventInputPageFieldContentHeight)
+}
+
+// SetContentWidth sets the ContentWidth field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventInputPage) SetContentWidth(contentWidth *int) {
+	e.ContentWidth = contentWidth
+	e.require(eventInputPageFieldContentWidth)
+}
+
+// SetReferrerURL sets the ReferrerURL field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventInputPage) SetReferrerURL(referrerURL *string) {
+	e.ReferrerURL = referrerURL
+	e.require(eventInputPageFieldReferrerURL)
+}
+
+// SetTitle sets the Title field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventInputPage) SetTitle(title *string) {
+	e.Title = title
+	e.require(eventInputPageFieldTitle)
+}
+
+// SetURL sets the URL field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventInputPage) SetURL(url *string) {
+	e.URL = url
+	e.require(eventInputPageFieldURL)
+}
+
+// SetURLTemplate sets the URLTemplate field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventInputPage) SetURLTemplate(urlTemplate *string) {
+	e.URLTemplate = urlTemplate
+	e.require(eventInputPageFieldURLTemplate)
+}
+
+// SetViewportHeight sets the ViewportHeight field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventInputPage) SetViewportHeight(viewportHeight *int) {
+	e.ViewportHeight = viewportHeight
+	e.require(eventInputPageFieldViewportHeight)
+}
+
+// SetViewportWidth sets the ViewportWidth field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventInputPage) SetViewportWidth(viewportWidth *int) {
+	e.ViewportWidth = viewportWidth
+	e.require(eventInputPageFieldViewportWidth)
+}
+
+func (e *EventInputPage) UnmarshalJSON(data []byte) error {
+	type unmarshaler EventInputPage
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*e = EventInputPage(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *e)
+	if err != nil {
+		return err
+	}
+	e.extraProperties = extraProperties
+	e.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (e *EventInputPage) MarshalJSON() ([]byte, error) {
+	type embed EventInputPage
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*e),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, e.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (e *EventInputPage) String() string {
+	if e == nil {
+		return "<nil>"
+	}
+	if len(e.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(e.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(e); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", e)
+}
+
+var (
+	eventInputPerformanceFieldCachedResourceCount   = big.NewInt(1 << 0)
+	eventInputPerformanceFieldCls                   = big.NewInt(1 << 1)
+	eventInputPerformanceFieldCPUMs                 = big.NewInt(1 << 2)
+	eventInputPerformanceFieldFcpMs                 = big.NewInt(1 << 3)
+	eventInputPerformanceFieldFrameCount            = big.NewInt(1 << 4)
+	eventInputPerformanceFieldFrozenFrameCount      = big.NewInt(1 << 5)
+	eventInputPerformanceFieldHydrationMs           = big.NewInt(1 << 6)
+	eventInputPerformanceFieldInpMs                 = big.NewInt(1 << 7)
+	eventInputPerformanceFieldLcpMs                 = big.NewInt(1 << 8)
+	eventInputPerformanceFieldLoadType              = big.NewInt(1 << 9)
+	eventInputPerformanceFieldResourceCount         = big.NewInt(1 << 10)
+	eventInputPerformanceFieldResourceTransferBytes = big.NewInt(1 << 11)
+	eventInputPerformanceFieldScriptCount           = big.NewInt(1 << 12)
+	eventInputPerformanceFieldScriptDecodedBytes    = big.NewInt(1 << 13)
+	eventInputPerformanceFieldScriptTransferBytes   = big.NewInt(1 << 14)
+	eventInputPerformanceFieldSlowFrameCount        = big.NewInt(1 << 15)
+	eventInputPerformanceFieldTbtMs                 = big.NewInt(1 << 16)
+	eventInputPerformanceFieldTtfbMs                = big.NewInt(1 << 17)
+	eventInputPerformanceFieldTtidMs                = big.NewInt(1 << 18)
+)
+
+// How fast a page or a screen loaded. Times count from the start of the load, in milliseconds. Leave out a number that is not final, or that the client does not measure.
+type EventInputPerformance struct {
+	// The number of those resources that the client's cache answered.
+	CachedResourceCount *int `json:"cached_resource_count,omitempty" url:"cached_resource_count,omitempty"`
+	// Cumulative Layout Shift, a score with no unit.
+	Cls *float64 `json:"cls,omitempty" url:"cls,omitempty"`
+	// The CPU time that the load used.
+	CPUMs *int `json:"cpu_ms,omitempty" url:"cpu_ms,omitempty"`
+	// The time until the first text or image showed (FCP).
+	FcpMs *int `json:"fcp_ms,omitempty" url:"fcp_ms,omitempty"`
+	// The number of frames that the screen drew while it was visible.
+	FrameCount *int `json:"frame_count,omitempty" url:"frame_count,omitempty"`
+	// The number of frames that took longer than 700 milliseconds.
+	FrozenFrameCount *int `json:"frozen_frame_count,omitempty" url:"frozen_frame_count,omitempty"`
+	// The time until the page that the server rendered took input.
+	HydrationMs *int `json:"hydration_ms,omitempty" url:"hydration_ms,omitempty"`
+	// Interaction to Next Paint.
+	InpMs *int `json:"inp_ms,omitempty" url:"inp_ms,omitempty"`
+	// The time until the largest text block or image showed (LCP).
+	LcpMs *int `json:"lcp_ms,omitempty" url:"lcp_ms,omitempty"`
+	// How the load started.
+	LoadType *EventInputPerformanceLoadType `json:"load_type,omitempty" url:"load_type,omitempty"`
+	// The number of resources that the load requested.
+	ResourceCount *int `json:"resource_count,omitempty" url:"resource_count,omitempty"`
+	// The bytes of those resources on the network.
+	ResourceTransferBytes *int `json:"resource_transfer_bytes,omitempty" url:"resource_transfer_bytes,omitempty"`
+	// The number of scripts that the load requested.
+	ScriptCount *int `json:"script_count,omitempty" url:"script_count,omitempty"`
+	// The bytes of those scripts after decompression.
+	ScriptDecodedBytes *int `json:"script_decoded_bytes,omitempty" url:"script_decoded_bytes,omitempty"`
+	// The bytes of those scripts on the network.
+	ScriptTransferBytes *int `json:"script_transfer_bytes,omitempty" url:"script_transfer_bytes,omitempty"`
+	// The number of frames that took too long to draw.
+	SlowFrameCount *int `json:"slow_frame_count,omitempty" url:"slow_frame_count,omitempty"`
+	// Total Blocking Time.
+	TbtMs *int `json:"tbt_ms,omitempty" url:"tbt_ms,omitempty"`
+	// Time to First Byte.
+	TtfbMs *int `json:"ttfb_ms,omitempty" url:"ttfb_ms,omitempty"`
+	// Time to Initial Display. The client drew its first frame.
+	TtidMs *int `json:"ttid_ms,omitempty" url:"ttid_ms,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (e *EventInputPerformance) GetCachedResourceCount() *int {
+	if e == nil {
+		return nil
+	}
+	return e.CachedResourceCount
+}
+
+func (e *EventInputPerformance) GetCls() *float64 {
+	if e == nil {
+		return nil
+	}
+	return e.Cls
+}
+
+func (e *EventInputPerformance) GetCPUMs() *int {
+	if e == nil {
+		return nil
+	}
+	return e.CPUMs
+}
+
+func (e *EventInputPerformance) GetFcpMs() *int {
+	if e == nil {
+		return nil
+	}
+	return e.FcpMs
+}
+
+func (e *EventInputPerformance) GetFrameCount() *int {
+	if e == nil {
+		return nil
+	}
+	return e.FrameCount
+}
+
+func (e *EventInputPerformance) GetFrozenFrameCount() *int {
+	if e == nil {
+		return nil
+	}
+	return e.FrozenFrameCount
+}
+
+func (e *EventInputPerformance) GetHydrationMs() *int {
+	if e == nil {
+		return nil
+	}
+	return e.HydrationMs
+}
+
+func (e *EventInputPerformance) GetInpMs() *int {
+	if e == nil {
+		return nil
+	}
+	return e.InpMs
+}
+
+func (e *EventInputPerformance) GetLcpMs() *int {
+	if e == nil {
+		return nil
+	}
+	return e.LcpMs
+}
+
+func (e *EventInputPerformance) GetLoadType() *EventInputPerformanceLoadType {
+	if e == nil {
+		return nil
+	}
+	return e.LoadType
+}
+
+func (e *EventInputPerformance) GetResourceCount() *int {
+	if e == nil {
+		return nil
+	}
+	return e.ResourceCount
+}
+
+func (e *EventInputPerformance) GetResourceTransferBytes() *int {
+	if e == nil {
+		return nil
+	}
+	return e.ResourceTransferBytes
+}
+
+func (e *EventInputPerformance) GetScriptCount() *int {
+	if e == nil {
+		return nil
+	}
+	return e.ScriptCount
+}
+
+func (e *EventInputPerformance) GetScriptDecodedBytes() *int {
+	if e == nil {
+		return nil
+	}
+	return e.ScriptDecodedBytes
+}
+
+func (e *EventInputPerformance) GetScriptTransferBytes() *int {
+	if e == nil {
+		return nil
+	}
+	return e.ScriptTransferBytes
+}
+
+func (e *EventInputPerformance) GetSlowFrameCount() *int {
+	if e == nil {
+		return nil
+	}
+	return e.SlowFrameCount
+}
+
+func (e *EventInputPerformance) GetTbtMs() *int {
+	if e == nil {
+		return nil
+	}
+	return e.TbtMs
+}
+
+func (e *EventInputPerformance) GetTtfbMs() *int {
+	if e == nil {
+		return nil
+	}
+	return e.TtfbMs
+}
+
+func (e *EventInputPerformance) GetTtidMs() *int {
+	if e == nil {
+		return nil
+	}
+	return e.TtidMs
+}
+
+func (e *EventInputPerformance) GetExtraProperties() map[string]interface{} {
+	if e == nil {
+		return nil
+	}
+	return e.extraProperties
+}
+
+func (e *EventInputPerformance) require(field *big.Int) {
+	next := new(big.Int)
+	if e.explicitFields != nil {
+		next.Set(e.explicitFields)
+	}
+	next.Or(next, field)
+	e.explicitFields = next
+}
+
+// SetCachedResourceCount sets the CachedResourceCount field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventInputPerformance) SetCachedResourceCount(cachedResourceCount *int) {
+	e.CachedResourceCount = cachedResourceCount
+	e.require(eventInputPerformanceFieldCachedResourceCount)
+}
+
+// SetCls sets the Cls field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventInputPerformance) SetCls(cls *float64) {
+	e.Cls = cls
+	e.require(eventInputPerformanceFieldCls)
+}
+
+// SetCPUMs sets the CPUMs field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventInputPerformance) SetCPUMs(cpuMs *int) {
+	e.CPUMs = cpuMs
+	e.require(eventInputPerformanceFieldCPUMs)
+}
+
+// SetFcpMs sets the FcpMs field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventInputPerformance) SetFcpMs(fcpMs *int) {
+	e.FcpMs = fcpMs
+	e.require(eventInputPerformanceFieldFcpMs)
+}
+
+// SetFrameCount sets the FrameCount field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventInputPerformance) SetFrameCount(frameCount *int) {
+	e.FrameCount = frameCount
+	e.require(eventInputPerformanceFieldFrameCount)
+}
+
+// SetFrozenFrameCount sets the FrozenFrameCount field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventInputPerformance) SetFrozenFrameCount(frozenFrameCount *int) {
+	e.FrozenFrameCount = frozenFrameCount
+	e.require(eventInputPerformanceFieldFrozenFrameCount)
+}
+
+// SetHydrationMs sets the HydrationMs field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventInputPerformance) SetHydrationMs(hydrationMs *int) {
+	e.HydrationMs = hydrationMs
+	e.require(eventInputPerformanceFieldHydrationMs)
+}
+
+// SetInpMs sets the InpMs field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventInputPerformance) SetInpMs(inpMs *int) {
+	e.InpMs = inpMs
+	e.require(eventInputPerformanceFieldInpMs)
+}
+
+// SetLcpMs sets the LcpMs field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventInputPerformance) SetLcpMs(lcpMs *int) {
+	e.LcpMs = lcpMs
+	e.require(eventInputPerformanceFieldLcpMs)
+}
+
+// SetLoadType sets the LoadType field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventInputPerformance) SetLoadType(loadType *EventInputPerformanceLoadType) {
+	e.LoadType = loadType
+	e.require(eventInputPerformanceFieldLoadType)
+}
+
+// SetResourceCount sets the ResourceCount field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventInputPerformance) SetResourceCount(resourceCount *int) {
+	e.ResourceCount = resourceCount
+	e.require(eventInputPerformanceFieldResourceCount)
+}
+
+// SetResourceTransferBytes sets the ResourceTransferBytes field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventInputPerformance) SetResourceTransferBytes(resourceTransferBytes *int) {
+	e.ResourceTransferBytes = resourceTransferBytes
+	e.require(eventInputPerformanceFieldResourceTransferBytes)
+}
+
+// SetScriptCount sets the ScriptCount field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventInputPerformance) SetScriptCount(scriptCount *int) {
+	e.ScriptCount = scriptCount
+	e.require(eventInputPerformanceFieldScriptCount)
+}
+
+// SetScriptDecodedBytes sets the ScriptDecodedBytes field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventInputPerformance) SetScriptDecodedBytes(scriptDecodedBytes *int) {
+	e.ScriptDecodedBytes = scriptDecodedBytes
+	e.require(eventInputPerformanceFieldScriptDecodedBytes)
+}
+
+// SetScriptTransferBytes sets the ScriptTransferBytes field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventInputPerformance) SetScriptTransferBytes(scriptTransferBytes *int) {
+	e.ScriptTransferBytes = scriptTransferBytes
+	e.require(eventInputPerformanceFieldScriptTransferBytes)
+}
+
+// SetSlowFrameCount sets the SlowFrameCount field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventInputPerformance) SetSlowFrameCount(slowFrameCount *int) {
+	e.SlowFrameCount = slowFrameCount
+	e.require(eventInputPerformanceFieldSlowFrameCount)
+}
+
+// SetTbtMs sets the TbtMs field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventInputPerformance) SetTbtMs(tbtMs *int) {
+	e.TbtMs = tbtMs
+	e.require(eventInputPerformanceFieldTbtMs)
+}
+
+// SetTtfbMs sets the TtfbMs field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventInputPerformance) SetTtfbMs(ttfbMs *int) {
+	e.TtfbMs = ttfbMs
+	e.require(eventInputPerformanceFieldTtfbMs)
+}
+
+// SetTtidMs sets the TtidMs field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventInputPerformance) SetTtidMs(ttidMs *int) {
+	e.TtidMs = ttidMs
+	e.require(eventInputPerformanceFieldTtidMs)
+}
+
+func (e *EventInputPerformance) UnmarshalJSON(data []byte) error {
+	type unmarshaler EventInputPerformance
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*e = EventInputPerformance(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *e)
+	if err != nil {
+		return err
+	}
+	e.extraProperties = extraProperties
+	e.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (e *EventInputPerformance) MarshalJSON() ([]byte, error) {
+	type embed EventInputPerformance
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*e),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, e.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (e *EventInputPerformance) String() string {
+	if e == nil {
+		return "<nil>"
+	}
+	if len(e.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(e.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(e); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", e)
+}
+
+// How the load started.
+type EventInputPerformanceLoadType string
+
+const (
+	EventInputPerformanceLoadTypeNavigate         EventInputPerformanceLoadType = "navigate"
+	EventInputPerformanceLoadTypeReload           EventInputPerformanceLoadType = "reload"
+	EventInputPerformanceLoadTypeBackForward      EventInputPerformanceLoadType = "back_forward"
+	EventInputPerformanceLoadTypeBackForwardCache EventInputPerformanceLoadType = "back_forward_cache"
+	EventInputPerformanceLoadTypePrerender        EventInputPerformanceLoadType = "prerender"
+	EventInputPerformanceLoadTypeRestore          EventInputPerformanceLoadType = "restore"
+	EventInputPerformanceLoadTypeSoftNavigation   EventInputPerformanceLoadType = "soft_navigation"
+	EventInputPerformanceLoadTypeColdStart        EventInputPerformanceLoadType = "cold_start"
+	EventInputPerformanceLoadTypeWarmStart        EventInputPerformanceLoadType = "warm_start"
+)
+
+func NewEventInputPerformanceLoadTypeFromString(s string) (EventInputPerformanceLoadType, error) {
+	switch s {
+	case "navigate":
+		return EventInputPerformanceLoadTypeNavigate, nil
+	case "reload":
+		return EventInputPerformanceLoadTypeReload, nil
+	case "back_forward":
+		return EventInputPerformanceLoadTypeBackForward, nil
+	case "back_forward_cache":
+		return EventInputPerformanceLoadTypeBackForwardCache, nil
+	case "prerender":
+		return EventInputPerformanceLoadTypePrerender, nil
+	case "restore":
+		return EventInputPerformanceLoadTypeRestore, nil
+	case "soft_navigation":
+		return EventInputPerformanceLoadTypeSoftNavigation, nil
+	case "cold_start":
+		return EventInputPerformanceLoadTypeColdStart, nil
+	case "warm_start":
+		return EventInputPerformanceLoadTypeWarmStart, nil
+	}
+	var t EventInputPerformanceLoadType
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (e EventInputPerformanceLoadType) Ptr() *EventInputPerformanceLoadType {
+	return &e
+}
+
+var (
+	eventInputSourceFieldLibrary        = big.NewInt(1 << 0)
+	eventInputSourceFieldLibraryVersion = big.NewInt(1 << 1)
+)
+
+// The library that built the event.
+type EventInputSource struct {
+	// The name of the library, such as `whop-pixel`.
+	Library *string `json:"library,omitempty" url:"library,omitempty"`
+	// The version of the library.
+	LibraryVersion *string `json:"library_version,omitempty" url:"library_version,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (e *EventInputSource) GetLibrary() *string {
+	if e == nil {
+		return nil
+	}
+	return e.Library
+}
+
+func (e *EventInputSource) GetLibraryVersion() *string {
+	if e == nil {
+		return nil
+	}
+	return e.LibraryVersion
+}
+
+func (e *EventInputSource) GetExtraProperties() map[string]interface{} {
+	if e == nil {
+		return nil
+	}
+	return e.extraProperties
+}
+
+func (e *EventInputSource) require(field *big.Int) {
+	next := new(big.Int)
+	if e.explicitFields != nil {
+		next.Set(e.explicitFields)
+	}
+	next.Or(next, field)
+	e.explicitFields = next
+}
+
+// SetLibrary sets the Library field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventInputSource) SetLibrary(library *string) {
+	e.Library = library
+	e.require(eventInputSourceFieldLibrary)
+}
+
+// SetLibraryVersion sets the LibraryVersion field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventInputSource) SetLibraryVersion(libraryVersion *string) {
+	e.LibraryVersion = libraryVersion
+	e.require(eventInputSourceFieldLibraryVersion)
+}
+
+func (e *EventInputSource) UnmarshalJSON(data []byte) error {
+	type unmarshaler EventInputSource
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*e = EventInputSource(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *e)
+	if err != nil {
+		return err
+	}
+	e.extraProperties = extraProperties
+	e.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (e *EventInputSource) MarshalJSON() ([]byte, error) {
+	type embed EventInputSource
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*e),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, e.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (e *EventInputSource) String() string {
+	if e == nil {
+		return "<nil>"
+	}
+	if len(e.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(e.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(e); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", e)
+}
+
+var (
+	eventInputSubjectFieldID           = big.NewInt(1 << 0)
+	eventInputSubjectFieldResourceType = big.NewInt(1 << 1)
+)
+
+// The main thing that the actor acted on, such as the product of a product page.
+type EventInputSubject struct {
+	// The ID of the thing. A Whop thing takes its Whop ID, such as `prod_xxxxxxxxxxxxx`. A thing outside Whop takes the ID from your own system.
+	ID string `json:"id" url:"id"`
+	// The kind of thing, in snake_case, such as `product`, `variant` or `payment`. A thing outside Whop takes your own name for its kind, such as `sku`.
+	ResourceType string `json:"resource_type" url:"resource_type"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (e *EventInputSubject) GetID() string {
+	if e == nil {
+		return ""
+	}
+	return e.ID
+}
+
+func (e *EventInputSubject) GetResourceType() string {
+	if e == nil {
+		return ""
+	}
+	return e.ResourceType
+}
+
+func (e *EventInputSubject) GetExtraProperties() map[string]interface{} {
+	if e == nil {
+		return nil
+	}
+	return e.extraProperties
+}
+
+func (e *EventInputSubject) require(field *big.Int) {
+	next := new(big.Int)
+	if e.explicitFields != nil {
+		next.Set(e.explicitFields)
+	}
+	next.Or(next, field)
+	e.explicitFields = next
+}
+
+// SetID sets the ID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventInputSubject) SetID(id string) {
+	e.ID = id
+	e.require(eventInputSubjectFieldID)
+}
+
+// SetResourceType sets the ResourceType field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventInputSubject) SetResourceType(resourceType string) {
+	e.ResourceType = resourceType
+	e.require(eventInputSubjectFieldResourceType)
+}
+
+func (e *EventInputSubject) UnmarshalJSON(data []byte) error {
+	type unmarshaler EventInputSubject
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*e = EventInputSubject(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *e)
+	if err != nil {
+		return err
+	}
+	e.extraProperties = extraProperties
+	e.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (e *EventInputSubject) MarshalJSON() ([]byte, error) {
+	type embed EventInputSubject
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*e),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, e.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (e *EventInputSubject) String() string {
+	if e == nil {
+		return "<nil>"
+	}
+	if len(e.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(e.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(e); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", e)
+}
+
+var (
+	eventInputTargetElementFieldHeight        = big.NewInt(1 << 0)
+	eventInputTargetElementFieldIsInteractive = big.NewInt(1 << 1)
+	eventInputTargetElementFieldKey           = big.NewInt(1 << 2)
+	eventInputTargetElementFieldListIndex     = big.NewInt(1 << 3)
+	eventInputTargetElementFieldPointerX      = big.NewInt(1 << 4)
+	eventInputTargetElementFieldPointerY      = big.NewInt(1 << 5)
+	eventInputTargetElementFieldRole          = big.NewInt(1 << 6)
+	eventInputTargetElementFieldTag           = big.NewInt(1 << 7)
+	eventInputTargetElementFieldURL           = big.NewInt(1 << 8)
+	eventInputTargetElementFieldWidth         = big.NewInt(1 << 9)
+	eventInputTargetElementFieldX             = big.NewInt(1 << 10)
+	eventInputTargetElementFieldY             = big.NewInt(1 << 11)
+)
+
+// The element of an `impression` or a `click`. Positions and sizes are in logical pixels from the top-left corner of the page content.
+type EventInputTargetElement struct {
+	// The height of the element.
+	Height *int `json:"height,omitempty" url:"height,omitempty"`
+	// Whether the element or one of its parents takes clicks. A click on an element that does not take clicks is a dead click.
+	IsInteractive *bool `json:"is_interactive,omitempty" url:"is_interactive,omitempty"`
+	// The key that you set on the element.
+	Key *string `json:"key,omitempty" url:"key,omitempty"`
+	// The zero-based position of the element in its list.
+	ListIndex *int `json:"list_index,omitempty" url:"list_index,omitempty"`
+	// The horizontal position where the pointer or the finger hit, on a `click`.
+	PointerX *int `json:"pointer_x,omitempty" url:"pointer_x,omitempty"`
+	// The vertical position where the pointer or the finger hit, on a `click`.
+	PointerY *int `json:"pointer_y,omitempty" url:"pointer_y,omitempty"`
+	// The `role` attribute of the element, or its accessibility trait in an app.
+	Role *string `json:"role,omitempty" url:"role,omitempty"`
+	// The HTML tag name, such as `button`.
+	Tag *string `json:"tag,omitempty" url:"tag,omitempty"`
+	// The destination of a link.
+	URL *string `json:"url,omitempty" url:"url,omitempty"`
+	// The width of the element.
+	Width *int `json:"width,omitempty" url:"width,omitempty"`
+	// The horizontal position of the element.
+	X *int `json:"x,omitempty" url:"x,omitempty"`
+	// The vertical position of the element.
+	Y *int `json:"y,omitempty" url:"y,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (e *EventInputTargetElement) GetHeight() *int {
+	if e == nil {
+		return nil
+	}
+	return e.Height
+}
+
+func (e *EventInputTargetElement) GetIsInteractive() *bool {
+	if e == nil {
+		return nil
+	}
+	return e.IsInteractive
+}
+
+func (e *EventInputTargetElement) GetKey() *string {
+	if e == nil {
+		return nil
+	}
+	return e.Key
+}
+
+func (e *EventInputTargetElement) GetListIndex() *int {
+	if e == nil {
+		return nil
+	}
+	return e.ListIndex
+}
+
+func (e *EventInputTargetElement) GetPointerX() *int {
+	if e == nil {
+		return nil
+	}
+	return e.PointerX
+}
+
+func (e *EventInputTargetElement) GetPointerY() *int {
+	if e == nil {
+		return nil
+	}
+	return e.PointerY
+}
+
+func (e *EventInputTargetElement) GetRole() *string {
+	if e == nil {
+		return nil
+	}
+	return e.Role
+}
+
+func (e *EventInputTargetElement) GetTag() *string {
+	if e == nil {
+		return nil
+	}
+	return e.Tag
+}
+
+func (e *EventInputTargetElement) GetURL() *string {
+	if e == nil {
+		return nil
+	}
+	return e.URL
+}
+
+func (e *EventInputTargetElement) GetWidth() *int {
+	if e == nil {
+		return nil
+	}
+	return e.Width
+}
+
+func (e *EventInputTargetElement) GetX() *int {
+	if e == nil {
+		return nil
+	}
+	return e.X
+}
+
+func (e *EventInputTargetElement) GetY() *int {
+	if e == nil {
+		return nil
+	}
+	return e.Y
+}
+
+func (e *EventInputTargetElement) GetExtraProperties() map[string]interface{} {
+	if e == nil {
+		return nil
+	}
+	return e.extraProperties
+}
+
+func (e *EventInputTargetElement) require(field *big.Int) {
+	next := new(big.Int)
+	if e.explicitFields != nil {
+		next.Set(e.explicitFields)
+	}
+	next.Or(next, field)
+	e.explicitFields = next
+}
+
+// SetHeight sets the Height field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventInputTargetElement) SetHeight(height *int) {
+	e.Height = height
+	e.require(eventInputTargetElementFieldHeight)
+}
+
+// SetIsInteractive sets the IsInteractive field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventInputTargetElement) SetIsInteractive(isInteractive *bool) {
+	e.IsInteractive = isInteractive
+	e.require(eventInputTargetElementFieldIsInteractive)
+}
+
+// SetKey sets the Key field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventInputTargetElement) SetKey(key *string) {
+	e.Key = key
+	e.require(eventInputTargetElementFieldKey)
+}
+
+// SetListIndex sets the ListIndex field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventInputTargetElement) SetListIndex(listIndex *int) {
+	e.ListIndex = listIndex
+	e.require(eventInputTargetElementFieldListIndex)
+}
+
+// SetPointerX sets the PointerX field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventInputTargetElement) SetPointerX(pointerX *int) {
+	e.PointerX = pointerX
+	e.require(eventInputTargetElementFieldPointerX)
+}
+
+// SetPointerY sets the PointerY field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventInputTargetElement) SetPointerY(pointerY *int) {
+	e.PointerY = pointerY
+	e.require(eventInputTargetElementFieldPointerY)
+}
+
+// SetRole sets the Role field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventInputTargetElement) SetRole(role *string) {
+	e.Role = role
+	e.require(eventInputTargetElementFieldRole)
+}
+
+// SetTag sets the Tag field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventInputTargetElement) SetTag(tag *string) {
+	e.Tag = tag
+	e.require(eventInputTargetElementFieldTag)
+}
+
+// SetURL sets the URL field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventInputTargetElement) SetURL(url *string) {
+	e.URL = url
+	e.require(eventInputTargetElementFieldURL)
+}
+
+// SetWidth sets the Width field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventInputTargetElement) SetWidth(width *int) {
+	e.Width = width
+	e.require(eventInputTargetElementFieldWidth)
+}
+
+// SetX sets the X field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventInputTargetElement) SetX(x *int) {
+	e.X = x
+	e.require(eventInputTargetElementFieldX)
+}
+
+// SetY sets the Y field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventInputTargetElement) SetY(y *int) {
+	e.Y = y
+	e.require(eventInputTargetElementFieldY)
+}
+
+func (e *EventInputTargetElement) UnmarshalJSON(data []byte) error {
+	type unmarshaler EventInputTargetElement
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*e = EventInputTargetElement(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *e)
+	if err != nil {
+		return err
+	}
+	e.extraProperties = extraProperties
+	e.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (e *EventInputTargetElement) MarshalJSON() ([]byte, error) {
+	type embed EventInputTargetElement
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*e),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, e.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (e *EventInputTargetElement) String() string {
+	if e == nil {
+		return "<nil>"
+	}
+	if len(e.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(e.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(e); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", e)
+}
+
+// What the actor did. A `view` is a page or a screen that became visible. A `submit` is input that the actor confirmed, such as a form. A `create` is a thing that the actor made, such as an order. A `log` is a fact that software recorded when nobody acted, such as an error.
+type EventInputType string
+
+const (
+	EventInputTypeView       EventInputType = "view"
+	EventInputTypeImpression EventInputType = "impression"
+	EventInputTypeClick      EventInputType = "click"
+	EventInputTypeInput      EventInputType = "input"
+	EventInputTypeSubmit     EventInputType = "submit"
+	EventInputTypeIdentify   EventInputType = "identify"
+	EventInputTypeCreate     EventInputType = "create"
+	EventInputTypeUpdate     EventInputType = "update"
+	EventInputTypeDelete     EventInputType = "delete"
+	EventInputTypeLog        EventInputType = "log"
+)
+
+func NewEventInputTypeFromString(s string) (EventInputType, error) {
+	switch s {
+	case "view":
+		return EventInputTypeView, nil
+	case "impression":
+		return EventInputTypeImpression, nil
+	case "click":
+		return EventInputTypeClick, nil
+	case "input":
+		return EventInputTypeInput, nil
+	case "submit":
+		return EventInputTypeSubmit, nil
+	case "identify":
+		return EventInputTypeIdentify, nil
+	case "create":
+		return EventInputTypeCreate, nil
+	case "update":
+		return EventInputTypeUpdate, nil
+	case "delete":
+		return EventInputTypeDelete, nil
+	case "log":
+		return EventInputTypeLog, nil
+	}
+	var t EventInputType
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (e EventInputType) Ptr() *EventInputType {
+	return &e
+}
+
+var (
+	eventInputValueFieldAmount = big.NewInt(1 << 0)
+	eventInputValueFieldKind   = big.NewInt(1 << 1)
+	eventInputValueFieldUnit   = big.NewInt(1 << 2)
+)
+
+// What the event is worth, such as the price of a purchase. An event has one value.
+type EventInputValue struct {
+	// The amount, in `unit`. Money is in major units, so 29.99 USD is `29.99`.
+	Amount float64 `json:"amount" url:"amount"`
+	// What the amount measures. Use `currency` for money.
+	Kind EventInputValueKind `json:"kind" url:"kind"`
+	// The unit of `amount`. Money takes an ISO 4217 currency code, such as `USD`. A `count` takes the thing counted in the singular, such as `seat`. Each other kind takes one of its units, such as `second`, `meter`, `byte`, `gram`, `joule`, `liter` or `square_meter`.
+	Unit string `json:"unit" url:"unit"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (e *EventInputValue) GetAmount() float64 {
+	if e == nil {
+		return 0
+	}
+	return e.Amount
+}
+
+func (e *EventInputValue) GetKind() EventInputValueKind {
+	if e == nil {
+		return ""
+	}
+	return e.Kind
+}
+
+func (e *EventInputValue) GetUnit() string {
+	if e == nil {
+		return ""
+	}
+	return e.Unit
+}
+
+func (e *EventInputValue) GetExtraProperties() map[string]interface{} {
+	if e == nil {
+		return nil
+	}
+	return e.extraProperties
+}
+
+func (e *EventInputValue) require(field *big.Int) {
+	next := new(big.Int)
+	if e.explicitFields != nil {
+		next.Set(e.explicitFields)
+	}
+	next.Or(next, field)
+	e.explicitFields = next
+}
+
+// SetAmount sets the Amount field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventInputValue) SetAmount(amount float64) {
+	e.Amount = amount
+	e.require(eventInputValueFieldAmount)
+}
+
+// SetKind sets the Kind field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventInputValue) SetKind(kind EventInputValueKind) {
+	e.Kind = kind
+	e.require(eventInputValueFieldKind)
+}
+
+// SetUnit sets the Unit field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventInputValue) SetUnit(unit string) {
+	e.Unit = unit
+	e.require(eventInputValueFieldUnit)
+}
+
+func (e *EventInputValue) UnmarshalJSON(data []byte) error {
+	type unmarshaler EventInputValue
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*e = EventInputValue(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *e)
+	if err != nil {
+		return err
+	}
+	e.extraProperties = extraProperties
+	e.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (e *EventInputValue) MarshalJSON() ([]byte, error) {
+	type embed EventInputValue
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*e),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, e.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (e *EventInputValue) String() string {
+	if e == nil {
+		return "<nil>"
+	}
+	if len(e.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(e.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(e); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", e)
+}
+
+// What the amount measures. Use `currency` for money.
+type EventInputValueKind string
+
+const (
+	EventInputValueKindCurrency EventInputValueKind = "currency"
+	EventInputValueKindTime     EventInputValueKind = "time"
+	EventInputValueKindDistance EventInputValueKind = "distance"
+	EventInputValueKindCount    EventInputValueKind = "count"
+	EventInputValueKindDataSize EventInputValueKind = "data_size"
+	EventInputValueKindMass     EventInputValueKind = "mass"
+	EventInputValueKindEnergy   EventInputValueKind = "energy"
+	EventInputValueKindVolume   EventInputValueKind = "volume"
+	EventInputValueKindArea     EventInputValueKind = "area"
+)
+
+func NewEventInputValueKindFromString(s string) (EventInputValueKind, error) {
+	switch s {
+	case "currency":
+		return EventInputValueKindCurrency, nil
+	case "time":
+		return EventInputValueKindTime, nil
+	case "distance":
+		return EventInputValueKindDistance, nil
+	case "count":
+		return EventInputValueKindCount, nil
+	case "data_size":
+		return EventInputValueKindDataSize, nil
+	case "mass":
+		return EventInputValueKindMass, nil
+	case "energy":
+		return EventInputValueKindEnergy, nil
+	case "volume":
+		return EventInputValueKindVolume, nil
+	case "area":
+		return EventInputValueKindArea, nil
+	}
+	var t EventInputValueKind
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (e EventInputValueKind) Ptr() *EventInputValueKind {
+	return &e
+}
+
+var (
 	pixelValidationFieldAffiliateTrackingDetected = big.NewInt(1 << 0)
 	pixelValidationFieldFiringDataOk              = big.NewInt(1 << 1)
 	pixelValidationFieldHostEvents                = big.NewInt(1 << 2)
@@ -777,187 +4049,107 @@ func (p *PixelValidation) String() string {
 	return fmt.Sprintf("%#v", p)
 }
 
-// The channel where an event originated
-type CreateEventsRequestActionSource string
+type CreateEventsRequestBody struct {
+	EventInput                    *EventInput
+	CreateEventsRequestBodyEvents *CreateEventsRequestBodyEvents
 
-const (
-	CreateEventsRequestActionSourceEmail             CreateEventsRequestActionSource = "email"
-	CreateEventsRequestActionSourceWebsite           CreateEventsRequestActionSource = "website"
-	CreateEventsRequestActionSourceApp               CreateEventsRequestActionSource = "app"
-	CreateEventsRequestActionSourcePhoneCall         CreateEventsRequestActionSource = "phone_call"
-	CreateEventsRequestActionSourceChat              CreateEventsRequestActionSource = "chat"
-	CreateEventsRequestActionSourcePhysicalStore     CreateEventsRequestActionSource = "physical_store"
-	CreateEventsRequestActionSourceSystemGenerated   CreateEventsRequestActionSource = "system_generated"
-	CreateEventsRequestActionSourceBusinessMessaging CreateEventsRequestActionSource = "business_messaging"
-	CreateEventsRequestActionSourceOther             CreateEventsRequestActionSource = "other"
-)
-
-func NewCreateEventsRequestActionSourceFromString(s string) (CreateEventsRequestActionSource, error) {
-	switch s {
-	case "email":
-		return CreateEventsRequestActionSourceEmail, nil
-	case "website":
-		return CreateEventsRequestActionSourceWebsite, nil
-	case "app":
-		return CreateEventsRequestActionSourceApp, nil
-	case "phone_call":
-		return CreateEventsRequestActionSourcePhoneCall, nil
-	case "chat":
-		return CreateEventsRequestActionSourceChat, nil
-	case "physical_store":
-		return CreateEventsRequestActionSourcePhysicalStore, nil
-	case "system_generated":
-		return CreateEventsRequestActionSourceSystemGenerated, nil
-	case "business_messaging":
-		return CreateEventsRequestActionSourceBusinessMessaging, nil
-	case "other":
-		return CreateEventsRequestActionSourceOther, nil
-	}
-	var t CreateEventsRequestActionSource
-	return "", fmt.Errorf("%s is not a valid %T", s, t)
+	typ string
 }
 
-func (c CreateEventsRequestActionSource) Ptr() *CreateEventsRequestActionSource {
-	return &c
+func (c *CreateEventsRequestBody) GetEventInput() *EventInput {
+	if c == nil {
+		return nil
+	}
+	return c.EventInput
+}
+
+func (c *CreateEventsRequestBody) GetCreateEventsRequestBodyEvents() *CreateEventsRequestBodyEvents {
+	if c == nil {
+		return nil
+	}
+	return c.CreateEventsRequestBodyEvents
+}
+
+func (c *CreateEventsRequestBody) UnmarshalJSON(data []byte) error {
+	if internal.MatchesObjectKeys(data, []string{"account_id", "actor", "address", "applied_sample_rate", "client", "deduplication_key", "device", "duration_ms", "error", "items", "metadata", "name", "network", "occurred_at", "outcome", "page", "performance", "sent_at", "source", "subject", "target_element", "text", "type", "value"}, []string{"account_id", "type"}) {
+		valueEventInput := new(EventInput)
+		if err := json.Unmarshal(data, &valueEventInput); err == nil {
+			c.typ = "EventInput"
+			c.EventInput = valueEventInput
+			return nil
+		}
+	}
+	if internal.MatchesObjectKeys(data, []string{"events"}, []string{"events"}) {
+		valueCreateEventsRequestBodyEvents := new(CreateEventsRequestBodyEvents)
+		if err := json.Unmarshal(data, &valueCreateEventsRequestBodyEvents); err == nil {
+			c.typ = "CreateEventsRequestBodyEvents"
+			c.CreateEventsRequestBodyEvents = valueCreateEventsRequestBodyEvents
+			return nil
+		}
+	}
+	if internal.HasObjectKeys(data, []string{"account_id", "type"}) {
+		valueEventInput := new(EventInput)
+		if err := json.Unmarshal(data, &valueEventInput); err == nil {
+			c.typ = "EventInput"
+			c.EventInput = valueEventInput
+			return nil
+		}
+	}
+	if internal.HasObjectKeys(data, []string{"events"}) {
+		valueCreateEventsRequestBodyEvents := new(CreateEventsRequestBodyEvents)
+		if err := json.Unmarshal(data, &valueCreateEventsRequestBodyEvents); err == nil {
+			c.typ = "CreateEventsRequestBodyEvents"
+			c.CreateEventsRequestBodyEvents = valueCreateEventsRequestBodyEvents
+			return nil
+		}
+	}
+	valueEventInput := new(EventInput)
+	if err := json.Unmarshal(data, &valueEventInput); err == nil {
+		c.typ = "EventInput"
+		c.EventInput = valueEventInput
+		return nil
+	}
+	valueCreateEventsRequestBodyEvents := new(CreateEventsRequestBodyEvents)
+	if err := json.Unmarshal(data, &valueCreateEventsRequestBodyEvents); err == nil {
+		c.typ = "CreateEventsRequestBodyEvents"
+		c.CreateEventsRequestBodyEvents = valueCreateEventsRequestBodyEvents
+		return nil
+	}
+	return fmt.Errorf("%s cannot be deserialized as a %T", data, c)
+}
+
+func (c CreateEventsRequestBody) MarshalJSON() ([]byte, error) {
+	if c.typ == "EventInput" || c.EventInput != nil {
+		return json.Marshal(c.EventInput)
+	}
+	if c.typ == "CreateEventsRequestBodyEvents" || c.CreateEventsRequestBodyEvents != nil {
+		return json.Marshal(c.CreateEventsRequestBodyEvents)
+	}
+	return nil, fmt.Errorf("type %T does not include a non-empty union type", c)
+}
+
+type CreateEventsRequestBodyVisitor interface {
+	VisitEventInput(*EventInput) error
+	VisitCreateEventsRequestBodyEvents(*CreateEventsRequestBodyEvents) error
+}
+
+func (c *CreateEventsRequestBody) Accept(visitor CreateEventsRequestBodyVisitor) error {
+	if c.typ == "EventInput" || c.EventInput != nil {
+		return visitor.VisitEventInput(c.EventInput)
+	}
+	if c.typ == "CreateEventsRequestBodyEvents" || c.CreateEventsRequestBodyEvents != nil {
+		return visitor.VisitCreateEventsRequestBodyEvents(c.CreateEventsRequestBodyEvents)
+	}
+	return fmt.Errorf("type %T does not include a non-empty union type", c)
 }
 
 var (
-	createEventsRequestContextFieldAdCampaignID          = big.NewInt(1 << 0)
-	createEventsRequestContextFieldAdID                  = big.NewInt(1 << 1)
-	createEventsRequestContextFieldAdSetID               = big.NewInt(1 << 2)
-	createEventsRequestContextFieldFbc                   = big.NewInt(1 << 3)
-	createEventsRequestContextFieldFbclid                = big.NewInt(1 << 4)
-	createEventsRequestContextFieldFbp                   = big.NewInt(1 << 5)
-	createEventsRequestContextFieldFingerprint           = big.NewInt(1 << 6)
-	createEventsRequestContextFieldFingerprintConfidence = big.NewInt(1 << 7)
-	createEventsRequestContextFieldGa                    = big.NewInt(1 << 8)
-	createEventsRequestContextFieldGbraid                = big.NewInt(1 << 9)
-	createEventsRequestContextFieldGclid                 = big.NewInt(1 << 10)
-	createEventsRequestContextFieldIgSid                 = big.NewInt(1 << 11)
-	createEventsRequestContextFieldIPAddress             = big.NewInt(1 << 12)
-	createEventsRequestContextFieldLanguage              = big.NewInt(1 << 13)
-	createEventsRequestContextFieldLiFatID               = big.NewInt(1 << 14)
-	createEventsRequestContextFieldMsclkid               = big.NewInt(1 << 15)
-	createEventsRequestContextFieldRdtCid                = big.NewInt(1 << 16)
-	createEventsRequestContextFieldSc                    = big.NewInt(1 << 17)
-	createEventsRequestContextFieldSccid                 = big.NewInt(1 << 18)
-	createEventsRequestContextFieldScreenResolution      = big.NewInt(1 << 19)
-	createEventsRequestContextFieldTimezone              = big.NewInt(1 << 20)
-	createEventsRequestContextFieldTtclid                = big.NewInt(1 << 21)
-	createEventsRequestContextFieldTtp                   = big.NewInt(1 << 22)
-	createEventsRequestContextFieldTwclid                = big.NewInt(1 << 23)
-	createEventsRequestContextFieldUserAgent             = big.NewInt(1 << 24)
-	createEventsRequestContextFieldUtmCampaign           = big.NewInt(1 << 25)
-	createEventsRequestContextFieldUtmContent            = big.NewInt(1 << 26)
-	createEventsRequestContextFieldUtmID                 = big.NewInt(1 << 27)
-	createEventsRequestContextFieldUtmMedium             = big.NewInt(1 << 28)
-	createEventsRequestContextFieldUtmSource             = big.NewInt(1 << 29)
-	createEventsRequestContextFieldUtmTerm               = big.NewInt(1 << 30)
-	createEventsRequestContextFieldWbraid                = big.NewInt(1 << 31)
+	createEventsRequestBodyEventsFieldEvents = big.NewInt(1 << 0)
 )
 
-// createEventsRequestContextNullableFields maps the wire names of CreateEventsRequestContext's nullable fields (required or optional) to their field bits.
-var createEventsRequestContextNullableFields = map[string]*big.Int{
-	"ad_campaign_id":         createEventsRequestContextFieldAdCampaignID,
-	"ad_id":                  createEventsRequestContextFieldAdID,
-	"ad_set_id":              createEventsRequestContextFieldAdSetID,
-	"fbc":                    createEventsRequestContextFieldFbc,
-	"fbclid":                 createEventsRequestContextFieldFbclid,
-	"fbp":                    createEventsRequestContextFieldFbp,
-	"fingerprint":            createEventsRequestContextFieldFingerprint,
-	"fingerprint_confidence": createEventsRequestContextFieldFingerprintConfidence,
-	"ga":                     createEventsRequestContextFieldGa,
-	"gbraid":                 createEventsRequestContextFieldGbraid,
-	"gclid":                  createEventsRequestContextFieldGclid,
-	"ig_sid":                 createEventsRequestContextFieldIgSid,
-	"ip_address":             createEventsRequestContextFieldIPAddress,
-	"language":               createEventsRequestContextFieldLanguage,
-	"li_fat_id":              createEventsRequestContextFieldLiFatID,
-	"msclkid":                createEventsRequestContextFieldMsclkid,
-	"rdt_cid":                createEventsRequestContextFieldRdtCid,
-	"sc":                     createEventsRequestContextFieldSc,
-	"sccid":                  createEventsRequestContextFieldSccid,
-	"screen_resolution":      createEventsRequestContextFieldScreenResolution,
-	"timezone":               createEventsRequestContextFieldTimezone,
-	"ttclid":                 createEventsRequestContextFieldTtclid,
-	"ttp":                    createEventsRequestContextFieldTtp,
-	"twclid":                 createEventsRequestContextFieldTwclid,
-	"user_agent":             createEventsRequestContextFieldUserAgent,
-	"utm_campaign":           createEventsRequestContextFieldUtmCampaign,
-	"utm_content":            createEventsRequestContextFieldUtmContent,
-	"utm_id":                 createEventsRequestContextFieldUtmID,
-	"utm_medium":             createEventsRequestContextFieldUtmMedium,
-	"utm_source":             createEventsRequestContextFieldUtmSource,
-	"utm_term":               createEventsRequestContextFieldUtmTerm,
-	"wbraid":                 createEventsRequestContextFieldWbraid,
-}
-
-// Tracking and attribution context.
-type CreateEventsRequestContext struct {
-	// Ad campaign ID.
-	AdCampaignID *string `json:"ad_campaign_id,omitempty" url:"ad_campaign_id,omitempty"`
-	// Ad ID.
-	AdID *string `json:"ad_id,omitempty" url:"ad_id,omitempty"`
-	// Ad set ID.
-	AdSetID *string `json:"ad_set_id,omitempty" url:"ad_set_id,omitempty"`
-	// Facebook click cookie (_fbc, format fb.1.{timestamp}.{fbclid}).
-	Fbc *string `json:"fbc,omitempty" url:"fbc,omitempty"`
-	// Facebook click ID.
-	Fbclid *string `json:"fbclid,omitempty" url:"fbclid,omitempty"`
-	// Facebook browser pixel ID.
-	Fbp *string `json:"fbp,omitempty" url:"fbp,omitempty"`
-	// Client-side device fingerprint.
-	Fingerprint *string `json:"fingerprint,omitempty" url:"fingerprint,omitempty"`
-	// Confidence score (0-1) for the device fingerprint.
-	FingerprintConfidence *float64 `json:"fingerprint_confidence,omitempty" url:"fingerprint_confidence,omitempty"`
-	// Google Analytics client ID.
-	Ga *string `json:"ga,omitempty" url:"ga,omitempty"`
-	// Google Ads gbraid click ID (iOS privacy).
-	Gbraid *string `json:"gbraid,omitempty" url:"gbraid,omitempty"`
-	// Google click ID.
-	Gclid *string `json:"gclid,omitempty" url:"gclid,omitempty"`
-	// Instagram session ID.
-	IgSid *string `json:"ig_sid,omitempty" url:"ig_sid,omitempty"`
-	// IP address.
-	IPAddress *string `json:"ip_address,omitempty" url:"ip_address,omitempty"`
-	// Browser language (e.g. en-US).
-	Language *string `json:"language,omitempty" url:"language,omitempty"`
-	// LinkedIn click ID.
-	LiFatID *string `json:"li_fat_id,omitempty" url:"li_fat_id,omitempty"`
-	// Microsoft Advertising (Bing) click ID.
-	Msclkid *string `json:"msclkid,omitempty" url:"msclkid,omitempty"`
-	// Reddit click ID.
-	RdtCid *string `json:"rdt_cid,omitempty" url:"rdt_cid,omitempty"`
-	// Whop SC identifier.
-	Sc *string `json:"sc,omitempty" url:"sc,omitempty"`
-	// Snapchat click ID.
-	Sccid *string `json:"sccid,omitempty" url:"sccid,omitempty"`
-	// Screen resolution (e.g. 1920x1080).
-	ScreenResolution *string `json:"screen_resolution,omitempty" url:"screen_resolution,omitempty"`
-	// IANA timezone (e.g. America/New_York).
-	Timezone *string `json:"timezone,omitempty" url:"timezone,omitempty"`
-	// TikTok click ID.
-	Ttclid *string `json:"ttclid,omitempty" url:"ttclid,omitempty"`
-	// TikTok pixel ID.
-	Ttp *string `json:"ttp,omitempty" url:"ttp,omitempty"`
-	// X (Twitter) click ID.
-	Twclid *string `json:"twclid,omitempty" url:"twclid,omitempty"`
-	// Browser user agent string.
-	UserAgent *string `json:"user_agent,omitempty" url:"user_agent,omitempty"`
-	// UTM campaign parameter.
-	UtmCampaign *string `json:"utm_campaign,omitempty" url:"utm_campaign,omitempty"`
-	// UTM content parameter.
-	UtmContent *string `json:"utm_content,omitempty" url:"utm_content,omitempty"`
-	// UTM ID parameter.
-	UtmID *string `json:"utm_id,omitempty" url:"utm_id,omitempty"`
-	// UTM medium parameter.
-	UtmMedium *string `json:"utm_medium,omitempty" url:"utm_medium,omitempty"`
-	// UTM source parameter.
-	UtmSource *string `json:"utm_source,omitempty" url:"utm_source,omitempty"`
-	// UTM term parameter.
-	UtmTerm *string `json:"utm_term,omitempty" url:"utm_term,omitempty"`
-	// Google Ads wbraid click ID (iOS privacy).
-	Wbraid *string `json:"wbraid,omitempty" url:"wbraid,omitempty"`
+type CreateEventsRequestBodyEvents struct {
+	// The events, up to 100, with up to 1,000 `items` in all. Whop accepts all of them or none.
+	Events []*EventInput `json:"events" url:"events"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -966,238 +4158,21 @@ type CreateEventsRequestContext struct {
 	rawJSON         json.RawMessage
 }
 
-func (c *CreateEventsRequestContext) GetAdCampaignID() *string {
+func (c *CreateEventsRequestBodyEvents) GetEvents() []*EventInput {
 	if c == nil {
 		return nil
 	}
-	return c.AdCampaignID
+	return c.Events
 }
 
-func (c *CreateEventsRequestContext) GetAdID() *string {
-	if c == nil {
-		return nil
-	}
-	return c.AdID
-}
-
-func (c *CreateEventsRequestContext) GetAdSetID() *string {
-	if c == nil {
-		return nil
-	}
-	return c.AdSetID
-}
-
-func (c *CreateEventsRequestContext) GetFbc() *string {
-	if c == nil {
-		return nil
-	}
-	return c.Fbc
-}
-
-func (c *CreateEventsRequestContext) GetFbclid() *string {
-	if c == nil {
-		return nil
-	}
-	return c.Fbclid
-}
-
-func (c *CreateEventsRequestContext) GetFbp() *string {
-	if c == nil {
-		return nil
-	}
-	return c.Fbp
-}
-
-func (c *CreateEventsRequestContext) GetFingerprint() *string {
-	if c == nil {
-		return nil
-	}
-	return c.Fingerprint
-}
-
-func (c *CreateEventsRequestContext) GetFingerprintConfidence() *float64 {
-	if c == nil {
-		return nil
-	}
-	return c.FingerprintConfidence
-}
-
-func (c *CreateEventsRequestContext) GetGa() *string {
-	if c == nil {
-		return nil
-	}
-	return c.Ga
-}
-
-func (c *CreateEventsRequestContext) GetGbraid() *string {
-	if c == nil {
-		return nil
-	}
-	return c.Gbraid
-}
-
-func (c *CreateEventsRequestContext) GetGclid() *string {
-	if c == nil {
-		return nil
-	}
-	return c.Gclid
-}
-
-func (c *CreateEventsRequestContext) GetIgSid() *string {
-	if c == nil {
-		return nil
-	}
-	return c.IgSid
-}
-
-func (c *CreateEventsRequestContext) GetIPAddress() *string {
-	if c == nil {
-		return nil
-	}
-	return c.IPAddress
-}
-
-func (c *CreateEventsRequestContext) GetLanguage() *string {
-	if c == nil {
-		return nil
-	}
-	return c.Language
-}
-
-func (c *CreateEventsRequestContext) GetLiFatID() *string {
-	if c == nil {
-		return nil
-	}
-	return c.LiFatID
-}
-
-func (c *CreateEventsRequestContext) GetMsclkid() *string {
-	if c == nil {
-		return nil
-	}
-	return c.Msclkid
-}
-
-func (c *CreateEventsRequestContext) GetRdtCid() *string {
-	if c == nil {
-		return nil
-	}
-	return c.RdtCid
-}
-
-func (c *CreateEventsRequestContext) GetSc() *string {
-	if c == nil {
-		return nil
-	}
-	return c.Sc
-}
-
-func (c *CreateEventsRequestContext) GetSccid() *string {
-	if c == nil {
-		return nil
-	}
-	return c.Sccid
-}
-
-func (c *CreateEventsRequestContext) GetScreenResolution() *string {
-	if c == nil {
-		return nil
-	}
-	return c.ScreenResolution
-}
-
-func (c *CreateEventsRequestContext) GetTimezone() *string {
-	if c == nil {
-		return nil
-	}
-	return c.Timezone
-}
-
-func (c *CreateEventsRequestContext) GetTtclid() *string {
-	if c == nil {
-		return nil
-	}
-	return c.Ttclid
-}
-
-func (c *CreateEventsRequestContext) GetTtp() *string {
-	if c == nil {
-		return nil
-	}
-	return c.Ttp
-}
-
-func (c *CreateEventsRequestContext) GetTwclid() *string {
-	if c == nil {
-		return nil
-	}
-	return c.Twclid
-}
-
-func (c *CreateEventsRequestContext) GetUserAgent() *string {
-	if c == nil {
-		return nil
-	}
-	return c.UserAgent
-}
-
-func (c *CreateEventsRequestContext) GetUtmCampaign() *string {
-	if c == nil {
-		return nil
-	}
-	return c.UtmCampaign
-}
-
-func (c *CreateEventsRequestContext) GetUtmContent() *string {
-	if c == nil {
-		return nil
-	}
-	return c.UtmContent
-}
-
-func (c *CreateEventsRequestContext) GetUtmID() *string {
-	if c == nil {
-		return nil
-	}
-	return c.UtmID
-}
-
-func (c *CreateEventsRequestContext) GetUtmMedium() *string {
-	if c == nil {
-		return nil
-	}
-	return c.UtmMedium
-}
-
-func (c *CreateEventsRequestContext) GetUtmSource() *string {
-	if c == nil {
-		return nil
-	}
-	return c.UtmSource
-}
-
-func (c *CreateEventsRequestContext) GetUtmTerm() *string {
-	if c == nil {
-		return nil
-	}
-	return c.UtmTerm
-}
-
-func (c *CreateEventsRequestContext) GetWbraid() *string {
-	if c == nil {
-		return nil
-	}
-	return c.Wbraid
-}
-
-func (c *CreateEventsRequestContext) GetExtraProperties() map[string]interface{} {
+func (c *CreateEventsRequestBodyEvents) GetExtraProperties() map[string]interface{} {
 	if c == nil {
 		return nil
 	}
 	return c.extraProperties
 }
 
-func (c *CreateEventsRequestContext) require(field *big.Int) {
+func (c *CreateEventsRequestBodyEvents) require(field *big.Int) {
 	next := new(big.Int)
 	if c.explicitFields != nil {
 		next.Set(c.explicitFields)
@@ -1206,255 +4181,31 @@ func (c *CreateEventsRequestContext) require(field *big.Int) {
 	c.explicitFields = next
 }
 
-// SetAdCampaignID sets the AdCampaignID field and marks it as non-optional;
+// SetEvents sets the Events field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (c *CreateEventsRequestContext) SetAdCampaignID(adCampaignID *string) {
-	c.AdCampaignID = adCampaignID
-	c.require(createEventsRequestContextFieldAdCampaignID)
+func (c *CreateEventsRequestBodyEvents) SetEvents(events []*EventInput) {
+	c.Events = events
+	c.require(createEventsRequestBodyEventsFieldEvents)
 }
 
-// SetAdID sets the AdID field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (c *CreateEventsRequestContext) SetAdID(adID *string) {
-	c.AdID = adID
-	c.require(createEventsRequestContextFieldAdID)
-}
-
-// SetAdSetID sets the AdSetID field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (c *CreateEventsRequestContext) SetAdSetID(adSetID *string) {
-	c.AdSetID = adSetID
-	c.require(createEventsRequestContextFieldAdSetID)
-}
-
-// SetFbc sets the Fbc field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (c *CreateEventsRequestContext) SetFbc(fbc *string) {
-	c.Fbc = fbc
-	c.require(createEventsRequestContextFieldFbc)
-}
-
-// SetFbclid sets the Fbclid field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (c *CreateEventsRequestContext) SetFbclid(fbclid *string) {
-	c.Fbclid = fbclid
-	c.require(createEventsRequestContextFieldFbclid)
-}
-
-// SetFbp sets the Fbp field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (c *CreateEventsRequestContext) SetFbp(fbp *string) {
-	c.Fbp = fbp
-	c.require(createEventsRequestContextFieldFbp)
-}
-
-// SetFingerprint sets the Fingerprint field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (c *CreateEventsRequestContext) SetFingerprint(fingerprint *string) {
-	c.Fingerprint = fingerprint
-	c.require(createEventsRequestContextFieldFingerprint)
-}
-
-// SetFingerprintConfidence sets the FingerprintConfidence field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (c *CreateEventsRequestContext) SetFingerprintConfidence(fingerprintConfidence *float64) {
-	c.FingerprintConfidence = fingerprintConfidence
-	c.require(createEventsRequestContextFieldFingerprintConfidence)
-}
-
-// SetGa sets the Ga field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (c *CreateEventsRequestContext) SetGa(ga *string) {
-	c.Ga = ga
-	c.require(createEventsRequestContextFieldGa)
-}
-
-// SetGbraid sets the Gbraid field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (c *CreateEventsRequestContext) SetGbraid(gbraid *string) {
-	c.Gbraid = gbraid
-	c.require(createEventsRequestContextFieldGbraid)
-}
-
-// SetGclid sets the Gclid field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (c *CreateEventsRequestContext) SetGclid(gclid *string) {
-	c.Gclid = gclid
-	c.require(createEventsRequestContextFieldGclid)
-}
-
-// SetIgSid sets the IgSid field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (c *CreateEventsRequestContext) SetIgSid(igSid *string) {
-	c.IgSid = igSid
-	c.require(createEventsRequestContextFieldIgSid)
-}
-
-// SetIPAddress sets the IPAddress field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (c *CreateEventsRequestContext) SetIPAddress(ipAddress *string) {
-	c.IPAddress = ipAddress
-	c.require(createEventsRequestContextFieldIPAddress)
-}
-
-// SetLanguage sets the Language field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (c *CreateEventsRequestContext) SetLanguage(language *string) {
-	c.Language = language
-	c.require(createEventsRequestContextFieldLanguage)
-}
-
-// SetLiFatID sets the LiFatID field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (c *CreateEventsRequestContext) SetLiFatID(liFatID *string) {
-	c.LiFatID = liFatID
-	c.require(createEventsRequestContextFieldLiFatID)
-}
-
-// SetMsclkid sets the Msclkid field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (c *CreateEventsRequestContext) SetMsclkid(msclkid *string) {
-	c.Msclkid = msclkid
-	c.require(createEventsRequestContextFieldMsclkid)
-}
-
-// SetRdtCid sets the RdtCid field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (c *CreateEventsRequestContext) SetRdtCid(rdtCid *string) {
-	c.RdtCid = rdtCid
-	c.require(createEventsRequestContextFieldRdtCid)
-}
-
-// SetSc sets the Sc field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (c *CreateEventsRequestContext) SetSc(sc *string) {
-	c.Sc = sc
-	c.require(createEventsRequestContextFieldSc)
-}
-
-// SetSccid sets the Sccid field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (c *CreateEventsRequestContext) SetSccid(sccid *string) {
-	c.Sccid = sccid
-	c.require(createEventsRequestContextFieldSccid)
-}
-
-// SetScreenResolution sets the ScreenResolution field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (c *CreateEventsRequestContext) SetScreenResolution(screenResolution *string) {
-	c.ScreenResolution = screenResolution
-	c.require(createEventsRequestContextFieldScreenResolution)
-}
-
-// SetTimezone sets the Timezone field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (c *CreateEventsRequestContext) SetTimezone(timezone *string) {
-	c.Timezone = timezone
-	c.require(createEventsRequestContextFieldTimezone)
-}
-
-// SetTtclid sets the Ttclid field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (c *CreateEventsRequestContext) SetTtclid(ttclid *string) {
-	c.Ttclid = ttclid
-	c.require(createEventsRequestContextFieldTtclid)
-}
-
-// SetTtp sets the Ttp field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (c *CreateEventsRequestContext) SetTtp(ttp *string) {
-	c.Ttp = ttp
-	c.require(createEventsRequestContextFieldTtp)
-}
-
-// SetTwclid sets the Twclid field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (c *CreateEventsRequestContext) SetTwclid(twclid *string) {
-	c.Twclid = twclid
-	c.require(createEventsRequestContextFieldTwclid)
-}
-
-// SetUserAgent sets the UserAgent field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (c *CreateEventsRequestContext) SetUserAgent(userAgent *string) {
-	c.UserAgent = userAgent
-	c.require(createEventsRequestContextFieldUserAgent)
-}
-
-// SetUtmCampaign sets the UtmCampaign field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (c *CreateEventsRequestContext) SetUtmCampaign(utmCampaign *string) {
-	c.UtmCampaign = utmCampaign
-	c.require(createEventsRequestContextFieldUtmCampaign)
-}
-
-// SetUtmContent sets the UtmContent field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (c *CreateEventsRequestContext) SetUtmContent(utmContent *string) {
-	c.UtmContent = utmContent
-	c.require(createEventsRequestContextFieldUtmContent)
-}
-
-// SetUtmID sets the UtmID field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (c *CreateEventsRequestContext) SetUtmID(utmID *string) {
-	c.UtmID = utmID
-	c.require(createEventsRequestContextFieldUtmID)
-}
-
-// SetUtmMedium sets the UtmMedium field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (c *CreateEventsRequestContext) SetUtmMedium(utmMedium *string) {
-	c.UtmMedium = utmMedium
-	c.require(createEventsRequestContextFieldUtmMedium)
-}
-
-// SetUtmSource sets the UtmSource field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (c *CreateEventsRequestContext) SetUtmSource(utmSource *string) {
-	c.UtmSource = utmSource
-	c.require(createEventsRequestContextFieldUtmSource)
-}
-
-// SetUtmTerm sets the UtmTerm field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (c *CreateEventsRequestContext) SetUtmTerm(utmTerm *string) {
-	c.UtmTerm = utmTerm
-	c.require(createEventsRequestContextFieldUtmTerm)
-}
-
-// SetWbraid sets the Wbraid field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (c *CreateEventsRequestContext) SetWbraid(wbraid *string) {
-	c.Wbraid = wbraid
-	c.require(createEventsRequestContextFieldWbraid)
-}
-
-func (c *CreateEventsRequestContext) UnmarshalJSON(data []byte) error {
-	type unmarshaler CreateEventsRequestContext
+func (c *CreateEventsRequestBodyEvents) UnmarshalJSON(data []byte) error {
+	type unmarshaler CreateEventsRequestBodyEvents
 	var value unmarshaler
 	if err := json.Unmarshal(data, &value); err != nil {
 		return err
 	}
-	*c = CreateEventsRequestContext(value)
+	*c = CreateEventsRequestBodyEvents(value)
 	extraProperties, err := internal.ExtractExtraProperties(data, *c)
 	if err != nil {
 		return err
 	}
 	c.extraProperties = extraProperties
-	presentFields, err := internal.ExplicitFieldsFromJSON(data, createEventsRequestContextNullableFields)
-	if err != nil {
-		return err
-	}
-	if presentFields != nil {
-		c.require(presentFields)
-	}
 	c.rawJSON = json.RawMessage(data)
 	return nil
 }
 
-func (c *CreateEventsRequestContext) MarshalJSON() ([]byte, error) {
-	type embed CreateEventsRequestContext
+func (c *CreateEventsRequestBodyEvents) MarshalJSON() ([]byte, error) {
+	type embed CreateEventsRequestBodyEvents
 	var marshaler = struct {
 		embed
 	}{
@@ -1464,7 +4215,7 @@ func (c *CreateEventsRequestContext) MarshalJSON() ([]byte, error) {
 	return json.Marshal(explicitMarshaler)
 }
 
-func (c *CreateEventsRequestContext) String() string {
+func (c *CreateEventsRequestBodyEvents) String() string {
 	if c == nil {
 		return "<nil>"
 	}
@@ -1478,749 +4229,194 @@ func (c *CreateEventsRequestContext) String() string {
 	}
 	return fmt.Sprintf("%#v", c)
 }
-
-// The available currencies on the platform
-type CreateEventsRequestCurrency string
-
-const (
-	CreateEventsRequestCurrencyUsd     CreateEventsRequestCurrency = "usd"
-	CreateEventsRequestCurrencySgd     CreateEventsRequestCurrency = "sgd"
-	CreateEventsRequestCurrencyInr     CreateEventsRequestCurrency = "inr"
-	CreateEventsRequestCurrencyAud     CreateEventsRequestCurrency = "aud"
-	CreateEventsRequestCurrencyBrl     CreateEventsRequestCurrency = "brl"
-	CreateEventsRequestCurrencyCad     CreateEventsRequestCurrency = "cad"
-	CreateEventsRequestCurrencyDkk     CreateEventsRequestCurrency = "dkk"
-	CreateEventsRequestCurrencyEur     CreateEventsRequestCurrency = "eur"
-	CreateEventsRequestCurrencyNok     CreateEventsRequestCurrency = "nok"
-	CreateEventsRequestCurrencyGbp     CreateEventsRequestCurrency = "gbp"
-	CreateEventsRequestCurrencySek     CreateEventsRequestCurrency = "sek"
-	CreateEventsRequestCurrencyChf     CreateEventsRequestCurrency = "chf"
-	CreateEventsRequestCurrencyHkd     CreateEventsRequestCurrency = "hkd"
-	CreateEventsRequestCurrencyHuf     CreateEventsRequestCurrency = "huf"
-	CreateEventsRequestCurrencyJpy     CreateEventsRequestCurrency = "jpy"
-	CreateEventsRequestCurrencyMxn     CreateEventsRequestCurrency = "mxn"
-	CreateEventsRequestCurrencyMyr     CreateEventsRequestCurrency = "myr"
-	CreateEventsRequestCurrencyPln     CreateEventsRequestCurrency = "pln"
-	CreateEventsRequestCurrencyCzk     CreateEventsRequestCurrency = "czk"
-	CreateEventsRequestCurrencyNzd     CreateEventsRequestCurrency = "nzd"
-	CreateEventsRequestCurrencyAed     CreateEventsRequestCurrency = "aed"
-	CreateEventsRequestCurrencyEth     CreateEventsRequestCurrency = "eth"
-	CreateEventsRequestCurrencyApe     CreateEventsRequestCurrency = "ape"
-	CreateEventsRequestCurrencyCop     CreateEventsRequestCurrency = "cop"
-	CreateEventsRequestCurrencyRon     CreateEventsRequestCurrency = "ron"
-	CreateEventsRequestCurrencyThb     CreateEventsRequestCurrency = "thb"
-	CreateEventsRequestCurrencyBgn     CreateEventsRequestCurrency = "bgn"
-	CreateEventsRequestCurrencyIdr     CreateEventsRequestCurrency = "idr"
-	CreateEventsRequestCurrencyDop     CreateEventsRequestCurrency = "dop"
-	CreateEventsRequestCurrencyPhp     CreateEventsRequestCurrency = "php"
-	CreateEventsRequestCurrencyTry     CreateEventsRequestCurrency = "try"
-	CreateEventsRequestCurrencyKrw     CreateEventsRequestCurrency = "krw"
-	CreateEventsRequestCurrencyTwd     CreateEventsRequestCurrency = "twd"
-	CreateEventsRequestCurrencyVnd     CreateEventsRequestCurrency = "vnd"
-	CreateEventsRequestCurrencyPkr     CreateEventsRequestCurrency = "pkr"
-	CreateEventsRequestCurrencyClp     CreateEventsRequestCurrency = "clp"
-	CreateEventsRequestCurrencyUyu     CreateEventsRequestCurrency = "uyu"
-	CreateEventsRequestCurrencyArs     CreateEventsRequestCurrency = "ars"
-	CreateEventsRequestCurrencyZar     CreateEventsRequestCurrency = "zar"
-	CreateEventsRequestCurrencyDzd     CreateEventsRequestCurrency = "dzd"
-	CreateEventsRequestCurrencyTnd     CreateEventsRequestCurrency = "tnd"
-	CreateEventsRequestCurrencyMad     CreateEventsRequestCurrency = "mad"
-	CreateEventsRequestCurrencyKes     CreateEventsRequestCurrency = "kes"
-	CreateEventsRequestCurrencyKwd     CreateEventsRequestCurrency = "kwd"
-	CreateEventsRequestCurrencyJod     CreateEventsRequestCurrency = "jod"
-	CreateEventsRequestCurrencyAll     CreateEventsRequestCurrency = "all"
-	CreateEventsRequestCurrencyXcd     CreateEventsRequestCurrency = "xcd"
-	CreateEventsRequestCurrencyAmd     CreateEventsRequestCurrency = "amd"
-	CreateEventsRequestCurrencyBsd     CreateEventsRequestCurrency = "bsd"
-	CreateEventsRequestCurrencyBhd     CreateEventsRequestCurrency = "bhd"
-	CreateEventsRequestCurrencyBob     CreateEventsRequestCurrency = "bob"
-	CreateEventsRequestCurrencyBam     CreateEventsRequestCurrency = "bam"
-	CreateEventsRequestCurrencyKhr     CreateEventsRequestCurrency = "khr"
-	CreateEventsRequestCurrencyCrc     CreateEventsRequestCurrency = "crc"
-	CreateEventsRequestCurrencyXof     CreateEventsRequestCurrency = "xof"
-	CreateEventsRequestCurrencyEgp     CreateEventsRequestCurrency = "egp"
-	CreateEventsRequestCurrencyEtb     CreateEventsRequestCurrency = "etb"
-	CreateEventsRequestCurrencyGmd     CreateEventsRequestCurrency = "gmd"
-	CreateEventsRequestCurrencyGhs     CreateEventsRequestCurrency = "ghs"
-	CreateEventsRequestCurrencyGtq     CreateEventsRequestCurrency = "gtq"
-	CreateEventsRequestCurrencyGyd     CreateEventsRequestCurrency = "gyd"
-	CreateEventsRequestCurrencyIls     CreateEventsRequestCurrency = "ils"
-	CreateEventsRequestCurrencyJmd     CreateEventsRequestCurrency = "jmd"
-	CreateEventsRequestCurrencyMop     CreateEventsRequestCurrency = "mop"
-	CreateEventsRequestCurrencyMga     CreateEventsRequestCurrency = "mga"
-	CreateEventsRequestCurrencyMur     CreateEventsRequestCurrency = "mur"
-	CreateEventsRequestCurrencyMdl     CreateEventsRequestCurrency = "mdl"
-	CreateEventsRequestCurrencyMnt     CreateEventsRequestCurrency = "mnt"
-	CreateEventsRequestCurrencyNad     CreateEventsRequestCurrency = "nad"
-	CreateEventsRequestCurrencyNgn     CreateEventsRequestCurrency = "ngn"
-	CreateEventsRequestCurrencyMkd     CreateEventsRequestCurrency = "mkd"
-	CreateEventsRequestCurrencyOmr     CreateEventsRequestCurrency = "omr"
-	CreateEventsRequestCurrencyPyg     CreateEventsRequestCurrency = "pyg"
-	CreateEventsRequestCurrencyPen     CreateEventsRequestCurrency = "pen"
-	CreateEventsRequestCurrencyQar     CreateEventsRequestCurrency = "qar"
-	CreateEventsRequestCurrencyRwf     CreateEventsRequestCurrency = "rwf"
-	CreateEventsRequestCurrencySar     CreateEventsRequestCurrency = "sar"
-	CreateEventsRequestCurrencyRsd     CreateEventsRequestCurrency = "rsd"
-	CreateEventsRequestCurrencyLkr     CreateEventsRequestCurrency = "lkr"
-	CreateEventsRequestCurrencyTzs     CreateEventsRequestCurrency = "tzs"
-	CreateEventsRequestCurrencyTtd     CreateEventsRequestCurrency = "ttd"
-	CreateEventsRequestCurrencyUzs     CreateEventsRequestCurrency = "uzs"
-	CreateEventsRequestCurrencyRub     CreateEventsRequestCurrency = "rub"
-	CreateEventsRequestCurrencyBtc     CreateEventsRequestCurrency = "btc"
-	CreateEventsRequestCurrencyCny     CreateEventsRequestCurrency = "cny"
-	CreateEventsRequestCurrencyUsdt    CreateEventsRequestCurrency = "usdt"
-	CreateEventsRequestCurrencyKzt     CreateEventsRequestCurrency = "kzt"
-	CreateEventsRequestCurrencyAwg     CreateEventsRequestCurrency = "awg"
-	CreateEventsRequestCurrencyWhopUsd CreateEventsRequestCurrency = "whop_usd"
-	CreateEventsRequestCurrencyXau     CreateEventsRequestCurrency = "xau"
-	CreateEventsRequestCurrencyHnl     CreateEventsRequestCurrency = "hnl"
-)
-
-func NewCreateEventsRequestCurrencyFromString(s string) (CreateEventsRequestCurrency, error) {
-	switch s {
-	case "usd":
-		return CreateEventsRequestCurrencyUsd, nil
-	case "sgd":
-		return CreateEventsRequestCurrencySgd, nil
-	case "inr":
-		return CreateEventsRequestCurrencyInr, nil
-	case "aud":
-		return CreateEventsRequestCurrencyAud, nil
-	case "brl":
-		return CreateEventsRequestCurrencyBrl, nil
-	case "cad":
-		return CreateEventsRequestCurrencyCad, nil
-	case "dkk":
-		return CreateEventsRequestCurrencyDkk, nil
-	case "eur":
-		return CreateEventsRequestCurrencyEur, nil
-	case "nok":
-		return CreateEventsRequestCurrencyNok, nil
-	case "gbp":
-		return CreateEventsRequestCurrencyGbp, nil
-	case "sek":
-		return CreateEventsRequestCurrencySek, nil
-	case "chf":
-		return CreateEventsRequestCurrencyChf, nil
-	case "hkd":
-		return CreateEventsRequestCurrencyHkd, nil
-	case "huf":
-		return CreateEventsRequestCurrencyHuf, nil
-	case "jpy":
-		return CreateEventsRequestCurrencyJpy, nil
-	case "mxn":
-		return CreateEventsRequestCurrencyMxn, nil
-	case "myr":
-		return CreateEventsRequestCurrencyMyr, nil
-	case "pln":
-		return CreateEventsRequestCurrencyPln, nil
-	case "czk":
-		return CreateEventsRequestCurrencyCzk, nil
-	case "nzd":
-		return CreateEventsRequestCurrencyNzd, nil
-	case "aed":
-		return CreateEventsRequestCurrencyAed, nil
-	case "eth":
-		return CreateEventsRequestCurrencyEth, nil
-	case "ape":
-		return CreateEventsRequestCurrencyApe, nil
-	case "cop":
-		return CreateEventsRequestCurrencyCop, nil
-	case "ron":
-		return CreateEventsRequestCurrencyRon, nil
-	case "thb":
-		return CreateEventsRequestCurrencyThb, nil
-	case "bgn":
-		return CreateEventsRequestCurrencyBgn, nil
-	case "idr":
-		return CreateEventsRequestCurrencyIdr, nil
-	case "dop":
-		return CreateEventsRequestCurrencyDop, nil
-	case "php":
-		return CreateEventsRequestCurrencyPhp, nil
-	case "try":
-		return CreateEventsRequestCurrencyTry, nil
-	case "krw":
-		return CreateEventsRequestCurrencyKrw, nil
-	case "twd":
-		return CreateEventsRequestCurrencyTwd, nil
-	case "vnd":
-		return CreateEventsRequestCurrencyVnd, nil
-	case "pkr":
-		return CreateEventsRequestCurrencyPkr, nil
-	case "clp":
-		return CreateEventsRequestCurrencyClp, nil
-	case "uyu":
-		return CreateEventsRequestCurrencyUyu, nil
-	case "ars":
-		return CreateEventsRequestCurrencyArs, nil
-	case "zar":
-		return CreateEventsRequestCurrencyZar, nil
-	case "dzd":
-		return CreateEventsRequestCurrencyDzd, nil
-	case "tnd":
-		return CreateEventsRequestCurrencyTnd, nil
-	case "mad":
-		return CreateEventsRequestCurrencyMad, nil
-	case "kes":
-		return CreateEventsRequestCurrencyKes, nil
-	case "kwd":
-		return CreateEventsRequestCurrencyKwd, nil
-	case "jod":
-		return CreateEventsRequestCurrencyJod, nil
-	case "all":
-		return CreateEventsRequestCurrencyAll, nil
-	case "xcd":
-		return CreateEventsRequestCurrencyXcd, nil
-	case "amd":
-		return CreateEventsRequestCurrencyAmd, nil
-	case "bsd":
-		return CreateEventsRequestCurrencyBsd, nil
-	case "bhd":
-		return CreateEventsRequestCurrencyBhd, nil
-	case "bob":
-		return CreateEventsRequestCurrencyBob, nil
-	case "bam":
-		return CreateEventsRequestCurrencyBam, nil
-	case "khr":
-		return CreateEventsRequestCurrencyKhr, nil
-	case "crc":
-		return CreateEventsRequestCurrencyCrc, nil
-	case "xof":
-		return CreateEventsRequestCurrencyXof, nil
-	case "egp":
-		return CreateEventsRequestCurrencyEgp, nil
-	case "etb":
-		return CreateEventsRequestCurrencyEtb, nil
-	case "gmd":
-		return CreateEventsRequestCurrencyGmd, nil
-	case "ghs":
-		return CreateEventsRequestCurrencyGhs, nil
-	case "gtq":
-		return CreateEventsRequestCurrencyGtq, nil
-	case "gyd":
-		return CreateEventsRequestCurrencyGyd, nil
-	case "ils":
-		return CreateEventsRequestCurrencyIls, nil
-	case "jmd":
-		return CreateEventsRequestCurrencyJmd, nil
-	case "mop":
-		return CreateEventsRequestCurrencyMop, nil
-	case "mga":
-		return CreateEventsRequestCurrencyMga, nil
-	case "mur":
-		return CreateEventsRequestCurrencyMur, nil
-	case "mdl":
-		return CreateEventsRequestCurrencyMdl, nil
-	case "mnt":
-		return CreateEventsRequestCurrencyMnt, nil
-	case "nad":
-		return CreateEventsRequestCurrencyNad, nil
-	case "ngn":
-		return CreateEventsRequestCurrencyNgn, nil
-	case "mkd":
-		return CreateEventsRequestCurrencyMkd, nil
-	case "omr":
-		return CreateEventsRequestCurrencyOmr, nil
-	case "pyg":
-		return CreateEventsRequestCurrencyPyg, nil
-	case "pen":
-		return CreateEventsRequestCurrencyPen, nil
-	case "qar":
-		return CreateEventsRequestCurrencyQar, nil
-	case "rwf":
-		return CreateEventsRequestCurrencyRwf, nil
-	case "sar":
-		return CreateEventsRequestCurrencySar, nil
-	case "rsd":
-		return CreateEventsRequestCurrencyRsd, nil
-	case "lkr":
-		return CreateEventsRequestCurrencyLkr, nil
-	case "tzs":
-		return CreateEventsRequestCurrencyTzs, nil
-	case "ttd":
-		return CreateEventsRequestCurrencyTtd, nil
-	case "uzs":
-		return CreateEventsRequestCurrencyUzs, nil
-	case "rub":
-		return CreateEventsRequestCurrencyRub, nil
-	case "btc":
-		return CreateEventsRequestCurrencyBtc, nil
-	case "cny":
-		return CreateEventsRequestCurrencyCny, nil
-	case "usdt":
-		return CreateEventsRequestCurrencyUsdt, nil
-	case "kzt":
-		return CreateEventsRequestCurrencyKzt, nil
-	case "awg":
-		return CreateEventsRequestCurrencyAwg, nil
-	case "whop_usd":
-		return CreateEventsRequestCurrencyWhopUsd, nil
-	case "xau":
-		return CreateEventsRequestCurrencyXau, nil
-	case "hnl":
-		return CreateEventsRequestCurrencyHnl, nil
-	}
-	var t CreateEventsRequestCurrency
-	return "", fmt.Errorf("%s is not a valid %T", s, t)
-}
-
-func (c CreateEventsRequestCurrency) Ptr() *CreateEventsRequestCurrency {
-	return &c
-}
-
-var (
-	createEventsRequestUserFieldAnonymousID       = big.NewInt(1 << 0)
-	createEventsRequestUserFieldBirthdate         = big.NewInt(1 << 1)
-	createEventsRequestUserFieldCity              = big.NewInt(1 << 2)
-	createEventsRequestUserFieldCountry           = big.NewInt(1 << 3)
-	createEventsRequestUserFieldEmail             = big.NewInt(1 << 4)
-	createEventsRequestUserFieldExternalID        = big.NewInt(1 << 5)
-	createEventsRequestUserFieldFirstName         = big.NewInt(1 << 6)
-	createEventsRequestUserFieldGender            = big.NewInt(1 << 7)
-	createEventsRequestUserFieldLastName          = big.NewInt(1 << 8)
-	createEventsRequestUserFieldLinkedAnonymousID = big.NewInt(1 << 9)
-	createEventsRequestUserFieldLinkedWuid        = big.NewInt(1 << 10)
-	createEventsRequestUserFieldMemberID          = big.NewInt(1 << 11)
-	createEventsRequestUserFieldMembershipID      = big.NewInt(1 << 12)
-	createEventsRequestUserFieldName              = big.NewInt(1 << 13)
-	createEventsRequestUserFieldPhone             = big.NewInt(1 << 14)
-	createEventsRequestUserFieldPostalCode        = big.NewInt(1 << 15)
-	createEventsRequestUserFieldState             = big.NewInt(1 << 16)
-	createEventsRequestUserFieldUserID            = big.NewInt(1 << 17)
-	createEventsRequestUserFieldUsername          = big.NewInt(1 << 18)
-)
-
-// createEventsRequestUserNullableFields maps the wire names of CreateEventsRequestUser's nullable fields (required or optional) to their field bits.
-var createEventsRequestUserNullableFields = map[string]*big.Int{
-	"anonymous_id":        createEventsRequestUserFieldAnonymousID,
-	"birthdate":           createEventsRequestUserFieldBirthdate,
-	"city":                createEventsRequestUserFieldCity,
-	"country":             createEventsRequestUserFieldCountry,
-	"email":               createEventsRequestUserFieldEmail,
-	"external_id":         createEventsRequestUserFieldExternalID,
-	"first_name":          createEventsRequestUserFieldFirstName,
-	"gender":              createEventsRequestUserFieldGender,
-	"last_name":           createEventsRequestUserFieldLastName,
-	"linked_anonymous_id": createEventsRequestUserFieldLinkedAnonymousID,
-	"linked_wuid":         createEventsRequestUserFieldLinkedWuid,
-	"member_id":           createEventsRequestUserFieldMemberID,
-	"membership_id":       createEventsRequestUserFieldMembershipID,
-	"name":                createEventsRequestUserFieldName,
-	"phone":               createEventsRequestUserFieldPhone,
-	"postal_code":         createEventsRequestUserFieldPostalCode,
-	"state":               createEventsRequestUserFieldState,
-	"user_id":             createEventsRequestUserFieldUserID,
-	"username":            createEventsRequestUserFieldUsername,
-}
-
-// User identity and profile data.
-type CreateEventsRequestUser struct {
-	// An anonymous identifier for the user.
-	AnonymousID *string `json:"anonymous_id,omitempty" url:"anonymous_id,omitempty"`
-	// Date of birth (YYYY-MM-DD).
-	Birthdate *string `json:"birthdate,omitempty" url:"birthdate,omitempty"`
-	// City.
-	City *string `json:"city,omitempty" url:"city,omitempty"`
-	// Country.
-	Country *string `json:"country,omitempty" url:"country,omitempty"`
-	// Email address.
-	Email *string `json:"email,omitempty" url:"email,omitempty"`
-	// An external identifier for the user.
-	ExternalID *string `json:"external_id,omitempty" url:"external_id,omitempty"`
-	// First name.
-	FirstName *string `json:"first_name,omitempty" url:"first_name,omitempty"`
-	// Gender.
-	Gender *CreateEventsRequestUserGender `json:"gender,omitempty" url:"gender,omitempty"`
-	// Last name.
-	LastName *string `json:"last_name,omitempty" url:"last_name,omitempty"`
-	// A second anonymous identifier to link to this user (e.g. captured across an iframe boundary).
-	LinkedAnonymousID *string `json:"linked_anonymous_id,omitempty" url:"linked_anonymous_id,omitempty"`
-	// A wuid from a linked frame, captured across an iframe boundary.
-	LinkedWuid *string `json:"linked_wuid,omitempty" url:"linked_wuid,omitempty"`
-	// The Whop member ID.
-	MemberID *string `json:"member_id,omitempty" url:"member_id,omitempty"`
-	// The Whop membership ID.
-	MembershipID *string `json:"membership_id,omitempty" url:"membership_id,omitempty"`
-	// Full display name.
-	Name *string `json:"name,omitempty" url:"name,omitempty"`
-	// Phone number.
-	Phone *string `json:"phone,omitempty" url:"phone,omitempty"`
-	// Postal code.
-	PostalCode *string `json:"postal_code,omitempty" url:"postal_code,omitempty"`
-	// State or region.
-	State *string `json:"state,omitempty" url:"state,omitempty"`
-	// The Whop user ID.
-	UserID *string `json:"user_id,omitempty" url:"user_id,omitempty"`
-	// Username.
-	Username *string `json:"username,omitempty" url:"username,omitempty"`
-
-	// Private bitmask of fields set to an explicit value and therefore not to be omitted
-	explicitFields *big.Int `json:"-" url:"-"`
-
-	extraProperties map[string]interface{}
-	rawJSON         json.RawMessage
-}
-
-func (c *CreateEventsRequestUser) GetAnonymousID() *string {
-	if c == nil {
-		return nil
-	}
-	return c.AnonymousID
-}
-
-func (c *CreateEventsRequestUser) GetBirthdate() *string {
-	if c == nil {
-		return nil
-	}
-	return c.Birthdate
-}
-
-func (c *CreateEventsRequestUser) GetCity() *string {
-	if c == nil {
-		return nil
-	}
-	return c.City
-}
-
-func (c *CreateEventsRequestUser) GetCountry() *string {
-	if c == nil {
-		return nil
-	}
-	return c.Country
-}
-
-func (c *CreateEventsRequestUser) GetEmail() *string {
-	if c == nil {
-		return nil
-	}
-	return c.Email
-}
-
-func (c *CreateEventsRequestUser) GetExternalID() *string {
-	if c == nil {
-		return nil
-	}
-	return c.ExternalID
-}
-
-func (c *CreateEventsRequestUser) GetFirstName() *string {
-	if c == nil {
-		return nil
-	}
-	return c.FirstName
-}
-
-func (c *CreateEventsRequestUser) GetGender() *CreateEventsRequestUserGender {
-	if c == nil {
-		return nil
-	}
-	return c.Gender
-}
-
-func (c *CreateEventsRequestUser) GetLastName() *string {
-	if c == nil {
-		return nil
-	}
-	return c.LastName
-}
-
-func (c *CreateEventsRequestUser) GetLinkedAnonymousID() *string {
-	if c == nil {
-		return nil
-	}
-	return c.LinkedAnonymousID
-}
-
-func (c *CreateEventsRequestUser) GetLinkedWuid() *string {
-	if c == nil {
-		return nil
-	}
-	return c.LinkedWuid
-}
-
-func (c *CreateEventsRequestUser) GetMemberID() *string {
-	if c == nil {
-		return nil
-	}
-	return c.MemberID
-}
-
-func (c *CreateEventsRequestUser) GetMembershipID() *string {
-	if c == nil {
-		return nil
-	}
-	return c.MembershipID
-}
-
-func (c *CreateEventsRequestUser) GetName() *string {
-	if c == nil {
-		return nil
-	}
-	return c.Name
-}
-
-func (c *CreateEventsRequestUser) GetPhone() *string {
-	if c == nil {
-		return nil
-	}
-	return c.Phone
-}
-
-func (c *CreateEventsRequestUser) GetPostalCode() *string {
-	if c == nil {
-		return nil
-	}
-	return c.PostalCode
-}
-
-func (c *CreateEventsRequestUser) GetState() *string {
-	if c == nil {
-		return nil
-	}
-	return c.State
-}
-
-func (c *CreateEventsRequestUser) GetUserID() *string {
-	if c == nil {
-		return nil
-	}
-	return c.UserID
-}
-
-func (c *CreateEventsRequestUser) GetUsername() *string {
-	if c == nil {
-		return nil
-	}
-	return c.Username
-}
-
-func (c *CreateEventsRequestUser) GetExtraProperties() map[string]interface{} {
-	if c == nil {
-		return nil
-	}
-	return c.extraProperties
-}
-
-func (c *CreateEventsRequestUser) require(field *big.Int) {
-	next := new(big.Int)
-	if c.explicitFields != nil {
-		next.Set(c.explicitFields)
-	}
-	next.Or(next, field)
-	c.explicitFields = next
-}
-
-// SetAnonymousID sets the AnonymousID field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (c *CreateEventsRequestUser) SetAnonymousID(anonymousID *string) {
-	c.AnonymousID = anonymousID
-	c.require(createEventsRequestUserFieldAnonymousID)
-}
-
-// SetBirthdate sets the Birthdate field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (c *CreateEventsRequestUser) SetBirthdate(birthdate *string) {
-	c.Birthdate = birthdate
-	c.require(createEventsRequestUserFieldBirthdate)
-}
-
-// SetCity sets the City field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (c *CreateEventsRequestUser) SetCity(city *string) {
-	c.City = city
-	c.require(createEventsRequestUserFieldCity)
-}
-
-// SetCountry sets the Country field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (c *CreateEventsRequestUser) SetCountry(country *string) {
-	c.Country = country
-	c.require(createEventsRequestUserFieldCountry)
-}
-
-// SetEmail sets the Email field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (c *CreateEventsRequestUser) SetEmail(email *string) {
-	c.Email = email
-	c.require(createEventsRequestUserFieldEmail)
-}
-
-// SetExternalID sets the ExternalID field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (c *CreateEventsRequestUser) SetExternalID(externalID *string) {
-	c.ExternalID = externalID
-	c.require(createEventsRequestUserFieldExternalID)
-}
-
-// SetFirstName sets the FirstName field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (c *CreateEventsRequestUser) SetFirstName(firstName *string) {
-	c.FirstName = firstName
-	c.require(createEventsRequestUserFieldFirstName)
-}
-
-// SetGender sets the Gender field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (c *CreateEventsRequestUser) SetGender(gender *CreateEventsRequestUserGender) {
-	c.Gender = gender
-	c.require(createEventsRequestUserFieldGender)
-}
-
-// SetLastName sets the LastName field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (c *CreateEventsRequestUser) SetLastName(lastName *string) {
-	c.LastName = lastName
-	c.require(createEventsRequestUserFieldLastName)
-}
-
-// SetLinkedAnonymousID sets the LinkedAnonymousID field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (c *CreateEventsRequestUser) SetLinkedAnonymousID(linkedAnonymousID *string) {
-	c.LinkedAnonymousID = linkedAnonymousID
-	c.require(createEventsRequestUserFieldLinkedAnonymousID)
-}
-
-// SetLinkedWuid sets the LinkedWuid field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (c *CreateEventsRequestUser) SetLinkedWuid(linkedWuid *string) {
-	c.LinkedWuid = linkedWuid
-	c.require(createEventsRequestUserFieldLinkedWuid)
-}
-
-// SetMemberID sets the MemberID field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (c *CreateEventsRequestUser) SetMemberID(memberID *string) {
-	c.MemberID = memberID
-	c.require(createEventsRequestUserFieldMemberID)
-}
-
-// SetMembershipID sets the MembershipID field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (c *CreateEventsRequestUser) SetMembershipID(membershipID *string) {
-	c.MembershipID = membershipID
-	c.require(createEventsRequestUserFieldMembershipID)
-}
-
-// SetName sets the Name field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (c *CreateEventsRequestUser) SetName(name *string) {
-	c.Name = name
-	c.require(createEventsRequestUserFieldName)
-}
-
-// SetPhone sets the Phone field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (c *CreateEventsRequestUser) SetPhone(phone *string) {
-	c.Phone = phone
-	c.require(createEventsRequestUserFieldPhone)
-}
-
-// SetPostalCode sets the PostalCode field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (c *CreateEventsRequestUser) SetPostalCode(postalCode *string) {
-	c.PostalCode = postalCode
-	c.require(createEventsRequestUserFieldPostalCode)
-}
-
-// SetState sets the State field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (c *CreateEventsRequestUser) SetState(state *string) {
-	c.State = state
-	c.require(createEventsRequestUserFieldState)
-}
-
-// SetUserID sets the UserID field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (c *CreateEventsRequestUser) SetUserID(userID *string) {
-	c.UserID = userID
-	c.require(createEventsRequestUserFieldUserID)
-}
-
-// SetUsername sets the Username field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (c *CreateEventsRequestUser) SetUsername(username *string) {
-	c.Username = username
-	c.require(createEventsRequestUserFieldUsername)
-}
-
-func (c *CreateEventsRequestUser) UnmarshalJSON(data []byte) error {
-	type unmarshaler CreateEventsRequestUser
-	var value unmarshaler
-	if err := json.Unmarshal(data, &value); err != nil {
-		return err
-	}
-	*c = CreateEventsRequestUser(value)
-	extraProperties, err := internal.ExtractExtraProperties(data, *c)
-	if err != nil {
-		return err
-	}
-	c.extraProperties = extraProperties
-	presentFields, err := internal.ExplicitFieldsFromJSON(data, createEventsRequestUserNullableFields)
-	if err != nil {
-		return err
-	}
-	if presentFields != nil {
-		c.require(presentFields)
-	}
-	c.rawJSON = json.RawMessage(data)
-	return nil
-}
-
-func (c *CreateEventsRequestUser) MarshalJSON() ([]byte, error) {
-	type embed CreateEventsRequestUser
-	var marshaler = struct {
-		embed
-	}{
-		embed: embed(*c),
-	}
-	explicitMarshaler := internal.HandleExplicitFields(marshaler, c.explicitFields)
-	return json.Marshal(explicitMarshaler)
-}
-
-func (c *CreateEventsRequestUser) String() string {
-	if c == nil {
-		return "<nil>"
-	}
-	if len(c.rawJSON) > 0 {
-		if value, err := internal.StringifyJSON(c.rawJSON); err == nil {
-			return value
-		}
-	}
-	if value, err := internal.StringifyJSON(c); err == nil {
-		return value
-	}
-	return fmt.Sprintf("%#v", c)
-}
-
-// Gender
-type CreateEventsRequestUserGender string
-
-const (
-	CreateEventsRequestUserGenderMale   CreateEventsRequestUserGender = "male"
-	CreateEventsRequestUserGenderFemale CreateEventsRequestUserGender = "female"
-)
-
-func NewCreateEventsRequestUserGenderFromString(s string) (CreateEventsRequestUserGender, error) {
-	switch s {
-	case "male":
-		return CreateEventsRequestUserGenderMale, nil
-	case "female":
-		return CreateEventsRequestUserGenderFemale, nil
-	}
-	var t CreateEventsRequestUserGender
-	return "", fmt.Errorf("%s is not a valid %T", s, t)
-}
-
-func (c CreateEventsRequestUserGender) Ptr() *CreateEventsRequestUserGender {
-	return &c
-}
-
-var (
-	createEventsResponseFieldID = big.NewInt(1 << 0)
-)
 
 type CreateEventsResponse struct {
+	CreateEventsResponseID     *CreateEventsResponseID
+	CreateEventsResponseEvents *CreateEventsResponseEvents
+
+	typ string
+}
+
+func (c *CreateEventsResponse) GetCreateEventsResponseID() *CreateEventsResponseID {
+	if c == nil {
+		return nil
+	}
+	return c.CreateEventsResponseID
+}
+
+func (c *CreateEventsResponse) GetCreateEventsResponseEvents() *CreateEventsResponseEvents {
+	if c == nil {
+		return nil
+	}
+	return c.CreateEventsResponseEvents
+}
+
+func (c *CreateEventsResponse) UnmarshalJSON(data []byte) error {
+	if internal.MatchesObjectKeys(data, []string{"id"}, []string{"id"}) {
+		valueCreateEventsResponseID := new(CreateEventsResponseID)
+		if err := json.Unmarshal(data, &valueCreateEventsResponseID); err == nil {
+			c.typ = "CreateEventsResponseID"
+			c.CreateEventsResponseID = valueCreateEventsResponseID
+			return nil
+		}
+	}
+	if internal.MatchesObjectKeys(data, []string{"events"}, []string{"events"}) {
+		valueCreateEventsResponseEvents := new(CreateEventsResponseEvents)
+		if err := json.Unmarshal(data, &valueCreateEventsResponseEvents); err == nil {
+			c.typ = "CreateEventsResponseEvents"
+			c.CreateEventsResponseEvents = valueCreateEventsResponseEvents
+			return nil
+		}
+	}
+	if internal.HasObjectKeys(data, []string{"id"}) {
+		valueCreateEventsResponseID := new(CreateEventsResponseID)
+		if err := json.Unmarshal(data, &valueCreateEventsResponseID); err == nil {
+			c.typ = "CreateEventsResponseID"
+			c.CreateEventsResponseID = valueCreateEventsResponseID
+			return nil
+		}
+	}
+	if internal.HasObjectKeys(data, []string{"events"}) {
+		valueCreateEventsResponseEvents := new(CreateEventsResponseEvents)
+		if err := json.Unmarshal(data, &valueCreateEventsResponseEvents); err == nil {
+			c.typ = "CreateEventsResponseEvents"
+			c.CreateEventsResponseEvents = valueCreateEventsResponseEvents
+			return nil
+		}
+	}
+	valueCreateEventsResponseID := new(CreateEventsResponseID)
+	if err := json.Unmarshal(data, &valueCreateEventsResponseID); err == nil {
+		c.typ = "CreateEventsResponseID"
+		c.CreateEventsResponseID = valueCreateEventsResponseID
+		return nil
+	}
+	valueCreateEventsResponseEvents := new(CreateEventsResponseEvents)
+	if err := json.Unmarshal(data, &valueCreateEventsResponseEvents); err == nil {
+		c.typ = "CreateEventsResponseEvents"
+		c.CreateEventsResponseEvents = valueCreateEventsResponseEvents
+		return nil
+	}
+	return fmt.Errorf("%s cannot be deserialized as a %T", data, c)
+}
+
+func (c CreateEventsResponse) MarshalJSON() ([]byte, error) {
+	if c.typ == "CreateEventsResponseID" || c.CreateEventsResponseID != nil {
+		return json.Marshal(c.CreateEventsResponseID)
+	}
+	if c.typ == "CreateEventsResponseEvents" || c.CreateEventsResponseEvents != nil {
+		return json.Marshal(c.CreateEventsResponseEvents)
+	}
+	return nil, fmt.Errorf("type %T does not include a non-empty union type", c)
+}
+
+type CreateEventsResponseVisitor interface {
+	VisitCreateEventsResponseID(*CreateEventsResponseID) error
+	VisitCreateEventsResponseEvents(*CreateEventsResponseEvents) error
+}
+
+func (c *CreateEventsResponse) Accept(visitor CreateEventsResponseVisitor) error {
+	if c.typ == "CreateEventsResponseID" || c.CreateEventsResponseID != nil {
+		return visitor.VisitCreateEventsResponseID(c.CreateEventsResponseID)
+	}
+	if c.typ == "CreateEventsResponseEvents" || c.CreateEventsResponseEvents != nil {
+		return visitor.VisitCreateEventsResponseEvents(c.CreateEventsResponseEvents)
+	}
+	return fmt.Errorf("type %T does not include a non-empty union type", c)
+}
+
+var (
+	createEventsResponseEventsFieldEvents = big.NewInt(1 << 0)
+)
+
+type CreateEventsResponseEvents struct {
+	// The events, in the order of the request.
+	Events []*CreateEventsResponseEventsEventsItem `json:"events" url:"events"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (c *CreateEventsResponseEvents) GetEvents() []*CreateEventsResponseEventsEventsItem {
+	if c == nil {
+		return nil
+	}
+	return c.Events
+}
+
+func (c *CreateEventsResponseEvents) GetExtraProperties() map[string]interface{} {
+	if c == nil {
+		return nil
+	}
+	return c.extraProperties
+}
+
+func (c *CreateEventsResponseEvents) require(field *big.Int) {
+	next := new(big.Int)
+	if c.explicitFields != nil {
+		next.Set(c.explicitFields)
+	}
+	next.Or(next, field)
+	c.explicitFields = next
+}
+
+// SetEvents sets the Events field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateEventsResponseEvents) SetEvents(events []*CreateEventsResponseEventsEventsItem) {
+	c.Events = events
+	c.require(createEventsResponseEventsFieldEvents)
+}
+
+func (c *CreateEventsResponseEvents) UnmarshalJSON(data []byte) error {
+	type unmarshaler CreateEventsResponseEvents
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*c = CreateEventsResponseEvents(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *c)
+	if err != nil {
+		return err
+	}
+	c.extraProperties = extraProperties
+	c.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (c *CreateEventsResponseEvents) MarshalJSON() ([]byte, error) {
+	type embed CreateEventsResponseEvents
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*c),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, c.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (c *CreateEventsResponseEvents) String() string {
+	if c == nil {
+		return "<nil>"
+	}
+	if len(c.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(c.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(c); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", c)
+}
+
+var (
+	createEventsResponseEventsEventsItemFieldID = big.NewInt(1 << 0)
+)
+
+type CreateEventsResponseEventsEventsItem struct {
+	// The ID of the event, prefixed `evnt_`.
 	ID string `json:"id" url:"id"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
@@ -2230,21 +4426,21 @@ type CreateEventsResponse struct {
 	rawJSON         json.RawMessage
 }
 
-func (c *CreateEventsResponse) GetID() string {
+func (c *CreateEventsResponseEventsEventsItem) GetID() string {
 	if c == nil {
 		return ""
 	}
 	return c.ID
 }
 
-func (c *CreateEventsResponse) GetExtraProperties() map[string]interface{} {
+func (c *CreateEventsResponseEventsEventsItem) GetExtraProperties() map[string]interface{} {
 	if c == nil {
 		return nil
 	}
 	return c.extraProperties
 }
 
-func (c *CreateEventsResponse) require(field *big.Int) {
+func (c *CreateEventsResponseEventsEventsItem) require(field *big.Int) {
 	next := new(big.Int)
 	if c.explicitFields != nil {
 		next.Set(c.explicitFields)
@@ -2255,18 +4451,18 @@ func (c *CreateEventsResponse) require(field *big.Int) {
 
 // SetID sets the ID field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (c *CreateEventsResponse) SetID(id string) {
+func (c *CreateEventsResponseEventsEventsItem) SetID(id string) {
 	c.ID = id
-	c.require(createEventsResponseFieldID)
+	c.require(createEventsResponseEventsEventsItemFieldID)
 }
 
-func (c *CreateEventsResponse) UnmarshalJSON(data []byte) error {
-	type unmarshaler CreateEventsResponse
+func (c *CreateEventsResponseEventsEventsItem) UnmarshalJSON(data []byte) error {
+	type unmarshaler CreateEventsResponseEventsEventsItem
 	var value unmarshaler
 	if err := json.Unmarshal(data, &value); err != nil {
 		return err
 	}
-	*c = CreateEventsResponse(value)
+	*c = CreateEventsResponseEventsEventsItem(value)
 	extraProperties, err := internal.ExtractExtraProperties(data, *c)
 	if err != nil {
 		return err
@@ -2276,8 +4472,8 @@ func (c *CreateEventsResponse) UnmarshalJSON(data []byte) error {
 	return nil
 }
 
-func (c *CreateEventsResponse) MarshalJSON() ([]byte, error) {
-	type embed CreateEventsResponse
+func (c *CreateEventsResponseEventsEventsItem) MarshalJSON() ([]byte, error) {
+	type embed CreateEventsResponseEventsEventsItem
 	var marshaler = struct {
 		embed
 	}{
@@ -2287,7 +4483,94 @@ func (c *CreateEventsResponse) MarshalJSON() ([]byte, error) {
 	return json.Marshal(explicitMarshaler)
 }
 
-func (c *CreateEventsResponse) String() string {
+func (c *CreateEventsResponseEventsEventsItem) String() string {
+	if c == nil {
+		return "<nil>"
+	}
+	if len(c.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(c.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(c); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", c)
+}
+
+var (
+	createEventsResponseIDFieldID = big.NewInt(1 << 0)
+)
+
+type CreateEventsResponseID struct {
+	// The ID of the event, prefixed `evnt_`.
+	ID string `json:"id" url:"id"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (c *CreateEventsResponseID) GetID() string {
+	if c == nil {
+		return ""
+	}
+	return c.ID
+}
+
+func (c *CreateEventsResponseID) GetExtraProperties() map[string]interface{} {
+	if c == nil {
+		return nil
+	}
+	return c.extraProperties
+}
+
+func (c *CreateEventsResponseID) require(field *big.Int) {
+	next := new(big.Int)
+	if c.explicitFields != nil {
+		next.Set(c.explicitFields)
+	}
+	next.Or(next, field)
+	c.explicitFields = next
+}
+
+// SetID sets the ID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateEventsResponseID) SetID(id string) {
+	c.ID = id
+	c.require(createEventsResponseIDFieldID)
+}
+
+func (c *CreateEventsResponseID) UnmarshalJSON(data []byte) error {
+	type unmarshaler CreateEventsResponseID
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*c = CreateEventsResponseID(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *c)
+	if err != nil {
+		return err
+	}
+	c.extraProperties = extraProperties
+	c.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (c *CreateEventsResponseID) MarshalJSON() ([]byte, error) {
+	type embed CreateEventsResponseID
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*c),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, c.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (c *CreateEventsResponseID) String() string {
 	if c == nil {
 		return "<nil>"
 	}
