@@ -378,13 +378,19 @@ var (
 	createVerificationsRequestBodyBusinessFieldFirstName                       = big.NewInt(1 << 8)
 	createVerificationsRequestBodyBusinessFieldIncorporationDate               = big.NewInt(1 << 9)
 	createVerificationsRequestBodyBusinessFieldLastName                        = big.NewInt(1 << 10)
-	createVerificationsRequestBodyBusinessFieldOwners                          = big.NewInt(1 << 11)
-	createVerificationsRequestBodyBusinessFieldPlaceOfIncorporation            = big.NewInt(1 << 12)
-	createVerificationsRequestBodyBusinessFieldRegistrationNumber              = big.NewInt(1 << 13)
-	createVerificationsRequestBodyBusinessFieldShareToken                      = big.NewInt(1 << 14)
-	createVerificationsRequestBodyBusinessFieldTaxIdentificationNumber         = big.NewInt(1 << 15)
-	createVerificationsRequestBodyBusinessFieldVerificationID                  = big.NewInt(1 << 16)
+	createVerificationsRequestBodyBusinessFieldOperatingAddress                = big.NewInt(1 << 11)
+	createVerificationsRequestBodyBusinessFieldOwners                          = big.NewInt(1 << 12)
+	createVerificationsRequestBodyBusinessFieldPlaceOfIncorporation            = big.NewInt(1 << 13)
+	createVerificationsRequestBodyBusinessFieldRegistrationNumber              = big.NewInt(1 << 14)
+	createVerificationsRequestBodyBusinessFieldShareToken                      = big.NewInt(1 << 15)
+	createVerificationsRequestBodyBusinessFieldTaxIdentificationNumber         = big.NewInt(1 << 16)
+	createVerificationsRequestBodyBusinessFieldVerificationID                  = big.NewInt(1 << 17)
 )
+
+// createVerificationsRequestBodyBusinessNullableFields maps the wire names of CreateVerificationsRequestBodyBusiness's nullable fields (required or optional) to their field bits.
+var createVerificationsRequestBodyBusinessNullableFields = map[string]*big.Int{
+	"operating_address": createVerificationsRequestBodyBusinessFieldOperatingAddress,
+}
 
 // Request body for a business entity (KYB) verification. Set `kind` to `business`. KYB includes everything KYC provides and additionally unlocks financing options for payments and business Whop Cards.
 type CreateVerificationsRequestBodyBusiness struct {
@@ -410,6 +416,8 @@ type CreateVerificationsRequestBodyBusiness struct {
 	IncorporationDate *time.Time `json:"incorporation_date,omitempty" url:"incorporation_date,omitempty" format:"date"`
 	// Last name of the business representative, used to prefill the verification session.
 	LastName *string `json:"last_name,omitempty" url:"last_name,omitempty"`
+	// Physical street address where the business operates, when it differs from the registered address (do not use a registered agent, virtual mailbox, or P.O. box). Send `null` when restarting to clear a previously saved operating address.
+	OperatingAddress *CreateVerificationsRequestBodyBusinessOperatingAddress `json:"operating_address,omitempty" url:"operating_address,omitempty"`
 	// Owners of the business, up to 10 per request. Create Verification sends the business for review when the business details, business documents, and owners are in, and every new owner's documents are sent. It does this in the request that completes the set. It also does this when the last owner's documents finish sending in the background, or when you call it again after Update Verification. Owners can still be added, changed, or removed while the review waits on them.
 	Owners []*CreateVerificationsRequestBodyBusinessOwnersItem `json:"owners,omitempty" url:"owners,omitempty"`
 	// State or region where the business is incorporated. Sent to the verification provider and returned in the response; `requested_information` asks for it while it is still missing.
@@ -505,6 +513,13 @@ func (c *CreateVerificationsRequestBodyBusiness) GetLastName() *string {
 		return nil
 	}
 	return c.LastName
+}
+
+func (c *CreateVerificationsRequestBodyBusiness) GetOperatingAddress() *CreateVerificationsRequestBodyBusinessOperatingAddress {
+	if c == nil {
+		return nil
+	}
+	return c.OperatingAddress
 }
 
 func (c *CreateVerificationsRequestBodyBusiness) GetOwners() []*CreateVerificationsRequestBodyBusinessOwnersItem {
@@ -642,6 +657,13 @@ func (c *CreateVerificationsRequestBodyBusiness) SetLastName(lastName *string) {
 	c.require(createVerificationsRequestBodyBusinessFieldLastName)
 }
 
+// SetOperatingAddress sets the OperatingAddress field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateVerificationsRequestBodyBusiness) SetOperatingAddress(operatingAddress *CreateVerificationsRequestBodyBusinessOperatingAddress) {
+	c.OperatingAddress = operatingAddress
+	c.require(createVerificationsRequestBodyBusinessFieldOperatingAddress)
+}
+
 // SetOwners sets the Owners field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
 func (c *CreateVerificationsRequestBodyBusiness) SetOwners(owners []*CreateVerificationsRequestBodyBusinessOwnersItem) {
@@ -702,6 +724,13 @@ func (c *CreateVerificationsRequestBodyBusiness) UnmarshalJSON(data []byte) erro
 		return err
 	}
 	c.extraProperties = extraProperties
+	presentFields, err := internal.ExplicitFieldsFromJSON(data, createVerificationsRequestBodyBusinessNullableFields)
+	if err != nil {
+		return err
+	}
+	if presentFields != nil {
+		c.require(presentFields)
+	}
 	c.rawJSON = json.RawMessage(data)
 	return nil
 }
@@ -1014,6 +1043,195 @@ func (c *CreateVerificationsRequestBodyBusinessDocuments) MarshalJSON() ([]byte,
 }
 
 func (c *CreateVerificationsRequestBodyBusinessDocuments) String() string {
+	if c == nil {
+		return "<nil>"
+	}
+	if len(c.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(c.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(c); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", c)
+}
+
+var (
+	createVerificationsRequestBodyBusinessOperatingAddressFieldCity       = big.NewInt(1 << 0)
+	createVerificationsRequestBodyBusinessOperatingAddressFieldCountry    = big.NewInt(1 << 1)
+	createVerificationsRequestBodyBusinessOperatingAddressFieldLine1      = big.NewInt(1 << 2)
+	createVerificationsRequestBodyBusinessOperatingAddressFieldLine2      = big.NewInt(1 << 3)
+	createVerificationsRequestBodyBusinessOperatingAddressFieldPostalCode = big.NewInt(1 << 4)
+	createVerificationsRequestBodyBusinessOperatingAddressFieldState      = big.NewInt(1 << 5)
+)
+
+// createVerificationsRequestBodyBusinessOperatingAddressNullableFields maps the wire names of CreateVerificationsRequestBodyBusinessOperatingAddress's nullable fields (required or optional) to their field bits.
+var createVerificationsRequestBodyBusinessOperatingAddressNullableFields = map[string]*big.Int{
+	"city":        createVerificationsRequestBodyBusinessOperatingAddressFieldCity,
+	"country":     createVerificationsRequestBodyBusinessOperatingAddressFieldCountry,
+	"line1":       createVerificationsRequestBodyBusinessOperatingAddressFieldLine1,
+	"line2":       createVerificationsRequestBodyBusinessOperatingAddressFieldLine2,
+	"postal_code": createVerificationsRequestBodyBusinessOperatingAddressFieldPostalCode,
+	"state":       createVerificationsRequestBodyBusinessOperatingAddressFieldState,
+}
+
+// Physical street address where the business operates, when it differs from the registered address (do not use a registered agent, virtual mailbox, or P.O. box). Send `null` when restarting to clear a previously saved operating address.
+type CreateVerificationsRequestBodyBusinessOperatingAddress struct {
+	City *string `json:"city,omitempty" url:"city,omitempty"`
+	// Two-letter ISO 3166-1 country code, for example `US`, `DE`, or `GB`. An address in a [sanctioned country or region](/trust-and-safety/trust-safety-overview/sanctioned-countries) is rejected with the error code `address_country_sanctioned`.
+	Country *string `json:"country,omitempty" url:"country,omitempty"`
+	// First line of the street address.
+	Line1 *string `json:"line1,omitempty" url:"line1,omitempty"`
+	// Second line of the street address.
+	Line2 *string `json:"line2,omitempty" url:"line2,omitempty"`
+	// Postal or ZIP code.
+	PostalCode *string `json:"postal_code,omitempty" url:"postal_code,omitempty"`
+	// State, province, or region code, for example `CA`.
+	State *string `json:"state,omitempty" url:"state,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (c *CreateVerificationsRequestBodyBusinessOperatingAddress) GetCity() *string {
+	if c == nil {
+		return nil
+	}
+	return c.City
+}
+
+func (c *CreateVerificationsRequestBodyBusinessOperatingAddress) GetCountry() *string {
+	if c == nil {
+		return nil
+	}
+	return c.Country
+}
+
+func (c *CreateVerificationsRequestBodyBusinessOperatingAddress) GetLine1() *string {
+	if c == nil {
+		return nil
+	}
+	return c.Line1
+}
+
+func (c *CreateVerificationsRequestBodyBusinessOperatingAddress) GetLine2() *string {
+	if c == nil {
+		return nil
+	}
+	return c.Line2
+}
+
+func (c *CreateVerificationsRequestBodyBusinessOperatingAddress) GetPostalCode() *string {
+	if c == nil {
+		return nil
+	}
+	return c.PostalCode
+}
+
+func (c *CreateVerificationsRequestBodyBusinessOperatingAddress) GetState() *string {
+	if c == nil {
+		return nil
+	}
+	return c.State
+}
+
+func (c *CreateVerificationsRequestBodyBusinessOperatingAddress) GetExtraProperties() map[string]interface{} {
+	if c == nil {
+		return nil
+	}
+	return c.extraProperties
+}
+
+func (c *CreateVerificationsRequestBodyBusinessOperatingAddress) require(field *big.Int) {
+	next := new(big.Int)
+	if c.explicitFields != nil {
+		next.Set(c.explicitFields)
+	}
+	next.Or(next, field)
+	c.explicitFields = next
+}
+
+// SetCity sets the City field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateVerificationsRequestBodyBusinessOperatingAddress) SetCity(city *string) {
+	c.City = city
+	c.require(createVerificationsRequestBodyBusinessOperatingAddressFieldCity)
+}
+
+// SetCountry sets the Country field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateVerificationsRequestBodyBusinessOperatingAddress) SetCountry(country *string) {
+	c.Country = country
+	c.require(createVerificationsRequestBodyBusinessOperatingAddressFieldCountry)
+}
+
+// SetLine1 sets the Line1 field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateVerificationsRequestBodyBusinessOperatingAddress) SetLine1(line1 *string) {
+	c.Line1 = line1
+	c.require(createVerificationsRequestBodyBusinessOperatingAddressFieldLine1)
+}
+
+// SetLine2 sets the Line2 field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateVerificationsRequestBodyBusinessOperatingAddress) SetLine2(line2 *string) {
+	c.Line2 = line2
+	c.require(createVerificationsRequestBodyBusinessOperatingAddressFieldLine2)
+}
+
+// SetPostalCode sets the PostalCode field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateVerificationsRequestBodyBusinessOperatingAddress) SetPostalCode(postalCode *string) {
+	c.PostalCode = postalCode
+	c.require(createVerificationsRequestBodyBusinessOperatingAddressFieldPostalCode)
+}
+
+// SetState sets the State field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateVerificationsRequestBodyBusinessOperatingAddress) SetState(state *string) {
+	c.State = state
+	c.require(createVerificationsRequestBodyBusinessOperatingAddressFieldState)
+}
+
+func (c *CreateVerificationsRequestBodyBusinessOperatingAddress) UnmarshalJSON(data []byte) error {
+	type unmarshaler CreateVerificationsRequestBodyBusinessOperatingAddress
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*c = CreateVerificationsRequestBodyBusinessOperatingAddress(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *c)
+	if err != nil {
+		return err
+	}
+	c.extraProperties = extraProperties
+	presentFields, err := internal.ExplicitFieldsFromJSON(data, createVerificationsRequestBodyBusinessOperatingAddressNullableFields)
+	if err != nil {
+		return err
+	}
+	if presentFields != nil {
+		c.require(presentFields)
+	}
+	c.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (c *CreateVerificationsRequestBodyBusinessOperatingAddress) MarshalJSON() ([]byte, error) {
+	type embed CreateVerificationsRequestBodyBusinessOperatingAddress
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*c),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, c.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (c *CreateVerificationsRequestBodyBusinessOperatingAddress) String() string {
 	if c == nil {
 		return "<nil>"
 	}
@@ -2547,16 +2765,17 @@ var (
 	createVerificationsResponseFieldIncorporationDate    = big.NewInt(1 << 12)
 	createVerificationsResponseFieldKind                 = big.NewInt(1 << 13)
 	createVerificationsResponseFieldLastName             = big.NewInt(1 << 14)
-	createVerificationsResponseFieldOwners               = big.NewInt(1 << 15)
-	createVerificationsResponseFieldPhone                = big.NewInt(1 << 16)
-	createVerificationsResponseFieldPlaceOfIncorporation = big.NewInt(1 << 17)
-	createVerificationsResponseFieldRegistrationNumber   = big.NewInt(1 << 18)
-	createVerificationsResponseFieldRequestedInformation = big.NewInt(1 << 19)
-	createVerificationsResponseFieldRequiredDocuments    = big.NewInt(1 << 20)
-	createVerificationsResponseFieldSelfie               = big.NewInt(1 << 21)
-	createVerificationsResponseFieldSessionURL           = big.NewInt(1 << 22)
-	createVerificationsResponseFieldStatus               = big.NewInt(1 << 23)
-	createVerificationsResponseFieldUpdatedAt            = big.NewInt(1 << 24)
+	createVerificationsResponseFieldOperatingAddress     = big.NewInt(1 << 15)
+	createVerificationsResponseFieldOwners               = big.NewInt(1 << 16)
+	createVerificationsResponseFieldPhone                = big.NewInt(1 << 17)
+	createVerificationsResponseFieldPlaceOfIncorporation = big.NewInt(1 << 18)
+	createVerificationsResponseFieldRegistrationNumber   = big.NewInt(1 << 19)
+	createVerificationsResponseFieldRequestedInformation = big.NewInt(1 << 20)
+	createVerificationsResponseFieldRequiredDocuments    = big.NewInt(1 << 21)
+	createVerificationsResponseFieldSelfie               = big.NewInt(1 << 22)
+	createVerificationsResponseFieldSessionURL           = big.NewInt(1 << 23)
+	createVerificationsResponseFieldStatus               = big.NewInt(1 << 24)
+	createVerificationsResponseFieldUpdatedAt            = big.NewInt(1 << 25)
 )
 
 // createVerificationsResponseNullableFields maps the wire names of CreateVerificationsResponse's nullable fields (required or optional) to their field bits.
@@ -2571,6 +2790,7 @@ var createVerificationsResponseNullableFields = map[string]*big.Int{
 	"identity_document":      createVerificationsResponseFieldIdentityDocument,
 	"incorporation_date":     createVerificationsResponseFieldIncorporationDate,
 	"last_name":              createVerificationsResponseFieldLastName,
+	"operating_address":      createVerificationsResponseFieldOperatingAddress,
 	"phone":                  createVerificationsResponseFieldPhone,
 	"place_of_incorporation": createVerificationsResponseFieldPlaceOfIncorporation,
 	"registration_number":    createVerificationsResponseFieldRegistrationNumber,
@@ -2606,6 +2826,8 @@ type CreateVerificationsResponse struct {
 	IncorporationDate *string                          `json:"incorporation_date,omitempty" url:"incorporation_date,omitempty"`
 	Kind              *CreateVerificationsResponseKind `json:"kind,omitempty" url:"kind,omitempty"`
 	LastName          *string                          `json:"last_name,omitempty" url:"last_name,omitempty"`
+	// Physical operating street address of the business when it differs from the registered address. Business verifications only. `null` when not set.
+	OperatingAddress *CreateVerificationsResponseOperatingAddress `json:"operating_address,omitempty" url:"operating_address,omitempty"`
 	// Owners of the business and the progress of each one's own verification. Empty for individual verifications.
 	Owners []*CreateVerificationsResponseOwnersItem `json:"owners" url:"owners"`
 	// Phone number on the verification profile.
@@ -2737,6 +2959,13 @@ func (c *CreateVerificationsResponse) GetLastName() *string {
 		return nil
 	}
 	return c.LastName
+}
+
+func (c *CreateVerificationsResponse) GetOperatingAddress() *CreateVerificationsResponseOperatingAddress {
+	if c == nil {
+		return nil
+	}
+	return c.OperatingAddress
 }
 
 func (c *CreateVerificationsResponse) GetOwners() []*CreateVerificationsResponseOwnersItem {
@@ -2928,6 +3157,13 @@ func (c *CreateVerificationsResponse) SetKind(kind *CreateVerificationsResponseK
 func (c *CreateVerificationsResponse) SetLastName(lastName *string) {
 	c.LastName = lastName
 	c.require(createVerificationsResponseFieldLastName)
+}
+
+// SetOperatingAddress sets the OperatingAddress field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateVerificationsResponse) SetOperatingAddress(operatingAddress *CreateVerificationsResponseOperatingAddress) {
+	c.OperatingAddress = operatingAddress
+	c.require(createVerificationsResponseFieldOperatingAddress)
 }
 
 // SetOwners sets the Owners field and marks it as non-optional;
@@ -3468,6 +3704,194 @@ func NewCreateVerificationsResponseKindFromString(s string) (CreateVerifications
 
 func (c CreateVerificationsResponseKind) Ptr() *CreateVerificationsResponseKind {
 	return &c
+}
+
+var (
+	createVerificationsResponseOperatingAddressFieldCity       = big.NewInt(1 << 0)
+	createVerificationsResponseOperatingAddressFieldCountry    = big.NewInt(1 << 1)
+	createVerificationsResponseOperatingAddressFieldLine1      = big.NewInt(1 << 2)
+	createVerificationsResponseOperatingAddressFieldLine2      = big.NewInt(1 << 3)
+	createVerificationsResponseOperatingAddressFieldPostalCode = big.NewInt(1 << 4)
+	createVerificationsResponseOperatingAddressFieldState      = big.NewInt(1 << 5)
+)
+
+// createVerificationsResponseOperatingAddressNullableFields maps the wire names of CreateVerificationsResponseOperatingAddress's nullable fields (required or optional) to their field bits.
+var createVerificationsResponseOperatingAddressNullableFields = map[string]*big.Int{
+	"city":        createVerificationsResponseOperatingAddressFieldCity,
+	"country":     createVerificationsResponseOperatingAddressFieldCountry,
+	"line2":       createVerificationsResponseOperatingAddressFieldLine2,
+	"postal_code": createVerificationsResponseOperatingAddressFieldPostalCode,
+	"state":       createVerificationsResponseOperatingAddressFieldState,
+}
+
+// Physical operating street address of the business when it differs from the registered address. Business verifications only. `null` when not set.
+type CreateVerificationsResponseOperatingAddress struct {
+	City *string `json:"city,omitempty" url:"city,omitempty"`
+	// Two-letter ISO 3166-1 country code, for example `US`, `DE`, or `GB`.
+	Country *string `json:"country,omitempty" url:"country,omitempty"`
+	// First line of the street address.
+	Line1 *string `json:"line1,omitempty" url:"line1,omitempty"`
+	// Second line of the street address.
+	Line2 *string `json:"line2,omitempty" url:"line2,omitempty"`
+	// Postal or ZIP code.
+	PostalCode *string `json:"postal_code,omitempty" url:"postal_code,omitempty"`
+	// State, province, or region code, for example `CA`.
+	State *string `json:"state,omitempty" url:"state,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (c *CreateVerificationsResponseOperatingAddress) GetCity() *string {
+	if c == nil {
+		return nil
+	}
+	return c.City
+}
+
+func (c *CreateVerificationsResponseOperatingAddress) GetCountry() *string {
+	if c == nil {
+		return nil
+	}
+	return c.Country
+}
+
+func (c *CreateVerificationsResponseOperatingAddress) GetLine1() *string {
+	if c == nil {
+		return nil
+	}
+	return c.Line1
+}
+
+func (c *CreateVerificationsResponseOperatingAddress) GetLine2() *string {
+	if c == nil {
+		return nil
+	}
+	return c.Line2
+}
+
+func (c *CreateVerificationsResponseOperatingAddress) GetPostalCode() *string {
+	if c == nil {
+		return nil
+	}
+	return c.PostalCode
+}
+
+func (c *CreateVerificationsResponseOperatingAddress) GetState() *string {
+	if c == nil {
+		return nil
+	}
+	return c.State
+}
+
+func (c *CreateVerificationsResponseOperatingAddress) GetExtraProperties() map[string]interface{} {
+	if c == nil {
+		return nil
+	}
+	return c.extraProperties
+}
+
+func (c *CreateVerificationsResponseOperatingAddress) require(field *big.Int) {
+	next := new(big.Int)
+	if c.explicitFields != nil {
+		next.Set(c.explicitFields)
+	}
+	next.Or(next, field)
+	c.explicitFields = next
+}
+
+// SetCity sets the City field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateVerificationsResponseOperatingAddress) SetCity(city *string) {
+	c.City = city
+	c.require(createVerificationsResponseOperatingAddressFieldCity)
+}
+
+// SetCountry sets the Country field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateVerificationsResponseOperatingAddress) SetCountry(country *string) {
+	c.Country = country
+	c.require(createVerificationsResponseOperatingAddressFieldCountry)
+}
+
+// SetLine1 sets the Line1 field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateVerificationsResponseOperatingAddress) SetLine1(line1 *string) {
+	c.Line1 = line1
+	c.require(createVerificationsResponseOperatingAddressFieldLine1)
+}
+
+// SetLine2 sets the Line2 field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateVerificationsResponseOperatingAddress) SetLine2(line2 *string) {
+	c.Line2 = line2
+	c.require(createVerificationsResponseOperatingAddressFieldLine2)
+}
+
+// SetPostalCode sets the PostalCode field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateVerificationsResponseOperatingAddress) SetPostalCode(postalCode *string) {
+	c.PostalCode = postalCode
+	c.require(createVerificationsResponseOperatingAddressFieldPostalCode)
+}
+
+// SetState sets the State field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateVerificationsResponseOperatingAddress) SetState(state *string) {
+	c.State = state
+	c.require(createVerificationsResponseOperatingAddressFieldState)
+}
+
+func (c *CreateVerificationsResponseOperatingAddress) UnmarshalJSON(data []byte) error {
+	type unmarshaler CreateVerificationsResponseOperatingAddress
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*c = CreateVerificationsResponseOperatingAddress(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *c)
+	if err != nil {
+		return err
+	}
+	c.extraProperties = extraProperties
+	presentFields, err := internal.ExplicitFieldsFromJSON(data, createVerificationsResponseOperatingAddressNullableFields)
+	if err != nil {
+		return err
+	}
+	if presentFields != nil {
+		c.require(presentFields)
+	}
+	c.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (c *CreateVerificationsResponseOperatingAddress) MarshalJSON() ([]byte, error) {
+	type embed CreateVerificationsResponseOperatingAddress
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*c),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, c.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (c *CreateVerificationsResponseOperatingAddress) String() string {
+	if c == nil {
+		return "<nil>"
+	}
+	if len(c.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(c.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(c); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", c)
 }
 
 var (
@@ -5271,16 +5695,17 @@ var (
 	listVerificationsResponseDataItemFieldIncorporationDate    = big.NewInt(1 << 12)
 	listVerificationsResponseDataItemFieldKind                 = big.NewInt(1 << 13)
 	listVerificationsResponseDataItemFieldLastName             = big.NewInt(1 << 14)
-	listVerificationsResponseDataItemFieldOwners               = big.NewInt(1 << 15)
-	listVerificationsResponseDataItemFieldPhone                = big.NewInt(1 << 16)
-	listVerificationsResponseDataItemFieldPlaceOfIncorporation = big.NewInt(1 << 17)
-	listVerificationsResponseDataItemFieldRegistrationNumber   = big.NewInt(1 << 18)
-	listVerificationsResponseDataItemFieldRequestedInformation = big.NewInt(1 << 19)
-	listVerificationsResponseDataItemFieldRequiredDocuments    = big.NewInt(1 << 20)
-	listVerificationsResponseDataItemFieldSelfie               = big.NewInt(1 << 21)
-	listVerificationsResponseDataItemFieldSessionURL           = big.NewInt(1 << 22)
-	listVerificationsResponseDataItemFieldStatus               = big.NewInt(1 << 23)
-	listVerificationsResponseDataItemFieldUpdatedAt            = big.NewInt(1 << 24)
+	listVerificationsResponseDataItemFieldOperatingAddress     = big.NewInt(1 << 15)
+	listVerificationsResponseDataItemFieldOwners               = big.NewInt(1 << 16)
+	listVerificationsResponseDataItemFieldPhone                = big.NewInt(1 << 17)
+	listVerificationsResponseDataItemFieldPlaceOfIncorporation = big.NewInt(1 << 18)
+	listVerificationsResponseDataItemFieldRegistrationNumber   = big.NewInt(1 << 19)
+	listVerificationsResponseDataItemFieldRequestedInformation = big.NewInt(1 << 20)
+	listVerificationsResponseDataItemFieldRequiredDocuments    = big.NewInt(1 << 21)
+	listVerificationsResponseDataItemFieldSelfie               = big.NewInt(1 << 22)
+	listVerificationsResponseDataItemFieldSessionURL           = big.NewInt(1 << 23)
+	listVerificationsResponseDataItemFieldStatus               = big.NewInt(1 << 24)
+	listVerificationsResponseDataItemFieldUpdatedAt            = big.NewInt(1 << 25)
 )
 
 // listVerificationsResponseDataItemNullableFields maps the wire names of ListVerificationsResponseDataItem's nullable fields (required or optional) to their field bits.
@@ -5295,6 +5720,7 @@ var listVerificationsResponseDataItemNullableFields = map[string]*big.Int{
 	"identity_document":      listVerificationsResponseDataItemFieldIdentityDocument,
 	"incorporation_date":     listVerificationsResponseDataItemFieldIncorporationDate,
 	"last_name":              listVerificationsResponseDataItemFieldLastName,
+	"operating_address":      listVerificationsResponseDataItemFieldOperatingAddress,
 	"phone":                  listVerificationsResponseDataItemFieldPhone,
 	"place_of_incorporation": listVerificationsResponseDataItemFieldPlaceOfIncorporation,
 	"registration_number":    listVerificationsResponseDataItemFieldRegistrationNumber,
@@ -5330,6 +5756,8 @@ type ListVerificationsResponseDataItem struct {
 	IncorporationDate *string                                `json:"incorporation_date,omitempty" url:"incorporation_date,omitempty"`
 	Kind              *ListVerificationsResponseDataItemKind `json:"kind,omitempty" url:"kind,omitempty"`
 	LastName          *string                                `json:"last_name,omitempty" url:"last_name,omitempty"`
+	// Physical operating street address of the business when it differs from the registered address. Business verifications only. `null` when not set.
+	OperatingAddress *ListVerificationsResponseDataItemOperatingAddress `json:"operating_address,omitempty" url:"operating_address,omitempty"`
 	// Owners of the business and the progress of each one's own verification. Empty for individual verifications.
 	Owners []*ListVerificationsResponseDataItemOwnersItem `json:"owners" url:"owners"`
 	// Phone number on the verification profile.
@@ -5461,6 +5889,13 @@ func (l *ListVerificationsResponseDataItem) GetLastName() *string {
 		return nil
 	}
 	return l.LastName
+}
+
+func (l *ListVerificationsResponseDataItem) GetOperatingAddress() *ListVerificationsResponseDataItemOperatingAddress {
+	if l == nil {
+		return nil
+	}
+	return l.OperatingAddress
 }
 
 func (l *ListVerificationsResponseDataItem) GetOwners() []*ListVerificationsResponseDataItemOwnersItem {
@@ -5652,6 +6087,13 @@ func (l *ListVerificationsResponseDataItem) SetKind(kind *ListVerificationsRespo
 func (l *ListVerificationsResponseDataItem) SetLastName(lastName *string) {
 	l.LastName = lastName
 	l.require(listVerificationsResponseDataItemFieldLastName)
+}
+
+// SetOperatingAddress sets the OperatingAddress field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *ListVerificationsResponseDataItem) SetOperatingAddress(operatingAddress *ListVerificationsResponseDataItemOperatingAddress) {
+	l.OperatingAddress = operatingAddress
+	l.require(listVerificationsResponseDataItemFieldOperatingAddress)
 }
 
 // SetOwners sets the Owners field and marks it as non-optional;
@@ -6192,6 +6634,194 @@ func NewListVerificationsResponseDataItemKindFromString(s string) (ListVerificat
 
 func (l ListVerificationsResponseDataItemKind) Ptr() *ListVerificationsResponseDataItemKind {
 	return &l
+}
+
+var (
+	listVerificationsResponseDataItemOperatingAddressFieldCity       = big.NewInt(1 << 0)
+	listVerificationsResponseDataItemOperatingAddressFieldCountry    = big.NewInt(1 << 1)
+	listVerificationsResponseDataItemOperatingAddressFieldLine1      = big.NewInt(1 << 2)
+	listVerificationsResponseDataItemOperatingAddressFieldLine2      = big.NewInt(1 << 3)
+	listVerificationsResponseDataItemOperatingAddressFieldPostalCode = big.NewInt(1 << 4)
+	listVerificationsResponseDataItemOperatingAddressFieldState      = big.NewInt(1 << 5)
+)
+
+// listVerificationsResponseDataItemOperatingAddressNullableFields maps the wire names of ListVerificationsResponseDataItemOperatingAddress's nullable fields (required or optional) to their field bits.
+var listVerificationsResponseDataItemOperatingAddressNullableFields = map[string]*big.Int{
+	"city":        listVerificationsResponseDataItemOperatingAddressFieldCity,
+	"country":     listVerificationsResponseDataItemOperatingAddressFieldCountry,
+	"line2":       listVerificationsResponseDataItemOperatingAddressFieldLine2,
+	"postal_code": listVerificationsResponseDataItemOperatingAddressFieldPostalCode,
+	"state":       listVerificationsResponseDataItemOperatingAddressFieldState,
+}
+
+// Physical operating street address of the business when it differs from the registered address. Business verifications only. `null` when not set.
+type ListVerificationsResponseDataItemOperatingAddress struct {
+	City *string `json:"city,omitempty" url:"city,omitempty"`
+	// Two-letter ISO 3166-1 country code, for example `US`, `DE`, or `GB`.
+	Country *string `json:"country,omitempty" url:"country,omitempty"`
+	// First line of the street address.
+	Line1 *string `json:"line1,omitempty" url:"line1,omitempty"`
+	// Second line of the street address.
+	Line2 *string `json:"line2,omitempty" url:"line2,omitempty"`
+	// Postal or ZIP code.
+	PostalCode *string `json:"postal_code,omitempty" url:"postal_code,omitempty"`
+	// State, province, or region code, for example `CA`.
+	State *string `json:"state,omitempty" url:"state,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (l *ListVerificationsResponseDataItemOperatingAddress) GetCity() *string {
+	if l == nil {
+		return nil
+	}
+	return l.City
+}
+
+func (l *ListVerificationsResponseDataItemOperatingAddress) GetCountry() *string {
+	if l == nil {
+		return nil
+	}
+	return l.Country
+}
+
+func (l *ListVerificationsResponseDataItemOperatingAddress) GetLine1() *string {
+	if l == nil {
+		return nil
+	}
+	return l.Line1
+}
+
+func (l *ListVerificationsResponseDataItemOperatingAddress) GetLine2() *string {
+	if l == nil {
+		return nil
+	}
+	return l.Line2
+}
+
+func (l *ListVerificationsResponseDataItemOperatingAddress) GetPostalCode() *string {
+	if l == nil {
+		return nil
+	}
+	return l.PostalCode
+}
+
+func (l *ListVerificationsResponseDataItemOperatingAddress) GetState() *string {
+	if l == nil {
+		return nil
+	}
+	return l.State
+}
+
+func (l *ListVerificationsResponseDataItemOperatingAddress) GetExtraProperties() map[string]interface{} {
+	if l == nil {
+		return nil
+	}
+	return l.extraProperties
+}
+
+func (l *ListVerificationsResponseDataItemOperatingAddress) require(field *big.Int) {
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
+	}
+	next.Or(next, field)
+	l.explicitFields = next
+}
+
+// SetCity sets the City field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *ListVerificationsResponseDataItemOperatingAddress) SetCity(city *string) {
+	l.City = city
+	l.require(listVerificationsResponseDataItemOperatingAddressFieldCity)
+}
+
+// SetCountry sets the Country field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *ListVerificationsResponseDataItemOperatingAddress) SetCountry(country *string) {
+	l.Country = country
+	l.require(listVerificationsResponseDataItemOperatingAddressFieldCountry)
+}
+
+// SetLine1 sets the Line1 field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *ListVerificationsResponseDataItemOperatingAddress) SetLine1(line1 *string) {
+	l.Line1 = line1
+	l.require(listVerificationsResponseDataItemOperatingAddressFieldLine1)
+}
+
+// SetLine2 sets the Line2 field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *ListVerificationsResponseDataItemOperatingAddress) SetLine2(line2 *string) {
+	l.Line2 = line2
+	l.require(listVerificationsResponseDataItemOperatingAddressFieldLine2)
+}
+
+// SetPostalCode sets the PostalCode field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *ListVerificationsResponseDataItemOperatingAddress) SetPostalCode(postalCode *string) {
+	l.PostalCode = postalCode
+	l.require(listVerificationsResponseDataItemOperatingAddressFieldPostalCode)
+}
+
+// SetState sets the State field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *ListVerificationsResponseDataItemOperatingAddress) SetState(state *string) {
+	l.State = state
+	l.require(listVerificationsResponseDataItemOperatingAddressFieldState)
+}
+
+func (l *ListVerificationsResponseDataItemOperatingAddress) UnmarshalJSON(data []byte) error {
+	type unmarshaler ListVerificationsResponseDataItemOperatingAddress
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*l = ListVerificationsResponseDataItemOperatingAddress(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *l)
+	if err != nil {
+		return err
+	}
+	l.extraProperties = extraProperties
+	presentFields, err := internal.ExplicitFieldsFromJSON(data, listVerificationsResponseDataItemOperatingAddressNullableFields)
+	if err != nil {
+		return err
+	}
+	if presentFields != nil {
+		l.require(presentFields)
+	}
+	l.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (l *ListVerificationsResponseDataItemOperatingAddress) MarshalJSON() ([]byte, error) {
+	type embed ListVerificationsResponseDataItemOperatingAddress
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*l),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, l.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (l *ListVerificationsResponseDataItemOperatingAddress) String() string {
+	if l == nil {
+		return "<nil>"
+	}
+	if len(l.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(l.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(l); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", l)
 }
 
 var (
@@ -8511,16 +9141,17 @@ var (
 	retrieveVerificationsResponseFieldIncorporationDate    = big.NewInt(1 << 12)
 	retrieveVerificationsResponseFieldKind                 = big.NewInt(1 << 13)
 	retrieveVerificationsResponseFieldLastName             = big.NewInt(1 << 14)
-	retrieveVerificationsResponseFieldOwners               = big.NewInt(1 << 15)
-	retrieveVerificationsResponseFieldPhone                = big.NewInt(1 << 16)
-	retrieveVerificationsResponseFieldPlaceOfIncorporation = big.NewInt(1 << 17)
-	retrieveVerificationsResponseFieldRegistrationNumber   = big.NewInt(1 << 18)
-	retrieveVerificationsResponseFieldRequestedInformation = big.NewInt(1 << 19)
-	retrieveVerificationsResponseFieldRequiredDocuments    = big.NewInt(1 << 20)
-	retrieveVerificationsResponseFieldSelfie               = big.NewInt(1 << 21)
-	retrieveVerificationsResponseFieldSessionURL           = big.NewInt(1 << 22)
-	retrieveVerificationsResponseFieldStatus               = big.NewInt(1 << 23)
-	retrieveVerificationsResponseFieldUpdatedAt            = big.NewInt(1 << 24)
+	retrieveVerificationsResponseFieldOperatingAddress     = big.NewInt(1 << 15)
+	retrieveVerificationsResponseFieldOwners               = big.NewInt(1 << 16)
+	retrieveVerificationsResponseFieldPhone                = big.NewInt(1 << 17)
+	retrieveVerificationsResponseFieldPlaceOfIncorporation = big.NewInt(1 << 18)
+	retrieveVerificationsResponseFieldRegistrationNumber   = big.NewInt(1 << 19)
+	retrieveVerificationsResponseFieldRequestedInformation = big.NewInt(1 << 20)
+	retrieveVerificationsResponseFieldRequiredDocuments    = big.NewInt(1 << 21)
+	retrieveVerificationsResponseFieldSelfie               = big.NewInt(1 << 22)
+	retrieveVerificationsResponseFieldSessionURL           = big.NewInt(1 << 23)
+	retrieveVerificationsResponseFieldStatus               = big.NewInt(1 << 24)
+	retrieveVerificationsResponseFieldUpdatedAt            = big.NewInt(1 << 25)
 )
 
 // retrieveVerificationsResponseNullableFields maps the wire names of RetrieveVerificationsResponse's nullable fields (required or optional) to their field bits.
@@ -8535,6 +9166,7 @@ var retrieveVerificationsResponseNullableFields = map[string]*big.Int{
 	"identity_document":      retrieveVerificationsResponseFieldIdentityDocument,
 	"incorporation_date":     retrieveVerificationsResponseFieldIncorporationDate,
 	"last_name":              retrieveVerificationsResponseFieldLastName,
+	"operating_address":      retrieveVerificationsResponseFieldOperatingAddress,
 	"phone":                  retrieveVerificationsResponseFieldPhone,
 	"place_of_incorporation": retrieveVerificationsResponseFieldPlaceOfIncorporation,
 	"registration_number":    retrieveVerificationsResponseFieldRegistrationNumber,
@@ -8570,6 +9202,8 @@ type RetrieveVerificationsResponse struct {
 	IncorporationDate *string                            `json:"incorporation_date,omitempty" url:"incorporation_date,omitempty"`
 	Kind              *RetrieveVerificationsResponseKind `json:"kind,omitempty" url:"kind,omitempty"`
 	LastName          *string                            `json:"last_name,omitempty" url:"last_name,omitempty"`
+	// Physical operating street address of the business when it differs from the registered address. Business verifications only. `null` when not set.
+	OperatingAddress *RetrieveVerificationsResponseOperatingAddress `json:"operating_address,omitempty" url:"operating_address,omitempty"`
 	// Owners of the business and the progress of each one's own verification. Empty for individual verifications.
 	Owners []*RetrieveVerificationsResponseOwnersItem `json:"owners" url:"owners"`
 	// Phone number on the verification profile.
@@ -8701,6 +9335,13 @@ func (r *RetrieveVerificationsResponse) GetLastName() *string {
 		return nil
 	}
 	return r.LastName
+}
+
+func (r *RetrieveVerificationsResponse) GetOperatingAddress() *RetrieveVerificationsResponseOperatingAddress {
+	if r == nil {
+		return nil
+	}
+	return r.OperatingAddress
 }
 
 func (r *RetrieveVerificationsResponse) GetOwners() []*RetrieveVerificationsResponseOwnersItem {
@@ -8892,6 +9533,13 @@ func (r *RetrieveVerificationsResponse) SetKind(kind *RetrieveVerificationsRespo
 func (r *RetrieveVerificationsResponse) SetLastName(lastName *string) {
 	r.LastName = lastName
 	r.require(retrieveVerificationsResponseFieldLastName)
+}
+
+// SetOperatingAddress sets the OperatingAddress field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (r *RetrieveVerificationsResponse) SetOperatingAddress(operatingAddress *RetrieveVerificationsResponseOperatingAddress) {
+	r.OperatingAddress = operatingAddress
+	r.require(retrieveVerificationsResponseFieldOperatingAddress)
 }
 
 // SetOwners sets the Owners field and marks it as non-optional;
@@ -9432,6 +10080,194 @@ func NewRetrieveVerificationsResponseKindFromString(s string) (RetrieveVerificat
 
 func (r RetrieveVerificationsResponseKind) Ptr() *RetrieveVerificationsResponseKind {
 	return &r
+}
+
+var (
+	retrieveVerificationsResponseOperatingAddressFieldCity       = big.NewInt(1 << 0)
+	retrieveVerificationsResponseOperatingAddressFieldCountry    = big.NewInt(1 << 1)
+	retrieveVerificationsResponseOperatingAddressFieldLine1      = big.NewInt(1 << 2)
+	retrieveVerificationsResponseOperatingAddressFieldLine2      = big.NewInt(1 << 3)
+	retrieveVerificationsResponseOperatingAddressFieldPostalCode = big.NewInt(1 << 4)
+	retrieveVerificationsResponseOperatingAddressFieldState      = big.NewInt(1 << 5)
+)
+
+// retrieveVerificationsResponseOperatingAddressNullableFields maps the wire names of RetrieveVerificationsResponseOperatingAddress's nullable fields (required or optional) to their field bits.
+var retrieveVerificationsResponseOperatingAddressNullableFields = map[string]*big.Int{
+	"city":        retrieveVerificationsResponseOperatingAddressFieldCity,
+	"country":     retrieveVerificationsResponseOperatingAddressFieldCountry,
+	"line2":       retrieveVerificationsResponseOperatingAddressFieldLine2,
+	"postal_code": retrieveVerificationsResponseOperatingAddressFieldPostalCode,
+	"state":       retrieveVerificationsResponseOperatingAddressFieldState,
+}
+
+// Physical operating street address of the business when it differs from the registered address. Business verifications only. `null` when not set.
+type RetrieveVerificationsResponseOperatingAddress struct {
+	City *string `json:"city,omitempty" url:"city,omitempty"`
+	// Two-letter ISO 3166-1 country code, for example `US`, `DE`, or `GB`.
+	Country *string `json:"country,omitempty" url:"country,omitempty"`
+	// First line of the street address.
+	Line1 *string `json:"line1,omitempty" url:"line1,omitempty"`
+	// Second line of the street address.
+	Line2 *string `json:"line2,omitempty" url:"line2,omitempty"`
+	// Postal or ZIP code.
+	PostalCode *string `json:"postal_code,omitempty" url:"postal_code,omitempty"`
+	// State, province, or region code, for example `CA`.
+	State *string `json:"state,omitempty" url:"state,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (r *RetrieveVerificationsResponseOperatingAddress) GetCity() *string {
+	if r == nil {
+		return nil
+	}
+	return r.City
+}
+
+func (r *RetrieveVerificationsResponseOperatingAddress) GetCountry() *string {
+	if r == nil {
+		return nil
+	}
+	return r.Country
+}
+
+func (r *RetrieveVerificationsResponseOperatingAddress) GetLine1() *string {
+	if r == nil {
+		return nil
+	}
+	return r.Line1
+}
+
+func (r *RetrieveVerificationsResponseOperatingAddress) GetLine2() *string {
+	if r == nil {
+		return nil
+	}
+	return r.Line2
+}
+
+func (r *RetrieveVerificationsResponseOperatingAddress) GetPostalCode() *string {
+	if r == nil {
+		return nil
+	}
+	return r.PostalCode
+}
+
+func (r *RetrieveVerificationsResponseOperatingAddress) GetState() *string {
+	if r == nil {
+		return nil
+	}
+	return r.State
+}
+
+func (r *RetrieveVerificationsResponseOperatingAddress) GetExtraProperties() map[string]interface{} {
+	if r == nil {
+		return nil
+	}
+	return r.extraProperties
+}
+
+func (r *RetrieveVerificationsResponseOperatingAddress) require(field *big.Int) {
+	next := new(big.Int)
+	if r.explicitFields != nil {
+		next.Set(r.explicitFields)
+	}
+	next.Or(next, field)
+	r.explicitFields = next
+}
+
+// SetCity sets the City field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (r *RetrieveVerificationsResponseOperatingAddress) SetCity(city *string) {
+	r.City = city
+	r.require(retrieveVerificationsResponseOperatingAddressFieldCity)
+}
+
+// SetCountry sets the Country field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (r *RetrieveVerificationsResponseOperatingAddress) SetCountry(country *string) {
+	r.Country = country
+	r.require(retrieveVerificationsResponseOperatingAddressFieldCountry)
+}
+
+// SetLine1 sets the Line1 field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (r *RetrieveVerificationsResponseOperatingAddress) SetLine1(line1 *string) {
+	r.Line1 = line1
+	r.require(retrieveVerificationsResponseOperatingAddressFieldLine1)
+}
+
+// SetLine2 sets the Line2 field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (r *RetrieveVerificationsResponseOperatingAddress) SetLine2(line2 *string) {
+	r.Line2 = line2
+	r.require(retrieveVerificationsResponseOperatingAddressFieldLine2)
+}
+
+// SetPostalCode sets the PostalCode field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (r *RetrieveVerificationsResponseOperatingAddress) SetPostalCode(postalCode *string) {
+	r.PostalCode = postalCode
+	r.require(retrieveVerificationsResponseOperatingAddressFieldPostalCode)
+}
+
+// SetState sets the State field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (r *RetrieveVerificationsResponseOperatingAddress) SetState(state *string) {
+	r.State = state
+	r.require(retrieveVerificationsResponseOperatingAddressFieldState)
+}
+
+func (r *RetrieveVerificationsResponseOperatingAddress) UnmarshalJSON(data []byte) error {
+	type unmarshaler RetrieveVerificationsResponseOperatingAddress
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*r = RetrieveVerificationsResponseOperatingAddress(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *r)
+	if err != nil {
+		return err
+	}
+	r.extraProperties = extraProperties
+	presentFields, err := internal.ExplicitFieldsFromJSON(data, retrieveVerificationsResponseOperatingAddressNullableFields)
+	if err != nil {
+		return err
+	}
+	if presentFields != nil {
+		r.require(presentFields)
+	}
+	r.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (r *RetrieveVerificationsResponseOperatingAddress) MarshalJSON() ([]byte, error) {
+	type embed RetrieveVerificationsResponseOperatingAddress
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*r),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, r.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (r *RetrieveVerificationsResponseOperatingAddress) String() string {
+	if r == nil {
+		return "<nil>"
+	}
+	if len(r.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(r.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(r); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", r)
 }
 
 var (
@@ -11001,7 +11837,7 @@ func (u *UpdateVerificationsRequestBody) UnmarshalJSON(data []byte) error {
 			return nil
 		}
 	}
-	if internal.MatchesObjectKeys(data, []string{"business_address", "business_name", "business_structure", "business_tax_identification_number", "country", "date_of_birth", "documents", "first_name", "incorporation_date", "last_name", "owners", "phone", "place_of_incorporation", "prescreen", "registration_number", "requested_information", "tax_identification_number"}, []string{}) {
+	if internal.MatchesObjectKeys(data, []string{"business_address", "business_name", "business_structure", "business_tax_identification_number", "country", "date_of_birth", "documents", "first_name", "incorporation_date", "last_name", "operating_address", "owners", "phone", "place_of_incorporation", "prescreen", "registration_number", "requested_information", "tax_identification_number"}, []string{}) {
 		valueUpdateVerificationsRequestBodyBusinessAddress := new(UpdateVerificationsRequestBodyBusinessAddress)
 		if err := json.Unmarshal(data, &valueUpdateVerificationsRequestBodyBusinessAddress); err == nil {
 			u.typ = "UpdateVerificationsRequestBodyBusinessAddress"
@@ -11060,14 +11896,20 @@ var (
 	updateVerificationsRequestBodyBusinessAddressFieldFirstName                       = big.NewInt(1 << 7)
 	updateVerificationsRequestBodyBusinessAddressFieldIncorporationDate               = big.NewInt(1 << 8)
 	updateVerificationsRequestBodyBusinessAddressFieldLastName                        = big.NewInt(1 << 9)
-	updateVerificationsRequestBodyBusinessAddressFieldOwners                          = big.NewInt(1 << 10)
-	updateVerificationsRequestBodyBusinessAddressFieldPhone                           = big.NewInt(1 << 11)
-	updateVerificationsRequestBodyBusinessAddressFieldPlaceOfIncorporation            = big.NewInt(1 << 12)
-	updateVerificationsRequestBodyBusinessAddressFieldPrescreen                       = big.NewInt(1 << 13)
-	updateVerificationsRequestBodyBusinessAddressFieldRegistrationNumber              = big.NewInt(1 << 14)
-	updateVerificationsRequestBodyBusinessAddressFieldRequestedInformation            = big.NewInt(1 << 15)
-	updateVerificationsRequestBodyBusinessAddressFieldTaxIdentificationNumber         = big.NewInt(1 << 16)
+	updateVerificationsRequestBodyBusinessAddressFieldOperatingAddress                = big.NewInt(1 << 10)
+	updateVerificationsRequestBodyBusinessAddressFieldOwners                          = big.NewInt(1 << 11)
+	updateVerificationsRequestBodyBusinessAddressFieldPhone                           = big.NewInt(1 << 12)
+	updateVerificationsRequestBodyBusinessAddressFieldPlaceOfIncorporation            = big.NewInt(1 << 13)
+	updateVerificationsRequestBodyBusinessAddressFieldPrescreen                       = big.NewInt(1 << 14)
+	updateVerificationsRequestBodyBusinessAddressFieldRegistrationNumber              = big.NewInt(1 << 15)
+	updateVerificationsRequestBodyBusinessAddressFieldRequestedInformation            = big.NewInt(1 << 16)
+	updateVerificationsRequestBodyBusinessAddressFieldTaxIdentificationNumber         = big.NewInt(1 << 17)
 )
+
+// updateVerificationsRequestBodyBusinessAddressNullableFields maps the wire names of UpdateVerificationsRequestBodyBusinessAddress's nullable fields (required or optional) to their field bits.
+var updateVerificationsRequestBodyBusinessAddressNullableFields = map[string]*big.Int{
+	"operating_address": updateVerificationsRequestBodyBusinessAddressFieldOperatingAddress,
+}
 
 // Fields that can be updated on a business entity (KYB) verification. At least one field is required.
 type UpdateVerificationsRequestBodyBusinessAddress struct {
@@ -11091,6 +11933,8 @@ type UpdateVerificationsRequestBodyBusinessAddress struct {
 	IncorporationDate *time.Time `json:"incorporation_date,omitempty" url:"incorporation_date,omitempty" format:"date"`
 	// Last name of the business representative.
 	LastName *string `json:"last_name,omitempty" url:"last_name,omitempty"`
+	// Physical street address where the business operates, when it differs from the registered address. Send `null` to clear it.
+	OperatingAddress *UpdateVerificationsRequestBodyBusinessAddressOperatingAddress `json:"operating_address,omitempty" url:"operating_address,omitempty"`
 	// Owners of the business, up to 10 per request. Create Verification sends the business for review when the business details, business documents, and owners are in, and every new owner's documents are sent. It does this in the request that completes the set. It also does this when the last owner's documents finish sending in the background, or when you call it again after Update Verification. Owners can still be added, changed, or removed while the review waits on them.
 	Owners []*UpdateVerificationsRequestBodyBusinessAddressOwnersItem `json:"owners,omitempty" url:"owners,omitempty"`
 	// Phone number of the business representative, with country code.
@@ -11181,6 +12025,13 @@ func (u *UpdateVerificationsRequestBodyBusinessAddress) GetLastName() *string {
 		return nil
 	}
 	return u.LastName
+}
+
+func (u *UpdateVerificationsRequestBodyBusinessAddress) GetOperatingAddress() *UpdateVerificationsRequestBodyBusinessAddressOperatingAddress {
+	if u == nil {
+		return nil
+	}
+	return u.OperatingAddress
 }
 
 func (u *UpdateVerificationsRequestBodyBusinessAddress) GetOwners() []*UpdateVerificationsRequestBodyBusinessAddressOwnersItem {
@@ -11318,6 +12169,13 @@ func (u *UpdateVerificationsRequestBodyBusinessAddress) SetLastName(lastName *st
 	u.require(updateVerificationsRequestBodyBusinessAddressFieldLastName)
 }
 
+// SetOperatingAddress sets the OperatingAddress field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateVerificationsRequestBodyBusinessAddress) SetOperatingAddress(operatingAddress *UpdateVerificationsRequestBodyBusinessAddressOperatingAddress) {
+	u.OperatingAddress = operatingAddress
+	u.require(updateVerificationsRequestBodyBusinessAddressFieldOperatingAddress)
+}
+
 // SetOwners sets the Owners field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
 func (u *UpdateVerificationsRequestBodyBusinessAddress) SetOwners(owners []*UpdateVerificationsRequestBodyBusinessAddressOwnersItem) {
@@ -11385,6 +12243,13 @@ func (u *UpdateVerificationsRequestBodyBusinessAddress) UnmarshalJSON(data []byt
 		return err
 	}
 	u.extraProperties = extraProperties
+	presentFields, err := internal.ExplicitFieldsFromJSON(data, updateVerificationsRequestBodyBusinessAddressNullableFields)
+	if err != nil {
+		return err
+	}
+	if presentFields != nil {
+		u.require(presentFields)
+	}
 	u.rawJSON = json.RawMessage(data)
 	return nil
 }
@@ -11697,6 +12562,195 @@ func (u *UpdateVerificationsRequestBodyBusinessAddressDocuments) MarshalJSON() (
 }
 
 func (u *UpdateVerificationsRequestBodyBusinessAddressDocuments) String() string {
+	if u == nil {
+		return "<nil>"
+	}
+	if len(u.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(u.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(u); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", u)
+}
+
+var (
+	updateVerificationsRequestBodyBusinessAddressOperatingAddressFieldCity       = big.NewInt(1 << 0)
+	updateVerificationsRequestBodyBusinessAddressOperatingAddressFieldCountry    = big.NewInt(1 << 1)
+	updateVerificationsRequestBodyBusinessAddressOperatingAddressFieldLine1      = big.NewInt(1 << 2)
+	updateVerificationsRequestBodyBusinessAddressOperatingAddressFieldLine2      = big.NewInt(1 << 3)
+	updateVerificationsRequestBodyBusinessAddressOperatingAddressFieldPostalCode = big.NewInt(1 << 4)
+	updateVerificationsRequestBodyBusinessAddressOperatingAddressFieldState      = big.NewInt(1 << 5)
+)
+
+// updateVerificationsRequestBodyBusinessAddressOperatingAddressNullableFields maps the wire names of UpdateVerificationsRequestBodyBusinessAddressOperatingAddress's nullable fields (required or optional) to their field bits.
+var updateVerificationsRequestBodyBusinessAddressOperatingAddressNullableFields = map[string]*big.Int{
+	"city":        updateVerificationsRequestBodyBusinessAddressOperatingAddressFieldCity,
+	"country":     updateVerificationsRequestBodyBusinessAddressOperatingAddressFieldCountry,
+	"line1":       updateVerificationsRequestBodyBusinessAddressOperatingAddressFieldLine1,
+	"line2":       updateVerificationsRequestBodyBusinessAddressOperatingAddressFieldLine2,
+	"postal_code": updateVerificationsRequestBodyBusinessAddressOperatingAddressFieldPostalCode,
+	"state":       updateVerificationsRequestBodyBusinessAddressOperatingAddressFieldState,
+}
+
+// Physical street address where the business operates, when it differs from the registered address. Send `null` to clear it.
+type UpdateVerificationsRequestBodyBusinessAddressOperatingAddress struct {
+	City *string `json:"city,omitempty" url:"city,omitempty"`
+	// Two-letter ISO 3166-1 country code, for example `US`, `DE`, or `GB`. An address in a [sanctioned country or region](/trust-and-safety/trust-safety-overview/sanctioned-countries) is rejected with the error code `address_country_sanctioned`.
+	Country *string `json:"country,omitempty" url:"country,omitempty"`
+	// First line of the street address.
+	Line1 *string `json:"line1,omitempty" url:"line1,omitempty"`
+	// Second line of the street address.
+	Line2 *string `json:"line2,omitempty" url:"line2,omitempty"`
+	// Postal or ZIP code.
+	PostalCode *string `json:"postal_code,omitempty" url:"postal_code,omitempty"`
+	// State, province, or region code, for example `CA`.
+	State *string `json:"state,omitempty" url:"state,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (u *UpdateVerificationsRequestBodyBusinessAddressOperatingAddress) GetCity() *string {
+	if u == nil {
+		return nil
+	}
+	return u.City
+}
+
+func (u *UpdateVerificationsRequestBodyBusinessAddressOperatingAddress) GetCountry() *string {
+	if u == nil {
+		return nil
+	}
+	return u.Country
+}
+
+func (u *UpdateVerificationsRequestBodyBusinessAddressOperatingAddress) GetLine1() *string {
+	if u == nil {
+		return nil
+	}
+	return u.Line1
+}
+
+func (u *UpdateVerificationsRequestBodyBusinessAddressOperatingAddress) GetLine2() *string {
+	if u == nil {
+		return nil
+	}
+	return u.Line2
+}
+
+func (u *UpdateVerificationsRequestBodyBusinessAddressOperatingAddress) GetPostalCode() *string {
+	if u == nil {
+		return nil
+	}
+	return u.PostalCode
+}
+
+func (u *UpdateVerificationsRequestBodyBusinessAddressOperatingAddress) GetState() *string {
+	if u == nil {
+		return nil
+	}
+	return u.State
+}
+
+func (u *UpdateVerificationsRequestBodyBusinessAddressOperatingAddress) GetExtraProperties() map[string]interface{} {
+	if u == nil {
+		return nil
+	}
+	return u.extraProperties
+}
+
+func (u *UpdateVerificationsRequestBodyBusinessAddressOperatingAddress) require(field *big.Int) {
+	next := new(big.Int)
+	if u.explicitFields != nil {
+		next.Set(u.explicitFields)
+	}
+	next.Or(next, field)
+	u.explicitFields = next
+}
+
+// SetCity sets the City field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateVerificationsRequestBodyBusinessAddressOperatingAddress) SetCity(city *string) {
+	u.City = city
+	u.require(updateVerificationsRequestBodyBusinessAddressOperatingAddressFieldCity)
+}
+
+// SetCountry sets the Country field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateVerificationsRequestBodyBusinessAddressOperatingAddress) SetCountry(country *string) {
+	u.Country = country
+	u.require(updateVerificationsRequestBodyBusinessAddressOperatingAddressFieldCountry)
+}
+
+// SetLine1 sets the Line1 field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateVerificationsRequestBodyBusinessAddressOperatingAddress) SetLine1(line1 *string) {
+	u.Line1 = line1
+	u.require(updateVerificationsRequestBodyBusinessAddressOperatingAddressFieldLine1)
+}
+
+// SetLine2 sets the Line2 field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateVerificationsRequestBodyBusinessAddressOperatingAddress) SetLine2(line2 *string) {
+	u.Line2 = line2
+	u.require(updateVerificationsRequestBodyBusinessAddressOperatingAddressFieldLine2)
+}
+
+// SetPostalCode sets the PostalCode field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateVerificationsRequestBodyBusinessAddressOperatingAddress) SetPostalCode(postalCode *string) {
+	u.PostalCode = postalCode
+	u.require(updateVerificationsRequestBodyBusinessAddressOperatingAddressFieldPostalCode)
+}
+
+// SetState sets the State field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateVerificationsRequestBodyBusinessAddressOperatingAddress) SetState(state *string) {
+	u.State = state
+	u.require(updateVerificationsRequestBodyBusinessAddressOperatingAddressFieldState)
+}
+
+func (u *UpdateVerificationsRequestBodyBusinessAddressOperatingAddress) UnmarshalJSON(data []byte) error {
+	type unmarshaler UpdateVerificationsRequestBodyBusinessAddressOperatingAddress
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*u = UpdateVerificationsRequestBodyBusinessAddressOperatingAddress(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *u)
+	if err != nil {
+		return err
+	}
+	u.extraProperties = extraProperties
+	presentFields, err := internal.ExplicitFieldsFromJSON(data, updateVerificationsRequestBodyBusinessAddressOperatingAddressNullableFields)
+	if err != nil {
+		return err
+	}
+	if presentFields != nil {
+		u.require(presentFields)
+	}
+	u.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (u *UpdateVerificationsRequestBodyBusinessAddressOperatingAddress) MarshalJSON() ([]byte, error) {
+	type embed UpdateVerificationsRequestBodyBusinessAddressOperatingAddress
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*u),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, u.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (u *UpdateVerificationsRequestBodyBusinessAddressOperatingAddress) String() string {
 	if u == nil {
 		return "<nil>"
 	}
@@ -14226,16 +15280,17 @@ var (
 	updateVerificationsResponseFieldIncorporationDate    = big.NewInt(1 << 12)
 	updateVerificationsResponseFieldKind                 = big.NewInt(1 << 13)
 	updateVerificationsResponseFieldLastName             = big.NewInt(1 << 14)
-	updateVerificationsResponseFieldOwners               = big.NewInt(1 << 15)
-	updateVerificationsResponseFieldPhone                = big.NewInt(1 << 16)
-	updateVerificationsResponseFieldPlaceOfIncorporation = big.NewInt(1 << 17)
-	updateVerificationsResponseFieldRegistrationNumber   = big.NewInt(1 << 18)
-	updateVerificationsResponseFieldRequestedInformation = big.NewInt(1 << 19)
-	updateVerificationsResponseFieldRequiredDocuments    = big.NewInt(1 << 20)
-	updateVerificationsResponseFieldSelfie               = big.NewInt(1 << 21)
-	updateVerificationsResponseFieldSessionURL           = big.NewInt(1 << 22)
-	updateVerificationsResponseFieldStatus               = big.NewInt(1 << 23)
-	updateVerificationsResponseFieldUpdatedAt            = big.NewInt(1 << 24)
+	updateVerificationsResponseFieldOperatingAddress     = big.NewInt(1 << 15)
+	updateVerificationsResponseFieldOwners               = big.NewInt(1 << 16)
+	updateVerificationsResponseFieldPhone                = big.NewInt(1 << 17)
+	updateVerificationsResponseFieldPlaceOfIncorporation = big.NewInt(1 << 18)
+	updateVerificationsResponseFieldRegistrationNumber   = big.NewInt(1 << 19)
+	updateVerificationsResponseFieldRequestedInformation = big.NewInt(1 << 20)
+	updateVerificationsResponseFieldRequiredDocuments    = big.NewInt(1 << 21)
+	updateVerificationsResponseFieldSelfie               = big.NewInt(1 << 22)
+	updateVerificationsResponseFieldSessionURL           = big.NewInt(1 << 23)
+	updateVerificationsResponseFieldStatus               = big.NewInt(1 << 24)
+	updateVerificationsResponseFieldUpdatedAt            = big.NewInt(1 << 25)
 )
 
 // updateVerificationsResponseNullableFields maps the wire names of UpdateVerificationsResponse's nullable fields (required or optional) to their field bits.
@@ -14250,6 +15305,7 @@ var updateVerificationsResponseNullableFields = map[string]*big.Int{
 	"identity_document":      updateVerificationsResponseFieldIdentityDocument,
 	"incorporation_date":     updateVerificationsResponseFieldIncorporationDate,
 	"last_name":              updateVerificationsResponseFieldLastName,
+	"operating_address":      updateVerificationsResponseFieldOperatingAddress,
 	"phone":                  updateVerificationsResponseFieldPhone,
 	"place_of_incorporation": updateVerificationsResponseFieldPlaceOfIncorporation,
 	"registration_number":    updateVerificationsResponseFieldRegistrationNumber,
@@ -14285,6 +15341,8 @@ type UpdateVerificationsResponse struct {
 	IncorporationDate *string                          `json:"incorporation_date,omitempty" url:"incorporation_date,omitempty"`
 	Kind              *UpdateVerificationsResponseKind `json:"kind,omitempty" url:"kind,omitempty"`
 	LastName          *string                          `json:"last_name,omitempty" url:"last_name,omitempty"`
+	// Physical operating street address of the business when it differs from the registered address. Business verifications only. `null` when not set.
+	OperatingAddress *UpdateVerificationsResponseOperatingAddress `json:"operating_address,omitempty" url:"operating_address,omitempty"`
 	// Owners of the business and the progress of each one's own verification. Empty for individual verifications.
 	Owners []*UpdateVerificationsResponseOwnersItem `json:"owners" url:"owners"`
 	// Phone number on the verification profile.
@@ -14416,6 +15474,13 @@ func (u *UpdateVerificationsResponse) GetLastName() *string {
 		return nil
 	}
 	return u.LastName
+}
+
+func (u *UpdateVerificationsResponse) GetOperatingAddress() *UpdateVerificationsResponseOperatingAddress {
+	if u == nil {
+		return nil
+	}
+	return u.OperatingAddress
 }
 
 func (u *UpdateVerificationsResponse) GetOwners() []*UpdateVerificationsResponseOwnersItem {
@@ -14607,6 +15672,13 @@ func (u *UpdateVerificationsResponse) SetKind(kind *UpdateVerificationsResponseK
 func (u *UpdateVerificationsResponse) SetLastName(lastName *string) {
 	u.LastName = lastName
 	u.require(updateVerificationsResponseFieldLastName)
+}
+
+// SetOperatingAddress sets the OperatingAddress field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateVerificationsResponse) SetOperatingAddress(operatingAddress *UpdateVerificationsResponseOperatingAddress) {
+	u.OperatingAddress = operatingAddress
+	u.require(updateVerificationsResponseFieldOperatingAddress)
 }
 
 // SetOwners sets the Owners field and marks it as non-optional;
@@ -15147,6 +16219,194 @@ func NewUpdateVerificationsResponseKindFromString(s string) (UpdateVerifications
 
 func (u UpdateVerificationsResponseKind) Ptr() *UpdateVerificationsResponseKind {
 	return &u
+}
+
+var (
+	updateVerificationsResponseOperatingAddressFieldCity       = big.NewInt(1 << 0)
+	updateVerificationsResponseOperatingAddressFieldCountry    = big.NewInt(1 << 1)
+	updateVerificationsResponseOperatingAddressFieldLine1      = big.NewInt(1 << 2)
+	updateVerificationsResponseOperatingAddressFieldLine2      = big.NewInt(1 << 3)
+	updateVerificationsResponseOperatingAddressFieldPostalCode = big.NewInt(1 << 4)
+	updateVerificationsResponseOperatingAddressFieldState      = big.NewInt(1 << 5)
+)
+
+// updateVerificationsResponseOperatingAddressNullableFields maps the wire names of UpdateVerificationsResponseOperatingAddress's nullable fields (required or optional) to their field bits.
+var updateVerificationsResponseOperatingAddressNullableFields = map[string]*big.Int{
+	"city":        updateVerificationsResponseOperatingAddressFieldCity,
+	"country":     updateVerificationsResponseOperatingAddressFieldCountry,
+	"line2":       updateVerificationsResponseOperatingAddressFieldLine2,
+	"postal_code": updateVerificationsResponseOperatingAddressFieldPostalCode,
+	"state":       updateVerificationsResponseOperatingAddressFieldState,
+}
+
+// Physical operating street address of the business when it differs from the registered address. Business verifications only. `null` when not set.
+type UpdateVerificationsResponseOperatingAddress struct {
+	City *string `json:"city,omitempty" url:"city,omitempty"`
+	// Two-letter ISO 3166-1 country code, for example `US`, `DE`, or `GB`.
+	Country *string `json:"country,omitempty" url:"country,omitempty"`
+	// First line of the street address.
+	Line1 *string `json:"line1,omitempty" url:"line1,omitempty"`
+	// Second line of the street address.
+	Line2 *string `json:"line2,omitempty" url:"line2,omitempty"`
+	// Postal or ZIP code.
+	PostalCode *string `json:"postal_code,omitempty" url:"postal_code,omitempty"`
+	// State, province, or region code, for example `CA`.
+	State *string `json:"state,omitempty" url:"state,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (u *UpdateVerificationsResponseOperatingAddress) GetCity() *string {
+	if u == nil {
+		return nil
+	}
+	return u.City
+}
+
+func (u *UpdateVerificationsResponseOperatingAddress) GetCountry() *string {
+	if u == nil {
+		return nil
+	}
+	return u.Country
+}
+
+func (u *UpdateVerificationsResponseOperatingAddress) GetLine1() *string {
+	if u == nil {
+		return nil
+	}
+	return u.Line1
+}
+
+func (u *UpdateVerificationsResponseOperatingAddress) GetLine2() *string {
+	if u == nil {
+		return nil
+	}
+	return u.Line2
+}
+
+func (u *UpdateVerificationsResponseOperatingAddress) GetPostalCode() *string {
+	if u == nil {
+		return nil
+	}
+	return u.PostalCode
+}
+
+func (u *UpdateVerificationsResponseOperatingAddress) GetState() *string {
+	if u == nil {
+		return nil
+	}
+	return u.State
+}
+
+func (u *UpdateVerificationsResponseOperatingAddress) GetExtraProperties() map[string]interface{} {
+	if u == nil {
+		return nil
+	}
+	return u.extraProperties
+}
+
+func (u *UpdateVerificationsResponseOperatingAddress) require(field *big.Int) {
+	next := new(big.Int)
+	if u.explicitFields != nil {
+		next.Set(u.explicitFields)
+	}
+	next.Or(next, field)
+	u.explicitFields = next
+}
+
+// SetCity sets the City field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateVerificationsResponseOperatingAddress) SetCity(city *string) {
+	u.City = city
+	u.require(updateVerificationsResponseOperatingAddressFieldCity)
+}
+
+// SetCountry sets the Country field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateVerificationsResponseOperatingAddress) SetCountry(country *string) {
+	u.Country = country
+	u.require(updateVerificationsResponseOperatingAddressFieldCountry)
+}
+
+// SetLine1 sets the Line1 field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateVerificationsResponseOperatingAddress) SetLine1(line1 *string) {
+	u.Line1 = line1
+	u.require(updateVerificationsResponseOperatingAddressFieldLine1)
+}
+
+// SetLine2 sets the Line2 field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateVerificationsResponseOperatingAddress) SetLine2(line2 *string) {
+	u.Line2 = line2
+	u.require(updateVerificationsResponseOperatingAddressFieldLine2)
+}
+
+// SetPostalCode sets the PostalCode field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateVerificationsResponseOperatingAddress) SetPostalCode(postalCode *string) {
+	u.PostalCode = postalCode
+	u.require(updateVerificationsResponseOperatingAddressFieldPostalCode)
+}
+
+// SetState sets the State field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateVerificationsResponseOperatingAddress) SetState(state *string) {
+	u.State = state
+	u.require(updateVerificationsResponseOperatingAddressFieldState)
+}
+
+func (u *UpdateVerificationsResponseOperatingAddress) UnmarshalJSON(data []byte) error {
+	type unmarshaler UpdateVerificationsResponseOperatingAddress
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*u = UpdateVerificationsResponseOperatingAddress(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *u)
+	if err != nil {
+		return err
+	}
+	u.extraProperties = extraProperties
+	presentFields, err := internal.ExplicitFieldsFromJSON(data, updateVerificationsResponseOperatingAddressNullableFields)
+	if err != nil {
+		return err
+	}
+	if presentFields != nil {
+		u.require(presentFields)
+	}
+	u.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (u *UpdateVerificationsResponseOperatingAddress) MarshalJSON() ([]byte, error) {
+	type embed UpdateVerificationsResponseOperatingAddress
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*u),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, u.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (u *UpdateVerificationsResponseOperatingAddress) String() string {
+	if u == nil {
+		return "<nil>"
+	}
+	if len(u.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(u.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(u); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", u)
 }
 
 var (
