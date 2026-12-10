@@ -98,12 +98,18 @@ func (c *CreateAccessTokensRequest) MarshalJSON() ([]byte, error) {
 }
 
 var (
-	identityAccessTokensRequestFieldAudience = big.NewInt(1 << 0)
+	identityAccessTokensRequestFieldAudience    = big.NewInt(1 << 0)
+	identityAccessTokensRequestFieldPermissions = big.NewInt(1 << 1)
+	identityAccessTokensRequestFieldResourceID  = big.NewInt(1 << 2)
 )
 
 type IdentityAccessTokensRequest struct {
 	// The service that verifies the token, as that service names itself. It becomes the `aud` claim. The service must reject a token with another audience. It must be a URL or a hostname, such as `https://database.example.com` or `sts.amazonaws.com`.
 	Audience string `json:"audience" url:"-"`
+	// The permissions that the token lists in its `permissions` claim, such as `stats:read`. Your credential must hold each one on `resource_id`. Send it together with `resource_id`.
+	Permissions []string `json:"permissions,omitempty" url:"-"`
+	// The resource that the token names in its `resource_id` claim: an account (`biz_`), product (`prod_`), experience (`exp_`), or app (`app_`). Send it together with `permissions`.
+	ResourceID *string `json:"resource_id,omitempty" url:"-"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -123,6 +129,20 @@ func (i *IdentityAccessTokensRequest) require(field *big.Int) {
 func (i *IdentityAccessTokensRequest) SetAudience(audience string) {
 	i.Audience = audience
 	i.require(identityAccessTokensRequestFieldAudience)
+}
+
+// SetPermissions sets the Permissions field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *IdentityAccessTokensRequest) SetPermissions(permissions []string) {
+	i.Permissions = permissions
+	i.require(identityAccessTokensRequestFieldPermissions)
+}
+
+// SetResourceID sets the ResourceID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *IdentityAccessTokensRequest) SetResourceID(resourceID *string) {
+	i.ResourceID = resourceID
+	i.require(identityAccessTokensRequestFieldResourceID)
 }
 
 func (i *IdentityAccessTokensRequest) UnmarshalJSON(data []byte) error {
