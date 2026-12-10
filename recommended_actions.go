@@ -2014,6 +2014,9 @@ const (
 	RecommendedActionTypeFixBrokenWebsite          RecommendedActionType = "fix_broken_website"
 	RecommendedActionTypeImproveSeo                RecommendedActionType = "improve_seo"
 	RecommendedActionTypeCreateWebsite             RecommendedActionType = "create_website"
+	RecommendedActionTypeAddSeasonalCampaign       RecommendedActionType = "add_seasonal_campaign"
+	RecommendedActionTypeAddOrderBump              RecommendedActionType = "add_order_bump"
+	RecommendedActionTypeAddLeadCapture            RecommendedActionType = "add_lead_capture"
 	RecommendedActionTypeOptimizeCheckout          RecommendedActionType = "optimize_checkout"
 	RecommendedActionTypeAddPaymentMethod          RecommendedActionType = "add_payment_method"
 	RecommendedActionTypeMakeCheckoutOnbrand       RecommendedActionType = "make_checkout_onbrand"
@@ -2034,6 +2037,12 @@ func NewRecommendedActionTypeFromString(s string) (RecommendedActionType, error)
 		return RecommendedActionTypeImproveSeo, nil
 	case "create_website":
 		return RecommendedActionTypeCreateWebsite, nil
+	case "add_seasonal_campaign":
+		return RecommendedActionTypeAddSeasonalCampaign, nil
+	case "add_order_bump":
+		return RecommendedActionTypeAddOrderBump, nil
+	case "add_lead_capture":
+		return RecommendedActionTypeAddLeadCapture, nil
 	case "optimize_checkout":
 		return RecommendedActionTypeOptimizeCheckout, nil
 	case "add_payment_method":
