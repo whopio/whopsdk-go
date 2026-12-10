@@ -4235,8 +4235,9 @@ func (c *CreatePaymentsRequestPaymentMethod) String() string {
 }
 
 var (
-	createPaymentsRequestPaymentMethodCardPresentFieldPlatform = big.NewInt(1 << 0)
-	createPaymentsRequestPaymentMethodCardPresentFieldReader   = big.NewInt(1 << 1)
+	createPaymentsRequestPaymentMethodCardPresentFieldPlatform         = big.NewInt(1 << 0)
+	createPaymentsRequestPaymentMethodCardPresentFieldReader           = big.NewInt(1 << 1)
+	createPaymentsRequestPaymentMethodCardPresentFieldSendReceiptEmail = big.NewInt(1 << 2)
 )
 
 // Required when `type` is `card_present`.
@@ -4245,6 +4246,8 @@ type CreatePaymentsRequestPaymentMethodCardPresent struct {
 	Platform CreatePaymentsRequestPaymentMethodCardPresentPlatform `json:"platform" url:"platform"`
 	// The reader that collects the payment. Use `tap_to_pay` for the phone or tablet itself. Use `bluetooth_reader` for a card reader paired over Bluetooth. Use `smart_reader` for an internet-connected reader paired with a code. Omit it when the point of sale doesn't know.
 	Reader *CreatePaymentsRequestPaymentMethodCardPresentReader `json:"reader,omitempty" url:"reader,omitempty"`
+	// Whether Whop emails the receipt to the buyer without a request from the seller. Defaults to true. Whop finds the buyer by their card or by a claim of the sale. Pass false when the point of sale asks the buyer how to get their receipt. Whop still emails a buyer that `POST /payments/{id}/attach_buyer` names.
+	SendReceiptEmail *bool `json:"send_receipt_email,omitempty" url:"send_receipt_email,omitempty"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -4265,6 +4268,13 @@ func (c *CreatePaymentsRequestPaymentMethodCardPresent) GetReader() *CreatePayme
 		return nil
 	}
 	return c.Reader
+}
+
+func (c *CreatePaymentsRequestPaymentMethodCardPresent) GetSendReceiptEmail() *bool {
+	if c == nil {
+		return nil
+	}
+	return c.SendReceiptEmail
 }
 
 func (c *CreatePaymentsRequestPaymentMethodCardPresent) GetExtraProperties() map[string]interface{} {
@@ -4295,6 +4305,13 @@ func (c *CreatePaymentsRequestPaymentMethodCardPresent) SetPlatform(platform Cre
 func (c *CreatePaymentsRequestPaymentMethodCardPresent) SetReader(reader *CreatePaymentsRequestPaymentMethodCardPresentReader) {
 	c.Reader = reader
 	c.require(createPaymentsRequestPaymentMethodCardPresentFieldReader)
+}
+
+// SetSendReceiptEmail sets the SendReceiptEmail field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreatePaymentsRequestPaymentMethodCardPresent) SetSendReceiptEmail(sendReceiptEmail *bool) {
+	c.SendReceiptEmail = sendReceiptEmail
+	c.require(createPaymentsRequestPaymentMethodCardPresentFieldSendReceiptEmail)
 }
 
 func (c *CreatePaymentsRequestPaymentMethodCardPresent) UnmarshalJSON(data []byte) error {
