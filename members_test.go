@@ -1164,7 +1164,7 @@ func TestSettersMember(t *testing.T) {
 
 	t.Run("SetLastActivity", func(t *testing.T) {
 		obj := &Member{}
-		var fernTestValueLastActivity *MemberLastActivityMessage
+		var fernTestValueLastActivity *MemberLastActivity
 		obj.SetLastActivity(fernTestValueLastActivity)
 		assert.Equal(t, fernTestValueLastActivity, obj.LastActivity)
 		assert.NotNil(t, obj.explicitFields)
@@ -1535,7 +1535,7 @@ func TestGettersMember(t *testing.T) {
 		t.Parallel()
 		// Arrange
 		obj := &Member{}
-		var expected *MemberLastActivityMessage
+		var expected *MemberLastActivity
 		obj.LastActivity = expected
 
 		// Act & Assert
@@ -2224,7 +2224,7 @@ func TestSettersMarkExplicitMember(t *testing.T) {
 		t.Parallel()
 		// Arrange
 		obj := &Member{}
-		var fernTestValueLastActivity *MemberLastActivityMessage
+		var fernTestValueLastActivity *MemberLastActivity
 
 		// Act
 		obj.SetLastActivity(fernTestValueLastActivity)
@@ -2594,6 +2594,231 @@ func TestSettersMarkExplicitMember(t *testing.T) {
 
 }
 
+func TestGettersMemberLastActivity(t *testing.T) {
+	t.Run("GetType", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &MemberLastActivity{}
+		var expected string
+		obj.Type = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetType(), "getter should return the property value")
+	})
+
+	t.Run("GetType_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *MemberLastActivity
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetType() // Should return zero value
+	})
+
+	t.Run("GetEvent", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &MemberLastActivity{}
+		var expected *MemberLastActivityEvent
+		obj.Event = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetEvent(), "getter should return the property value")
+	})
+
+	t.Run("GetEvent_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &MemberLastActivity{}
+		obj.Event = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetEvent(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetEvent_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *MemberLastActivity
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetEvent() // Should return zero value
+	})
+
+	t.Run("GetMessage", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &MemberLastActivity{}
+		var expected *MemberLastActivityMessage
+		obj.Message = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetMessage(), "getter should return the property value")
+	})
+
+	t.Run("GetMessage_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &MemberLastActivity{}
+		obj.Message = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetMessage(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetMessage_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *MemberLastActivity
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetMessage() // Should return zero value
+	})
+
+}
+
+func TestSettersMemberLastActivityEvent(t *testing.T) {
+	t.Run("SetEventName", func(t *testing.T) {
+		obj := &MemberLastActivityEvent{}
+		var fernTestValueEventName MemberLastActivityEventEventName
+		obj.SetEventName(fernTestValueEventName)
+		assert.Equal(t, fernTestValueEventName, obj.EventName)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetID", func(t *testing.T) {
+		obj := &MemberLastActivityEvent{}
+		var fernTestValueID string
+		obj.SetID(fernTestValueID)
+		assert.Equal(t, fernTestValueID, obj.ID)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+}
+
+func TestGettersMemberLastActivityEvent(t *testing.T) {
+	t.Run("GetEventName", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &MemberLastActivityEvent{}
+		var expected MemberLastActivityEventEventName
+		obj.EventName = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetEventName(), "getter should return the property value")
+	})
+
+	t.Run("GetEventName_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *MemberLastActivityEvent
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetEventName() // Should return zero value
+	})
+
+	t.Run("GetID", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &MemberLastActivityEvent{}
+		var expected string
+		obj.ID = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetID(), "getter should return the property value")
+	})
+
+	t.Run("GetID_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *MemberLastActivityEvent
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetID() // Should return zero value
+	})
+
+}
+
+func TestSettersMarkExplicitMemberLastActivityEvent(t *testing.T) {
+	t.Run("SetEventName_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &MemberLastActivityEvent{}
+		var fernTestValueEventName MemberLastActivityEventEventName
+
+		// Act
+		obj.SetEventName(fernTestValueEventName)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetID_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &MemberLastActivityEvent{}
+		var fernTestValueID string
+
+		// Act
+		obj.SetID(fernTestValueID)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+}
+
 func TestSettersMemberLastActivityMessage(t *testing.T) {
 	t.Run("SetAuthor", func(t *testing.T) {
 		obj := &MemberLastActivityMessage{}
@@ -2632,14 +2857,6 @@ func TestSettersMemberLastActivityMessage(t *testing.T) {
 		var fernTestValuePlainContent *string
 		obj.SetPlainContent(fernTestValuePlainContent)
 		assert.Equal(t, fernTestValuePlainContent, obj.PlainContent)
-		assert.NotNil(t, obj.explicitFields)
-	})
-
-	t.Run("SetType", func(t *testing.T) {
-		obj := &MemberLastActivityMessage{}
-		var fernTestValueType MemberLastActivityMessageType
-		obj.SetType(fernTestValueType)
-		assert.Equal(t, fernTestValueType, obj.Type)
 		assert.NotNil(t, obj.explicitFields)
 	})
 
@@ -2781,29 +2998,6 @@ func TestGettersMemberLastActivityMessage(t *testing.T) {
 		_ = obj.GetPlainContent() // Should return zero value
 	})
 
-	t.Run("GetType", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &MemberLastActivityMessage{}
-		var expected MemberLastActivityMessageType
-		obj.Type = expected
-
-		// Act & Assert
-		assert.Equal(t, expected, obj.GetType(), "getter should return the property value")
-	})
-
-	t.Run("GetType_NilReceiver", func(t *testing.T) {
-		t.Parallel()
-		var obj *MemberLastActivityMessage
-		// Should not panic - getters should handle nil receiver gracefully
-		defer func() {
-			if r := recover(); r != nil {
-				t.Errorf("Getter panicked on nil receiver: %v", r)
-			}
-		}()
-		_ = obj.GetType() // Should return zero value
-	})
-
 }
 
 func TestSettersMarkExplicitMemberLastActivityMessage(t *testing.T) {
@@ -2939,37 +3133,6 @@ func TestSettersMarkExplicitMemberLastActivityMessage(t *testing.T) {
 
 		// Act
 		obj.SetPlainContent(fernTestValuePlainContent)
-
-		// Assert - object with explicitly set field can be marshaled/unmarshaled
-		bytes, err := json.Marshal(obj)
-		require.NoError(t, err, "marshaling should succeed for test setup")
-
-		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
-		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
-		if len(bytes) > 0 && bytes[0] == '{' {
-			// JSON object - unmarshal into map
-			var unmarshaled map[string]interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		} else {
-			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
-			var unmarshaled interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		}
-
-		// Note: This does not explicitly assert the presence of a specific JSON field
-		// It verifies that setting a field via setter allows successful JSON round-trip
-	})
-
-	t.Run("SetType_MarksExplicit", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &MemberLastActivityMessage{}
-		var fernTestValueType MemberLastActivityMessageType
-
-		// Act
-		obj.SetType(fernTestValueType)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -5631,6 +5794,39 @@ func TestJSONMarshalingMember(t *testing.T) {
 	})
 }
 
+func TestJSONMarshalingMemberLastActivityEvent(t *testing.T) {
+	t.Run("MarshalUnmarshal", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &MemberLastActivityEvent{}
+
+		// Act - Marshal to JSON
+		data, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed")
+		assert.NotNil(t, data, "marshaled data should not be nil")
+		assert.NotEmpty(t, data, "marshaled data should not be empty")
+
+		// Unmarshal back and verify round-trip
+		var unmarshaled MemberLastActivityEvent
+		err = json.Unmarshal(data, &unmarshaled)
+		assert.NoError(t, err, "round-trip unmarshal should succeed")
+	})
+
+	t.Run("UnmarshalInvalidJSON", func(t *testing.T) {
+		t.Parallel()
+		var obj MemberLastActivityEvent
+		err := json.Unmarshal([]byte(`{invalid json}`), &obj)
+		assert.Error(t, err, "unmarshaling invalid JSON should return an error")
+	})
+
+	t.Run("UnmarshalEmptyObject", func(t *testing.T) {
+		t.Parallel()
+		var obj MemberLastActivityEvent
+		err := json.Unmarshal([]byte(`{}`), &obj)
+		assert.NoError(t, err, "unmarshaling empty object should succeed")
+	})
+}
+
 func TestJSONMarshalingMemberLastActivityMessage(t *testing.T) {
 	t.Run("MarshalUnmarshal", func(t *testing.T) {
 		t.Parallel()
@@ -6173,6 +6369,22 @@ func TestStringMember(t *testing.T) {
 	})
 }
 
+func TestStringMemberLastActivityEvent(t *testing.T) {
+	t.Run("StringMethod", func(t *testing.T) {
+		t.Parallel()
+		obj := &MemberLastActivityEvent{}
+		result := obj.String()
+		assert.NotEmpty(t, result, "String() should return a non-empty representation")
+	})
+
+	t.Run("StringMethod_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *MemberLastActivityEvent
+		result := obj.String()
+		assert.Equal(t, "<nil>", result, "String() should return <nil> for nil receiver")
+	})
+}
+
 func TestStringMemberLastActivityMessage(t *testing.T) {
 	t.Run("StringMethod", func(t *testing.T) {
 		t.Parallel()
@@ -6602,21 +6814,49 @@ func TestEnumMemberAccessLevel(t *testing.T) {
 	})
 }
 
-func TestEnumMemberLastActivityMessageType(t *testing.T) {
-	t.Run("NewFromString_message", func(t *testing.T) {
+func TestEnumMemberLastActivityEventEventName(t *testing.T) {
+	t.Run("NewFromString_payment_completed", func(t *testing.T) {
 		t.Parallel()
-		val, err := NewMemberLastActivityMessageTypeFromString("message")
+		val, err := NewMemberLastActivityEventEventNameFromString("payment.completed")
 		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, MemberLastActivityMessageType("message"), val, "enum value should match expected wire value")
+		assert.Equal(t, MemberLastActivityEventEventName("payment.completed"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_payment_disputed", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewMemberLastActivityEventEventNameFromString("payment.disputed")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, MemberLastActivityEventEventName("payment.disputed"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_payment_resolution_created", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewMemberLastActivityEventEventNameFromString("payment.resolution.created")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, MemberLastActivityEventEventName("payment.resolution.created"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_pixel_checkout_started", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewMemberLastActivityEventEventNameFromString("pixel.checkout_started")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, MemberLastActivityEventEventName("pixel.checkout_started"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_pixel_custom", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewMemberLastActivityEventEventNameFromString("pixel.custom")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, MemberLastActivityEventEventName("pixel.custom"), val, "enum value should match expected wire value")
 	})
 
 	t.Run("NewFromString_Invalid", func(t *testing.T) {
-		_, err := NewMemberLastActivityMessageTypeFromString("invalid_value_that_does_not_exist")
+		_, err := NewMemberLastActivityEventEventNameFromString("invalid_value_that_does_not_exist")
 		assert.Error(t, err)
 	})
 
 	t.Run("Ptr", func(t *testing.T) {
-		val, err := NewMemberLastActivityMessageTypeFromString("message")
+		val, err := NewMemberLastActivityEventEventNameFromString("payment.completed")
 		assert.NoError(t, err)
 		ptr := val.Ptr()
 		assert.NotNil(t, ptr)
@@ -6955,6 +7195,29 @@ func TestExtraPropertiesMember(t *testing.T) {
 	t.Run("GetExtraProperties_NilReceiver", func(t *testing.T) {
 		t.Parallel()
 		var obj *Member
+		extraProps := obj.GetExtraProperties()
+		assert.Nil(t, extraProps, "nil receiver should return nil without panicking")
+	})
+}
+
+func TestExtraPropertiesMemberLastActivityEvent(t *testing.T) {
+	t.Run("GetExtraProperties", func(t *testing.T) {
+		t.Parallel()
+		obj := &MemberLastActivityEvent{}
+		// Should not panic when calling GetExtraProperties()
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("GetExtraProperties() panicked: %v", r)
+			}
+		}()
+		extraProps := obj.GetExtraProperties()
+		// Result can be nil or an empty/non-empty map
+		_ = extraProps
+	})
+
+	t.Run("GetExtraProperties_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *MemberLastActivityEvent
 		extraProps := obj.GetExtraProperties()
 		assert.Nil(t, extraProps, "nil receiver should return nil without panicking")
 	})

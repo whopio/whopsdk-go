@@ -768,6 +768,7 @@ const (
 	APIKeyAPIVersionDateTwoThousandTwentySix12083 APIKeyAPIVersionDate = "2026-12-08-3"
 	APIKeyAPIVersionDateTwoThousandTwentySix12084 APIKeyAPIVersionDate = "2026-12-08-4"
 	APIKeyAPIVersionDateTwoThousandTwentySix12085 APIKeyAPIVersionDate = "2026-12-08-5"
+	APIKeyAPIVersionDateTwoThousandTwentySix1209  APIKeyAPIVersionDate = "2026-12-09"
 )
 
 func NewAPIKeyAPIVersionDateFromString(s string) (APIKeyAPIVersionDate, error) {
@@ -1048,6 +1049,8 @@ func NewAPIKeyAPIVersionDateFromString(s string) (APIKeyAPIVersionDate, error) {
 		return APIKeyAPIVersionDateTwoThousandTwentySix12084, nil
 	case "2026-12-08-5":
 		return APIKeyAPIVersionDateTwoThousandTwentySix12085, nil
+	case "2026-12-09":
+		return APIKeyAPIVersionDateTwoThousandTwentySix1209, nil
 	}
 	var t APIKeyAPIVersionDate
 	return "", fmt.Errorf("%s is not a valid %T", s, t)
@@ -1861,6 +1864,7 @@ const (
 	CreateAPIKeysRequestAPIVersionDateTwoThousandTwentySix12083 CreateAPIKeysRequestAPIVersionDate = "2026-12-08-3"
 	CreateAPIKeysRequestAPIVersionDateTwoThousandTwentySix12084 CreateAPIKeysRequestAPIVersionDate = "2026-12-08-4"
 	CreateAPIKeysRequestAPIVersionDateTwoThousandTwentySix12085 CreateAPIKeysRequestAPIVersionDate = "2026-12-08-5"
+	CreateAPIKeysRequestAPIVersionDateTwoThousandTwentySix1209  CreateAPIKeysRequestAPIVersionDate = "2026-12-09"
 )
 
 func NewCreateAPIKeysRequestAPIVersionDateFromString(s string) (CreateAPIKeysRequestAPIVersionDate, error) {
@@ -2141,6 +2145,8 @@ func NewCreateAPIKeysRequestAPIVersionDateFromString(s string) (CreateAPIKeysReq
 		return CreateAPIKeysRequestAPIVersionDateTwoThousandTwentySix12084, nil
 	case "2026-12-08-5":
 		return CreateAPIKeysRequestAPIVersionDateTwoThousandTwentySix12085, nil
+	case "2026-12-09":
+		return CreateAPIKeysRequestAPIVersionDateTwoThousandTwentySix1209, nil
 	}
 	var t CreateAPIKeysRequestAPIVersionDate
 	return "", fmt.Errorf("%s is not a valid %T", s, t)
@@ -3256,6 +3262,7 @@ const (
 	UpdateAPIKeysRequestAPIVersionDateTwoThousandTwentySix12083 UpdateAPIKeysRequestAPIVersionDate = "2026-12-08-3"
 	UpdateAPIKeysRequestAPIVersionDateTwoThousandTwentySix12084 UpdateAPIKeysRequestAPIVersionDate = "2026-12-08-4"
 	UpdateAPIKeysRequestAPIVersionDateTwoThousandTwentySix12085 UpdateAPIKeysRequestAPIVersionDate = "2026-12-08-5"
+	UpdateAPIKeysRequestAPIVersionDateTwoThousandTwentySix1209  UpdateAPIKeysRequestAPIVersionDate = "2026-12-09"
 )
 
 func NewUpdateAPIKeysRequestAPIVersionDateFromString(s string) (UpdateAPIKeysRequestAPIVersionDate, error) {
@@ -3536,6 +3543,8 @@ func NewUpdateAPIKeysRequestAPIVersionDateFromString(s string) (UpdateAPIKeysReq
 		return UpdateAPIKeysRequestAPIVersionDateTwoThousandTwentySix12084, nil
 	case "2026-12-08-5":
 		return UpdateAPIKeysRequestAPIVersionDateTwoThousandTwentySix12085, nil
+	case "2026-12-09":
+		return UpdateAPIKeysRequestAPIVersionDateTwoThousandTwentySix1209, nil
 	}
 	var t UpdateAPIKeysRequestAPIVersionDate
 	return "", fmt.Errorf("%s is not a valid %T", s, t)

@@ -418,8 +418,8 @@ type Member struct {
 	JoinedAt string `json:"joined_at" url:"joined_at"`
 	// When the member last opened the account's content, as an ISO 8601 timestamp. `null` if they never have.
 	LastAccessedAt *string `json:"last_accessed_at,omitempty" url:"last_accessed_at,omitempty"`
-	// What happened at `last_activity_at`: a message in the member's support chat. `type` says which kind of activity it is. `null` without `support_chat:read` on the account, or when `last_activity_at` is `null`.
-	LastActivity *MemberLastActivityMessage `json:"last_activity,omitempty" url:"last_activity,omitempty"`
+	// What happened at `last_activity_at`: a message in the member's support chat, or an event such as a successful payment. `type` says which kind of activity it is. `null` without `support_chat:read` on the account, or when `last_activity_at` is `null`.
+	LastActivity *MemberLastActivity `json:"last_activity,omitempty" url:"last_activity,omitempty"`
 	// When the member and the account last interacted, as an ISO 8601 timestamp. For example, a message in the member's support chat.
 	LastActivityAt *string `json:"last_activity_at,omitempty" url:"last_activity_at,omitempty"`
 	// Your own key-value data stored on this member. `null` when none is set.
@@ -520,7 +520,7 @@ func (m *Member) GetLastAccessedAt() *string {
 	return m.LastAccessedAt
 }
 
-func (m *Member) GetLastActivity() *MemberLastActivityMessage {
+func (m *Member) GetLastActivity() *MemberLastActivity {
 	if m == nil {
 		return nil
 	}
@@ -692,7 +692,7 @@ func (m *Member) SetLastAccessedAt(lastAccessedAt *string) {
 
 // SetLastActivity sets the LastActivity field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (m *Member) SetLastActivity(lastActivity *MemberLastActivityMessage) {
+func (m *Member) SetLastActivity(lastActivity *MemberLastActivity) {
 	m.LastActivity = lastActivity
 	m.require(memberFieldLastActivity)
 }
@@ -849,13 +849,275 @@ func (m MemberAccessLevel) Ptr() *MemberAccessLevel {
 	return &m
 }
 
+// What happened at the member's `last_activity_at`. `type` says which kind it is.
+type MemberLastActivity struct {
+	Type    string
+	Event   *MemberLastActivityEvent
+	Message *MemberLastActivityMessage
+
+	rawJSON json.RawMessage
+}
+
+func (m *MemberLastActivity) GetType() string {
+	if m == nil {
+		return ""
+	}
+	return m.Type
+}
+
+func (m *MemberLastActivity) GetEvent() *MemberLastActivityEvent {
+	if m == nil {
+		return nil
+	}
+	return m.Event
+}
+
+func (m *MemberLastActivity) GetMessage() *MemberLastActivityMessage {
+	if m == nil {
+		return nil
+	}
+	return m.Message
+}
+
+func (m *MemberLastActivity) UnmarshalJSON(data []byte) error {
+	var unmarshaler struct {
+		Type string `json:"type"`
+	}
+	if err := json.Unmarshal(data, &unmarshaler); err != nil {
+		return err
+	}
+	m.Type = unmarshaler.Type
+	if unmarshaler.Type == "" {
+		return fmt.Errorf("%T did not include discriminant type", m)
+	}
+	switch unmarshaler.Type {
+	case "event":
+		value := new(MemberLastActivityEvent)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		m.Event = value
+	case "message":
+		value := new(MemberLastActivityMessage)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		m.Message = value
+	}
+	m.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (m MemberLastActivity) MarshalJSON() ([]byte, error) {
+	if err := m.validate(); err != nil {
+		return nil, err
+	}
+	if m.Event != nil {
+		return internal.MarshalJSONWithExtraProperty(m.Event, "type", "event")
+	}
+	if m.Message != nil {
+		return internal.MarshalJSONWithExtraProperty(m.Message, "type", "message")
+	}
+	if len(m.rawJSON) > 0 {
+		return m.rawJSON, nil
+	}
+	return nil, fmt.Errorf("type %T does not define a non-empty union type", m)
+}
+
+type MemberLastActivityVisitor interface {
+	VisitEvent(*MemberLastActivityEvent) error
+	VisitMessage(*MemberLastActivityMessage) error
+}
+
+func (m *MemberLastActivity) Accept(visitor MemberLastActivityVisitor) error {
+	if m.Event != nil {
+		return visitor.VisitEvent(m.Event)
+	}
+	if m.Message != nil {
+		return visitor.VisitMessage(m.Message)
+	}
+	return fmt.Errorf("type %T does not define a non-empty union type", m)
+}
+
+func (m *MemberLastActivity) validate() error {
+	if m == nil {
+		return fmt.Errorf("type %T is nil", m)
+	}
+	var fields []string
+	if m.Event != nil {
+		fields = append(fields, "event")
+	}
+	if m.Message != nil {
+		fields = append(fields, "message")
+	}
+	if len(fields) == 0 {
+		if m.Type != "" {
+			if len(m.rawJSON) > 0 {
+				return nil
+			}
+			return fmt.Errorf("type %T defines a discriminant set to %q but the field is not set", m, m.Type)
+		}
+		return fmt.Errorf("type %T is empty", m)
+	}
+	if len(fields) > 1 {
+		return fmt.Errorf("type %T defines values for %s, but only one value is allowed", m, fields)
+	}
+	if m.Type != "" {
+		field := fields[0]
+		if m.Type != field {
+			return fmt.Errorf(
+				"type %T defines a discriminant set to %q, but it does not match the %T field; either remove or update the discriminant to match",
+				m,
+				m.Type,
+				m,
+			)
+		}
+	}
+	return nil
+}
+
+var (
+	memberLastActivityEventFieldEventName = big.NewInt(1 << 0)
+	memberLastActivityEventFieldID        = big.NewInt(1 << 1)
+)
+
+type MemberLastActivityEvent struct {
+	// The event.
+	EventName MemberLastActivityEventEventName `json:"event_name" url:"event_name"`
+	// The event ID.
+	ID string `json:"id" url:"id"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (m *MemberLastActivityEvent) GetEventName() MemberLastActivityEventEventName {
+	if m == nil {
+		return ""
+	}
+	return m.EventName
+}
+
+func (m *MemberLastActivityEvent) GetID() string {
+	if m == nil {
+		return ""
+	}
+	return m.ID
+}
+
+func (m *MemberLastActivityEvent) GetExtraProperties() map[string]interface{} {
+	if m == nil {
+		return nil
+	}
+	return m.extraProperties
+}
+
+func (m *MemberLastActivityEvent) require(field *big.Int) {
+	next := new(big.Int)
+	if m.explicitFields != nil {
+		next.Set(m.explicitFields)
+	}
+	next.Or(next, field)
+	m.explicitFields = next
+}
+
+// SetEventName sets the EventName field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (m *MemberLastActivityEvent) SetEventName(eventName MemberLastActivityEventEventName) {
+	m.EventName = eventName
+	m.require(memberLastActivityEventFieldEventName)
+}
+
+// SetID sets the ID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (m *MemberLastActivityEvent) SetID(id string) {
+	m.ID = id
+	m.require(memberLastActivityEventFieldID)
+}
+
+func (m *MemberLastActivityEvent) UnmarshalJSON(data []byte) error {
+	type unmarshaler MemberLastActivityEvent
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*m = MemberLastActivityEvent(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *m)
+	if err != nil {
+		return err
+	}
+	m.extraProperties = extraProperties
+	m.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (m *MemberLastActivityEvent) MarshalJSON() ([]byte, error) {
+	type embed MemberLastActivityEvent
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*m),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, m.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (m *MemberLastActivityEvent) String() string {
+	if m == nil {
+		return "<nil>"
+	}
+	if len(m.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(m.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(m); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", m)
+}
+
+// The event.
+type MemberLastActivityEventEventName string
+
+const (
+	MemberLastActivityEventEventNamePaymentCompleted         MemberLastActivityEventEventName = "payment.completed"
+	MemberLastActivityEventEventNamePaymentDisputed          MemberLastActivityEventEventName = "payment.disputed"
+	MemberLastActivityEventEventNamePaymentResolutionCreated MemberLastActivityEventEventName = "payment.resolution.created"
+	MemberLastActivityEventEventNamePixelCheckoutStarted     MemberLastActivityEventEventName = "pixel.checkout_started"
+	MemberLastActivityEventEventNamePixelCustom              MemberLastActivityEventEventName = "pixel.custom"
+)
+
+func NewMemberLastActivityEventEventNameFromString(s string) (MemberLastActivityEventEventName, error) {
+	switch s {
+	case "payment.completed":
+		return MemberLastActivityEventEventNamePaymentCompleted, nil
+	case "payment.disputed":
+		return MemberLastActivityEventEventNamePaymentDisputed, nil
+	case "payment.resolution.created":
+		return MemberLastActivityEventEventNamePaymentResolutionCreated, nil
+	case "pixel.checkout_started":
+		return MemberLastActivityEventEventNamePixelCheckoutStarted, nil
+	case "pixel.custom":
+		return MemberLastActivityEventEventNamePixelCustom, nil
+	}
+	var t MemberLastActivityEventEventName
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (m MemberLastActivityEventEventName) Ptr() *MemberLastActivityEventEventName {
+	return &m
+}
+
 var (
 	memberLastActivityMessageFieldAuthor       = big.NewInt(1 << 0)
 	memberLastActivityMessageFieldChannelID    = big.NewInt(1 << 1)
 	memberLastActivityMessageFieldCreatedAt    = big.NewInt(1 << 2)
 	memberLastActivityMessageFieldID           = big.NewInt(1 << 3)
 	memberLastActivityMessageFieldPlainContent = big.NewInt(1 << 4)
-	memberLastActivityMessageFieldType         = big.NewInt(1 << 5)
 )
 
 // memberLastActivityMessageNullableFields maps the wire names of MemberLastActivityMessage's nullable fields (required or optional) to their field bits.
@@ -875,8 +1137,6 @@ type MemberLastActivityMessage struct {
 	ID string `json:"id" url:"id"`
 	// The message text without formatting. `null` when the message has no text, such as an attachment on its own.
 	PlainContent *string `json:"plain_content,omitempty" url:"plain_content,omitempty"`
-	// Always `message`.
-	Type MemberLastActivityMessageType `json:"type" url:"type"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -918,13 +1178,6 @@ func (m *MemberLastActivityMessage) GetPlainContent() *string {
 		return nil
 	}
 	return m.PlainContent
-}
-
-func (m *MemberLastActivityMessage) GetType() MemberLastActivityMessageType {
-	if m == nil {
-		return ""
-	}
-	return m.Type
 }
 
 func (m *MemberLastActivityMessage) GetExtraProperties() map[string]interface{} {
@@ -978,13 +1231,6 @@ func (m *MemberLastActivityMessage) SetPlainContent(plainContent *string) {
 	m.require(memberLastActivityMessageFieldPlainContent)
 }
 
-// SetType sets the Type field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (m *MemberLastActivityMessage) SetType(type_ MemberLastActivityMessageType) {
-	m.Type = type_
-	m.require(memberLastActivityMessageFieldType)
-}
-
 func (m *MemberLastActivityMessage) UnmarshalJSON(data []byte) error {
 	type unmarshaler MemberLastActivityMessage
 	var value unmarshaler
@@ -1032,26 +1278,6 @@ func (m *MemberLastActivityMessage) String() string {
 		return value
 	}
 	return fmt.Sprintf("%#v", m)
-}
-
-// Always `message`.
-type MemberLastActivityMessageType string
-
-const (
-	MemberLastActivityMessageTypeMessage MemberLastActivityMessageType = "message"
-)
-
-func NewMemberLastActivityMessageTypeFromString(s string) (MemberLastActivityMessageType, error) {
-	switch s {
-	case "message":
-		return MemberLastActivityMessageTypeMessage, nil
-	}
-	var t MemberLastActivityMessageType
-	return "", fmt.Errorf("%s is not a valid %T", s, t)
-}
-
-func (m MemberLastActivityMessageType) Ptr() *MemberLastActivityMessageType {
-	return &m
 }
 
 // The member's latest lifecycle state on the account, derived from their memberships, such as `paid_subscriber`, `canceling`, or `churned`. `null` until it is first computed.
