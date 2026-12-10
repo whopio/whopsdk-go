@@ -618,7 +618,7 @@ type RecommendedAction struct {
 	ExperimentID *string `json:"experiment_id,omitempty" url:"experiment_id,omitempty"`
 	// Recommended action ID, prefixed `reca_`.
 	ID string `json:"id" url:"id"`
-	// The change the action makes when it runs, to show before running it. `type` picks the shape. New types can be added, so skip a preview whose `type` you do not know. `null` while the action is `preparing`, or when the action has nothing to show.
+	// The change the action makes when it runs, to show before running it. A website change has `app_id`, a checkout change `plan_id`, an email `html` and a video ad `video_url`. New shapes can be added, so skip a preview you do not recognize. `null` while the action is `preparing`, or when the action has nothing to show.
 	Preview *RecommendedActionPreview `json:"preview,omitempty" url:"preview,omitempty"`
 	// Why Whop recommends the action, written for the account owner.
 	Reasoning string `json:"reasoning" url:"reasoning"`
@@ -920,6 +920,210 @@ func (r *RecommendedAction) String() string {
 		return value
 	}
 	return fmt.Sprintf("%#v", r)
+}
+
+var (
+	recommendedActionAdVideoPreviewFieldCallToAction = big.NewInt(1 << 0)
+	recommendedActionAdVideoPreviewFieldHeadline     = big.NewInt(1 << 1)
+	recommendedActionAdVideoPreviewFieldPrimaryText  = big.NewInt(1 << 2)
+	recommendedActionAdVideoPreviewFieldURL          = big.NewInt(1 << 3)
+	recommendedActionAdVideoPreviewFieldVideoID      = big.NewInt(1 << 4)
+	recommendedActionAdVideoPreviewFieldVideoURL     = big.NewInt(1 << 5)
+)
+
+type RecommendedActionAdVideoPreview struct {
+	// Button on the ad.
+	CallToAction RecommendedActionAdVideoPreviewCallToAction `json:"call_to_action" url:"call_to_action"`
+	// Words shown under the video, such as `Meal plans that fit your week`.
+	Headline string `json:"headline" url:"headline"`
+	// Sentence shown beside the video.
+	PrimaryText string `json:"primary_text" url:"primary_text"`
+	// Page the ad links to.
+	URL string `json:"url" url:"url"`
+	// File ID of the ad's video, prefixed `file_`. Running the action launches a new ad campaign with this video ad.
+	VideoID string `json:"video_id" url:"video_id"`
+	// URL the ad's video plays from.
+	VideoURL string `json:"video_url" url:"video_url"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (r *RecommendedActionAdVideoPreview) GetCallToAction() RecommendedActionAdVideoPreviewCallToAction {
+	if r == nil {
+		return ""
+	}
+	return r.CallToAction
+}
+
+func (r *RecommendedActionAdVideoPreview) GetHeadline() string {
+	if r == nil {
+		return ""
+	}
+	return r.Headline
+}
+
+func (r *RecommendedActionAdVideoPreview) GetPrimaryText() string {
+	if r == nil {
+		return ""
+	}
+	return r.PrimaryText
+}
+
+func (r *RecommendedActionAdVideoPreview) GetURL() string {
+	if r == nil {
+		return ""
+	}
+	return r.URL
+}
+
+func (r *RecommendedActionAdVideoPreview) GetVideoID() string {
+	if r == nil {
+		return ""
+	}
+	return r.VideoID
+}
+
+func (r *RecommendedActionAdVideoPreview) GetVideoURL() string {
+	if r == nil {
+		return ""
+	}
+	return r.VideoURL
+}
+
+func (r *RecommendedActionAdVideoPreview) GetExtraProperties() map[string]interface{} {
+	if r == nil {
+		return nil
+	}
+	return r.extraProperties
+}
+
+func (r *RecommendedActionAdVideoPreview) require(field *big.Int) {
+	next := new(big.Int)
+	if r.explicitFields != nil {
+		next.Set(r.explicitFields)
+	}
+	next.Or(next, field)
+	r.explicitFields = next
+}
+
+// SetCallToAction sets the CallToAction field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (r *RecommendedActionAdVideoPreview) SetCallToAction(callToAction RecommendedActionAdVideoPreviewCallToAction) {
+	r.CallToAction = callToAction
+	r.require(recommendedActionAdVideoPreviewFieldCallToAction)
+}
+
+// SetHeadline sets the Headline field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (r *RecommendedActionAdVideoPreview) SetHeadline(headline string) {
+	r.Headline = headline
+	r.require(recommendedActionAdVideoPreviewFieldHeadline)
+}
+
+// SetPrimaryText sets the PrimaryText field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (r *RecommendedActionAdVideoPreview) SetPrimaryText(primaryText string) {
+	r.PrimaryText = primaryText
+	r.require(recommendedActionAdVideoPreviewFieldPrimaryText)
+}
+
+// SetURL sets the URL field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (r *RecommendedActionAdVideoPreview) SetURL(url string) {
+	r.URL = url
+	r.require(recommendedActionAdVideoPreviewFieldURL)
+}
+
+// SetVideoID sets the VideoID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (r *RecommendedActionAdVideoPreview) SetVideoID(videoID string) {
+	r.VideoID = videoID
+	r.require(recommendedActionAdVideoPreviewFieldVideoID)
+}
+
+// SetVideoURL sets the VideoURL field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (r *RecommendedActionAdVideoPreview) SetVideoURL(videoURL string) {
+	r.VideoURL = videoURL
+	r.require(recommendedActionAdVideoPreviewFieldVideoURL)
+}
+
+func (r *RecommendedActionAdVideoPreview) UnmarshalJSON(data []byte) error {
+	type unmarshaler RecommendedActionAdVideoPreview
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*r = RecommendedActionAdVideoPreview(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *r)
+	if err != nil {
+		return err
+	}
+	r.extraProperties = extraProperties
+	r.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (r *RecommendedActionAdVideoPreview) MarshalJSON() ([]byte, error) {
+	type embed RecommendedActionAdVideoPreview
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*r),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, r.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (r *RecommendedActionAdVideoPreview) String() string {
+	if r == nil {
+		return "<nil>"
+	}
+	if len(r.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(r.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(r); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", r)
+}
+
+// Button on the ad.
+type RecommendedActionAdVideoPreviewCallToAction string
+
+const (
+	RecommendedActionAdVideoPreviewCallToActionShopNow   RecommendedActionAdVideoPreviewCallToAction = "shop_now"
+	RecommendedActionAdVideoPreviewCallToActionLearnMore RecommendedActionAdVideoPreviewCallToAction = "learn_more"
+	RecommendedActionAdVideoPreviewCallToActionSignUp    RecommendedActionAdVideoPreviewCallToAction = "sign_up"
+	RecommendedActionAdVideoPreviewCallToActionSubscribe RecommendedActionAdVideoPreviewCallToAction = "subscribe"
+	RecommendedActionAdVideoPreviewCallToActionGetOffer  RecommendedActionAdVideoPreviewCallToAction = "get_offer"
+)
+
+func NewRecommendedActionAdVideoPreviewCallToActionFromString(s string) (RecommendedActionAdVideoPreviewCallToAction, error) {
+	switch s {
+	case "shop_now":
+		return RecommendedActionAdVideoPreviewCallToActionShopNow, nil
+	case "learn_more":
+		return RecommendedActionAdVideoPreviewCallToActionLearnMore, nil
+	case "sign_up":
+		return RecommendedActionAdVideoPreviewCallToActionSignUp, nil
+	case "subscribe":
+		return RecommendedActionAdVideoPreviewCallToActionSubscribe, nil
+	case "get_offer":
+		return RecommendedActionAdVideoPreviewCallToActionGetOffer, nil
+	}
+	var t RecommendedActionAdVideoPreviewCallToAction
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (r RecommendedActionAdVideoPreviewCallToAction) Ptr() *RecommendedActionAdVideoPreviewCallToAction {
+	return &r
 }
 
 var (
@@ -1420,11 +1624,12 @@ func (r *RecommendedActionEmailPreview) String() string {
 	return fmt.Sprintf("%#v", r)
 }
 
-// The change a recommended action makes when it runs, to show before running it. A website change has `app_id`. A checkout change has `plan_id`. An email has `html`. New shapes can be added, so skip a preview you do not recognize.
+// The change a recommended action makes when it runs, to show before running it. A website change has `app_id`. A checkout change has `plan_id`. An email has `html`. A video ad has `video_url`. New shapes can be added, so skip a preview you do not recognize.
 type RecommendedActionPreview struct {
 	RecommendedActionWebsitePreview        *RecommendedActionWebsitePreview
 	RecommendedActionCheckoutChangePreview *RecommendedActionCheckoutChangePreview
 	RecommendedActionEmailPreview          *RecommendedActionEmailPreview
+	RecommendedActionAdVideoPreview        *RecommendedActionAdVideoPreview
 
 	typ string
 }
@@ -1448,6 +1653,13 @@ func (r *RecommendedActionPreview) GetRecommendedActionEmailPreview() *Recommend
 		return nil
 	}
 	return r.RecommendedActionEmailPreview
+}
+
+func (r *RecommendedActionPreview) GetRecommendedActionAdVideoPreview() *RecommendedActionAdVideoPreview {
+	if r == nil {
+		return nil
+	}
+	return r.RecommendedActionAdVideoPreview
 }
 
 func (r *RecommendedActionPreview) UnmarshalJSON(data []byte) error {
@@ -1475,6 +1687,14 @@ func (r *RecommendedActionPreview) UnmarshalJSON(data []byte) error {
 			return nil
 		}
 	}
+	if internal.MatchesObjectKeys(data, []string{"call_to_action", "headline", "primary_text", "url", "video_id", "video_url"}, []string{"call_to_action", "headline", "primary_text", "url", "video_id", "video_url"}) {
+		valueRecommendedActionAdVideoPreview := new(RecommendedActionAdVideoPreview)
+		if err := json.Unmarshal(data, &valueRecommendedActionAdVideoPreview); err == nil {
+			r.typ = "RecommendedActionAdVideoPreview"
+			r.RecommendedActionAdVideoPreview = valueRecommendedActionAdVideoPreview
+			return nil
+		}
+	}
 	if internal.HasObjectKeys(data, []string{"app_id", "changed_resources", "draft_build_id", "page_paths"}) {
 		valueRecommendedActionWebsitePreview := new(RecommendedActionWebsitePreview)
 		if err := json.Unmarshal(data, &valueRecommendedActionWebsitePreview); err == nil {
@@ -1499,6 +1719,14 @@ func (r *RecommendedActionPreview) UnmarshalJSON(data []byte) error {
 			return nil
 		}
 	}
+	if internal.HasObjectKeys(data, []string{"call_to_action", "headline", "primary_text", "url", "video_id", "video_url"}) {
+		valueRecommendedActionAdVideoPreview := new(RecommendedActionAdVideoPreview)
+		if err := json.Unmarshal(data, &valueRecommendedActionAdVideoPreview); err == nil {
+			r.typ = "RecommendedActionAdVideoPreview"
+			r.RecommendedActionAdVideoPreview = valueRecommendedActionAdVideoPreview
+			return nil
+		}
+	}
 	valueRecommendedActionWebsitePreview := new(RecommendedActionWebsitePreview)
 	if err := json.Unmarshal(data, &valueRecommendedActionWebsitePreview); err == nil {
 		r.typ = "RecommendedActionWebsitePreview"
@@ -1517,6 +1745,12 @@ func (r *RecommendedActionPreview) UnmarshalJSON(data []byte) error {
 		r.RecommendedActionEmailPreview = valueRecommendedActionEmailPreview
 		return nil
 	}
+	valueRecommendedActionAdVideoPreview := new(RecommendedActionAdVideoPreview)
+	if err := json.Unmarshal(data, &valueRecommendedActionAdVideoPreview); err == nil {
+		r.typ = "RecommendedActionAdVideoPreview"
+		r.RecommendedActionAdVideoPreview = valueRecommendedActionAdVideoPreview
+		return nil
+	}
 	return fmt.Errorf("%s cannot be deserialized as a %T", data, r)
 }
 
@@ -1530,6 +1764,9 @@ func (r RecommendedActionPreview) MarshalJSON() ([]byte, error) {
 	if r.typ == "RecommendedActionEmailPreview" || r.RecommendedActionEmailPreview != nil {
 		return json.Marshal(r.RecommendedActionEmailPreview)
 	}
+	if r.typ == "RecommendedActionAdVideoPreview" || r.RecommendedActionAdVideoPreview != nil {
+		return json.Marshal(r.RecommendedActionAdVideoPreview)
+	}
 	return nil, fmt.Errorf("type %T does not include a non-empty union type", r)
 }
 
@@ -1537,6 +1774,7 @@ type RecommendedActionPreviewVisitor interface {
 	VisitRecommendedActionWebsitePreview(*RecommendedActionWebsitePreview) error
 	VisitRecommendedActionCheckoutChangePreview(*RecommendedActionCheckoutChangePreview) error
 	VisitRecommendedActionEmailPreview(*RecommendedActionEmailPreview) error
+	VisitRecommendedActionAdVideoPreview(*RecommendedActionAdVideoPreview) error
 }
 
 func (r *RecommendedActionPreview) Accept(visitor RecommendedActionPreviewVisitor) error {
@@ -1548,6 +1786,9 @@ func (r *RecommendedActionPreview) Accept(visitor RecommendedActionPreviewVisito
 	}
 	if r.typ == "RecommendedActionEmailPreview" || r.RecommendedActionEmailPreview != nil {
 		return visitor.VisitRecommendedActionEmailPreview(r.RecommendedActionEmailPreview)
+	}
+	if r.typ == "RecommendedActionAdVideoPreview" || r.RecommendedActionAdVideoPreview != nil {
+		return visitor.VisitRecommendedActionAdVideoPreview(r.RecommendedActionAdVideoPreview)
 	}
 	return fmt.Errorf("type %T does not include a non-empty union type", r)
 }
@@ -1767,14 +2008,15 @@ func (r RecommendedActionStatus) Ptr() *RecommendedActionStatus {
 type RecommendedActionType string
 
 const (
-	RecommendedActionTypeCreateMessageAutomation RecommendedActionType = "create_message_automation"
-	RecommendedActionTypeCreateEmailAutomation   RecommendedActionType = "create_email_automation"
-	RecommendedActionTypeImproveLandingPage      RecommendedActionType = "improve_landing_page"
-	RecommendedActionTypeFixBrokenWebsite        RecommendedActionType = "fix_broken_website"
-	RecommendedActionTypeCreateWebsite           RecommendedActionType = "create_website"
-	RecommendedActionTypeOptimizeCheckout        RecommendedActionType = "optimize_checkout"
-	RecommendedActionTypeAddPaymentMethod        RecommendedActionType = "add_payment_method"
-	RecommendedActionTypeMakeCheckoutOnbrand     RecommendedActionType = "make_checkout_onbrand"
+	RecommendedActionTypeCreateMessageAutomation   RecommendedActionType = "create_message_automation"
+	RecommendedActionTypeCreateEmailAutomation     RecommendedActionType = "create_email_automation"
+	RecommendedActionTypeImproveLandingPage        RecommendedActionType = "improve_landing_page"
+	RecommendedActionTypeFixBrokenWebsite          RecommendedActionType = "fix_broken_website"
+	RecommendedActionTypeCreateWebsite             RecommendedActionType = "create_website"
+	RecommendedActionTypeOptimizeCheckout          RecommendedActionType = "optimize_checkout"
+	RecommendedActionTypeAddPaymentMethod          RecommendedActionType = "add_payment_method"
+	RecommendedActionTypeMakeCheckoutOnbrand       RecommendedActionType = "make_checkout_onbrand"
+	RecommendedActionTypeCreateAndLaunchAdCampaign RecommendedActionType = "create_and_launch_ad_campaign"
 )
 
 func NewRecommendedActionTypeFromString(s string) (RecommendedActionType, error) {
@@ -1795,6 +2037,8 @@ func NewRecommendedActionTypeFromString(s string) (RecommendedActionType, error)
 		return RecommendedActionTypeAddPaymentMethod, nil
 	case "make_checkout_onbrand":
 		return RecommendedActionTypeMakeCheckoutOnbrand, nil
+	case "create_and_launch_ad_campaign":
+		return RecommendedActionTypeCreateAndLaunchAdCampaign, nil
 	}
 	var t RecommendedActionType
 	return "", fmt.Errorf("%s is not a valid %T", s, t)

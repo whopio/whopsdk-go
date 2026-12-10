@@ -2356,6 +2356,387 @@ func TestSettersMarkExplicitRecommendedAction(t *testing.T) {
 
 }
 
+func TestSettersRecommendedActionAdVideoPreview(t *testing.T) {
+	t.Run("SetCallToAction", func(t *testing.T) {
+		obj := &RecommendedActionAdVideoPreview{}
+		var fernTestValueCallToAction RecommendedActionAdVideoPreviewCallToAction
+		obj.SetCallToAction(fernTestValueCallToAction)
+		assert.Equal(t, fernTestValueCallToAction, obj.CallToAction)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetHeadline", func(t *testing.T) {
+		obj := &RecommendedActionAdVideoPreview{}
+		var fernTestValueHeadline string
+		obj.SetHeadline(fernTestValueHeadline)
+		assert.Equal(t, fernTestValueHeadline, obj.Headline)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetPrimaryText", func(t *testing.T) {
+		obj := &RecommendedActionAdVideoPreview{}
+		var fernTestValuePrimaryText string
+		obj.SetPrimaryText(fernTestValuePrimaryText)
+		assert.Equal(t, fernTestValuePrimaryText, obj.PrimaryText)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetURL", func(t *testing.T) {
+		obj := &RecommendedActionAdVideoPreview{}
+		var fernTestValueURL string
+		obj.SetURL(fernTestValueURL)
+		assert.Equal(t, fernTestValueURL, obj.URL)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetVideoID", func(t *testing.T) {
+		obj := &RecommendedActionAdVideoPreview{}
+		var fernTestValueVideoID string
+		obj.SetVideoID(fernTestValueVideoID)
+		assert.Equal(t, fernTestValueVideoID, obj.VideoID)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetVideoURL", func(t *testing.T) {
+		obj := &RecommendedActionAdVideoPreview{}
+		var fernTestValueVideoURL string
+		obj.SetVideoURL(fernTestValueVideoURL)
+		assert.Equal(t, fernTestValueVideoURL, obj.VideoURL)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+}
+
+func TestGettersRecommendedActionAdVideoPreview(t *testing.T) {
+	t.Run("GetCallToAction", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &RecommendedActionAdVideoPreview{}
+		var expected RecommendedActionAdVideoPreviewCallToAction
+		obj.CallToAction = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetCallToAction(), "getter should return the property value")
+	})
+
+	t.Run("GetCallToAction_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *RecommendedActionAdVideoPreview
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetCallToAction() // Should return zero value
+	})
+
+	t.Run("GetHeadline", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &RecommendedActionAdVideoPreview{}
+		var expected string
+		obj.Headline = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetHeadline(), "getter should return the property value")
+	})
+
+	t.Run("GetHeadline_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *RecommendedActionAdVideoPreview
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetHeadline() // Should return zero value
+	})
+
+	t.Run("GetPrimaryText", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &RecommendedActionAdVideoPreview{}
+		var expected string
+		obj.PrimaryText = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetPrimaryText(), "getter should return the property value")
+	})
+
+	t.Run("GetPrimaryText_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *RecommendedActionAdVideoPreview
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetPrimaryText() // Should return zero value
+	})
+
+	t.Run("GetURL", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &RecommendedActionAdVideoPreview{}
+		var expected string
+		obj.URL = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetURL(), "getter should return the property value")
+	})
+
+	t.Run("GetURL_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *RecommendedActionAdVideoPreview
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetURL() // Should return zero value
+	})
+
+	t.Run("GetVideoID", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &RecommendedActionAdVideoPreview{}
+		var expected string
+		obj.VideoID = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetVideoID(), "getter should return the property value")
+	})
+
+	t.Run("GetVideoID_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *RecommendedActionAdVideoPreview
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetVideoID() // Should return zero value
+	})
+
+	t.Run("GetVideoURL", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &RecommendedActionAdVideoPreview{}
+		var expected string
+		obj.VideoURL = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetVideoURL(), "getter should return the property value")
+	})
+
+	t.Run("GetVideoURL_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *RecommendedActionAdVideoPreview
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetVideoURL() // Should return zero value
+	})
+
+}
+
+func TestSettersMarkExplicitRecommendedActionAdVideoPreview(t *testing.T) {
+	t.Run("SetCallToAction_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &RecommendedActionAdVideoPreview{}
+		var fernTestValueCallToAction RecommendedActionAdVideoPreviewCallToAction
+
+		// Act
+		obj.SetCallToAction(fernTestValueCallToAction)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetHeadline_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &RecommendedActionAdVideoPreview{}
+		var fernTestValueHeadline string
+
+		// Act
+		obj.SetHeadline(fernTestValueHeadline)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetPrimaryText_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &RecommendedActionAdVideoPreview{}
+		var fernTestValuePrimaryText string
+
+		// Act
+		obj.SetPrimaryText(fernTestValuePrimaryText)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetURL_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &RecommendedActionAdVideoPreview{}
+		var fernTestValueURL string
+
+		// Act
+		obj.SetURL(fernTestValueURL)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetVideoID_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &RecommendedActionAdVideoPreview{}
+		var fernTestValueVideoID string
+
+		// Act
+		obj.SetVideoID(fernTestValueVideoID)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetVideoURL_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &RecommendedActionAdVideoPreview{}
+		var fernTestValueVideoURL string
+
+		// Act
+		obj.SetVideoURL(fernTestValueVideoURL)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+}
+
 func TestSettersRecommendedActionChangedResource(t *testing.T) {
 	t.Run("SetID", func(t *testing.T) {
 		obj := &RecommendedActionChangedResource{}
@@ -3160,6 +3541,39 @@ func TestGettersRecommendedActionPreview(t *testing.T) {
 			}
 		}()
 		_ = obj.GetRecommendedActionEmailPreview() // Should return zero value
+	})
+
+	t.Run("GetRecommendedActionAdVideoPreview", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &RecommendedActionPreview{}
+		var expected *RecommendedActionAdVideoPreview
+		obj.RecommendedActionAdVideoPreview = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetRecommendedActionAdVideoPreview(), "getter should return the property value")
+	})
+
+	t.Run("GetRecommendedActionAdVideoPreview_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &RecommendedActionPreview{}
+		obj.RecommendedActionAdVideoPreview = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetRecommendedActionAdVideoPreview(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetRecommendedActionAdVideoPreview_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *RecommendedActionPreview
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetRecommendedActionAdVideoPreview() // Should return zero value
 	})
 
 }
@@ -5440,6 +5854,39 @@ func TestJSONMarshalingRecommendedAction(t *testing.T) {
 	})
 }
 
+func TestJSONMarshalingRecommendedActionAdVideoPreview(t *testing.T) {
+	t.Run("MarshalUnmarshal", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &RecommendedActionAdVideoPreview{}
+
+		// Act - Marshal to JSON
+		data, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed")
+		assert.NotNil(t, data, "marshaled data should not be nil")
+		assert.NotEmpty(t, data, "marshaled data should not be empty")
+
+		// Unmarshal back and verify round-trip
+		var unmarshaled RecommendedActionAdVideoPreview
+		err = json.Unmarshal(data, &unmarshaled)
+		assert.NoError(t, err, "round-trip unmarshal should succeed")
+	})
+
+	t.Run("UnmarshalInvalidJSON", func(t *testing.T) {
+		t.Parallel()
+		var obj RecommendedActionAdVideoPreview
+		err := json.Unmarshal([]byte(`{invalid json}`), &obj)
+		assert.Error(t, err, "unmarshaling invalid JSON should return an error")
+	})
+
+	t.Run("UnmarshalEmptyObject", func(t *testing.T) {
+		t.Parallel()
+		var obj RecommendedActionAdVideoPreview
+		err := json.Unmarshal([]byte(`{}`), &obj)
+		assert.NoError(t, err, "unmarshaling empty object should succeed")
+	})
+}
+
 func TestJSONMarshalingRecommendedActionChangedResource(t *testing.T) {
 	t.Run("MarshalUnmarshal", func(t *testing.T) {
 		t.Parallel()
@@ -6239,6 +6686,22 @@ func TestStringRecommendedAction(t *testing.T) {
 	})
 }
 
+func TestStringRecommendedActionAdVideoPreview(t *testing.T) {
+	t.Run("StringMethod", func(t *testing.T) {
+		t.Parallel()
+		obj := &RecommendedActionAdVideoPreview{}
+		result := obj.String()
+		assert.NotEmpty(t, result, "String() should return a non-empty representation")
+	})
+
+	t.Run("StringMethod_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *RecommendedActionAdVideoPreview
+		result := obj.String()
+		assert.Equal(t, "<nil>", result, "String() should return <nil> for nil receiver")
+	})
+}
+
 func TestStringRecommendedActionChangedResource(t *testing.T) {
 	t.Run("StringMethod", func(t *testing.T) {
 		t.Parallel()
@@ -6600,6 +7063,56 @@ func TestEnumListRecommendedActionsRequestStatusesItem(t *testing.T) {
 	})
 }
 
+func TestEnumRecommendedActionAdVideoPreviewCallToAction(t *testing.T) {
+	t.Run("NewFromString_shop_now", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewRecommendedActionAdVideoPreviewCallToActionFromString("shop_now")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, RecommendedActionAdVideoPreviewCallToAction("shop_now"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_learn_more", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewRecommendedActionAdVideoPreviewCallToActionFromString("learn_more")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, RecommendedActionAdVideoPreviewCallToAction("learn_more"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_sign_up", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewRecommendedActionAdVideoPreviewCallToActionFromString("sign_up")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, RecommendedActionAdVideoPreviewCallToAction("sign_up"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_subscribe", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewRecommendedActionAdVideoPreviewCallToActionFromString("subscribe")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, RecommendedActionAdVideoPreviewCallToAction("subscribe"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_get_offer", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewRecommendedActionAdVideoPreviewCallToActionFromString("get_offer")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, RecommendedActionAdVideoPreviewCallToAction("get_offer"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_Invalid", func(t *testing.T) {
+		_, err := NewRecommendedActionAdVideoPreviewCallToActionFromString("invalid_value_that_does_not_exist")
+		assert.Error(t, err)
+	})
+
+	t.Run("Ptr", func(t *testing.T) {
+		val, err := NewRecommendedActionAdVideoPreviewCallToActionFromString("shop_now")
+		assert.NoError(t, err)
+		ptr := val.Ptr()
+		assert.NotNil(t, ptr)
+		assert.Equal(t, val, *ptr)
+	})
+}
+
 func TestEnumRecommendedActionChangedResourceResourceType(t *testing.T) {
 	t.Run("NewFromString_variant", func(t *testing.T) {
 		t.Parallel()
@@ -6777,6 +7290,13 @@ func TestEnumRecommendedActionType(t *testing.T) {
 		val, err := NewRecommendedActionTypeFromString("make_checkout_onbrand")
 		assert.NoError(t, err, "valid enum value should not return error")
 		assert.Equal(t, RecommendedActionType("make_checkout_onbrand"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_create_and_launch_ad_campaign", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewRecommendedActionTypeFromString("create_and_launch_ad_campaign")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, RecommendedActionType("create_and_launch_ad_campaign"), val, "enum value should match expected wire value")
 	})
 
 	t.Run("NewFromString_Invalid", func(t *testing.T) {
@@ -6980,6 +7500,29 @@ func TestExtraPropertiesRecommendedAction(t *testing.T) {
 	t.Run("GetExtraProperties_NilReceiver", func(t *testing.T) {
 		t.Parallel()
 		var obj *RecommendedAction
+		extraProps := obj.GetExtraProperties()
+		assert.Nil(t, extraProps, "nil receiver should return nil without panicking")
+	})
+}
+
+func TestExtraPropertiesRecommendedActionAdVideoPreview(t *testing.T) {
+	t.Run("GetExtraProperties", func(t *testing.T) {
+		t.Parallel()
+		obj := &RecommendedActionAdVideoPreview{}
+		// Should not panic when calling GetExtraProperties()
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("GetExtraProperties() panicked: %v", r)
+			}
+		}()
+		extraProps := obj.GetExtraProperties()
+		// Result can be nil or an empty/non-empty map
+		_ = extraProps
+	})
+
+	t.Run("GetExtraProperties_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *RecommendedActionAdVideoPreview
 		extraProps := obj.GetExtraProperties()
 		assert.Nil(t, extraProps, "nil receiver should return nil without panicking")
 	})
