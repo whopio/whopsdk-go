@@ -1773,6 +1773,8 @@ const (
 	RecommendedActionTypeFixBrokenWebsite        RecommendedActionType = "fix_broken_website"
 	RecommendedActionTypeCreateWebsite           RecommendedActionType = "create_website"
 	RecommendedActionTypeOptimizeCheckout        RecommendedActionType = "optimize_checkout"
+	RecommendedActionTypeAddPaymentMethod        RecommendedActionType = "add_payment_method"
+	RecommendedActionTypeMakeCheckoutOnbrand     RecommendedActionType = "make_checkout_onbrand"
 )
 
 func NewRecommendedActionTypeFromString(s string) (RecommendedActionType, error) {
@@ -1789,6 +1791,10 @@ func NewRecommendedActionTypeFromString(s string) (RecommendedActionType, error)
 		return RecommendedActionTypeCreateWebsite, nil
 	case "optimize_checkout":
 		return RecommendedActionTypeOptimizeCheckout, nil
+	case "add_payment_method":
+		return RecommendedActionTypeAddPaymentMethod, nil
+	case "make_checkout_onbrand":
+		return RecommendedActionTypeMakeCheckoutOnbrand, nil
 	}
 	var t RecommendedActionType
 	return "", fmt.Errorf("%s is not a valid %T", s, t)
