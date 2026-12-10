@@ -3658,6 +3658,13 @@ func TestEnumExportResource(t *testing.T) {
 		assert.Equal(t, ExportResource("withdrawal_lines"), val, "enum value should match expected wire value")
 	})
 
+	t.Run("NewFromString_wrapped", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewExportResourceFromString("wrapped")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ExportResource("wrapped"), val, "enum value should match expected wire value")
+	})
+
 	t.Run("NewFromString_Invalid", func(t *testing.T) {
 		_, err := NewExportResourceFromString("invalid_value_that_does_not_exist")
 		assert.Error(t, err)
@@ -4038,6 +4045,13 @@ func TestEnumListExportsRequestResource(t *testing.T) {
 		val, err := NewListExportsRequestResourceFromString("withdrawal_lines")
 		assert.NoError(t, err, "valid enum value should not return error")
 		assert.Equal(t, ListExportsRequestResource("withdrawal_lines"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_wrapped", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewListExportsRequestResourceFromString("wrapped")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ListExportsRequestResource("wrapped"), val, "enum value should match expected wire value")
 	})
 
 	t.Run("NewFromString_Invalid", func(t *testing.T) {

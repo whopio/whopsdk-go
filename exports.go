@@ -486,6 +486,7 @@ const (
 	ExportResourceChildCompanies         ExportResource = "child_companies"
 	ExportResourceLedgerLines            ExportResource = "ledger_lines"
 	ExportResourceWithdrawalLines        ExportResource = "withdrawal_lines"
+	ExportResourceWrapped                ExportResource = "wrapped"
 )
 
 func NewExportResourceFromString(s string) (ExportResource, error) {
@@ -566,6 +567,8 @@ func NewExportResourceFromString(s string) (ExportResource, error) {
 		return ExportResourceLedgerLines, nil
 	case "withdrawal_lines":
 		return ExportResourceWithdrawalLines, nil
+	case "wrapped":
+		return ExportResourceWrapped, nil
 	}
 	var t ExportResource
 	return "", fmt.Errorf("%s is not a valid %T", s, t)
@@ -814,6 +817,7 @@ const (
 	ListExportsRequestResourceChildCompanies         ListExportsRequestResource = "child_companies"
 	ListExportsRequestResourceLedgerLines            ListExportsRequestResource = "ledger_lines"
 	ListExportsRequestResourceWithdrawalLines        ListExportsRequestResource = "withdrawal_lines"
+	ListExportsRequestResourceWrapped                ListExportsRequestResource = "wrapped"
 )
 
 func NewListExportsRequestResourceFromString(s string) (ListExportsRequestResource, error) {
@@ -894,6 +898,8 @@ func NewListExportsRequestResourceFromString(s string) (ListExportsRequestResour
 		return ListExportsRequestResourceLedgerLines, nil
 	case "withdrawal_lines":
 		return ListExportsRequestResourceWithdrawalLines, nil
+	case "wrapped":
+		return ListExportsRequestResourceWrapped, nil
 	}
 	var t ListExportsRequestResource
 	return "", fmt.Errorf("%s is not a valid %T", s, t)
