@@ -11157,13 +11157,6 @@ func TestEnumBuildReportsRequestDirection(t *testing.T) {
 }
 
 func TestEnumBuildReportsRequestMode(t *testing.T) {
-	t.Run("NewFromString_global", func(t *testing.T) {
-		t.Parallel()
-		val, err := NewBuildReportsRequestModeFromString("global")
-		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, BuildReportsRequestMode("global"), val, "enum value should match expected wire value")
-	})
-
 	t.Run("NewFromString_owner", func(t *testing.T) {
 		t.Parallel()
 		val, err := NewBuildReportsRequestModeFromString("owner")
@@ -11198,7 +11191,7 @@ func TestEnumBuildReportsRequestMode(t *testing.T) {
 	})
 
 	t.Run("Ptr", func(t *testing.T) {
-		val, err := NewBuildReportsRequestModeFromString("global")
+		val, err := NewBuildReportsRequestModeFromString("owner")
 		assert.NoError(t, err)
 		ptr := val.Ptr()
 		assert.NotNil(t, ptr)
@@ -11430,13 +11423,6 @@ func TestEnumPlatformTrendsReportsRequestDirection(t *testing.T) {
 }
 
 func TestEnumPlatformTrendsReportsRequestMode(t *testing.T) {
-	t.Run("NewFromString_global", func(t *testing.T) {
-		t.Parallel()
-		val, err := NewPlatformTrendsReportsRequestModeFromString("global")
-		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, PlatformTrendsReportsRequestMode("global"), val, "enum value should match expected wire value")
-	})
-
 	t.Run("NewFromString_public", func(t *testing.T) {
 		t.Parallel()
 		val, err := NewPlatformTrendsReportsRequestModeFromString("public")
@@ -11450,7 +11436,7 @@ func TestEnumPlatformTrendsReportsRequestMode(t *testing.T) {
 	})
 
 	t.Run("Ptr", func(t *testing.T) {
-		val, err := NewPlatformTrendsReportsRequestModeFromString("global")
+		val, err := NewPlatformTrendsReportsRequestModeFromString("public")
 		assert.NoError(t, err)
 		ptr := val.Ptr()
 		assert.NotNil(t, ptr)

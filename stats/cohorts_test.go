@@ -612,13 +612,6 @@ func TestEnumBuildCohortsRequestInterval(t *testing.T) {
 }
 
 func TestEnumBuildCohortsRequestMode(t *testing.T) {
-	t.Run("NewFromString_global", func(t *testing.T) {
-		t.Parallel()
-		val, err := NewBuildCohortsRequestModeFromString("global")
-		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, BuildCohortsRequestMode("global"), val, "enum value should match expected wire value")
-	})
-
 	t.Run("NewFromString_owner", func(t *testing.T) {
 		t.Parallel()
 		val, err := NewBuildCohortsRequestModeFromString("owner")
@@ -653,7 +646,7 @@ func TestEnumBuildCohortsRequestMode(t *testing.T) {
 	})
 
 	t.Run("Ptr", func(t *testing.T) {
-		val, err := NewBuildCohortsRequestModeFromString("global")
+		val, err := NewBuildCohortsRequestModeFromString("owner")
 		assert.NoError(t, err)
 		ptr := val.Ptr()
 		assert.NotNil(t, ptr)

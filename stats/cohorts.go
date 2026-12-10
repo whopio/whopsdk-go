@@ -177,7 +177,6 @@ func (b BuildCohortsRequestInterval) Ptr() *BuildCohortsRequestInterval {
 type BuildCohortsRequestMode string
 
 const (
-	BuildCohortsRequestModeGlobal    BuildCohortsRequestMode = "global"
 	BuildCohortsRequestModeOwner     BuildCohortsRequestMode = "owner"
 	BuildCohortsRequestModePartners  BuildCohortsRequestMode = "partners"
 	BuildCohortsRequestModePlatforms BuildCohortsRequestMode = "platforms"
@@ -186,8 +185,6 @@ const (
 
 func NewBuildCohortsRequestModeFromString(s string) (BuildCohortsRequestMode, error) {
 	switch s {
-	case "global":
-		return BuildCohortsRequestModeGlobal, nil
 	case "owner":
 		return BuildCohortsRequestModeOwner, nil
 	case "partners":

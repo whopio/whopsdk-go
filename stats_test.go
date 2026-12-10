@@ -8300,13 +8300,6 @@ func TestEnumRetrieveStatsRequestInterval(t *testing.T) {
 }
 
 func TestEnumRetrieveStatsRequestMode(t *testing.T) {
-	t.Run("NewFromString_global", func(t *testing.T) {
-		t.Parallel()
-		val, err := NewRetrieveStatsRequestModeFromString("global")
-		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, RetrieveStatsRequestMode("global"), val, "enum value should match expected wire value")
-	})
-
 	t.Run("NewFromString_owner", func(t *testing.T) {
 		t.Parallel()
 		val, err := NewRetrieveStatsRequestModeFromString("owner")
@@ -8341,7 +8334,7 @@ func TestEnumRetrieveStatsRequestMode(t *testing.T) {
 	})
 
 	t.Run("Ptr", func(t *testing.T) {
-		val, err := NewRetrieveStatsRequestModeFromString("global")
+		val, err := NewRetrieveStatsRequestModeFromString("owner")
 		assert.NoError(t, err)
 		ptr := val.Ptr()
 		assert.NotNil(t, ptr)

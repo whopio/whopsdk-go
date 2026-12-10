@@ -292,7 +292,7 @@ type PartnerRevenueLinesReportsRequest struct {
 	First *int `json:"-" url:"first,omitempty"`
 	// Return results after this cursor. Use `page_info.end_cursor` from the previous response to fetch the next page.
 	After *string `json:"-" url:"after,omitempty"`
-	// Whose figures the report reads, one of the modes the report has. `global` reads all of Whop with nothing left out.
+	// Whose figures the report reads, one of the modes the report has.
 	Mode *PartnerRevenueLinesReportsRequestMode `json:"-" url:"mode,omitempty"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
@@ -449,7 +449,7 @@ type PlatformTrendsReportsRequest struct {
 	First *int `json:"-" url:"first,omitempty"`
 	// Return results after this cursor. Use `page_info.end_cursor` from the previous response to fetch the next page.
 	After *string `json:"-" url:"after,omitempty"`
-	// Whose figures the report reads, one of the modes the report has. `global` reads all of Whop with nothing left out.
+	// Whose figures the report reads, one of the modes the report has.
 	Mode *PlatformTrendsReportsRequestMode `json:"-" url:"mode,omitempty"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
@@ -649,7 +649,6 @@ func (b BuildReportsRequestDirection) Ptr() *BuildReportsRequestDirection {
 type BuildReportsRequestMode string
 
 const (
-	BuildReportsRequestModeGlobal    BuildReportsRequestMode = "global"
 	BuildReportsRequestModeOwner     BuildReportsRequestMode = "owner"
 	BuildReportsRequestModePartners  BuildReportsRequestMode = "partners"
 	BuildReportsRequestModePlatforms BuildReportsRequestMode = "platforms"
@@ -658,8 +657,6 @@ const (
 
 func NewBuildReportsRequestModeFromString(s string) (BuildReportsRequestMode, error) {
 	switch s {
-	case "global":
-		return BuildReportsRequestModeGlobal, nil
 	case "owner":
 		return BuildReportsRequestModeOwner, nil
 	case "partners":
@@ -1818,14 +1815,11 @@ func (p PlatformTrendsReportsRequestDirection) Ptr() *PlatformTrendsReportsReque
 type PlatformTrendsReportsRequestMode string
 
 const (
-	PlatformTrendsReportsRequestModeGlobal PlatformTrendsReportsRequestMode = "global"
 	PlatformTrendsReportsRequestModePublic PlatformTrendsReportsRequestMode = "public"
 )
 
 func NewPlatformTrendsReportsRequestModeFromString(s string) (PlatformTrendsReportsRequestMode, error) {
 	switch s {
-	case "global":
-		return PlatformTrendsReportsRequestModeGlobal, nil
 	case "public":
 		return PlatformTrendsReportsRequestModePublic, nil
 	}

@@ -452,9 +452,9 @@ type RetrieveTimeSeriesRequest struct {
 	IncomeSource *string `json:"-" url:"income_source,omitempty"`
 	// With a single breakdown_by, keep this many groups with the highest whole-range values. Every other group folds into one entry named other. A rate or an average ranks its groups by the deals it divides by. The other entry is measured from the underlying rows, so a distinct count or a rate stays exact rather than being added up from groups.
 	BreakdownLimit *int `json:"-" url:"breakdown_limit,omitempty"`
-	// Whose figures the metric reads, one of the modes the metric lists. `global` reads all of Whop and takes no account_id. `public` reads the figures of Whop that are shown in public, and takes no account_id. Without it, the metric reads the account or user named.
+	// Whose figures the metric reads, one of the modes the metric lists. `public` reads the figures of Whop that are shown in public, and takes no account_id. Without it, the metric reads the account or user named.
 	Mode *RetrieveTimeSeriesRequestMode `json:"-" url:"mode,omitempty"`
-	// Business ids (biz_...) to scope the series to. The series sums their figures. On a metric that lists account as a breakdown, it replaces account_id and takes at most 50 ids. On such a metric, breakdown_by=account returns an entry for each id. Available on metrics that list account_ids. With a mode other than `owner`, `global` and `public`, it is used with account_id. It keeps only these accounts inside the mode. An account that is not inside the mode adds nothing. It cannot be combined with `global` or `public`.
+	// Business ids (biz_...) to scope the series to. The series sums their figures. On a metric that lists account as a breakdown, it replaces account_id and takes at most 50 ids. On such a metric, breakdown_by=account returns an entry for each id. Available on metrics that list account_ids. With a mode other than `owner` and `public`, it is used with account_id. It keeps only these accounts inside the mode. An account that is not inside the mode adds nothing. It cannot be combined with `public`.
 	AccountIDs []*string `json:"-" url:"account_ids,omitempty"`
 	// Runner user ids (user_...) to scope the series to; the series sums the figures of the campaigns they hold. Available on metrics that list runner_ids.
 	RunnerIDs []*string `json:"-" url:"runner_ids,omitempty"`
@@ -1116,7 +1116,6 @@ func (b BuildTimeSeriesRequestInterval) Ptr() *BuildTimeSeriesRequestInterval {
 type BuildTimeSeriesRequestMode string
 
 const (
-	BuildTimeSeriesRequestModeGlobal    BuildTimeSeriesRequestMode = "global"
 	BuildTimeSeriesRequestModeOwner     BuildTimeSeriesRequestMode = "owner"
 	BuildTimeSeriesRequestModePartners  BuildTimeSeriesRequestMode = "partners"
 	BuildTimeSeriesRequestModePlatforms BuildTimeSeriesRequestMode = "platforms"
@@ -1125,8 +1124,6 @@ const (
 
 func NewBuildTimeSeriesRequestModeFromString(s string) (BuildTimeSeriesRequestMode, error) {
 	switch s {
-	case "global":
-		return BuildTimeSeriesRequestModeGlobal, nil
 	case "owner":
 		return BuildTimeSeriesRequestModeOwner, nil
 	case "partners":
@@ -1326,7 +1323,6 @@ func (r RetrieveTimeSeriesRequestInterval) Ptr() *RetrieveTimeSeriesRequestInter
 type RetrieveTimeSeriesRequestMode string
 
 const (
-	RetrieveTimeSeriesRequestModeGlobal    RetrieveTimeSeriesRequestMode = "global"
 	RetrieveTimeSeriesRequestModeOwner     RetrieveTimeSeriesRequestMode = "owner"
 	RetrieveTimeSeriesRequestModePartners  RetrieveTimeSeriesRequestMode = "partners"
 	RetrieveTimeSeriesRequestModePlatforms RetrieveTimeSeriesRequestMode = "platforms"
@@ -1335,8 +1331,6 @@ const (
 
 func NewRetrieveTimeSeriesRequestModeFromString(s string) (RetrieveTimeSeriesRequestMode, error) {
 	switch s {
-	case "global":
-		return RetrieveTimeSeriesRequestModeGlobal, nil
 	case "owner":
 		return RetrieveTimeSeriesRequestModeOwner, nil
 	case "partners":

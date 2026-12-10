@@ -42797,7 +42797,7 @@ client.Stats.Retrieve(
 <dl>
 <dd>
 
-**mode:** `*whopsdk.RetrieveStatsRequestMode` — Whose figures the metric reads, one of the modes the metric lists. `global` reads all of Whop and takes no account_id. `public` reads the figures of Whop that are shown in public, and takes no account_id. Without it, the metric reads the account or user named.
+**mode:** `*whopsdk.RetrieveStatsRequestMode` — Whose figures the metric reads, one of the modes the metric lists. `public` reads the figures of Whop that are shown in public, and takes no account_id. Without it, the metric reads the account or user named.
     
 </dd>
 </dl>
@@ -42805,7 +42805,7 @@ client.Stats.Retrieve(
 <dl>
 <dd>
 
-**accountIDs:** `*string` — Business ids (biz_...) to scope the series to. The series sums their figures. On a metric that lists account as a breakdown, it replaces account_id and takes at most 50 ids. On such a metric, breakdown_by=account returns an entry for each id. Available on metrics that list account_ids. With a mode other than `owner`, `global` and `public`, it is used with account_id. It keeps only these accounts inside the mode. An account that is not inside the mode adds nothing. It cannot be combined with `global` or `public`.
+**accountIDs:** `*string` — Business ids (biz_...) to scope the series to. The series sums their figures. On a metric that lists account as a breakdown, it replaces account_id and takes at most 50 ids. On such a metric, breakdown_by=account returns an entry for each id. Available on metrics that list account_ids. With a mode other than `owner` and `public`, it is used with account_id. It keeps only these accounts inside the mode. An account that is not inside the mode adds nothing. It cannot be combined with `public`.
     
 </dd>
 </dl>
@@ -52499,7 +52499,7 @@ client.Stats.Reports.PartnerRevenueLines(
 <dl>
 <dd>
 
-**mode:** `*stats.PartnerRevenueLinesReportsRequestMode` — Whose figures the report reads, one of the modes the report has. `global` reads all of Whop with nothing left out.
+**mode:** `*stats.PartnerRevenueLinesReportsRequestMode` — Whose figures the report reads, one of the modes the report has.
     
 </dd>
 </dl>
@@ -52677,7 +52677,7 @@ client.Stats.Reports.PlatformTrends(
 <dl>
 <dd>
 
-**mode:** `*stats.PlatformTrendsReportsRequestMode` — Whose figures the report reads, one of the modes the report has. `global` reads all of Whop with nothing left out.
+**mode:** `*stats.PlatformTrendsReportsRequestMode` — Whose figures the report reads, one of the modes the report has.
     
 </dd>
 </dl>
@@ -53654,7 +53654,7 @@ client.Stats.TimeSeries.Retrieve(
 <dl>
 <dd>
 
-**mode:** `*stats.RetrieveTimeSeriesRequestMode` — Whose figures the metric reads, one of the modes the metric lists. `global` reads all of Whop and takes no account_id. `public` reads the figures of Whop that are shown in public, and takes no account_id. Without it, the metric reads the account or user named.
+**mode:** `*stats.RetrieveTimeSeriesRequestMode` — Whose figures the metric reads, one of the modes the metric lists. `public` reads the figures of Whop that are shown in public, and takes no account_id. Without it, the metric reads the account or user named.
     
 </dd>
 </dl>
@@ -53662,7 +53662,7 @@ client.Stats.TimeSeries.Retrieve(
 <dl>
 <dd>
 
-**accountIDs:** `*string` — Business ids (biz_...) to scope the series to. The series sums their figures. On a metric that lists account as a breakdown, it replaces account_id and takes at most 50 ids. On such a metric, breakdown_by=account returns an entry for each id. Available on metrics that list account_ids. With a mode other than `owner`, `global` and `public`, it is used with account_id. It keeps only these accounts inside the mode. An account that is not inside the mode adds nothing. It cannot be combined with `global` or `public`.
+**accountIDs:** `*string` — Business ids (biz_...) to scope the series to. The series sums their figures. On a metric that lists account as a breakdown, it replaces account_id and takes at most 50 ids. On such a metric, breakdown_by=account returns an entry for each id. Available on metrics that list account_ids. With a mode other than `owner` and `public`, it is used with account_id. It keeps only these accounts inside the mode. An account that is not inside the mode adds nothing. It cannot be combined with `public`.
     
 </dd>
 </dl>
