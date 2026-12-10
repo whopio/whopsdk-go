@@ -8037,7 +8037,7 @@
       },
       "response": {
         "status": 200,
-        "body": "{\n  \"authorize_url\": \"https://appcenter.intuit.com/connect/oauth2\"\n}",
+        "body": "{\n  \"authorize_url\": \"https://marketplace.stripe.com/oauth/v2/authorize\"\n}",
         "headers": {
           "Content-Type": "application/json"
         }
@@ -15593,7 +15593,7 @@
       },
       "response": {
         "status": 200,
-        "body": "{\n  \"authorize_url\": \"https://appcenter.intuit.com/connect/oauth2\"\n}",
+        "body": "{\n  \"authorize_url\": \"https://marketplace.stripe.com/oauth/v2/authorize\"\n}",
         "headers": {
           "Content-Type": "application/json"
         }
