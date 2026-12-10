@@ -16432,6 +16432,13 @@ func TestEnumAdDeliveryStatus(t *testing.T) {
 		assert.Equal(t, AdDeliveryStatus("scheduled"), val, "enum value should match expected wire value")
 	})
 
+	t.Run("NewFromString_completed", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAdDeliveryStatusFromString("completed")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AdDeliveryStatus("completed"), val, "enum value should match expected wire value")
+	})
+
 	t.Run("NewFromString_off_schedule", func(t *testing.T) {
 		t.Parallel()
 		val, err := NewAdDeliveryStatusFromString("off_schedule")
@@ -17615,6 +17622,13 @@ func TestEnumPostAdUpdatedPayloadDataDeliveryStatus(t *testing.T) {
 		val, err := NewPostAdUpdatedPayloadDataDeliveryStatusFromString("scheduled")
 		assert.NoError(t, err, "valid enum value should not return error")
 		assert.Equal(t, PostAdUpdatedPayloadDataDeliveryStatus("scheduled"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_completed", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewPostAdUpdatedPayloadDataDeliveryStatusFromString("completed")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, PostAdUpdatedPayloadDataDeliveryStatus("completed"), val, "enum value should match expected wire value")
 	})
 
 	t.Run("NewFromString_off_schedule", func(t *testing.T) {

@@ -2775,6 +2775,7 @@ const (
 	AdDeliveryStatusReviseContent AdDeliveryStatus = "revise_content"
 	AdDeliveryStatusIssues        AdDeliveryStatus = "issues"
 	AdDeliveryStatusScheduled     AdDeliveryStatus = "scheduled"
+	AdDeliveryStatusCompleted     AdDeliveryStatus = "completed"
 	AdDeliveryStatusOffSchedule   AdDeliveryStatus = "off_schedule"
 	AdDeliveryStatusLearning      AdDeliveryStatus = "learning"
 	AdDeliveryStatusActive        AdDeliveryStatus = "active"
@@ -2798,6 +2799,8 @@ func NewAdDeliveryStatusFromString(s string) (AdDeliveryStatus, error) {
 		return AdDeliveryStatusIssues, nil
 	case "scheduled":
 		return AdDeliveryStatusScheduled, nil
+	case "completed":
+		return AdDeliveryStatusCompleted, nil
 	case "off_schedule":
 		return AdDeliveryStatusOffSchedule, nil
 	case "learning":
@@ -5744,6 +5747,7 @@ const (
 	PostAdUpdatedPayloadDataDeliveryStatusReviseContent PostAdUpdatedPayloadDataDeliveryStatus = "revise_content"
 	PostAdUpdatedPayloadDataDeliveryStatusIssues        PostAdUpdatedPayloadDataDeliveryStatus = "issues"
 	PostAdUpdatedPayloadDataDeliveryStatusScheduled     PostAdUpdatedPayloadDataDeliveryStatus = "scheduled"
+	PostAdUpdatedPayloadDataDeliveryStatusCompleted     PostAdUpdatedPayloadDataDeliveryStatus = "completed"
 	PostAdUpdatedPayloadDataDeliveryStatusOffSchedule   PostAdUpdatedPayloadDataDeliveryStatus = "off_schedule"
 	PostAdUpdatedPayloadDataDeliveryStatusLearning      PostAdUpdatedPayloadDataDeliveryStatus = "learning"
 	PostAdUpdatedPayloadDataDeliveryStatusActive        PostAdUpdatedPayloadDataDeliveryStatus = "active"
@@ -5767,6 +5771,8 @@ func NewPostAdUpdatedPayloadDataDeliveryStatusFromString(s string) (PostAdUpdate
 		return PostAdUpdatedPayloadDataDeliveryStatusIssues, nil
 	case "scheduled":
 		return PostAdUpdatedPayloadDataDeliveryStatusScheduled, nil
+	case "completed":
+		return PostAdUpdatedPayloadDataDeliveryStatusCompleted, nil
 	case "off_schedule":
 		return PostAdUpdatedPayloadDataDeliveryStatusOffSchedule, nil
 	case "learning":
