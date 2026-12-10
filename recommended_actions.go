@@ -2012,6 +2012,7 @@ const (
 	RecommendedActionTypeCreateEmailAutomation     RecommendedActionType = "create_email_automation"
 	RecommendedActionTypeImproveLandingPage        RecommendedActionType = "improve_landing_page"
 	RecommendedActionTypeFixBrokenWebsite          RecommendedActionType = "fix_broken_website"
+	RecommendedActionTypeImproveSeo                RecommendedActionType = "improve_seo"
 	RecommendedActionTypeCreateWebsite             RecommendedActionType = "create_website"
 	RecommendedActionTypeOptimizeCheckout          RecommendedActionType = "optimize_checkout"
 	RecommendedActionTypeAddPaymentMethod          RecommendedActionType = "add_payment_method"
@@ -2029,6 +2030,8 @@ func NewRecommendedActionTypeFromString(s string) (RecommendedActionType, error)
 		return RecommendedActionTypeImproveLandingPage, nil
 	case "fix_broken_website":
 		return RecommendedActionTypeFixBrokenWebsite, nil
+	case "improve_seo":
+		return RecommendedActionTypeImproveSeo, nil
 	case "create_website":
 		return RecommendedActionTypeCreateWebsite, nil
 	case "optimize_checkout":
