@@ -132,7 +132,7 @@ type RetrievePreferencesResponse struct {
 	DisputeAlertAutoRefundLocked bool `json:"dispute_alert_auto_refund_locked" url:"dispute_alert_auto_refund_locked"`
 	// The lowest `dispute_alert_auto_refund_threshold_usd` the account can set. It is higher for accounts under 60 days old.
 	DisputeAlertAutoRefundMinimumUsd int `json:"dispute_alert_auto_refund_minimum_usd" url:"dispute_alert_auto_refund_minimum_usd"`
-	// Dispute alerts on payments up to this amount in USD are refunded automatically. Equals `dispute_alert_auto_refund_minimum_usd` until the account sets its own.
+	// Dispute alerts on payments under this amount in USD are refunded automatically. Equals `dispute_alert_auto_refund_minimum_usd` until the account sets its own. Set it to a whole number of dollars, no lower than `dispute_alert_auto_refund_minimum_usd`, unless Whop has locked it.
 	DisputeAlertAutoRefundThresholdUsd int `json:"dispute_alert_auto_refund_threshold_usd" url:"dispute_alert_auto_refund_threshold_usd"`
 	// Whether Whop assembles and files the evidence response when this account's payments are disputed. Off by default; enabling it also opts the account into the success fee charged only on disputes it wins.
 	DisputeFighterEnabled bool `json:"dispute_fighter_enabled" url:"dispute_fighter_enabled"`
@@ -4936,7 +4936,7 @@ type UpdatePreferencesResponse struct {
 	DisputeAlertAutoRefundLocked bool `json:"dispute_alert_auto_refund_locked" url:"dispute_alert_auto_refund_locked"`
 	// The lowest `dispute_alert_auto_refund_threshold_usd` the account can set. It is higher for accounts under 60 days old.
 	DisputeAlertAutoRefundMinimumUsd int `json:"dispute_alert_auto_refund_minimum_usd" url:"dispute_alert_auto_refund_minimum_usd"`
-	// Dispute alerts on payments up to this amount in USD are refunded automatically. Equals `dispute_alert_auto_refund_minimum_usd` until the account sets its own.
+	// Dispute alerts on payments under this amount in USD are refunded automatically. Equals `dispute_alert_auto_refund_minimum_usd` until the account sets its own. Set it to a whole number of dollars, no lower than `dispute_alert_auto_refund_minimum_usd`, unless Whop has locked it.
 	DisputeAlertAutoRefundThresholdUsd int `json:"dispute_alert_auto_refund_threshold_usd" url:"dispute_alert_auto_refund_threshold_usd"`
 	// Whether Whop assembles and files the evidence response when this account's payments are disputed. Off by default; enabling it also opts the account into the success fee charged only on disputes it wins.
 	DisputeFighterEnabled bool `json:"dispute_fighter_enabled" url:"dispute_fighter_enabled"`
@@ -7440,36 +7440,37 @@ func (u UpdatePreferencesResponseSubscriptionFailureBehavior) Ptr() *UpdatePrefe
 }
 
 var (
-	updatePreferencesRequestFieldAccountID                        = big.NewInt(1 << 0)
-	updatePreferencesRequestFieldAdsCertifications                = big.NewInt(1 << 1)
-	updatePreferencesRequestFieldAdsPaymentMethods                = big.NewInt(1 << 2)
-	updatePreferencesRequestFieldAdsReportingCurrency             = big.NewInt(1 << 3)
-	updatePreferencesRequestFieldAdsSchedulingTimezone            = big.NewInt(1 << 4)
-	updatePreferencesRequestFieldAdsTripleWhaleIntegration        = big.NewInt(1 << 5)
-	updatePreferencesRequestFieldAffiliateProgram                 = big.NewInt(1 << 6)
-	updatePreferencesRequestFieldAppleIapFeePayer                 = big.NewInt(1 << 7)
-	updatePreferencesRequestFieldCancellationEmails               = big.NewInt(1 << 8)
-	updatePreferencesRequestFieldCardPresentEnabled               = big.NewInt(1 << 9)
-	updatePreferencesRequestFieldCardSurcharge                    = big.NewInt(1 << 10)
-	updatePreferencesRequestFieldCardsAutoTopUp                   = big.NewInt(1 << 11)
-	updatePreferencesRequestFieldCardsNotifications               = big.NewInt(1 << 12)
-	updatePreferencesRequestFieldCoversSubaccountNegativeBalances = big.NewInt(1 << 13)
-	updatePreferencesRequestFieldCustomerTracking                 = big.NewInt(1 << 14)
-	updatePreferencesRequestFieldDisputeFighterEnabled            = big.NewInt(1 << 15)
-	updatePreferencesRequestFieldDisputeInsurance                 = big.NewInt(1 << 16)
-	updatePreferencesRequestFieldEconomicIntelligenceAutoRenew    = big.NewInt(1 << 17)
-	updatePreferencesRequestFieldEconomicIntelligenceDurationKey  = big.NewInt(1 << 18)
-	updatePreferencesRequestFieldFailedPaymentEmails              = big.NewInt(1 << 19)
-	updatePreferencesRequestFieldFeedbackOptions                  = big.NewInt(1 << 20)
-	updatePreferencesRequestFieldMerchantOfRecord                 = big.NewInt(1 << 21)
-	updatePreferencesRequestFieldOffSessionPaymentRules           = big.NewInt(1 << 22)
-	updatePreferencesRequestFieldPosReceipt                       = big.NewInt(1 << 23)
-	updatePreferencesRequestFieldPreferredSettlementCurrency      = big.NewInt(1 << 24)
-	updatePreferencesRequestFieldRenewalReminderEmails            = big.NewInt(1 << 25)
-	updatePreferencesRequestFieldReviewRequestEmails              = big.NewInt(1 << 26)
-	updatePreferencesRequestFieldSubaccountNotifications          = big.NewInt(1 << 27)
-	updatePreferencesRequestFieldSubaccountTeamViewOnly           = big.NewInt(1 << 28)
-	updatePreferencesRequestFieldSubscriptionFailureBehavior      = big.NewInt(1 << 29)
+	updatePreferencesRequestFieldAccountID                          = big.NewInt(1 << 0)
+	updatePreferencesRequestFieldAdsCertifications                  = big.NewInt(1 << 1)
+	updatePreferencesRequestFieldAdsPaymentMethods                  = big.NewInt(1 << 2)
+	updatePreferencesRequestFieldAdsReportingCurrency               = big.NewInt(1 << 3)
+	updatePreferencesRequestFieldAdsSchedulingTimezone              = big.NewInt(1 << 4)
+	updatePreferencesRequestFieldAdsTripleWhaleIntegration          = big.NewInt(1 << 5)
+	updatePreferencesRequestFieldAffiliateProgram                   = big.NewInt(1 << 6)
+	updatePreferencesRequestFieldAppleIapFeePayer                   = big.NewInt(1 << 7)
+	updatePreferencesRequestFieldCancellationEmails                 = big.NewInt(1 << 8)
+	updatePreferencesRequestFieldCardPresentEnabled                 = big.NewInt(1 << 9)
+	updatePreferencesRequestFieldCardSurcharge                      = big.NewInt(1 << 10)
+	updatePreferencesRequestFieldCardsAutoTopUp                     = big.NewInt(1 << 11)
+	updatePreferencesRequestFieldCardsNotifications                 = big.NewInt(1 << 12)
+	updatePreferencesRequestFieldCoversSubaccountNegativeBalances   = big.NewInt(1 << 13)
+	updatePreferencesRequestFieldCustomerTracking                   = big.NewInt(1 << 14)
+	updatePreferencesRequestFieldDisputeAlertAutoRefundThresholdUsd = big.NewInt(1 << 15)
+	updatePreferencesRequestFieldDisputeFighterEnabled              = big.NewInt(1 << 16)
+	updatePreferencesRequestFieldDisputeInsurance                   = big.NewInt(1 << 17)
+	updatePreferencesRequestFieldEconomicIntelligenceAutoRenew      = big.NewInt(1 << 18)
+	updatePreferencesRequestFieldEconomicIntelligenceDurationKey    = big.NewInt(1 << 19)
+	updatePreferencesRequestFieldFailedPaymentEmails                = big.NewInt(1 << 20)
+	updatePreferencesRequestFieldFeedbackOptions                    = big.NewInt(1 << 21)
+	updatePreferencesRequestFieldMerchantOfRecord                   = big.NewInt(1 << 22)
+	updatePreferencesRequestFieldOffSessionPaymentRules             = big.NewInt(1 << 23)
+	updatePreferencesRequestFieldPosReceipt                         = big.NewInt(1 << 24)
+	updatePreferencesRequestFieldPreferredSettlementCurrency        = big.NewInt(1 << 25)
+	updatePreferencesRequestFieldRenewalReminderEmails              = big.NewInt(1 << 26)
+	updatePreferencesRequestFieldReviewRequestEmails                = big.NewInt(1 << 27)
+	updatePreferencesRequestFieldSubaccountNotifications            = big.NewInt(1 << 28)
+	updatePreferencesRequestFieldSubaccountTeamViewOnly             = big.NewInt(1 << 29)
+	updatePreferencesRequestFieldSubscriptionFailureBehavior        = big.NewInt(1 << 30)
 )
 
 type UpdatePreferencesRequest struct {
@@ -7503,6 +7504,8 @@ type UpdatePreferencesRequest struct {
 	CoversSubaccountNegativeBalances *bool `json:"covers_subaccount_negative_balances,omitempty" url:"-"`
 	// Customer tracking settings for the hosted tracking page and Element, replaced as a whole: fields left out are reset to their defaults. Pass null to clear them, which turns tracking off. Requires the `company:manage_checkout` scope on your API key.
 	CustomerTracking *UpdatePreferencesRequestCustomerTracking `json:"customer_tracking,omitempty" url:"-"`
+	// Whop refunds dispute alerts on payments under this amount in USD automatically, before they become chargebacks. A whole number of dollars, no lower than `dispute_alert_auto_refund_minimum_usd`. Returns a `403` when Whop has locked it. Requires the `payment:dispute` scope on your API key.
+	DisputeAlertAutoRefundThresholdUsd *int `json:"dispute_alert_auto_refund_threshold_usd,omitempty" url:"-"`
 	// Whether Whop assembles and files the evidence response when this account's payments are disputed. Off by default; enabling it also opts the account into the success fee charged only on disputes it wins. Requires the `payment:dispute` scope on your API key.
 	DisputeFighterEnabled *bool `json:"dispute_fighter_enabled,omitempty" url:"-"`
 	// The account's dispute insurance. Not available to all accounts yet. Requires the `payment:dispute` scope on your API key.
@@ -7650,6 +7653,13 @@ func (u *UpdatePreferencesRequest) SetCoversSubaccountNegativeBalances(coversSub
 func (u *UpdatePreferencesRequest) SetCustomerTracking(customerTracking *UpdatePreferencesRequestCustomerTracking) {
 	u.CustomerTracking = customerTracking
 	u.require(updatePreferencesRequestFieldCustomerTracking)
+}
+
+// SetDisputeAlertAutoRefundThresholdUsd sets the DisputeAlertAutoRefundThresholdUsd field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdatePreferencesRequest) SetDisputeAlertAutoRefundThresholdUsd(disputeAlertAutoRefundThresholdUsd *int) {
+	u.DisputeAlertAutoRefundThresholdUsd = disputeAlertAutoRefundThresholdUsd
+	u.require(updatePreferencesRequestFieldDisputeAlertAutoRefundThresholdUsd)
 }
 
 // SetDisputeFighterEnabled sets the DisputeFighterEnabled field and marks it as non-optional;

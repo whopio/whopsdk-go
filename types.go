@@ -5030,7 +5030,7 @@ type AccountPreferences struct {
 	DisputeAlertAutoRefundLocked bool `json:"dispute_alert_auto_refund_locked" url:"dispute_alert_auto_refund_locked"`
 	// The lowest `dispute_alert_auto_refund_threshold_usd` the account can set. It is higher for accounts under 60 days old.
 	DisputeAlertAutoRefundMinimumUsd int `json:"dispute_alert_auto_refund_minimum_usd" url:"dispute_alert_auto_refund_minimum_usd"`
-	// Dispute alerts on payments up to this amount in USD are refunded automatically. Equals `dispute_alert_auto_refund_minimum_usd` until the account sets its own.
+	// Dispute alerts on payments under this amount in USD are refunded automatically. Equals `dispute_alert_auto_refund_minimum_usd` until the account sets its own. Set it to a whole number of dollars, no lower than `dispute_alert_auto_refund_minimum_usd`, unless Whop has locked it.
 	DisputeAlertAutoRefundThresholdUsd int `json:"dispute_alert_auto_refund_threshold_usd" url:"dispute_alert_auto_refund_threshold_usd"`
 	// Whether Whop assembles and files the evidence response when this account's payments are disputed. Off by default; enabling it also opts the account into the success fee charged only on disputes it wins.
 	DisputeFighterEnabled bool `json:"dispute_fighter_enabled" url:"dispute_fighter_enabled"`
