@@ -2071,7 +2071,7 @@ type UserEarnings struct {
 	FirstEarnedAt *string `json:"first_earned_at,omitempty" url:"first_earned_at,omitempty"`
 	// Gross income from accounts the user owns or is owner-authorized on.
 	OwnedAccounts *UserEarningsAmount `json:"owned_accounts" url:"owned_accounts"`
-	// Partner commissions posted to the user's wallet. Pending Partner payouts are excluded until they post; later reversals do not reduce gross income.
+	// Partner commissions posted to the user's wallet or to accounts they own. Also counts team member payouts from partner organizations they don't own. Pending Partner payouts are excluded until they post. Later reversals do not reduce gross income.
 	Partners *UserEarningsAmount `json:"partners" url:"partners"`
 	// Gross income from the user's personal wallet.
 	Personal *UserEarningsAmount `json:"personal" url:"personal"`
