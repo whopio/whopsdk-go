@@ -5545,6 +5545,7 @@ var (
 	accountTaxIdentifierFieldID         = big.NewInt(1 << 0)
 	accountTaxIdentifierFieldTaxIDType  = big.NewInt(1 << 1)
 	accountTaxIdentifierFieldTaxIDValue = big.NewInt(1 << 2)
+	accountTaxIdentifierFieldValidation = big.NewInt(1 << 3)
 )
 
 type AccountTaxIdentifier struct {
@@ -5553,7 +5554,8 @@ type AccountTaxIdentifier struct {
 	// Tax ID type.
 	TaxIDType AccountTaxIdentifierTaxIDType `json:"tax_id_type" url:"tax_id_type"`
 	// Tax ID value, for example `DE123456789`. See the [tax IDs guide](/developer/guides/tax-ids).
-	TaxIDValue string `json:"tax_id_value" url:"tax_id_value"`
+	TaxIDValue string                `json:"tax_id_value" url:"tax_id_value"`
+	Validation *AccountTaxValidation `json:"validation" url:"validation"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -5581,6 +5583,13 @@ func (a *AccountTaxIdentifier) GetTaxIDValue() string {
 		return ""
 	}
 	return a.TaxIDValue
+}
+
+func (a *AccountTaxIdentifier) GetValidation() *AccountTaxValidation {
+	if a == nil {
+		return nil
+	}
+	return a.Validation
 }
 
 func (a *AccountTaxIdentifier) GetExtraProperties() map[string]interface{} {
@@ -5618,6 +5627,13 @@ func (a *AccountTaxIdentifier) SetTaxIDType(taxIDType AccountTaxIdentifierTaxIDT
 func (a *AccountTaxIdentifier) SetTaxIDValue(taxIDValue string) {
 	a.TaxIDValue = taxIDValue
 	a.require(accountTaxIdentifierFieldTaxIDValue)
+}
+
+// SetValidation sets the Validation field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AccountTaxIdentifier) SetValidation(validation *AccountTaxValidation) {
+	a.Validation = validation
+	a.require(accountTaxIdentifierFieldValidation)
 }
 
 func (a *AccountTaxIdentifier) UnmarshalJSON(data []byte) error {
@@ -6064,6 +6080,167 @@ func NewAccountTaxTypeFromString(s string) (AccountTaxType, error) {
 }
 
 func (a AccountTaxType) Ptr() *AccountTaxType {
+	return &a
+}
+
+var (
+	accountTaxValidationFieldReason = big.NewInt(1 << 0)
+	accountTaxValidationFieldStatus = big.NewInt(1 << 1)
+)
+
+// accountTaxValidationNullableFields maps the wire names of AccountTaxValidation's nullable fields (required or optional) to their field bits.
+var accountTaxValidationNullableFields = map[string]*big.Int{
+	"reason": accountTaxValidationFieldReason,
+}
+
+type AccountTaxValidation struct {
+	Reason *AccountTaxValidationReason `json:"reason,omitempty" url:"reason,omitempty"`
+	Status AccountTaxValidationStatus  `json:"status" url:"status"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (a *AccountTaxValidation) GetReason() *AccountTaxValidationReason {
+	if a == nil {
+		return nil
+	}
+	return a.Reason
+}
+
+func (a *AccountTaxValidation) GetStatus() AccountTaxValidationStatus {
+	if a == nil {
+		return ""
+	}
+	return a.Status
+}
+
+func (a *AccountTaxValidation) GetExtraProperties() map[string]interface{} {
+	if a == nil {
+		return nil
+	}
+	return a.extraProperties
+}
+
+func (a *AccountTaxValidation) require(field *big.Int) {
+	next := new(big.Int)
+	if a.explicitFields != nil {
+		next.Set(a.explicitFields)
+	}
+	next.Or(next, field)
+	a.explicitFields = next
+}
+
+// SetReason sets the Reason field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AccountTaxValidation) SetReason(reason *AccountTaxValidationReason) {
+	a.Reason = reason
+	a.require(accountTaxValidationFieldReason)
+}
+
+// SetStatus sets the Status field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AccountTaxValidation) SetStatus(status AccountTaxValidationStatus) {
+	a.Status = status
+	a.require(accountTaxValidationFieldStatus)
+}
+
+func (a *AccountTaxValidation) UnmarshalJSON(data []byte) error {
+	type unmarshaler AccountTaxValidation
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*a = AccountTaxValidation(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *a)
+	if err != nil {
+		return err
+	}
+	a.extraProperties = extraProperties
+	presentFields, err := internal.ExplicitFieldsFromJSON(data, accountTaxValidationNullableFields)
+	if err != nil {
+		return err
+	}
+	if presentFields != nil {
+		a.require(presentFields)
+	}
+	a.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (a *AccountTaxValidation) MarshalJSON() ([]byte, error) {
+	type embed AccountTaxValidation
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*a),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, a.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (a *AccountTaxValidation) String() string {
+	if a == nil {
+		return "<nil>"
+	}
+	if len(a.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(a.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(a); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", a)
+}
+
+type AccountTaxValidationReason string
+
+const (
+	AccountTaxValidationReasonInvalidFormat AccountTaxValidationReason = "invalid_format"
+)
+
+func NewAccountTaxValidationReasonFromString(s string) (AccountTaxValidationReason, error) {
+	switch s {
+	case "invalid_format":
+		return AccountTaxValidationReasonInvalidFormat, nil
+	}
+	var t AccountTaxValidationReason
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (a AccountTaxValidationReason) Ptr() *AccountTaxValidationReason {
+	return &a
+}
+
+type AccountTaxValidationStatus string
+
+const (
+	AccountTaxValidationStatusUnverified      AccountTaxValidationStatus = "unverified"
+	AccountTaxValidationStatusChecking        AccountTaxValidationStatus = "checking"
+	AccountTaxValidationStatusVerified        AccountTaxValidationStatus = "verified"
+	AccountTaxValidationStatusNeedsCorrection AccountTaxValidationStatus = "needs_correction"
+)
+
+func NewAccountTaxValidationStatusFromString(s string) (AccountTaxValidationStatus, error) {
+	switch s {
+	case "unverified":
+		return AccountTaxValidationStatusUnverified, nil
+	case "checking":
+		return AccountTaxValidationStatusChecking, nil
+	case "verified":
+		return AccountTaxValidationStatusVerified, nil
+	case "needs_correction":
+		return AccountTaxValidationStatusNeedsCorrection, nil
+	}
+	var t AccountTaxValidationStatus
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (a AccountTaxValidationStatus) Ptr() *AccountTaxValidationStatus {
 	return &a
 }
 
