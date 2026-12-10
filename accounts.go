@@ -1050,7 +1050,7 @@ type Account struct {
 	Level *AccountLevel `json:"level,omitempty" url:"level,omitempty"`
 	// Account logo image URL.
 	LogoURL *string `json:"logo_url,omitempty" url:"logo_url,omitempty"`
-	// The merchant of record for the account's payments. `whop` means Whop is the merchant of record and the account can switch. `null` means Whop is the merchant of record and the account cannot switch. `pending` means the account switched and waits for approval. Checkout takes no payments until then. `required_actions` lists what the account must answer, or says that it was not approved. `account` means the account is the merchant of record. Switch with `merchant_of_record` on `PATCH /accounts/{id}/preferences`. Whop sends `account.updated` when this value changes.
+	// The merchant of record for the account's payments. `whop` means Whop is the merchant of record and the account can switch. `null` means Whop is the merchant of record and the account cannot switch. `pending` means the account switched and waits for approval. Checkout takes no payments until then. `required_actions` lists what the account must answer, or says that it was not approved. `rejected` means the payment provider declined the account. Checkout takes no payments. Contact support. `account` means the account is the merchant of record. Switch with `merchant_of_record` on `PATCH /accounts/{id}/preferences`. Whop sends `account.updated` when this value changes.
 	MerchantOfRecord *AccountMerchantOfRecord `json:"merchant_of_record,omitempty" url:"merchant_of_record,omitempty"`
 	// Arbitrary key/value metadata supplied at account creation.
 	Metadata map[string]any `json:"metadata" url:"metadata"`
@@ -3592,13 +3592,14 @@ func (a *AccountLevel) String() string {
 	return fmt.Sprintf("%#v", a)
 }
 
-// The merchant of record for the account's payments. `whop` means Whop is the merchant of record and the account can switch. `null` means Whop is the merchant of record and the account cannot switch. `pending` means the account switched and waits for approval. Checkout takes no payments until then. `required_actions` lists what the account must answer, or says that it was not approved. `account` means the account is the merchant of record. Switch with `merchant_of_record` on `PATCH /accounts/{id}/preferences`. Whop sends `account.updated` when this value changes.
+// The merchant of record for the account's payments. `whop` means Whop is the merchant of record and the account can switch. `null` means Whop is the merchant of record and the account cannot switch. `pending` means the account switched and waits for approval. Checkout takes no payments until then. `required_actions` lists what the account must answer, or says that it was not approved. `rejected` means the payment provider declined the account. Checkout takes no payments. Contact support. `account` means the account is the merchant of record. Switch with `merchant_of_record` on `PATCH /accounts/{id}/preferences`. Whop sends `account.updated` when this value changes.
 type AccountMerchantOfRecord string
 
 const (
-	AccountMerchantOfRecordWhop    AccountMerchantOfRecord = "whop"
-	AccountMerchantOfRecordPending AccountMerchantOfRecord = "pending"
-	AccountMerchantOfRecordAccount AccountMerchantOfRecord = "account"
+	AccountMerchantOfRecordWhop     AccountMerchantOfRecord = "whop"
+	AccountMerchantOfRecordPending  AccountMerchantOfRecord = "pending"
+	AccountMerchantOfRecordRejected AccountMerchantOfRecord = "rejected"
+	AccountMerchantOfRecordAccount  AccountMerchantOfRecord = "account"
 )
 
 func NewAccountMerchantOfRecordFromString(s string) (AccountMerchantOfRecord, error) {
@@ -3607,6 +3608,8 @@ func NewAccountMerchantOfRecordFromString(s string) (AccountMerchantOfRecord, er
 		return AccountMerchantOfRecordWhop, nil
 	case "pending":
 		return AccountMerchantOfRecordPending, nil
+	case "rejected":
+		return AccountMerchantOfRecordRejected, nil
 	case "account":
 		return AccountMerchantOfRecordAccount, nil
 	}

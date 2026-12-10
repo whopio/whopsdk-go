@@ -18990,6 +18990,13 @@ func TestEnumRetrievePreferencesResponseMerchantOfRecord(t *testing.T) {
 		assert.Equal(t, RetrievePreferencesResponseMerchantOfRecord("pending"), val, "enum value should match expected wire value")
 	})
 
+	t.Run("NewFromString_rejected", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewRetrievePreferencesResponseMerchantOfRecordFromString("rejected")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, RetrievePreferencesResponseMerchantOfRecord("rejected"), val, "enum value should match expected wire value")
+	})
+
 	t.Run("NewFromString_account", func(t *testing.T) {
 		t.Parallel()
 		val, err := NewRetrievePreferencesResponseMerchantOfRecordFromString("account")
@@ -20003,6 +20010,13 @@ func TestEnumUpdatePreferencesResponseMerchantOfRecord(t *testing.T) {
 		val, err := NewUpdatePreferencesResponseMerchantOfRecordFromString("pending")
 		assert.NoError(t, err, "valid enum value should not return error")
 		assert.Equal(t, UpdatePreferencesResponseMerchantOfRecord("pending"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_rejected", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewUpdatePreferencesResponseMerchantOfRecordFromString("rejected")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, UpdatePreferencesResponseMerchantOfRecord("rejected"), val, "enum value should match expected wire value")
 	})
 
 	t.Run("NewFromString_account", func(t *testing.T) {

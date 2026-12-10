@@ -156,7 +156,7 @@ type RetrievePreferencesResponse struct {
 	FailedPaymentEmails bool `json:"failed_payment_emails" url:"failed_payment_emails"`
 	// The account's own cancel reasons, in the order members see them when they cancel. Each is filed under a standard category, saved as the membership's `cancel_option`, so reports keep grouping cancellations. Empty when the account uses Whop's default reasons.
 	FeedbackOptions []*RetrievePreferencesResponseFeedbackOptionsItem `json:"feedback_options" url:"feedback_options"`
-	// The merchant of record for the account's payments. `whop` means Whop is the merchant of record and the account can switch. `null` means Whop is the merchant of record and the account cannot switch. `pending` means the account switched and waits for approval. Checkout takes no payments until then. `account` means the account is the merchant of record.
+	// The merchant of record for the account's payments. `whop` means Whop is the merchant of record and the account can switch. `null` means Whop is the merchant of record and the account cannot switch. `pending` means the account switched and waits for approval. Checkout takes no payments until then. `rejected` means the payment provider declined the account. Checkout takes no payments. Contact support. `account` means the account is the merchant of record.
 	MerchantOfRecord *RetrievePreferencesResponseMerchantOfRecord `json:"merchant_of_record,omitempty" url:"merchant_of_record,omitempty"`
 	// Whether all active account payment rules apply to future off-session charges, including renewals. Off by default. Requires the payment:manage scope to change.
 	OffSessionPaymentRules bool `json:"off_session_payment_rules" url:"off_session_payment_rules"`
@@ -2554,13 +2554,14 @@ func (r RetrievePreferencesResponseFeedbackOptionsItemCategory) Ptr() *RetrieveP
 	return &r
 }
 
-// The merchant of record for the account's payments. `whop` means Whop is the merchant of record and the account can switch. `null` means Whop is the merchant of record and the account cannot switch. `pending` means the account switched and waits for approval. Checkout takes no payments until then. `account` means the account is the merchant of record.
+// The merchant of record for the account's payments. `whop` means Whop is the merchant of record and the account can switch. `null` means Whop is the merchant of record and the account cannot switch. `pending` means the account switched and waits for approval. Checkout takes no payments until then. `rejected` means the payment provider declined the account. Checkout takes no payments. Contact support. `account` means the account is the merchant of record.
 type RetrievePreferencesResponseMerchantOfRecord string
 
 const (
-	RetrievePreferencesResponseMerchantOfRecordWhop    RetrievePreferencesResponseMerchantOfRecord = "whop"
-	RetrievePreferencesResponseMerchantOfRecordPending RetrievePreferencesResponseMerchantOfRecord = "pending"
-	RetrievePreferencesResponseMerchantOfRecordAccount RetrievePreferencesResponseMerchantOfRecord = "account"
+	RetrievePreferencesResponseMerchantOfRecordWhop     RetrievePreferencesResponseMerchantOfRecord = "whop"
+	RetrievePreferencesResponseMerchantOfRecordPending  RetrievePreferencesResponseMerchantOfRecord = "pending"
+	RetrievePreferencesResponseMerchantOfRecordRejected RetrievePreferencesResponseMerchantOfRecord = "rejected"
+	RetrievePreferencesResponseMerchantOfRecordAccount  RetrievePreferencesResponseMerchantOfRecord = "account"
 )
 
 func NewRetrievePreferencesResponseMerchantOfRecordFromString(s string) (RetrievePreferencesResponseMerchantOfRecord, error) {
@@ -2569,6 +2570,8 @@ func NewRetrievePreferencesResponseMerchantOfRecordFromString(s string) (Retriev
 		return RetrievePreferencesResponseMerchantOfRecordWhop, nil
 	case "pending":
 		return RetrievePreferencesResponseMerchantOfRecordPending, nil
+	case "rejected":
+		return RetrievePreferencesResponseMerchantOfRecordRejected, nil
 	case "account":
 		return RetrievePreferencesResponseMerchantOfRecordAccount, nil
 	}
@@ -4960,7 +4963,7 @@ type UpdatePreferencesResponse struct {
 	FailedPaymentEmails bool `json:"failed_payment_emails" url:"failed_payment_emails"`
 	// The account's own cancel reasons, in the order members see them when they cancel. Each is filed under a standard category, saved as the membership's `cancel_option`, so reports keep grouping cancellations. Empty when the account uses Whop's default reasons.
 	FeedbackOptions []*UpdatePreferencesResponseFeedbackOptionsItem `json:"feedback_options" url:"feedback_options"`
-	// The merchant of record for the account's payments. `whop` means Whop is the merchant of record and the account can switch. `null` means Whop is the merchant of record and the account cannot switch. `pending` means the account switched and waits for approval. Checkout takes no payments until then. `account` means the account is the merchant of record.
+	// The merchant of record for the account's payments. `whop` means Whop is the merchant of record and the account can switch. `null` means Whop is the merchant of record and the account cannot switch. `pending` means the account switched and waits for approval. Checkout takes no payments until then. `rejected` means the payment provider declined the account. Checkout takes no payments. Contact support. `account` means the account is the merchant of record.
 	MerchantOfRecord *UpdatePreferencesResponseMerchantOfRecord `json:"merchant_of_record,omitempty" url:"merchant_of_record,omitempty"`
 	// Whether all active account payment rules apply to future off-session charges, including renewals. Off by default. Requires the payment:manage scope to change.
 	OffSessionPaymentRules bool `json:"off_session_payment_rules" url:"off_session_payment_rules"`
@@ -7358,13 +7361,14 @@ func (u UpdatePreferencesResponseFeedbackOptionsItemCategory) Ptr() *UpdatePrefe
 	return &u
 }
 
-// The merchant of record for the account's payments. `whop` means Whop is the merchant of record and the account can switch. `null` means Whop is the merchant of record and the account cannot switch. `pending` means the account switched and waits for approval. Checkout takes no payments until then. `account` means the account is the merchant of record.
+// The merchant of record for the account's payments. `whop` means Whop is the merchant of record and the account can switch. `null` means Whop is the merchant of record and the account cannot switch. `pending` means the account switched and waits for approval. Checkout takes no payments until then. `rejected` means the payment provider declined the account. Checkout takes no payments. Contact support. `account` means the account is the merchant of record.
 type UpdatePreferencesResponseMerchantOfRecord string
 
 const (
-	UpdatePreferencesResponseMerchantOfRecordWhop    UpdatePreferencesResponseMerchantOfRecord = "whop"
-	UpdatePreferencesResponseMerchantOfRecordPending UpdatePreferencesResponseMerchantOfRecord = "pending"
-	UpdatePreferencesResponseMerchantOfRecordAccount UpdatePreferencesResponseMerchantOfRecord = "account"
+	UpdatePreferencesResponseMerchantOfRecordWhop     UpdatePreferencesResponseMerchantOfRecord = "whop"
+	UpdatePreferencesResponseMerchantOfRecordPending  UpdatePreferencesResponseMerchantOfRecord = "pending"
+	UpdatePreferencesResponseMerchantOfRecordRejected UpdatePreferencesResponseMerchantOfRecord = "rejected"
+	UpdatePreferencesResponseMerchantOfRecordAccount  UpdatePreferencesResponseMerchantOfRecord = "account"
 )
 
 func NewUpdatePreferencesResponseMerchantOfRecordFromString(s string) (UpdatePreferencesResponseMerchantOfRecord, error) {
@@ -7373,6 +7377,8 @@ func NewUpdatePreferencesResponseMerchantOfRecordFromString(s string) (UpdatePre
 		return UpdatePreferencesResponseMerchantOfRecordWhop, nil
 	case "pending":
 		return UpdatePreferencesResponseMerchantOfRecordPending, nil
+	case "rejected":
+		return UpdatePreferencesResponseMerchantOfRecordRejected, nil
 	case "account":
 		return UpdatePreferencesResponseMerchantOfRecordAccount, nil
 	}

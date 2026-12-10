@@ -25245,6 +25245,13 @@ func TestEnumAccountMerchantOfRecord(t *testing.T) {
 		assert.Equal(t, AccountMerchantOfRecord("pending"), val, "enum value should match expected wire value")
 	})
 
+	t.Run("NewFromString_rejected", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountMerchantOfRecordFromString("rejected")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountMerchantOfRecord("rejected"), val, "enum value should match expected wire value")
+	})
+
 	t.Run("NewFromString_account", func(t *testing.T) {
 		t.Parallel()
 		val, err := NewAccountMerchantOfRecordFromString("account")
