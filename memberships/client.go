@@ -192,7 +192,7 @@ func (c *Client) Retrieve(
 	return response.Body, nil
 }
 
-// Updates a membership's metadata, scheduled cancellation, renewal payment method, renewal cadence, next renewal date, or renewal price.
+// Updates a membership's metadata, scheduled variant change, scheduled cancellation, payment method, renewal cadence, next renewal date, or renewal price.
 //
 // Example:
 //
@@ -299,6 +299,34 @@ func (c *Client) Cancel(
 	opts ...option.RequestOption,
 ) (*whopsdk.Membership, error) {
 	response, err := c.WithRawResponse.Cancel(
+		ctx,
+		request,
+		opts...,
+	)
+	if err != nil {
+		return nil, err
+	}
+	return response.Body, nil
+}
+
+// Immediately switches an active or trialing membership to another recurring variant on the same account. The new variant must use the same currency and billing period. It must have no initial price and must have unlimited stock. The membership keeps its renewal date and affiliate. A request with charge_now requires payment:charge and a saved card that can be charged without an authentication challenge. Clear any scheduled variant change before using charge_now. A 202 response means a prorated payment was created. Poll the membership to track the outcome in `latest_variant_change`. A higher renewal price without a proration charge requires advance notice. An immediate change with none clears any scheduled change. To switch at renewal, update scheduled_variant_id on the membership.
+//
+// Example:
+//
+//	request := &whopsdk.ChangeVariantMembershipsRequest{
+//	    ID: "id",
+//	    VariantID: "plan_xxxxxxxxxxxxxx",
+//	}
+//	client.Memberships.ChangeVariant(
+//	    context.TODO(),
+//	    request,
+//	)
+func (c *Client) ChangeVariant(
+	ctx context.Context,
+	request *whopsdk.ChangeVariantMembershipsRequest,
+	opts ...option.RequestOption,
+) (*whopsdk.Membership, error) {
+	response, err := c.WithRawResponse.ChangeVariant(
 		ctx,
 		request,
 		opts...,

@@ -248,6 +248,75 @@ func (c *CancelMembershipsRequest) MarshalJSON() ([]byte, error) {
 }
 
 var (
+	changeVariantMembershipsRequestFieldID                = big.NewInt(1 << 0)
+	changeVariantMembershipsRequestFieldProrationBehavior = big.NewInt(1 << 1)
+	changeVariantMembershipsRequestFieldVariantID         = big.NewInt(1 << 2)
+)
+
+type ChangeVariantMembershipsRequest struct {
+	// Membership ID (`mem_` tag).
+	ID string `json:"-" url:"-"`
+	// Use charge_now to charge the upgrade price difference for the rest of the current period. This requires payment:charge. Clear any scheduled variant change before using charge_now. Use none to switch without charging proration.
+	ProrationBehavior *ChangeVariantMembershipsRequestProrationBehavior `json:"proration_behavior,omitempty" url:"-"`
+	// The ID of the new variant, prefixed `plan_`.
+	VariantID string `json:"variant_id" url:"-"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+}
+
+func (c *ChangeVariantMembershipsRequest) require(field *big.Int) {
+	next := new(big.Int)
+	if c.explicitFields != nil {
+		next.Set(c.explicitFields)
+	}
+	next.Or(next, field)
+	c.explicitFields = next
+}
+
+// SetID sets the ID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *ChangeVariantMembershipsRequest) SetID(id string) {
+	c.ID = id
+	c.require(changeVariantMembershipsRequestFieldID)
+}
+
+// SetProrationBehavior sets the ProrationBehavior field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *ChangeVariantMembershipsRequest) SetProrationBehavior(prorationBehavior *ChangeVariantMembershipsRequestProrationBehavior) {
+	c.ProrationBehavior = prorationBehavior
+	c.require(changeVariantMembershipsRequestFieldProrationBehavior)
+}
+
+// SetVariantID sets the VariantID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *ChangeVariantMembershipsRequest) SetVariantID(variantID string) {
+	c.VariantID = variantID
+	c.require(changeVariantMembershipsRequestFieldVariantID)
+}
+
+func (c *ChangeVariantMembershipsRequest) UnmarshalJSON(data []byte) error {
+	type unmarshaler ChangeVariantMembershipsRequest
+	var body unmarshaler
+	if err := json.Unmarshal(data, &body); err != nil {
+		return err
+	}
+	*c = ChangeVariantMembershipsRequest(body)
+	return nil
+}
+
+func (c *ChangeVariantMembershipsRequest) MarshalJSON() ([]byte, error) {
+	type embed ChangeVariantMembershipsRequest
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*c),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, c.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+var (
 	extendMembershipsRequestFieldID   = big.NewInt(1 << 0)
 	extendMembershipsRequestFieldDays = big.NewInt(1 << 1)
 )
@@ -824,6 +893,179 @@ func (t *TransferMembershipsRequest) SetID(id string) {
 }
 
 var (
+	latestMembershipVariantChangeFieldCreatedAt = big.NewInt(1 << 0)
+	latestMembershipVariantChangeFieldPaymentID = big.NewInt(1 << 1)
+	latestMembershipVariantChangeFieldStatus    = big.NewInt(1 << 2)
+	latestMembershipVariantChangeFieldVariantID = big.NewInt(1 << 3)
+)
+
+type LatestMembershipVariantChange struct {
+	// When the change was requested, as an ISO 8601 timestamp.
+	CreatedAt string `json:"created_at" url:"created_at"`
+	// The proration payment, prefixed `pay_`.
+	PaymentID string `json:"payment_id" url:"payment_id"`
+	// `pending` while payment or application is unresolved, `applied` once the variant changes, or `failed` if the charge failed or was canceled. Whop keeps reconciling unresolved payments after 24 hours and refunds any capture after that window. `refund_processing`, `refunded`, and `refund_failed` mean the charge succeeded but the change could not apply.
+	Status LatestMembershipVariantChangeStatus `json:"status" url:"status"`
+	// The requested variant, prefixed `plan_`.
+	VariantID string `json:"variant_id" url:"variant_id"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (l *LatestMembershipVariantChange) GetCreatedAt() string {
+	if l == nil {
+		return ""
+	}
+	return l.CreatedAt
+}
+
+func (l *LatestMembershipVariantChange) GetPaymentID() string {
+	if l == nil {
+		return ""
+	}
+	return l.PaymentID
+}
+
+func (l *LatestMembershipVariantChange) GetStatus() LatestMembershipVariantChangeStatus {
+	if l == nil {
+		return ""
+	}
+	return l.Status
+}
+
+func (l *LatestMembershipVariantChange) GetVariantID() string {
+	if l == nil {
+		return ""
+	}
+	return l.VariantID
+}
+
+func (l *LatestMembershipVariantChange) GetExtraProperties() map[string]interface{} {
+	if l == nil {
+		return nil
+	}
+	return l.extraProperties
+}
+
+func (l *LatestMembershipVariantChange) require(field *big.Int) {
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
+	}
+	next.Or(next, field)
+	l.explicitFields = next
+}
+
+// SetCreatedAt sets the CreatedAt field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *LatestMembershipVariantChange) SetCreatedAt(createdAt string) {
+	l.CreatedAt = createdAt
+	l.require(latestMembershipVariantChangeFieldCreatedAt)
+}
+
+// SetPaymentID sets the PaymentID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *LatestMembershipVariantChange) SetPaymentID(paymentID string) {
+	l.PaymentID = paymentID
+	l.require(latestMembershipVariantChangeFieldPaymentID)
+}
+
+// SetStatus sets the Status field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *LatestMembershipVariantChange) SetStatus(status LatestMembershipVariantChangeStatus) {
+	l.Status = status
+	l.require(latestMembershipVariantChangeFieldStatus)
+}
+
+// SetVariantID sets the VariantID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *LatestMembershipVariantChange) SetVariantID(variantID string) {
+	l.VariantID = variantID
+	l.require(latestMembershipVariantChangeFieldVariantID)
+}
+
+func (l *LatestMembershipVariantChange) UnmarshalJSON(data []byte) error {
+	type unmarshaler LatestMembershipVariantChange
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*l = LatestMembershipVariantChange(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *l)
+	if err != nil {
+		return err
+	}
+	l.extraProperties = extraProperties
+	l.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (l *LatestMembershipVariantChange) MarshalJSON() ([]byte, error) {
+	type embed LatestMembershipVariantChange
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*l),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, l.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (l *LatestMembershipVariantChange) String() string {
+	if l == nil {
+		return "<nil>"
+	}
+	if len(l.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(l.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(l); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", l)
+}
+
+// `pending` while payment or application is unresolved, `applied` once the variant changes, or `failed` if the charge failed or was canceled. Whop keeps reconciling unresolved payments after 24 hours and refunds any capture after that window. `refund_processing`, `refunded`, and `refund_failed` mean the charge succeeded but the change could not apply.
+type LatestMembershipVariantChangeStatus string
+
+const (
+	LatestMembershipVariantChangeStatusPending          LatestMembershipVariantChangeStatus = "pending"
+	LatestMembershipVariantChangeStatusApplied          LatestMembershipVariantChangeStatus = "applied"
+	LatestMembershipVariantChangeStatusFailed           LatestMembershipVariantChangeStatus = "failed"
+	LatestMembershipVariantChangeStatusRefundProcessing LatestMembershipVariantChangeStatus = "refund_processing"
+	LatestMembershipVariantChangeStatusRefundFailed     LatestMembershipVariantChangeStatus = "refund_failed"
+	LatestMembershipVariantChangeStatusRefunded         LatestMembershipVariantChangeStatus = "refunded"
+)
+
+func NewLatestMembershipVariantChangeStatusFromString(s string) (LatestMembershipVariantChangeStatus, error) {
+	switch s {
+	case "pending":
+		return LatestMembershipVariantChangeStatusPending, nil
+	case "applied":
+		return LatestMembershipVariantChangeStatusApplied, nil
+	case "failed":
+		return LatestMembershipVariantChangeStatusFailed, nil
+	case "refund_processing":
+		return LatestMembershipVariantChangeStatusRefundProcessing, nil
+	case "refund_failed":
+		return LatestMembershipVariantChangeStatusRefundFailed, nil
+	case "refunded":
+		return LatestMembershipVariantChangeStatusRefunded, nil
+	}
+	var t LatestMembershipVariantChangeStatus
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (l LatestMembershipVariantChangeStatus) Ptr() *LatestMembershipVariantChangeStatus {
+	return &l
+}
+
+var (
 	membershipFieldAccount                  = big.NewInt(1 << 0)
 	membershipFieldAffiliate                = big.NewInt(1 << 1)
 	membershipFieldBillingPeriodDays        = big.NewInt(1 << 2)
@@ -842,24 +1084,26 @@ var (
 	membershipFieldFeedbackOption           = big.NewInt(1 << 15)
 	membershipFieldID                       = big.NewInt(1 << 16)
 	membershipFieldInitialPrice             = big.NewInt(1 << 17)
-	membershipFieldLicenseKey               = big.NewInt(1 << 18)
-	membershipFieldManageURL                = big.NewInt(1 << 19)
-	membershipFieldMember                   = big.NewInt(1 << 20)
-	membershipFieldMemberID                 = big.NewInt(1 << 21)
-	membershipFieldMetadata                 = big.NewInt(1 << 22)
-	membershipFieldMostRecentAction         = big.NewInt(1 << 23)
-	membershipFieldMostRecentActionAt       = big.NewInt(1 << 24)
-	membershipFieldPhoneNumber              = big.NewInt(1 << 25)
-	membershipFieldProduct                  = big.NewInt(1 << 26)
-	membershipFieldProductID                = big.NewInt(1 << 27)
-	membershipFieldPromoCodeID              = big.NewInt(1 << 28)
-	membershipFieldRenewalPrice             = big.NewInt(1 << 29)
-	membershipFieldSplitPayCurrentPayments  = big.NewInt(1 << 30)
-	membershipFieldSplitPayRequiredPayments = big.NewInt(1 << 31)
-	membershipFieldStatus                   = big.NewInt(1 << 32)
-	membershipFieldUpdatedAt                = big.NewInt(1 << 33)
-	membershipFieldUserID                   = big.NewInt(1 << 34)
-	membershipFieldVariantID                = big.NewInt(1 << 35)
+	membershipFieldLatestVariantChange      = big.NewInt(1 << 18)
+	membershipFieldLicenseKey               = big.NewInt(1 << 19)
+	membershipFieldManageURL                = big.NewInt(1 << 20)
+	membershipFieldMember                   = big.NewInt(1 << 21)
+	membershipFieldMemberID                 = big.NewInt(1 << 22)
+	membershipFieldMetadata                 = big.NewInt(1 << 23)
+	membershipFieldMostRecentAction         = big.NewInt(1 << 24)
+	membershipFieldMostRecentActionAt       = big.NewInt(1 << 25)
+	membershipFieldPhoneNumber              = big.NewInt(1 << 26)
+	membershipFieldProduct                  = big.NewInt(1 << 27)
+	membershipFieldProductID                = big.NewInt(1 << 28)
+	membershipFieldPromoCodeID              = big.NewInt(1 << 29)
+	membershipFieldRenewalPrice             = big.NewInt(1 << 30)
+	membershipFieldScheduledVariantID       = big.NewInt(1 << 31)
+	membershipFieldSplitPayCurrentPayments  = big.NewInt(1 << 32)
+	membershipFieldSplitPayRequiredPayments = big.NewInt(1 << 33)
+	membershipFieldStatus                   = big.NewInt(1 << 34)
+	membershipFieldUpdatedAt                = big.NewInt(1 << 35)
+	membershipFieldUserID                   = big.NewInt(1 << 36)
+	membershipFieldVariantID                = big.NewInt(1 << 37)
 )
 
 // membershipNullableFields maps the wire names of Membership's nullable fields (required or optional) to their field bits.
@@ -877,6 +1121,7 @@ var membershipNullableFields = map[string]*big.Int{
 	"expires_at":                  membershipFieldExpiresAt,
 	"external_accounts":           membershipFieldExternalAccounts,
 	"feedback_option":             membershipFieldFeedbackOption,
+	"latest_variant_change":       membershipFieldLatestVariantChange,
 	"license_key":                 membershipFieldLicenseKey,
 	"manage_url":                  membershipFieldManageURL,
 	"member":                      membershipFieldMember,
@@ -886,6 +1131,7 @@ var membershipNullableFields = map[string]*big.Int{
 	"phone_number":                membershipFieldPhoneNumber,
 	"promo_code_id":               membershipFieldPromoCodeID,
 	"renewal_price":               membershipFieldRenewalPrice,
+	"scheduled_variant_id":        membershipFieldScheduledVariantID,
 	"split_pay_current_payments":  membershipFieldSplitPayCurrentPayments,
 	"split_pay_required_payments": membershipFieldSplitPayRequiredPayments,
 	"user_id":                     membershipFieldUserID,
@@ -927,6 +1173,8 @@ type Membership struct {
 	ID string `json:"id" url:"id"`
 	// The variant's current up-front price, in the variant's currency. A list price, not necessarily what the buyer paid. `amount` is `"0.00"` when the first charge is free.
 	InitialPrice *Money `json:"initial_price" url:"initial_price"`
+	// The most recent variant change that created a proration payment, with its outcome. `null` if the membership has never had one.
+	LatestVariantChange *LatestMembershipVariantChange `json:"latest_variant_change,omitempty" url:"latest_variant_change,omitempty"`
 	// The software license key for this membership. Only present when the product includes a software licensing experience.
 	LicenseKey *string `json:"license_key,omitempty" url:"license_key,omitempty"`
 	// URL where the buyer can sign in to manage billing. `null` without a member record or unless the caller is the buyer or has `member:manage` on the account.
@@ -951,6 +1199,8 @@ type Membership struct {
 	PromoCodeID *string `json:"promo_code_id,omitempty" url:"promo_code_id,omitempty"`
 	// The variant's renewal price, in the variant's currency, after any promo code that still applies. A membership billed in the buyer's local currency is charged this price converted at the exchange rate on each billing date. `null` for non-renewing memberships.
 	RenewalPrice *Money `json:"renewal_price,omitempty" url:"renewal_price,omitempty"`
+	// The variant scheduled to replace the current variant at renewal, prefixed `plan_`. `null` when no change is scheduled.
+	ScheduledVariantID *string `json:"scheduled_variant_id,omitempty" url:"scheduled_variant_id,omitempty"`
 	// Paid installments counted so far on a split pay membership. `null` when the membership is not on split pay, or before its first installment is counted.
 	SplitPayCurrentPayments *int `json:"split_pay_current_payments,omitempty" url:"split_pay_current_payments,omitempty"`
 	// Installment payments required before the membership stops billing. `null` when the membership is not on split pay.
@@ -1097,6 +1347,13 @@ func (m *Membership) GetInitialPrice() *Money {
 	return m.InitialPrice
 }
 
+func (m *Membership) GetLatestVariantChange() *LatestMembershipVariantChange {
+	if m == nil {
+		return nil
+	}
+	return m.LatestVariantChange
+}
+
 func (m *Membership) GetLicenseKey() *string {
 	if m == nil {
 		return nil
@@ -1179,6 +1436,13 @@ func (m *Membership) GetRenewalPrice() *Money {
 		return nil
 	}
 	return m.RenewalPrice
+}
+
+func (m *Membership) GetScheduledVariantID() *string {
+	if m == nil {
+		return nil
+	}
+	return m.ScheduledVariantID
 }
 
 func (m *Membership) GetSplitPayCurrentPayments() *int {
@@ -1365,6 +1629,13 @@ func (m *Membership) SetInitialPrice(initialPrice *Money) {
 	m.require(membershipFieldInitialPrice)
 }
 
+// SetLatestVariantChange sets the LatestVariantChange field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (m *Membership) SetLatestVariantChange(latestVariantChange *LatestMembershipVariantChange) {
+	m.LatestVariantChange = latestVariantChange
+	m.require(membershipFieldLatestVariantChange)
+}
+
 // SetLicenseKey sets the LicenseKey field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
 func (m *Membership) SetLicenseKey(licenseKey *string) {
@@ -1447,6 +1718,13 @@ func (m *Membership) SetPromoCodeID(promoCodeID *string) {
 func (m *Membership) SetRenewalPrice(renewalPrice *Money) {
 	m.RenewalPrice = renewalPrice
 	m.require(membershipFieldRenewalPrice)
+}
+
+// SetScheduledVariantID sets the ScheduledVariantID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (m *Membership) SetScheduledVariantID(scheduledVariantID *string) {
+	m.ScheduledVariantID = scheduledVariantID
+	m.require(membershipFieldScheduledVariantID)
 }
 
 // SetSplitPayCurrentPayments sets the SplitPayCurrentPayments field and marks it as non-optional;
@@ -2737,6 +3015,29 @@ func NewAssignAffiliateMembershipsRequestCommissionTypeFromString(s string) (Ass
 
 func (a AssignAffiliateMembershipsRequestCommissionType) Ptr() *AssignAffiliateMembershipsRequestCommissionType {
 	return &a
+}
+
+// Use charge_now to charge the upgrade price difference for the rest of the current period. This requires payment:charge. Clear any scheduled variant change before using charge_now. Use none to switch without charging proration.
+type ChangeVariantMembershipsRequestProrationBehavior string
+
+const (
+	ChangeVariantMembershipsRequestProrationBehaviorChargeNow ChangeVariantMembershipsRequestProrationBehavior = "charge_now"
+	ChangeVariantMembershipsRequestProrationBehaviorNone      ChangeVariantMembershipsRequestProrationBehavior = "none"
+)
+
+func NewChangeVariantMembershipsRequestProrationBehaviorFromString(s string) (ChangeVariantMembershipsRequestProrationBehavior, error) {
+	switch s {
+	case "charge_now":
+		return ChangeVariantMembershipsRequestProrationBehaviorChargeNow, nil
+	case "none":
+		return ChangeVariantMembershipsRequestProrationBehaviorNone, nil
+	}
+	var t ChangeVariantMembershipsRequestProrationBehavior
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (c ChangeVariantMembershipsRequestProrationBehavior) Ptr() *ChangeVariantMembershipsRequestProrationBehavior {
+	return &c
 }
 
 var (
@@ -4146,14 +4447,15 @@ func (t *TransferMembershipsResponse) String() string {
 }
 
 var (
-	updateMembershipsRequestFieldID                = big.NewInt(1 << 0)
-	updateMembershipsRequestFieldBillingPeriodDays = big.NewInt(1 << 1)
-	updateMembershipsRequestFieldCancelAtPeriodEnd = big.NewInt(1 << 2)
-	updateMembershipsRequestFieldCancelsAt         = big.NewInt(1 << 3)
-	updateMembershipsRequestFieldCurrentPeriodEnd  = big.NewInt(1 << 4)
-	updateMembershipsRequestFieldMetadata          = big.NewInt(1 << 5)
-	updateMembershipsRequestFieldPaymentMethodID   = big.NewInt(1 << 6)
-	updateMembershipsRequestFieldRenewalPrice      = big.NewInt(1 << 7)
+	updateMembershipsRequestFieldID                 = big.NewInt(1 << 0)
+	updateMembershipsRequestFieldBillingPeriodDays  = big.NewInt(1 << 1)
+	updateMembershipsRequestFieldCancelAtPeriodEnd  = big.NewInt(1 << 2)
+	updateMembershipsRequestFieldCancelsAt          = big.NewInt(1 << 3)
+	updateMembershipsRequestFieldCurrentPeriodEnd   = big.NewInt(1 << 4)
+	updateMembershipsRequestFieldMetadata           = big.NewInt(1 << 5)
+	updateMembershipsRequestFieldPaymentMethodID    = big.NewInt(1 << 6)
+	updateMembershipsRequestFieldRenewalPrice       = big.NewInt(1 << 7)
+	updateMembershipsRequestFieldScheduledVariantID = big.NewInt(1 << 8)
 )
 
 type UpdateMembershipsRequest struct {
@@ -4173,6 +4475,8 @@ type UpdateMembershipsRequest struct {
 	PaymentMethodID *string `json:"payment_method_id,omitempty" url:"-"`
 	// The amount future renewals charge, in the membership's renewal currency. It can only lower the current renewal price. Moves only this membership to the new price and emails the customer the change. Only for active or trialing renewing memberships billed by Whop whose payments are not paused. Can be combined only with `current_period_end`.
 	RenewalPrice *float64 `json:"renewal_price,omitempty" url:"-"`
+	// The ID of the variant to switch to at renewal, prefixed `plan_`. It must use the same currency and billing period. Pass `null` to clear the change. Send this field by itself. Requires the member:manage permission.
+	ScheduledVariantID *string `json:"scheduled_variant_id,omitempty" url:"-"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -4241,6 +4545,13 @@ func (u *UpdateMembershipsRequest) SetPaymentMethodID(paymentMethodID *string) {
 func (u *UpdateMembershipsRequest) SetRenewalPrice(renewalPrice *float64) {
 	u.RenewalPrice = renewalPrice
 	u.require(updateMembershipsRequestFieldRenewalPrice)
+}
+
+// SetScheduledVariantID sets the ScheduledVariantID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateMembershipsRequest) SetScheduledVariantID(scheduledVariantID *string) {
+	u.ScheduledVariantID = scheduledVariantID
+	u.require(updateMembershipsRequestFieldScheduledVariantID)
 }
 
 func (u *UpdateMembershipsRequest) UnmarshalJSON(data []byte) error {

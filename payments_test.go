@@ -22411,6 +22411,13 @@ func TestEnumListPaymentsRequestBillingReason(t *testing.T) {
 		assert.Equal(t, ListPaymentsRequestBillingReason("add_on"), val, "enum value should match expected wire value")
 	})
 
+	t.Run("NewFromString_variant_change", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewListPaymentsRequestBillingReasonFromString("variant_change")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ListPaymentsRequestBillingReason("variant_change"), val, "enum value should match expected wire value")
+	})
+
 	t.Run("NewFromString_Invalid", func(t *testing.T) {
 		_, err := NewListPaymentsRequestBillingReasonFromString("invalid_value_that_does_not_exist")
 		assert.Error(t, err)
@@ -22473,6 +22480,13 @@ func TestEnumListPaymentsRequestBillingReasonsItem(t *testing.T) {
 		val, err := NewListPaymentsRequestBillingReasonsItemFromString("add_on")
 		assert.NoError(t, err, "valid enum value should not return error")
 		assert.Equal(t, ListPaymentsRequestBillingReasonsItem("add_on"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_variant_change", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewListPaymentsRequestBillingReasonsItemFromString("variant_change")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ListPaymentsRequestBillingReasonsItem("variant_change"), val, "enum value should match expected wire value")
 	})
 
 	t.Run("NewFromString_Invalid", func(t *testing.T) {
@@ -25912,6 +25926,13 @@ func TestEnumSummaryPaymentsRequestBillingReasonsItem(t *testing.T) {
 		val, err := NewSummaryPaymentsRequestBillingReasonsItemFromString("add_on")
 		assert.NoError(t, err, "valid enum value should not return error")
 		assert.Equal(t, SummaryPaymentsRequestBillingReasonsItem("add_on"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_variant_change", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewSummaryPaymentsRequestBillingReasonsItemFromString("variant_change")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, SummaryPaymentsRequestBillingReasonsItem("variant_change"), val, "enum value should match expected wire value")
 	})
 
 	t.Run("NewFromString_Invalid", func(t *testing.T) {

@@ -5003,6 +5003,7 @@ const (
 	ListPaymentsRequestBillingReasonManual             ListPaymentsRequestBillingReason = "manual"
 	ListPaymentsRequestBillingReasonSubscription       ListPaymentsRequestBillingReason = "subscription"
 	ListPaymentsRequestBillingReasonAddOn              ListPaymentsRequestBillingReason = "add_on"
+	ListPaymentsRequestBillingReasonVariantChange      ListPaymentsRequestBillingReason = "variant_change"
 )
 
 func NewListPaymentsRequestBillingReasonFromString(s string) (ListPaymentsRequestBillingReason, error) {
@@ -5021,6 +5022,8 @@ func NewListPaymentsRequestBillingReasonFromString(s string) (ListPaymentsReques
 		return ListPaymentsRequestBillingReasonSubscription, nil
 	case "add_on":
 		return ListPaymentsRequestBillingReasonAddOn, nil
+	case "variant_change":
+		return ListPaymentsRequestBillingReasonVariantChange, nil
 	}
 	var t ListPaymentsRequestBillingReason
 	return "", fmt.Errorf("%s is not a valid %T", s, t)
@@ -5040,6 +5043,7 @@ const (
 	ListPaymentsRequestBillingReasonsItemManual             ListPaymentsRequestBillingReasonsItem = "manual"
 	ListPaymentsRequestBillingReasonsItemSubscription       ListPaymentsRequestBillingReasonsItem = "subscription"
 	ListPaymentsRequestBillingReasonsItemAddOn              ListPaymentsRequestBillingReasonsItem = "add_on"
+	ListPaymentsRequestBillingReasonsItemVariantChange      ListPaymentsRequestBillingReasonsItem = "variant_change"
 )
 
 func NewListPaymentsRequestBillingReasonsItemFromString(s string) (ListPaymentsRequestBillingReasonsItem, error) {
@@ -5058,6 +5062,8 @@ func NewListPaymentsRequestBillingReasonsItemFromString(s string) (ListPaymentsR
 		return ListPaymentsRequestBillingReasonsItemSubscription, nil
 	case "add_on":
 		return ListPaymentsRequestBillingReasonsItemAddOn, nil
+	case "variant_change":
+		return ListPaymentsRequestBillingReasonsItemVariantChange, nil
 	}
 	var t ListPaymentsRequestBillingReasonsItem
 	return "", fmt.Errorf("%s is not a valid %T", s, t)
@@ -8618,6 +8624,7 @@ const (
 	SummaryPaymentsRequestBillingReasonsItemManual             SummaryPaymentsRequestBillingReasonsItem = "manual"
 	SummaryPaymentsRequestBillingReasonsItemSubscription       SummaryPaymentsRequestBillingReasonsItem = "subscription"
 	SummaryPaymentsRequestBillingReasonsItemAddOn              SummaryPaymentsRequestBillingReasonsItem = "add_on"
+	SummaryPaymentsRequestBillingReasonsItemVariantChange      SummaryPaymentsRequestBillingReasonsItem = "variant_change"
 )
 
 func NewSummaryPaymentsRequestBillingReasonsItemFromString(s string) (SummaryPaymentsRequestBillingReasonsItem, error) {
@@ -8636,6 +8643,8 @@ func NewSummaryPaymentsRequestBillingReasonsItemFromString(s string) (SummaryPay
 		return SummaryPaymentsRequestBillingReasonsItemSubscription, nil
 	case "add_on":
 		return SummaryPaymentsRequestBillingReasonsItemAddOn, nil
+	case "variant_change":
+		return SummaryPaymentsRequestBillingReasonsItemVariantChange, nil
 	}
 	var t SummaryPaymentsRequestBillingReasonsItem
 	return "", fmt.Errorf("%s is not a valid %T", s, t)
