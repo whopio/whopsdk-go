@@ -10,22 +10,25 @@ import (
 )
 
 var (
-	createAutomationStepsRequestFieldActionType     = big.NewInt(1 << 0)
-	createAutomationStepsRequestFieldAutomationID   = big.NewInt(1 << 1)
-	createAutomationStepsRequestFieldConfig         = big.NewInt(1 << 2)
-	createAutomationStepsRequestFieldPreviousStepID = big.NewInt(1 << 3)
-	createAutomationStepsRequestFieldSourceCode     = big.NewInt(1 << 4)
+	createAutomationStepsRequestFieldActionType         = big.NewInt(1 << 0)
+	createAutomationStepsRequestFieldAutomationID       = big.NewInt(1 << 1)
+	createAutomationStepsRequestFieldConfig             = big.NewInt(1 << 2)
+	createAutomationStepsRequestFieldPreviousStepBranch = big.NewInt(1 << 3)
+	createAutomationStepsRequestFieldPreviousStepID     = big.NewInt(1 << 4)
+	createAutomationStepsRequestFieldSourceCode         = big.NewInt(1 << 5)
 )
 
 type CreateAutomationStepsRequest struct {
-	// What the step does: `wait` holds the member for `config.delay_seconds`, `email` emails them, and `message` sends them a message from a team member. A draft step can switch between `email` and `message`, which clears `config.sender_id`. A `wait` can't become a sending step, or the other way round.
+	// What the step does: `wait` holds the member for `config.delay_seconds`, `email` emails them, and `message` sends them a message from a team member. `logic_branch` sends them down one of `config.branches`. A draft step can switch between `email` and `message`, which clears `config.sender_id`. A `wait` or a `logic_branch` can't become another kind of step, or the other way round.
 	ActionType CreateAutomationStepsRequestActionType `json:"action_type" url:"-"`
 	// ID of the automation to add the step to, prefixed `ato_`.
 	AutomationID string                `json:"automation_id" url:"-"`
 	Config       *AutomationStepConfig `json:"config,omitempty" url:"-"`
+	// The branch of `previous_step_id` the new step runs on, as that step's `config.branches` spells it. Required when the previous step is a `logic_branch`.
+	PreviousStepBranch *string `json:"previous_step_branch,omitempty" url:"-"`
 	// ID of the draft step the new one runs after, prefixed `atos_`. Leave it out to make the new step run first.
 	PreviousStepID *string `json:"previous_step_id,omitempty" url:"-"`
-	// An `email` or `message` step's code: a TSX module whose default export gets the member and returns `message.send()`, `message.skip()` or `message.exit()` from `whop:message`. An `email` step sends its `subject`, its `react` element as the body and its `text` as the plain-text part. A `message` step sends its `text`. The code can import `react` and `@react-email/components`. It reads the account through the `whop` client from `whop:message`, which can only read. That client holds every account-level `:read` permission that both the admin role and Whop AI hold, except `payout:account:read`, as listed for previewing a step. Setting it, or previewing the step, needs every one of those permissions. Up to 64,000 characters. `null` on a `wait`, and until it is written.
+	// An `email` or `message` step's code: a TSX module whose default export gets the member and returns `message.send()` or `message.skip()` from `whop:message`. `message.exit()` is deprecated. To take members out of the automation, use a `logic_branch` step with a branch that has no steps. An `email` step sends its `subject`, its `react` element as the body and its `text` as the plain-text part. A `message` step sends its `text`. The code can import `react` and `@react-email/components`. It reads the account through the `whop` client from `whop:message`, which can only read. That client holds every account-level `:read` permission that both the admin role and Whop AI hold, except `payout:account:read`, as listed for previewing a step. Setting it, or previewing the step, needs every one of those permissions. A `logic_branch` step's code returns one of `config.branches`. Up to 64,000 characters. `null` on a `wait`, and until it is written.
 	SourceCode *string `json:"source_code,omitempty" url:"-"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
@@ -60,6 +63,13 @@ func (c *CreateAutomationStepsRequest) SetAutomationID(automationID string) {
 func (c *CreateAutomationStepsRequest) SetConfig(config *AutomationStepConfig) {
 	c.Config = config
 	c.require(createAutomationStepsRequestFieldConfig)
+}
+
+// SetPreviousStepBranch sets the PreviousStepBranch field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateAutomationStepsRequest) SetPreviousStepBranch(previousStepBranch *string) {
+	c.PreviousStepBranch = previousStepBranch
+	c.require(createAutomationStepsRequestFieldPreviousStepBranch)
 }
 
 // SetPreviousStepID sets the PreviousStepID field and marks it as non-optional;
@@ -338,29 +348,31 @@ var (
 	automationStepFieldID                      = big.NewInt(1 << 4)
 	automationStepFieldIssues                  = big.NewInt(1 << 5)
 	automationStepFieldKey                     = big.NewInt(1 << 6)
-	automationStepFieldPreviousStepID          = big.NewInt(1 << 7)
-	automationStepFieldPurpose                 = big.NewInt(1 << 8)
-	automationStepFieldSender                  = big.NewInt(1 << 9)
-	automationStepFieldSourceCode              = big.NewInt(1 << 10)
-	automationStepFieldUpdatedAt               = big.NewInt(1 << 11)
-	automationStepFieldVersion                 = big.NewInt(1 << 12)
-	automationStepFieldWaitingEnrollmentsCount = big.NewInt(1 << 13)
+	automationStepFieldPreviousStepBranch      = big.NewInt(1 << 7)
+	automationStepFieldPreviousStepID          = big.NewInt(1 << 8)
+	automationStepFieldPurpose                 = big.NewInt(1 << 9)
+	automationStepFieldSender                  = big.NewInt(1 << 10)
+	automationStepFieldSourceCode              = big.NewInt(1 << 11)
+	automationStepFieldUpdatedAt               = big.NewInt(1 << 12)
+	automationStepFieldVersion                 = big.NewInt(1 << 13)
+	automationStepFieldWaitingEnrollmentsCount = big.NewInt(1 << 14)
 )
 
 // automationStepNullableFields maps the wire names of AutomationStep's nullable fields (required or optional) to their field bits.
 var automationStepNullableFields = map[string]*big.Int{
-	"previous_step_id": automationStepFieldPreviousStepID,
-	"purpose":          automationStepFieldPurpose,
-	"sender":           automationStepFieldSender,
-	"source_code":      automationStepFieldSourceCode,
+	"previous_step_branch": automationStepFieldPreviousStepBranch,
+	"previous_step_id":     automationStepFieldPreviousStepID,
+	"purpose":              automationStepFieldPurpose,
+	"sender":               automationStepFieldSender,
+	"source_code":          automationStepFieldSourceCode,
 }
 
 type AutomationStep struct {
-	// What the step does: `wait` holds the member for `config.delay_seconds`, `email` emails them, and `message` sends them a message from a team member. A draft step can switch between `email` and `message`, which clears `config.sender_id`. A `wait` can't become a sending step, or the other way round.
+	// What the step does: `wait` holds the member for `config.delay_seconds`, `email` emails them, and `message` sends them a message from a team member. `logic_branch` sends them down one of `config.branches`. A draft step can switch between `email` and `message`, which clears `config.sender_id`. A `wait` or a `logic_branch` can't become another kind of step, or the other way round.
 	ActionType AutomationStepActionType `json:"action_type" url:"action_type"`
 	// ID of the automation the step belongs to, prefixed `ato_`.
 	AutomationID string `json:"automation_id" url:"automation_id"`
-	// The step's settings for its `action_type`: `delay_seconds` for a `wait`, and `sender_id` and `attachment_ids` for an `email` or `message`. Writing it replaces the whole object, except that a step keeps its `attachment_ids` when the write leaves them out.
+	// The step's settings for its `action_type`: `delay_seconds` for a `wait`, `sender_id` and `attachment_ids` for an `email` or `message`, and `name` and `branches` for a `logic_branch`. Writing it replaces the whole object, except that a step keeps its `attachment_ids` when the write leaves them out.
 	Config *AutomationStepConfig `json:"config" url:"config"`
 	// When the step was created, as an ISO 8601 timestamp.
 	CreatedAt string `json:"created_at" url:"created_at"`
@@ -369,13 +381,15 @@ type AutomationStep struct {
 	Issues []string `json:"issues" url:"issues"`
 	// Identifies the same step across versions. A new step gets a key no step of the automation has used.
 	Key int `json:"key" url:"key"`
+	// The branch of `previous_step_id` this step runs on, as that step's `config.branches` spells it. `null` unless the previous step is a `logic_branch`.
+	PreviousStepBranch *string `json:"previous_step_branch,omitempty" url:"previous_step_branch,omitempty"`
 	// ID of the step this one runs after, prefixed `atos_`. `null` when it runs first, directly after the member enrolls.
 	PreviousStepID *string `json:"previous_step_id,omitempty" url:"previous_step_id,omitempty"`
 	// Whether this step's message is `transactional` or `marketing`. `null` when its code is being classified.
 	Purpose *AutomationStepPurpose `json:"purpose,omitempty" url:"purpose,omitempty"`
 	// The sender `config.sender_id` names. `null` on a `wait`, and when the step sends from the default sender.
 	Sender *AutomationStepSender `json:"sender,omitempty" url:"sender,omitempty"`
-	// An `email` or `message` step's code: a TSX module whose default export gets the member and returns `message.send()`, `message.skip()` or `message.exit()` from `whop:message`. An `email` step sends its `subject`, its `react` element as the body and its `text` as the plain-text part. A `message` step sends its `text`. The code can import `react` and `@react-email/components`. It reads the account through the `whop` client from `whop:message`, which can only read. That client holds every account-level `:read` permission that both the admin role and Whop AI hold, except `payout:account:read`, as listed for previewing a step. Setting it, or previewing the step, needs every one of those permissions. Up to 64,000 characters. `null` on a `wait`, and until it is written.
+	// An `email` or `message` step's code: a TSX module whose default export gets the member and returns `message.send()` or `message.skip()` from `whop:message`. `message.exit()` is deprecated. To take members out of the automation, use a `logic_branch` step with a branch that has no steps. An `email` step sends its `subject`, its `react` element as the body and its `text` as the plain-text part. A `message` step sends its `text`. The code can import `react` and `@react-email/components`. It reads the account through the `whop` client from `whop:message`, which can only read. That client holds every account-level `:read` permission that both the admin role and Whop AI hold, except `payout:account:read`, as listed for previewing a step. Setting it, or previewing the step, needs every one of those permissions. A `logic_branch` step's code returns one of `config.branches`. Up to 64,000 characters. `null` on a `wait`, and until it is written.
 	SourceCode *string `json:"source_code,omitempty" url:"source_code,omitempty"`
 	// When the step was last updated, as an ISO 8601 timestamp.
 	UpdatedAt string `json:"updated_at" url:"updated_at"`
@@ -438,6 +452,13 @@ func (a *AutomationStep) GetKey() int {
 		return 0
 	}
 	return a.Key
+}
+
+func (a *AutomationStep) GetPreviousStepBranch() *string {
+	if a == nil {
+		return nil
+	}
+	return a.PreviousStepBranch
 }
 
 func (a *AutomationStep) GetPreviousStepID() *string {
@@ -554,6 +575,13 @@ func (a *AutomationStep) SetKey(key int) {
 	a.require(automationStepFieldKey)
 }
 
+// SetPreviousStepBranch sets the PreviousStepBranch field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AutomationStep) SetPreviousStepBranch(previousStepBranch *string) {
+	a.PreviousStepBranch = previousStepBranch
+	a.require(automationStepFieldPreviousStepBranch)
+}
+
 // SetPreviousStepID sets the PreviousStepID field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
 func (a *AutomationStep) SetPreviousStepID(previousStepID *string) {
@@ -652,13 +680,14 @@ func (a *AutomationStep) String() string {
 	return fmt.Sprintf("%#v", a)
 }
 
-// What the step does: `wait` holds the member for `config.delay_seconds`, `email` emails them, and `message` sends them a message from a team member. A draft step can switch between `email` and `message`, which clears `config.sender_id`. A `wait` can't become a sending step, or the other way round.
+// What the step does: `wait` holds the member for `config.delay_seconds`, `email` emails them, and `message` sends them a message from a team member. `logic_branch` sends them down one of `config.branches`. A draft step can switch between `email` and `message`, which clears `config.sender_id`. A `wait` or a `logic_branch` can't become another kind of step, or the other way round.
 type AutomationStepActionType string
 
 const (
-	AutomationStepActionTypeWait    AutomationStepActionType = "wait"
-	AutomationStepActionTypeEmail   AutomationStepActionType = "email"
-	AutomationStepActionTypeMessage AutomationStepActionType = "message"
+	AutomationStepActionTypeWait        AutomationStepActionType = "wait"
+	AutomationStepActionTypeEmail       AutomationStepActionType = "email"
+	AutomationStepActionTypeMessage     AutomationStepActionType = "message"
+	AutomationStepActionTypeLogicBranch AutomationStepActionType = "logic_branch"
 )
 
 func NewAutomationStepActionTypeFromString(s string) (AutomationStepActionType, error) {
@@ -669,6 +698,8 @@ func NewAutomationStepActionTypeFromString(s string) (AutomationStepActionType, 
 		return AutomationStepActionTypeEmail, nil
 	case "message":
 		return AutomationStepActionTypeMessage, nil
+	case "logic_branch":
+		return AutomationStepActionTypeLogicBranch, nil
 	}
 	var t AutomationStepActionType
 	return "", fmt.Errorf("%s is not a valid %T", s, t)
@@ -678,11 +709,115 @@ func (a AutomationStepActionType) Ptr() *AutomationStepActionType {
 	return &a
 }
 
-// The step's settings for its `action_type`: `delay_seconds` for a `wait`, and `sender_id` and `attachment_ids` for an `email` or a `message`. Writing it replaces the whole object, except that a step keeps its `attachment_ids` when the write leaves them out.
+var (
+	automationStepBranchConfigFieldBranches = big.NewInt(1 << 0)
+	automationStepBranchConfigFieldName     = big.NewInt(1 << 1)
+)
+
+type AutomationStepBranchConfig struct {
+	Branches []string `json:"branches" url:"branches"`
+	// The name shown on the step, such as `Has spent over $1,000?`. Up to 255 characters.
+	Name string `json:"name" url:"name"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (a *AutomationStepBranchConfig) GetBranches() []string {
+	if a == nil {
+		return nil
+	}
+	return a.Branches
+}
+
+func (a *AutomationStepBranchConfig) GetName() string {
+	if a == nil {
+		return ""
+	}
+	return a.Name
+}
+
+func (a *AutomationStepBranchConfig) GetExtraProperties() map[string]interface{} {
+	if a == nil {
+		return nil
+	}
+	return a.extraProperties
+}
+
+func (a *AutomationStepBranchConfig) require(field *big.Int) {
+	next := new(big.Int)
+	if a.explicitFields != nil {
+		next.Set(a.explicitFields)
+	}
+	next.Or(next, field)
+	a.explicitFields = next
+}
+
+// SetBranches sets the Branches field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AutomationStepBranchConfig) SetBranches(branches []string) {
+	a.Branches = branches
+	a.require(automationStepBranchConfigFieldBranches)
+}
+
+// SetName sets the Name field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AutomationStepBranchConfig) SetName(name string) {
+	a.Name = name
+	a.require(automationStepBranchConfigFieldName)
+}
+
+func (a *AutomationStepBranchConfig) UnmarshalJSON(data []byte) error {
+	type unmarshaler AutomationStepBranchConfig
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*a = AutomationStepBranchConfig(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *a)
+	if err != nil {
+		return err
+	}
+	a.extraProperties = extraProperties
+	a.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (a *AutomationStepBranchConfig) MarshalJSON() ([]byte, error) {
+	type embed AutomationStepBranchConfig
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*a),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, a.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (a *AutomationStepBranchConfig) String() string {
+	if a == nil {
+		return "<nil>"
+	}
+	if len(a.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(a.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(a); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", a)
+}
+
+// The step's settings for its `action_type`: `delay_seconds` for a `wait`, `sender_id` and `attachment_ids` for an `email` or a `message`, and `name` and `branches` for a `logic_branch`. Writing it replaces the whole object, except that a step keeps its `attachment_ids` when the write leaves them out.
 type AutomationStepConfig struct {
 	AutomationStepWaitConfig    *AutomationStepWaitConfig
 	AutomationStepEmailConfig   *AutomationStepEmailConfig
 	AutomationStepMessageConfig *AutomationStepMessageConfig
+	AutomationStepBranchConfig  *AutomationStepBranchConfig
 
 	typ string
 }
@@ -706,6 +841,13 @@ func (a *AutomationStepConfig) GetAutomationStepMessageConfig() *AutomationStepM
 		return nil
 	}
 	return a.AutomationStepMessageConfig
+}
+
+func (a *AutomationStepConfig) GetAutomationStepBranchConfig() *AutomationStepBranchConfig {
+	if a == nil {
+		return nil
+	}
+	return a.AutomationStepBranchConfig
 }
 
 func (a *AutomationStepConfig) UnmarshalJSON(data []byte) error {
@@ -733,11 +875,27 @@ func (a *AutomationStepConfig) UnmarshalJSON(data []byte) error {
 			return nil
 		}
 	}
+	if internal.MatchesObjectKeys(data, []string{"branches", "name"}, []string{"branches", "name"}) {
+		valueAutomationStepBranchConfig := new(AutomationStepBranchConfig)
+		if err := json.Unmarshal(data, &valueAutomationStepBranchConfig); err == nil {
+			a.typ = "AutomationStepBranchConfig"
+			a.AutomationStepBranchConfig = valueAutomationStepBranchConfig
+			return nil
+		}
+	}
 	if internal.HasObjectKeys(data, []string{"delay_seconds"}) {
 		valueAutomationStepWaitConfig := new(AutomationStepWaitConfig)
 		if err := json.Unmarshal(data, &valueAutomationStepWaitConfig); err == nil {
 			a.typ = "AutomationStepWaitConfig"
 			a.AutomationStepWaitConfig = valueAutomationStepWaitConfig
+			return nil
+		}
+	}
+	if internal.HasObjectKeys(data, []string{"branches", "name"}) {
+		valueAutomationStepBranchConfig := new(AutomationStepBranchConfig)
+		if err := json.Unmarshal(data, &valueAutomationStepBranchConfig); err == nil {
+			a.typ = "AutomationStepBranchConfig"
+			a.AutomationStepBranchConfig = valueAutomationStepBranchConfig
 			return nil
 		}
 	}
@@ -759,6 +917,12 @@ func (a *AutomationStepConfig) UnmarshalJSON(data []byte) error {
 		a.AutomationStepMessageConfig = valueAutomationStepMessageConfig
 		return nil
 	}
+	valueAutomationStepBranchConfig := new(AutomationStepBranchConfig)
+	if err := json.Unmarshal(data, &valueAutomationStepBranchConfig); err == nil {
+		a.typ = "AutomationStepBranchConfig"
+		a.AutomationStepBranchConfig = valueAutomationStepBranchConfig
+		return nil
+	}
 	return fmt.Errorf("%s cannot be deserialized as a %T", data, a)
 }
 
@@ -772,6 +936,9 @@ func (a AutomationStepConfig) MarshalJSON() ([]byte, error) {
 	if a.typ == "AutomationStepMessageConfig" || a.AutomationStepMessageConfig != nil {
 		return json.Marshal(a.AutomationStepMessageConfig)
 	}
+	if a.typ == "AutomationStepBranchConfig" || a.AutomationStepBranchConfig != nil {
+		return json.Marshal(a.AutomationStepBranchConfig)
+	}
 	return nil, fmt.Errorf("type %T does not include a non-empty union type", a)
 }
 
@@ -779,6 +946,7 @@ type AutomationStepConfigVisitor interface {
 	VisitAutomationStepWaitConfig(*AutomationStepWaitConfig) error
 	VisitAutomationStepEmailConfig(*AutomationStepEmailConfig) error
 	VisitAutomationStepMessageConfig(*AutomationStepMessageConfig) error
+	VisitAutomationStepBranchConfig(*AutomationStepBranchConfig) error
 }
 
 func (a *AutomationStepConfig) Accept(visitor AutomationStepConfigVisitor) error {
@@ -790,6 +958,9 @@ func (a *AutomationStepConfig) Accept(visitor AutomationStepConfigVisitor) error
 	}
 	if a.typ == "AutomationStepMessageConfig" || a.AutomationStepMessageConfig != nil {
 		return visitor.VisitAutomationStepMessageConfig(a.AutomationStepMessageConfig)
+	}
+	if a.typ == "AutomationStepBranchConfig" || a.AutomationStepBranchConfig != nil {
+		return visitor.VisitAutomationStepBranchConfig(a.AutomationStepBranchConfig)
 	}
 	return fmt.Errorf("type %T does not include a non-empty union type", a)
 }
@@ -1130,16 +1301,18 @@ func (a *AutomationStepMessageConfig) String() string {
 
 var (
 	automationStepPreviewFieldActionType = big.NewInt(1 << 0)
-	automationStepPreviewFieldHTML       = big.NewInt(1 << 1)
-	automationStepPreviewFieldOutcome    = big.NewInt(1 << 2)
-	automationStepPreviewFieldPreheader  = big.NewInt(1 << 3)
-	automationStepPreviewFieldReason     = big.NewInt(1 << 4)
-	automationStepPreviewFieldSubject    = big.NewInt(1 << 5)
-	automationStepPreviewFieldText       = big.NewInt(1 << 6)
+	automationStepPreviewFieldBranch     = big.NewInt(1 << 1)
+	automationStepPreviewFieldHTML       = big.NewInt(1 << 2)
+	automationStepPreviewFieldOutcome    = big.NewInt(1 << 3)
+	automationStepPreviewFieldPreheader  = big.NewInt(1 << 4)
+	automationStepPreviewFieldReason     = big.NewInt(1 << 5)
+	automationStepPreviewFieldSubject    = big.NewInt(1 << 6)
+	automationStepPreviewFieldText       = big.NewInt(1 << 7)
 )
 
 // automationStepPreviewNullableFields maps the wire names of AutomationStepPreview's nullable fields (required or optional) to their field bits.
 var automationStepPreviewNullableFields = map[string]*big.Int{
+	"branch":    automationStepPreviewFieldBranch,
 	"html":      automationStepPreviewFieldHTML,
 	"preheader": automationStepPreviewFieldPreheader,
 	"reason":    automationStepPreviewFieldReason,
@@ -1148,11 +1321,13 @@ var automationStepPreviewNullableFields = map[string]*big.Int{
 }
 
 type AutomationStepPreview struct {
-	// The step's action type: `email` or `message`.
+	// The step's action type: `email`, `message` or `logic_branch`.
 	ActionType AutomationStepPreviewActionType `json:"action_type" url:"action_type"`
+	// The branch the member takes. `null` unless a `logic_branch` step branched.
+	Branch *string `json:"branch,omitempty" url:"branch,omitempty"`
 	// The email's HTML, with Whop's footer. Its unsubscribe link is a placeholder until the email is sent. `null` unless an `email` step sends.
 	HTML *string `json:"html,omitempty" url:"html,omitempty"`
-	// What the step does for this member: `sent` its message, `skipped` it and moved on to the next step, or `exited` the automation.
+	// What the step does for this member: `sent` its message, `skipped` it and moved on to the next step, or `exited` the automation. `branched` means a `logic_branch` step took one of its branches.
 	Outcome AutomationStepPreviewOutcome `json:"outcome" url:"outcome"`
 	// The inbox preview line after the subject. `null` when the email has none.
 	Preheader *string `json:"preheader,omitempty" url:"preheader,omitempty"`
@@ -1175,6 +1350,13 @@ func (a *AutomationStepPreview) GetActionType() AutomationStepPreviewActionType 
 		return ""
 	}
 	return a.ActionType
+}
+
+func (a *AutomationStepPreview) GetBranch() *string {
+	if a == nil {
+		return nil
+	}
+	return a.Branch
 }
 
 func (a *AutomationStepPreview) GetHTML() *string {
@@ -1240,6 +1422,13 @@ func (a *AutomationStepPreview) require(field *big.Int) {
 func (a *AutomationStepPreview) SetActionType(actionType AutomationStepPreviewActionType) {
 	a.ActionType = actionType
 	a.require(automationStepPreviewFieldActionType)
+}
+
+// SetBranch sets the Branch field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AutomationStepPreview) SetBranch(branch *string) {
+	a.Branch = branch
+	a.require(automationStepPreviewFieldBranch)
 }
 
 // SetHTML sets the HTML field and marks it as non-optional;
@@ -1333,12 +1522,13 @@ func (a *AutomationStepPreview) String() string {
 	return fmt.Sprintf("%#v", a)
 }
 
-// The step's action type: `email` or `message`.
+// The step's action type: `email`, `message` or `logic_branch`.
 type AutomationStepPreviewActionType string
 
 const (
-	AutomationStepPreviewActionTypeEmail   AutomationStepPreviewActionType = "email"
-	AutomationStepPreviewActionTypeMessage AutomationStepPreviewActionType = "message"
+	AutomationStepPreviewActionTypeEmail       AutomationStepPreviewActionType = "email"
+	AutomationStepPreviewActionTypeMessage     AutomationStepPreviewActionType = "message"
+	AutomationStepPreviewActionTypeLogicBranch AutomationStepPreviewActionType = "logic_branch"
 )
 
 func NewAutomationStepPreviewActionTypeFromString(s string) (AutomationStepPreviewActionType, error) {
@@ -1347,6 +1537,8 @@ func NewAutomationStepPreviewActionTypeFromString(s string) (AutomationStepPrevi
 		return AutomationStepPreviewActionTypeEmail, nil
 	case "message":
 		return AutomationStepPreviewActionTypeMessage, nil
+	case "logic_branch":
+		return AutomationStepPreviewActionTypeLogicBranch, nil
 	}
 	var t AutomationStepPreviewActionType
 	return "", fmt.Errorf("%s is not a valid %T", s, t)
@@ -1356,13 +1548,14 @@ func (a AutomationStepPreviewActionType) Ptr() *AutomationStepPreviewActionType 
 	return &a
 }
 
-// What the step does for this member: `sent` its message, `skipped` it and moved on to the next step, or `exited` the automation.
+// What the step does for this member: `sent` its message, `skipped` it and moved on to the next step, or `exited` the automation. `branched` means a `logic_branch` step took one of its branches.
 type AutomationStepPreviewOutcome string
 
 const (
-	AutomationStepPreviewOutcomeSent    AutomationStepPreviewOutcome = "sent"
-	AutomationStepPreviewOutcomeSkipped AutomationStepPreviewOutcome = "skipped"
-	AutomationStepPreviewOutcomeExited  AutomationStepPreviewOutcome = "exited"
+	AutomationStepPreviewOutcomeSent     AutomationStepPreviewOutcome = "sent"
+	AutomationStepPreviewOutcomeSkipped  AutomationStepPreviewOutcome = "skipped"
+	AutomationStepPreviewOutcomeExited   AutomationStepPreviewOutcome = "exited"
+	AutomationStepPreviewOutcomeBranched AutomationStepPreviewOutcome = "branched"
 )
 
 func NewAutomationStepPreviewOutcomeFromString(s string) (AutomationStepPreviewOutcome, error) {
@@ -1373,6 +1566,8 @@ func NewAutomationStepPreviewOutcomeFromString(s string) (AutomationStepPreviewO
 		return AutomationStepPreviewOutcomeSkipped, nil
 	case "exited":
 		return AutomationStepPreviewOutcomeExited, nil
+	case "branched":
+		return AutomationStepPreviewOutcomeBranched, nil
 	}
 	var t AutomationStepPreviewOutcome
 	return "", fmt.Errorf("%s is not a valid %T", s, t)
@@ -1752,13 +1947,14 @@ func (a *AutomationStepWaitConfig) String() string {
 	return fmt.Sprintf("%#v", a)
 }
 
-// What the step does: `wait` holds the member for `config.delay_seconds`, `email` emails them, and `message` sends them a message from a team member. A draft step can switch between `email` and `message`, which clears `config.sender_id`. A `wait` can't become a sending step, or the other way round.
+// What the step does: `wait` holds the member for `config.delay_seconds`, `email` emails them, and `message` sends them a message from a team member. `logic_branch` sends them down one of `config.branches`. A draft step can switch between `email` and `message`, which clears `config.sender_id`. A `wait` or a `logic_branch` can't become another kind of step, or the other way round.
 type CreateAutomationStepsRequestActionType string
 
 const (
-	CreateAutomationStepsRequestActionTypeWait    CreateAutomationStepsRequestActionType = "wait"
-	CreateAutomationStepsRequestActionTypeEmail   CreateAutomationStepsRequestActionType = "email"
-	CreateAutomationStepsRequestActionTypeMessage CreateAutomationStepsRequestActionType = "message"
+	CreateAutomationStepsRequestActionTypeWait        CreateAutomationStepsRequestActionType = "wait"
+	CreateAutomationStepsRequestActionTypeEmail       CreateAutomationStepsRequestActionType = "email"
+	CreateAutomationStepsRequestActionTypeMessage     CreateAutomationStepsRequestActionType = "message"
+	CreateAutomationStepsRequestActionTypeLogicBranch CreateAutomationStepsRequestActionType = "logic_branch"
 )
 
 func NewCreateAutomationStepsRequestActionTypeFromString(s string) (CreateAutomationStepsRequestActionType, error) {
@@ -1769,6 +1965,8 @@ func NewCreateAutomationStepsRequestActionTypeFromString(s string) (CreateAutoma
 		return CreateAutomationStepsRequestActionTypeEmail, nil
 	case "message":
 		return CreateAutomationStepsRequestActionTypeMessage, nil
+	case "logic_branch":
+		return CreateAutomationStepsRequestActionTypeLogicBranch, nil
 	}
 	var t CreateAutomationStepsRequestActionType
 	return "", fmt.Errorf("%s is not a valid %T", s, t)
@@ -2068,13 +2266,14 @@ func (l *ListAutomationStepsResponsePageInfo) String() string {
 	return fmt.Sprintf("%#v", l)
 }
 
-// What the step does: `wait` holds the member for `config.delay_seconds`, `email` emails them, and `message` sends them a message from a team member. A draft step can switch between `email` and `message`, which clears `config.sender_id`. A `wait` can't become a sending step, or the other way round.
+// What the step does: `wait` holds the member for `config.delay_seconds`, `email` emails them, and `message` sends them a message from a team member. `logic_branch` sends them down one of `config.branches`. A draft step can switch between `email` and `message`, which clears `config.sender_id`. A `wait` or a `logic_branch` can't become another kind of step, or the other way round.
 type UpdateAutomationStepsRequestActionType string
 
 const (
-	UpdateAutomationStepsRequestActionTypeWait    UpdateAutomationStepsRequestActionType = "wait"
-	UpdateAutomationStepsRequestActionTypeEmail   UpdateAutomationStepsRequestActionType = "email"
-	UpdateAutomationStepsRequestActionTypeMessage UpdateAutomationStepsRequestActionType = "message"
+	UpdateAutomationStepsRequestActionTypeWait        UpdateAutomationStepsRequestActionType = "wait"
+	UpdateAutomationStepsRequestActionTypeEmail       UpdateAutomationStepsRequestActionType = "email"
+	UpdateAutomationStepsRequestActionTypeMessage     UpdateAutomationStepsRequestActionType = "message"
+	UpdateAutomationStepsRequestActionTypeLogicBranch UpdateAutomationStepsRequestActionType = "logic_branch"
 )
 
 func NewUpdateAutomationStepsRequestActionTypeFromString(s string) (UpdateAutomationStepsRequestActionType, error) {
@@ -2085,6 +2284,8 @@ func NewUpdateAutomationStepsRequestActionTypeFromString(s string) (UpdateAutoma
 		return UpdateAutomationStepsRequestActionTypeEmail, nil
 	case "message":
 		return UpdateAutomationStepsRequestActionTypeMessage, nil
+	case "logic_branch":
+		return UpdateAutomationStepsRequestActionTypeLogicBranch, nil
 	}
 	var t UpdateAutomationStepsRequestActionType
 	return "", fmt.Errorf("%s is not a valid %T", s, t)
@@ -2104,10 +2305,10 @@ var (
 type UpdateAutomationStepsRequest struct {
 	// Automation step ID, prefixed `atos_`.
 	ID string `json:"-" url:"-"`
-	// What the step does: `wait` holds the member for `config.delay_seconds`, `email` emails them, and `message` sends them a message from a team member. A draft step can switch between `email` and `message`, which clears `config.sender_id`. A `wait` can't become a sending step, or the other way round.
+	// What the step does: `wait` holds the member for `config.delay_seconds`, `email` emails them, and `message` sends them a message from a team member. `logic_branch` sends them down one of `config.branches`. A draft step can switch between `email` and `message`, which clears `config.sender_id`. A `wait` or a `logic_branch` can't become another kind of step, or the other way round.
 	ActionType *UpdateAutomationStepsRequestActionType `json:"action_type,omitempty" url:"-"`
 	Config     *AutomationStepConfig                   `json:"config,omitempty" url:"-"`
-	// An `email` or `message` step's code: a TSX module whose default export gets the member and returns `message.send()`, `message.skip()` or `message.exit()` from `whop:message`. An `email` step sends its `subject`, its `react` element as the body and its `text` as the plain-text part. A `message` step sends its `text`. The code can import `react` and `@react-email/components`. It reads the account through the `whop` client from `whop:message`, which can only read. That client holds every account-level `:read` permission that both the admin role and Whop AI hold, except `payout:account:read`, as listed for previewing a step. Setting it, or previewing the step, needs every one of those permissions. Up to 64,000 characters. `null` on a `wait`, and until it is written.
+	// An `email` or `message` step's code: a TSX module whose default export gets the member and returns `message.send()` or `message.skip()` from `whop:message`. `message.exit()` is deprecated. To take members out of the automation, use a `logic_branch` step with a branch that has no steps. An `email` step sends its `subject`, its `react` element as the body and its `text` as the plain-text part. A `message` step sends its `text`. The code can import `react` and `@react-email/components`. It reads the account through the `whop` client from `whop:message`, which can only read. That client holds every account-level `:read` permission that both the admin role and Whop AI hold, except `payout:account:read`, as listed for previewing a step. Setting it, or previewing the step, needs every one of those permissions. A `logic_branch` step's code returns one of `config.branches`. Up to 64,000 characters. `null` on a `wait`, and until it is written.
 	SourceCode *string `json:"source_code,omitempty" url:"-"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted

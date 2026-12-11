@@ -34,6 +34,14 @@ func TestSettersCreateAutomationStepsRequest(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetPreviousStepBranch", func(t *testing.T) {
+		obj := &CreateAutomationStepsRequest{}
+		var fernTestValuePreviousStepBranch *string
+		obj.SetPreviousStepBranch(fernTestValuePreviousStepBranch)
+		assert.Equal(t, fernTestValuePreviousStepBranch, obj.PreviousStepBranch)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 	t.Run("SetPreviousStepID", func(t *testing.T) {
 		obj := &CreateAutomationStepsRequest{}
 		var fernTestValuePreviousStepID *string
@@ -123,6 +131,37 @@ func TestSettersMarkExplicitCreateAutomationStepsRequest(t *testing.T) {
 
 		// Act
 		obj.SetConfig(fernTestValueConfig)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetPreviousStepBranch_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAutomationStepsRequest{}
+		var fernTestValuePreviousStepBranch *string
+
+		// Act
+		obj.SetPreviousStepBranch(fernTestValuePreviousStepBranch)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -837,6 +876,14 @@ func TestSettersAutomationStep(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetPreviousStepBranch", func(t *testing.T) {
+		obj := &AutomationStep{}
+		var fernTestValuePreviousStepBranch *string
+		obj.SetPreviousStepBranch(fernTestValuePreviousStepBranch)
+		assert.Equal(t, fernTestValuePreviousStepBranch, obj.PreviousStepBranch)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 	t.Run("SetPreviousStepID", func(t *testing.T) {
 		obj := &AutomationStep{}
 		var fernTestValuePreviousStepID *string
@@ -1075,6 +1122,39 @@ func TestGettersAutomationStep(t *testing.T) {
 			}
 		}()
 		_ = obj.GetKey() // Should return zero value
+	})
+
+	t.Run("GetPreviousStepBranch", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AutomationStep{}
+		var expected *string
+		obj.PreviousStepBranch = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetPreviousStepBranch(), "getter should return the property value")
+	})
+
+	t.Run("GetPreviousStepBranch_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AutomationStep{}
+		obj.PreviousStepBranch = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetPreviousStepBranch(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetPreviousStepBranch_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AutomationStep
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetPreviousStepBranch() // Should return zero value
 	})
 
 	t.Run("GetPreviousStepID", func(t *testing.T) {
@@ -1498,6 +1578,37 @@ func TestSettersMarkExplicitAutomationStep(t *testing.T) {
 		// It verifies that setting a field via setter allows successful JSON round-trip
 	})
 
+	t.Run("SetPreviousStepBranch_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AutomationStep{}
+		var fernTestValuePreviousStepBranch *string
+
+		// Act
+		obj.SetPreviousStepBranch(fernTestValuePreviousStepBranch)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
 	t.Run("SetPreviousStepID_MarksExplicit", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
@@ -1717,6 +1828,149 @@ func TestSettersMarkExplicitAutomationStep(t *testing.T) {
 
 }
 
+func TestSettersAutomationStepBranchConfig(t *testing.T) {
+	t.Run("SetBranches", func(t *testing.T) {
+		obj := &AutomationStepBranchConfig{}
+		var fernTestValueBranches []string
+		obj.SetBranches(fernTestValueBranches)
+		assert.Equal(t, fernTestValueBranches, obj.Branches)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetName", func(t *testing.T) {
+		obj := &AutomationStepBranchConfig{}
+		var fernTestValueName string
+		obj.SetName(fernTestValueName)
+		assert.Equal(t, fernTestValueName, obj.Name)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+}
+
+func TestGettersAutomationStepBranchConfig(t *testing.T) {
+	t.Run("GetBranches", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AutomationStepBranchConfig{}
+		var expected []string
+		obj.Branches = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetBranches(), "getter should return the property value")
+	})
+
+	t.Run("GetBranches_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AutomationStepBranchConfig{}
+		obj.Branches = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetBranches(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetBranches_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AutomationStepBranchConfig
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetBranches() // Should return zero value
+	})
+
+	t.Run("GetName", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AutomationStepBranchConfig{}
+		var expected string
+		obj.Name = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetName(), "getter should return the property value")
+	})
+
+	t.Run("GetName_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AutomationStepBranchConfig
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetName() // Should return zero value
+	})
+
+}
+
+func TestSettersMarkExplicitAutomationStepBranchConfig(t *testing.T) {
+	t.Run("SetBranches_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AutomationStepBranchConfig{}
+		var fernTestValueBranches []string
+
+		// Act
+		obj.SetBranches(fernTestValueBranches)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetName_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AutomationStepBranchConfig{}
+		var fernTestValueName string
+
+		// Act
+		obj.SetName(fernTestValueName)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+}
+
 func TestGettersAutomationStepConfig(t *testing.T) {
 	t.Run("GetAutomationStepWaitConfig", func(t *testing.T) {
 		t.Parallel()
@@ -1815,6 +2069,39 @@ func TestGettersAutomationStepConfig(t *testing.T) {
 			}
 		}()
 		_ = obj.GetAutomationStepMessageConfig() // Should return zero value
+	})
+
+	t.Run("GetAutomationStepBranchConfig", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AutomationStepConfig{}
+		var expected *AutomationStepBranchConfig
+		obj.AutomationStepBranchConfig = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetAutomationStepBranchConfig(), "getter should return the property value")
+	})
+
+	t.Run("GetAutomationStepBranchConfig_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AutomationStepConfig{}
+		obj.AutomationStepBranchConfig = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetAutomationStepBranchConfig(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetAutomationStepBranchConfig_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AutomationStepConfig
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetAutomationStepBranchConfig() // Should return zero value
 	})
 
 }
@@ -2267,6 +2554,14 @@ func TestSettersAutomationStepPreview(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetBranch", func(t *testing.T) {
+		obj := &AutomationStepPreview{}
+		var fernTestValueBranch *string
+		obj.SetBranch(fernTestValueBranch)
+		assert.Equal(t, fernTestValueBranch, obj.Branch)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 	t.Run("SetHTML", func(t *testing.T) {
 		obj := &AutomationStepPreview{}
 		var fernTestValueHTML *string
@@ -2339,6 +2634,39 @@ func TestGettersAutomationStepPreview(t *testing.T) {
 			}
 		}()
 		_ = obj.GetActionType() // Should return zero value
+	})
+
+	t.Run("GetBranch", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AutomationStepPreview{}
+		var expected *string
+		obj.Branch = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetBranch(), "getter should return the property value")
+	})
+
+	t.Run("GetBranch_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AutomationStepPreview{}
+		obj.Branch = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetBranch(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetBranch_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AutomationStepPreview
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetBranch() // Should return zero value
 	})
 
 	t.Run("GetHTML", func(t *testing.T) {
@@ -2540,6 +2868,37 @@ func TestSettersMarkExplicitAutomationStepPreview(t *testing.T) {
 
 		// Act
 		obj.SetActionType(fernTestValueActionType)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetBranch_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AutomationStepPreview{}
+		var fernTestValueBranch *string
+
+		// Act
+		obj.SetBranch(fernTestValueBranch)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -3744,6 +4103,39 @@ func TestJSONMarshalingAutomationStep(t *testing.T) {
 	})
 }
 
+func TestJSONMarshalingAutomationStepBranchConfig(t *testing.T) {
+	t.Run("MarshalUnmarshal", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AutomationStepBranchConfig{}
+
+		// Act - Marshal to JSON
+		data, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed")
+		assert.NotNil(t, data, "marshaled data should not be nil")
+		assert.NotEmpty(t, data, "marshaled data should not be empty")
+
+		// Unmarshal back and verify round-trip
+		var unmarshaled AutomationStepBranchConfig
+		err = json.Unmarshal(data, &unmarshaled)
+		assert.NoError(t, err, "round-trip unmarshal should succeed")
+	})
+
+	t.Run("UnmarshalInvalidJSON", func(t *testing.T) {
+		t.Parallel()
+		var obj AutomationStepBranchConfig
+		err := json.Unmarshal([]byte(`{invalid json}`), &obj)
+		assert.Error(t, err, "unmarshaling invalid JSON should return an error")
+	})
+
+	t.Run("UnmarshalEmptyObject", func(t *testing.T) {
+		t.Parallel()
+		var obj AutomationStepBranchConfig
+		err := json.Unmarshal([]byte(`{}`), &obj)
+		assert.NoError(t, err, "unmarshaling empty object should succeed")
+	})
+}
+
 func TestJSONMarshalingAutomationStepEmailAddressSender(t *testing.T) {
 	t.Run("MarshalUnmarshal", func(t *testing.T) {
 		t.Parallel()
@@ -4010,6 +4402,7 @@ func TestJSONMarshalingListAutomationStepsResponsePageInfo(t *testing.T) {
 
 func TestRequiredNullableRoundTripAutomationStep(t *testing.T) {
 	requiredNullableKeys := []string{
+		"previous_step_branch",
 		"previous_step_id",
 		"purpose",
 		"sender",
@@ -4026,7 +4419,7 @@ func TestRequiredNullableRoundTripAutomationStep(t *testing.T) {
 	t.Run("NullPreserved", func(t *testing.T) {
 		t.Parallel()
 		var obj AutomationStep
-		require.NoError(t, json.Unmarshal([]byte(`{"previous_step_id":null,"purpose":null,"sender":null,"source_code":null}`), &obj))
+		require.NoError(t, json.Unmarshal([]byte(`{"previous_step_branch":null,"previous_step_id":null,"purpose":null,"sender":null,"source_code":null}`), &obj))
 		result := marshalToMap(t, &obj)
 		for _, key := range requiredNullableKeys {
 			value, ok := result[key]
@@ -4142,6 +4535,7 @@ func TestRequiredNullableRoundTripAutomationStepMessageConfig(t *testing.T) {
 
 func TestRequiredNullableRoundTripAutomationStepPreview(t *testing.T) {
 	requiredNullableKeys := []string{
+		"branch",
 		"html",
 		"preheader",
 		"reason",
@@ -4159,7 +4553,7 @@ func TestRequiredNullableRoundTripAutomationStepPreview(t *testing.T) {
 	t.Run("NullPreserved", func(t *testing.T) {
 		t.Parallel()
 		var obj AutomationStepPreview
-		require.NoError(t, json.Unmarshal([]byte(`{"html":null,"preheader":null,"reason":null,"subject":null,"text":null}`), &obj))
+		require.NoError(t, json.Unmarshal([]byte(`{"branch":null,"html":null,"preheader":null,"reason":null,"subject":null,"text":null}`), &obj))
 		result := marshalToMap(t, &obj)
 		for _, key := range requiredNullableKeys {
 			value, ok := result[key]
@@ -4285,6 +4679,22 @@ func TestStringAutomationStep(t *testing.T) {
 	t.Run("StringMethod_NilReceiver", func(t *testing.T) {
 		t.Parallel()
 		var obj *AutomationStep
+		result := obj.String()
+		assert.Equal(t, "<nil>", result, "String() should return <nil> for nil receiver")
+	})
+}
+
+func TestStringAutomationStepBranchConfig(t *testing.T) {
+	t.Run("StringMethod", func(t *testing.T) {
+		t.Parallel()
+		obj := &AutomationStepBranchConfig{}
+		result := obj.String()
+		assert.NotEmpty(t, result, "String() should return a non-empty representation")
+	})
+
+	t.Run("StringMethod_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AutomationStepBranchConfig
 		result := obj.String()
 		assert.Equal(t, "<nil>", result, "String() should return <nil> for nil receiver")
 	})
@@ -4440,6 +4850,13 @@ func TestEnumAutomationStepActionType(t *testing.T) {
 		assert.Equal(t, AutomationStepActionType("message"), val, "enum value should match expected wire value")
 	})
 
+	t.Run("NewFromString_logic_branch", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAutomationStepActionTypeFromString("logic_branch")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AutomationStepActionType("logic_branch"), val, "enum value should match expected wire value")
+	})
+
 	t.Run("NewFromString_Invalid", func(t *testing.T) {
 		_, err := NewAutomationStepActionTypeFromString("invalid_value_that_does_not_exist")
 		assert.Error(t, err)
@@ -4467,6 +4884,13 @@ func TestEnumAutomationStepPreviewActionType(t *testing.T) {
 		val, err := NewAutomationStepPreviewActionTypeFromString("message")
 		assert.NoError(t, err, "valid enum value should not return error")
 		assert.Equal(t, AutomationStepPreviewActionType("message"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_logic_branch", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAutomationStepPreviewActionTypeFromString("logic_branch")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AutomationStepPreviewActionType("logic_branch"), val, "enum value should match expected wire value")
 	})
 
 	t.Run("NewFromString_Invalid", func(t *testing.T) {
@@ -4503,6 +4927,13 @@ func TestEnumAutomationStepPreviewOutcome(t *testing.T) {
 		val, err := NewAutomationStepPreviewOutcomeFromString("exited")
 		assert.NoError(t, err, "valid enum value should not return error")
 		assert.Equal(t, AutomationStepPreviewOutcome("exited"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_branched", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAutomationStepPreviewOutcomeFromString("branched")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AutomationStepPreviewOutcome("branched"), val, "enum value should match expected wire value")
 	})
 
 	t.Run("NewFromString_Invalid", func(t *testing.T) {
@@ -4568,6 +4999,13 @@ func TestEnumCreateAutomationStepsRequestActionType(t *testing.T) {
 		val, err := NewCreateAutomationStepsRequestActionTypeFromString("message")
 		assert.NoError(t, err, "valid enum value should not return error")
 		assert.Equal(t, CreateAutomationStepsRequestActionType("message"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_logic_branch", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewCreateAutomationStepsRequestActionTypeFromString("logic_branch")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, CreateAutomationStepsRequestActionType("logic_branch"), val, "enum value should match expected wire value")
 	})
 
 	t.Run("NewFromString_Invalid", func(t *testing.T) {
@@ -4657,6 +5095,13 @@ func TestEnumUpdateAutomationStepsRequestActionType(t *testing.T) {
 		assert.Equal(t, UpdateAutomationStepsRequestActionType("message"), val, "enum value should match expected wire value")
 	})
 
+	t.Run("NewFromString_logic_branch", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewUpdateAutomationStepsRequestActionTypeFromString("logic_branch")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, UpdateAutomationStepsRequestActionType("logic_branch"), val, "enum value should match expected wire value")
+	})
+
 	t.Run("NewFromString_Invalid", func(t *testing.T) {
 		_, err := NewUpdateAutomationStepsRequestActionTypeFromString("invalid_value_that_does_not_exist")
 		assert.Error(t, err)
@@ -4689,6 +5134,29 @@ func TestExtraPropertiesAutomationStep(t *testing.T) {
 	t.Run("GetExtraProperties_NilReceiver", func(t *testing.T) {
 		t.Parallel()
 		var obj *AutomationStep
+		extraProps := obj.GetExtraProperties()
+		assert.Nil(t, extraProps, "nil receiver should return nil without panicking")
+	})
+}
+
+func TestExtraPropertiesAutomationStepBranchConfig(t *testing.T) {
+	t.Run("GetExtraProperties", func(t *testing.T) {
+		t.Parallel()
+		obj := &AutomationStepBranchConfig{}
+		// Should not panic when calling GetExtraProperties()
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("GetExtraProperties() panicked: %v", r)
+			}
+		}()
+		extraProps := obj.GetExtraProperties()
+		// Result can be nil or an empty/non-empty map
+		_ = extraProps
+	})
+
+	t.Run("GetExtraProperties_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AutomationStepBranchConfig
 		extraProps := obj.GetExtraProperties()
 		assert.Nil(t, extraProps, "nil receiver should return nil without panicking")
 	})
