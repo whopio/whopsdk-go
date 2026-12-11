@@ -2380,6 +2380,14 @@ func TestSettersAccount(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetAverageReviewRating", func(t *testing.T) {
+		obj := &Account{}
+		var fernTestValueAverageReviewRating float64
+		obj.SetAverageReviewRating(fernTestValueAverageReviewRating)
+		assert.Equal(t, fernTestValueAverageReviewRating, obj.AverageReviewRating)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 	t.Run("SetBalances", func(t *testing.T) {
 		obj := &Account{}
 		var fernTestValueBalances []*AccountBalanceToken
@@ -2756,6 +2764,14 @@ func TestSettersAccount(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetPublishedReviewsCount", func(t *testing.T) {
+		obj := &Account{}
+		var fernTestValuePublishedReviewsCount int
+		obj.SetPublishedReviewsCount(fernTestValuePublishedReviewsCount)
+		assert.Equal(t, fernTestValuePublishedReviewsCount, obj.PublishedReviewsCount)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 	t.Run("SetRecommendedActions", func(t *testing.T) {
 		obj := &Account{}
 		var fernTestValueRecommendedActions []*AccountRecommendedAction
@@ -3070,6 +3086,29 @@ func TestGettersAccount(t *testing.T) {
 			}
 		}()
 		_ = obj.GetAdsSpendUsd() // Should return zero value
+	})
+
+	t.Run("GetAverageReviewRating", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &Account{}
+		var expected float64
+		obj.AverageReviewRating = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetAverageReviewRating(), "getter should return the property value")
+	})
+
+	t.Run("GetAverageReviewRating_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *Account
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetAverageReviewRating() // Should return zero value
 	})
 
 	t.Run("GetBalances", func(t *testing.T) {
@@ -4553,6 +4592,29 @@ func TestGettersAccount(t *testing.T) {
 		_ = obj.GetProductTaxCode() // Should return zero value
 	})
 
+	t.Run("GetPublishedReviewsCount", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &Account{}
+		var expected int
+		obj.PublishedReviewsCount = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetPublishedReviewsCount(), "getter should return the property value")
+	})
+
+	t.Run("GetPublishedReviewsCount_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *Account
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetPublishedReviewsCount() // Should return zero value
+	})
+
 	t.Run("GetRecommendedActions", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
@@ -5639,6 +5701,37 @@ func TestSettersMarkExplicitAccount(t *testing.T) {
 
 		// Act
 		obj.SetAdsSpendUsd(fernTestValueAdsSpendUsd)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetAverageReviewRating_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &Account{}
+		var fernTestValueAverageReviewRating float64
+
+		// Act
+		obj.SetAverageReviewRating(fernTestValueAverageReviewRating)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -7096,6 +7189,37 @@ func TestSettersMarkExplicitAccount(t *testing.T) {
 
 		// Act
 		obj.SetProductTaxCode(fernTestValueProductTaxCode)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetPublishedReviewsCount_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &Account{}
+		var fernTestValuePublishedReviewsCount int
+
+		// Act
+		obj.SetPublishedReviewsCount(fernTestValuePublishedReviewsCount)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)

@@ -42,17 +42,18 @@ var (
 	listReviewsRequestFieldAccountID         = big.NewInt(1 << 0)
 	listReviewsRequestFieldProductID         = big.NewInt(1 << 1)
 	listReviewsRequestFieldMinStars          = big.NewInt(1 << 2)
-	listReviewsRequestFieldMaxStars          = big.NewInt(1 << 3)
-	listReviewsRequestFieldCreatedBefore     = big.NewInt(1 << 4)
-	listReviewsRequestFieldCreatedAfter      = big.NewInt(1 << 5)
-	listReviewsRequestFieldOrder             = big.NewInt(1 << 6)
-	listReviewsRequestFieldDirection         = big.NewInt(1 << 7)
-	listReviewsRequestFieldWrittenFirst      = big.NewInt(1 << 8)
-	listReviewsRequestFieldFirst             = big.NewInt(1 << 9)
-	listReviewsRequestFieldAfter             = big.NewInt(1 << 10)
-	listReviewsRequestFieldLast              = big.NewInt(1 << 11)
-	listReviewsRequestFieldBefore            = big.NewInt(1 << 12)
-	listReviewsRequestFieldIncludeTotalCount = big.NewInt(1 << 13)
+	listReviewsRequestFieldPinned            = big.NewInt(1 << 3)
+	listReviewsRequestFieldMaxStars          = big.NewInt(1 << 4)
+	listReviewsRequestFieldCreatedBefore     = big.NewInt(1 << 5)
+	listReviewsRequestFieldCreatedAfter      = big.NewInt(1 << 6)
+	listReviewsRequestFieldOrder             = big.NewInt(1 << 7)
+	listReviewsRequestFieldDirection         = big.NewInt(1 << 8)
+	listReviewsRequestFieldWrittenFirst      = big.NewInt(1 << 9)
+	listReviewsRequestFieldFirst             = big.NewInt(1 << 10)
+	listReviewsRequestFieldAfter             = big.NewInt(1 << 11)
+	listReviewsRequestFieldLast              = big.NewInt(1 << 12)
+	listReviewsRequestFieldBefore            = big.NewInt(1 << 13)
+	listReviewsRequestFieldIncludeTotalCount = big.NewInt(1 << 14)
 )
 
 type ListReviewsRequest struct {
@@ -62,6 +63,8 @@ type ListReviewsRequest struct {
 	ProductID *string `json:"-" url:"product_id,omitempty"`
 	// The minimum star rating to include in results, from 1 to 5 inclusive.
 	MinStars *int `json:"-" url:"min_stars,omitempty"`
+	// Whether to return only the reviews the account pinned to its store page, or only the reviews it did not pin.
+	Pinned *bool `json:"-" url:"pinned,omitempty"`
 	// The maximum star rating to include in results, from 1 to 5 inclusive.
 	MaxStars *int `json:"-" url:"max_stars,omitempty"`
 	// Only return reviews created before this timestamp.
@@ -117,6 +120,13 @@ func (l *ListReviewsRequest) SetProductID(productID *string) {
 func (l *ListReviewsRequest) SetMinStars(minStars *int) {
 	l.MinStars = minStars
 	l.require(listReviewsRequestFieldMinStars)
+}
+
+// SetPinned sets the Pinned field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *ListReviewsRequest) SetPinned(pinned *bool) {
+	l.Pinned = pinned
+	l.require(listReviewsRequestFieldPinned)
 }
 
 // SetMaxStars sets the MaxStars field and marks it as non-optional;
@@ -232,13 +242,14 @@ var (
 	reviewFieldID             = big.NewInt(1 << 4)
 	reviewFieldJoinedAt       = big.NewInt(1 << 5)
 	reviewFieldPaidForProduct = big.NewInt(1 << 6)
-	reviewFieldProduct        = big.NewInt(1 << 7)
-	reviewFieldPublishedAt    = big.NewInt(1 << 8)
-	reviewFieldStars          = big.NewInt(1 << 9)
-	reviewFieldStatus         = big.NewInt(1 << 10)
-	reviewFieldTitle          = big.NewInt(1 << 11)
-	reviewFieldUpdatedAt      = big.NewInt(1 << 12)
-	reviewFieldUser           = big.NewInt(1 << 13)
+	reviewFieldPinned         = big.NewInt(1 << 7)
+	reviewFieldProduct        = big.NewInt(1 << 8)
+	reviewFieldPublishedAt    = big.NewInt(1 << 9)
+	reviewFieldStars          = big.NewInt(1 << 10)
+	reviewFieldStatus         = big.NewInt(1 << 11)
+	reviewFieldTitle          = big.NewInt(1 << 12)
+	reviewFieldUpdatedAt      = big.NewInt(1 << 13)
+	reviewFieldUser           = big.NewInt(1 << 14)
 )
 
 // reviewNullableFields maps the wire names of Review's nullable fields (required or optional) to their field bits.
@@ -264,6 +275,8 @@ type Review struct {
 	JoinedAt *string `json:"joined_at,omitempty" url:"joined_at,omitempty"`
 	// Whether the reviewer paid for the product. Null if the payment status is unknown.
 	PaidForProduct *bool `json:"paid_for_product,omitempty" url:"paid_for_product,omitempty"`
+	// Whether the account pinned this review to its store page.
+	Pinned bool `json:"pinned" url:"pinned"`
 	// The product that this review was written for.
 	Product *ReviewProduct `json:"product" url:"product"`
 	// When the review was published, as an ISO 8601 timestamp. Null if unknown.
@@ -333,6 +346,13 @@ func (r *Review) GetPaidForProduct() *bool {
 		return nil
 	}
 	return r.PaidForProduct
+}
+
+func (r *Review) GetPinned() bool {
+	if r == nil {
+		return false
+	}
+	return r.Pinned
 }
 
 func (r *Review) GetProduct() *ReviewProduct {
@@ -447,6 +467,13 @@ func (r *Review) SetJoinedAt(joinedAt *string) {
 func (r *Review) SetPaidForProduct(paidForProduct *bool) {
 	r.PaidForProduct = paidForProduct
 	r.require(reviewFieldPaidForProduct)
+}
+
+// SetPinned sets the Pinned field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (r *Review) SetPinned(pinned bool) {
+	r.Pinned = pinned
+	r.require(reviewFieldPinned)
 }
 
 // SetProduct sets the Product field and marks it as non-optional;
@@ -827,12 +854,13 @@ var (
 	reviewListItemFieldID             = big.NewInt(1 << 3)
 	reviewListItemFieldJoinedAt       = big.NewInt(1 << 4)
 	reviewListItemFieldPaidForProduct = big.NewInt(1 << 5)
-	reviewListItemFieldPublishedAt    = big.NewInt(1 << 6)
-	reviewListItemFieldStars          = big.NewInt(1 << 7)
-	reviewListItemFieldStatus         = big.NewInt(1 << 8)
-	reviewListItemFieldTitle          = big.NewInt(1 << 9)
-	reviewListItemFieldUpdatedAt      = big.NewInt(1 << 10)
-	reviewListItemFieldUser           = big.NewInt(1 << 11)
+	reviewListItemFieldPinned         = big.NewInt(1 << 6)
+	reviewListItemFieldPublishedAt    = big.NewInt(1 << 7)
+	reviewListItemFieldStars          = big.NewInt(1 << 8)
+	reviewListItemFieldStatus         = big.NewInt(1 << 9)
+	reviewListItemFieldTitle          = big.NewInt(1 << 10)
+	reviewListItemFieldUpdatedAt      = big.NewInt(1 << 11)
+	reviewListItemFieldUser           = big.NewInt(1 << 12)
 )
 
 // reviewListItemNullableFields maps the wire names of ReviewListItem's nullable fields (required or optional) to their field bits.
@@ -856,6 +884,8 @@ type ReviewListItem struct {
 	JoinedAt *string `json:"joined_at,omitempty" url:"joined_at,omitempty"`
 	// Whether the reviewer paid for the product. Null if the payment status is unknown.
 	PaidForProduct *bool `json:"paid_for_product,omitempty" url:"paid_for_product,omitempty"`
+	// Whether the account pinned this review to its store page.
+	Pinned bool `json:"pinned" url:"pinned"`
 	// When the review was published, as an ISO 8601 timestamp. Null if unknown.
 	PublishedAt *string `json:"published_at,omitempty" url:"published_at,omitempty"`
 	// The star rating given by the reviewer, from 1 to 5.
@@ -916,6 +946,13 @@ func (r *ReviewListItem) GetPaidForProduct() *bool {
 		return nil
 	}
 	return r.PaidForProduct
+}
+
+func (r *ReviewListItem) GetPinned() bool {
+	if r == nil {
+		return false
+	}
+	return r.Pinned
 }
 
 func (r *ReviewListItem) GetPublishedAt() *string {
@@ -1016,6 +1053,13 @@ func (r *ReviewListItem) SetJoinedAt(joinedAt *string) {
 func (r *ReviewListItem) SetPaidForProduct(paidForProduct *bool) {
 	r.PaidForProduct = paidForProduct
 	r.require(reviewListItemFieldPaidForProduct)
+}
+
+// SetPinned sets the Pinned field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (r *ReviewListItem) SetPinned(pinned bool) {
+	r.Pinned = pinned
+	r.require(reviewListItemFieldPinned)
 }
 
 // SetPublishedAt sets the PublishedAt field and marks it as non-optional;

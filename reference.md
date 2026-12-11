@@ -40478,6 +40478,14 @@ client.Reviews.List(
 <dl>
 <dd>
 
+**pinned:** `*bool` — Whether to return only the reviews the account pinned to its store page, or only the reviews it did not pin.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
 **maxStars:** `*int` — The maximum star rating to include in results, from 1 to 5 inclusive.
     
 </dd>

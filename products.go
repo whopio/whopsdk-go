@@ -564,46 +564,51 @@ func (r *RetrieveProductsRequest) SetID(id string) {
 var (
 	productFieldAccount                   = big.NewInt(1 << 0)
 	productFieldAverageReviewRating       = big.NewInt(1 << 1)
-	productFieldCollectShippingAddress    = big.NewInt(1 << 2)
-	productFieldCreatedAt                 = big.NewInt(1 << 3)
-	productFieldCustomCta                 = big.NewInt(1 << 4)
-	productFieldCustomCtaURL              = big.NewInt(1 << 5)
-	productFieldCustomStatementDescriptor = big.NewInt(1 << 6)
-	productFieldDefaultVariant            = big.NewInt(1 << 7)
-	productFieldDescription               = big.NewInt(1 << 8)
-	productFieldDimensions                = big.NewInt(1 << 9)
-	productFieldExperiences               = big.NewInt(1 << 10)
-	productFieldExternalIdentifier        = big.NewInt(1 << 11)
-	productFieldGalleryImages             = big.NewInt(1 << 12)
-	productFieldGlobalAffiliatePercentage = big.NewInt(1 << 13)
-	productFieldGlobalAffiliateStatus     = big.NewInt(1 << 14)
-	productFieldHeadline                  = big.NewInt(1 << 15)
-	productFieldID                        = big.NewInt(1 << 16)
-	productFieldLabels                    = big.NewInt(1 << 17)
-	productFieldLogoURL                   = big.NewInt(1 << 18)
-	productFieldMarketplaceStatus         = big.NewInt(1 << 19)
-	productFieldMemberAffiliatePercentage = big.NewInt(1 << 20)
-	productFieldMemberAffiliateStatus     = big.NewInt(1 << 21)
-	productFieldMemberCount               = big.NewInt(1 << 22)
-	productFieldMetadata                  = big.NewInt(1 << 23)
-	productFieldOwnerUser                 = big.NewInt(1 << 24)
-	productFieldProductTaxCode            = big.NewInt(1 << 25)
-	productFieldPublishedReviewsCount     = big.NewInt(1 << 26)
-	productFieldRoute                     = big.NewInt(1 << 27)
-	productFieldTaxCategory               = big.NewInt(1 << 28)
-	productFieldTaxCategorySetBy          = big.NewInt(1 << 29)
-	productFieldTitle                     = big.NewInt(1 << 30)
-	productFieldUpdatedAt                 = big.NewInt(1 << 31)
-	productFieldVariantAttributes         = big.NewInt(1 << 32)
-	productFieldVariants                  = big.NewInt(1 << 33)
-	productFieldVerified                  = big.NewInt(1 << 34)
-	productFieldVisibility                = big.NewInt(1 << 35)
-	productFieldWeight                    = big.NewInt(1 << 36)
+	productFieldBusinessType              = big.NewInt(1 << 2)
+	productFieldCollectShippingAddress    = big.NewInt(1 << 3)
+	productFieldCreatedAt                 = big.NewInt(1 << 4)
+	productFieldCustomCta                 = big.NewInt(1 << 5)
+	productFieldCustomCtaURL              = big.NewInt(1 << 6)
+	productFieldCustomStatementDescriptor = big.NewInt(1 << 7)
+	productFieldDefaultVariant            = big.NewInt(1 << 8)
+	productFieldDescription               = big.NewInt(1 << 9)
+	productFieldDimensions                = big.NewInt(1 << 10)
+	productFieldExperiences               = big.NewInt(1 << 11)
+	productFieldExternalIdentifier        = big.NewInt(1 << 12)
+	productFieldFaq                       = big.NewInt(1 << 13)
+	productFieldGalleryImages             = big.NewInt(1 << 14)
+	productFieldGlobalAffiliatePercentage = big.NewInt(1 << 15)
+	productFieldGlobalAffiliateStatus     = big.NewInt(1 << 16)
+	productFieldHeadline                  = big.NewInt(1 << 17)
+	productFieldID                        = big.NewInt(1 << 18)
+	productFieldIndustryType              = big.NewInt(1 << 19)
+	productFieldLabels                    = big.NewInt(1 << 20)
+	productFieldLogoURL                   = big.NewInt(1 << 21)
+	productFieldMarketplaceStatus         = big.NewInt(1 << 22)
+	productFieldMemberAffiliatePercentage = big.NewInt(1 << 23)
+	productFieldMemberAffiliateStatus     = big.NewInt(1 << 24)
+	productFieldMemberCount               = big.NewInt(1 << 25)
+	productFieldMetadata                  = big.NewInt(1 << 26)
+	productFieldOwnerUser                 = big.NewInt(1 << 27)
+	productFieldProductPageConfig         = big.NewInt(1 << 28)
+	productFieldProductTaxCode            = big.NewInt(1 << 29)
+	productFieldPublishedReviewsCount     = big.NewInt(1 << 30)
+	productFieldRoute                     = big.NewInt(1 << 31)
+	productFieldTaxCategory               = big.NewInt(1 << 32)
+	productFieldTaxCategorySetBy          = big.NewInt(1 << 33)
+	productFieldTitle                     = big.NewInt(1 << 34)
+	productFieldUpdatedAt                 = big.NewInt(1 << 35)
+	productFieldVariantAttributes         = big.NewInt(1 << 36)
+	productFieldVariants                  = big.NewInt(1 << 37)
+	productFieldVerified                  = big.NewInt(1 << 38)
+	productFieldVisibility                = big.NewInt(1 << 39)
+	productFieldWeight                    = big.NewInt(1 << 40)
 )
 
 // productNullableFields maps the wire names of Product's nullable fields (required or optional) to their field bits.
 var productNullableFields = map[string]*big.Int{
 	"account":                     productFieldAccount,
+	"business_type":               productFieldBusinessType,
 	"custom_cta":                  productFieldCustomCta,
 	"custom_cta_url":              productFieldCustomCtaURL,
 	"custom_statement_descriptor": productFieldCustomStatementDescriptor,
@@ -614,6 +619,7 @@ var productNullableFields = map[string]*big.Int{
 	"global_affiliate_percentage": productFieldGlobalAffiliatePercentage,
 	"global_affiliate_status":     productFieldGlobalAffiliateStatus,
 	"headline":                    productFieldHeadline,
+	"industry_type":               productFieldIndustryType,
 	"logo_url":                    productFieldLogoURL,
 	"member_affiliate_percentage": productFieldMemberAffiliatePercentage,
 	"member_affiliate_status":     productFieldMemberAffiliateStatus,
@@ -633,6 +639,8 @@ type Product struct {
 	Account map[string]any `json:"account,omitempty" url:"account,omitempty"`
 	// Average star rating across published reviews for this product, from `1.0` to `5.0`. Returns `0.0` when no published-review rating is available.
 	AverageReviewRating float64 `json:"average_review_rating" url:"average_review_rating"`
+	// Business type the product belongs to. It comes from the product's category, and is the account's own business type when the category allows it. See the [business types and industries glossary](/api-reference/accounts/account#business-types-and-industries-glossary) for valid values. `null` when neither is classified.
+	BusinessType *string `json:"business_type,omitempty" url:"business_type,omitempty"`
 	// Whether checkout collects a shipping address, so the product ships physically. Fulfillment apps use it to skip digital items in mixed carts.
 	CollectShippingAddress bool `json:"collect_shipping_address" url:"collect_shipping_address"`
 	// When the product was created, as an ISO 8601 timestamp.
@@ -652,6 +660,7 @@ type Product struct {
 	Experiences []*ProductExperience `json:"experiences" url:"experiences"`
 	// External identifier stored on the product for your own reference.
 	ExternalIdentifier *string                `json:"external_identifier,omitempty" url:"external_identifier,omitempty"`
+	Faq                []*ProductFaq          `json:"faq" url:"faq"`
 	GalleryImages      []*ProductGalleryImage `json:"gallery_images" url:"gallery_images"`
 	// Commission rate affiliates earn through the global affiliate program.
 	GlobalAffiliatePercentage *float64 `json:"global_affiliate_percentage,omitempty" url:"global_affiliate_percentage,omitempty"`
@@ -660,8 +669,10 @@ type Product struct {
 	// Short marketing headline displayed on product page.
 	Headline *string `json:"headline,omitempty" url:"headline,omitempty"`
 	// Product ID, prefixed `prod_`.
-	ID     string   `json:"id" url:"id"`
-	Labels []string `json:"labels" url:"labels"`
+	ID string `json:"id" url:"id"`
+	// Industry type the product belongs to, within its `business_type`. It comes from the product's category, and is the account's own industry type when the category allows it. `null` when neither is classified.
+	IndustryType *string  `json:"industry_type,omitempty" url:"industry_type,omitempty"`
+	Labels       []string `json:"labels" url:"labels"`
 	// Logo image URL shown on product pages and in search results. `null` when the product has no logo.
 	LogoURL *string `json:"logo_url,omitempty" url:"logo_url,omitempty"`
 	// Listing state on the whop.com marketplace. `pending_review` means submitted and awaiting review; `live_marketplace` means approved and discoverable.
@@ -676,6 +687,8 @@ type Product struct {
 	Metadata map[string]any `json:"metadata,omitempty" url:"metadata,omitempty"`
 	// User who owns the account selling this product.
 	OwnerUser map[string]any `json:"owner_user,omitempty" url:"owner_user,omitempty"`
+	// Display settings of the product page.
+	ProductPageConfig *ProductPageConfig `json:"product_page_config" url:"product_page_config"`
 	// Tax code for this product. Whop uses it only on direct sales when the account's `tax_remitted_by` is `self`. `null` when the product has no tax code.
 	ProductTaxCode map[string]any `json:"product_tax_code,omitempty" url:"product_tax_code,omitempty"`
 	// Published customer reviews for this product.
@@ -719,6 +732,13 @@ func (p *Product) GetAverageReviewRating() float64 {
 		return 0
 	}
 	return p.AverageReviewRating
+}
+
+func (p *Product) GetBusinessType() *string {
+	if p == nil {
+		return nil
+	}
+	return p.BusinessType
 }
 
 func (p *Product) GetCollectShippingAddress() bool {
@@ -791,6 +811,13 @@ func (p *Product) GetExternalIdentifier() *string {
 	return p.ExternalIdentifier
 }
 
+func (p *Product) GetFaq() []*ProductFaq {
+	if p == nil {
+		return nil
+	}
+	return p.Faq
+}
+
 func (p *Product) GetGalleryImages() []*ProductGalleryImage {
 	if p == nil {
 		return nil
@@ -824,6 +851,13 @@ func (p *Product) GetID() string {
 		return ""
 	}
 	return p.ID
+}
+
+func (p *Product) GetIndustryType() *string {
+	if p == nil {
+		return nil
+	}
+	return p.IndustryType
 }
 
 func (p *Product) GetLabels() []string {
@@ -880,6 +914,13 @@ func (p *Product) GetOwnerUser() map[string]any {
 		return nil
 	}
 	return p.OwnerUser
+}
+
+func (p *Product) GetProductPageConfig() *ProductPageConfig {
+	if p == nil {
+		return nil
+	}
+	return p.ProductPageConfig
 }
 
 func (p *Product) GetProductTaxCode() map[string]any {
@@ -996,6 +1037,13 @@ func (p *Product) SetAverageReviewRating(averageReviewRating float64) {
 	p.require(productFieldAverageReviewRating)
 }
 
+// SetBusinessType sets the BusinessType field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *Product) SetBusinessType(businessType *string) {
+	p.BusinessType = businessType
+	p.require(productFieldBusinessType)
+}
+
 // SetCollectShippingAddress sets the CollectShippingAddress field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
 func (p *Product) SetCollectShippingAddress(collectShippingAddress bool) {
@@ -1066,6 +1114,13 @@ func (p *Product) SetExternalIdentifier(externalIdentifier *string) {
 	p.require(productFieldExternalIdentifier)
 }
 
+// SetFaq sets the Faq field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *Product) SetFaq(faq []*ProductFaq) {
+	p.Faq = faq
+	p.require(productFieldFaq)
+}
+
 // SetGalleryImages sets the GalleryImages field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
 func (p *Product) SetGalleryImages(galleryImages []*ProductGalleryImage) {
@@ -1099,6 +1154,13 @@ func (p *Product) SetHeadline(headline *string) {
 func (p *Product) SetID(id string) {
 	p.ID = id
 	p.require(productFieldID)
+}
+
+// SetIndustryType sets the IndustryType field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *Product) SetIndustryType(industryType *string) {
+	p.IndustryType = industryType
+	p.require(productFieldIndustryType)
 }
 
 // SetLabels sets the Labels field and marks it as non-optional;
@@ -1155,6 +1217,13 @@ func (p *Product) SetMetadata(metadata map[string]any) {
 func (p *Product) SetOwnerUser(ownerUser map[string]any) {
 	p.OwnerUser = ownerUser
 	p.require(productFieldOwnerUser)
+}
+
+// SetProductPageConfig sets the ProductPageConfig field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *Product) SetProductPageConfig(productPageConfig *ProductPageConfig) {
+	p.ProductPageConfig = productPageConfig
+	p.require(productFieldProductPageConfig)
 }
 
 // SetProductTaxCode sets the ProductTaxCode field and marks it as non-optional;
@@ -1773,6 +1842,127 @@ func (p *ProductExperienceApp) MarshalJSON() ([]byte, error) {
 }
 
 func (p *ProductExperienceApp) String() string {
+	if p == nil {
+		return "<nil>"
+	}
+	if len(p.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(p.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(p); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", p)
+}
+
+var (
+	productFaqFieldAnswer   = big.NewInt(1 << 0)
+	productFaqFieldID       = big.NewInt(1 << 1)
+	productFaqFieldQuestion = big.NewInt(1 << 2)
+)
+
+type ProductFaq struct {
+	// Answer shown when a buyer opens the question.
+	Answer string `json:"answer" url:"answer"`
+	// Question ID, prefixed `faq_`.
+	ID string `json:"id" url:"id"`
+	// Question shown on the product page.
+	Question string `json:"question" url:"question"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (p *ProductFaq) GetAnswer() string {
+	if p == nil {
+		return ""
+	}
+	return p.Answer
+}
+
+func (p *ProductFaq) GetID() string {
+	if p == nil {
+		return ""
+	}
+	return p.ID
+}
+
+func (p *ProductFaq) GetQuestion() string {
+	if p == nil {
+		return ""
+	}
+	return p.Question
+}
+
+func (p *ProductFaq) GetExtraProperties() map[string]interface{} {
+	if p == nil {
+		return nil
+	}
+	return p.extraProperties
+}
+
+func (p *ProductFaq) require(field *big.Int) {
+	next := new(big.Int)
+	if p.explicitFields != nil {
+		next.Set(p.explicitFields)
+	}
+	next.Or(next, field)
+	p.explicitFields = next
+}
+
+// SetAnswer sets the Answer field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *ProductFaq) SetAnswer(answer string) {
+	p.Answer = answer
+	p.require(productFaqFieldAnswer)
+}
+
+// SetID sets the ID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *ProductFaq) SetID(id string) {
+	p.ID = id
+	p.require(productFaqFieldID)
+}
+
+// SetQuestion sets the Question field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *ProductFaq) SetQuestion(question string) {
+	p.Question = question
+	p.require(productFaqFieldQuestion)
+}
+
+func (p *ProductFaq) UnmarshalJSON(data []byte) error {
+	type unmarshaler ProductFaq
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*p = ProductFaq(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *p)
+	if err != nil {
+		return err
+	}
+	p.extraProperties = extraProperties
+	p.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (p *ProductFaq) MarshalJSON() ([]byte, error) {
+	type embed ProductFaq
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*p),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, p.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (p *ProductFaq) String() string {
 	if p == nil {
 		return "<nil>"
 	}
@@ -2487,6 +2677,258 @@ func NewProductMemberAffiliateStatusFromString(s string) (ProductMemberAffiliate
 }
 
 func (p ProductMemberAffiliateStatus) Ptr() *ProductMemberAffiliateStatus {
+	return &p
+}
+
+var (
+	productPageConfigFieldAccentColor             = big.NewInt(1 << 0)
+	productPageConfigFieldShowReviews             = big.NewInt(1 << 1)
+	productPageConfigFieldShowSaleBanner          = big.NewInt(1 << 2)
+	productPageConfigFieldStrikeThroughPercentage = big.NewInt(1 << 3)
+)
+
+// productPageConfigNullableFields maps the wire names of ProductPageConfig's nullable fields (required or optional) to their field bits.
+var productPageConfigNullableFields = map[string]*big.Int{
+	"accent_color":              productPageConfigFieldAccentColor,
+	"strike_through_percentage": productPageConfigFieldStrikeThroughPercentage,
+}
+
+type ProductPageConfig struct {
+	// Accent color of the product page. `null` when the product page uses the default color.
+	AccentColor *ProductPageConfigAccentColor `json:"accent_color,omitempty" url:"accent_color,omitempty"`
+	// Whether the product page shows customer reviews.
+	ShowReviews bool `json:"show_reviews" url:"show_reviews"`
+	// Whether the product page shows a sale banner above the page.
+	ShowSaleBanner bool `json:"show_sale_banner" url:"show_sale_banner"`
+	// Discount the product page shows next to a struck-through price, as a percent, where `20` means 20%. `null` when no discount is shown.
+	StrikeThroughPercentage *float64 `json:"strike_through_percentage,omitempty" url:"strike_through_percentage,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (p *ProductPageConfig) GetAccentColor() *ProductPageConfigAccentColor {
+	if p == nil {
+		return nil
+	}
+	return p.AccentColor
+}
+
+func (p *ProductPageConfig) GetShowReviews() bool {
+	if p == nil {
+		return false
+	}
+	return p.ShowReviews
+}
+
+func (p *ProductPageConfig) GetShowSaleBanner() bool {
+	if p == nil {
+		return false
+	}
+	return p.ShowSaleBanner
+}
+
+func (p *ProductPageConfig) GetStrikeThroughPercentage() *float64 {
+	if p == nil {
+		return nil
+	}
+	return p.StrikeThroughPercentage
+}
+
+func (p *ProductPageConfig) GetExtraProperties() map[string]interface{} {
+	if p == nil {
+		return nil
+	}
+	return p.extraProperties
+}
+
+func (p *ProductPageConfig) require(field *big.Int) {
+	next := new(big.Int)
+	if p.explicitFields != nil {
+		next.Set(p.explicitFields)
+	}
+	next.Or(next, field)
+	p.explicitFields = next
+}
+
+// SetAccentColor sets the AccentColor field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *ProductPageConfig) SetAccentColor(accentColor *ProductPageConfigAccentColor) {
+	p.AccentColor = accentColor
+	p.require(productPageConfigFieldAccentColor)
+}
+
+// SetShowReviews sets the ShowReviews field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *ProductPageConfig) SetShowReviews(showReviews bool) {
+	p.ShowReviews = showReviews
+	p.require(productPageConfigFieldShowReviews)
+}
+
+// SetShowSaleBanner sets the ShowSaleBanner field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *ProductPageConfig) SetShowSaleBanner(showSaleBanner bool) {
+	p.ShowSaleBanner = showSaleBanner
+	p.require(productPageConfigFieldShowSaleBanner)
+}
+
+// SetStrikeThroughPercentage sets the StrikeThroughPercentage field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *ProductPageConfig) SetStrikeThroughPercentage(strikeThroughPercentage *float64) {
+	p.StrikeThroughPercentage = strikeThroughPercentage
+	p.require(productPageConfigFieldStrikeThroughPercentage)
+}
+
+func (p *ProductPageConfig) UnmarshalJSON(data []byte) error {
+	type unmarshaler ProductPageConfig
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*p = ProductPageConfig(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *p)
+	if err != nil {
+		return err
+	}
+	p.extraProperties = extraProperties
+	presentFields, err := internal.ExplicitFieldsFromJSON(data, productPageConfigNullableFields)
+	if err != nil {
+		return err
+	}
+	if presentFields != nil {
+		p.require(presentFields)
+	}
+	p.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (p *ProductPageConfig) MarshalJSON() ([]byte, error) {
+	type embed ProductPageConfig
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*p),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, p.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (p *ProductPageConfig) String() string {
+	if p == nil {
+		return "<nil>"
+	}
+	if len(p.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(p.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(p); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", p)
+}
+
+// Accent color of the product page. `null` when the product page uses the default color.
+type ProductPageConfigAccentColor string
+
+const (
+	ProductPageConfigAccentColorRuby    ProductPageConfigAccentColor = "ruby"
+	ProductPageConfigAccentColorTomato  ProductPageConfigAccentColor = "tomato"
+	ProductPageConfigAccentColorRed     ProductPageConfigAccentColor = "red"
+	ProductPageConfigAccentColorCrimson ProductPageConfigAccentColor = "crimson"
+	ProductPageConfigAccentColorPink    ProductPageConfigAccentColor = "pink"
+	ProductPageConfigAccentColorPlum    ProductPageConfigAccentColor = "plum"
+	ProductPageConfigAccentColorPurple  ProductPageConfigAccentColor = "purple"
+	ProductPageConfigAccentColorViolet  ProductPageConfigAccentColor = "violet"
+	ProductPageConfigAccentColorIris    ProductPageConfigAccentColor = "iris"
+	ProductPageConfigAccentColorCyan    ProductPageConfigAccentColor = "cyan"
+	ProductPageConfigAccentColorTeal    ProductPageConfigAccentColor = "teal"
+	ProductPageConfigAccentColorJade    ProductPageConfigAccentColor = "jade"
+	ProductPageConfigAccentColorGreen   ProductPageConfigAccentColor = "green"
+	ProductPageConfigAccentColorGrass   ProductPageConfigAccentColor = "grass"
+	ProductPageConfigAccentColorBrown   ProductPageConfigAccentColor = "brown"
+	ProductPageConfigAccentColorBlue    ProductPageConfigAccentColor = "blue"
+	ProductPageConfigAccentColorOrange  ProductPageConfigAccentColor = "orange"
+	ProductPageConfigAccentColorIndigo  ProductPageConfigAccentColor = "indigo"
+	ProductPageConfigAccentColorSky     ProductPageConfigAccentColor = "sky"
+	ProductPageConfigAccentColorMint    ProductPageConfigAccentColor = "mint"
+	ProductPageConfigAccentColorYellow  ProductPageConfigAccentColor = "yellow"
+	ProductPageConfigAccentColorAmber   ProductPageConfigAccentColor = "amber"
+	ProductPageConfigAccentColorLime    ProductPageConfigAccentColor = "lime"
+	ProductPageConfigAccentColorLemon   ProductPageConfigAccentColor = "lemon"
+	ProductPageConfigAccentColorMagenta ProductPageConfigAccentColor = "magenta"
+	ProductPageConfigAccentColorGold    ProductPageConfigAccentColor = "gold"
+	ProductPageConfigAccentColorBronze  ProductPageConfigAccentColor = "bronze"
+	ProductPageConfigAccentColorGray    ProductPageConfigAccentColor = "gray"
+)
+
+func NewProductPageConfigAccentColorFromString(s string) (ProductPageConfigAccentColor, error) {
+	switch s {
+	case "ruby":
+		return ProductPageConfigAccentColorRuby, nil
+	case "tomato":
+		return ProductPageConfigAccentColorTomato, nil
+	case "red":
+		return ProductPageConfigAccentColorRed, nil
+	case "crimson":
+		return ProductPageConfigAccentColorCrimson, nil
+	case "pink":
+		return ProductPageConfigAccentColorPink, nil
+	case "plum":
+		return ProductPageConfigAccentColorPlum, nil
+	case "purple":
+		return ProductPageConfigAccentColorPurple, nil
+	case "violet":
+		return ProductPageConfigAccentColorViolet, nil
+	case "iris":
+		return ProductPageConfigAccentColorIris, nil
+	case "cyan":
+		return ProductPageConfigAccentColorCyan, nil
+	case "teal":
+		return ProductPageConfigAccentColorTeal, nil
+	case "jade":
+		return ProductPageConfigAccentColorJade, nil
+	case "green":
+		return ProductPageConfigAccentColorGreen, nil
+	case "grass":
+		return ProductPageConfigAccentColorGrass, nil
+	case "brown":
+		return ProductPageConfigAccentColorBrown, nil
+	case "blue":
+		return ProductPageConfigAccentColorBlue, nil
+	case "orange":
+		return ProductPageConfigAccentColorOrange, nil
+	case "indigo":
+		return ProductPageConfigAccentColorIndigo, nil
+	case "sky":
+		return ProductPageConfigAccentColorSky, nil
+	case "mint":
+		return ProductPageConfigAccentColorMint, nil
+	case "yellow":
+		return ProductPageConfigAccentColorYellow, nil
+	case "amber":
+		return ProductPageConfigAccentColorAmber, nil
+	case "lime":
+		return ProductPageConfigAccentColorLime, nil
+	case "lemon":
+		return ProductPageConfigAccentColorLemon, nil
+	case "magenta":
+		return ProductPageConfigAccentColorMagenta, nil
+	case "gold":
+		return ProductPageConfigAccentColorGold, nil
+	case "bronze":
+		return ProductPageConfigAccentColorBronze, nil
+	case "gray":
+		return ProductPageConfigAccentColorGray, nil
+	}
+	var t ProductPageConfigAccentColor
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (p ProductPageConfigAccentColor) Ptr() *ProductPageConfigAccentColor {
 	return &p
 }
 
