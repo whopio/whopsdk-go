@@ -11009,6 +11009,14 @@ func TestSettersCreateVerificationsResponseRequestedInformationItem(t *testing.T
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetAllowsNonUsAddress", func(t *testing.T) {
+		obj := &CreateVerificationsResponseRequestedInformationItem{}
+		var fernTestValueAllowsNonUsAddress *bool
+		obj.SetAllowsNonUsAddress(fernTestValueAllowsNonUsAddress)
+		assert.Equal(t, fernTestValueAllowsNonUsAddress, obj.AllowsNonUsAddress)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 	t.Run("SetAlternativeDocumentLabel", func(t *testing.T) {
 		obj := &CreateVerificationsResponseRequestedInformationItem{}
 		var fernTestValueAlternativeDocumentLabel *string
@@ -11187,6 +11195,39 @@ func TestGettersCreateVerificationsResponseRequestedInformationItem(t *testing.T
 			}
 		}()
 		_ = obj.GetActionURL() // Should return zero value
+	})
+
+	t.Run("GetAllowsNonUsAddress", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateVerificationsResponseRequestedInformationItem{}
+		var expected *bool
+		obj.AllowsNonUsAddress = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetAllowsNonUsAddress(), "getter should return the property value")
+	})
+
+	t.Run("GetAllowsNonUsAddress_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateVerificationsResponseRequestedInformationItem{}
+		obj.AllowsNonUsAddress = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetAllowsNonUsAddress(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetAllowsNonUsAddress_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CreateVerificationsResponseRequestedInformationItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetAllowsNonUsAddress() // Should return zero value
 	})
 
 	t.Run("GetAlternativeDocumentLabel", func(t *testing.T) {
@@ -11754,6 +11795,37 @@ func TestSettersMarkExplicitCreateVerificationsResponseRequestedInformationItem(
 
 		// Act
 		obj.SetActionURL(fernTestValueActionURL)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetAllowsNonUsAddress_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateVerificationsResponseRequestedInformationItem{}
+		var fernTestValueAllowsNonUsAddress *bool
+
+		// Act
+		obj.SetAllowsNonUsAddress(fernTestValueAllowsNonUsAddress)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -17178,6 +17250,14 @@ func TestSettersListVerificationsResponseDataItemRequestedInformationItem(t *tes
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetAllowsNonUsAddress", func(t *testing.T) {
+		obj := &ListVerificationsResponseDataItemRequestedInformationItem{}
+		var fernTestValueAllowsNonUsAddress *bool
+		obj.SetAllowsNonUsAddress(fernTestValueAllowsNonUsAddress)
+		assert.Equal(t, fernTestValueAllowsNonUsAddress, obj.AllowsNonUsAddress)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 	t.Run("SetAlternativeDocumentLabel", func(t *testing.T) {
 		obj := &ListVerificationsResponseDataItemRequestedInformationItem{}
 		var fernTestValueAlternativeDocumentLabel *string
@@ -17356,6 +17436,39 @@ func TestGettersListVerificationsResponseDataItemRequestedInformationItem(t *tes
 			}
 		}()
 		_ = obj.GetActionURL() // Should return zero value
+	})
+
+	t.Run("GetAllowsNonUsAddress", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ListVerificationsResponseDataItemRequestedInformationItem{}
+		var expected *bool
+		obj.AllowsNonUsAddress = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetAllowsNonUsAddress(), "getter should return the property value")
+	})
+
+	t.Run("GetAllowsNonUsAddress_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ListVerificationsResponseDataItemRequestedInformationItem{}
+		obj.AllowsNonUsAddress = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetAllowsNonUsAddress(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetAllowsNonUsAddress_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *ListVerificationsResponseDataItemRequestedInformationItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetAllowsNonUsAddress() // Should return zero value
 	})
 
 	t.Run("GetAlternativeDocumentLabel", func(t *testing.T) {
@@ -17923,6 +18036,37 @@ func TestSettersMarkExplicitListVerificationsResponseDataItemRequestedInformatio
 
 		// Act
 		obj.SetActionURL(fernTestValueActionURL)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetAllowsNonUsAddress_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ListVerificationsResponseDataItemRequestedInformationItem{}
+		var fernTestValueAllowsNonUsAddress *bool
+
+		// Act
+		obj.SetAllowsNonUsAddress(fernTestValueAllowsNonUsAddress)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -24499,6 +24643,14 @@ func TestSettersRetrieveVerificationsResponseRequestedInformationItem(t *testing
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetAllowsNonUsAddress", func(t *testing.T) {
+		obj := &RetrieveVerificationsResponseRequestedInformationItem{}
+		var fernTestValueAllowsNonUsAddress *bool
+		obj.SetAllowsNonUsAddress(fernTestValueAllowsNonUsAddress)
+		assert.Equal(t, fernTestValueAllowsNonUsAddress, obj.AllowsNonUsAddress)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 	t.Run("SetAlternativeDocumentLabel", func(t *testing.T) {
 		obj := &RetrieveVerificationsResponseRequestedInformationItem{}
 		var fernTestValueAlternativeDocumentLabel *string
@@ -24677,6 +24829,39 @@ func TestGettersRetrieveVerificationsResponseRequestedInformationItem(t *testing
 			}
 		}()
 		_ = obj.GetActionURL() // Should return zero value
+	})
+
+	t.Run("GetAllowsNonUsAddress", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &RetrieveVerificationsResponseRequestedInformationItem{}
+		var expected *bool
+		obj.AllowsNonUsAddress = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetAllowsNonUsAddress(), "getter should return the property value")
+	})
+
+	t.Run("GetAllowsNonUsAddress_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &RetrieveVerificationsResponseRequestedInformationItem{}
+		obj.AllowsNonUsAddress = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetAllowsNonUsAddress(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetAllowsNonUsAddress_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *RetrieveVerificationsResponseRequestedInformationItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetAllowsNonUsAddress() // Should return zero value
 	})
 
 	t.Run("GetAlternativeDocumentLabel", func(t *testing.T) {
@@ -25244,6 +25429,37 @@ func TestSettersMarkExplicitRetrieveVerificationsResponseRequestedInformationIte
 
 		// Act
 		obj.SetActionURL(fernTestValueActionURL)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetAllowsNonUsAddress_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &RetrieveVerificationsResponseRequestedInformationItem{}
+		var fernTestValueAllowsNonUsAddress *bool
+
+		// Act
+		obj.SetAllowsNonUsAddress(fernTestValueAllowsNonUsAddress)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -39422,6 +39638,14 @@ func TestSettersUpdateVerificationsResponseRequestedInformationItem(t *testing.T
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetAllowsNonUsAddress", func(t *testing.T) {
+		obj := &UpdateVerificationsResponseRequestedInformationItem{}
+		var fernTestValueAllowsNonUsAddress *bool
+		obj.SetAllowsNonUsAddress(fernTestValueAllowsNonUsAddress)
+		assert.Equal(t, fernTestValueAllowsNonUsAddress, obj.AllowsNonUsAddress)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 	t.Run("SetAlternativeDocumentLabel", func(t *testing.T) {
 		obj := &UpdateVerificationsResponseRequestedInformationItem{}
 		var fernTestValueAlternativeDocumentLabel *string
@@ -39600,6 +39824,39 @@ func TestGettersUpdateVerificationsResponseRequestedInformationItem(t *testing.T
 			}
 		}()
 		_ = obj.GetActionURL() // Should return zero value
+	})
+
+	t.Run("GetAllowsNonUsAddress", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &UpdateVerificationsResponseRequestedInformationItem{}
+		var expected *bool
+		obj.AllowsNonUsAddress = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetAllowsNonUsAddress(), "getter should return the property value")
+	})
+
+	t.Run("GetAllowsNonUsAddress_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &UpdateVerificationsResponseRequestedInformationItem{}
+		obj.AllowsNonUsAddress = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetAllowsNonUsAddress(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetAllowsNonUsAddress_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *UpdateVerificationsResponseRequestedInformationItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetAllowsNonUsAddress() // Should return zero value
 	})
 
 	t.Run("GetAlternativeDocumentLabel", func(t *testing.T) {
@@ -40167,6 +40424,37 @@ func TestSettersMarkExplicitUpdateVerificationsResponseRequestedInformationItem(
 
 		// Act
 		obj.SetActionURL(fernTestValueActionURL)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetAllowsNonUsAddress_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &UpdateVerificationsResponseRequestedInformationItem{}
+		var fernTestValueAllowsNonUsAddress *bool
+
+		// Act
+		obj.SetAllowsNonUsAddress(fernTestValueAllowsNonUsAddress)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)

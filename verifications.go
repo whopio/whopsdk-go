@@ -4397,29 +4397,32 @@ func (c CreateVerificationsResponseOwnersItemStatus) Ptr() *CreateVerificationsR
 
 var (
 	createVerificationsResponseRequestedInformationItemFieldActionURL                         = big.NewInt(1 << 0)
-	createVerificationsResponseRequestedInformationItemFieldAlternativeDocumentLabel          = big.NewInt(1 << 1)
-	createVerificationsResponseRequestedInformationItemFieldDetailsLabel                      = big.NewInt(1 << 2)
-	createVerificationsResponseRequestedInformationItemFieldDetailsRequired                   = big.NewInt(1 << 3)
-	createVerificationsResponseRequestedInformationItemFieldDetailsVisibleFor                 = big.NewInt(1 << 4)
-	createVerificationsResponseRequestedInformationItemFieldErrors                            = big.NewInt(1 << 5)
-	createVerificationsResponseRequestedInformationItemFieldID                                = big.NewInt(1 << 6)
-	createVerificationsResponseRequestedInformationItemFieldLabel                             = big.NewInt(1 << 7)
-	createVerificationsResponseRequestedInformationItemFieldOptional                          = big.NewInt(1 << 8)
-	createVerificationsResponseRequestedInformationItemFieldOptions                           = big.NewInt(1 << 9)
-	createVerificationsResponseRequestedInformationItemFieldPrescreen                         = big.NewInt(1 << 10)
-	createVerificationsResponseRequestedInformationItemFieldRequirement                       = big.NewInt(1 << 11)
-	createVerificationsResponseRequestedInformationItemFieldResponseType                      = big.NewInt(1 << 12)
-	createVerificationsResponseRequestedInformationItemFieldSelectionMode                     = big.NewInt(1 << 13)
-	createVerificationsResponseRequestedInformationItemFieldSupportingDocuments               = big.NewInt(1 << 14)
-	createVerificationsResponseRequestedInformationItemFieldSupportingFilesExplanationAllowed = big.NewInt(1 << 15)
-	createVerificationsResponseRequestedInformationItemFieldSupportingFilesRequired           = big.NewInt(1 << 16)
-	createVerificationsResponseRequestedInformationItemFieldSupportingFilesVisibleFor         = big.NewInt(1 << 17)
-	createVerificationsResponseRequestedInformationItemFieldType                              = big.NewInt(1 << 18)
+	createVerificationsResponseRequestedInformationItemFieldAllowsNonUsAddress                = big.NewInt(1 << 1)
+	createVerificationsResponseRequestedInformationItemFieldAlternativeDocumentLabel          = big.NewInt(1 << 2)
+	createVerificationsResponseRequestedInformationItemFieldDetailsLabel                      = big.NewInt(1 << 3)
+	createVerificationsResponseRequestedInformationItemFieldDetailsRequired                   = big.NewInt(1 << 4)
+	createVerificationsResponseRequestedInformationItemFieldDetailsVisibleFor                 = big.NewInt(1 << 5)
+	createVerificationsResponseRequestedInformationItemFieldErrors                            = big.NewInt(1 << 6)
+	createVerificationsResponseRequestedInformationItemFieldID                                = big.NewInt(1 << 7)
+	createVerificationsResponseRequestedInformationItemFieldLabel                             = big.NewInt(1 << 8)
+	createVerificationsResponseRequestedInformationItemFieldOptional                          = big.NewInt(1 << 9)
+	createVerificationsResponseRequestedInformationItemFieldOptions                           = big.NewInt(1 << 10)
+	createVerificationsResponseRequestedInformationItemFieldPrescreen                         = big.NewInt(1 << 11)
+	createVerificationsResponseRequestedInformationItemFieldRequirement                       = big.NewInt(1 << 12)
+	createVerificationsResponseRequestedInformationItemFieldResponseType                      = big.NewInt(1 << 13)
+	createVerificationsResponseRequestedInformationItemFieldSelectionMode                     = big.NewInt(1 << 14)
+	createVerificationsResponseRequestedInformationItemFieldSupportingDocuments               = big.NewInt(1 << 15)
+	createVerificationsResponseRequestedInformationItemFieldSupportingFilesExplanationAllowed = big.NewInt(1 << 16)
+	createVerificationsResponseRequestedInformationItemFieldSupportingFilesRequired           = big.NewInt(1 << 17)
+	createVerificationsResponseRequestedInformationItemFieldSupportingFilesVisibleFor         = big.NewInt(1 << 18)
+	createVerificationsResponseRequestedInformationItemFieldType                              = big.NewInt(1 << 19)
 )
 
 type CreateVerificationsResponseRequestedInformationItem struct {
 	// URL for a related action, such as completing liveness verification or viewing a payment. Absent when no action is available.
 	ActionURL *string `json:"action_url,omitempty" url:"action_url,omitempty"`
+	// Present and `true` when this item accepts an operating address outside the 50 US states and the District of Columbia.
+	AllowsNonUsAddress *bool `json:"allows_non_us_address,omitempty" url:"allows_non_us_address,omitempty"`
 	// A document that answers this item in place of `value`, such as an IRS EIN letter when the EIN could not be matched. Send its pages in `files`, with or without a corrected `value`. Absent when only `value` is accepted.
 	AlternativeDocumentLabel *string `json:"alternative_document_label,omitempty" url:"alternative_document_label,omitempty"`
 	// Follow-up prompt shown with this requirement.
@@ -4469,6 +4472,13 @@ func (c *CreateVerificationsResponseRequestedInformationItem) GetActionURL() *st
 		return nil
 	}
 	return c.ActionURL
+}
+
+func (c *CreateVerificationsResponseRequestedInformationItem) GetAllowsNonUsAddress() *bool {
+	if c == nil {
+		return nil
+	}
+	return c.AllowsNonUsAddress
 }
 
 func (c *CreateVerificationsResponseRequestedInformationItem) GetAlternativeDocumentLabel() *string {
@@ -4618,6 +4628,13 @@ func (c *CreateVerificationsResponseRequestedInformationItem) require(field *big
 func (c *CreateVerificationsResponseRequestedInformationItem) SetActionURL(actionURL *string) {
 	c.ActionURL = actionURL
 	c.require(createVerificationsResponseRequestedInformationItemFieldActionURL)
+}
+
+// SetAllowsNonUsAddress sets the AllowsNonUsAddress field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateVerificationsResponseRequestedInformationItem) SetAllowsNonUsAddress(allowsNonUsAddress *bool) {
+	c.AllowsNonUsAddress = allowsNonUsAddress
+	c.require(createVerificationsResponseRequestedInformationItemFieldAllowsNonUsAddress)
 }
 
 // SetAlternativeDocumentLabel sets the AlternativeDocumentLabel field and marks it as non-optional;
@@ -7327,29 +7344,32 @@ func (l ListVerificationsResponseDataItemOwnersItemStatus) Ptr() *ListVerificati
 
 var (
 	listVerificationsResponseDataItemRequestedInformationItemFieldActionURL                         = big.NewInt(1 << 0)
-	listVerificationsResponseDataItemRequestedInformationItemFieldAlternativeDocumentLabel          = big.NewInt(1 << 1)
-	listVerificationsResponseDataItemRequestedInformationItemFieldDetailsLabel                      = big.NewInt(1 << 2)
-	listVerificationsResponseDataItemRequestedInformationItemFieldDetailsRequired                   = big.NewInt(1 << 3)
-	listVerificationsResponseDataItemRequestedInformationItemFieldDetailsVisibleFor                 = big.NewInt(1 << 4)
-	listVerificationsResponseDataItemRequestedInformationItemFieldErrors                            = big.NewInt(1 << 5)
-	listVerificationsResponseDataItemRequestedInformationItemFieldID                                = big.NewInt(1 << 6)
-	listVerificationsResponseDataItemRequestedInformationItemFieldLabel                             = big.NewInt(1 << 7)
-	listVerificationsResponseDataItemRequestedInformationItemFieldOptional                          = big.NewInt(1 << 8)
-	listVerificationsResponseDataItemRequestedInformationItemFieldOptions                           = big.NewInt(1 << 9)
-	listVerificationsResponseDataItemRequestedInformationItemFieldPrescreen                         = big.NewInt(1 << 10)
-	listVerificationsResponseDataItemRequestedInformationItemFieldRequirement                       = big.NewInt(1 << 11)
-	listVerificationsResponseDataItemRequestedInformationItemFieldResponseType                      = big.NewInt(1 << 12)
-	listVerificationsResponseDataItemRequestedInformationItemFieldSelectionMode                     = big.NewInt(1 << 13)
-	listVerificationsResponseDataItemRequestedInformationItemFieldSupportingDocuments               = big.NewInt(1 << 14)
-	listVerificationsResponseDataItemRequestedInformationItemFieldSupportingFilesExplanationAllowed = big.NewInt(1 << 15)
-	listVerificationsResponseDataItemRequestedInformationItemFieldSupportingFilesRequired           = big.NewInt(1 << 16)
-	listVerificationsResponseDataItemRequestedInformationItemFieldSupportingFilesVisibleFor         = big.NewInt(1 << 17)
-	listVerificationsResponseDataItemRequestedInformationItemFieldType                              = big.NewInt(1 << 18)
+	listVerificationsResponseDataItemRequestedInformationItemFieldAllowsNonUsAddress                = big.NewInt(1 << 1)
+	listVerificationsResponseDataItemRequestedInformationItemFieldAlternativeDocumentLabel          = big.NewInt(1 << 2)
+	listVerificationsResponseDataItemRequestedInformationItemFieldDetailsLabel                      = big.NewInt(1 << 3)
+	listVerificationsResponseDataItemRequestedInformationItemFieldDetailsRequired                   = big.NewInt(1 << 4)
+	listVerificationsResponseDataItemRequestedInformationItemFieldDetailsVisibleFor                 = big.NewInt(1 << 5)
+	listVerificationsResponseDataItemRequestedInformationItemFieldErrors                            = big.NewInt(1 << 6)
+	listVerificationsResponseDataItemRequestedInformationItemFieldID                                = big.NewInt(1 << 7)
+	listVerificationsResponseDataItemRequestedInformationItemFieldLabel                             = big.NewInt(1 << 8)
+	listVerificationsResponseDataItemRequestedInformationItemFieldOptional                          = big.NewInt(1 << 9)
+	listVerificationsResponseDataItemRequestedInformationItemFieldOptions                           = big.NewInt(1 << 10)
+	listVerificationsResponseDataItemRequestedInformationItemFieldPrescreen                         = big.NewInt(1 << 11)
+	listVerificationsResponseDataItemRequestedInformationItemFieldRequirement                       = big.NewInt(1 << 12)
+	listVerificationsResponseDataItemRequestedInformationItemFieldResponseType                      = big.NewInt(1 << 13)
+	listVerificationsResponseDataItemRequestedInformationItemFieldSelectionMode                     = big.NewInt(1 << 14)
+	listVerificationsResponseDataItemRequestedInformationItemFieldSupportingDocuments               = big.NewInt(1 << 15)
+	listVerificationsResponseDataItemRequestedInformationItemFieldSupportingFilesExplanationAllowed = big.NewInt(1 << 16)
+	listVerificationsResponseDataItemRequestedInformationItemFieldSupportingFilesRequired           = big.NewInt(1 << 17)
+	listVerificationsResponseDataItemRequestedInformationItemFieldSupportingFilesVisibleFor         = big.NewInt(1 << 18)
+	listVerificationsResponseDataItemRequestedInformationItemFieldType                              = big.NewInt(1 << 19)
 )
 
 type ListVerificationsResponseDataItemRequestedInformationItem struct {
 	// URL for a related action, such as completing liveness verification or viewing a payment. Absent when no action is available.
 	ActionURL *string `json:"action_url,omitempty" url:"action_url,omitempty"`
+	// Present and `true` when this item accepts an operating address outside the 50 US states and the District of Columbia.
+	AllowsNonUsAddress *bool `json:"allows_non_us_address,omitempty" url:"allows_non_us_address,omitempty"`
 	// A document that answers this item in place of `value`, such as an IRS EIN letter when the EIN could not be matched. Send its pages in `files`, with or without a corrected `value`. Absent when only `value` is accepted.
 	AlternativeDocumentLabel *string `json:"alternative_document_label,omitempty" url:"alternative_document_label,omitempty"`
 	// Follow-up prompt shown with this requirement.
@@ -7399,6 +7419,13 @@ func (l *ListVerificationsResponseDataItemRequestedInformationItem) GetActionURL
 		return nil
 	}
 	return l.ActionURL
+}
+
+func (l *ListVerificationsResponseDataItemRequestedInformationItem) GetAllowsNonUsAddress() *bool {
+	if l == nil {
+		return nil
+	}
+	return l.AllowsNonUsAddress
 }
 
 func (l *ListVerificationsResponseDataItemRequestedInformationItem) GetAlternativeDocumentLabel() *string {
@@ -7548,6 +7575,13 @@ func (l *ListVerificationsResponseDataItemRequestedInformationItem) require(fiel
 func (l *ListVerificationsResponseDataItemRequestedInformationItem) SetActionURL(actionURL *string) {
 	l.ActionURL = actionURL
 	l.require(listVerificationsResponseDataItemRequestedInformationItemFieldActionURL)
+}
+
+// SetAllowsNonUsAddress sets the AllowsNonUsAddress field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *ListVerificationsResponseDataItemRequestedInformationItem) SetAllowsNonUsAddress(allowsNonUsAddress *bool) {
+	l.AllowsNonUsAddress = allowsNonUsAddress
+	l.require(listVerificationsResponseDataItemRequestedInformationItemFieldAllowsNonUsAddress)
 }
 
 // SetAlternativeDocumentLabel sets the AlternativeDocumentLabel field and marks it as non-optional;
@@ -10773,29 +10807,32 @@ func (r RetrieveVerificationsResponseOwnersItemStatus) Ptr() *RetrieveVerificati
 
 var (
 	retrieveVerificationsResponseRequestedInformationItemFieldActionURL                         = big.NewInt(1 << 0)
-	retrieveVerificationsResponseRequestedInformationItemFieldAlternativeDocumentLabel          = big.NewInt(1 << 1)
-	retrieveVerificationsResponseRequestedInformationItemFieldDetailsLabel                      = big.NewInt(1 << 2)
-	retrieveVerificationsResponseRequestedInformationItemFieldDetailsRequired                   = big.NewInt(1 << 3)
-	retrieveVerificationsResponseRequestedInformationItemFieldDetailsVisibleFor                 = big.NewInt(1 << 4)
-	retrieveVerificationsResponseRequestedInformationItemFieldErrors                            = big.NewInt(1 << 5)
-	retrieveVerificationsResponseRequestedInformationItemFieldID                                = big.NewInt(1 << 6)
-	retrieveVerificationsResponseRequestedInformationItemFieldLabel                             = big.NewInt(1 << 7)
-	retrieveVerificationsResponseRequestedInformationItemFieldOptional                          = big.NewInt(1 << 8)
-	retrieveVerificationsResponseRequestedInformationItemFieldOptions                           = big.NewInt(1 << 9)
-	retrieveVerificationsResponseRequestedInformationItemFieldPrescreen                         = big.NewInt(1 << 10)
-	retrieveVerificationsResponseRequestedInformationItemFieldRequirement                       = big.NewInt(1 << 11)
-	retrieveVerificationsResponseRequestedInformationItemFieldResponseType                      = big.NewInt(1 << 12)
-	retrieveVerificationsResponseRequestedInformationItemFieldSelectionMode                     = big.NewInt(1 << 13)
-	retrieveVerificationsResponseRequestedInformationItemFieldSupportingDocuments               = big.NewInt(1 << 14)
-	retrieveVerificationsResponseRequestedInformationItemFieldSupportingFilesExplanationAllowed = big.NewInt(1 << 15)
-	retrieveVerificationsResponseRequestedInformationItemFieldSupportingFilesRequired           = big.NewInt(1 << 16)
-	retrieveVerificationsResponseRequestedInformationItemFieldSupportingFilesVisibleFor         = big.NewInt(1 << 17)
-	retrieveVerificationsResponseRequestedInformationItemFieldType                              = big.NewInt(1 << 18)
+	retrieveVerificationsResponseRequestedInformationItemFieldAllowsNonUsAddress                = big.NewInt(1 << 1)
+	retrieveVerificationsResponseRequestedInformationItemFieldAlternativeDocumentLabel          = big.NewInt(1 << 2)
+	retrieveVerificationsResponseRequestedInformationItemFieldDetailsLabel                      = big.NewInt(1 << 3)
+	retrieveVerificationsResponseRequestedInformationItemFieldDetailsRequired                   = big.NewInt(1 << 4)
+	retrieveVerificationsResponseRequestedInformationItemFieldDetailsVisibleFor                 = big.NewInt(1 << 5)
+	retrieveVerificationsResponseRequestedInformationItemFieldErrors                            = big.NewInt(1 << 6)
+	retrieveVerificationsResponseRequestedInformationItemFieldID                                = big.NewInt(1 << 7)
+	retrieveVerificationsResponseRequestedInformationItemFieldLabel                             = big.NewInt(1 << 8)
+	retrieveVerificationsResponseRequestedInformationItemFieldOptional                          = big.NewInt(1 << 9)
+	retrieveVerificationsResponseRequestedInformationItemFieldOptions                           = big.NewInt(1 << 10)
+	retrieveVerificationsResponseRequestedInformationItemFieldPrescreen                         = big.NewInt(1 << 11)
+	retrieveVerificationsResponseRequestedInformationItemFieldRequirement                       = big.NewInt(1 << 12)
+	retrieveVerificationsResponseRequestedInformationItemFieldResponseType                      = big.NewInt(1 << 13)
+	retrieveVerificationsResponseRequestedInformationItemFieldSelectionMode                     = big.NewInt(1 << 14)
+	retrieveVerificationsResponseRequestedInformationItemFieldSupportingDocuments               = big.NewInt(1 << 15)
+	retrieveVerificationsResponseRequestedInformationItemFieldSupportingFilesExplanationAllowed = big.NewInt(1 << 16)
+	retrieveVerificationsResponseRequestedInformationItemFieldSupportingFilesRequired           = big.NewInt(1 << 17)
+	retrieveVerificationsResponseRequestedInformationItemFieldSupportingFilesVisibleFor         = big.NewInt(1 << 18)
+	retrieveVerificationsResponseRequestedInformationItemFieldType                              = big.NewInt(1 << 19)
 )
 
 type RetrieveVerificationsResponseRequestedInformationItem struct {
 	// URL for a related action, such as completing liveness verification or viewing a payment. Absent when no action is available.
 	ActionURL *string `json:"action_url,omitempty" url:"action_url,omitempty"`
+	// Present and `true` when this item accepts an operating address outside the 50 US states and the District of Columbia.
+	AllowsNonUsAddress *bool `json:"allows_non_us_address,omitempty" url:"allows_non_us_address,omitempty"`
 	// A document that answers this item in place of `value`, such as an IRS EIN letter when the EIN could not be matched. Send its pages in `files`, with or without a corrected `value`. Absent when only `value` is accepted.
 	AlternativeDocumentLabel *string `json:"alternative_document_label,omitempty" url:"alternative_document_label,omitempty"`
 	// Follow-up prompt shown with this requirement.
@@ -10845,6 +10882,13 @@ func (r *RetrieveVerificationsResponseRequestedInformationItem) GetActionURL() *
 		return nil
 	}
 	return r.ActionURL
+}
+
+func (r *RetrieveVerificationsResponseRequestedInformationItem) GetAllowsNonUsAddress() *bool {
+	if r == nil {
+		return nil
+	}
+	return r.AllowsNonUsAddress
 }
 
 func (r *RetrieveVerificationsResponseRequestedInformationItem) GetAlternativeDocumentLabel() *string {
@@ -10994,6 +11038,13 @@ func (r *RetrieveVerificationsResponseRequestedInformationItem) require(field *b
 func (r *RetrieveVerificationsResponseRequestedInformationItem) SetActionURL(actionURL *string) {
 	r.ActionURL = actionURL
 	r.require(retrieveVerificationsResponseRequestedInformationItemFieldActionURL)
+}
+
+// SetAllowsNonUsAddress sets the AllowsNonUsAddress field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (r *RetrieveVerificationsResponseRequestedInformationItem) SetAllowsNonUsAddress(allowsNonUsAddress *bool) {
+	r.AllowsNonUsAddress = allowsNonUsAddress
+	r.require(retrieveVerificationsResponseRequestedInformationItemFieldAllowsNonUsAddress)
 }
 
 // SetAlternativeDocumentLabel sets the AlternativeDocumentLabel field and marks it as non-optional;
@@ -16912,29 +16963,32 @@ func (u UpdateVerificationsResponseOwnersItemStatus) Ptr() *UpdateVerificationsR
 
 var (
 	updateVerificationsResponseRequestedInformationItemFieldActionURL                         = big.NewInt(1 << 0)
-	updateVerificationsResponseRequestedInformationItemFieldAlternativeDocumentLabel          = big.NewInt(1 << 1)
-	updateVerificationsResponseRequestedInformationItemFieldDetailsLabel                      = big.NewInt(1 << 2)
-	updateVerificationsResponseRequestedInformationItemFieldDetailsRequired                   = big.NewInt(1 << 3)
-	updateVerificationsResponseRequestedInformationItemFieldDetailsVisibleFor                 = big.NewInt(1 << 4)
-	updateVerificationsResponseRequestedInformationItemFieldErrors                            = big.NewInt(1 << 5)
-	updateVerificationsResponseRequestedInformationItemFieldID                                = big.NewInt(1 << 6)
-	updateVerificationsResponseRequestedInformationItemFieldLabel                             = big.NewInt(1 << 7)
-	updateVerificationsResponseRequestedInformationItemFieldOptional                          = big.NewInt(1 << 8)
-	updateVerificationsResponseRequestedInformationItemFieldOptions                           = big.NewInt(1 << 9)
-	updateVerificationsResponseRequestedInformationItemFieldPrescreen                         = big.NewInt(1 << 10)
-	updateVerificationsResponseRequestedInformationItemFieldRequirement                       = big.NewInt(1 << 11)
-	updateVerificationsResponseRequestedInformationItemFieldResponseType                      = big.NewInt(1 << 12)
-	updateVerificationsResponseRequestedInformationItemFieldSelectionMode                     = big.NewInt(1 << 13)
-	updateVerificationsResponseRequestedInformationItemFieldSupportingDocuments               = big.NewInt(1 << 14)
-	updateVerificationsResponseRequestedInformationItemFieldSupportingFilesExplanationAllowed = big.NewInt(1 << 15)
-	updateVerificationsResponseRequestedInformationItemFieldSupportingFilesRequired           = big.NewInt(1 << 16)
-	updateVerificationsResponseRequestedInformationItemFieldSupportingFilesVisibleFor         = big.NewInt(1 << 17)
-	updateVerificationsResponseRequestedInformationItemFieldType                              = big.NewInt(1 << 18)
+	updateVerificationsResponseRequestedInformationItemFieldAllowsNonUsAddress                = big.NewInt(1 << 1)
+	updateVerificationsResponseRequestedInformationItemFieldAlternativeDocumentLabel          = big.NewInt(1 << 2)
+	updateVerificationsResponseRequestedInformationItemFieldDetailsLabel                      = big.NewInt(1 << 3)
+	updateVerificationsResponseRequestedInformationItemFieldDetailsRequired                   = big.NewInt(1 << 4)
+	updateVerificationsResponseRequestedInformationItemFieldDetailsVisibleFor                 = big.NewInt(1 << 5)
+	updateVerificationsResponseRequestedInformationItemFieldErrors                            = big.NewInt(1 << 6)
+	updateVerificationsResponseRequestedInformationItemFieldID                                = big.NewInt(1 << 7)
+	updateVerificationsResponseRequestedInformationItemFieldLabel                             = big.NewInt(1 << 8)
+	updateVerificationsResponseRequestedInformationItemFieldOptional                          = big.NewInt(1 << 9)
+	updateVerificationsResponseRequestedInformationItemFieldOptions                           = big.NewInt(1 << 10)
+	updateVerificationsResponseRequestedInformationItemFieldPrescreen                         = big.NewInt(1 << 11)
+	updateVerificationsResponseRequestedInformationItemFieldRequirement                       = big.NewInt(1 << 12)
+	updateVerificationsResponseRequestedInformationItemFieldResponseType                      = big.NewInt(1 << 13)
+	updateVerificationsResponseRequestedInformationItemFieldSelectionMode                     = big.NewInt(1 << 14)
+	updateVerificationsResponseRequestedInformationItemFieldSupportingDocuments               = big.NewInt(1 << 15)
+	updateVerificationsResponseRequestedInformationItemFieldSupportingFilesExplanationAllowed = big.NewInt(1 << 16)
+	updateVerificationsResponseRequestedInformationItemFieldSupportingFilesRequired           = big.NewInt(1 << 17)
+	updateVerificationsResponseRequestedInformationItemFieldSupportingFilesVisibleFor         = big.NewInt(1 << 18)
+	updateVerificationsResponseRequestedInformationItemFieldType                              = big.NewInt(1 << 19)
 )
 
 type UpdateVerificationsResponseRequestedInformationItem struct {
 	// URL for a related action, such as completing liveness verification or viewing a payment. Absent when no action is available.
 	ActionURL *string `json:"action_url,omitempty" url:"action_url,omitempty"`
+	// Present and `true` when this item accepts an operating address outside the 50 US states and the District of Columbia.
+	AllowsNonUsAddress *bool `json:"allows_non_us_address,omitempty" url:"allows_non_us_address,omitempty"`
 	// A document that answers this item in place of `value`, such as an IRS EIN letter when the EIN could not be matched. Send its pages in `files`, with or without a corrected `value`. Absent when only `value` is accepted.
 	AlternativeDocumentLabel *string `json:"alternative_document_label,omitempty" url:"alternative_document_label,omitempty"`
 	// Follow-up prompt shown with this requirement.
@@ -16984,6 +17038,13 @@ func (u *UpdateVerificationsResponseRequestedInformationItem) GetActionURL() *st
 		return nil
 	}
 	return u.ActionURL
+}
+
+func (u *UpdateVerificationsResponseRequestedInformationItem) GetAllowsNonUsAddress() *bool {
+	if u == nil {
+		return nil
+	}
+	return u.AllowsNonUsAddress
 }
 
 func (u *UpdateVerificationsResponseRequestedInformationItem) GetAlternativeDocumentLabel() *string {
@@ -17133,6 +17194,13 @@ func (u *UpdateVerificationsResponseRequestedInformationItem) require(field *big
 func (u *UpdateVerificationsResponseRequestedInformationItem) SetActionURL(actionURL *string) {
 	u.ActionURL = actionURL
 	u.require(updateVerificationsResponseRequestedInformationItemFieldActionURL)
+}
+
+// SetAllowsNonUsAddress sets the AllowsNonUsAddress field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateVerificationsResponseRequestedInformationItem) SetAllowsNonUsAddress(allowsNonUsAddress *bool) {
+	u.AllowsNonUsAddress = allowsNonUsAddress
+	u.require(updateVerificationsResponseRequestedInformationItemFieldAllowsNonUsAddress)
 }
 
 // SetAlternativeDocumentLabel sets the AlternativeDocumentLabel field and marks it as non-optional;
