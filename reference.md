@@ -45923,7 +45923,7 @@ client.Variants.Create(
 <dl>
 <dd>
 
-**title:** `*string` — The display name of the variant shown to customers on the product page. Maximum 30 characters.
+**title:** `*string` — The display name of the variant shown to customers on the product page. Maximum 80 characters.
     
 </dd>
 </dl>
@@ -46384,7 +46384,7 @@ client.Variants.Update(
 <dl>
 <dd>
 
-**title:** `*string` — The display name of the variant shown to customers on the product page. Maximum 30 characters.
+**title:** `*string` — The display name of the variant shown to customers on the product page. Maximum 80 characters.
     
 </dd>
 </dl>

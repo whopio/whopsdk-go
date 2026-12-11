@@ -178,7 +178,7 @@ type CreateVariantsRequest struct {
 	Stock *int `json:"stock,omitempty" url:"-"`
 	// 3D Secure behavior for supported on-session card payments. `mandate_challenge` requires a 3DS challenge before payment processing; `mandate_if_required` mandates a challenge only when the payment processor requires it; `frictionless_if_required` uses the regular frictionless 3DS flow. Payments of $1,000 or more use `mandate_if_required` unless `mandate_challenge` is selected. Risk and authentication recovery requirements can override the preference. Send `null` to inherit the account default.
 	ThreeDsLevel *CreateVariantsRequestThreeDsLevel `json:"three_ds_level,omitempty" url:"-"`
-	// The display name of the variant shown to customers on the product page. Maximum 30 characters.
+	// The display name of the variant shown to customers on the product page. Maximum 80 characters.
 	Title *string `json:"title,omitempty" url:"-"`
 	// Free trial duration before the first recurring charge.
 	TrialPeriodDays *int `json:"trial_period_days,omitempty" url:"-"`
@@ -873,7 +873,7 @@ type Variant struct {
 	TaxType VariantTaxType `json:"tax_type" url:"tax_type"`
 	// 3D Secure behavior for supported on-session card payments. `mandate_challenge` requires a 3DS challenge before payment processing; `mandate_if_required` mandates a challenge only when the payment processor requires it; `frictionless_if_required` uses the regular frictionless 3DS flow. Payments of $1,000 or more use `mandate_if_required` unless `mandate_challenge` is selected. Risk and authentication recovery requirements can override the preference. `null` inherits the account default.
 	ThreeDsLevel *VariantThreeDsLevel `json:"three_ds_level,omitempty" url:"three_ds_level,omitempty"`
-	// Variant display name shown to customers. Maximum 30 characters. A variant created without one defaults to its attribute values joined with ` / `. `null` if no title has been set.
+	// Variant display name shown to customers. Maximum 80 characters. A variant created without one defaults to its attribute values joined with ` / `. `null` if no title has been set.
 	Title *string `json:"title,omitempty" url:"title,omitempty"`
 	// Free trial days before the first renewal charge. `null` if no trial is configured or the user has already used a trial for this variant.
 	TrialPeriodDays *float64 `json:"trial_period_days,omitempty" url:"trial_period_days,omitempty"`
@@ -4794,7 +4794,7 @@ type UpdateVariantsRequest struct {
 	StrikeThroughRenewalPrice *float64 `json:"strike_through_renewal_price,omitempty" url:"-"`
 	// 3D Secure behavior for supported on-session card payments. `mandate_challenge` requires a 3DS challenge before payment processing; `mandate_if_required` mandates a challenge only when the payment processor requires it; `frictionless_if_required` uses the regular frictionless 3DS flow. Payments of $1,000 or more use `mandate_if_required` unless `mandate_challenge` is selected. Risk and authentication recovery requirements can override the preference. Send `null` to inherit the account default.
 	ThreeDsLevel *UpdateVariantsRequestThreeDsLevel `json:"three_ds_level,omitempty" url:"-"`
-	// The display name of the variant shown to customers on the product page. Maximum 30 characters.
+	// The display name of the variant shown to customers on the product page. Maximum 80 characters.
 	Title *string `json:"title,omitempty" url:"-"`
 	// Free trial duration before the first recurring charge.
 	TrialPeriodDays *int `json:"trial_period_days,omitempty" url:"-"`
