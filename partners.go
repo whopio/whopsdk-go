@@ -760,7 +760,7 @@ var (
 )
 
 type CreatePartnersResponse struct {
-	// The caller's referral link — businesses that sign up through it are attributed to the caller.
+	// The caller's personal saved referral link, created if they have none. Businesses that sign up through it are attributed to the caller.
 	ReferralLink string `json:"referral_link" url:"referral_link"`
 	// When the caller became a Whop partner.
 	WhopPartnerEnabledAt time.Time `json:"whop_partner_enabled_at" url:"whop_partner_enabled_at"`

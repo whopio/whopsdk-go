@@ -11657,7 +11657,7 @@
       },
       "response": {
         "status": 200,
-        "body": "{\n  \"referral_link\": \"https://whop.com/network/\",\n  \"whop_partner_enabled_at\": \"2026-01-01T12:00:00Z\"\n}",
+        "body": "{\n  \"referral_link\": \"https://whop.com/start/\",\n  \"whop_partner_enabled_at\": \"2026-01-01T12:00:00Z\"\n}",
         "headers": {
           "Content-Type": "application/json"
         }
