@@ -94,6 +94,51 @@ func TestSettersMarkExplicitAppealAdsRequest(t *testing.T) {
 
 }
 
+func TestSettersApproveAdsRequest(t *testing.T) {
+	t.Run("SetID", func(t *testing.T) {
+		obj := &ApproveAdsRequest{}
+		var fernTestValueID string
+		obj.SetID(fernTestValueID)
+		assert.Equal(t, fernTestValueID, obj.ID)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+}
+
+func TestSettersMarkExplicitApproveAdsRequest(t *testing.T) {
+	t.Run("SetID_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ApproveAdsRequest{}
+		var fernTestValueID string
+
+		// Act
+		obj.SetID(fernTestValueID)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+}
+
 func TestSettersCreateAdsRequest(t *testing.T) {
 	t.Run("SetAccountID", func(t *testing.T) {
 		obj := &CreateAdsRequest{}
@@ -504,6 +549,129 @@ func TestSettersMarkExplicitCreateAdsRequest(t *testing.T) {
 
 		// Act
 		obj.SetURLParameters(fernTestValueURLParameters)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+}
+
+func TestSettersDeclineAdsRequest(t *testing.T) {
+	t.Run("SetID", func(t *testing.T) {
+		obj := &DeclineAdsRequest{}
+		var fernTestValueID string
+		obj.SetID(fernTestValueID)
+		assert.Equal(t, fernTestValueID, obj.ID)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetNote", func(t *testing.T) {
+		obj := &DeclineAdsRequest{}
+		var fernTestValueNote *string
+		obj.SetNote(fernTestValueNote)
+		assert.Equal(t, fernTestValueNote, obj.Note)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetReason", func(t *testing.T) {
+		obj := &DeclineAdsRequest{}
+		var fernTestValueReason DeclineAdsRequestReason
+		obj.SetReason(fernTestValueReason)
+		assert.Equal(t, fernTestValueReason, obj.Reason)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+}
+
+func TestSettersMarkExplicitDeclineAdsRequest(t *testing.T) {
+	t.Run("SetID_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &DeclineAdsRequest{}
+		var fernTestValueID string
+
+		// Act
+		obj.SetID(fernTestValueID)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetNote_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &DeclineAdsRequest{}
+		var fernTestValueNote *string
+
+		// Act
+		obj.SetNote(fernTestValueNote)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetReason_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &DeclineAdsRequest{}
+		var fernTestValueReason DeclineAdsRequestReason
+
+		// Act
+		obj.SetReason(fernTestValueReason)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -2294,6 +2462,22 @@ func TestSettersAd(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetDeclineNote", func(t *testing.T) {
+		obj := &Ad{}
+		var fernTestValueDeclineNote *string
+		obj.SetDeclineNote(fernTestValueDeclineNote)
+		assert.Equal(t, fernTestValueDeclineNote, obj.DeclineNote)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetDeclineReason", func(t *testing.T) {
+		obj := &Ad{}
+		var fernTestValueDeclineReason *AdDeclineReason
+		obj.SetDeclineReason(fernTestValueDeclineReason)
+		assert.Equal(t, fernTestValueDeclineReason, obj.DeclineReason)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 	t.Run("SetDeliveryStatus", func(t *testing.T) {
 		obj := &Ad{}
 		var fernTestValueDeliveryStatus AdDeliveryStatus
@@ -3429,6 +3613,72 @@ func TestGettersAd(t *testing.T) {
 			}
 		}()
 		_ = obj.GetCustomEventValues() // Should return zero value
+	})
+
+	t.Run("GetDeclineNote", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &Ad{}
+		var expected *string
+		obj.DeclineNote = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetDeclineNote(), "getter should return the property value")
+	})
+
+	t.Run("GetDeclineNote_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &Ad{}
+		obj.DeclineNote = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetDeclineNote(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetDeclineNote_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *Ad
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetDeclineNote() // Should return zero value
+	})
+
+	t.Run("GetDeclineReason", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &Ad{}
+		var expected *AdDeclineReason
+		obj.DeclineReason = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetDeclineReason(), "getter should return the property value")
+	})
+
+	t.Run("GetDeclineReason_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &Ad{}
+		obj.DeclineReason = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetDeclineReason(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetDeclineReason_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *Ad
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetDeclineReason() // Should return zero value
 	})
 
 	t.Run("GetDeliveryStatus", func(t *testing.T) {
@@ -5230,6 +5480,68 @@ func TestSettersMarkExplicitAd(t *testing.T) {
 
 		// Act
 		obj.SetCustomEventValues(fernTestValueCustomEventValues)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetDeclineNote_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &Ad{}
+		var fernTestValueDeclineNote *string
+
+		// Act
+		obj.SetDeclineNote(fernTestValueDeclineNote)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetDeclineReason_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &Ad{}
+		var fernTestValueDeclineReason *AdDeclineReason
+
+		// Act
+		obj.SetDeclineReason(fernTestValueDeclineReason)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -11157,6 +11469,22 @@ func TestSettersPostAdUpdatedPayloadData(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetDeclineNote", func(t *testing.T) {
+		obj := &PostAdUpdatedPayloadData{}
+		var fernTestValueDeclineNote *string
+		obj.SetDeclineNote(fernTestValueDeclineNote)
+		assert.Equal(t, fernTestValueDeclineNote, obj.DeclineNote)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetDeclineReason", func(t *testing.T) {
+		obj := &PostAdUpdatedPayloadData{}
+		var fernTestValueDeclineReason *PostAdUpdatedPayloadDataDeclineReason
+		obj.SetDeclineReason(fernTestValueDeclineReason)
+		assert.Equal(t, fernTestValueDeclineReason, obj.DeclineReason)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 	t.Run("SetDeliveryStatus", func(t *testing.T) {
 		obj := &PostAdUpdatedPayloadData{}
 		var fernTestValueDeliveryStatus PostAdUpdatedPayloadDataDeliveryStatus
@@ -11467,6 +11795,72 @@ func TestGettersPostAdUpdatedPayloadData(t *testing.T) {
 			}
 		}()
 		_ = obj.GetCreatives() // Should return zero value
+	})
+
+	t.Run("GetDeclineNote", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &PostAdUpdatedPayloadData{}
+		var expected *string
+		obj.DeclineNote = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetDeclineNote(), "getter should return the property value")
+	})
+
+	t.Run("GetDeclineNote_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &PostAdUpdatedPayloadData{}
+		obj.DeclineNote = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetDeclineNote(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetDeclineNote_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *PostAdUpdatedPayloadData
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetDeclineNote() // Should return zero value
+	})
+
+	t.Run("GetDeclineReason", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &PostAdUpdatedPayloadData{}
+		var expected *PostAdUpdatedPayloadDataDeclineReason
+		obj.DeclineReason = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetDeclineReason(), "getter should return the property value")
+	})
+
+	t.Run("GetDeclineReason_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &PostAdUpdatedPayloadData{}
+		obj.DeclineReason = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetDeclineReason(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetDeclineReason_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *PostAdUpdatedPayloadData
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetDeclineReason() // Should return zero value
 	})
 
 	t.Run("GetDeliveryStatus", func(t *testing.T) {
@@ -11989,6 +12383,68 @@ func TestSettersMarkExplicitPostAdUpdatedPayloadData(t *testing.T) {
 
 		// Act
 		obj.SetCreatives(fernTestValueCreatives)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetDeclineNote_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &PostAdUpdatedPayloadData{}
+		var fernTestValueDeclineNote *string
+
+		// Act
+		obj.SetDeclineNote(fernTestValueDeclineNote)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetDeclineReason_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &PostAdUpdatedPayloadData{}
+		var fernTestValueDeclineReason *PostAdUpdatedPayloadDataDeclineReason
+
+		// Act
+		obj.SetDeclineReason(fernTestValueDeclineReason)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -15199,6 +15655,8 @@ func TestRequiredNullableRoundTripAd(t *testing.T) {
 		"cost_per_submitted_application",
 		"cost_per_unique_click",
 		"cost_per_viewed_content",
+		"decline_note",
+		"decline_reason",
 		"frequency",
 		"result_event",
 		"result_event_name",
@@ -15219,7 +15677,7 @@ func TestRequiredNullableRoundTripAd(t *testing.T) {
 	t.Run("NullPreserved", func(t *testing.T) {
 		t.Parallel()
 		var obj Ad
-		require.NoError(t, json.Unmarshal([]byte(`{"appeal_available_at":null,"call_to_action":null,"cost_per_added_to_cart":null,"cost_per_completed_registration":null,"cost_per_contact":null,"cost_per_lead":null,"cost_per_purchase":null,"cost_per_result":null,"cost_per_schedule":null,"cost_per_submitted_application":null,"cost_per_unique_click":null,"cost_per_viewed_content":null,"frequency":null,"result_event":null,"result_event_name":null,"results":null,"spend_currency":null,"title":null,"unique_click_through_rate":null,"url":null}`), &obj))
+		require.NoError(t, json.Unmarshal([]byte(`{"appeal_available_at":null,"call_to_action":null,"cost_per_added_to_cart":null,"cost_per_completed_registration":null,"cost_per_contact":null,"cost_per_lead":null,"cost_per_purchase":null,"cost_per_result":null,"cost_per_schedule":null,"cost_per_submitted_application":null,"cost_per_unique_click":null,"cost_per_viewed_content":null,"decline_note":null,"decline_reason":null,"frequency":null,"result_event":null,"result_event_name":null,"results":null,"spend_currency":null,"title":null,"unique_click_through_rate":null,"url":null}`), &obj))
 		result := marshalToMap(t, &obj)
 		for _, key := range requiredNullableKeys {
 			value, ok := result[key]
@@ -15474,6 +15932,8 @@ func TestRequiredNullableRoundTripPostAdUpdatedPayloadData(t *testing.T) {
 	requiredNullableKeys := []string{
 		"appeal_available_at",
 		"call_to_action",
+		"decline_note",
+		"decline_reason",
 		"title",
 		"url",
 	}
@@ -15488,7 +15948,7 @@ func TestRequiredNullableRoundTripPostAdUpdatedPayloadData(t *testing.T) {
 	t.Run("NullPreserved", func(t *testing.T) {
 		t.Parallel()
 		var obj PostAdUpdatedPayloadData
-		require.NoError(t, json.Unmarshal([]byte(`{"appeal_available_at":null,"call_to_action":null,"title":null,"url":null}`), &obj))
+		require.NoError(t, json.Unmarshal([]byte(`{"appeal_available_at":null,"call_to_action":null,"decline_note":null,"decline_reason":null,"title":null,"url":null}`), &obj))
 		result := marshalToMap(t, &obj)
 		for _, key := range requiredNullableKeys {
 			value, ok := result[key]
@@ -16375,6 +16835,63 @@ func TestEnumAdCreativeFormat(t *testing.T) {
 	})
 }
 
+func TestEnumAdDeclineReason(t *testing.T) {
+	t.Run("NewFromString_off_brand", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAdDeclineReasonFromString("off_brand")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AdDeclineReason("off_brand"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_wrong_offer", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAdDeclineReasonFromString("wrong_offer")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AdDeclineReason("wrong_offer"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_misleading", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAdDeclineReasonFromString("misleading")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AdDeclineReason("misleading"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_low_quality", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAdDeclineReasonFromString("low_quality")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AdDeclineReason("low_quality"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_other", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAdDeclineReasonFromString("other")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AdDeclineReason("other"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_expired", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAdDeclineReasonFromString("expired")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AdDeclineReason("expired"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_Invalid", func(t *testing.T) {
+		_, err := NewAdDeclineReasonFromString("invalid_value_that_does_not_exist")
+		assert.Error(t, err)
+	})
+
+	t.Run("Ptr", func(t *testing.T) {
+		val, err := NewAdDeclineReasonFromString("off_brand")
+		assert.NoError(t, err)
+		ptr := val.Ptr()
+		assert.NotNil(t, ptr)
+		assert.Equal(t, val, *ptr)
+	})
+}
+
 func TestEnumAdDeliveryStatus(t *testing.T) {
 	t.Run("NewFromString_rejected", func(t *testing.T) {
 		t.Parallel()
@@ -16458,6 +16975,20 @@ func TestEnumAdDeliveryStatus(t *testing.T) {
 		val, err := NewAdDeliveryStatusFromString("active")
 		assert.NoError(t, err, "valid enum value should not return error")
 		assert.Equal(t, AdDeliveryStatus("active"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_pending_approval", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAdDeliveryStatusFromString("pending_approval")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AdDeliveryStatus("pending_approval"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_declined", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAdDeliveryStatusFromString("declined")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AdDeliveryStatus("declined"), val, "enum value should match expected wire value")
 	})
 
 	t.Run("NewFromString_Invalid", func(t *testing.T) {
@@ -16809,6 +17340,20 @@ func TestEnumAdStatus(t *testing.T) {
 		assert.Equal(t, AdStatus("rejected"), val, "enum value should match expected wire value")
 	})
 
+	t.Run("NewFromString_pending_approval", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAdStatusFromString("pending_approval")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AdStatus("pending_approval"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_declined", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAdStatusFromString("declined")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AdStatus("declined"), val, "enum value should match expected wire value")
+	})
+
 	t.Run("NewFromString_Invalid", func(t *testing.T) {
 		_, err := NewAdStatusFromString("invalid_value_that_does_not_exist")
 		assert.Error(t, err)
@@ -17071,6 +17616,56 @@ func TestEnumCreateAdsRequestCreativesItemFormat(t *testing.T) {
 	})
 }
 
+func TestEnumDeclineAdsRequestReason(t *testing.T) {
+	t.Run("NewFromString_off_brand", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewDeclineAdsRequestReasonFromString("off_brand")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, DeclineAdsRequestReason("off_brand"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_wrong_offer", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewDeclineAdsRequestReasonFromString("wrong_offer")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, DeclineAdsRequestReason("wrong_offer"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_misleading", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewDeclineAdsRequestReasonFromString("misleading")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, DeclineAdsRequestReason("misleading"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_low_quality", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewDeclineAdsRequestReasonFromString("low_quality")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, DeclineAdsRequestReason("low_quality"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_other", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewDeclineAdsRequestReasonFromString("other")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, DeclineAdsRequestReason("other"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_Invalid", func(t *testing.T) {
+		_, err := NewDeclineAdsRequestReasonFromString("invalid_value_that_does_not_exist")
+		assert.Error(t, err)
+	})
+
+	t.Run("Ptr", func(t *testing.T) {
+		val, err := NewDeclineAdsRequestReasonFromString("off_brand")
+		assert.NoError(t, err)
+		ptr := val.Ptr()
+		assert.NotNil(t, ptr)
+		assert.Equal(t, val, *ptr)
+	})
+}
+
 func TestEnumListAdsRequestAttributionModel(t *testing.T) {
 	t.Run("NewFromString_last_touch", func(t *testing.T) {
 		t.Parallel()
@@ -17276,6 +17871,20 @@ func TestEnumListAdsRequestStatus(t *testing.T) {
 		val, err := NewListAdsRequestStatusFromString("rejected")
 		assert.NoError(t, err, "valid enum value should not return error")
 		assert.Equal(t, ListAdsRequestStatus("rejected"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_pending_approval", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewListAdsRequestStatusFromString("pending_approval")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ListAdsRequestStatus("pending_approval"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_declined", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewListAdsRequestStatusFromString("declined")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ListAdsRequestStatus("declined"), val, "enum value should match expected wire value")
 	})
 
 	t.Run("NewFromString_Invalid", func(t *testing.T) {
@@ -17567,6 +18176,63 @@ func TestEnumPostAdUpdatedPayloadDataCallToAction(t *testing.T) {
 	})
 }
 
+func TestEnumPostAdUpdatedPayloadDataDeclineReason(t *testing.T) {
+	t.Run("NewFromString_off_brand", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewPostAdUpdatedPayloadDataDeclineReasonFromString("off_brand")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, PostAdUpdatedPayloadDataDeclineReason("off_brand"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_wrong_offer", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewPostAdUpdatedPayloadDataDeclineReasonFromString("wrong_offer")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, PostAdUpdatedPayloadDataDeclineReason("wrong_offer"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_misleading", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewPostAdUpdatedPayloadDataDeclineReasonFromString("misleading")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, PostAdUpdatedPayloadDataDeclineReason("misleading"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_low_quality", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewPostAdUpdatedPayloadDataDeclineReasonFromString("low_quality")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, PostAdUpdatedPayloadDataDeclineReason("low_quality"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_other", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewPostAdUpdatedPayloadDataDeclineReasonFromString("other")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, PostAdUpdatedPayloadDataDeclineReason("other"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_expired", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewPostAdUpdatedPayloadDataDeclineReasonFromString("expired")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, PostAdUpdatedPayloadDataDeclineReason("expired"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_Invalid", func(t *testing.T) {
+		_, err := NewPostAdUpdatedPayloadDataDeclineReasonFromString("invalid_value_that_does_not_exist")
+		assert.Error(t, err)
+	})
+
+	t.Run("Ptr", func(t *testing.T) {
+		val, err := NewPostAdUpdatedPayloadDataDeclineReasonFromString("off_brand")
+		assert.NoError(t, err)
+		ptr := val.Ptr()
+		assert.NotNil(t, ptr)
+		assert.Equal(t, val, *ptr)
+	})
+}
+
 func TestEnumPostAdUpdatedPayloadDataDeliveryStatus(t *testing.T) {
 	t.Run("NewFromString_rejected", func(t *testing.T) {
 		t.Parallel()
@@ -17652,6 +18318,20 @@ func TestEnumPostAdUpdatedPayloadDataDeliveryStatus(t *testing.T) {
 		assert.Equal(t, PostAdUpdatedPayloadDataDeliveryStatus("active"), val, "enum value should match expected wire value")
 	})
 
+	t.Run("NewFromString_pending_approval", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewPostAdUpdatedPayloadDataDeliveryStatusFromString("pending_approval")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, PostAdUpdatedPayloadDataDeliveryStatus("pending_approval"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_declined", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewPostAdUpdatedPayloadDataDeliveryStatusFromString("declined")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, PostAdUpdatedPayloadDataDeliveryStatus("declined"), val, "enum value should match expected wire value")
+	})
+
 	t.Run("NewFromString_Invalid", func(t *testing.T) {
 		_, err := NewPostAdUpdatedPayloadDataDeliveryStatusFromString("invalid_value_that_does_not_exist")
 		assert.Error(t, err)
@@ -17693,6 +18373,20 @@ func TestEnumPostAdUpdatedPayloadDataStatus(t *testing.T) {
 		val, err := NewPostAdUpdatedPayloadDataStatusFromString("rejected")
 		assert.NoError(t, err, "valid enum value should not return error")
 		assert.Equal(t, PostAdUpdatedPayloadDataStatus("rejected"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_pending_approval", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewPostAdUpdatedPayloadDataStatusFromString("pending_approval")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, PostAdUpdatedPayloadDataStatus("pending_approval"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_declined", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewPostAdUpdatedPayloadDataStatusFromString("declined")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, PostAdUpdatedPayloadDataStatus("declined"), val, "enum value should match expected wire value")
 	})
 
 	t.Run("NewFromString_Invalid", func(t *testing.T) {

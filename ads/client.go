@@ -22,7 +22,7 @@ type Client struct {
 
 func NewClient(options *core.RequestOptions) *Client {
 	if options.APIVersionDate == nil {
-		apiVersionDateDefault := "2026-12-09-1"
+		apiVersionDateDefault := "2026-12-09-2"
 		options.APIVersionDate = &apiVersionDateDefault
 	}
 	return &Client{
@@ -318,6 +318,61 @@ func (c *Client) Appeal(
 	opts ...option.RequestOption,
 ) (*whopsdk.Ad, error) {
 	response, err := c.WithRawResponse.Appeal(
+		ctx,
+		request,
+		opts...,
+	)
+	if err != nil {
+		return nil, err
+	}
+	return response.Body, nil
+}
+
+// Approves an ad that another user added to your campaign. The ad becomes `active` and starts to run. Only an ad with the `status` `pending_approval` can be approved.
+//
+// Example:
+//
+//	request := &whopsdk.ApproveAdsRequest{
+//	    ID: "id",
+//	}
+//	client.Ads.Approve(
+//	    context.TODO(),
+//	    request,
+//	)
+func (c *Client) Approve(
+	ctx context.Context,
+	request *whopsdk.ApproveAdsRequest,
+	opts ...option.RequestOption,
+) (*whopsdk.Ad, error) {
+	response, err := c.WithRawResponse.Approve(
+		ctx,
+		request,
+		opts...,
+	)
+	if err != nil {
+		return nil, err
+	}
+	return response.Body, nil
+}
+
+// Declines an ad that another user added to your campaign. The ad becomes `declined` and never runs. Only an ad with the `status` `pending_approval` can be declined.
+//
+// Example:
+//
+//	request := &whopsdk.DeclineAdsRequest{
+//	    ID: "id",
+//	    Reason: whopsdk.DeclineAdsRequestReasonOffBrand,
+//	}
+//	client.Ads.Decline(
+//	    context.TODO(),
+//	    request,
+//	)
+func (c *Client) Decline(
+	ctx context.Context,
+	request *whopsdk.DeclineAdsRequest,
+	opts ...option.RequestOption,
+) (*whopsdk.Ad, error) {
+	response, err := c.WithRawResponse.Decline(
 		ctx,
 		request,
 		opts...,

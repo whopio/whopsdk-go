@@ -1983,7 +1983,7 @@ client.AdCampaigns.Create(
 <dl>
 <dd>
 
-**allowsOptimizations:** `*bool` — Whether Whop's ads engine can add creatives and adjust targeting on this campaign. Defaults to `true`. Set to `false` to run only your own ads.
+**allowsOptimizations:** `*bool` — Deprecated: has no effect. An ad that another user adds to this campaign waits for your approval.
     
 </dd>
 </dl>
@@ -2299,7 +2299,7 @@ client.AdCampaigns.Update(
 <dl>
 <dd>
 
-**allowsOptimizations:** `*bool` — Whether Whop's ads engine can add creatives and adjust targeting on this campaign. Set to `false` to run only your own ads.
+**allowsOptimizations:** `*bool` — Deprecated: has no effect. An ad that another user adds to this campaign waits for your approval.
     
 </dd>
 </dl>
@@ -4484,6 +4484,143 @@ client.Ads.Appeal(
 <dd>
 
 **type_:** `whopsdk.AppealAdsRequestType` — How to review the ad again. `website` reviews it against its website as it is now.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.Ads.Approve(ID) -> *whopsdk.Ad</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Approves an ad that another user added to your campaign. The ad becomes `active` and starts to run. Only an ad with the `status` `pending_approval` can be approved.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```go
+request := &whopsdk.ApproveAdsRequest{
+    ID: "id",
+}
+client.Ads.Approve(
+    context.TODO(),
+    request,
+)
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**id:** `string` — The ad ID.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.Ads.Decline(ID, request) -> *whopsdk.Ad</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Declines an ad that another user added to your campaign. The ad becomes `declined` and never runs. Only an ad with the `status` `pending_approval` can be declined.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```go
+request := &whopsdk.DeclineAdsRequest{
+    ID: "id",
+    Reason: whopsdk.DeclineAdsRequestReasonOffBrand,
+}
+client.Ads.Decline(
+    context.TODO(),
+    request,
+)
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**id:** `string` — The ad ID.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**note:** `*string` — More detail on why you decline the ad.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**reason:** `whopsdk.DeclineAdsRequestReason` — Why you decline the ad.
     
 </dd>
 </dl>

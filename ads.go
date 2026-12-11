@@ -70,6 +70,34 @@ func (a *AppealAdsRequest) MarshalJSON() ([]byte, error) {
 }
 
 var (
+	approveAdsRequestFieldID = big.NewInt(1 << 0)
+)
+
+type ApproveAdsRequest struct {
+	// The ad ID.
+	ID string `json:"-" url:"-"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+}
+
+func (a *ApproveAdsRequest) require(field *big.Int) {
+	next := new(big.Int)
+	if a.explicitFields != nil {
+		next.Set(a.explicitFields)
+	}
+	next.Or(next, field)
+	a.explicitFields = next
+}
+
+// SetID sets the ID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *ApproveAdsRequest) SetID(id string) {
+	a.ID = id
+	a.require(approveAdsRequestFieldID)
+}
+
+var (
 	createAdsRequestFieldAccountID     = big.NewInt(1 << 0)
 	createAdsRequestFieldAdGroup       = big.NewInt(1 << 1)
 	createAdsRequestFieldAdGroupID     = big.NewInt(1 << 2)
@@ -215,6 +243,75 @@ func (c *CreateAdsRequest) MarshalJSON() ([]byte, error) {
 		embed: embed(*c),
 	}
 	explicitMarshaler := internal.HandleExplicitFields(marshaler, c.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+var (
+	declineAdsRequestFieldID     = big.NewInt(1 << 0)
+	declineAdsRequestFieldNote   = big.NewInt(1 << 1)
+	declineAdsRequestFieldReason = big.NewInt(1 << 2)
+)
+
+type DeclineAdsRequest struct {
+	// The ad ID.
+	ID string `json:"-" url:"-"`
+	// More detail on why you decline the ad.
+	Note *string `json:"note,omitempty" url:"-"`
+	// Why you decline the ad.
+	Reason DeclineAdsRequestReason `json:"reason" url:"-"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+}
+
+func (d *DeclineAdsRequest) require(field *big.Int) {
+	next := new(big.Int)
+	if d.explicitFields != nil {
+		next.Set(d.explicitFields)
+	}
+	next.Or(next, field)
+	d.explicitFields = next
+}
+
+// SetID sets the ID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (d *DeclineAdsRequest) SetID(id string) {
+	d.ID = id
+	d.require(declineAdsRequestFieldID)
+}
+
+// SetNote sets the Note field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (d *DeclineAdsRequest) SetNote(note *string) {
+	d.Note = note
+	d.require(declineAdsRequestFieldNote)
+}
+
+// SetReason sets the Reason field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (d *DeclineAdsRequest) SetReason(reason DeclineAdsRequestReason) {
+	d.Reason = reason
+	d.require(declineAdsRequestFieldReason)
+}
+
+func (d *DeclineAdsRequest) UnmarshalJSON(data []byte) error {
+	type unmarshaler DeclineAdsRequest
+	var body unmarshaler
+	if err := json.Unmarshal(data, &body); err != nil {
+		return err
+	}
+	*d = DeclineAdsRequest(body)
+	return nil
+}
+
+func (d *DeclineAdsRequest) MarshalJSON() ([]byte, error) {
+	type embed DeclineAdsRequest
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*d),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, d.explicitFields)
 	return json.Marshal(explicitMarshaler)
 }
 
@@ -826,39 +923,41 @@ var (
 	adFieldCustomConversions            = big.NewInt(1 << 27)
 	adFieldCustomEventCounts            = big.NewInt(1 << 28)
 	adFieldCustomEventValues            = big.NewInt(1 << 29)
-	adFieldDeliveryStatus               = big.NewInt(1 << 30)
-	adFieldDescriptions                 = big.NewInt(1 << 31)
-	adFieldFrequency                    = big.NewInt(1 << 32)
-	adFieldHeadlines                    = big.NewInt(1 << 33)
-	adFieldID                           = big.NewInt(1 << 34)
-	adFieldImpressions                  = big.NewInt(1 << 35)
-	adFieldIssues                       = big.NewInt(1 << 36)
-	adFieldLeadValue                    = big.NewInt(1 << 37)
-	adFieldLeads                        = big.NewInt(1 << 38)
-	adFieldLinkClicks                   = big.NewInt(1 << 39)
-	adFieldPrimaryTexts                 = big.NewInt(1 << 40)
-	adFieldPurchaseValue                = big.NewInt(1 << 41)
-	adFieldPurchases                    = big.NewInt(1 << 42)
-	adFieldReach                        = big.NewInt(1 << 43)
-	adFieldResultEvent                  = big.NewInt(1 << 44)
-	adFieldResultEventName              = big.NewInt(1 << 45)
-	adFieldResults                      = big.NewInt(1 << 46)
-	adFieldReturnOnAdSpend              = big.NewInt(1 << 47)
-	adFieldScheduleValue                = big.NewInt(1 << 48)
-	adFieldSchedules                    = big.NewInt(1 << 49)
-	adFieldSpend                        = big.NewInt(1 << 50)
-	adFieldSpendCurrency                = big.NewInt(1 << 51)
-	adFieldStatus                       = big.NewInt(1 << 52)
-	adFieldSubmittedApplicationValue    = big.NewInt(1 << 53)
-	adFieldSubmittedApplications        = big.NewInt(1 << 54)
-	adFieldTitle                        = big.NewInt(1 << 55)
-	adFieldUniqueClickThroughRate       = big.NewInt(1 << 56)
-	adFieldUniqueClicks                 = big.NewInt(1 << 57)
-	adFieldUpdatedAt                    = big.NewInt(1 << 58)
-	adFieldURL                          = big.NewInt(1 << 59)
-	adFieldURLParameters                = big.NewInt(1 << 60)
-	adFieldViewedContentValue           = big.NewInt(1 << 61)
-	adFieldViewedContents               = big.NewInt(1 << 62)
+	adFieldDeclineNote                  = big.NewInt(1 << 30)
+	adFieldDeclineReason                = big.NewInt(1 << 31)
+	adFieldDeliveryStatus               = big.NewInt(1 << 32)
+	adFieldDescriptions                 = big.NewInt(1 << 33)
+	adFieldFrequency                    = big.NewInt(1 << 34)
+	adFieldHeadlines                    = big.NewInt(1 << 35)
+	adFieldID                           = big.NewInt(1 << 36)
+	adFieldImpressions                  = big.NewInt(1 << 37)
+	adFieldIssues                       = big.NewInt(1 << 38)
+	adFieldLeadValue                    = big.NewInt(1 << 39)
+	adFieldLeads                        = big.NewInt(1 << 40)
+	adFieldLinkClicks                   = big.NewInt(1 << 41)
+	adFieldPrimaryTexts                 = big.NewInt(1 << 42)
+	adFieldPurchaseValue                = big.NewInt(1 << 43)
+	adFieldPurchases                    = big.NewInt(1 << 44)
+	adFieldReach                        = big.NewInt(1 << 45)
+	adFieldResultEvent                  = big.NewInt(1 << 46)
+	adFieldResultEventName              = big.NewInt(1 << 47)
+	adFieldResults                      = big.NewInt(1 << 48)
+	adFieldReturnOnAdSpend              = big.NewInt(1 << 49)
+	adFieldScheduleValue                = big.NewInt(1 << 50)
+	adFieldSchedules                    = big.NewInt(1 << 51)
+	adFieldSpend                        = big.NewInt(1 << 52)
+	adFieldSpendCurrency                = big.NewInt(1 << 53)
+	adFieldStatus                       = big.NewInt(1 << 54)
+	adFieldSubmittedApplicationValue    = big.NewInt(1 << 55)
+	adFieldSubmittedApplications        = big.NewInt(1 << 56)
+	adFieldTitle                        = big.NewInt(1 << 57)
+	adFieldUniqueClickThroughRate       = big.NewInt(1 << 58)
+	adFieldUniqueClicks                 = big.NewInt(1 << 59)
+	adFieldUpdatedAt                    = big.NewInt(1 << 60)
+	adFieldURL                          = big.NewInt(1 << 61)
+	adFieldURLParameters                = big.NewInt(1 << 62)
+	adFieldViewedContentValue           = big.NewInt(0).Lsh(big.NewInt(1), 63)
+	adFieldViewedContents               = big.NewInt(0).Lsh(big.NewInt(1), 64)
 )
 
 // adNullableFields maps the wire names of Ad's nullable fields (required or optional) to their field bits.
@@ -875,6 +974,8 @@ var adNullableFields = map[string]*big.Int{
 	"cost_per_submitted_application":  adFieldCostPerSubmittedApplication,
 	"cost_per_unique_click":           adFieldCostPerUniqueClick,
 	"cost_per_viewed_content":         adFieldCostPerViewedContent,
+	"decline_note":                    adFieldDeclineNote,
+	"decline_reason":                  adFieldDeclineReason,
 	"frequency":                       adFieldFrequency,
 	"result_event":                    adFieldResultEvent,
 	"result_event_name":               adFieldResultEventName,
@@ -945,6 +1046,10 @@ type Ad struct {
 	CustomEventCounts map[string]any `json:"custom_event_counts" url:"custom_event_counts"`
 	// Conversion value attributed to each custom event, keyed by event name like custom_event_counts. Sums the value passed to whop.track, normalized to USD; events fired without a value contribute 0.
 	CustomEventValues map[string]any `json:"custom_event_values" url:"custom_event_values"`
+	// The business's note on why it declined the ad. `null` unless `status` is `declined`, or when the business wrote no note.
+	DeclineNote *string `json:"decline_note,omitempty" url:"decline_note,omitempty"`
+	// Why the business declined the ad. `expired` means the business did not decide within 7 days. `null` unless `status` is `declined`.
+	DeclineReason *AdDeclineReason `json:"decline_reason,omitempty" url:"decline_reason,omitempty"`
 	// Whether the ad is delivering right now, and if not, why. When several states apply at once, the highest-precedence one is returned.
 	DeliveryStatus AdDeliveryStatus `json:"delivery_status" url:"delivery_status"`
 	Descriptions   []*AdText        `json:"descriptions" url:"descriptions"`
@@ -985,7 +1090,7 @@ type Ad struct {
 	Spend float64 `json:"spend" url:"spend"`
 	// The ISO 4217 currency code of all monetary metrics.
 	SpendCurrency *string `json:"spend_currency,omitempty" url:"spend_currency,omitempty"`
-	// Whether the ad is enabled. `active` and `paused` are set by you; `in_review` and `rejected` come from ad review.
+	// Whether the ad is enabled. `active` and `paused` are set by you. `in_review` and `rejected` come from ad review. An ad that another user adds to the campaign starts as `pending_approval`. It becomes `active` when the business approves it. It becomes `declined` when the business declines it.
 	Status AdStatus `json:"status" url:"status"`
 	// USD value attributed to submit-application events. Sums the value sent with each event, normalized to USD; events without a value contribute 0.
 	SubmittedApplicationValue float64 `json:"submitted_application_value" url:"submitted_application_value"`
@@ -1223,6 +1328,20 @@ func (a *Ad) GetCustomEventValues() map[string]any {
 		return nil
 	}
 	return a.CustomEventValues
+}
+
+func (a *Ad) GetDeclineNote() *string {
+	if a == nil {
+		return nil
+	}
+	return a.DeclineNote
+}
+
+func (a *Ad) GetDeclineReason() *AdDeclineReason {
+	if a == nil {
+		return nil
+	}
+	return a.DeclineReason
 }
 
 func (a *Ad) GetDeliveryStatus() AdDeliveryStatus {
@@ -1680,6 +1799,20 @@ func (a *Ad) SetCustomEventCounts(customEventCounts map[string]any) {
 func (a *Ad) SetCustomEventValues(customEventValues map[string]any) {
 	a.CustomEventValues = customEventValues
 	a.require(adFieldCustomEventValues)
+}
+
+// SetDeclineNote sets the DeclineNote field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *Ad) SetDeclineNote(declineNote *string) {
+	a.DeclineNote = declineNote
+	a.require(adFieldDeclineNote)
+}
+
+// SetDeclineReason sets the DeclineReason field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *Ad) SetDeclineReason(declineReason *AdDeclineReason) {
+	a.DeclineReason = declineReason
+	a.require(adFieldDeclineReason)
 }
 
 // SetDeliveryStatus sets the DeliveryStatus field and marks it as non-optional;
@@ -2763,22 +2896,59 @@ func (a AdCreativeFormat) Ptr() *AdCreativeFormat {
 	return &a
 }
 
+// Why the business declined the ad. `expired` means the business did not decide within 7 days. `null` unless `status` is `declined`.
+type AdDeclineReason string
+
+const (
+	AdDeclineReasonOffBrand   AdDeclineReason = "off_brand"
+	AdDeclineReasonWrongOffer AdDeclineReason = "wrong_offer"
+	AdDeclineReasonMisleading AdDeclineReason = "misleading"
+	AdDeclineReasonLowQuality AdDeclineReason = "low_quality"
+	AdDeclineReasonOther      AdDeclineReason = "other"
+	AdDeclineReasonExpired    AdDeclineReason = "expired"
+)
+
+func NewAdDeclineReasonFromString(s string) (AdDeclineReason, error) {
+	switch s {
+	case "off_brand":
+		return AdDeclineReasonOffBrand, nil
+	case "wrong_offer":
+		return AdDeclineReasonWrongOffer, nil
+	case "misleading":
+		return AdDeclineReasonMisleading, nil
+	case "low_quality":
+		return AdDeclineReasonLowQuality, nil
+	case "other":
+		return AdDeclineReasonOther, nil
+	case "expired":
+		return AdDeclineReasonExpired, nil
+	}
+	var t AdDeclineReason
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (a AdDeclineReason) Ptr() *AdDeclineReason {
+	return &a
+}
+
 // Whether the ad is delivering right now, and if not, why. When several states apply at once, the highest-precedence one is returned.
 type AdDeliveryStatus string
 
 const (
-	AdDeliveryStatusRejected      AdDeliveryStatus = "rejected"
-	AdDeliveryStatusInReview      AdDeliveryStatus = "in_review"
-	AdDeliveryStatusDraft         AdDeliveryStatus = "draft"
-	AdDeliveryStatusPaused        AdDeliveryStatus = "paused"
-	AdDeliveryStatusProcessing    AdDeliveryStatus = "processing"
-	AdDeliveryStatusReviseContent AdDeliveryStatus = "revise_content"
-	AdDeliveryStatusIssues        AdDeliveryStatus = "issues"
-	AdDeliveryStatusScheduled     AdDeliveryStatus = "scheduled"
-	AdDeliveryStatusCompleted     AdDeliveryStatus = "completed"
-	AdDeliveryStatusOffSchedule   AdDeliveryStatus = "off_schedule"
-	AdDeliveryStatusLearning      AdDeliveryStatus = "learning"
-	AdDeliveryStatusActive        AdDeliveryStatus = "active"
+	AdDeliveryStatusRejected        AdDeliveryStatus = "rejected"
+	AdDeliveryStatusInReview        AdDeliveryStatus = "in_review"
+	AdDeliveryStatusDraft           AdDeliveryStatus = "draft"
+	AdDeliveryStatusPaused          AdDeliveryStatus = "paused"
+	AdDeliveryStatusProcessing      AdDeliveryStatus = "processing"
+	AdDeliveryStatusReviseContent   AdDeliveryStatus = "revise_content"
+	AdDeliveryStatusIssues          AdDeliveryStatus = "issues"
+	AdDeliveryStatusScheduled       AdDeliveryStatus = "scheduled"
+	AdDeliveryStatusCompleted       AdDeliveryStatus = "completed"
+	AdDeliveryStatusOffSchedule     AdDeliveryStatus = "off_schedule"
+	AdDeliveryStatusLearning        AdDeliveryStatus = "learning"
+	AdDeliveryStatusActive          AdDeliveryStatus = "active"
+	AdDeliveryStatusPendingApproval AdDeliveryStatus = "pending_approval"
+	AdDeliveryStatusDeclined        AdDeliveryStatus = "declined"
 )
 
 func NewAdDeliveryStatusFromString(s string) (AdDeliveryStatus, error) {
@@ -2807,6 +2977,10 @@ func NewAdDeliveryStatusFromString(s string) (AdDeliveryStatus, error) {
 		return AdDeliveryStatusLearning, nil
 	case "active":
 		return AdDeliveryStatusActive, nil
+	case "pending_approval":
+		return AdDeliveryStatusPendingApproval, nil
+	case "declined":
+		return AdDeliveryStatusDeclined, nil
 	}
 	var t AdDeliveryStatus
 	return "", fmt.Errorf("%s is not a valid %T", s, t)
@@ -3562,14 +3736,16 @@ func (a AdStatBreakdownDimension) Ptr() *AdStatBreakdownDimension {
 	return &a
 }
 
-// Whether the ad is enabled. `active` and `paused` are set by you; `in_review` and `rejected` come from ad review.
+// Whether the ad is enabled. `active` and `paused` are set by you. `in_review` and `rejected` come from ad review. An ad that another user adds to the campaign starts as `pending_approval`. It becomes `active` when the business approves it. It becomes `declined` when the business declines it.
 type AdStatus string
 
 const (
-	AdStatusActive   AdStatus = "active"
-	AdStatusPaused   AdStatus = "paused"
-	AdStatusInReview AdStatus = "in_review"
-	AdStatusRejected AdStatus = "rejected"
+	AdStatusActive          AdStatus = "active"
+	AdStatusPaused          AdStatus = "paused"
+	AdStatusInReview        AdStatus = "in_review"
+	AdStatusRejected        AdStatus = "rejected"
+	AdStatusPendingApproval AdStatus = "pending_approval"
+	AdStatusDeclined        AdStatus = "declined"
 )
 
 func NewAdStatusFromString(s string) (AdStatus, error) {
@@ -3582,6 +3758,10 @@ func NewAdStatusFromString(s string) (AdStatus, error) {
 		return AdStatusInReview, nil
 	case "rejected":
 		return AdStatusRejected, nil
+	case "pending_approval":
+		return AdStatusPendingApproval, nil
+	case "declined":
+		return AdStatusDeclined, nil
 	}
 	var t AdStatus
 	return "", fmt.Errorf("%s is not a valid %T", s, t)
@@ -4377,6 +4557,38 @@ func (c *CreateAdsRequestPrimaryTextsItem) String() string {
 	return fmt.Sprintf("%#v", c)
 }
 
+// Why you decline the ad.
+type DeclineAdsRequestReason string
+
+const (
+	DeclineAdsRequestReasonOffBrand   DeclineAdsRequestReason = "off_brand"
+	DeclineAdsRequestReasonWrongOffer DeclineAdsRequestReason = "wrong_offer"
+	DeclineAdsRequestReasonMisleading DeclineAdsRequestReason = "misleading"
+	DeclineAdsRequestReasonLowQuality DeclineAdsRequestReason = "low_quality"
+	DeclineAdsRequestReasonOther      DeclineAdsRequestReason = "other"
+)
+
+func NewDeclineAdsRequestReasonFromString(s string) (DeclineAdsRequestReason, error) {
+	switch s {
+	case "off_brand":
+		return DeclineAdsRequestReasonOffBrand, nil
+	case "wrong_offer":
+		return DeclineAdsRequestReasonWrongOffer, nil
+	case "misleading":
+		return DeclineAdsRequestReasonMisleading, nil
+	case "low_quality":
+		return DeclineAdsRequestReasonLowQuality, nil
+	case "other":
+		return DeclineAdsRequestReasonOther, nil
+	}
+	var t DeclineAdsRequestReason
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (d DeclineAdsRequestReason) Ptr() *DeclineAdsRequestReason {
+	return &d
+}
+
 var (
 	deleteAdsResponseFieldDeleted = big.NewInt(1 << 0)
 	deleteAdsResponseFieldID      = big.NewInt(1 << 1)
@@ -4675,10 +4887,12 @@ func (l ListAdsRequestOrder) Ptr() *ListAdsRequestOrder {
 type ListAdsRequestStatus string
 
 const (
-	ListAdsRequestStatusActive   ListAdsRequestStatus = "active"
-	ListAdsRequestStatusPaused   ListAdsRequestStatus = "paused"
-	ListAdsRequestStatusInReview ListAdsRequestStatus = "in_review"
-	ListAdsRequestStatusRejected ListAdsRequestStatus = "rejected"
+	ListAdsRequestStatusActive          ListAdsRequestStatus = "active"
+	ListAdsRequestStatusPaused          ListAdsRequestStatus = "paused"
+	ListAdsRequestStatusInReview        ListAdsRequestStatus = "in_review"
+	ListAdsRequestStatusRejected        ListAdsRequestStatus = "rejected"
+	ListAdsRequestStatusPendingApproval ListAdsRequestStatus = "pending_approval"
+	ListAdsRequestStatusDeclined        ListAdsRequestStatus = "declined"
 )
 
 func NewListAdsRequestStatusFromString(s string) (ListAdsRequestStatus, error) {
@@ -4691,6 +4905,10 @@ func NewListAdsRequestStatusFromString(s string) (ListAdsRequestStatus, error) {
 		return ListAdsRequestStatusInReview, nil
 	case "rejected":
 		return ListAdsRequestStatusRejected, nil
+	case "pending_approval":
+		return ListAdsRequestStatusPendingApproval, nil
+	case "declined":
+		return ListAdsRequestStatusDeclined, nil
 	}
 	var t ListAdsRequestStatus
 	return "", fmt.Errorf("%s is not a valid %T", s, t)
@@ -5238,23 +5456,27 @@ var (
 	postAdUpdatedPayloadDataFieldContentReview     = big.NewInt(1 << 4)
 	postAdUpdatedPayloadDataFieldCreatedAt         = big.NewInt(1 << 5)
 	postAdUpdatedPayloadDataFieldCreatives         = big.NewInt(1 << 6)
-	postAdUpdatedPayloadDataFieldDeliveryStatus    = big.NewInt(1 << 7)
-	postAdUpdatedPayloadDataFieldDescriptions      = big.NewInt(1 << 8)
-	postAdUpdatedPayloadDataFieldHeadlines         = big.NewInt(1 << 9)
-	postAdUpdatedPayloadDataFieldID                = big.NewInt(1 << 10)
-	postAdUpdatedPayloadDataFieldIssues            = big.NewInt(1 << 11)
-	postAdUpdatedPayloadDataFieldPrimaryTexts      = big.NewInt(1 << 12)
-	postAdUpdatedPayloadDataFieldStatus            = big.NewInt(1 << 13)
-	postAdUpdatedPayloadDataFieldTitle             = big.NewInt(1 << 14)
-	postAdUpdatedPayloadDataFieldUpdatedAt         = big.NewInt(1 << 15)
-	postAdUpdatedPayloadDataFieldURL               = big.NewInt(1 << 16)
-	postAdUpdatedPayloadDataFieldURLParameters     = big.NewInt(1 << 17)
+	postAdUpdatedPayloadDataFieldDeclineNote       = big.NewInt(1 << 7)
+	postAdUpdatedPayloadDataFieldDeclineReason     = big.NewInt(1 << 8)
+	postAdUpdatedPayloadDataFieldDeliveryStatus    = big.NewInt(1 << 9)
+	postAdUpdatedPayloadDataFieldDescriptions      = big.NewInt(1 << 10)
+	postAdUpdatedPayloadDataFieldHeadlines         = big.NewInt(1 << 11)
+	postAdUpdatedPayloadDataFieldID                = big.NewInt(1 << 12)
+	postAdUpdatedPayloadDataFieldIssues            = big.NewInt(1 << 13)
+	postAdUpdatedPayloadDataFieldPrimaryTexts      = big.NewInt(1 << 14)
+	postAdUpdatedPayloadDataFieldStatus            = big.NewInt(1 << 15)
+	postAdUpdatedPayloadDataFieldTitle             = big.NewInt(1 << 16)
+	postAdUpdatedPayloadDataFieldUpdatedAt         = big.NewInt(1 << 17)
+	postAdUpdatedPayloadDataFieldURL               = big.NewInt(1 << 18)
+	postAdUpdatedPayloadDataFieldURLParameters     = big.NewInt(1 << 19)
 )
 
 // postAdUpdatedPayloadDataNullableFields maps the wire names of PostAdUpdatedPayloadData's nullable fields (required or optional) to their field bits.
 var postAdUpdatedPayloadDataNullableFields = map[string]*big.Int{
 	"appeal_available_at": postAdUpdatedPayloadDataFieldAppealAvailableAt,
 	"call_to_action":      postAdUpdatedPayloadDataFieldCallToAction,
+	"decline_note":        postAdUpdatedPayloadDataFieldDeclineNote,
+	"decline_reason":      postAdUpdatedPayloadDataFieldDeclineReason,
 	"title":               postAdUpdatedPayloadDataFieldTitle,
 	"url":                 postAdUpdatedPayloadDataFieldURL,
 }
@@ -5273,6 +5495,10 @@ type PostAdUpdatedPayloadData struct {
 	// When the ad was created, as an ISO 8601 timestamp.
 	CreatedAt string        `json:"created_at" url:"created_at"`
 	Creatives []*AdCreative `json:"creatives" url:"creatives"`
+	// The business's note on why it declined the ad. `null` unless `status` is `declined`, or when the business wrote no note.
+	DeclineNote *string `json:"decline_note,omitempty" url:"decline_note,omitempty"`
+	// Why the business declined the ad. `expired` means the business did not decide within 7 days. `null` unless `status` is `declined`.
+	DeclineReason *PostAdUpdatedPayloadDataDeclineReason `json:"decline_reason,omitempty" url:"decline_reason,omitempty"`
 	// Whether the ad is delivering right now, and if not, why. When several states apply at once, the highest-precedence one is returned.
 	DeliveryStatus PostAdUpdatedPayloadDataDeliveryStatus `json:"delivery_status" url:"delivery_status"`
 	Descriptions   []*AdText                              `json:"descriptions" url:"descriptions"`
@@ -5281,7 +5507,7 @@ type PostAdUpdatedPayloadData struct {
 	ID           string             `json:"id" url:"id"`
 	Issues       []*AdPlatformIssue `json:"issues" url:"issues"`
 	PrimaryTexts []*AdText          `json:"primary_texts" url:"primary_texts"`
-	// Whether the ad is enabled. `active` and `paused` are set by you; `in_review` and `rejected` come from ad review.
+	// Whether the ad is enabled. `active` and `paused` are set by you. `in_review` and `rejected` come from ad review. An ad that another user adds to the campaign starts as `pending_approval`. It becomes `active` when the business approves it. It becomes `declined` when the business declines it.
 	Status PostAdUpdatedPayloadDataStatus `json:"status" url:"status"`
 	// Display title of the ad.
 	Title *string `json:"title,omitempty" url:"title,omitempty"`
@@ -5346,6 +5572,20 @@ func (p *PostAdUpdatedPayloadData) GetCreatives() []*AdCreative {
 		return nil
 	}
 	return p.Creatives
+}
+
+func (p *PostAdUpdatedPayloadData) GetDeclineNote() *string {
+	if p == nil {
+		return nil
+	}
+	return p.DeclineNote
+}
+
+func (p *PostAdUpdatedPayloadData) GetDeclineReason() *PostAdUpdatedPayloadDataDeclineReason {
+	if p == nil {
+		return nil
+	}
+	return p.DeclineReason
 }
 
 func (p *PostAdUpdatedPayloadData) GetDeliveryStatus() PostAdUpdatedPayloadDataDeliveryStatus {
@@ -5488,6 +5728,20 @@ func (p *PostAdUpdatedPayloadData) SetCreatedAt(createdAt string) {
 func (p *PostAdUpdatedPayloadData) SetCreatives(creatives []*AdCreative) {
 	p.Creatives = creatives
 	p.require(postAdUpdatedPayloadDataFieldCreatives)
+}
+
+// SetDeclineNote sets the DeclineNote field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PostAdUpdatedPayloadData) SetDeclineNote(declineNote *string) {
+	p.DeclineNote = declineNote
+	p.require(postAdUpdatedPayloadDataFieldDeclineNote)
+}
+
+// SetDeclineReason sets the DeclineReason field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PostAdUpdatedPayloadData) SetDeclineReason(declineReason *PostAdUpdatedPayloadDataDeclineReason) {
+	p.DeclineReason = declineReason
+	p.require(postAdUpdatedPayloadDataFieldDeclineReason)
 }
 
 // SetDeliveryStatus sets the DeliveryStatus field and marks it as non-optional;
@@ -5735,22 +5989,59 @@ func (p PostAdUpdatedPayloadDataCallToAction) Ptr() *PostAdUpdatedPayloadDataCal
 	return &p
 }
 
+// Why the business declined the ad. `expired` means the business did not decide within 7 days. `null` unless `status` is `declined`.
+type PostAdUpdatedPayloadDataDeclineReason string
+
+const (
+	PostAdUpdatedPayloadDataDeclineReasonOffBrand   PostAdUpdatedPayloadDataDeclineReason = "off_brand"
+	PostAdUpdatedPayloadDataDeclineReasonWrongOffer PostAdUpdatedPayloadDataDeclineReason = "wrong_offer"
+	PostAdUpdatedPayloadDataDeclineReasonMisleading PostAdUpdatedPayloadDataDeclineReason = "misleading"
+	PostAdUpdatedPayloadDataDeclineReasonLowQuality PostAdUpdatedPayloadDataDeclineReason = "low_quality"
+	PostAdUpdatedPayloadDataDeclineReasonOther      PostAdUpdatedPayloadDataDeclineReason = "other"
+	PostAdUpdatedPayloadDataDeclineReasonExpired    PostAdUpdatedPayloadDataDeclineReason = "expired"
+)
+
+func NewPostAdUpdatedPayloadDataDeclineReasonFromString(s string) (PostAdUpdatedPayloadDataDeclineReason, error) {
+	switch s {
+	case "off_brand":
+		return PostAdUpdatedPayloadDataDeclineReasonOffBrand, nil
+	case "wrong_offer":
+		return PostAdUpdatedPayloadDataDeclineReasonWrongOffer, nil
+	case "misleading":
+		return PostAdUpdatedPayloadDataDeclineReasonMisleading, nil
+	case "low_quality":
+		return PostAdUpdatedPayloadDataDeclineReasonLowQuality, nil
+	case "other":
+		return PostAdUpdatedPayloadDataDeclineReasonOther, nil
+	case "expired":
+		return PostAdUpdatedPayloadDataDeclineReasonExpired, nil
+	}
+	var t PostAdUpdatedPayloadDataDeclineReason
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (p PostAdUpdatedPayloadDataDeclineReason) Ptr() *PostAdUpdatedPayloadDataDeclineReason {
+	return &p
+}
+
 // Whether the ad is delivering right now, and if not, why. When several states apply at once, the highest-precedence one is returned.
 type PostAdUpdatedPayloadDataDeliveryStatus string
 
 const (
-	PostAdUpdatedPayloadDataDeliveryStatusRejected      PostAdUpdatedPayloadDataDeliveryStatus = "rejected"
-	PostAdUpdatedPayloadDataDeliveryStatusInReview      PostAdUpdatedPayloadDataDeliveryStatus = "in_review"
-	PostAdUpdatedPayloadDataDeliveryStatusDraft         PostAdUpdatedPayloadDataDeliveryStatus = "draft"
-	PostAdUpdatedPayloadDataDeliveryStatusPaused        PostAdUpdatedPayloadDataDeliveryStatus = "paused"
-	PostAdUpdatedPayloadDataDeliveryStatusProcessing    PostAdUpdatedPayloadDataDeliveryStatus = "processing"
-	PostAdUpdatedPayloadDataDeliveryStatusReviseContent PostAdUpdatedPayloadDataDeliveryStatus = "revise_content"
-	PostAdUpdatedPayloadDataDeliveryStatusIssues        PostAdUpdatedPayloadDataDeliveryStatus = "issues"
-	PostAdUpdatedPayloadDataDeliveryStatusScheduled     PostAdUpdatedPayloadDataDeliveryStatus = "scheduled"
-	PostAdUpdatedPayloadDataDeliveryStatusCompleted     PostAdUpdatedPayloadDataDeliveryStatus = "completed"
-	PostAdUpdatedPayloadDataDeliveryStatusOffSchedule   PostAdUpdatedPayloadDataDeliveryStatus = "off_schedule"
-	PostAdUpdatedPayloadDataDeliveryStatusLearning      PostAdUpdatedPayloadDataDeliveryStatus = "learning"
-	PostAdUpdatedPayloadDataDeliveryStatusActive        PostAdUpdatedPayloadDataDeliveryStatus = "active"
+	PostAdUpdatedPayloadDataDeliveryStatusRejected        PostAdUpdatedPayloadDataDeliveryStatus = "rejected"
+	PostAdUpdatedPayloadDataDeliveryStatusInReview        PostAdUpdatedPayloadDataDeliveryStatus = "in_review"
+	PostAdUpdatedPayloadDataDeliveryStatusDraft           PostAdUpdatedPayloadDataDeliveryStatus = "draft"
+	PostAdUpdatedPayloadDataDeliveryStatusPaused          PostAdUpdatedPayloadDataDeliveryStatus = "paused"
+	PostAdUpdatedPayloadDataDeliveryStatusProcessing      PostAdUpdatedPayloadDataDeliveryStatus = "processing"
+	PostAdUpdatedPayloadDataDeliveryStatusReviseContent   PostAdUpdatedPayloadDataDeliveryStatus = "revise_content"
+	PostAdUpdatedPayloadDataDeliveryStatusIssues          PostAdUpdatedPayloadDataDeliveryStatus = "issues"
+	PostAdUpdatedPayloadDataDeliveryStatusScheduled       PostAdUpdatedPayloadDataDeliveryStatus = "scheduled"
+	PostAdUpdatedPayloadDataDeliveryStatusCompleted       PostAdUpdatedPayloadDataDeliveryStatus = "completed"
+	PostAdUpdatedPayloadDataDeliveryStatusOffSchedule     PostAdUpdatedPayloadDataDeliveryStatus = "off_schedule"
+	PostAdUpdatedPayloadDataDeliveryStatusLearning        PostAdUpdatedPayloadDataDeliveryStatus = "learning"
+	PostAdUpdatedPayloadDataDeliveryStatusActive          PostAdUpdatedPayloadDataDeliveryStatus = "active"
+	PostAdUpdatedPayloadDataDeliveryStatusPendingApproval PostAdUpdatedPayloadDataDeliveryStatus = "pending_approval"
+	PostAdUpdatedPayloadDataDeliveryStatusDeclined        PostAdUpdatedPayloadDataDeliveryStatus = "declined"
 )
 
 func NewPostAdUpdatedPayloadDataDeliveryStatusFromString(s string) (PostAdUpdatedPayloadDataDeliveryStatus, error) {
@@ -5779,6 +6070,10 @@ func NewPostAdUpdatedPayloadDataDeliveryStatusFromString(s string) (PostAdUpdate
 		return PostAdUpdatedPayloadDataDeliveryStatusLearning, nil
 	case "active":
 		return PostAdUpdatedPayloadDataDeliveryStatusActive, nil
+	case "pending_approval":
+		return PostAdUpdatedPayloadDataDeliveryStatusPendingApproval, nil
+	case "declined":
+		return PostAdUpdatedPayloadDataDeliveryStatusDeclined, nil
 	}
 	var t PostAdUpdatedPayloadDataDeliveryStatus
 	return "", fmt.Errorf("%s is not a valid %T", s, t)
@@ -5788,14 +6083,16 @@ func (p PostAdUpdatedPayloadDataDeliveryStatus) Ptr() *PostAdUpdatedPayloadDataD
 	return &p
 }
 
-// Whether the ad is enabled. `active` and `paused` are set by you; `in_review` and `rejected` come from ad review.
+// Whether the ad is enabled. `active` and `paused` are set by you. `in_review` and `rejected` come from ad review. An ad that another user adds to the campaign starts as `pending_approval`. It becomes `active` when the business approves it. It becomes `declined` when the business declines it.
 type PostAdUpdatedPayloadDataStatus string
 
 const (
-	PostAdUpdatedPayloadDataStatusActive   PostAdUpdatedPayloadDataStatus = "active"
-	PostAdUpdatedPayloadDataStatusPaused   PostAdUpdatedPayloadDataStatus = "paused"
-	PostAdUpdatedPayloadDataStatusInReview PostAdUpdatedPayloadDataStatus = "in_review"
-	PostAdUpdatedPayloadDataStatusRejected PostAdUpdatedPayloadDataStatus = "rejected"
+	PostAdUpdatedPayloadDataStatusActive          PostAdUpdatedPayloadDataStatus = "active"
+	PostAdUpdatedPayloadDataStatusPaused          PostAdUpdatedPayloadDataStatus = "paused"
+	PostAdUpdatedPayloadDataStatusInReview        PostAdUpdatedPayloadDataStatus = "in_review"
+	PostAdUpdatedPayloadDataStatusRejected        PostAdUpdatedPayloadDataStatus = "rejected"
+	PostAdUpdatedPayloadDataStatusPendingApproval PostAdUpdatedPayloadDataStatus = "pending_approval"
+	PostAdUpdatedPayloadDataStatusDeclined        PostAdUpdatedPayloadDataStatus = "declined"
 )
 
 func NewPostAdUpdatedPayloadDataStatusFromString(s string) (PostAdUpdatedPayloadDataStatus, error) {
@@ -5808,6 +6105,10 @@ func NewPostAdUpdatedPayloadDataStatusFromString(s string) (PostAdUpdatedPayload
 		return PostAdUpdatedPayloadDataStatusInReview, nil
 	case "rejected":
 		return PostAdUpdatedPayloadDataStatusRejected, nil
+	case "pending_approval":
+		return PostAdUpdatedPayloadDataStatusPendingApproval, nil
+	case "declined":
+		return PostAdUpdatedPayloadDataStatusDeclined, nil
 	}
 	var t PostAdUpdatedPayloadDataStatus
 	return "", fmt.Errorf("%s is not a valid %T", s, t)

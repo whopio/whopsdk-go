@@ -303,6 +303,59 @@ func TestAdsAppealWithWireMock(
 	VerifyRequestCount(t, "TestAdsAppealWithWireMock", "POST", "/ads/id/appeal", nil, 1)
 }
 
+func TestAdsApproveWithWireMock(
+	t *testing.T,
+) {
+	WireMockBaseURL := os.Getenv("WIREMOCK_URL")
+	if WireMockBaseURL == "" {
+		WireMockBaseURL = "http://localhost:8080"
+	}
+	client := client.NewWhop(
+		option.WithBaseURL(WireMockBaseURL),
+		option.WithToken("test-token"),
+	)
+	request := &whopsdk.ApproveAdsRequest{
+		ID: "id",
+	}
+	_, invocationErr := client.Ads.Approve(
+		context.TODO(),
+		request,
+		option.WithHTTPHeader(
+			http.Header{"X-Test-Id": []string{"TestAdsApproveWithWireMock"}},
+		),
+	)
+
+	require.NoError(t, invocationErr, "Client method call should succeed")
+	VerifyRequestCount(t, "TestAdsApproveWithWireMock", "POST", "/ads/id/approve", nil, 1)
+}
+
+func TestAdsDeclineWithWireMock(
+	t *testing.T,
+) {
+	WireMockBaseURL := os.Getenv("WIREMOCK_URL")
+	if WireMockBaseURL == "" {
+		WireMockBaseURL = "http://localhost:8080"
+	}
+	client := client.NewWhop(
+		option.WithBaseURL(WireMockBaseURL),
+		option.WithToken("test-token"),
+	)
+	request := &whopsdk.DeclineAdsRequest{
+		ID:     "id",
+		Reason: whopsdk.DeclineAdsRequestReasonOffBrand,
+	}
+	_, invocationErr := client.Ads.Decline(
+		context.TODO(),
+		request,
+		option.WithHTTPHeader(
+			http.Header{"X-Test-Id": []string{"TestAdsDeclineWithWireMock"}},
+		),
+	)
+
+	require.NoError(t, invocationErr, "Client method call should succeed")
+	VerifyRequestCount(t, "TestAdsDeclineWithWireMock", "POST", "/ads/id/decline", nil, 1)
+}
+
 func TestAdsDuplicateWithWireMock(
 	t *testing.T,
 ) {

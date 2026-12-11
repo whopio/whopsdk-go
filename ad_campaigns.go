@@ -58,7 +58,7 @@ var (
 type CreateAdCampaignsRequest struct {
 	// The account to create the campaign under. Defaults to the account-scoped key's own account.
 	AccountID *string `json:"account_id,omitempty" url:"-"`
-	// Whether Whop's ads engine can add creatives and adjust targeting on this campaign. Defaults to `true`. Set to `false` to run only your own ads.
+	// Deprecated: has no effect. An ad that another user adds to this campaign waits for your approval.
 	AllowsOptimizations *bool `json:"allows_optimizations,omitempty" url:"-"`
 	// The campaign's budget in USD, which is what it is stored and billed in. Required when budget_optimization is `ad_campaign` (or send budget_amount_local instead); omit when each ad group sets its own budget.
 	BudgetAmount *float64 `json:"budget_amount,omitempty" url:"-"`
@@ -692,7 +692,7 @@ type AdCampaign struct {
 	AddedToCartValue float64 `json:"added_to_cart_value" url:"added_to_cart_value"`
 	// Whop pixel-attributed add-to-cart events, last-click.
 	AddedToCarts float64 `json:"added_to_carts" url:"added_to_carts"`
-	// Whether Whop's ads engine can add creatives and adjust targeting on this campaign.
+	// Deprecated: has no effect. An ad that another user adds to this campaign waits for the business's approval.
 	AllowsOptimizations bool `json:"allows_optimizations" url:"allows_optimizations"`
 	// The campaign's budget in USD, which is what it is stored and billed in. `null` when each ad group sets its own budget instead.
 	BudgetAmount *float64 `json:"budget_amount,omitempty" url:"budget_amount,omitempty"`
@@ -4302,7 +4302,7 @@ type PostAdCampaignPaymentFailedPayloadData struct {
 	// The business running this campaign, with the name and logo its ads show.
 	Account                  *StorefrontAccount  `json:"account,omitempty" url:"account,omitempty"`
 	AccountAdsCertifications []*AdsCertification `json:"account_ads_certifications" url:"account_ads_certifications"`
-	// Whether Whop's ads engine can add creatives and adjust targeting on this campaign.
+	// Deprecated: has no effect. An ad that another user adds to this campaign waits for the business's approval.
 	AllowsOptimizations bool `json:"allows_optimizations" url:"allows_optimizations"`
 	// The campaign's budget in USD, which is what it is stored and billed in. `null` when each ad group sets its own budget instead.
 	BudgetAmount *float64 `json:"budget_amount,omitempty" url:"budget_amount,omitempty"`
@@ -5308,7 +5308,7 @@ type PostAdCampaignUpdatedPayloadData struct {
 	// The business running this campaign, with the name and logo its ads show.
 	Account                  *StorefrontAccount  `json:"account,omitempty" url:"account,omitempty"`
 	AccountAdsCertifications []*AdsCertification `json:"account_ads_certifications" url:"account_ads_certifications"`
-	// Whether Whop's ads engine can add creatives and adjust targeting on this campaign.
+	// Deprecated: has no effect. An ad that another user adds to this campaign waits for the business's approval.
 	AllowsOptimizations bool `json:"allows_optimizations" url:"allows_optimizations"`
 	// The campaign's budget in USD, which is what it is stored and billed in. `null` when each ad group sets its own budget instead.
 	BudgetAmount *float64 `json:"budget_amount,omitempty" url:"budget_amount,omitempty"`
@@ -7127,7 +7127,7 @@ var (
 type UpdateAdCampaignsRequest struct {
 	// The ad campaign ID.
 	ID string `json:"-" url:"-"`
-	// Whether Whop's ads engine can add creatives and adjust targeting on this campaign. Set to `false` to run only your own ads.
+	// Deprecated: has no effect. An ad that another user adds to this campaign waits for your approval.
 	AllowsOptimizations *bool `json:"allows_optimizations,omitempty" url:"-"`
 	// The campaign budget in USD, which is what it is stored and billed in. Spent per day, or over the campaign's full run when its `budget_type` is `lifetime`.
 	BudgetAmount *float64 `json:"budget_amount,omitempty" url:"-"`
