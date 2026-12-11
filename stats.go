@@ -116,7 +116,7 @@ type RetrieveStatsRequest struct {
 	ConvertTo *string `json:"-" url:"convert_to,omitempty"`
 	// Select the source currency or asset on metrics that list currency. For transaction metrics, for example currency=eur, values are reported without conversion. For market_prices, use btc or xaut and convert_to=usd. Pair with breakdown_by=currency to split a metric by currency.
 	Currency *string `json:"-" url:"currency,omitempty"`
-	// IANA time zone to bucket the series in, for example America/New_York. Defaults to UTC. Not accepted by snapshot metrics, which are UTC only.
+	// IANA time zone to bucket the series in, for example America/New_York. Defaults to UTC. Metrics that are UTC only, such as snapshot metrics, accept only UTC.
 	TimeZone *string `json:"-" url:"time_zone,omitempty"`
 	// Filter to a single payment method, for example card or crypto. Available on metrics that list payment_method.
 	PaymentMethod *string `json:"-" url:"payment_method,omitempty"`
