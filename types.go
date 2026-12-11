@@ -2741,7 +2741,7 @@ type AccountFee struct {
 	Minimum *AccountFeeRate `json:"minimum,omitempty" url:"minimum,omitempty"`
 	// The percentage of the transaction in effect, where `2` means 2%. `null` when the fee has no percentage component.
 	Percentage *float64 `json:"percentage,omitempty" url:"percentage,omitempty"`
-	// The acquirer region `percentage` and `fixed` describe, for a fee that varies by where the money is processed. `null` for a fee that does not vary by region.
+	// The region `percentage` and `fixed` describe: where a payment is processed, or where a payout is sent. `null` when they apply in every region.
 	Region *AccountFeeRegion `json:"region,omitempty" url:"region,omitempty"`
 	// The rate, source, default, reset rate, and editable limits in every other region this fee varies by, keyed by region. Empty for a fee that does not vary by region.
 	Regions map[string]*AccountFeeRegionalRate `json:"regions" url:"regions"`
@@ -3606,7 +3606,7 @@ func (a *AccountFeeRate) String() string {
 	return fmt.Sprintf("%#v", a)
 }
 
-// The acquirer region `percentage` and `fixed` describe, for a fee that varies by where the money is processed. `null` for a fee that does not vary by region.
+// The region `percentage` and `fixed` describe: where a payment is processed, or where a payout is sent. `null` when they apply in every region.
 type AccountFeeRegion string
 
 const (
