@@ -3314,6 +3314,13 @@ func TestEnumCreateExportsRequestResource(t *testing.T) {
 		assert.Equal(t, CreateExportsRequestResource("receipts"), val, "enum value should match expected wire value")
 	})
 
+	t.Run("NewFromString_tax_reports", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewCreateExportsRequestResourceFromString("tax_reports")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, CreateExportsRequestResource("tax_reports"), val, "enum value should match expected wire value")
+	})
+
 	t.Run("NewFromString_unclaimed_memberships", func(t *testing.T) {
 		t.Parallel()
 		val, err := NewCreateExportsRequestResourceFromString("unclaimed_memberships")
@@ -3579,6 +3586,13 @@ func TestEnumExportResource(t *testing.T) {
 		val, err := NewExportResourceFromString("receipts")
 		assert.NoError(t, err, "valid enum value should not return error")
 		assert.Equal(t, ExportResource("receipts"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_tax_reports", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewExportResourceFromString("tax_reports")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ExportResource("tax_reports"), val, "enum value should match expected wire value")
 	})
 
 	t.Run("NewFromString_unclaimed_memberships", func(t *testing.T) {
@@ -3968,6 +3982,13 @@ func TestEnumListExportsRequestResource(t *testing.T) {
 		val, err := NewListExportsRequestResourceFromString("receipts")
 		assert.NoError(t, err, "valid enum value should not return error")
 		assert.Equal(t, ListExportsRequestResource("receipts"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_tax_reports", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewListExportsRequestResourceFromString("tax_reports")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ListExportsRequestResource("tax_reports"), val, "enum value should match expected wire value")
 	})
 
 	t.Run("NewFromString_unclaimed_memberships", func(t *testing.T) {

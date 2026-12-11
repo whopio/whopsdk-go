@@ -24,13 +24,13 @@ type CreateExportsRequest struct {
 	AccountID *string `json:"account_id,omitempty" url:"-"`
 	// Column keys to include. Empty means all columns for the resource.
 	Columns []string `json:"columns,omitempty" url:"-"`
-	// Resource-specific filters. For a native REST resource, such as `payouts`, `transfers` or `products`, these are the query params of its list endpoint. For a dashboard table, they are the table's filters.
+	// Resource-specific filters. For a native REST resource, such as `payouts`, `transfers`, or `products`, these are the query parameters of its list endpoint. For a dashboard table, they are the table's filters. For `tax_reports`, pass `document_type`, `from`, and `to`. Pass no other filters. `document_type` is `jurisdiction_report`, `transaction_report`, or `remittance_letter`. `jurisdiction_report` is a CSV of sales and tax totals for each tax jurisdiction. `transaction_report` is a CSV with one row for each sale, refund, or lost dispute and tax jurisdiction. `remittance_letter` is a PDF of the tax Whop collected and remits for the account. `from` and `to` are ISO 8601 timestamps or dates that cover at most 366 days. A date starts at midnight in `timezone`. A period with nothing to report completes with `download_url` set to `null`.
 	Filters map[string]any `json:"filters,omitempty" url:"-"`
-	// The resource to export, e.g. `payouts`, `receipts`, or `members`.
+	// The resource to export, such as `payouts`, `receipts`, or `members`.
 	Resource CreateExportsRequestResource `json:"resource" url:"-"`
 	// Whether to send an email when the export is ready. Defaults to `true`.
 	SendEmail *bool `json:"send_email,omitempty" url:"-"`
-	// IANA timezone for date columns, e.g. `America/New_York`. Defaults to `UTC`.
+	// IANA timezone for date columns, such as `America/New_York`. Defaults to `UTC`.
 	Timezone *string `json:"timezone,omitempty" url:"-"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
@@ -245,7 +245,7 @@ var exportNullableFields = map[string]*big.Int{
 type Export struct {
 	// When the export was requested, as an ISO 8601 timestamp.
 	CreatedAt string `json:"created_at" url:"created_at"`
-	// A short-lived link to download the finished file. `null` until `status` is `completed`, and again once the export has expired.
+	// A short-lived link to download the finished file. `null` until `status` is `completed`, when a completed export has no records, or after it expires.
 	DownloadURL *string `json:"download_url,omitempty" url:"download_url,omitempty"`
 	// When the file is deleted and the export moves to `expired`, as an ISO 8601 timestamp. Exports are retained for 30 days.
 	ExpiresAt string `json:"expires_at" url:"expires_at"`
@@ -253,9 +253,9 @@ type Export struct {
 	ID string `json:"id" url:"id"`
 	// Estimated completion percentage from 0 to 100.
 	ProgressPercent *int `json:"progress_percent,omitempty" url:"progress_percent,omitempty"`
-	// The resource that was exported, e.g. `receipts`, `members`, or `payouts`.
+	// The resource that was exported, such as `receipts`, `members`, or `payouts`.
 	Resource ExportResource `json:"resource" url:"resource"`
-	// `pending` or `processing` while the file is generated, `completed` when the download is ready, `failed` if it errored, `expired` once the file has been deleted.
+	// `pending` or `processing` while generating, `completed` when finished, `failed` on error, or `expired` after Whop deletes the file.
 	Status ExportStatus `json:"status" url:"status"`
 	// When the export last changed, as an ISO 8601 timestamp.
 	UpdatedAt string `json:"updated_at" url:"updated_at"`
@@ -444,7 +444,7 @@ func (e *Export) String() string {
 	return fmt.Sprintf("%#v", e)
 }
 
-// The resource that was exported, e.g. `receipts`, `members`, or `payouts`.
+// The resource that was exported, such as `receipts`, `members`, or `payouts`.
 type ExportResource string
 
 const (
@@ -475,6 +475,7 @@ const (
 	ExportResourceWebhooks               ExportResource = "webhooks"
 	ExportResourceMembers                ExportResource = "members"
 	ExportResourceReceipts               ExportResource = "receipts"
+	ExportResourceTaxReports             ExportResource = "tax_reports"
 	ExportResourceUnclaimedMemberships   ExportResource = "unclaimed_memberships"
 	ExportResourceMemberships            ExportResource = "memberships"
 	ExportResourceTrackingLinks          ExportResource = "tracking_links"
@@ -545,6 +546,8 @@ func NewExportResourceFromString(s string) (ExportResource, error) {
 		return ExportResourceMembers, nil
 	case "receipts":
 		return ExportResourceReceipts, nil
+	case "tax_reports":
+		return ExportResourceTaxReports, nil
 	case "unclaimed_memberships":
 		return ExportResourceUnclaimedMemberships, nil
 	case "memberships":
@@ -578,7 +581,7 @@ func (e ExportResource) Ptr() *ExportResource {
 	return &e
 }
 
-// `pending` or `processing` while the file is generated, `completed` when the download is ready, `failed` if it errored, `expired` once the file has been deleted.
+// `pending` or `processing` while generating, `completed` when finished, `failed` on error, or `expired` after Whop deletes the file.
 type ExportStatus string
 
 const (
@@ -610,7 +613,7 @@ func (e ExportStatus) Ptr() *ExportStatus {
 	return &e
 }
 
-// The resource to export, e.g. `payouts`, `receipts`, or `members`.
+// The resource to export, such as `payouts`, `receipts`, or `members`.
 type CreateExportsRequestResource string
 
 const (
@@ -641,6 +644,7 @@ const (
 	CreateExportsRequestResourceWebhooks               CreateExportsRequestResource = "webhooks"
 	CreateExportsRequestResourceMembers                CreateExportsRequestResource = "members"
 	CreateExportsRequestResourceReceipts               CreateExportsRequestResource = "receipts"
+	CreateExportsRequestResourceTaxReports             CreateExportsRequestResource = "tax_reports"
 	CreateExportsRequestResourceUnclaimedMemberships   CreateExportsRequestResource = "unclaimed_memberships"
 	CreateExportsRequestResourceMemberships            CreateExportsRequestResource = "memberships"
 	CreateExportsRequestResourceTrackingLinks          CreateExportsRequestResource = "tracking_links"
@@ -708,6 +712,8 @@ func NewCreateExportsRequestResourceFromString(s string) (CreateExportsRequestRe
 		return CreateExportsRequestResourceMembers, nil
 	case "receipts":
 		return CreateExportsRequestResourceReceipts, nil
+	case "tax_reports":
+		return CreateExportsRequestResourceTaxReports, nil
 	case "unclaimed_memberships":
 		return CreateExportsRequestResourceUnclaimedMemberships, nil
 	case "memberships":
@@ -806,6 +812,7 @@ const (
 	ListExportsRequestResourceWebhooks               ListExportsRequestResource = "webhooks"
 	ListExportsRequestResourceMembers                ListExportsRequestResource = "members"
 	ListExportsRequestResourceReceipts               ListExportsRequestResource = "receipts"
+	ListExportsRequestResourceTaxReports             ListExportsRequestResource = "tax_reports"
 	ListExportsRequestResourceUnclaimedMemberships   ListExportsRequestResource = "unclaimed_memberships"
 	ListExportsRequestResourceMemberships            ListExportsRequestResource = "memberships"
 	ListExportsRequestResourceTrackingLinks          ListExportsRequestResource = "tracking_links"
@@ -876,6 +883,8 @@ func NewListExportsRequestResourceFromString(s string) (ListExportsRequestResour
 		return ListExportsRequestResourceMembers, nil
 	case "receipts":
 		return ListExportsRequestResourceReceipts, nil
+	case "tax_reports":
+		return ListExportsRequestResourceTaxReports, nil
 	case "unclaimed_memberships":
 		return ListExportsRequestResourceUnclaimedMemberships, nil
 	case "memberships":
