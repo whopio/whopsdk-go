@@ -1127,6 +1127,190 @@ func (r RecommendedActionAdVideoPreviewCallToAction) Ptr() *RecommendedActionAdV
 }
 
 var (
+	recommendedActionAutomationPreviewFieldAutomationID = big.NewInt(1 << 0)
+	recommendedActionAutomationPreviewFieldTriggerEvent = big.NewInt(1 << 1)
+)
+
+// recommendedActionAutomationPreviewNullableFields maps the wire names of RecommendedActionAutomationPreview's nullable fields (required or optional) to their field bits.
+var recommendedActionAutomationPreviewNullableFields = map[string]*big.Int{
+	"trigger_event": recommendedActionAutomationPreviewFieldTriggerEvent,
+}
+
+type RecommendedActionAutomationPreview struct {
+	// The automation the action writes a new version of, prefixed `ato_`. The action's `workflow` steps are the changes to its draft.
+	AutomationID string `json:"automation_id" url:"automation_id"`
+	// The event that enrolls a member in the automation. `null` when members are enrolled by hand.
+	TriggerEvent *RecommendedActionAutomationPreviewTriggerEvent `json:"trigger_event,omitempty" url:"trigger_event,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (r *RecommendedActionAutomationPreview) GetAutomationID() string {
+	if r == nil {
+		return ""
+	}
+	return r.AutomationID
+}
+
+func (r *RecommendedActionAutomationPreview) GetTriggerEvent() *RecommendedActionAutomationPreviewTriggerEvent {
+	if r == nil {
+		return nil
+	}
+	return r.TriggerEvent
+}
+
+func (r *RecommendedActionAutomationPreview) GetExtraProperties() map[string]interface{} {
+	if r == nil {
+		return nil
+	}
+	return r.extraProperties
+}
+
+func (r *RecommendedActionAutomationPreview) require(field *big.Int) {
+	next := new(big.Int)
+	if r.explicitFields != nil {
+		next.Set(r.explicitFields)
+	}
+	next.Or(next, field)
+	r.explicitFields = next
+}
+
+// SetAutomationID sets the AutomationID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (r *RecommendedActionAutomationPreview) SetAutomationID(automationID string) {
+	r.AutomationID = automationID
+	r.require(recommendedActionAutomationPreviewFieldAutomationID)
+}
+
+// SetTriggerEvent sets the TriggerEvent field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (r *RecommendedActionAutomationPreview) SetTriggerEvent(triggerEvent *RecommendedActionAutomationPreviewTriggerEvent) {
+	r.TriggerEvent = triggerEvent
+	r.require(recommendedActionAutomationPreviewFieldTriggerEvent)
+}
+
+func (r *RecommendedActionAutomationPreview) UnmarshalJSON(data []byte) error {
+	type unmarshaler RecommendedActionAutomationPreview
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*r = RecommendedActionAutomationPreview(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *r)
+	if err != nil {
+		return err
+	}
+	r.extraProperties = extraProperties
+	presentFields, err := internal.ExplicitFieldsFromJSON(data, recommendedActionAutomationPreviewNullableFields)
+	if err != nil {
+		return err
+	}
+	if presentFields != nil {
+		r.require(presentFields)
+	}
+	r.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (r *RecommendedActionAutomationPreview) MarshalJSON() ([]byte, error) {
+	type embed RecommendedActionAutomationPreview
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*r),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, r.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (r *RecommendedActionAutomationPreview) String() string {
+	if r == nil {
+		return "<nil>"
+	}
+	if len(r.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(r.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(r); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", r)
+}
+
+// The event that enrolls a member in the automation. `null` when members are enrolled by hand.
+type RecommendedActionAutomationPreviewTriggerEvent string
+
+const (
+	RecommendedActionAutomationPreviewTriggerEventPaymentSucceeded                   RecommendedActionAutomationPreviewTriggerEvent = "payment.succeeded"
+	RecommendedActionAutomationPreviewTriggerEventPaymentFailed                      RecommendedActionAutomationPreviewTriggerEvent = "payment.failed"
+	RecommendedActionAutomationPreviewTriggerEventMembershipActivated                RecommendedActionAutomationPreviewTriggerEvent = "membership.activated"
+	RecommendedActionAutomationPreviewTriggerEventMembershipTrialEndingSoon          RecommendedActionAutomationPreviewTriggerEvent = "membership.trial_ending_soon"
+	RecommendedActionAutomationPreviewTriggerEventMembershipCancelAtPeriodEndChanged RecommendedActionAutomationPreviewTriggerEvent = "membership.cancel_at_period_end_changed"
+	RecommendedActionAutomationPreviewTriggerEventMemberCreated                      RecommendedActionAutomationPreviewTriggerEvent = "member.created"
+	RecommendedActionAutomationPreviewTriggerEventInvoiceCreated                     RecommendedActionAutomationPreviewTriggerEvent = "invoice.created"
+	RecommendedActionAutomationPreviewTriggerEventInvoicePaid                        RecommendedActionAutomationPreviewTriggerEvent = "invoice.paid"
+	RecommendedActionAutomationPreviewTriggerEventInvoicePastDue                     RecommendedActionAutomationPreviewTriggerEvent = "invoice.past_due"
+	RecommendedActionAutomationPreviewTriggerEventRefundCreated                      RecommendedActionAutomationPreviewTriggerEvent = "refund.created"
+	RecommendedActionAutomationPreviewTriggerEventDisputeCreated                     RecommendedActionAutomationPreviewTriggerEvent = "dispute.created"
+	RecommendedActionAutomationPreviewTriggerEventResolutionCenterCaseCreated        RecommendedActionAutomationPreviewTriggerEvent = "resolution_center_case.created"
+	RecommendedActionAutomationPreviewTriggerEventResolutionCenterCaseDecided        RecommendedActionAutomationPreviewTriggerEvent = "resolution_center_case.decided"
+	RecommendedActionAutomationPreviewTriggerEventCourseLessonInteractionCompleted   RecommendedActionAutomationPreviewTriggerEvent = "course_lesson_interaction.completed"
+	RecommendedActionAutomationPreviewTriggerEventEventsCreated                      RecommendedActionAutomationPreviewTriggerEvent = "events.created"
+	RecommendedActionAutomationPreviewTriggerEventShipmentCreated                    RecommendedActionAutomationPreviewTriggerEvent = "shipment.created"
+	RecommendedActionAutomationPreviewTriggerEventShipmentUpdated                    RecommendedActionAutomationPreviewTriggerEvent = "shipment.updated"
+)
+
+func NewRecommendedActionAutomationPreviewTriggerEventFromString(s string) (RecommendedActionAutomationPreviewTriggerEvent, error) {
+	switch s {
+	case "payment.succeeded":
+		return RecommendedActionAutomationPreviewTriggerEventPaymentSucceeded, nil
+	case "payment.failed":
+		return RecommendedActionAutomationPreviewTriggerEventPaymentFailed, nil
+	case "membership.activated":
+		return RecommendedActionAutomationPreviewTriggerEventMembershipActivated, nil
+	case "membership.trial_ending_soon":
+		return RecommendedActionAutomationPreviewTriggerEventMembershipTrialEndingSoon, nil
+	case "membership.cancel_at_period_end_changed":
+		return RecommendedActionAutomationPreviewTriggerEventMembershipCancelAtPeriodEndChanged, nil
+	case "member.created":
+		return RecommendedActionAutomationPreviewTriggerEventMemberCreated, nil
+	case "invoice.created":
+		return RecommendedActionAutomationPreviewTriggerEventInvoiceCreated, nil
+	case "invoice.paid":
+		return RecommendedActionAutomationPreviewTriggerEventInvoicePaid, nil
+	case "invoice.past_due":
+		return RecommendedActionAutomationPreviewTriggerEventInvoicePastDue, nil
+	case "refund.created":
+		return RecommendedActionAutomationPreviewTriggerEventRefundCreated, nil
+	case "dispute.created":
+		return RecommendedActionAutomationPreviewTriggerEventDisputeCreated, nil
+	case "resolution_center_case.created":
+		return RecommendedActionAutomationPreviewTriggerEventResolutionCenterCaseCreated, nil
+	case "resolution_center_case.decided":
+		return RecommendedActionAutomationPreviewTriggerEventResolutionCenterCaseDecided, nil
+	case "course_lesson_interaction.completed":
+		return RecommendedActionAutomationPreviewTriggerEventCourseLessonInteractionCompleted, nil
+	case "events.created":
+		return RecommendedActionAutomationPreviewTriggerEventEventsCreated, nil
+	case "shipment.created":
+		return RecommendedActionAutomationPreviewTriggerEventShipmentCreated, nil
+	case "shipment.updated":
+		return RecommendedActionAutomationPreviewTriggerEventShipmentUpdated, nil
+	}
+	var t RecommendedActionAutomationPreviewTriggerEvent
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (r RecommendedActionAutomationPreviewTriggerEvent) Ptr() *RecommendedActionAutomationPreviewTriggerEvent {
+	return &r
+}
+
+var (
 	recommendedActionChangedResourceFieldID           = big.NewInt(1 << 0)
 	recommendedActionChangedResourceFieldResourceType = big.NewInt(1 << 1)
 )
@@ -1624,12 +1808,13 @@ func (r *RecommendedActionEmailPreview) String() string {
 	return fmt.Sprintf("%#v", r)
 }
 
-// The change a recommended action makes when it runs, to show before running it. A website change has `app_id`. A checkout change has `plan_id`. An email has `html`. A video ad has `video_url`. New shapes can be added, so skip a preview you do not recognize.
+// The change a recommended action makes when it runs, to show before running it. A website change has `app_id`. A checkout change has `plan_id`. An email has `html`. A video ad has `video_url`. A new version of an automation has `automation_id`. New shapes can be added, so skip a preview you do not recognize.
 type RecommendedActionPreview struct {
 	RecommendedActionWebsitePreview        *RecommendedActionWebsitePreview
 	RecommendedActionCheckoutChangePreview *RecommendedActionCheckoutChangePreview
 	RecommendedActionEmailPreview          *RecommendedActionEmailPreview
 	RecommendedActionAdVideoPreview        *RecommendedActionAdVideoPreview
+	RecommendedActionAutomationPreview     *RecommendedActionAutomationPreview
 
 	typ string
 }
@@ -1660,6 +1845,13 @@ func (r *RecommendedActionPreview) GetRecommendedActionAdVideoPreview() *Recomme
 		return nil
 	}
 	return r.RecommendedActionAdVideoPreview
+}
+
+func (r *RecommendedActionPreview) GetRecommendedActionAutomationPreview() *RecommendedActionAutomationPreview {
+	if r == nil {
+		return nil
+	}
+	return r.RecommendedActionAutomationPreview
 }
 
 func (r *RecommendedActionPreview) UnmarshalJSON(data []byte) error {
@@ -1695,6 +1887,14 @@ func (r *RecommendedActionPreview) UnmarshalJSON(data []byte) error {
 			return nil
 		}
 	}
+	if internal.MatchesObjectKeys(data, []string{"automation_id", "trigger_event"}, []string{"automation_id"}) {
+		valueRecommendedActionAutomationPreview := new(RecommendedActionAutomationPreview)
+		if err := json.Unmarshal(data, &valueRecommendedActionAutomationPreview); err == nil {
+			r.typ = "RecommendedActionAutomationPreview"
+			r.RecommendedActionAutomationPreview = valueRecommendedActionAutomationPreview
+			return nil
+		}
+	}
 	if internal.HasObjectKeys(data, []string{"app_id", "changed_resources", "draft_build_id", "page_paths"}) {
 		valueRecommendedActionWebsitePreview := new(RecommendedActionWebsitePreview)
 		if err := json.Unmarshal(data, &valueRecommendedActionWebsitePreview); err == nil {
@@ -1727,6 +1927,14 @@ func (r *RecommendedActionPreview) UnmarshalJSON(data []byte) error {
 			return nil
 		}
 	}
+	if internal.HasObjectKeys(data, []string{"automation_id"}) {
+		valueRecommendedActionAutomationPreview := new(RecommendedActionAutomationPreview)
+		if err := json.Unmarshal(data, &valueRecommendedActionAutomationPreview); err == nil {
+			r.typ = "RecommendedActionAutomationPreview"
+			r.RecommendedActionAutomationPreview = valueRecommendedActionAutomationPreview
+			return nil
+		}
+	}
 	valueRecommendedActionWebsitePreview := new(RecommendedActionWebsitePreview)
 	if err := json.Unmarshal(data, &valueRecommendedActionWebsitePreview); err == nil {
 		r.typ = "RecommendedActionWebsitePreview"
@@ -1751,6 +1959,12 @@ func (r *RecommendedActionPreview) UnmarshalJSON(data []byte) error {
 		r.RecommendedActionAdVideoPreview = valueRecommendedActionAdVideoPreview
 		return nil
 	}
+	valueRecommendedActionAutomationPreview := new(RecommendedActionAutomationPreview)
+	if err := json.Unmarshal(data, &valueRecommendedActionAutomationPreview); err == nil {
+		r.typ = "RecommendedActionAutomationPreview"
+		r.RecommendedActionAutomationPreview = valueRecommendedActionAutomationPreview
+		return nil
+	}
 	return fmt.Errorf("%s cannot be deserialized as a %T", data, r)
 }
 
@@ -1767,6 +1981,9 @@ func (r RecommendedActionPreview) MarshalJSON() ([]byte, error) {
 	if r.typ == "RecommendedActionAdVideoPreview" || r.RecommendedActionAdVideoPreview != nil {
 		return json.Marshal(r.RecommendedActionAdVideoPreview)
 	}
+	if r.typ == "RecommendedActionAutomationPreview" || r.RecommendedActionAutomationPreview != nil {
+		return json.Marshal(r.RecommendedActionAutomationPreview)
+	}
 	return nil, fmt.Errorf("type %T does not include a non-empty union type", r)
 }
 
@@ -1775,6 +1992,7 @@ type RecommendedActionPreviewVisitor interface {
 	VisitRecommendedActionCheckoutChangePreview(*RecommendedActionCheckoutChangePreview) error
 	VisitRecommendedActionEmailPreview(*RecommendedActionEmailPreview) error
 	VisitRecommendedActionAdVideoPreview(*RecommendedActionAdVideoPreview) error
+	VisitRecommendedActionAutomationPreview(*RecommendedActionAutomationPreview) error
 }
 
 func (r *RecommendedActionPreview) Accept(visitor RecommendedActionPreviewVisitor) error {
@@ -1789,6 +2007,9 @@ func (r *RecommendedActionPreview) Accept(visitor RecommendedActionPreviewVisito
 	}
 	if r.typ == "RecommendedActionAdVideoPreview" || r.RecommendedActionAdVideoPreview != nil {
 		return visitor.VisitRecommendedActionAdVideoPreview(r.RecommendedActionAdVideoPreview)
+	}
+	if r.typ == "RecommendedActionAutomationPreview" || r.RecommendedActionAutomationPreview != nil {
+		return visitor.VisitRecommendedActionAutomationPreview(r.RecommendedActionAutomationPreview)
 	}
 	return fmt.Errorf("type %T does not include a non-empty union type", r)
 }
@@ -2010,6 +2231,8 @@ type RecommendedActionType string
 const (
 	RecommendedActionTypeCreateMessageAutomation   RecommendedActionType = "create_message_automation"
 	RecommendedActionTypeCreateEmailAutomation     RecommendedActionType = "create_email_automation"
+	RecommendedActionTypeOptimizeMessageAutomation RecommendedActionType = "optimize_message_automation"
+	RecommendedActionTypeOptimizeEmailAutomation   RecommendedActionType = "optimize_email_automation"
 	RecommendedActionTypeImproveLandingPage        RecommendedActionType = "improve_landing_page"
 	RecommendedActionTypeFixBrokenWebsite          RecommendedActionType = "fix_broken_website"
 	RecommendedActionTypeImproveSeo                RecommendedActionType = "improve_seo"
@@ -2029,6 +2252,10 @@ func NewRecommendedActionTypeFromString(s string) (RecommendedActionType, error)
 		return RecommendedActionTypeCreateMessageAutomation, nil
 	case "create_email_automation":
 		return RecommendedActionTypeCreateEmailAutomation, nil
+	case "optimize_message_automation":
+		return RecommendedActionTypeOptimizeMessageAutomation, nil
+	case "optimize_email_automation":
+		return RecommendedActionTypeOptimizeEmailAutomation, nil
 	case "improve_landing_page":
 		return RecommendedActionTypeImproveLandingPage, nil
 	case "fix_broken_website":

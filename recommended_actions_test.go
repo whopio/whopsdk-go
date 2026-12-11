@@ -2737,6 +2737,149 @@ func TestSettersMarkExplicitRecommendedActionAdVideoPreview(t *testing.T) {
 
 }
 
+func TestSettersRecommendedActionAutomationPreview(t *testing.T) {
+	t.Run("SetAutomationID", func(t *testing.T) {
+		obj := &RecommendedActionAutomationPreview{}
+		var fernTestValueAutomationID string
+		obj.SetAutomationID(fernTestValueAutomationID)
+		assert.Equal(t, fernTestValueAutomationID, obj.AutomationID)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetTriggerEvent", func(t *testing.T) {
+		obj := &RecommendedActionAutomationPreview{}
+		var fernTestValueTriggerEvent *RecommendedActionAutomationPreviewTriggerEvent
+		obj.SetTriggerEvent(fernTestValueTriggerEvent)
+		assert.Equal(t, fernTestValueTriggerEvent, obj.TriggerEvent)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+}
+
+func TestGettersRecommendedActionAutomationPreview(t *testing.T) {
+	t.Run("GetAutomationID", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &RecommendedActionAutomationPreview{}
+		var expected string
+		obj.AutomationID = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetAutomationID(), "getter should return the property value")
+	})
+
+	t.Run("GetAutomationID_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *RecommendedActionAutomationPreview
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetAutomationID() // Should return zero value
+	})
+
+	t.Run("GetTriggerEvent", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &RecommendedActionAutomationPreview{}
+		var expected *RecommendedActionAutomationPreviewTriggerEvent
+		obj.TriggerEvent = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetTriggerEvent(), "getter should return the property value")
+	})
+
+	t.Run("GetTriggerEvent_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &RecommendedActionAutomationPreview{}
+		obj.TriggerEvent = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetTriggerEvent(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetTriggerEvent_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *RecommendedActionAutomationPreview
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetTriggerEvent() // Should return zero value
+	})
+
+}
+
+func TestSettersMarkExplicitRecommendedActionAutomationPreview(t *testing.T) {
+	t.Run("SetAutomationID_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &RecommendedActionAutomationPreview{}
+		var fernTestValueAutomationID string
+
+		// Act
+		obj.SetAutomationID(fernTestValueAutomationID)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetTriggerEvent_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &RecommendedActionAutomationPreview{}
+		var fernTestValueTriggerEvent *RecommendedActionAutomationPreviewTriggerEvent
+
+		// Act
+		obj.SetTriggerEvent(fernTestValueTriggerEvent)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+}
+
 func TestSettersRecommendedActionChangedResource(t *testing.T) {
 	t.Run("SetID", func(t *testing.T) {
 		obj := &RecommendedActionChangedResource{}
@@ -3574,6 +3717,39 @@ func TestGettersRecommendedActionPreview(t *testing.T) {
 			}
 		}()
 		_ = obj.GetRecommendedActionAdVideoPreview() // Should return zero value
+	})
+
+	t.Run("GetRecommendedActionAutomationPreview", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &RecommendedActionPreview{}
+		var expected *RecommendedActionAutomationPreview
+		obj.RecommendedActionAutomationPreview = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetRecommendedActionAutomationPreview(), "getter should return the property value")
+	})
+
+	t.Run("GetRecommendedActionAutomationPreview_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &RecommendedActionPreview{}
+		obj.RecommendedActionAutomationPreview = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetRecommendedActionAutomationPreview(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetRecommendedActionAutomationPreview_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *RecommendedActionPreview
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetRecommendedActionAutomationPreview() // Should return zero value
 	})
 
 }
@@ -5887,6 +6063,39 @@ func TestJSONMarshalingRecommendedActionAdVideoPreview(t *testing.T) {
 	})
 }
 
+func TestJSONMarshalingRecommendedActionAutomationPreview(t *testing.T) {
+	t.Run("MarshalUnmarshal", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &RecommendedActionAutomationPreview{}
+
+		// Act - Marshal to JSON
+		data, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed")
+		assert.NotNil(t, data, "marshaled data should not be nil")
+		assert.NotEmpty(t, data, "marshaled data should not be empty")
+
+		// Unmarshal back and verify round-trip
+		var unmarshaled RecommendedActionAutomationPreview
+		err = json.Unmarshal(data, &unmarshaled)
+		assert.NoError(t, err, "round-trip unmarshal should succeed")
+	})
+
+	t.Run("UnmarshalInvalidJSON", func(t *testing.T) {
+		t.Parallel()
+		var obj RecommendedActionAutomationPreview
+		err := json.Unmarshal([]byte(`{invalid json}`), &obj)
+		assert.Error(t, err, "unmarshaling invalid JSON should return an error")
+	})
+
+	t.Run("UnmarshalEmptyObject", func(t *testing.T) {
+		t.Parallel()
+		var obj RecommendedActionAutomationPreview
+		err := json.Unmarshal([]byte(`{}`), &obj)
+		assert.NoError(t, err, "unmarshaling empty object should succeed")
+	})
+}
+
 func TestJSONMarshalingRecommendedActionChangedResource(t *testing.T) {
 	t.Run("MarshalUnmarshal", func(t *testing.T) {
 		t.Parallel()
@@ -6362,6 +6571,49 @@ func TestRequiredNullableRoundTripRecommendedAction(t *testing.T) {
 	})
 }
 
+func TestRequiredNullableRoundTripRecommendedActionAutomationPreview(t *testing.T) {
+	requiredNullableKeys := []string{
+		"trigger_event",
+	}
+	marshalToMap := func(t *testing.T, obj *RecommendedActionAutomationPreview) map[string]json.RawMessage {
+		data, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed")
+		var result map[string]json.RawMessage
+		require.NoError(t, json.Unmarshal(data, &result), "marshaled data should be a JSON object")
+		return result
+	}
+
+	t.Run("NullPreserved", func(t *testing.T) {
+		t.Parallel()
+		var obj RecommendedActionAutomationPreview
+		require.NoError(t, json.Unmarshal([]byte(`{"trigger_event":null}`), &obj))
+		result := marshalToMap(t, &obj)
+		for _, key := range requiredNullableKeys {
+			value, ok := result[key]
+			require.True(t, ok, "required nullable field %q received as null should be present in the output", key)
+			assert.Equal(t, "null", string(value), "required nullable field %q received as null should be null in the output", key)
+		}
+	})
+
+	t.Run("AbsentStaysAbsent", func(t *testing.T) {
+		t.Parallel()
+		var obj RecommendedActionAutomationPreview
+		require.NoError(t, json.Unmarshal([]byte(`{}`), &obj))
+		result := marshalToMap(t, &obj)
+		for _, key := range requiredNullableKeys {
+			assert.NotContains(t, result, key, "required nullable field %q absent from the input should be absent from the output", key)
+		}
+	})
+
+	t.Run("FreshValueOmits", func(t *testing.T) {
+		t.Parallel()
+		result := marshalToMap(t, &RecommendedActionAutomationPreview{})
+		for _, key := range requiredNullableKeys {
+			assert.NotContains(t, result, key, "required nullable field %q should be omitted from a freshly constructed value", key)
+		}
+	})
+}
+
 func TestRequiredNullableRoundTripRecommendedActionCheckoutPreviewSide(t *testing.T) {
 	requiredNullableKeys := []string{
 		"branding",
@@ -6697,6 +6949,22 @@ func TestStringRecommendedActionAdVideoPreview(t *testing.T) {
 	t.Run("StringMethod_NilReceiver", func(t *testing.T) {
 		t.Parallel()
 		var obj *RecommendedActionAdVideoPreview
+		result := obj.String()
+		assert.Equal(t, "<nil>", result, "String() should return <nil> for nil receiver")
+	})
+}
+
+func TestStringRecommendedActionAutomationPreview(t *testing.T) {
+	t.Run("StringMethod", func(t *testing.T) {
+		t.Parallel()
+		obj := &RecommendedActionAutomationPreview{}
+		result := obj.String()
+		assert.NotEmpty(t, result, "String() should return a non-empty representation")
+	})
+
+	t.Run("StringMethod_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *RecommendedActionAutomationPreview
 		result := obj.String()
 		assert.Equal(t, "<nil>", result, "String() should return <nil> for nil receiver")
 	})
@@ -7113,6 +7381,140 @@ func TestEnumRecommendedActionAdVideoPreviewCallToAction(t *testing.T) {
 	})
 }
 
+func TestEnumRecommendedActionAutomationPreviewTriggerEvent(t *testing.T) {
+	t.Run("NewFromString_payment_succeeded", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewRecommendedActionAutomationPreviewTriggerEventFromString("payment.succeeded")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, RecommendedActionAutomationPreviewTriggerEvent("payment.succeeded"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_payment_failed", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewRecommendedActionAutomationPreviewTriggerEventFromString("payment.failed")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, RecommendedActionAutomationPreviewTriggerEvent("payment.failed"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_membership_activated", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewRecommendedActionAutomationPreviewTriggerEventFromString("membership.activated")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, RecommendedActionAutomationPreviewTriggerEvent("membership.activated"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_membership_trial_ending_soon", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewRecommendedActionAutomationPreviewTriggerEventFromString("membership.trial_ending_soon")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, RecommendedActionAutomationPreviewTriggerEvent("membership.trial_ending_soon"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_membership_cancel_at_period_end_changed", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewRecommendedActionAutomationPreviewTriggerEventFromString("membership.cancel_at_period_end_changed")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, RecommendedActionAutomationPreviewTriggerEvent("membership.cancel_at_period_end_changed"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_member_created", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewRecommendedActionAutomationPreviewTriggerEventFromString("member.created")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, RecommendedActionAutomationPreviewTriggerEvent("member.created"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_invoice_created", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewRecommendedActionAutomationPreviewTriggerEventFromString("invoice.created")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, RecommendedActionAutomationPreviewTriggerEvent("invoice.created"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_invoice_paid", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewRecommendedActionAutomationPreviewTriggerEventFromString("invoice.paid")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, RecommendedActionAutomationPreviewTriggerEvent("invoice.paid"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_invoice_past_due", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewRecommendedActionAutomationPreviewTriggerEventFromString("invoice.past_due")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, RecommendedActionAutomationPreviewTriggerEvent("invoice.past_due"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_refund_created", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewRecommendedActionAutomationPreviewTriggerEventFromString("refund.created")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, RecommendedActionAutomationPreviewTriggerEvent("refund.created"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_dispute_created", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewRecommendedActionAutomationPreviewTriggerEventFromString("dispute.created")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, RecommendedActionAutomationPreviewTriggerEvent("dispute.created"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_resolution_center_case_created", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewRecommendedActionAutomationPreviewTriggerEventFromString("resolution_center_case.created")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, RecommendedActionAutomationPreviewTriggerEvent("resolution_center_case.created"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_resolution_center_case_decided", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewRecommendedActionAutomationPreviewTriggerEventFromString("resolution_center_case.decided")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, RecommendedActionAutomationPreviewTriggerEvent("resolution_center_case.decided"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_course_lesson_interaction_completed", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewRecommendedActionAutomationPreviewTriggerEventFromString("course_lesson_interaction.completed")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, RecommendedActionAutomationPreviewTriggerEvent("course_lesson_interaction.completed"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_events_created", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewRecommendedActionAutomationPreviewTriggerEventFromString("events.created")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, RecommendedActionAutomationPreviewTriggerEvent("events.created"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_shipment_created", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewRecommendedActionAutomationPreviewTriggerEventFromString("shipment.created")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, RecommendedActionAutomationPreviewTriggerEvent("shipment.created"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_shipment_updated", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewRecommendedActionAutomationPreviewTriggerEventFromString("shipment.updated")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, RecommendedActionAutomationPreviewTriggerEvent("shipment.updated"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_Invalid", func(t *testing.T) {
+		_, err := NewRecommendedActionAutomationPreviewTriggerEventFromString("invalid_value_that_does_not_exist")
+		assert.Error(t, err)
+	})
+
+	t.Run("Ptr", func(t *testing.T) {
+		val, err := NewRecommendedActionAutomationPreviewTriggerEventFromString("payment.succeeded")
+		assert.NoError(t, err)
+		ptr := val.Ptr()
+		assert.NotNil(t, ptr)
+		assert.Equal(t, val, *ptr)
+	})
+}
+
 func TestEnumRecommendedActionChangedResourceResourceType(t *testing.T) {
 	t.Run("NewFromString_variant", func(t *testing.T) {
 		t.Parallel()
@@ -7248,6 +7650,20 @@ func TestEnumRecommendedActionType(t *testing.T) {
 		val, err := NewRecommendedActionTypeFromString("create_email_automation")
 		assert.NoError(t, err, "valid enum value should not return error")
 		assert.Equal(t, RecommendedActionType("create_email_automation"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_optimize_message_automation", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewRecommendedActionTypeFromString("optimize_message_automation")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, RecommendedActionType("optimize_message_automation"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_optimize_email_automation", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewRecommendedActionTypeFromString("optimize_email_automation")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, RecommendedActionType("optimize_email_automation"), val, "enum value should match expected wire value")
 	})
 
 	t.Run("NewFromString_improve_landing_page", func(t *testing.T) {
@@ -7551,6 +7967,29 @@ func TestExtraPropertiesRecommendedActionAdVideoPreview(t *testing.T) {
 	t.Run("GetExtraProperties_NilReceiver", func(t *testing.T) {
 		t.Parallel()
 		var obj *RecommendedActionAdVideoPreview
+		extraProps := obj.GetExtraProperties()
+		assert.Nil(t, extraProps, "nil receiver should return nil without panicking")
+	})
+}
+
+func TestExtraPropertiesRecommendedActionAutomationPreview(t *testing.T) {
+	t.Run("GetExtraProperties", func(t *testing.T) {
+		t.Parallel()
+		obj := &RecommendedActionAutomationPreview{}
+		// Should not panic when calling GetExtraProperties()
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("GetExtraProperties() panicked: %v", r)
+			}
+		}()
+		extraProps := obj.GetExtraProperties()
+		// Result can be nil or an empty/non-empty map
+		_ = extraProps
+	})
+
+	t.Run("GetExtraProperties_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *RecommendedActionAutomationPreview
 		extraProps := obj.GetExtraProperties()
 		assert.Nil(t, extraProps, "nil receiver should return nil without panicking")
 	})
