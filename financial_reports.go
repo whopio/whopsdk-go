@@ -1992,6 +1992,7 @@ const (
 	RetrieveFinancialReportsResponseRowsItemLineCategoryCapitalWithholdingReversal                  RetrieveFinancialReportsResponseRowsItemLineCategory = "capital_withholding_reversal"
 	RetrieveFinancialReportsResponseRowsItemLineCategoryCardInterchange                             RetrieveFinancialReportsResponseRowsItemLineCategory = "card_interchange"
 	RetrieveFinancialReportsResponseRowsItemLineCategoryCardInterchangeReceivable                   RetrieveFinancialReportsResponseRowsItemLineCategory = "card_interchange_receivable"
+	RetrieveFinancialReportsResponseRowsItemLineCategoryCardIssuingFee                              RetrieveFinancialReportsResponseRowsItemLineCategory = "card_issuing_fee"
 	RetrieveFinancialReportsResponseRowsItemLineCategoryCardLoadDeposit                             RetrieveFinancialReportsResponseRowsItemLineCategory = "card_load_deposit"
 	RetrieveFinancialReportsResponseRowsItemLineCategoryCardLoadTransfer                            RetrieveFinancialReportsResponseRowsItemLineCategory = "card_load_transfer"
 	RetrieveFinancialReportsResponseRowsItemLineCategoryCardSpendAuthorization                      RetrieveFinancialReportsResponseRowsItemLineCategory = "card_spend_authorization"
@@ -2179,6 +2180,7 @@ const (
 	RetrieveFinancialReportsResponseRowsItemLineCategoryPspBankPullClearing                         RetrieveFinancialReportsResponseRowsItemLineCategory = "psp_bank_pull_clearing"
 	RetrieveFinancialReportsResponseRowsItemLineCategoryPspBankPullSettlement                       RetrieveFinancialReportsResponseRowsItemLineCategory = "psp_bank_pull_settlement"
 	RetrieveFinancialReportsResponseRowsItemLineCategoryPspBillingFee                               RetrieveFinancialReportsResponseRowsItemLineCategory = "psp_billing_fee"
+	RetrieveFinancialReportsResponseRowsItemLineCategoryPspCardIssuingFee                           RetrieveFinancialReportsResponseRowsItemLineCategory = "psp_card_issuing_fee"
 	RetrieveFinancialReportsResponseRowsItemLineCategoryPspClawbackFee                              RetrieveFinancialReportsResponseRowsItemLineCategory = "psp_clawback_fee"
 	RetrieveFinancialReportsResponseRowsItemLineCategoryPspClawbackSettlement                       RetrieveFinancialReportsResponseRowsItemLineCategory = "psp_clawback_settlement"
 	RetrieveFinancialReportsResponseRowsItemLineCategoryPspClawbackSettlementReversal               RetrieveFinancialReportsResponseRowsItemLineCategory = "psp_clawback_settlement_reversal"
@@ -2410,6 +2412,8 @@ func NewRetrieveFinancialReportsResponseRowsItemLineCategoryFromString(s string)
 		return RetrieveFinancialReportsResponseRowsItemLineCategoryCardInterchange, nil
 	case "card_interchange_receivable":
 		return RetrieveFinancialReportsResponseRowsItemLineCategoryCardInterchangeReceivable, nil
+	case "card_issuing_fee":
+		return RetrieveFinancialReportsResponseRowsItemLineCategoryCardIssuingFee, nil
 	case "card_load_deposit":
 		return RetrieveFinancialReportsResponseRowsItemLineCategoryCardLoadDeposit, nil
 	case "card_load_transfer":
@@ -2784,6 +2788,8 @@ func NewRetrieveFinancialReportsResponseRowsItemLineCategoryFromString(s string)
 		return RetrieveFinancialReportsResponseRowsItemLineCategoryPspBankPullSettlement, nil
 	case "psp_billing_fee":
 		return RetrieveFinancialReportsResponseRowsItemLineCategoryPspBillingFee, nil
+	case "psp_card_issuing_fee":
+		return RetrieveFinancialReportsResponseRowsItemLineCategoryPspCardIssuingFee, nil
 	case "psp_clawback_fee":
 		return RetrieveFinancialReportsResponseRowsItemLineCategoryPspClawbackFee, nil
 	case "psp_clawback_settlement":

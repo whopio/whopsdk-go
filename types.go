@@ -29059,6 +29059,8 @@ const (
 	LedgerActivityLineTypeCardInterchange                             LedgerActivityLineType = "card_interchange"
 	LedgerActivityLineTypePlatformInterchangeShareExpense             LedgerActivityLineType = "platform_interchange_share_expense"
 	LedgerActivityLineTypePlatformInterchangeSharePayable             LedgerActivityLineType = "platform_interchange_share_payable"
+	LedgerActivityLineTypeCardIssuingFee                              LedgerActivityLineType = "card_issuing_fee"
+	LedgerActivityLineTypePspCardIssuingFee                           LedgerActivityLineType = "psp_card_issuing_fee"
 	LedgerActivityLineTypeAccountSettlement                           LedgerActivityLineType = "account_settlement"
 	LedgerActivityLineTypeCurrencyConversionOutgoing                  LedgerActivityLineType = "currency_conversion_outgoing"
 	LedgerActivityLineTypeCurrencyConversionIncoming                  LedgerActivityLineType = "currency_conversion_incoming"
@@ -29577,6 +29579,10 @@ func NewLedgerActivityLineTypeFromString(s string) (LedgerActivityLineType, erro
 		return LedgerActivityLineTypePlatformInterchangeShareExpense, nil
 	case "platform_interchange_share_payable":
 		return LedgerActivityLineTypePlatformInterchangeSharePayable, nil
+	case "card_issuing_fee":
+		return LedgerActivityLineTypeCardIssuingFee, nil
+	case "psp_card_issuing_fee":
+		return LedgerActivityLineTypePspCardIssuingFee, nil
 	case "account_settlement":
 		return LedgerActivityLineTypeAccountSettlement, nil
 	case "currency_conversion_outgoing":
