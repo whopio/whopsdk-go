@@ -1321,6 +1321,7 @@ type WebhookEventsItem string
 
 const (
 	WebhookEventsItemAccountUpdated                        WebhookEventsItem = "account.updated"
+	WebhookEventsItemAccountDeleted                        WebhookEventsItem = "account.deleted"
 	WebhookEventsItemAccountFinancingApproved              WebhookEventsItem = "account.financing_approved"
 	WebhookEventsItemAccountFinancingDenied                WebhookEventsItem = "account.financing_denied"
 	WebhookEventsItemAccountFinancingDisabled              WebhookEventsItem = "account.financing_disabled"
@@ -1451,6 +1452,8 @@ func NewWebhookEventsItemFromString(s string) (WebhookEventsItem, error) {
 	switch s {
 	case "account.updated":
 		return WebhookEventsItemAccountUpdated, nil
+	case "account.deleted":
+		return WebhookEventsItemAccountDeleted, nil
 	case "account.financing_approved":
 		return WebhookEventsItemAccountFinancingApproved, nil
 	case "account.financing_denied":
@@ -2121,6 +2124,7 @@ type WebhookListItemEventsItem string
 
 const (
 	WebhookListItemEventsItemAccountUpdated                        WebhookListItemEventsItem = "account.updated"
+	WebhookListItemEventsItemAccountDeleted                        WebhookListItemEventsItem = "account.deleted"
 	WebhookListItemEventsItemAccountFinancingApproved              WebhookListItemEventsItem = "account.financing_approved"
 	WebhookListItemEventsItemAccountFinancingDenied                WebhookListItemEventsItem = "account.financing_denied"
 	WebhookListItemEventsItemAccountFinancingDisabled              WebhookListItemEventsItem = "account.financing_disabled"
@@ -2251,6 +2255,8 @@ func NewWebhookListItemEventsItemFromString(s string) (WebhookListItemEventsItem
 	switch s {
 	case "account.updated":
 		return WebhookListItemEventsItemAccountUpdated, nil
+	case "account.deleted":
+		return WebhookListItemEventsItemAccountDeleted, nil
 	case "account.financing_approved":
 		return WebhookListItemEventsItemAccountFinancingApproved, nil
 	case "account.financing_denied":
@@ -2513,6 +2519,7 @@ type WebhookTestableEventsItem string
 
 const (
 	WebhookTestableEventsItemAccountUpdated                        WebhookTestableEventsItem = "account.updated"
+	WebhookTestableEventsItemAccountDeleted                        WebhookTestableEventsItem = "account.deleted"
 	WebhookTestableEventsItemAccountFinancingApproved              WebhookTestableEventsItem = "account.financing_approved"
 	WebhookTestableEventsItemAccountFinancingDenied                WebhookTestableEventsItem = "account.financing_denied"
 	WebhookTestableEventsItemAccountFinancingDisabled              WebhookTestableEventsItem = "account.financing_disabled"
@@ -2643,6 +2650,8 @@ func NewWebhookTestableEventsItemFromString(s string) (WebhookTestableEventsItem
 	switch s {
 	case "account.updated":
 		return WebhookTestableEventsItemAccountUpdated, nil
+	case "account.deleted":
+		return WebhookTestableEventsItemAccountDeleted, nil
 	case "account.financing_approved":
 		return WebhookTestableEventsItemAccountFinancingApproved, nil
 	case "account.financing_denied":
@@ -2904,6 +2913,7 @@ type CreateWebhooksRequestEventsItem string
 
 const (
 	CreateWebhooksRequestEventsItemAccountUpdated                     CreateWebhooksRequestEventsItem = "account.updated"
+	CreateWebhooksRequestEventsItemAccountDeleted                     CreateWebhooksRequestEventsItem = "account.deleted"
 	CreateWebhooksRequestEventsItemAccountFinancingApproved           CreateWebhooksRequestEventsItem = "account.financing_approved"
 	CreateWebhooksRequestEventsItemAccountFinancingDenied             CreateWebhooksRequestEventsItem = "account.financing_denied"
 	CreateWebhooksRequestEventsItemAccountFinancingDisabled           CreateWebhooksRequestEventsItem = "account.financing_disabled"
@@ -3015,6 +3025,8 @@ func NewCreateWebhooksRequestEventsItemFromString(s string) (CreateWebhooksReque
 	switch s {
 	case "account.updated":
 		return CreateWebhooksRequestEventsItemAccountUpdated, nil
+	case "account.deleted":
+		return CreateWebhooksRequestEventsItemAccountDeleted, nil
 	case "account.financing_approved":
 		return CreateWebhooksRequestEventsItemAccountFinancingApproved, nil
 	case "account.financing_denied":
@@ -3342,6 +3354,7 @@ type ListDeliveriesWebhooksRequestEventsItem string
 
 const (
 	ListDeliveriesWebhooksRequestEventsItemAccountUpdated                        ListDeliveriesWebhooksRequestEventsItem = "account.updated"
+	ListDeliveriesWebhooksRequestEventsItemAccountDeleted                        ListDeliveriesWebhooksRequestEventsItem = "account.deleted"
 	ListDeliveriesWebhooksRequestEventsItemAccountFinancingApproved              ListDeliveriesWebhooksRequestEventsItem = "account.financing_approved"
 	ListDeliveriesWebhooksRequestEventsItemAccountFinancingDenied                ListDeliveriesWebhooksRequestEventsItem = "account.financing_denied"
 	ListDeliveriesWebhooksRequestEventsItemAccountFinancingDisabled              ListDeliveriesWebhooksRequestEventsItem = "account.financing_disabled"
@@ -3472,6 +3485,8 @@ func NewListDeliveriesWebhooksRequestEventsItemFromString(s string) (ListDeliver
 	switch s {
 	case "account.updated":
 		return ListDeliveriesWebhooksRequestEventsItemAccountUpdated, nil
+	case "account.deleted":
+		return ListDeliveriesWebhooksRequestEventsItemAccountDeleted, nil
 	case "account.financing_approved":
 		return ListDeliveriesWebhooksRequestEventsItemAccountFinancingApproved, nil
 	case "account.financing_denied":
@@ -4581,6 +4596,7 @@ type UpdateWebhooksRequestEventsItem string
 
 const (
 	UpdateWebhooksRequestEventsItemAccountUpdated                     UpdateWebhooksRequestEventsItem = "account.updated"
+	UpdateWebhooksRequestEventsItemAccountDeleted                     UpdateWebhooksRequestEventsItem = "account.deleted"
 	UpdateWebhooksRequestEventsItemAccountFinancingApproved           UpdateWebhooksRequestEventsItem = "account.financing_approved"
 	UpdateWebhooksRequestEventsItemAccountFinancingDenied             UpdateWebhooksRequestEventsItem = "account.financing_denied"
 	UpdateWebhooksRequestEventsItemAccountFinancingDisabled           UpdateWebhooksRequestEventsItem = "account.financing_disabled"
@@ -4692,6 +4708,8 @@ func NewUpdateWebhooksRequestEventsItemFromString(s string) (UpdateWebhooksReque
 	switch s {
 	case "account.updated":
 		return UpdateWebhooksRequestEventsItemAccountUpdated, nil
+	case "account.deleted":
+		return UpdateWebhooksRequestEventsItemAccountDeleted, nil
 	case "account.financing_approved":
 		return UpdateWebhooksRequestEventsItemAccountFinancingApproved, nil
 	case "account.financing_denied":

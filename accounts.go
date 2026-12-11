@@ -8107,6 +8107,272 @@ func (l *ListAccountsResponsePageInfo) String() string {
 }
 
 var (
+	postAccountDeletedPayloadFieldAccountID          = big.NewInt(1 << 0)
+	postAccountDeletedPayloadFieldAPIVersion         = big.NewInt(1 << 1)
+	postAccountDeletedPayloadFieldAPIVersionDate     = big.NewInt(1 << 2)
+	postAccountDeletedPayloadFieldData               = big.NewInt(1 << 3)
+	postAccountDeletedPayloadFieldID                 = big.NewInt(1 << 4)
+	postAccountDeletedPayloadFieldPreviousAttributes = big.NewInt(1 << 5)
+	postAccountDeletedPayloadFieldTimestamp          = big.NewInt(1 << 6)
+	postAccountDeletedPayloadFieldType               = big.NewInt(1 << 7)
+)
+
+// postAccountDeletedPayloadNullableFields maps the wire names of PostAccountDeletedPayload's nullable fields (required or optional) to their field bits.
+var postAccountDeletedPayloadNullableFields = map[string]*big.Int{
+	"account_id":       postAccountDeletedPayloadFieldAccountID,
+	"api_version_date": postAccountDeletedPayloadFieldAPIVersionDate,
+}
+
+type PostAccountDeletedPayload struct {
+	// The account ID that this webhook event is associated with
+	AccountID *string `json:"account_id,omitempty" url:"account_id,omitempty"`
+	// The API version for this webhook
+	APIVersion PostAccountDeletedPayloadAPIVersion `json:"api_version" url:"api_version"`
+	// The dated API version (Api-Version-Date) the payload is serialized to
+	APIVersionDate *string  `json:"api_version_date,omitempty" url:"api_version_date,omitempty"`
+	Data           *Account `json:"data" url:"data"`
+	// A unique ID for every single webhook request
+	ID string `json:"id" url:"id"`
+	// For some `.updated` events, the old values of the payload fields that changed, keyed by field name. Omitted when no capture is available for the event
+	PreviousAttributes map[string]any `json:"previous_attributes,omitempty" url:"previous_attributes,omitempty"`
+	// The timestamp in ISO 8601 format that the webhook was sent at on the server
+	Timestamp time.Time `json:"timestamp" url:"timestamp"`
+	// The webhook event type
+	Type PostAccountDeletedPayloadType `json:"type" url:"type"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (p *PostAccountDeletedPayload) GetAccountID() *string {
+	if p == nil {
+		return nil
+	}
+	return p.AccountID
+}
+
+func (p *PostAccountDeletedPayload) GetAPIVersion() PostAccountDeletedPayloadAPIVersion {
+	if p == nil {
+		return ""
+	}
+	return p.APIVersion
+}
+
+func (p *PostAccountDeletedPayload) GetAPIVersionDate() *string {
+	if p == nil {
+		return nil
+	}
+	return p.APIVersionDate
+}
+
+func (p *PostAccountDeletedPayload) GetData() *Account {
+	if p == nil {
+		return nil
+	}
+	return p.Data
+}
+
+func (p *PostAccountDeletedPayload) GetID() string {
+	if p == nil {
+		return ""
+	}
+	return p.ID
+}
+
+func (p *PostAccountDeletedPayload) GetPreviousAttributes() map[string]any {
+	if p == nil {
+		return nil
+	}
+	return p.PreviousAttributes
+}
+
+func (p *PostAccountDeletedPayload) GetTimestamp() time.Time {
+	if p == nil {
+		return time.Time{}
+	}
+	return p.Timestamp
+}
+
+func (p *PostAccountDeletedPayload) GetType() PostAccountDeletedPayloadType {
+	if p == nil {
+		return ""
+	}
+	return p.Type
+}
+
+func (p *PostAccountDeletedPayload) GetExtraProperties() map[string]interface{} {
+	if p == nil {
+		return nil
+	}
+	return p.extraProperties
+}
+
+func (p *PostAccountDeletedPayload) require(field *big.Int) {
+	next := new(big.Int)
+	if p.explicitFields != nil {
+		next.Set(p.explicitFields)
+	}
+	next.Or(next, field)
+	p.explicitFields = next
+}
+
+// SetAccountID sets the AccountID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PostAccountDeletedPayload) SetAccountID(accountID *string) {
+	p.AccountID = accountID
+	p.require(postAccountDeletedPayloadFieldAccountID)
+}
+
+// SetAPIVersion sets the APIVersion field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PostAccountDeletedPayload) SetAPIVersion(apiVersion PostAccountDeletedPayloadAPIVersion) {
+	p.APIVersion = apiVersion
+	p.require(postAccountDeletedPayloadFieldAPIVersion)
+}
+
+// SetAPIVersionDate sets the APIVersionDate field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PostAccountDeletedPayload) SetAPIVersionDate(apiVersionDate *string) {
+	p.APIVersionDate = apiVersionDate
+	p.require(postAccountDeletedPayloadFieldAPIVersionDate)
+}
+
+// SetData sets the Data field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PostAccountDeletedPayload) SetData(data *Account) {
+	p.Data = data
+	p.require(postAccountDeletedPayloadFieldData)
+}
+
+// SetID sets the ID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PostAccountDeletedPayload) SetID(id string) {
+	p.ID = id
+	p.require(postAccountDeletedPayloadFieldID)
+}
+
+// SetPreviousAttributes sets the PreviousAttributes field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PostAccountDeletedPayload) SetPreviousAttributes(previousAttributes map[string]any) {
+	p.PreviousAttributes = previousAttributes
+	p.require(postAccountDeletedPayloadFieldPreviousAttributes)
+}
+
+// SetTimestamp sets the Timestamp field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PostAccountDeletedPayload) SetTimestamp(timestamp time.Time) {
+	p.Timestamp = timestamp
+	p.require(postAccountDeletedPayloadFieldTimestamp)
+}
+
+// SetType sets the Type field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PostAccountDeletedPayload) SetType(type_ PostAccountDeletedPayloadType) {
+	p.Type = type_
+	p.require(postAccountDeletedPayloadFieldType)
+}
+
+func (p *PostAccountDeletedPayload) UnmarshalJSON(data []byte) error {
+	type embed PostAccountDeletedPayload
+	var unmarshaler = struct {
+		embed
+		Timestamp *internal.DateTime `json:"timestamp"`
+	}{
+		embed: embed(*p),
+	}
+	if err := json.Unmarshal(data, &unmarshaler); err != nil {
+		return err
+	}
+	*p = PostAccountDeletedPayload(unmarshaler.embed)
+	p.Timestamp = unmarshaler.Timestamp.Time()
+	extraProperties, err := internal.ExtractExtraProperties(data, *p)
+	if err != nil {
+		return err
+	}
+	p.extraProperties = extraProperties
+	presentFields, err := internal.ExplicitFieldsFromJSON(data, postAccountDeletedPayloadNullableFields)
+	if err != nil {
+		return err
+	}
+	if presentFields != nil {
+		p.require(presentFields)
+	}
+	p.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (p *PostAccountDeletedPayload) MarshalJSON() ([]byte, error) {
+	type embed PostAccountDeletedPayload
+	var marshaler = struct {
+		embed
+		Timestamp *internal.DateTime `json:"timestamp"`
+	}{
+		embed:     embed(*p),
+		Timestamp: internal.NewDateTime(p.Timestamp),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, p.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (p *PostAccountDeletedPayload) String() string {
+	if p == nil {
+		return "<nil>"
+	}
+	if len(p.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(p.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(p); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", p)
+}
+
+// The API version for this webhook
+type PostAccountDeletedPayloadAPIVersion string
+
+const (
+	PostAccountDeletedPayloadAPIVersionV1 PostAccountDeletedPayloadAPIVersion = "v1"
+)
+
+func NewPostAccountDeletedPayloadAPIVersionFromString(s string) (PostAccountDeletedPayloadAPIVersion, error) {
+	switch s {
+	case "v1":
+		return PostAccountDeletedPayloadAPIVersionV1, nil
+	}
+	var t PostAccountDeletedPayloadAPIVersion
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (p PostAccountDeletedPayloadAPIVersion) Ptr() *PostAccountDeletedPayloadAPIVersion {
+	return &p
+}
+
+// The webhook event type
+type PostAccountDeletedPayloadType string
+
+const (
+	PostAccountDeletedPayloadTypeAccountDeleted PostAccountDeletedPayloadType = "account.deleted"
+)
+
+func NewPostAccountDeletedPayloadTypeFromString(s string) (PostAccountDeletedPayloadType, error) {
+	switch s {
+	case "account.deleted":
+		return PostAccountDeletedPayloadTypeAccountDeleted, nil
+	}
+	var t PostAccountDeletedPayloadType
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (p PostAccountDeletedPayloadType) Ptr() *PostAccountDeletedPayloadType {
+	return &p
+}
+
+var (
 	postAccountUpdatedPayloadFieldAccountID          = big.NewInt(1 << 0)
 	postAccountUpdatedPayloadFieldAPIVersion         = big.NewInt(1 << 1)
 	postAccountUpdatedPayloadFieldAPIVersionDate     = big.NewInt(1 << 2)

@@ -87008,6 +87008,7 @@ type WebhookEvent string
 
 const (
 	WebhookEventAccountUpdated                     WebhookEvent = "account.updated"
+	WebhookEventAccountDeleted                     WebhookEvent = "account.deleted"
 	WebhookEventAccountFinancingApproved           WebhookEvent = "account.financing_approved"
 	WebhookEventAccountFinancingDenied             WebhookEvent = "account.financing_denied"
 	WebhookEventAccountFinancingDisabled           WebhookEvent = "account.financing_disabled"
@@ -87122,6 +87123,8 @@ func NewWebhookEventFromString(s string) (WebhookEvent, error) {
 	switch s {
 	case "account.updated":
 		return WebhookEventAccountUpdated, nil
+	case "account.deleted":
+		return WebhookEventAccountDeleted, nil
 	case "account.financing_approved":
 		return WebhookEventAccountFinancingApproved, nil
 	case "account.financing_denied":

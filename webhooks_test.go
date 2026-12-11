@@ -6938,6 +6938,13 @@ func TestEnumCreateWebhooksRequestEventsItem(t *testing.T) {
 		assert.Equal(t, CreateWebhooksRequestEventsItem("account.updated"), val, "enum value should match expected wire value")
 	})
 
+	t.Run("NewFromString_account_deleted", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewCreateWebhooksRequestEventsItemFromString("account.deleted")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, CreateWebhooksRequestEventsItem("account.deleted"), val, "enum value should match expected wire value")
+	})
+
 	t.Run("NewFromString_account_financing_approved", func(t *testing.T) {
 		t.Parallel()
 		val, err := NewCreateWebhooksRequestEventsItemFromString("account.financing_approved")
@@ -7693,6 +7700,13 @@ func TestEnumListDeliveriesWebhooksRequestEventsItem(t *testing.T) {
 		val, err := NewListDeliveriesWebhooksRequestEventsItemFromString("account.updated")
 		assert.NoError(t, err, "valid enum value should not return error")
 		assert.Equal(t, ListDeliveriesWebhooksRequestEventsItem("account.updated"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_account_deleted", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewListDeliveriesWebhooksRequestEventsItemFromString("account.deleted")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ListDeliveriesWebhooksRequestEventsItem("account.deleted"), val, "enum value should match expected wire value")
 	})
 
 	t.Run("NewFromString_account_financing_approved", func(t *testing.T) {
@@ -8614,6 +8628,13 @@ func TestEnumUpdateWebhooksRequestEventsItem(t *testing.T) {
 		assert.Equal(t, UpdateWebhooksRequestEventsItem("account.updated"), val, "enum value should match expected wire value")
 	})
 
+	t.Run("NewFromString_account_deleted", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewUpdateWebhooksRequestEventsItemFromString("account.deleted")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, UpdateWebhooksRequestEventsItem("account.deleted"), val, "enum value should match expected wire value")
+	})
+
 	t.Run("NewFromString_account_financing_approved", func(t *testing.T) {
 		t.Parallel()
 		val, err := NewUpdateWebhooksRequestEventsItemFromString("account.financing_approved")
@@ -9463,6 +9484,13 @@ func TestEnumWebhookEventsItem(t *testing.T) {
 		val, err := NewWebhookEventsItemFromString("account.updated")
 		assert.NoError(t, err, "valid enum value should not return error")
 		assert.Equal(t, WebhookEventsItem("account.updated"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_account_deleted", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewWebhookEventsItemFromString("account.deleted")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, WebhookEventsItem("account.deleted"), val, "enum value should match expected wire value")
 	})
 
 	t.Run("NewFromString_account_financing_approved", func(t *testing.T) {
@@ -10420,6 +10448,13 @@ func TestEnumWebhookListItemEventsItem(t *testing.T) {
 		assert.Equal(t, WebhookListItemEventsItem("account.updated"), val, "enum value should match expected wire value")
 	})
 
+	t.Run("NewFromString_account_deleted", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewWebhookListItemEventsItemFromString("account.deleted")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, WebhookListItemEventsItem("account.deleted"), val, "enum value should match expected wire value")
+	})
+
 	t.Run("NewFromString_account_financing_approved", func(t *testing.T) {
 		t.Parallel()
 		val, err := NewWebhookListItemEventsItemFromString("account.financing_approved")
@@ -11308,6 +11343,13 @@ func TestEnumWebhookTestableEventsItem(t *testing.T) {
 		val, err := NewWebhookTestableEventsItemFromString("account.updated")
 		assert.NoError(t, err, "valid enum value should not return error")
 		assert.Equal(t, WebhookTestableEventsItem("account.updated"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_account_deleted", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewWebhookTestableEventsItemFromString("account.deleted")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, WebhookTestableEventsItem("account.deleted"), val, "enum value should match expected wire value")
 	})
 
 	t.Run("NewFromString_account_financing_approved", func(t *testing.T) {
