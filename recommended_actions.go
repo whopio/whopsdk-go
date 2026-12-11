@@ -1311,6 +1311,226 @@ func (r RecommendedActionAutomationPreviewTriggerEvent) Ptr() *RecommendedAction
 }
 
 var (
+	recommendedActionBlastAudienceFieldCount = big.NewInt(1 << 0)
+	recommendedActionBlastAudienceFieldLabel = big.NewInt(1 << 1)
+)
+
+type RecommendedActionBlastAudience struct {
+	// Recipients counted when the recommendation was written.
+	Count int `json:"count" url:"count"`
+	// The selected audience's display name.
+	Label string `json:"label" url:"label"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (r *RecommendedActionBlastAudience) GetCount() int {
+	if r == nil {
+		return 0
+	}
+	return r.Count
+}
+
+func (r *RecommendedActionBlastAudience) GetLabel() string {
+	if r == nil {
+		return ""
+	}
+	return r.Label
+}
+
+func (r *RecommendedActionBlastAudience) GetExtraProperties() map[string]interface{} {
+	if r == nil {
+		return nil
+	}
+	return r.extraProperties
+}
+
+func (r *RecommendedActionBlastAudience) require(field *big.Int) {
+	next := new(big.Int)
+	if r.explicitFields != nil {
+		next.Set(r.explicitFields)
+	}
+	next.Or(next, field)
+	r.explicitFields = next
+}
+
+// SetCount sets the Count field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (r *RecommendedActionBlastAudience) SetCount(count int) {
+	r.Count = count
+	r.require(recommendedActionBlastAudienceFieldCount)
+}
+
+// SetLabel sets the Label field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (r *RecommendedActionBlastAudience) SetLabel(label string) {
+	r.Label = label
+	r.require(recommendedActionBlastAudienceFieldLabel)
+}
+
+func (r *RecommendedActionBlastAudience) UnmarshalJSON(data []byte) error {
+	type unmarshaler RecommendedActionBlastAudience
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*r = RecommendedActionBlastAudience(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *r)
+	if err != nil {
+		return err
+	}
+	r.extraProperties = extraProperties
+	r.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (r *RecommendedActionBlastAudience) MarshalJSON() ([]byte, error) {
+	type embed RecommendedActionBlastAudience
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*r),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, r.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (r *RecommendedActionBlastAudience) String() string {
+	if r == nil {
+		return "<nil>"
+	}
+	if len(r.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(r.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(r); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", r)
+}
+
+var (
+	recommendedActionBlastPreviewFieldAudience = big.NewInt(1 << 0)
+	recommendedActionBlastPreviewFieldEmail    = big.NewInt(1 << 1)
+)
+
+// recommendedActionBlastPreviewNullableFields maps the wire names of RecommendedActionBlastPreview's nullable fields (required or optional) to their field bits.
+var recommendedActionBlastPreviewNullableFields = map[string]*big.Int{
+	"email": recommendedActionBlastPreviewFieldEmail,
+}
+
+type RecommendedActionBlastPreview struct {
+	// The audience and recipient count prepared for approval.
+	Audience *RecommendedActionBlastAudience `json:"audience" url:"audience"`
+	// The final email, or null for a chat message.
+	Email *RecommendedActionEmailPreview `json:"email,omitempty" url:"email,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (r *RecommendedActionBlastPreview) GetAudience() *RecommendedActionBlastAudience {
+	if r == nil {
+		return nil
+	}
+	return r.Audience
+}
+
+func (r *RecommendedActionBlastPreview) GetEmail() *RecommendedActionEmailPreview {
+	if r == nil {
+		return nil
+	}
+	return r.Email
+}
+
+func (r *RecommendedActionBlastPreview) GetExtraProperties() map[string]interface{} {
+	if r == nil {
+		return nil
+	}
+	return r.extraProperties
+}
+
+func (r *RecommendedActionBlastPreview) require(field *big.Int) {
+	next := new(big.Int)
+	if r.explicitFields != nil {
+		next.Set(r.explicitFields)
+	}
+	next.Or(next, field)
+	r.explicitFields = next
+}
+
+// SetAudience sets the Audience field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (r *RecommendedActionBlastPreview) SetAudience(audience *RecommendedActionBlastAudience) {
+	r.Audience = audience
+	r.require(recommendedActionBlastPreviewFieldAudience)
+}
+
+// SetEmail sets the Email field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (r *RecommendedActionBlastPreview) SetEmail(email *RecommendedActionEmailPreview) {
+	r.Email = email
+	r.require(recommendedActionBlastPreviewFieldEmail)
+}
+
+func (r *RecommendedActionBlastPreview) UnmarshalJSON(data []byte) error {
+	type unmarshaler RecommendedActionBlastPreview
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*r = RecommendedActionBlastPreview(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *r)
+	if err != nil {
+		return err
+	}
+	r.extraProperties = extraProperties
+	presentFields, err := internal.ExplicitFieldsFromJSON(data, recommendedActionBlastPreviewNullableFields)
+	if err != nil {
+		return err
+	}
+	if presentFields != nil {
+		r.require(presentFields)
+	}
+	r.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (r *RecommendedActionBlastPreview) MarshalJSON() ([]byte, error) {
+	type embed RecommendedActionBlastPreview
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*r),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, r.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (r *RecommendedActionBlastPreview) String() string {
+	if r == nil {
+		return "<nil>"
+	}
+	if len(r.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(r.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(r); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", r)
+}
+
+var (
 	recommendedActionChangedResourceFieldID           = big.NewInt(1 << 0)
 	recommendedActionChangedResourceFieldResourceType = big.NewInt(1 << 1)
 )
@@ -1808,11 +2028,12 @@ func (r *RecommendedActionEmailPreview) String() string {
 	return fmt.Sprintf("%#v", r)
 }
 
-// The change a recommended action makes when it runs, to show before running it. A website change has `app_id`. A checkout change has `plan_id`. An email has `html`. A video ad has `video_url`. A new version of an automation has `automation_id`. New shapes can be added, so skip a preview you do not recognize.
+// The change a recommended action makes when it runs, to show before running it. A website change has `app_id`. A checkout change has `plan_id`. An email has `html`. A member blast has `audience`. A video ad has `video_url`. A new version of an automation has `automation_id`. New shapes can be added, so skip a preview you do not recognize.
 type RecommendedActionPreview struct {
 	RecommendedActionWebsitePreview        *RecommendedActionWebsitePreview
 	RecommendedActionCheckoutChangePreview *RecommendedActionCheckoutChangePreview
 	RecommendedActionEmailPreview          *RecommendedActionEmailPreview
+	RecommendedActionBlastPreview          *RecommendedActionBlastPreview
 	RecommendedActionAdVideoPreview        *RecommendedActionAdVideoPreview
 	RecommendedActionAutomationPreview     *RecommendedActionAutomationPreview
 
@@ -1838,6 +2059,13 @@ func (r *RecommendedActionPreview) GetRecommendedActionEmailPreview() *Recommend
 		return nil
 	}
 	return r.RecommendedActionEmailPreview
+}
+
+func (r *RecommendedActionPreview) GetRecommendedActionBlastPreview() *RecommendedActionBlastPreview {
+	if r == nil {
+		return nil
+	}
+	return r.RecommendedActionBlastPreview
 }
 
 func (r *RecommendedActionPreview) GetRecommendedActionAdVideoPreview() *RecommendedActionAdVideoPreview {
@@ -1876,6 +2104,14 @@ func (r *RecommendedActionPreview) UnmarshalJSON(data []byte) error {
 		if err := json.Unmarshal(data, &valueRecommendedActionEmailPreview); err == nil {
 			r.typ = "RecommendedActionEmailPreview"
 			r.RecommendedActionEmailPreview = valueRecommendedActionEmailPreview
+			return nil
+		}
+	}
+	if internal.MatchesObjectKeys(data, []string{"audience", "email"}, []string{"audience"}) {
+		valueRecommendedActionBlastPreview := new(RecommendedActionBlastPreview)
+		if err := json.Unmarshal(data, &valueRecommendedActionBlastPreview); err == nil {
+			r.typ = "RecommendedActionBlastPreview"
+			r.RecommendedActionBlastPreview = valueRecommendedActionBlastPreview
 			return nil
 		}
 	}
@@ -1919,6 +2155,14 @@ func (r *RecommendedActionPreview) UnmarshalJSON(data []byte) error {
 			return nil
 		}
 	}
+	if internal.HasObjectKeys(data, []string{"audience"}) {
+		valueRecommendedActionBlastPreview := new(RecommendedActionBlastPreview)
+		if err := json.Unmarshal(data, &valueRecommendedActionBlastPreview); err == nil {
+			r.typ = "RecommendedActionBlastPreview"
+			r.RecommendedActionBlastPreview = valueRecommendedActionBlastPreview
+			return nil
+		}
+	}
 	if internal.HasObjectKeys(data, []string{"call_to_action", "headline", "primary_text", "url", "video_id", "video_url"}) {
 		valueRecommendedActionAdVideoPreview := new(RecommendedActionAdVideoPreview)
 		if err := json.Unmarshal(data, &valueRecommendedActionAdVideoPreview); err == nil {
@@ -1953,6 +2197,12 @@ func (r *RecommendedActionPreview) UnmarshalJSON(data []byte) error {
 		r.RecommendedActionEmailPreview = valueRecommendedActionEmailPreview
 		return nil
 	}
+	valueRecommendedActionBlastPreview := new(RecommendedActionBlastPreview)
+	if err := json.Unmarshal(data, &valueRecommendedActionBlastPreview); err == nil {
+		r.typ = "RecommendedActionBlastPreview"
+		r.RecommendedActionBlastPreview = valueRecommendedActionBlastPreview
+		return nil
+	}
 	valueRecommendedActionAdVideoPreview := new(RecommendedActionAdVideoPreview)
 	if err := json.Unmarshal(data, &valueRecommendedActionAdVideoPreview); err == nil {
 		r.typ = "RecommendedActionAdVideoPreview"
@@ -1978,6 +2228,9 @@ func (r RecommendedActionPreview) MarshalJSON() ([]byte, error) {
 	if r.typ == "RecommendedActionEmailPreview" || r.RecommendedActionEmailPreview != nil {
 		return json.Marshal(r.RecommendedActionEmailPreview)
 	}
+	if r.typ == "RecommendedActionBlastPreview" || r.RecommendedActionBlastPreview != nil {
+		return json.Marshal(r.RecommendedActionBlastPreview)
+	}
 	if r.typ == "RecommendedActionAdVideoPreview" || r.RecommendedActionAdVideoPreview != nil {
 		return json.Marshal(r.RecommendedActionAdVideoPreview)
 	}
@@ -1991,6 +2244,7 @@ type RecommendedActionPreviewVisitor interface {
 	VisitRecommendedActionWebsitePreview(*RecommendedActionWebsitePreview) error
 	VisitRecommendedActionCheckoutChangePreview(*RecommendedActionCheckoutChangePreview) error
 	VisitRecommendedActionEmailPreview(*RecommendedActionEmailPreview) error
+	VisitRecommendedActionBlastPreview(*RecommendedActionBlastPreview) error
 	VisitRecommendedActionAdVideoPreview(*RecommendedActionAdVideoPreview) error
 	VisitRecommendedActionAutomationPreview(*RecommendedActionAutomationPreview) error
 }
@@ -2004,6 +2258,9 @@ func (r *RecommendedActionPreview) Accept(visitor RecommendedActionPreviewVisito
 	}
 	if r.typ == "RecommendedActionEmailPreview" || r.RecommendedActionEmailPreview != nil {
 		return visitor.VisitRecommendedActionEmailPreview(r.RecommendedActionEmailPreview)
+	}
+	if r.typ == "RecommendedActionBlastPreview" || r.RecommendedActionBlastPreview != nil {
+		return visitor.VisitRecommendedActionBlastPreview(r.RecommendedActionBlastPreview)
 	}
 	if r.typ == "RecommendedActionAdVideoPreview" || r.RecommendedActionAdVideoPreview != nil {
 		return visitor.VisitRecommendedActionAdVideoPreview(r.RecommendedActionAdVideoPreview)
@@ -2231,6 +2488,8 @@ type RecommendedActionType string
 const (
 	RecommendedActionTypeCreateMessageAutomation   RecommendedActionType = "create_message_automation"
 	RecommendedActionTypeCreateEmailAutomation     RecommendedActionType = "create_email_automation"
+	RecommendedActionTypeSendMessageBlast          RecommendedActionType = "send_message_blast"
+	RecommendedActionTypeSendEmailBlast            RecommendedActionType = "send_email_blast"
 	RecommendedActionTypeOptimizeMessageAutomation RecommendedActionType = "optimize_message_automation"
 	RecommendedActionTypeOptimizeEmailAutomation   RecommendedActionType = "optimize_email_automation"
 	RecommendedActionTypeImproveLandingPage        RecommendedActionType = "improve_landing_page"
@@ -2252,6 +2511,10 @@ func NewRecommendedActionTypeFromString(s string) (RecommendedActionType, error)
 		return RecommendedActionTypeCreateMessageAutomation, nil
 	case "create_email_automation":
 		return RecommendedActionTypeCreateEmailAutomation, nil
+	case "send_message_blast":
+		return RecommendedActionTypeSendMessageBlast, nil
+	case "send_email_blast":
+		return RecommendedActionTypeSendEmailBlast, nil
 	case "optimize_message_automation":
 		return RecommendedActionTypeOptimizeMessageAutomation, nil
 	case "optimize_email_automation":
