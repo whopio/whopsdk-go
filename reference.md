@@ -1301,14 +1301,6 @@ client.Accounts.Update(
     
 </dd>
 </dl>
-
-<dl>
-<dd>
-
-**industryType:** `any` 
-    
-</dd>
-</dl>
 </dd>
 </dl>
 

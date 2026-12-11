@@ -11555,7 +11555,6 @@ var (
 	updateAccountsRequestFieldUseLogoAsOpengraphImageFallback = big.NewInt(1 << 46)
 	updateAccountsRequestFieldWebsite                         = big.NewInt(1 << 47)
 	updateAccountsRequestFieldWhopPartnerEnabled              = big.NewInt(1 << 48)
-	updateAccountsRequestFieldIndustryType                    = big.NewInt(1 << 49)
 )
 
 type UpdateAccountsRequest struct {
@@ -11657,7 +11656,6 @@ type UpdateAccountsRequest struct {
 	Website *string `json:"website,omitempty" url:"-"`
 	// Set to `true` to turn on Whop Partner mode for the account, so its team can refer businesses and the account is paid partner commission on their sales. Recorded once; `false` is rejected. Only a verified Whop Partner can turn it on.
 	WhopPartnerEnabled *bool `json:"whop_partner_enabled,omitempty" url:"-"`
-	IndustryType       any   `json:"industry_type,omitempty" url:"-"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -12013,13 +12011,6 @@ func (u *UpdateAccountsRequest) SetWebsite(website *string) {
 func (u *UpdateAccountsRequest) SetWhopPartnerEnabled(whopPartnerEnabled *bool) {
 	u.WhopPartnerEnabled = whopPartnerEnabled
 	u.require(updateAccountsRequestFieldWhopPartnerEnabled)
-}
-
-// SetIndustryType sets the IndustryType field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (u *UpdateAccountsRequest) SetIndustryType(industryType any) {
-	u.IndustryType = industryType
-	u.require(updateAccountsRequestFieldIndustryType)
 }
 
 func (u *UpdateAccountsRequest) UnmarshalJSON(data []byte) error {

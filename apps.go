@@ -1571,7 +1571,6 @@ func (a *App) String() string {
 var (
 	appAPIKeyFieldCreatedAt = big.NewInt(1 << 0)
 	appAPIKeyFieldToken     = big.NewInt(1 << 1)
-	appAPIKeyFieldID        = big.NewInt(1 << 2)
 )
 
 type AppAPIKey struct {
@@ -1579,8 +1578,6 @@ type AppAPIKey struct {
 	CreatedAt string `json:"created_at" url:"created_at"`
 	// The key's secret token, sent as a bearer token to authenticate requests on the app's behalf.
 	Token string `json:"token" url:"token"`
-	// The unique identifier for the private api key.
-	ID string `json:"id" url:"id"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -1601,13 +1598,6 @@ func (a *AppAPIKey) GetToken() string {
 		return ""
 	}
 	return a.Token
-}
-
-func (a *AppAPIKey) GetID() string {
-	if a == nil {
-		return ""
-	}
-	return a.ID
 }
 
 func (a *AppAPIKey) GetExtraProperties() map[string]interface{} {
@@ -1638,13 +1628,6 @@ func (a *AppAPIKey) SetCreatedAt(createdAt string) {
 func (a *AppAPIKey) SetToken(token string) {
 	a.Token = token
 	a.require(appAPIKeyFieldToken)
-}
-
-// SetID sets the ID field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (a *AppAPIKey) SetID(id string) {
-	a.ID = id
-	a.require(appAPIKeyFieldID)
 }
 
 func (a *AppAPIKey) UnmarshalJSON(data []byte) error {
