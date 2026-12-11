@@ -178,7 +178,7 @@ var (
 type CancelMembershipsRequest struct {
 	// Membership ID (`mem_` tag).
 	ID string `json:"-" url:"-"`
-	// `true` stops auto-renewal and keeps access until the current billing period ends. Omit or `false` revokes access immediately.
+	// Deprecated: send `cancel_at_period_end` to `PATCH /memberships/:id` instead. `true` stops auto-renewal and keeps access until the current billing period ends. Omit or `false` revokes access immediately.
 	CancelAtPeriodEnd *bool `json:"cancel_at_period_end,omitempty" url:"-"`
 	// The ID of the feedback option the customer picked as their reason for canceling, from the account's `feedback_options` preference. The membership records the option's label as the customer saw it and its category as `cancel_option`.
 	FeedbackOptionID *string `json:"feedback_option_id,omitempty" url:"-"`
