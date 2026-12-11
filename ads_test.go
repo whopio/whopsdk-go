@@ -585,7 +585,7 @@ func TestSettersDeclineAdsRequest(t *testing.T) {
 
 	t.Run("SetNote", func(t *testing.T) {
 		obj := &DeclineAdsRequest{}
-		var fernTestValueNote *string
+		var fernTestValueNote string
 		obj.SetNote(fernTestValueNote)
 		assert.Equal(t, fernTestValueNote, obj.Note)
 		assert.NotNil(t, obj.explicitFields)
@@ -637,7 +637,7 @@ func TestSettersMarkExplicitDeclineAdsRequest(t *testing.T) {
 		t.Parallel()
 		// Arrange
 		obj := &DeclineAdsRequest{}
-		var fernTestValueNote *string
+		var fernTestValueNote string
 
 		// Act
 		obj.SetNote(fernTestValueNote)

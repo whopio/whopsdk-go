@@ -4584,6 +4584,7 @@ Declines an ad that another user added to your campaign. The ad becomes `decline
 ```go
 request := &whopsdk.DeclineAdsRequest{
     ID: "id",
+    Note: "This promotes last year's cohort.",
     Reason: whopsdk.DeclineAdsRequestReasonOffBrand,
 }
 client.Ads.Decline(
@@ -4612,7 +4613,7 @@ client.Ads.Decline(
 <dl>
 <dd>
 
-**note:** `*string` — More detail on why you decline the ad.
+**note:** `string` — What to change in the ad. The user who added the ad sees this note.
     
 </dd>
 </dl>

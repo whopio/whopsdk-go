@@ -22,7 +22,7 @@ type Client struct {
 
 func NewClient(options *core.RequestOptions) *Client {
 	if options.APIVersionDate == nil {
-		apiVersionDateDefault := "2026-12-09-2"
+		apiVersionDateDefault := "2026-12-09-3"
 		options.APIVersionDate = &apiVersionDateDefault
 	}
 	return &Client{
@@ -361,6 +361,7 @@ func (c *Client) Approve(
 //
 //	request := &whopsdk.DeclineAdsRequest{
 //	    ID: "id",
+//	    Note: "This promotes last year's cohort.",
 //	    Reason: whopsdk.DeclineAdsRequestReasonOffBrand,
 //	}
 //	client.Ads.Decline(

@@ -255,8 +255,8 @@ var (
 type DeclineAdsRequest struct {
 	// The ad ID.
 	ID string `json:"-" url:"-"`
-	// More detail on why you decline the ad.
-	Note *string `json:"note,omitempty" url:"-"`
+	// What to change in the ad. The user who added the ad sees this note.
+	Note string `json:"note" url:"-"`
 	// Why you decline the ad.
 	Reason DeclineAdsRequestReason `json:"reason" url:"-"`
 
@@ -282,7 +282,7 @@ func (d *DeclineAdsRequest) SetID(id string) {
 
 // SetNote sets the Note field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (d *DeclineAdsRequest) SetNote(note *string) {
+func (d *DeclineAdsRequest) SetNote(note string) {
 	d.Note = note
 	d.require(declineAdsRequestFieldNote)
 }
@@ -1046,7 +1046,7 @@ type Ad struct {
 	CustomEventCounts map[string]any `json:"custom_event_counts" url:"custom_event_counts"`
 	// Conversion value attributed to each custom event, keyed by event name like custom_event_counts. Sums the value passed to whop.track, normalized to USD; events fired without a value contribute 0.
 	CustomEventValues map[string]any `json:"custom_event_values" url:"custom_event_values"`
-	// The business's note on why it declined the ad. `null` unless `status` is `declined`, or when the business wrote no note.
+	// The business's note on why it declined the ad. `null` unless `status` is `declined`, and when `decline_reason` is `expired`.
 	DeclineNote *string `json:"decline_note,omitempty" url:"decline_note,omitempty"`
 	// Why the business declined the ad. `expired` means the business did not decide within 7 days. `null` unless `status` is `declined`.
 	DeclineReason *AdDeclineReason `json:"decline_reason,omitempty" url:"decline_reason,omitempty"`
@@ -5495,7 +5495,7 @@ type PostAdUpdatedPayloadData struct {
 	// When the ad was created, as an ISO 8601 timestamp.
 	CreatedAt string        `json:"created_at" url:"created_at"`
 	Creatives []*AdCreative `json:"creatives" url:"creatives"`
-	// The business's note on why it declined the ad. `null` unless `status` is `declined`, or when the business wrote no note.
+	// The business's note on why it declined the ad. `null` unless `status` is `declined`, and when `decline_reason` is `expired`.
 	DeclineNote *string `json:"decline_note,omitempty" url:"decline_note,omitempty"`
 	// Why the business declined the ad. `expired` means the business did not decide within 7 days. `null` unless `status` is `declined`.
 	DeclineReason *PostAdUpdatedPayloadDataDeclineReason `json:"decline_reason,omitempty" url:"decline_reason,omitempty"`

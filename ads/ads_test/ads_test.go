@@ -342,6 +342,7 @@ func TestAdsDeclineWithWireMock(
 	)
 	request := &whopsdk.DeclineAdsRequest{
 		ID:     "id",
+		Note:   "This promotes last year's cohort.",
 		Reason: whopsdk.DeclineAdsRequestReasonOffBrand,
 	}
 	_, invocationErr := client.Ads.Decline(
