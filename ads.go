@@ -98,17 +98,18 @@ func (a *ApproveAdsRequest) SetID(id string) {
 }
 
 var (
-	createAdsRequestFieldAccountID     = big.NewInt(1 << 0)
-	createAdsRequestFieldAdGroup       = big.NewInt(1 << 1)
-	createAdsRequestFieldAdGroupID     = big.NewInt(1 << 2)
-	createAdsRequestFieldCallToAction  = big.NewInt(1 << 3)
-	createAdsRequestFieldCreatives     = big.NewInt(1 << 4)
-	createAdsRequestFieldDescriptions  = big.NewInt(1 << 5)
-	createAdsRequestFieldHeadlines     = big.NewInt(1 << 6)
-	createAdsRequestFieldPrimaryTexts  = big.NewInt(1 << 7)
-	createAdsRequestFieldTitle         = big.NewInt(1 << 8)
-	createAdsRequestFieldURL           = big.NewInt(1 << 9)
-	createAdsRequestFieldURLParameters = big.NewInt(1 << 10)
+	createAdsRequestFieldAccountID      = big.NewInt(1 << 0)
+	createAdsRequestFieldAdGroup        = big.NewInt(1 << 1)
+	createAdsRequestFieldAdGroupID      = big.NewInt(1 << 2)
+	createAdsRequestFieldCallToAction   = big.NewInt(1 << 3)
+	createAdsRequestFieldCreatives      = big.NewInt(1 << 4)
+	createAdsRequestFieldDescriptions   = big.NewInt(1 << 5)
+	createAdsRequestFieldHeadlines      = big.NewInt(1 << 6)
+	createAdsRequestFieldPrimaryTexts   = big.NewInt(1 << 7)
+	createAdsRequestFieldReferenceFiles = big.NewInt(1 << 8)
+	createAdsRequestFieldTitle          = big.NewInt(1 << 9)
+	createAdsRequestFieldURL            = big.NewInt(1 << 10)
+	createAdsRequestFieldURLParameters  = big.NewInt(1 << 11)
 )
 
 type CreateAdsRequest struct {
@@ -128,6 +129,8 @@ type CreateAdsRequest struct {
 	Headlines []*CreateAdsRequestHeadlinesItem `json:"headlines,omitempty" url:"-"`
 	// The primary text shown in the ad body. Several entries make text variations.
 	PrimaryTexts []*CreateAdsRequestPrimaryTextsItem `json:"primary_texts,omitempty" url:"-"`
+	// Files that give context for the ad, such as a brief, product photos, or brand guidelines. Each file is at most 10 MB. Send PNG, JPEG, WebP, or GIF images, MP4 or MOV videos, PDFs, or plain text or markdown files. They are never shown in the ad.
+	ReferenceFiles []*CreateAdsRequestReferenceFilesItem `json:"reference_files,omitempty" url:"-"`
 	// The display name of the ad.
 	Title *string `json:"title,omitempty" url:"-"`
 	// The URL the ad links to. Query parameters are merged into url_parameters, so the stored URL is always bare.
@@ -202,6 +205,13 @@ func (c *CreateAdsRequest) SetHeadlines(headlines []*CreateAdsRequestHeadlinesIt
 func (c *CreateAdsRequest) SetPrimaryTexts(primaryTexts []*CreateAdsRequestPrimaryTextsItem) {
 	c.PrimaryTexts = primaryTexts
 	c.require(createAdsRequestFieldPrimaryTexts)
+}
+
+// SetReferenceFiles sets the ReferenceFiles field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateAdsRequest) SetReferenceFiles(referenceFiles []*CreateAdsRequestReferenceFilesItem) {
+	c.ReferenceFiles = referenceFiles
+	c.require(createAdsRequestFieldReferenceFiles)
 }
 
 // SetTitle sets the Title field and marks it as non-optional;
@@ -939,25 +949,26 @@ var (
 	adFieldPurchaseValue                = big.NewInt(1 << 43)
 	adFieldPurchases                    = big.NewInt(1 << 44)
 	adFieldReach                        = big.NewInt(1 << 45)
-	adFieldResultEvent                  = big.NewInt(1 << 46)
-	adFieldResultEventName              = big.NewInt(1 << 47)
-	adFieldResults                      = big.NewInt(1 << 48)
-	adFieldReturnOnAdSpend              = big.NewInt(1 << 49)
-	adFieldScheduleValue                = big.NewInt(1 << 50)
-	adFieldSchedules                    = big.NewInt(1 << 51)
-	adFieldSpend                        = big.NewInt(1 << 52)
-	adFieldSpendCurrency                = big.NewInt(1 << 53)
-	adFieldStatus                       = big.NewInt(1 << 54)
-	adFieldSubmittedApplicationValue    = big.NewInt(1 << 55)
-	adFieldSubmittedApplications        = big.NewInt(1 << 56)
-	adFieldTitle                        = big.NewInt(1 << 57)
-	adFieldUniqueClickThroughRate       = big.NewInt(1 << 58)
-	adFieldUniqueClicks                 = big.NewInt(1 << 59)
-	adFieldUpdatedAt                    = big.NewInt(1 << 60)
-	adFieldURL                          = big.NewInt(1 << 61)
-	adFieldURLParameters                = big.NewInt(1 << 62)
-	adFieldViewedContentValue           = big.NewInt(0).Lsh(big.NewInt(1), 63)
-	adFieldViewedContents               = big.NewInt(0).Lsh(big.NewInt(1), 64)
+	adFieldReferenceFiles               = big.NewInt(1 << 46)
+	adFieldResultEvent                  = big.NewInt(1 << 47)
+	adFieldResultEventName              = big.NewInt(1 << 48)
+	adFieldResults                      = big.NewInt(1 << 49)
+	adFieldReturnOnAdSpend              = big.NewInt(1 << 50)
+	adFieldScheduleValue                = big.NewInt(1 << 51)
+	adFieldSchedules                    = big.NewInt(1 << 52)
+	adFieldSpend                        = big.NewInt(1 << 53)
+	adFieldSpendCurrency                = big.NewInt(1 << 54)
+	adFieldStatus                       = big.NewInt(1 << 55)
+	adFieldSubmittedApplicationValue    = big.NewInt(1 << 56)
+	adFieldSubmittedApplications        = big.NewInt(1 << 57)
+	adFieldTitle                        = big.NewInt(1 << 58)
+	adFieldUniqueClickThroughRate       = big.NewInt(1 << 59)
+	adFieldUniqueClicks                 = big.NewInt(1 << 60)
+	adFieldUpdatedAt                    = big.NewInt(1 << 61)
+	adFieldURL                          = big.NewInt(1 << 62)
+	adFieldURLParameters                = big.NewInt(0).Lsh(big.NewInt(1), 63)
+	adFieldViewedContentValue           = big.NewInt(0).Lsh(big.NewInt(1), 64)
+	adFieldViewedContents               = big.NewInt(0).Lsh(big.NewInt(1), 65)
 )
 
 // adNullableFields maps the wire names of Ad's nullable fields (required or optional) to their field bits.
@@ -1073,7 +1084,8 @@ type Ad struct {
 	// Whop pixel-attributed purchases, last-click.
 	Purchases float64 `json:"purchases" url:"purchases"`
 	// The number of unique people who saw this.
-	Reach float64 `json:"reach" url:"reach"`
+	Reach          float64 `json:"reach" url:"reach"`
+	ReferenceFiles []*File `json:"reference_files" url:"reference_files"`
 	// The Whop pixel event whose attributed count represents results. It's the optimization goal, or the highest-volume attributed event for a campaign that budgets per ad group. `impressions` counts reported impressions. `null` when the goal isn't a Whop-attributed event.
 	ResultEvent *AdResultEvent `json:"result_event,omitempty" url:"result_event,omitempty"`
 	// The merchant-defined event name when result_event is custom; null for the standard events.
@@ -1440,6 +1452,13 @@ func (a *Ad) GetReach() float64 {
 		return 0
 	}
 	return a.Reach
+}
+
+func (a *Ad) GetReferenceFiles() []*File {
+	if a == nil {
+		return nil
+	}
+	return a.ReferenceFiles
 }
 
 func (a *Ad) GetResultEvent() *AdResultEvent {
@@ -1911,6 +1930,13 @@ func (a *Ad) SetPurchases(purchases float64) {
 func (a *Ad) SetReach(reach float64) {
 	a.Reach = reach
 	a.require(adFieldReach)
+}
+
+// SetReferenceFiles sets the ReferenceFiles field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *Ad) SetReferenceFiles(referenceFiles []*File) {
+	a.ReferenceFiles = referenceFiles
+	a.require(adFieldReferenceFiles)
 }
 
 // SetResultEvent sets the ResultEvent field and marks it as non-optional;
@@ -4557,6 +4583,93 @@ func (c *CreateAdsRequestPrimaryTextsItem) String() string {
 	return fmt.Sprintf("%#v", c)
 }
 
+var (
+	createAdsRequestReferenceFilesItemFieldID = big.NewInt(1 << 0)
+)
+
+type CreateAdsRequestReferenceFilesItem struct {
+	// Uploaded file ID, prefixed `file_`.
+	ID string `json:"id" url:"id"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (c *CreateAdsRequestReferenceFilesItem) GetID() string {
+	if c == nil {
+		return ""
+	}
+	return c.ID
+}
+
+func (c *CreateAdsRequestReferenceFilesItem) GetExtraProperties() map[string]interface{} {
+	if c == nil {
+		return nil
+	}
+	return c.extraProperties
+}
+
+func (c *CreateAdsRequestReferenceFilesItem) require(field *big.Int) {
+	next := new(big.Int)
+	if c.explicitFields != nil {
+		next.Set(c.explicitFields)
+	}
+	next.Or(next, field)
+	c.explicitFields = next
+}
+
+// SetID sets the ID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateAdsRequestReferenceFilesItem) SetID(id string) {
+	c.ID = id
+	c.require(createAdsRequestReferenceFilesItemFieldID)
+}
+
+func (c *CreateAdsRequestReferenceFilesItem) UnmarshalJSON(data []byte) error {
+	type unmarshaler CreateAdsRequestReferenceFilesItem
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*c = CreateAdsRequestReferenceFilesItem(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *c)
+	if err != nil {
+		return err
+	}
+	c.extraProperties = extraProperties
+	c.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (c *CreateAdsRequestReferenceFilesItem) MarshalJSON() ([]byte, error) {
+	type embed CreateAdsRequestReferenceFilesItem
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*c),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, c.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (c *CreateAdsRequestReferenceFilesItem) String() string {
+	if c == nil {
+		return "<nil>"
+	}
+	if len(c.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(c.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(c); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", c)
+}
+
 // Why you decline the ad.
 type DeclineAdsRequestReason string
 
@@ -5464,11 +5577,12 @@ var (
 	postAdUpdatedPayloadDataFieldID                = big.NewInt(1 << 12)
 	postAdUpdatedPayloadDataFieldIssues            = big.NewInt(1 << 13)
 	postAdUpdatedPayloadDataFieldPrimaryTexts      = big.NewInt(1 << 14)
-	postAdUpdatedPayloadDataFieldStatus            = big.NewInt(1 << 15)
-	postAdUpdatedPayloadDataFieldTitle             = big.NewInt(1 << 16)
-	postAdUpdatedPayloadDataFieldUpdatedAt         = big.NewInt(1 << 17)
-	postAdUpdatedPayloadDataFieldURL               = big.NewInt(1 << 18)
-	postAdUpdatedPayloadDataFieldURLParameters     = big.NewInt(1 << 19)
+	postAdUpdatedPayloadDataFieldReferenceFiles    = big.NewInt(1 << 15)
+	postAdUpdatedPayloadDataFieldStatus            = big.NewInt(1 << 16)
+	postAdUpdatedPayloadDataFieldTitle             = big.NewInt(1 << 17)
+	postAdUpdatedPayloadDataFieldUpdatedAt         = big.NewInt(1 << 18)
+	postAdUpdatedPayloadDataFieldURL               = big.NewInt(1 << 19)
+	postAdUpdatedPayloadDataFieldURLParameters     = big.NewInt(1 << 20)
 )
 
 // postAdUpdatedPayloadDataNullableFields maps the wire names of PostAdUpdatedPayloadData's nullable fields (required or optional) to their field bits.
@@ -5504,9 +5618,10 @@ type PostAdUpdatedPayloadData struct {
 	Descriptions   []*AdText                              `json:"descriptions" url:"descriptions"`
 	Headlines      []*AdText                              `json:"headlines" url:"headlines"`
 	// Unique identifier for the ad, prefixed `ad_`.
-	ID           string             `json:"id" url:"id"`
-	Issues       []*AdPlatformIssue `json:"issues" url:"issues"`
-	PrimaryTexts []*AdText          `json:"primary_texts" url:"primary_texts"`
+	ID             string             `json:"id" url:"id"`
+	Issues         []*AdPlatformIssue `json:"issues" url:"issues"`
+	PrimaryTexts   []*AdText          `json:"primary_texts" url:"primary_texts"`
+	ReferenceFiles []*File            `json:"reference_files" url:"reference_files"`
 	// Whether the ad is enabled. `active` and `paused` are set by you. `in_review` and `rejected` come from ad review. An ad that another user adds to the campaign starts as `pending_approval`. It becomes `active` when the business approves it. It becomes `declined` when the business declines it.
 	Status PostAdUpdatedPayloadDataStatus `json:"status" url:"status"`
 	// Display title of the ad.
@@ -5628,6 +5743,13 @@ func (p *PostAdUpdatedPayloadData) GetPrimaryTexts() []*AdText {
 		return nil
 	}
 	return p.PrimaryTexts
+}
+
+func (p *PostAdUpdatedPayloadData) GetReferenceFiles() []*File {
+	if p == nil {
+		return nil
+	}
+	return p.ReferenceFiles
 }
 
 func (p *PostAdUpdatedPayloadData) GetStatus() PostAdUpdatedPayloadDataStatus {
@@ -5784,6 +5906,13 @@ func (p *PostAdUpdatedPayloadData) SetIssues(issues []*AdPlatformIssue) {
 func (p *PostAdUpdatedPayloadData) SetPrimaryTexts(primaryTexts []*AdText) {
 	p.PrimaryTexts = primaryTexts
 	p.require(postAdUpdatedPayloadDataFieldPrimaryTexts)
+}
+
+// SetReferenceFiles sets the ReferenceFiles field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PostAdUpdatedPayloadData) SetReferenceFiles(referenceFiles []*File) {
+	p.ReferenceFiles = referenceFiles
+	p.require(postAdUpdatedPayloadDataFieldReferenceFiles)
 }
 
 // SetStatus sets the Status field and marks it as non-optional;
@@ -7502,6 +7631,93 @@ func (u *UpdateAdsRequestPrimaryTextsItem) String() string {
 }
 
 var (
+	updateAdsRequestReferenceFilesItemFieldID = big.NewInt(1 << 0)
+)
+
+type UpdateAdsRequestReferenceFilesItem struct {
+	// Uploaded file ID, prefixed `file_`.
+	ID string `json:"id" url:"id"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (u *UpdateAdsRequestReferenceFilesItem) GetID() string {
+	if u == nil {
+		return ""
+	}
+	return u.ID
+}
+
+func (u *UpdateAdsRequestReferenceFilesItem) GetExtraProperties() map[string]interface{} {
+	if u == nil {
+		return nil
+	}
+	return u.extraProperties
+}
+
+func (u *UpdateAdsRequestReferenceFilesItem) require(field *big.Int) {
+	next := new(big.Int)
+	if u.explicitFields != nil {
+		next.Set(u.explicitFields)
+	}
+	next.Or(next, field)
+	u.explicitFields = next
+}
+
+// SetID sets the ID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateAdsRequestReferenceFilesItem) SetID(id string) {
+	u.ID = id
+	u.require(updateAdsRequestReferenceFilesItemFieldID)
+}
+
+func (u *UpdateAdsRequestReferenceFilesItem) UnmarshalJSON(data []byte) error {
+	type unmarshaler UpdateAdsRequestReferenceFilesItem
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*u = UpdateAdsRequestReferenceFilesItem(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *u)
+	if err != nil {
+		return err
+	}
+	u.extraProperties = extraProperties
+	u.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (u *UpdateAdsRequestReferenceFilesItem) MarshalJSON() ([]byte, error) {
+	type embed UpdateAdsRequestReferenceFilesItem
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*u),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, u.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (u *UpdateAdsRequestReferenceFilesItem) String() string {
+	if u == nil {
+		return "<nil>"
+	}
+	if len(u.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(u.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(u); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", u)
+}
+
+var (
 	unpauseAdsRequestFieldID = big.NewInt(1 << 0)
 )
 
@@ -7530,15 +7746,16 @@ func (u *UnpauseAdsRequest) SetID(id string) {
 }
 
 var (
-	updateAdsRequestFieldID            = big.NewInt(1 << 0)
-	updateAdsRequestFieldCallToAction  = big.NewInt(1 << 1)
-	updateAdsRequestFieldCreatives     = big.NewInt(1 << 2)
-	updateAdsRequestFieldDescriptions  = big.NewInt(1 << 3)
-	updateAdsRequestFieldHeadlines     = big.NewInt(1 << 4)
-	updateAdsRequestFieldPrimaryTexts  = big.NewInt(1 << 5)
-	updateAdsRequestFieldTitle         = big.NewInt(1 << 6)
-	updateAdsRequestFieldURL           = big.NewInt(1 << 7)
-	updateAdsRequestFieldURLParameters = big.NewInt(1 << 8)
+	updateAdsRequestFieldID             = big.NewInt(1 << 0)
+	updateAdsRequestFieldCallToAction   = big.NewInt(1 << 1)
+	updateAdsRequestFieldCreatives      = big.NewInt(1 << 2)
+	updateAdsRequestFieldDescriptions   = big.NewInt(1 << 3)
+	updateAdsRequestFieldHeadlines      = big.NewInt(1 << 4)
+	updateAdsRequestFieldPrimaryTexts   = big.NewInt(1 << 5)
+	updateAdsRequestFieldReferenceFiles = big.NewInt(1 << 6)
+	updateAdsRequestFieldTitle          = big.NewInt(1 << 7)
+	updateAdsRequestFieldURL            = big.NewInt(1 << 8)
+	updateAdsRequestFieldURLParameters  = big.NewInt(1 << 9)
 )
 
 type UpdateAdsRequest struct {
@@ -7546,7 +7763,7 @@ type UpdateAdsRequest struct {
 	ID string `json:"-" url:"-"`
 	// The call-to-action button shown on the ad.
 	CallToAction *UpdateAdsRequestCallToAction `json:"call_to_action,omitempty" url:"-"`
-	// The ad's creative assets. Each entry is an uploaded file id with an optional format; omit format for the original asset. Replaces a live ad's creative. Entries with no format replace it with a carousel's ordered cards.
+	// The ad's creative assets. Each entry is an uploaded file id with an optional format. Omit format for the original asset. Replaces a live ad's creative. Entries with no format replace it with a carousel's ordered cards. Send an empty list to remove the creative.
 	Creatives []*UpdateAdsRequestCreativesItem `json:"creatives,omitempty" url:"-"`
 	// The description shown on the ad.
 	Descriptions []*UpdateAdsRequestDescriptionsItem `json:"descriptions,omitempty" url:"-"`
@@ -7554,6 +7771,8 @@ type UpdateAdsRequest struct {
 	Headlines []*UpdateAdsRequestHeadlinesItem `json:"headlines,omitempty" url:"-"`
 	// The primary text shown in the ad body. Several entries make text variations.
 	PrimaryTexts []*UpdateAdsRequestPrimaryTextsItem `json:"primary_texts,omitempty" url:"-"`
+	// Files that give context for the ad, such as a brief, product photos, or brand guidelines. Each file is at most 10 MB. Send PNG, JPEG, WebP, or GIF images, MP4 or MOV videos, PDFs, or plain text or markdown files. Replaces the ad's reference files. Send an empty list to remove them.
+	ReferenceFiles []*UpdateAdsRequestReferenceFilesItem `json:"reference_files,omitempty" url:"-"`
 	// The display name of the ad.
 	Title *string `json:"title,omitempty" url:"-"`
 	// The URL the ad links to. Query parameters are merged into url_parameters, so the stored URL is always bare.
@@ -7614,6 +7833,13 @@ func (u *UpdateAdsRequest) SetHeadlines(headlines []*UpdateAdsRequestHeadlinesIt
 func (u *UpdateAdsRequest) SetPrimaryTexts(primaryTexts []*UpdateAdsRequestPrimaryTextsItem) {
 	u.PrimaryTexts = primaryTexts
 	u.require(updateAdsRequestFieldPrimaryTexts)
+}
+
+// SetReferenceFiles sets the ReferenceFiles field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateAdsRequest) SetReferenceFiles(referenceFiles []*UpdateAdsRequestReferenceFilesItem) {
+	u.ReferenceFiles = referenceFiles
+	u.require(updateAdsRequestFieldReferenceFiles)
 }
 
 // SetTitle sets the Title field and marks it as non-optional;
