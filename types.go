@@ -3634,6 +3634,7 @@ const (
 	AccountFeeRegionEc  AccountFeeRegion = "ec"
 	AccountFeeRegionPy  AccountFeeRegion = "py"
 	AccountFeeRegionBo  AccountFeeRegion = "bo"
+	AccountFeeRegionZa  AccountFeeRegion = "za"
 )
 
 func NewAccountFeeRegionFromString(s string) (AccountFeeRegion, error) {
@@ -3686,6 +3687,8 @@ func NewAccountFeeRegionFromString(s string) (AccountFeeRegion, error) {
 		return AccountFeeRegionPy, nil
 	case "bo":
 		return AccountFeeRegionBo, nil
+	case "za":
+		return AccountFeeRegionZa, nil
 	}
 	var t AccountFeeRegion
 	return "", fmt.Errorf("%s is not a valid %T", s, t)
