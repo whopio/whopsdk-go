@@ -165,7 +165,7 @@ var (
 type PinLivestreamsRequest struct {
 	// Livestream ID, prefixed `lfeed_`.
 	ID string `json:"-" url:"-"`
-	// ID of the livestreams experience that `position` counts in, prefixed `exp_`. Required with `position` when the livestream is in more than one experience.
+	// ID of the livestream's experience, prefixed `exp_`. When given with `position`, it must match the livestream's experience.
 	ExperienceID *string `json:"experience_id,omitempty" url:"-"`
 	// Zero-based index in the experience's pinned livestreams after the change. Omit it to put a new pin first or keep an existing pin in place.
 	Position *int `json:"position,omitempty" url:"-"`
