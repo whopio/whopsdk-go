@@ -613,6 +613,7 @@ var (
 	appFieldSkillsPath                     = big.NewInt(1 << 49)
 	appFieldStatus                         = big.NewInt(1 << 50)
 	appFieldVerified                       = big.NewInt(1 << 51)
+	appFieldWebsiteScriptURL               = big.NewInt(1 << 52)
 )
 
 // appNullableFields maps the wire names of App's nullable fields (required or optional) to their field bits.
@@ -646,6 +647,7 @@ var appNullableFields = map[string]*big.Int{
 	"schedule":                 appFieldSchedule,
 	"secrets":                  appFieldSecrets,
 	"skills_path":              appFieldSkillsPath,
+	"website_script_url":       appFieldWebsiteScriptURL,
 }
 
 type App struct {
@@ -749,6 +751,8 @@ type App struct {
 	Status AppStatus `json:"status" url:"status"`
 	// Whether the app has been verified by Whop and is eligible for the featured apps section.
 	Verified bool `json:"verified" url:"verified"`
+	// The `https` address of the script Whop adds to the websites of each business that lets this app add its script, such as `https://cdn.example.com/pixel.js`. `null` if the app adds no script.
+	WebsiteScriptURL *string `json:"website_script_url,omitempty" url:"website_script_url,omitempty"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -1119,6 +1123,13 @@ func (a *App) GetVerified() bool {
 		return false
 	}
 	return a.Verified
+}
+
+func (a *App) GetWebsiteScriptURL() *string {
+	if a == nil {
+		return nil
+	}
+	return a.WebsiteScriptURL
 }
 
 func (a *App) GetExtraProperties() map[string]interface{} {
@@ -1499,6 +1510,13 @@ func (a *App) SetStatus(status AppStatus) {
 func (a *App) SetVerified(verified bool) {
 	a.Verified = verified
 	a.require(appFieldVerified)
+}
+
+// SetWebsiteScriptURL sets the WebsiteScriptURL field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *App) SetWebsiteScriptURL(websiteScriptURL *string) {
+	a.WebsiteScriptURL = websiteScriptURL
+	a.require(appFieldWebsiteScriptURL)
 }
 
 func (a *App) UnmarshalJSON(data []byte) error {
@@ -5770,6 +5788,7 @@ var (
 	updateAppsRequestFieldSecrets                  = big.NewInt(1 << 22)
 	updateAppsRequestFieldSkillsPath               = big.NewInt(1 << 23)
 	updateAppsRequestFieldStatus                   = big.NewInt(1 << 24)
+	updateAppsRequestFieldWebsiteScriptURL         = big.NewInt(1 << 25)
 )
 
 type UpdateAppsRequest struct {
@@ -5823,6 +5842,8 @@ type UpdateAppsRequest struct {
 	SkillsPath *string `json:"skills_path,omitempty" url:"-"`
 	// Controls whether the app is published on Whop discovery or accessible only through its direct link. Publishing requires a name, icon, and description.
 	Status *UpdateAppsRequestStatus `json:"status,omitempty" url:"-"`
+	// The `https` address of the script Whop adds to the websites of each business that lets this app add its script, such as `https://cdn.example.com/pixel.js`. Set to `null` to stop adding it.
+	WebsiteScriptURL *string `json:"website_script_url,omitempty" url:"-"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -6010,6 +6031,13 @@ func (u *UpdateAppsRequest) SetSkillsPath(skillsPath *string) {
 func (u *UpdateAppsRequest) SetStatus(status *UpdateAppsRequestStatus) {
 	u.Status = status
 	u.require(updateAppsRequestFieldStatus)
+}
+
+// SetWebsiteScriptURL sets the WebsiteScriptURL field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateAppsRequest) SetWebsiteScriptURL(websiteScriptURL *string) {
+	u.WebsiteScriptURL = websiteScriptURL
+	u.require(updateAppsRequestFieldWebsiteScriptURL)
 }
 
 func (u *UpdateAppsRequest) UnmarshalJSON(data []byte) error {

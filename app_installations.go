@@ -205,12 +205,14 @@ var (
 	appInstallationFieldMetadata                  = big.NewInt(1 << 5)
 	appInstallationFieldRequestingReauthorization = big.NewInt(1 << 6)
 	appInstallationFieldUpdatedAt                 = big.NewInt(1 << 7)
+	appInstallationFieldWebsiteScript             = big.NewInt(1 << 8)
 )
 
 // appInstallationNullableFields maps the wire names of AppInstallation's nullable fields (required or optional) to their field bits.
 var appInstallationNullableFields = map[string]*big.Int{
-	"external_id": appInstallationFieldExternalID,
-	"metadata":    appInstallationFieldMetadata,
+	"external_id":    appInstallationFieldExternalID,
+	"metadata":       appInstallationFieldMetadata,
+	"website_script": appInstallationFieldWebsiteScript,
 }
 
 type AppInstallation struct {
@@ -230,6 +232,8 @@ type AppInstallation struct {
 	RequestingReauthorization bool `json:"requesting_reauthorization" url:"requesting_reauthorization"`
 	// When the installation last changed, such as a `metadata` update or the account changing the app's permissions, as an ISO 8601 timestamp.
 	UpdatedAt string `json:"updated_at" url:"updated_at"`
+	// The websites of the account this app adds its script to. `null` when the app adds no script.
+	WebsiteScript *AppInstallationWebsiteScript `json:"website_script,omitempty" url:"website_script,omitempty"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -292,6 +296,13 @@ func (a *AppInstallation) GetUpdatedAt() string {
 		return ""
 	}
 	return a.UpdatedAt
+}
+
+func (a *AppInstallation) GetWebsiteScript() *AppInstallationWebsiteScript {
+	if a == nil {
+		return nil
+	}
+	return a.WebsiteScript
 }
 
 func (a *AppInstallation) GetExtraProperties() map[string]interface{} {
@@ -366,6 +377,13 @@ func (a *AppInstallation) SetUpdatedAt(updatedAt string) {
 	a.require(appInstallationFieldUpdatedAt)
 }
 
+// SetWebsiteScript sets the WebsiteScript field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AppInstallation) SetWebsiteScript(websiteScript *AppInstallationWebsiteScript) {
+	a.WebsiteScript = websiteScript
+	a.require(appInstallationFieldWebsiteScript)
+}
+
 func (a *AppInstallation) UnmarshalJSON(data []byte) error {
 	type unmarshaler AppInstallation
 	var value unmarshaler
@@ -401,6 +419,109 @@ func (a *AppInstallation) MarshalJSON() ([]byte, error) {
 }
 
 func (a *AppInstallation) String() string {
+	if a == nil {
+		return "<nil>"
+	}
+	if len(a.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(a.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(a); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", a)
+}
+
+var (
+	appInstallationWebsiteScriptFieldAllWebsites = big.NewInt(1 << 0)
+	appInstallationWebsiteScriptFieldWebsiteIDs  = big.NewInt(1 << 1)
+)
+
+type AppInstallationWebsiteScript struct {
+	// Whether the app adds its script to every website of the account, including ones made later.
+	AllWebsites bool     `json:"all_websites" url:"all_websites"`
+	WebsiteIDs  []string `json:"website_ids" url:"website_ids"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (a *AppInstallationWebsiteScript) GetAllWebsites() bool {
+	if a == nil {
+		return false
+	}
+	return a.AllWebsites
+}
+
+func (a *AppInstallationWebsiteScript) GetWebsiteIDs() []string {
+	if a == nil {
+		return nil
+	}
+	return a.WebsiteIDs
+}
+
+func (a *AppInstallationWebsiteScript) GetExtraProperties() map[string]interface{} {
+	if a == nil {
+		return nil
+	}
+	return a.extraProperties
+}
+
+func (a *AppInstallationWebsiteScript) require(field *big.Int) {
+	next := new(big.Int)
+	if a.explicitFields != nil {
+		next.Set(a.explicitFields)
+	}
+	next.Or(next, field)
+	a.explicitFields = next
+}
+
+// SetAllWebsites sets the AllWebsites field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AppInstallationWebsiteScript) SetAllWebsites(allWebsites bool) {
+	a.AllWebsites = allWebsites
+	a.require(appInstallationWebsiteScriptFieldAllWebsites)
+}
+
+// SetWebsiteIDs sets the WebsiteIDs field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AppInstallationWebsiteScript) SetWebsiteIDs(websiteIDs []string) {
+	a.WebsiteIDs = websiteIDs
+	a.require(appInstallationWebsiteScriptFieldWebsiteIDs)
+}
+
+func (a *AppInstallationWebsiteScript) UnmarshalJSON(data []byte) error {
+	type unmarshaler AppInstallationWebsiteScript
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*a = AppInstallationWebsiteScript(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *a)
+	if err != nil {
+		return err
+	}
+	a.extraProperties = extraProperties
+	a.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (a *AppInstallationWebsiteScript) MarshalJSON() ([]byte, error) {
+	type embed AppInstallationWebsiteScript
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*a),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, a.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (a *AppInstallationWebsiteScript) String() string {
 	if a == nil {
 		return "<nil>"
 	}
@@ -1451,9 +1572,115 @@ func (p PostAppInstallationDeletedPayloadType) Ptr() *PostAppInstallationDeleted
 }
 
 var (
-	updateAppInstallationsRequestFieldID         = big.NewInt(1 << 0)
-	updateAppInstallationsRequestFieldExternalID = big.NewInt(1 << 1)
-	updateAppInstallationsRequestFieldMetadata   = big.NewInt(1 << 2)
+	updateAppInstallationsRequestWebsiteScriptFieldAllWebsites = big.NewInt(1 << 0)
+	updateAppInstallationsRequestWebsiteScriptFieldWebsiteIDs  = big.NewInt(1 << 1)
+)
+
+// The account's choice of websites the app adds its script to. Only a signed-in team member of the account can change it, not the app.
+type UpdateAppInstallationsRequestWebsiteScript struct {
+	// Add the app's script to every website of the account, including ones made later.
+	AllWebsites bool `json:"all_websites" url:"all_websites"`
+	// When `all_websites` is `false`, the websites to add the script to, prefixed `app_`. An empty list removes it from all of them.
+	WebsiteIDs []string `json:"website_ids,omitempty" url:"website_ids,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (u *UpdateAppInstallationsRequestWebsiteScript) GetAllWebsites() bool {
+	if u == nil {
+		return false
+	}
+	return u.AllWebsites
+}
+
+func (u *UpdateAppInstallationsRequestWebsiteScript) GetWebsiteIDs() []string {
+	if u == nil {
+		return nil
+	}
+	return u.WebsiteIDs
+}
+
+func (u *UpdateAppInstallationsRequestWebsiteScript) GetExtraProperties() map[string]interface{} {
+	if u == nil {
+		return nil
+	}
+	return u.extraProperties
+}
+
+func (u *UpdateAppInstallationsRequestWebsiteScript) require(field *big.Int) {
+	next := new(big.Int)
+	if u.explicitFields != nil {
+		next.Set(u.explicitFields)
+	}
+	next.Or(next, field)
+	u.explicitFields = next
+}
+
+// SetAllWebsites sets the AllWebsites field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateAppInstallationsRequestWebsiteScript) SetAllWebsites(allWebsites bool) {
+	u.AllWebsites = allWebsites
+	u.require(updateAppInstallationsRequestWebsiteScriptFieldAllWebsites)
+}
+
+// SetWebsiteIDs sets the WebsiteIDs field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateAppInstallationsRequestWebsiteScript) SetWebsiteIDs(websiteIDs []string) {
+	u.WebsiteIDs = websiteIDs
+	u.require(updateAppInstallationsRequestWebsiteScriptFieldWebsiteIDs)
+}
+
+func (u *UpdateAppInstallationsRequestWebsiteScript) UnmarshalJSON(data []byte) error {
+	type unmarshaler UpdateAppInstallationsRequestWebsiteScript
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*u = UpdateAppInstallationsRequestWebsiteScript(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *u)
+	if err != nil {
+		return err
+	}
+	u.extraProperties = extraProperties
+	u.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (u *UpdateAppInstallationsRequestWebsiteScript) MarshalJSON() ([]byte, error) {
+	type embed UpdateAppInstallationsRequestWebsiteScript
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*u),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, u.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (u *UpdateAppInstallationsRequestWebsiteScript) String() string {
+	if u == nil {
+		return "<nil>"
+	}
+	if len(u.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(u.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(u); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", u)
+}
+
+var (
+	updateAppInstallationsRequestFieldID            = big.NewInt(1 << 0)
+	updateAppInstallationsRequestFieldExternalID    = big.NewInt(1 << 1)
+	updateAppInstallationsRequestFieldMetadata      = big.NewInt(1 << 2)
+	updateAppInstallationsRequestFieldWebsiteScript = big.NewInt(1 << 3)
 )
 
 type UpdateAppInstallationsRequest struct {
@@ -1463,6 +1690,8 @@ type UpdateAppInstallationsRequest struct {
 	ExternalID *string `json:"external_id,omitempty" url:"-"`
 	// Metadata keys to set, as string values. A key set to `null` is removed and keys you leave out don't change; an empty object clears every key. At most 50 keys; keys are at most 100 characters and values at most 500.
 	Metadata map[string]*string `json:"metadata,omitempty" url:"-"`
+	// The account's choice of websites the app adds its script to. Only a signed-in team member of the account can change it, not the app.
+	WebsiteScript *UpdateAppInstallationsRequestWebsiteScript `json:"website_script,omitempty" url:"-"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -1496,6 +1725,13 @@ func (u *UpdateAppInstallationsRequest) SetExternalID(externalID *string) {
 func (u *UpdateAppInstallationsRequest) SetMetadata(metadata map[string]*string) {
 	u.Metadata = metadata
 	u.require(updateAppInstallationsRequestFieldMetadata)
+}
+
+// SetWebsiteScript sets the WebsiteScript field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateAppInstallationsRequest) SetWebsiteScript(websiteScript *UpdateAppInstallationsRequestWebsiteScript) {
+	u.WebsiteScript = websiteScript
+	u.require(updateAppInstallationsRequestFieldWebsiteScript)
 }
 
 func (u *UpdateAppInstallationsRequest) UnmarshalJSON(data []byte) error {
