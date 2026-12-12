@@ -123,6 +123,12 @@ apps/client/raw_client.go
 apps/doc.go
 apps/error_codes.go
 apps_test.go
+articles.go
+articles/articles_test/articles_test.go
+articles/client.go
+articles/doc.go
+articles/raw_client.go
+articles_test.go
 audiences.go
 audiences/audiences_test/audiences_test.go
 audiences/client.go

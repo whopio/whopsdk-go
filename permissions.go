@@ -84,6 +84,10 @@ const (
 	PermissionActionAppAuthorizationDelete            PermissionAction = "app_authorization:delete"
 	PermissionActionAppAuthorizationRead              PermissionAction = "app_authorization:read"
 	PermissionActionAppAuthorizationUpdate            PermissionAction = "app_authorization:update"
+	PermissionActionArticleCreate                     PermissionAction = "article:create"
+	PermissionActionArticleDelete                     PermissionAction = "article:delete"
+	PermissionActionArticleRead                       PermissionAction = "article:read"
+	PermissionActionArticleUpdate                     PermissionAction = "article:update"
 	PermissionActionAudienceBasicRead                 PermissionAction = "audience:basic:read"
 	PermissionActionAudienceUpdate                    PermissionAction = "audience:update"
 	PermissionActionAuthorizedRoleAttach              PermissionAction = "authorized_role:attach"
@@ -425,6 +429,14 @@ func NewPermissionActionFromString(s string) (PermissionAction, error) {
 		return PermissionActionAppAuthorizationRead, nil
 	case "app_authorization:update":
 		return PermissionActionAppAuthorizationUpdate, nil
+	case "article:create":
+		return PermissionActionArticleCreate, nil
+	case "article:delete":
+		return PermissionActionArticleDelete, nil
+	case "article:read":
+		return PermissionActionArticleRead, nil
+	case "article:update":
+		return PermissionActionArticleUpdate, nil
 	case "audience:basic:read":
 		return PermissionActionAudienceBasicRead, nil
 	case "audience:update":
