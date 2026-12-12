@@ -234,7 +234,7 @@ client.AccountLinks.Create(
 <dl>
 <dd>
 
-**useCase:** `whopsdk.AccountLinkUseCases` — The purpose of the account link, such as hosted payouts portal or hosted KYC onboarding.
+**useCase:** `whopsdk.AccountLinkUseCases` — The purpose of the account link, such as the hosted payouts portal, the hosted cards portal or hosted KYC onboarding.
     
 </dd>
 </dl>

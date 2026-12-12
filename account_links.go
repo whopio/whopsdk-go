@@ -24,7 +24,7 @@ type CreateAccountLinksRequest struct {
 	RefreshURL string `json:"refresh_url" url:"-"`
 	// The URL to redirect the user to when they want to return to your site, such as 'https://example.com/return'.
 	ReturnURL string `json:"return_url" url:"-"`
-	// The purpose of the account link, such as hosted payouts portal or hosted KYC onboarding.
+	// The purpose of the account link, such as the hosted payouts portal, the hosted cards portal or hosted KYC onboarding.
 	UseCase AccountLinkUseCases `json:"use_case" url:"-"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
@@ -208,6 +208,7 @@ type AccountLinkUseCases string
 const (
 	AccountLinkUseCasesAccountOnboarding AccountLinkUseCases = "account_onboarding"
 	AccountLinkUseCasesPayoutsPortal     AccountLinkUseCases = "payouts_portal"
+	AccountLinkUseCasesCardsPortal       AccountLinkUseCases = "cards_portal"
 )
 
 func NewAccountLinkUseCasesFromString(s string) (AccountLinkUseCases, error) {
@@ -216,6 +217,8 @@ func NewAccountLinkUseCasesFromString(s string) (AccountLinkUseCases, error) {
 		return AccountLinkUseCasesAccountOnboarding, nil
 	case "payouts_portal":
 		return AccountLinkUseCasesPayoutsPortal, nil
+	case "cards_portal":
+		return AccountLinkUseCasesCardsPortal, nil
 	}
 	var t AccountLinkUseCases
 	return "", fmt.Errorf("%s is not a valid %T", s, t)
