@@ -2495,6 +2495,7 @@ const (
 	RecommendedActionTypeImproveLandingPage        RecommendedActionType = "improve_landing_page"
 	RecommendedActionTypeFixBrokenWebsite          RecommendedActionType = "fix_broken_website"
 	RecommendedActionTypeImproveSeo                RecommendedActionType = "improve_seo"
+	RecommendedActionTypeImproveSiteSpeed          RecommendedActionType = "improve_site_speed"
 	RecommendedActionTypeCreateWebsite             RecommendedActionType = "create_website"
 	RecommendedActionTypeAddSeasonalCampaign       RecommendedActionType = "add_seasonal_campaign"
 	RecommendedActionTypeAddOrderBump              RecommendedActionType = "add_order_bump"
@@ -2525,6 +2526,8 @@ func NewRecommendedActionTypeFromString(s string) (RecommendedActionType, error)
 		return RecommendedActionTypeFixBrokenWebsite, nil
 	case "improve_seo":
 		return RecommendedActionTypeImproveSeo, nil
+	case "improve_site_speed":
+		return RecommendedActionTypeImproveSiteSpeed, nil
 	case "create_website":
 		return RecommendedActionTypeCreateWebsite, nil
 	case "add_seasonal_campaign":
