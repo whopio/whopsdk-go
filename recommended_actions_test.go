@@ -8196,6 +8196,13 @@ func TestEnumRecommendedActionType(t *testing.T) {
 		assert.Equal(t, RecommendedActionType("add_lead_capture"), val, "enum value should match expected wire value")
 	})
 
+	t.Run("NewFromString_add_competitor_comparison", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewRecommendedActionTypeFromString("add_competitor_comparison")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, RecommendedActionType("add_competitor_comparison"), val, "enum value should match expected wire value")
+	})
+
 	t.Run("NewFromString_optimize_checkout", func(t *testing.T) {
 		t.Parallel()
 		val, err := NewRecommendedActionTypeFromString("optimize_checkout")

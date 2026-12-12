@@ -2500,6 +2500,7 @@ const (
 	RecommendedActionTypeAddSeasonalCampaign       RecommendedActionType = "add_seasonal_campaign"
 	RecommendedActionTypeAddOrderBump              RecommendedActionType = "add_order_bump"
 	RecommendedActionTypeAddLeadCapture            RecommendedActionType = "add_lead_capture"
+	RecommendedActionTypeAddCompetitorComparison   RecommendedActionType = "add_competitor_comparison"
 	RecommendedActionTypeOptimizeCheckout          RecommendedActionType = "optimize_checkout"
 	RecommendedActionTypeAddPaymentMethod          RecommendedActionType = "add_payment_method"
 	RecommendedActionTypeMakeCheckoutOnbrand       RecommendedActionType = "make_checkout_onbrand"
@@ -2536,6 +2537,8 @@ func NewRecommendedActionTypeFromString(s string) (RecommendedActionType, error)
 		return RecommendedActionTypeAddOrderBump, nil
 	case "add_lead_capture":
 		return RecommendedActionTypeAddLeadCapture, nil
+	case "add_competitor_comparison":
+		return RecommendedActionTypeAddCompetitorComparison, nil
 	case "optimize_checkout":
 		return RecommendedActionTypeOptimizeCheckout, nil
 	case "add_payment_method":
