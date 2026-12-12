@@ -363,21 +363,22 @@ var (
 	memberFieldDisplayName        = big.NewInt(1 << 4)
 	memberFieldEarningsUsd        = big.NewInt(1 << 5)
 	memberFieldEmail              = big.NewInt(1 << 6)
-	memberFieldID                 = big.NewInt(1 << 7)
-	memberFieldJoinedAt           = big.NewInt(1 << 8)
-	memberFieldLastAccessedAt     = big.NewInt(1 << 9)
-	memberFieldLastActivity       = big.NewInt(1 << 10)
-	memberFieldLastActivityAt     = big.NewInt(1 << 11)
-	memberFieldMetadata           = big.NewInt(1 << 12)
-	memberFieldMostRecentAction   = big.NewInt(1 << 13)
-	memberFieldMostRecentActionAt = big.NewInt(1 << 14)
-	memberFieldName               = big.NewInt(1 << 15)
-	memberFieldPhoneNumber        = big.NewInt(1 << 16)
-	memberFieldStatus             = big.NewInt(1 << 17)
-	memberFieldTokenBalance       = big.NewInt(1 << 18)
-	memberFieldUnsubscribeStatus  = big.NewInt(1 << 19)
-	memberFieldUsdTotalSpent      = big.NewInt(1 << 20)
-	memberFieldUser               = big.NewInt(1 << 21)
+	memberFieldExternalResources  = big.NewInt(1 << 7)
+	memberFieldID                 = big.NewInt(1 << 8)
+	memberFieldJoinedAt           = big.NewInt(1 << 9)
+	memberFieldLastAccessedAt     = big.NewInt(1 << 10)
+	memberFieldLastActivity       = big.NewInt(1 << 11)
+	memberFieldLastActivityAt     = big.NewInt(1 << 12)
+	memberFieldMetadata           = big.NewInt(1 << 13)
+	memberFieldMostRecentAction   = big.NewInt(1 << 14)
+	memberFieldMostRecentActionAt = big.NewInt(1 << 15)
+	memberFieldName               = big.NewInt(1 << 16)
+	memberFieldPhoneNumber        = big.NewInt(1 << 17)
+	memberFieldStatus             = big.NewInt(1 << 18)
+	memberFieldTokenBalance       = big.NewInt(1 << 19)
+	memberFieldUnsubscribeStatus  = big.NewInt(1 << 20)
+	memberFieldUsdTotalSpent      = big.NewInt(1 << 21)
+	memberFieldUser               = big.NewInt(1 << 22)
 )
 
 // memberNullableFields maps the wire names of Member's nullable fields (required or optional) to their field bits.
@@ -385,6 +386,7 @@ var memberNullableFields = map[string]*big.Int{
 	"buyer_account_id":      memberFieldBuyerAccountID,
 	"earnings_usd":          memberFieldEarningsUsd,
 	"email":                 memberFieldEmail,
+	"external_resources":    memberFieldExternalResources,
 	"last_accessed_at":      memberFieldLastAccessedAt,
 	"last_activity":         memberFieldLastActivity,
 	"last_activity_at":      memberFieldLastActivityAt,
@@ -411,7 +413,8 @@ type Member struct {
 	// The user's gross income across Whop, in USD, refreshed periodically. `null` when the user hides their earnings or the buyer is another business.
 	EarningsUsd *UserEarningsAmount `json:"earnings_usd,omitempty" url:"earnings_usd,omitempty"`
 	// The user's email address. `null` without `member:email:read` on the account, when the buyer is another business, or when the user has no assigned email.
-	Email *string `json:"email,omitempty" url:"email,omitempty"`
+	Email             *string                   `json:"email,omitempty" url:"email,omitempty"`
+	ExternalResources []*MemberExternalResource `json:"external_resources,omitempty" url:"external_resources,omitempty"`
 	// Member ID, prefixed `mber_`.
 	ID string `json:"id" url:"id"`
 	// When the member first joined the account, as an ISO 8601 timestamp.
@@ -497,6 +500,13 @@ func (m *Member) GetEmail() *string {
 		return nil
 	}
 	return m.Email
+}
+
+func (m *Member) GetExternalResources() []*MemberExternalResource {
+	if m == nil {
+		return nil
+	}
+	return m.ExternalResources
 }
 
 func (m *Member) GetID() string {
@@ -667,6 +677,13 @@ func (m *Member) SetEarningsUsd(earningsUsd *UserEarningsAmount) {
 func (m *Member) SetEmail(email *string) {
 	m.Email = email
 	m.require(memberFieldEmail)
+}
+
+// SetExternalResources sets the ExternalResources field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (m *Member) SetExternalResources(externalResources []*MemberExternalResource) {
+	m.ExternalResources = externalResources
+	m.require(memberFieldExternalResources)
 }
 
 // SetID sets the ID field and marks it as non-optional;
@@ -846,6 +863,194 @@ func NewMemberAccessLevelFromString(s string) (MemberAccessLevel, error) {
 }
 
 func (m MemberAccessLevel) Ptr() *MemberAccessLevel {
+	return &m
+}
+
+var (
+	memberExternalResourceFieldExternalAccountID = big.NewInt(1 << 0)
+	memberExternalResourceFieldExternalID        = big.NewInt(1 << 1)
+	memberExternalResourceFieldLinkedByUserID    = big.NewInt(1 << 2)
+	memberExternalResourceFieldName              = big.NewInt(1 << 3)
+	memberExternalResourceFieldType              = big.NewInt(1 << 4)
+)
+
+// memberExternalResourceNullableFields maps the wire names of MemberExternalResource's nullable fields (required or optional) to their field bits.
+var memberExternalResourceNullableFields = map[string]*big.Int{
+	"linked_by_user_id": memberExternalResourceFieldLinkedByUserID,
+	"name":              memberExternalResourceFieldName,
+}
+
+type MemberExternalResource struct {
+	// The external account the resource is linked through, prefixed `sacc_`.
+	ExternalAccountID string `json:"external_account_id" url:"external_account_id"`
+	// The platform's ID for the resource, such as Slack's channel ID `C0123ABCD`.
+	ExternalID string `json:"external_id" url:"external_id"`
+	// The teammate whose external account the resource is linked through. Replies to the customer post in Slack as them.
+	LinkedByUserID *string `json:"linked_by_user_id,omitempty" url:"linked_by_user_id,omitempty"`
+	// The resource's name when it was linked, such as the Slack channel's name without the `#`.
+	Name *string `json:"name,omitempty" url:"name,omitempty"`
+	// What the resource is. `chat` is a channel or group chat, such as a Slack channel. The customer's messages there land in their support chat, and replies go back to it.
+	Type MemberExternalResourceType `json:"type" url:"type"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (m *MemberExternalResource) GetExternalAccountID() string {
+	if m == nil {
+		return ""
+	}
+	return m.ExternalAccountID
+}
+
+func (m *MemberExternalResource) GetExternalID() string {
+	if m == nil {
+		return ""
+	}
+	return m.ExternalID
+}
+
+func (m *MemberExternalResource) GetLinkedByUserID() *string {
+	if m == nil {
+		return nil
+	}
+	return m.LinkedByUserID
+}
+
+func (m *MemberExternalResource) GetName() *string {
+	if m == nil {
+		return nil
+	}
+	return m.Name
+}
+
+func (m *MemberExternalResource) GetType() MemberExternalResourceType {
+	if m == nil {
+		return ""
+	}
+	return m.Type
+}
+
+func (m *MemberExternalResource) GetExtraProperties() map[string]interface{} {
+	if m == nil {
+		return nil
+	}
+	return m.extraProperties
+}
+
+func (m *MemberExternalResource) require(field *big.Int) {
+	next := new(big.Int)
+	if m.explicitFields != nil {
+		next.Set(m.explicitFields)
+	}
+	next.Or(next, field)
+	m.explicitFields = next
+}
+
+// SetExternalAccountID sets the ExternalAccountID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (m *MemberExternalResource) SetExternalAccountID(externalAccountID string) {
+	m.ExternalAccountID = externalAccountID
+	m.require(memberExternalResourceFieldExternalAccountID)
+}
+
+// SetExternalID sets the ExternalID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (m *MemberExternalResource) SetExternalID(externalID string) {
+	m.ExternalID = externalID
+	m.require(memberExternalResourceFieldExternalID)
+}
+
+// SetLinkedByUserID sets the LinkedByUserID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (m *MemberExternalResource) SetLinkedByUserID(linkedByUserID *string) {
+	m.LinkedByUserID = linkedByUserID
+	m.require(memberExternalResourceFieldLinkedByUserID)
+}
+
+// SetName sets the Name field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (m *MemberExternalResource) SetName(name *string) {
+	m.Name = name
+	m.require(memberExternalResourceFieldName)
+}
+
+// SetType sets the Type field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (m *MemberExternalResource) SetType(type_ MemberExternalResourceType) {
+	m.Type = type_
+	m.require(memberExternalResourceFieldType)
+}
+
+func (m *MemberExternalResource) UnmarshalJSON(data []byte) error {
+	type unmarshaler MemberExternalResource
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*m = MemberExternalResource(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *m)
+	if err != nil {
+		return err
+	}
+	m.extraProperties = extraProperties
+	presentFields, err := internal.ExplicitFieldsFromJSON(data, memberExternalResourceNullableFields)
+	if err != nil {
+		return err
+	}
+	if presentFields != nil {
+		m.require(presentFields)
+	}
+	m.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (m *MemberExternalResource) MarshalJSON() ([]byte, error) {
+	type embed MemberExternalResource
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*m),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, m.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (m *MemberExternalResource) String() string {
+	if m == nil {
+		return "<nil>"
+	}
+	if len(m.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(m.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(m); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", m)
+}
+
+// What the resource is. `chat` is a channel or group chat, such as a Slack channel. The customer's messages there land in their support chat, and replies go back to it.
+type MemberExternalResourceType string
+
+const (
+	MemberExternalResourceTypeChat MemberExternalResourceType = "chat"
+)
+
+func NewMemberExternalResourceTypeFromString(s string) (MemberExternalResourceType, error) {
+	switch s {
+	case "chat":
+		return MemberExternalResourceTypeChat, nil
+	}
+	var t MemberExternalResourceType
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (m MemberExternalResourceType) Ptr() *MemberExternalResourceType {
 	return &m
 }
 
@@ -2623,6 +2828,147 @@ func (p PostMemberUpdatedPayloadType) Ptr() *PostMemberUpdatedPayloadType {
 	return &p
 }
 
+var (
+	updateMembersRequestExternalResourcesItemFieldExternalAccountID = big.NewInt(1 << 0)
+	updateMembersRequestExternalResourcesItemFieldExternalID        = big.NewInt(1 << 1)
+	updateMembersRequestExternalResourcesItemFieldType              = big.NewInt(1 << 2)
+)
+
+type UpdateMembersRequestExternalResourcesItem struct {
+	// Your own external account to link the resource through, prefixed `sacc_`.
+	ExternalAccountID string `json:"external_account_id" url:"external_account_id"`
+	// The platform's ID for the resource, such as Slack's channel ID `C0123ABCD`.
+	ExternalID string `json:"external_id" url:"external_id"`
+	// `chat` is a Slack channel.
+	Type UpdateMembersRequestExternalResourcesItemType `json:"type" url:"type"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (u *UpdateMembersRequestExternalResourcesItem) GetExternalAccountID() string {
+	if u == nil {
+		return ""
+	}
+	return u.ExternalAccountID
+}
+
+func (u *UpdateMembersRequestExternalResourcesItem) GetExternalID() string {
+	if u == nil {
+		return ""
+	}
+	return u.ExternalID
+}
+
+func (u *UpdateMembersRequestExternalResourcesItem) GetType() UpdateMembersRequestExternalResourcesItemType {
+	if u == nil {
+		return ""
+	}
+	return u.Type
+}
+
+func (u *UpdateMembersRequestExternalResourcesItem) GetExtraProperties() map[string]interface{} {
+	if u == nil {
+		return nil
+	}
+	return u.extraProperties
+}
+
+func (u *UpdateMembersRequestExternalResourcesItem) require(field *big.Int) {
+	next := new(big.Int)
+	if u.explicitFields != nil {
+		next.Set(u.explicitFields)
+	}
+	next.Or(next, field)
+	u.explicitFields = next
+}
+
+// SetExternalAccountID sets the ExternalAccountID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateMembersRequestExternalResourcesItem) SetExternalAccountID(externalAccountID string) {
+	u.ExternalAccountID = externalAccountID
+	u.require(updateMembersRequestExternalResourcesItemFieldExternalAccountID)
+}
+
+// SetExternalID sets the ExternalID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateMembersRequestExternalResourcesItem) SetExternalID(externalID string) {
+	u.ExternalID = externalID
+	u.require(updateMembersRequestExternalResourcesItemFieldExternalID)
+}
+
+// SetType sets the Type field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateMembersRequestExternalResourcesItem) SetType(type_ UpdateMembersRequestExternalResourcesItemType) {
+	u.Type = type_
+	u.require(updateMembersRequestExternalResourcesItemFieldType)
+}
+
+func (u *UpdateMembersRequestExternalResourcesItem) UnmarshalJSON(data []byte) error {
+	type unmarshaler UpdateMembersRequestExternalResourcesItem
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*u = UpdateMembersRequestExternalResourcesItem(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *u)
+	if err != nil {
+		return err
+	}
+	u.extraProperties = extraProperties
+	u.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (u *UpdateMembersRequestExternalResourcesItem) MarshalJSON() ([]byte, error) {
+	type embed UpdateMembersRequestExternalResourcesItem
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*u),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, u.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (u *UpdateMembersRequestExternalResourcesItem) String() string {
+	if u == nil {
+		return "<nil>"
+	}
+	if len(u.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(u.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(u); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", u)
+}
+
+// `chat` is a Slack channel.
+type UpdateMembersRequestExternalResourcesItemType string
+
+const (
+	UpdateMembersRequestExternalResourcesItemTypeChat UpdateMembersRequestExternalResourcesItemType = "chat"
+)
+
+func NewUpdateMembersRequestExternalResourcesItemTypeFromString(s string) (UpdateMembersRequestExternalResourcesItemType, error) {
+	switch s {
+	case "chat":
+		return UpdateMembersRequestExternalResourcesItemTypeChat, nil
+	}
+	var t UpdateMembersRequestExternalResourcesItemType
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (u UpdateMembersRequestExternalResourcesItemType) Ptr() *UpdateMembersRequestExternalResourcesItemType {
+	return &u
+}
+
 type UpdateMembersRequestMetadataValue struct {
 	String  string
 	Double  float64
@@ -2766,14 +3112,17 @@ func (u *UnsubscribeMembersRequest) SetToken(token string) {
 
 var (
 	updateMembersRequestFieldID                = big.NewInt(1 << 0)
-	updateMembersRequestFieldMetadata          = big.NewInt(1 << 1)
-	updateMembersRequestFieldName              = big.NewInt(1 << 2)
-	updateMembersRequestFieldUnsubscribeStatus = big.NewInt(1 << 3)
+	updateMembersRequestFieldExternalResources = big.NewInt(1 << 1)
+	updateMembersRequestFieldMetadata          = big.NewInt(1 << 2)
+	updateMembersRequestFieldName              = big.NewInt(1 << 3)
+	updateMembersRequestFieldUnsubscribeStatus = big.NewInt(1 << 4)
 )
 
 type UpdateMembersRequest struct {
 	// Member ID (`mber_` tag).
 	ID string `json:"-" url:"-"`
+	// What's linked to this customer on other platforms. Replaces the list, and `[]` unlinks everything. A customer can have one `chat`, a Slack channel shared with the customer's Slack workspace, linked through your own Slack account so replies post as you. An entry another teammate linked must come back unchanged. List the channels with `GET /external_accounts/{id}/resources`. Requires `member:manage`.
+	ExternalResources []*UpdateMembersRequestExternalResourcesItem `json:"external_resources,omitempty" url:"-"`
 	// Your own key-value data on this member. Up to 50 keys of at most 100 characters. Values are strings of at most 500 characters, numbers, `true`, `false`, or `null`. At most 200 KB. Replaces existing metadata, and `null` clears it. Requires `member:manage`.
 	Metadata map[string]*UpdateMembersRequestMetadataValue `json:"metadata,omitempty" url:"-"`
 	// The name invoices show for this member, in place of the user's own. `null` clears it. Requires `member:manage`.
@@ -2799,6 +3148,13 @@ func (u *UpdateMembersRequest) require(field *big.Int) {
 func (u *UpdateMembersRequest) SetID(id string) {
 	u.ID = id
 	u.require(updateMembersRequestFieldID)
+}
+
+// SetExternalResources sets the ExternalResources field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateMembersRequest) SetExternalResources(externalResources []*UpdateMembersRequestExternalResourcesItem) {
+	u.ExternalResources = externalResources
+	u.require(updateMembersRequestFieldExternalResources)
 }
 
 // SetMetadata sets the Metadata field and marks it as non-optional;

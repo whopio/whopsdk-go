@@ -3448,6 +3448,13 @@ func TestEnumConnectExternalAccountsRequestPlatform(t *testing.T) {
 		assert.Equal(t, ConnectExternalAccountsRequestPlatform("square"), val, "enum value should match expected wire value")
 	})
 
+	t.Run("NewFromString_slack", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewConnectExternalAccountsRequestPlatformFromString("slack")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ConnectExternalAccountsRequestPlatform("slack"), val, "enum value should match expected wire value")
+	})
+
 	t.Run("NewFromString_Invalid", func(t *testing.T) {
 		_, err := NewConnectExternalAccountsRequestPlatformFromString("invalid_value_that_does_not_exist")
 		assert.Error(t, err)
@@ -3583,6 +3590,13 @@ func TestEnumExternalAccountParentPlatform(t *testing.T) {
 		assert.Equal(t, ExternalAccountParentPlatform("square"), val, "enum value should match expected wire value")
 	})
 
+	t.Run("NewFromString_slack", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewExternalAccountParentPlatformFromString("slack")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ExternalAccountParentPlatform("slack"), val, "enum value should match expected wire value")
+	})
+
 	t.Run("NewFromString_Invalid", func(t *testing.T) {
 		_, err := NewExternalAccountParentPlatformFromString("invalid_value_that_does_not_exist")
 		assert.Error(t, err)
@@ -3687,6 +3701,13 @@ func TestEnumExternalAccountPlatform(t *testing.T) {
 		val, err := NewExternalAccountPlatformFromString("square")
 		assert.NoError(t, err, "valid enum value should not return error")
 		assert.Equal(t, ExternalAccountPlatform("square"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_slack", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewExternalAccountPlatformFromString("slack")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ExternalAccountPlatform("slack"), val, "enum value should match expected wire value")
 	})
 
 	t.Run("NewFromString_Invalid", func(t *testing.T) {
@@ -3865,6 +3886,13 @@ func TestEnumListExternalAccountsRequestPlatform(t *testing.T) {
 		val, err := NewListExternalAccountsRequestPlatformFromString("square")
 		assert.NoError(t, err, "valid enum value should not return error")
 		assert.Equal(t, ListExternalAccountsRequestPlatform("square"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_slack", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewListExternalAccountsRequestPlatformFromString("slack")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ListExternalAccountsRequestPlatform("slack"), val, "enum value should match expected wire value")
 	})
 
 	t.Run("NewFromString_Invalid", func(t *testing.T) {

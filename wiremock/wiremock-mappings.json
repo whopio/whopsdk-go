@@ -10298,7 +10298,7 @@
       },
       "response": {
         "status": 200,
-        "body": "{\n  \"data\": [\n    {\n      \"access_level\": \"no_access\",\n      \"account_id\": \"biz_xxxxxxxxxxxxxx\",\n      \"buyer_account_id\": \"biz_xxxxxxxxxxxxxx\",\n      \"created_at\": \"2026-01-01T12:00:00.000Z\",\n      \"display_name\": \"Dana Whitfield\",\n      \"earnings_usd\": {\n        \"last_24_hours\": \"0.00\",\n        \"last_30_days\": \"0.00\",\n        \"last_7_days\": \"0.00\",\n        \"lifetime\": \"0.00\"\n      },\n      \"email\": \"marcus@shinetime.example\",\n      \"id\": \"mber_xxxxxxxxxxxxxx\",\n      \"joined_at\": \"2026-01-01T12:00:00.000Z\",\n      \"last_accessed_at\": \"2026-01-01T12:00:00.000Z\",\n      \"last_activity\": {\n        \"event_name\": \"payment.completed\",\n        \"id\": \"id\",\n        \"type\": \"event\"\n      },\n      \"last_activity_at\": \"2026-01-01T12:00:00.000Z\",\n      \"metadata\": {\n        \"key\": \"value\"\n      },\n      \"most_recent_action\": \"canceling\",\n      \"most_recent_action_at\": \"2026-01-01T12:00:00.000Z\",\n      \"name\": \"Austin Fleet Care\",\n      \"phone_number\": \"+xxxxxxxxxxx\",\n      \"status\": \"joined\",\n      \"token_balance\": 70.25,\n      \"unsubscribe_status\": \"unsubscribed\",\n      \"usd_total_spent\": {\n        \"amount\": \"-1234.56\",\n        \"currency\": \"usd\",\n        \"decimals\": 2,\n        \"display_decimals\": 2\n      },\n      \"user\": {\n        \"badges\": [\n          {\n            \"type\": \"whop_team\"\n          }\n        ],\n        \"city\": \"Austin\",\n        \"country\": \"US\",\n        \"id\": \"user_xxxxxxxxxxxxxx\",\n        \"name\": \"Dana Whitfield\",\n        \"profile_picture\": {\n          \"url\": \"https://ui-avatars.com/api/\"\n        },\n        \"state\": \"TX\",\n        \"username\": \"danawhitfield\"\n      }\n    }\n  ],\n  \"page_info\": {\n    \"end_cursor\": \"end_cursor\",\n    \"has_next_page\": false,\n    \"has_previous_page\": false,\n    \"start_cursor\": \"WyJjdXJzb3IiLDFd\",\n    \"total_count\": 1,\n    \"total_count_capped\": true\n  }\n}",
+        "body": "{\n  \"data\": [\n    {\n      \"access_level\": \"no_access\",\n      \"account_id\": \"biz_xxxxxxxxxxxxxx\",\n      \"buyer_account_id\": \"biz_xxxxxxxxxxxxxx\",\n      \"created_at\": \"2026-01-01T12:00:00.000Z\",\n      \"display_name\": \"Dana Whitfield\",\n      \"earnings_usd\": {\n        \"last_24_hours\": \"0.00\",\n        \"last_30_days\": \"0.00\",\n        \"last_7_days\": \"0.00\",\n        \"lifetime\": \"0.00\"\n      },\n      \"email\": \"marcus@shinetime.example\",\n      \"external_resources\": [\n        {\n          \"external_account_id\": \"external_account_id\",\n          \"external_id\": \"external_id\",\n          \"linked_by_user_id\": null,\n          \"name\": null,\n          \"type\": \"chat\"\n        }\n      ],\n      \"id\": \"mber_xxxxxxxxxxxxxx\",\n      \"joined_at\": \"2026-01-01T12:00:00.000Z\",\n      \"last_accessed_at\": \"2026-01-01T12:00:00.000Z\",\n      \"last_activity\": {\n        \"event_name\": \"payment.completed\",\n        \"id\": \"id\",\n        \"type\": \"event\"\n      },\n      \"last_activity_at\": \"2026-01-01T12:00:00.000Z\",\n      \"metadata\": {\n        \"key\": \"value\"\n      },\n      \"most_recent_action\": \"canceling\",\n      \"most_recent_action_at\": \"2026-01-01T12:00:00.000Z\",\n      \"name\": \"Austin Fleet Care\",\n      \"phone_number\": \"+xxxxxxxxxxx\",\n      \"status\": \"joined\",\n      \"token_balance\": 70.25,\n      \"unsubscribe_status\": \"unsubscribed\",\n      \"usd_total_spent\": {\n        \"amount\": \"-1234.56\",\n        \"currency\": \"usd\",\n        \"decimals\": 2,\n        \"display_decimals\": 2\n      },\n      \"user\": {\n        \"badges\": [\n          {\n            \"type\": \"whop_team\"\n          }\n        ],\n        \"city\": \"Austin\",\n        \"country\": \"US\",\n        \"id\": \"user_xxxxxxxxxxxxxx\",\n        \"name\": \"Dana Whitfield\",\n        \"profile_picture\": {\n          \"url\": \"https://ui-avatars.com/api/\"\n        },\n        \"state\": \"TX\",\n        \"username\": \"danawhitfield\"\n      }\n    }\n  ],\n  \"page_info\": {\n    \"end_cursor\": \"end_cursor\",\n    \"has_next_page\": false,\n    \"has_previous_page\": false,\n    \"start_cursor\": \"WyJjdXJzb3IiLDFd\",\n    \"total_count\": 1,\n    \"total_count_capped\": true\n  }\n}",
         "headers": {
           "Content-Type": "application/json"
         }
@@ -10330,7 +10330,7 @@
       },
       "response": {
         "status": 201,
-        "body": "{\n  \"access_level\": \"no_access\",\n  \"account_id\": \"biz_xxxxxxxxxxxxxx\",\n  \"buyer_account_id\": \"biz_xxxxxxxxxxxxxx\",\n  \"created_at\": \"2026-01-01T12:00:00.000Z\",\n  \"display_name\": \"Dana Whitfield\",\n  \"earnings_usd\": {\n    \"last_24_hours\": \"0.00\",\n    \"last_30_days\": \"0.00\",\n    \"last_7_days\": \"0.00\",\n    \"lifetime\": \"0.00\"\n  },\n  \"email\": \"marcus@shinetime.example\",\n  \"id\": \"mber_xxxxxxxxxxxxxx\",\n  \"joined_at\": \"2026-01-01T12:00:00.000Z\",\n  \"last_accessed_at\": \"2026-01-01T12:00:00.000Z\",\n  \"last_activity\": {\n    \"event_name\": \"payment.completed\",\n    \"id\": \"id\",\n    \"type\": \"event\"\n  },\n  \"last_activity_at\": \"2026-01-01T12:00:00.000Z\",\n  \"metadata\": {\n    \"key\": \"value\"\n  },\n  \"most_recent_action\": \"canceling\",\n  \"most_recent_action_at\": \"2026-01-01T12:00:00.000Z\",\n  \"name\": \"Austin Fleet Care\",\n  \"phone_number\": \"+xxxxxxxxxxx\",\n  \"status\": \"joined\",\n  \"token_balance\": 70.25,\n  \"unsubscribe_status\": \"unsubscribed\",\n  \"usd_total_spent\": {\n    \"amount\": \"-1234.56\",\n    \"currency\": \"usd\",\n    \"decimals\": 2,\n    \"display_decimals\": 2\n  },\n  \"user\": {\n    \"badges\": [\n      {\n        \"type\": \"whop_team\"\n      }\n    ],\n    \"city\": \"Austin\",\n    \"country\": \"US\",\n    \"id\": \"user_xxxxxxxxxxxxxx\",\n    \"name\": \"Dana Whitfield\",\n    \"profile_picture\": {\n      \"url\": \"https://ui-avatars.com/api/\"\n    },\n    \"state\": \"TX\",\n    \"username\": \"danawhitfield\"\n  }\n}",
+        "body": "{\n  \"access_level\": \"no_access\",\n  \"account_id\": \"biz_xxxxxxxxxxxxxx\",\n  \"buyer_account_id\": \"biz_xxxxxxxxxxxxxx\",\n  \"created_at\": \"2026-01-01T12:00:00.000Z\",\n  \"display_name\": \"Dana Whitfield\",\n  \"earnings_usd\": {\n    \"last_24_hours\": \"0.00\",\n    \"last_30_days\": \"0.00\",\n    \"last_7_days\": \"0.00\",\n    \"lifetime\": \"0.00\"\n  },\n  \"email\": \"marcus@shinetime.example\",\n  \"external_resources\": [\n    {\n      \"external_account_id\": \"external_account_id\",\n      \"external_id\": \"external_id\",\n      \"linked_by_user_id\": \"linked_by_user_id\",\n      \"name\": \"name\",\n      \"type\": \"chat\"\n    }\n  ],\n  \"id\": \"mber_xxxxxxxxxxxxxx\",\n  \"joined_at\": \"2026-01-01T12:00:00.000Z\",\n  \"last_accessed_at\": \"2026-01-01T12:00:00.000Z\",\n  \"last_activity\": {\n    \"event_name\": \"payment.completed\",\n    \"id\": \"id\",\n    \"type\": \"event\"\n  },\n  \"last_activity_at\": \"2026-01-01T12:00:00.000Z\",\n  \"metadata\": {\n    \"key\": \"value\"\n  },\n  \"most_recent_action\": \"canceling\",\n  \"most_recent_action_at\": \"2026-01-01T12:00:00.000Z\",\n  \"name\": \"Austin Fleet Care\",\n  \"phone_number\": \"+xxxxxxxxxxx\",\n  \"status\": \"joined\",\n  \"token_balance\": 70.25,\n  \"unsubscribe_status\": \"unsubscribed\",\n  \"usd_total_spent\": {\n    \"amount\": \"-1234.56\",\n    \"currency\": \"usd\",\n    \"decimals\": 2,\n    \"display_decimals\": 2\n  },\n  \"user\": {\n    \"badges\": [\n      {\n        \"type\": \"whop_team\"\n      }\n    ],\n    \"city\": \"Austin\",\n    \"country\": \"US\",\n    \"id\": \"user_xxxxxxxxxxxxxx\",\n    \"name\": \"Dana Whitfield\",\n    \"profile_picture\": {\n      \"url\": \"https://ui-avatars.com/api/\"\n    },\n    \"state\": \"TX\",\n    \"username\": \"danawhitfield\"\n  }\n}",
         "headers": {
           "Content-Type": "application/json"
         }
@@ -10366,7 +10366,7 @@
       },
       "response": {
         "status": 200,
-        "body": "{\n  \"access_level\": \"no_access\",\n  \"account_id\": \"biz_xxxxxxxxxxxxxx\",\n  \"buyer_account_id\": \"biz_xxxxxxxxxxxxxx\",\n  \"created_at\": \"2026-01-01T12:00:00.000Z\",\n  \"display_name\": \"Dana Whitfield\",\n  \"earnings_usd\": {\n    \"last_24_hours\": \"0.00\",\n    \"last_30_days\": \"0.00\",\n    \"last_7_days\": \"0.00\",\n    \"lifetime\": \"0.00\"\n  },\n  \"email\": \"marcus@shinetime.example\",\n  \"id\": \"mber_xxxxxxxxxxxxxx\",\n  \"joined_at\": \"2026-01-01T12:00:00.000Z\",\n  \"last_accessed_at\": \"2026-01-01T12:00:00.000Z\",\n  \"last_activity\": {\n    \"event_name\": \"payment.completed\",\n    \"id\": \"id\",\n    \"type\": \"event\"\n  },\n  \"last_activity_at\": \"2026-01-01T12:00:00.000Z\",\n  \"metadata\": {\n    \"key\": \"value\"\n  },\n  \"most_recent_action\": \"canceling\",\n  \"most_recent_action_at\": \"2026-01-01T12:00:00.000Z\",\n  \"name\": \"Austin Fleet Care\",\n  \"phone_number\": \"+xxxxxxxxxxx\",\n  \"status\": \"joined\",\n  \"token_balance\": 70.25,\n  \"unsubscribe_status\": \"unsubscribed\",\n  \"usd_total_spent\": {\n    \"amount\": \"-1234.56\",\n    \"currency\": \"usd\",\n    \"decimals\": 2,\n    \"display_decimals\": 2\n  },\n  \"user\": {\n    \"badges\": [\n      {\n        \"type\": \"whop_team\"\n      }\n    ],\n    \"city\": \"Austin\",\n    \"country\": \"US\",\n    \"id\": \"user_xxxxxxxxxxxxxx\",\n    \"name\": \"Dana Whitfield\",\n    \"profile_picture\": {\n      \"url\": \"https://ui-avatars.com/api/\"\n    },\n    \"state\": \"TX\",\n    \"username\": \"danawhitfield\"\n  }\n}",
+        "body": "{\n  \"access_level\": \"no_access\",\n  \"account_id\": \"biz_xxxxxxxxxxxxxx\",\n  \"buyer_account_id\": \"biz_xxxxxxxxxxxxxx\",\n  \"created_at\": \"2026-01-01T12:00:00.000Z\",\n  \"display_name\": \"Dana Whitfield\",\n  \"earnings_usd\": {\n    \"last_24_hours\": \"0.00\",\n    \"last_30_days\": \"0.00\",\n    \"last_7_days\": \"0.00\",\n    \"lifetime\": \"0.00\"\n  },\n  \"email\": \"marcus@shinetime.example\",\n  \"external_resources\": [\n    {\n      \"external_account_id\": \"external_account_id\",\n      \"external_id\": \"external_id\",\n      \"linked_by_user_id\": \"linked_by_user_id\",\n      \"name\": \"name\",\n      \"type\": \"chat\"\n    }\n  ],\n  \"id\": \"mber_xxxxxxxxxxxxxx\",\n  \"joined_at\": \"2026-01-01T12:00:00.000Z\",\n  \"last_accessed_at\": \"2026-01-01T12:00:00.000Z\",\n  \"last_activity\": {\n    \"event_name\": \"payment.completed\",\n    \"id\": \"id\",\n    \"type\": \"event\"\n  },\n  \"last_activity_at\": \"2026-01-01T12:00:00.000Z\",\n  \"metadata\": {\n    \"key\": \"value\"\n  },\n  \"most_recent_action\": \"canceling\",\n  \"most_recent_action_at\": \"2026-01-01T12:00:00.000Z\",\n  \"name\": \"Austin Fleet Care\",\n  \"phone_number\": \"+xxxxxxxxxxx\",\n  \"status\": \"joined\",\n  \"token_balance\": 70.25,\n  \"unsubscribe_status\": \"unsubscribed\",\n  \"usd_total_spent\": {\n    \"amount\": \"-1234.56\",\n    \"currency\": \"usd\",\n    \"decimals\": 2,\n    \"display_decimals\": 2\n  },\n  \"user\": {\n    \"badges\": [\n      {\n        \"type\": \"whop_team\"\n      }\n    ],\n    \"city\": \"Austin\",\n    \"country\": \"US\",\n    \"id\": \"user_xxxxxxxxxxxxxx\",\n    \"name\": \"Dana Whitfield\",\n    \"profile_picture\": {\n      \"url\": \"https://ui-avatars.com/api/\"\n    },\n    \"state\": \"TX\",\n    \"username\": \"danawhitfield\"\n  }\n}",
         "headers": {
           "Content-Type": "application/json"
         }
@@ -10402,7 +10402,7 @@
       },
       "response": {
         "status": 200,
-        "body": "{\n  \"access_level\": \"no_access\",\n  \"account_id\": \"biz_xxxxxxxxxxxxxx\",\n  \"buyer_account_id\": \"biz_xxxxxxxxxxxxxx\",\n  \"created_at\": \"2026-01-01T12:00:00.000Z\",\n  \"display_name\": \"Dana Whitfield\",\n  \"earnings_usd\": {\n    \"last_24_hours\": \"0.00\",\n    \"last_30_days\": \"0.00\",\n    \"last_7_days\": \"0.00\",\n    \"lifetime\": \"0.00\"\n  },\n  \"email\": \"marcus@shinetime.example\",\n  \"id\": \"mber_xxxxxxxxxxxxxx\",\n  \"joined_at\": \"2026-01-01T12:00:00.000Z\",\n  \"last_accessed_at\": \"2026-01-01T12:00:00.000Z\",\n  \"last_activity\": {\n    \"event_name\": \"payment.completed\",\n    \"id\": \"id\",\n    \"type\": \"event\"\n  },\n  \"last_activity_at\": \"2026-01-01T12:00:00.000Z\",\n  \"metadata\": {\n    \"key\": \"value\"\n  },\n  \"most_recent_action\": \"canceling\",\n  \"most_recent_action_at\": \"2026-01-01T12:00:00.000Z\",\n  \"name\": \"Austin Fleet Care\",\n  \"phone_number\": \"+xxxxxxxxxxx\",\n  \"status\": \"joined\",\n  \"token_balance\": 70.25,\n  \"unsubscribe_status\": \"unsubscribed\",\n  \"usd_total_spent\": {\n    \"amount\": \"-1234.56\",\n    \"currency\": \"usd\",\n    \"decimals\": 2,\n    \"display_decimals\": 2\n  },\n  \"user\": {\n    \"badges\": [\n      {\n        \"type\": \"whop_team\"\n      }\n    ],\n    \"city\": \"Austin\",\n    \"country\": \"US\",\n    \"id\": \"user_xxxxxxxxxxxxxx\",\n    \"name\": \"Dana Whitfield\",\n    \"profile_picture\": {\n      \"url\": \"https://ui-avatars.com/api/\"\n    },\n    \"state\": \"TX\",\n    \"username\": \"danawhitfield\"\n  }\n}",
+        "body": "{\n  \"access_level\": \"no_access\",\n  \"account_id\": \"biz_xxxxxxxxxxxxxx\",\n  \"buyer_account_id\": \"biz_xxxxxxxxxxxxxx\",\n  \"created_at\": \"2026-01-01T12:00:00.000Z\",\n  \"display_name\": \"Dana Whitfield\",\n  \"earnings_usd\": {\n    \"last_24_hours\": \"0.00\",\n    \"last_30_days\": \"0.00\",\n    \"last_7_days\": \"0.00\",\n    \"lifetime\": \"0.00\"\n  },\n  \"email\": \"marcus@shinetime.example\",\n  \"external_resources\": [\n    {\n      \"external_account_id\": \"external_account_id\",\n      \"external_id\": \"external_id\",\n      \"linked_by_user_id\": \"linked_by_user_id\",\n      \"name\": \"name\",\n      \"type\": \"chat\"\n    }\n  ],\n  \"id\": \"mber_xxxxxxxxxxxxxx\",\n  \"joined_at\": \"2026-01-01T12:00:00.000Z\",\n  \"last_accessed_at\": \"2026-01-01T12:00:00.000Z\",\n  \"last_activity\": {\n    \"event_name\": \"payment.completed\",\n    \"id\": \"id\",\n    \"type\": \"event\"\n  },\n  \"last_activity_at\": \"2026-01-01T12:00:00.000Z\",\n  \"metadata\": {\n    \"key\": \"value\"\n  },\n  \"most_recent_action\": \"canceling\",\n  \"most_recent_action_at\": \"2026-01-01T12:00:00.000Z\",\n  \"name\": \"Austin Fleet Care\",\n  \"phone_number\": \"+xxxxxxxxxxx\",\n  \"status\": \"joined\",\n  \"token_balance\": 70.25,\n  \"unsubscribe_status\": \"unsubscribed\",\n  \"usd_total_spent\": {\n    \"amount\": \"-1234.56\",\n    \"currency\": \"usd\",\n    \"decimals\": 2,\n    \"display_decimals\": 2\n  },\n  \"user\": {\n    \"badges\": [\n      {\n        \"type\": \"whop_team\"\n      }\n    ],\n    \"city\": \"Austin\",\n    \"country\": \"US\",\n    \"id\": \"user_xxxxxxxxxxxxxx\",\n    \"name\": \"Dana Whitfield\",\n    \"profile_picture\": {\n      \"url\": \"https://ui-avatars.com/api/\"\n    },\n    \"state\": \"TX\",\n    \"username\": \"danawhitfield\"\n  }\n}",
         "headers": {
           "Content-Type": "application/json"
         }
@@ -18528,6 +18528,47 @@
       }
     },
     {
+      "id": "d46f775e-c01d-4fe0-906b-56cbfc52b3f0",
+      "name": "List External Account Resources - default",
+      "request": {
+        "urlPathTemplate": "/external_accounts/{id}/resources",
+        "method": "GET",
+        "headers": {
+          "Authorization": {
+            "matches": "Bearer .+"
+          }
+        },
+        "pathParameters": {
+          "id": {
+            "equalTo": "id"
+          }
+        },
+        "queryParameters": {
+          "account_id": {
+            "equalTo": "account_id"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "{\n  \"data\": [\n    {\n      \"external_id\": \"C1\",\n      \"name\": \"acme-support\",\n      \"shared\": true,\n      \"type\": \"chat\"\n    }\n  ],\n  \"page_info\": {\n    \"end_cursor\": null,\n    \"has_next_page\": false,\n    \"has_previous_page\": true,\n    \"start_cursor\": null\n  }\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "d46f775e-c01d-4fe0-906b-56cbfc52b3f0",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
       "id": "100ab57d-6e7f-46a3-a900-71e552338763",
       "name": "Get Financial Report Breakdown - default",
       "request": {
@@ -20064,6 +20105,6 @@
     }
   ],
   "meta": {
-    "total": 560
+    "total": 561
   }
 }

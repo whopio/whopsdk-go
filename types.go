@@ -21951,6 +21951,177 @@ func (e ExperienceNotificationPreferenceType) Ptr() *ExperienceNotificationPrefe
 	return &e
 }
 
+var (
+	externalAccountResourceFieldExternalID = big.NewInt(1 << 0)
+	externalAccountResourceFieldName       = big.NewInt(1 << 1)
+	externalAccountResourceFieldShared     = big.NewInt(1 << 2)
+	externalAccountResourceFieldType       = big.NewInt(1 << 3)
+)
+
+// externalAccountResourceNullableFields maps the wire names of ExternalAccountResource's nullable fields (required or optional) to their field bits.
+var externalAccountResourceNullableFields = map[string]*big.Int{
+	"name":   externalAccountResourceFieldName,
+	"shared": externalAccountResourceFieldShared,
+}
+
+type ExternalAccountResource struct {
+	// The platform's ID for the resource, such as Slack's channel ID `C0123ABCD`. Pass it with `type` and the account's ID in `external_resources` on `PATCH /members/{id}` to link a customer to it.
+	ExternalID string `json:"external_id" url:"external_id"`
+	// The resource's name, such as the Slack channel's name without the `#`.
+	Name *string `json:"name,omitempty" url:"name,omitempty"`
+	// For a `chat`, whether the Slack channel is shared with another Slack workspace (Slack Connect). Only a shared channel can be linked to a customer. `null` for other types.
+	Shared *bool `json:"shared,omitempty" url:"shared,omitempty"`
+	// What the resource is. `chat` is a channel or group chat, such as a Slack channel.
+	Type ExternalAccountResourceType `json:"type" url:"type"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (e *ExternalAccountResource) GetExternalID() string {
+	if e == nil {
+		return ""
+	}
+	return e.ExternalID
+}
+
+func (e *ExternalAccountResource) GetName() *string {
+	if e == nil {
+		return nil
+	}
+	return e.Name
+}
+
+func (e *ExternalAccountResource) GetShared() *bool {
+	if e == nil {
+		return nil
+	}
+	return e.Shared
+}
+
+func (e *ExternalAccountResource) GetType() ExternalAccountResourceType {
+	if e == nil {
+		return ""
+	}
+	return e.Type
+}
+
+func (e *ExternalAccountResource) GetExtraProperties() map[string]interface{} {
+	if e == nil {
+		return nil
+	}
+	return e.extraProperties
+}
+
+func (e *ExternalAccountResource) require(field *big.Int) {
+	next := new(big.Int)
+	if e.explicitFields != nil {
+		next.Set(e.explicitFields)
+	}
+	next.Or(next, field)
+	e.explicitFields = next
+}
+
+// SetExternalID sets the ExternalID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *ExternalAccountResource) SetExternalID(externalID string) {
+	e.ExternalID = externalID
+	e.require(externalAccountResourceFieldExternalID)
+}
+
+// SetName sets the Name field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *ExternalAccountResource) SetName(name *string) {
+	e.Name = name
+	e.require(externalAccountResourceFieldName)
+}
+
+// SetShared sets the Shared field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *ExternalAccountResource) SetShared(shared *bool) {
+	e.Shared = shared
+	e.require(externalAccountResourceFieldShared)
+}
+
+// SetType sets the Type field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *ExternalAccountResource) SetType(type_ ExternalAccountResourceType) {
+	e.Type = type_
+	e.require(externalAccountResourceFieldType)
+}
+
+func (e *ExternalAccountResource) UnmarshalJSON(data []byte) error {
+	type unmarshaler ExternalAccountResource
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*e = ExternalAccountResource(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *e)
+	if err != nil {
+		return err
+	}
+	e.extraProperties = extraProperties
+	presentFields, err := internal.ExplicitFieldsFromJSON(data, externalAccountResourceNullableFields)
+	if err != nil {
+		return err
+	}
+	if presentFields != nil {
+		e.require(presentFields)
+	}
+	e.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (e *ExternalAccountResource) MarshalJSON() ([]byte, error) {
+	type embed ExternalAccountResource
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*e),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, e.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (e *ExternalAccountResource) String() string {
+	if e == nil {
+		return "<nil>"
+	}
+	if len(e.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(e.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(e); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", e)
+}
+
+// What the resource is. `chat` is a channel or group chat, such as a Slack channel.
+type ExternalAccountResourceType string
+
+const (
+	ExternalAccountResourceTypeChat ExternalAccountResourceType = "chat"
+)
+
+func NewExternalAccountResourceTypeFromString(s string) (ExternalAccountResourceType, error) {
+	switch s {
+	case "chat":
+		return ExternalAccountResourceTypeChat, nil
+	}
+	var t ExternalAccountResourceType
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (e ExternalAccountResourceType) Ptr() *ExternalAccountResourceType {
+	return &e
+}
+
 // The message outside chat that this message was sent or received as. `object` says which kind it is.
 type ExternalMessage = *ExternalMessageEmail
 

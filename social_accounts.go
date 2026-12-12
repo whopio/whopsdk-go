@@ -18,7 +18,7 @@ var (
 type ConnectSocialAccountsRequest struct {
 	// The Account (biz_ identifier) to connect the external account for. An account-scoped API key may omit this to default to its own account. Omit for user profile connections.
 	AccountID *string `json:"account_id,omitempty" url:"-"`
-	// The platform to connect the external account on. Use `tiktok` to connect the authenticated user’s TikTok profile, `linkedin` for their LinkedIn profile, `youtube` for their YouTube channel, or `x` for their X profile. Use `stripe` to let Whop read the past payments of the account’s Stripe account: pass `account_id`, and the user installs Whop’s app in Stripe. Use `square` to let Whop read the past payments of the account’s Square account: pass `account_id`, and the user approves Whop’s app in Square. `stripe` and `square` require the `payout:account:update` scope instead of `social_account:create`.
+	// The platform to connect the external account on. Use `tiktok` to connect the authenticated user’s TikTok profile, `linkedin` for their LinkedIn profile, `youtube` for their YouTube channel, or `x` for their X profile. Use `stripe` to let Whop read the past payments of the account’s Stripe account: pass `account_id`, and the user installs Whop’s app in Stripe. Use `square` to let Whop read the past payments of the account’s Square account: pass `account_id`, and the user approves Whop’s app in Square. `stripe` and `square` require the `payout:account:update` scope instead of `social_account:create`. Use `slack` to connect the authenticated user's Slack account to the account: pass `account_id`.
 	Platform ConnectSocialAccountsRequestPlatform `json:"platform" url:"-"`
 	// Where to send the user once they finish connecting their accounts. Must be an `https` URL on whop.com; any other host is rejected. On success, the user is redirected with an `external_account_connected` query param naming the platform; if the connection fails, with an `external_account_error` query param instead. The same values also arrive as `social_account_connected` / `social_account_error`.
 	RedirectURL string `json:"redirect_url" url:"-"`
@@ -818,6 +818,7 @@ const (
 	SocialAccountParentPlatformStripe     SocialAccountParentPlatform = "stripe"
 	SocialAccountParentPlatformShopify    SocialAccountParentPlatform = "shopify"
 	SocialAccountParentPlatformSquare     SocialAccountParentPlatform = "square"
+	SocialAccountParentPlatformSlack      SocialAccountParentPlatform = "slack"
 )
 
 func NewSocialAccountParentPlatformFromString(s string) (SocialAccountParentPlatform, error) {
@@ -852,6 +853,8 @@ func NewSocialAccountParentPlatformFromString(s string) (SocialAccountParentPlat
 		return SocialAccountParentPlatformShopify, nil
 	case "square":
 		return SocialAccountParentPlatformSquare, nil
+	case "slack":
+		return SocialAccountParentPlatformSlack, nil
 	}
 	var t SocialAccountParentPlatform
 	return "", fmt.Errorf("%s is not a valid %T", s, t)
@@ -880,6 +883,7 @@ const (
 	SocialAccountPlatformStripe     SocialAccountPlatform = "stripe"
 	SocialAccountPlatformShopify    SocialAccountPlatform = "shopify"
 	SocialAccountPlatformSquare     SocialAccountPlatform = "square"
+	SocialAccountPlatformSlack      SocialAccountPlatform = "slack"
 )
 
 func NewSocialAccountPlatformFromString(s string) (SocialAccountPlatform, error) {
@@ -914,6 +918,8 @@ func NewSocialAccountPlatformFromString(s string) (SocialAccountPlatform, error)
 		return SocialAccountPlatformShopify, nil
 	case "square":
 		return SocialAccountPlatformSquare, nil
+	case "slack":
+		return SocialAccountPlatformSlack, nil
 	}
 	var t SocialAccountPlatform
 	return "", fmt.Errorf("%s is not a valid %T", s, t)
@@ -923,7 +929,7 @@ func (s SocialAccountPlatform) Ptr() *SocialAccountPlatform {
 	return &s
 }
 
-// The platform to connect the external account on. Use `tiktok` to connect the authenticated user’s TikTok profile, `linkedin` for their LinkedIn profile, `youtube` for their YouTube channel, or `x` for their X profile. Use `stripe` to let Whop read the past payments of the account’s Stripe account: pass `account_id`, and the user installs Whop’s app in Stripe. Use `square` to let Whop read the past payments of the account’s Square account: pass `account_id`, and the user approves Whop’s app in Square. `stripe` and `square` require the `payout:account:update` scope instead of `social_account:create`.
+// The platform to connect the external account on. Use `tiktok` to connect the authenticated user’s TikTok profile, `linkedin` for their LinkedIn profile, `youtube` for their YouTube channel, or `x` for their X profile. Use `stripe` to let Whop read the past payments of the account’s Stripe account: pass `account_id`, and the user installs Whop’s app in Stripe. Use `square` to let Whop read the past payments of the account’s Square account: pass `account_id`, and the user approves Whop’s app in Square. `stripe` and `square` require the `payout:account:update` scope instead of `social_account:create`. Use `slack` to connect the authenticated user's Slack account to the account: pass `account_id`.
 type ConnectSocialAccountsRequestPlatform string
 
 const (
@@ -934,6 +940,7 @@ const (
 	ConnectSocialAccountsRequestPlatformQuickbooks ConnectSocialAccountsRequestPlatform = "quickbooks"
 	ConnectSocialAccountsRequestPlatformStripe     ConnectSocialAccountsRequestPlatform = "stripe"
 	ConnectSocialAccountsRequestPlatformSquare     ConnectSocialAccountsRequestPlatform = "square"
+	ConnectSocialAccountsRequestPlatformSlack      ConnectSocialAccountsRequestPlatform = "slack"
 )
 
 func NewConnectSocialAccountsRequestPlatformFromString(s string) (ConnectSocialAccountsRequestPlatform, error) {
@@ -952,6 +959,8 @@ func NewConnectSocialAccountsRequestPlatformFromString(s string) (ConnectSocialA
 		return ConnectSocialAccountsRequestPlatformStripe, nil
 	case "square":
 		return ConnectSocialAccountsRequestPlatformSquare, nil
+	case "slack":
+		return ConnectSocialAccountsRequestPlatformSlack, nil
 	}
 	var t ConnectSocialAccountsRequestPlatform
 	return "", fmt.Errorf("%s is not a valid %T", s, t)
@@ -1409,6 +1418,7 @@ const (
 	ListSocialAccountsRequestPlatformStripe     ListSocialAccountsRequestPlatform = "stripe"
 	ListSocialAccountsRequestPlatformShopify    ListSocialAccountsRequestPlatform = "shopify"
 	ListSocialAccountsRequestPlatformSquare     ListSocialAccountsRequestPlatform = "square"
+	ListSocialAccountsRequestPlatformSlack      ListSocialAccountsRequestPlatform = "slack"
 )
 
 func NewListSocialAccountsRequestPlatformFromString(s string) (ListSocialAccountsRequestPlatform, error) {
@@ -1443,6 +1453,8 @@ func NewListSocialAccountsRequestPlatformFromString(s string) (ListSocialAccount
 		return ListSocialAccountsRequestPlatformShopify, nil
 	case "square":
 		return ListSocialAccountsRequestPlatformSquare, nil
+	case "slack":
+		return ListSocialAccountsRequestPlatformSlack, nil
 	}
 	var t ListSocialAccountsRequestPlatform
 	return "", fmt.Errorf("%s is not a valid %T", s, t)

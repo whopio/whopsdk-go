@@ -50,7 +50,7 @@ import (
 	experiences "github.com/whopio/whopsdk-go/v2/experiences"
 	experiments "github.com/whopio/whopsdk-go/v2/experiments"
 	exports "github.com/whopio/whopsdk-go/v2/exports"
-	externalaccounts "github.com/whopio/whopsdk-go/v2/externalaccounts"
+	externalaccountsclient "github.com/whopio/whopsdk-go/v2/externalaccounts/client"
 	feedbacksubmissions "github.com/whopio/whopsdk-go/v2/feedbacksubmissions"
 	feemarkups "github.com/whopio/whopsdk-go/v2/feemarkups"
 	files "github.com/whopio/whopsdk-go/v2/files"
@@ -158,7 +158,7 @@ type Whop struct {
 	Experiences              *experiences.Client
 	Experiments              *experiments.Client
 	Exports                  *exports.Client
-	ExternalAccounts         *externalaccounts.Client
+	ExternalAccounts         *externalaccountsclient.Client
 	FeeMarkups               *feemarkups.Client
 	FeedbackSubmissions      *feedbacksubmissions.Client
 	Files                    *files.Client
@@ -274,7 +274,7 @@ func NewWhop(opts ...option.RequestOption) *Whop {
 		Experiences:              experiences.NewClient(options),
 		Experiments:              experiments.NewClient(options),
 		Exports:                  exports.NewClient(options),
-		ExternalAccounts:         externalaccounts.NewClient(options),
+		ExternalAccounts:         externalaccountsclient.NewClient(options),
 		FeeMarkups:               feemarkups.NewClient(options),
 		FeedbackSubmissions:      feedbacksubmissions.NewClient(options),
 		Files:                    files.NewClient(options),
