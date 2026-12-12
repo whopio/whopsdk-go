@@ -110,6 +110,12 @@ const (
 	PermissionActionBountySubmissionDelete            PermissionAction = "bounty:submission:delete"
 	PermissionActionBountySubmissionVote              PermissionAction = "bounty:submission:vote"
 	PermissionActionBountyUpdate                      PermissionAction = "bounty:update"
+	PermissionActionCalendarEventCheckIn              PermissionAction = "calendar_event:check_in"
+	PermissionActionCalendarEventCreate               PermissionAction = "calendar_event:create"
+	PermissionActionCalendarEventDelete               PermissionAction = "calendar_event:delete"
+	PermissionActionCalendarEventManage               PermissionAction = "calendar_event:manage"
+	PermissionActionCalendarEventRead                 PermissionAction = "calendar_event:read"
+	PermissionActionCalendarEventUpdate               PermissionAction = "calendar_event:update"
 	PermissionActionChatManageWebhook                 PermissionAction = "chat:manage_webhook"
 	PermissionActionChatMessageCreate                 PermissionAction = "chat:message:create"
 	PermissionActionChatModerate                      PermissionAction = "chat:moderate"
@@ -481,6 +487,18 @@ func NewPermissionActionFromString(s string) (PermissionAction, error) {
 		return PermissionActionBountySubmissionVote, nil
 	case "bounty:update":
 		return PermissionActionBountyUpdate, nil
+	case "calendar_event:check_in":
+		return PermissionActionCalendarEventCheckIn, nil
+	case "calendar_event:create":
+		return PermissionActionCalendarEventCreate, nil
+	case "calendar_event:delete":
+		return PermissionActionCalendarEventDelete, nil
+	case "calendar_event:manage":
+		return PermissionActionCalendarEventManage, nil
+	case "calendar_event:read":
+		return PermissionActionCalendarEventRead, nil
+	case "calendar_event:update":
+		return PermissionActionCalendarEventUpdate, nil
 	case "chat:manage_webhook":
 		return PermissionActionChatManageWebhook, nil
 	case "chat:message:create":

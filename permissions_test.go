@@ -819,6 +819,48 @@ func TestEnumPermissionAction(t *testing.T) {
 		assert.Equal(t, PermissionAction("bounty:update"), val, "enum value should match expected wire value")
 	})
 
+	t.Run("NewFromString_calendar_event_check_in", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewPermissionActionFromString("calendar_event:check_in")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, PermissionAction("calendar_event:check_in"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_calendar_event_create", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewPermissionActionFromString("calendar_event:create")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, PermissionAction("calendar_event:create"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_calendar_event_delete", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewPermissionActionFromString("calendar_event:delete")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, PermissionAction("calendar_event:delete"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_calendar_event_manage", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewPermissionActionFromString("calendar_event:manage")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, PermissionAction("calendar_event:manage"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_calendar_event_read", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewPermissionActionFromString("calendar_event:read")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, PermissionAction("calendar_event:read"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_calendar_event_update", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewPermissionActionFromString("calendar_event:update")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, PermissionAction("calendar_event:update"), val, "enum value should match expected wire value")
+	})
+
 	t.Run("NewFromString_chat_manage_webhook", func(t *testing.T) {
 		t.Parallel()
 		val, err := NewPermissionActionFromString("chat:manage_webhook")
