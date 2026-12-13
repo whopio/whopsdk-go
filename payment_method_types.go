@@ -576,9 +576,10 @@ type PaymentMethodTypeSessionCardPresent = *PaymentMethodTypeSessionCardPresentR
 
 var (
 	paymentMethodTypeSessionCardPresentReaderFieldLocationID        = big.NewInt(1 << 0)
-	paymentMethodTypeSessionCardPresentReaderFieldOnBehalfOfAccount = big.NewInt(1 << 1)
-	paymentMethodTypeSessionCardPresentReaderFieldPlatform          = big.NewInt(1 << 2)
-	paymentMethodTypeSessionCardPresentReaderFieldSecret            = big.NewInt(1 << 3)
+	paymentMethodTypeSessionCardPresentReaderFieldMerchantName      = big.NewInt(1 << 1)
+	paymentMethodTypeSessionCardPresentReaderFieldOnBehalfOfAccount = big.NewInt(1 << 2)
+	paymentMethodTypeSessionCardPresentReaderFieldPlatform          = big.NewInt(1 << 3)
+	paymentMethodTypeSessionCardPresentReaderFieldSecret            = big.NewInt(1 << 4)
 )
 
 // paymentMethodTypeSessionCardPresentReaderNullableFields maps the wire names of PaymentMethodTypeSessionCardPresentReader's nullable fields (required or optional) to their field bits.
@@ -589,6 +590,8 @@ var paymentMethodTypeSessionCardPresentReaderNullableFields = map[string]*big.In
 type PaymentMethodTypeSessionCardPresentReader struct {
 	// The location the reader registers against. Pass it with `secret` when the reader connects. Treat the value as opaque.
 	LocationID string `json:"location_id" url:"location_id"`
+	// The merchant name the reader shows the buyer. It is the account's current name, or the person's name for a personal account. It is `Whop Tap to Pay` when no name is set. A test-mode session returns a fixed name. Pass it as the merchant display name when the reader connects.
+	MerchantName string `json:"merchant_name" url:"merchant_name"`
 	// The account the reader settles payments on. Pass it with `secret` when the reader connects. `null` when Whop settles the payment in the seller's country. Treat the value as opaque.
 	OnBehalfOfAccount *string `json:"on_behalf_of_account,omitempty" url:"on_behalf_of_account,omitempty"`
 	// The platform the session was created for.
@@ -608,6 +611,13 @@ func (p *PaymentMethodTypeSessionCardPresentReader) GetLocationID() string {
 		return ""
 	}
 	return p.LocationID
+}
+
+func (p *PaymentMethodTypeSessionCardPresentReader) GetMerchantName() string {
+	if p == nil {
+		return ""
+	}
+	return p.MerchantName
 }
 
 func (p *PaymentMethodTypeSessionCardPresentReader) GetOnBehalfOfAccount() *string {
@@ -652,6 +662,13 @@ func (p *PaymentMethodTypeSessionCardPresentReader) require(field *big.Int) {
 func (p *PaymentMethodTypeSessionCardPresentReader) SetLocationID(locationID string) {
 	p.LocationID = locationID
 	p.require(paymentMethodTypeSessionCardPresentReaderFieldLocationID)
+}
+
+// SetMerchantName sets the MerchantName field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PaymentMethodTypeSessionCardPresentReader) SetMerchantName(merchantName string) {
+	p.MerchantName = merchantName
+	p.require(paymentMethodTypeSessionCardPresentReaderFieldMerchantName)
 }
 
 // SetOnBehalfOfAccount sets the OnBehalfOfAccount field and marks it as non-optional;
