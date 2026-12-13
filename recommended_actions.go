@@ -2486,25 +2486,30 @@ func (r RecommendedActionStatus) Ptr() *RecommendedActionStatus {
 type RecommendedActionType string
 
 const (
-	RecommendedActionTypeCreateMessageAutomation   RecommendedActionType = "create_message_automation"
-	RecommendedActionTypeCreateEmailAutomation     RecommendedActionType = "create_email_automation"
-	RecommendedActionTypeSendMessageBlast          RecommendedActionType = "send_message_blast"
-	RecommendedActionTypeSendEmailBlast            RecommendedActionType = "send_email_blast"
-	RecommendedActionTypeOptimizeMessageAutomation RecommendedActionType = "optimize_message_automation"
-	RecommendedActionTypeOptimizeEmailAutomation   RecommendedActionType = "optimize_email_automation"
-	RecommendedActionTypeImproveLandingPage        RecommendedActionType = "improve_landing_page"
-	RecommendedActionTypeFixBrokenWebsite          RecommendedActionType = "fix_broken_website"
-	RecommendedActionTypeImproveSeo                RecommendedActionType = "improve_seo"
-	RecommendedActionTypeImproveSiteSpeed          RecommendedActionType = "improve_site_speed"
-	RecommendedActionTypeCreateWebsite             RecommendedActionType = "create_website"
-	RecommendedActionTypeAddSeasonalCampaign       RecommendedActionType = "add_seasonal_campaign"
-	RecommendedActionTypeAddOrderBump              RecommendedActionType = "add_order_bump"
-	RecommendedActionTypeAddLeadCapture            RecommendedActionType = "add_lead_capture"
-	RecommendedActionTypeAddCompetitorComparison   RecommendedActionType = "add_competitor_comparison"
-	RecommendedActionTypeOptimizeCheckout          RecommendedActionType = "optimize_checkout"
-	RecommendedActionTypeAddPaymentMethod          RecommendedActionType = "add_payment_method"
-	RecommendedActionTypeMakeCheckoutOnbrand       RecommendedActionType = "make_checkout_onbrand"
-	RecommendedActionTypeCreateAndLaunchAdCampaign RecommendedActionType = "create_and_launch_ad_campaign"
+	RecommendedActionTypeCreateMessageAutomation     RecommendedActionType = "create_message_automation"
+	RecommendedActionTypeCreateEmailAutomation       RecommendedActionType = "create_email_automation"
+	RecommendedActionTypeSendMessageBlast            RecommendedActionType = "send_message_blast"
+	RecommendedActionTypeSendEmailBlast              RecommendedActionType = "send_email_blast"
+	RecommendedActionTypeOptimizeMessageAutomation   RecommendedActionType = "optimize_message_automation"
+	RecommendedActionTypeOptimizeEmailAutomation     RecommendedActionType = "optimize_email_automation"
+	RecommendedActionTypeRecoverFailedRenewals       RecommendedActionType = "recover_failed_renewals"
+	RecommendedActionTypeConvertTrials               RecommendedActionType = "convert_trials"
+	RecommendedActionTypeSaveCancellingMembers       RecommendedActionType = "save_cancelling_members"
+	RecommendedActionTypeCrossSellAfterFirstPurchase RecommendedActionType = "cross_sell_after_first_purchase"
+	RecommendedActionTypeNurtureCapturedLeads        RecommendedActionType = "nurture_captured_leads"
+	RecommendedActionTypeImproveLandingPage          RecommendedActionType = "improve_landing_page"
+	RecommendedActionTypeFixBrokenWebsite            RecommendedActionType = "fix_broken_website"
+	RecommendedActionTypeImproveSeo                  RecommendedActionType = "improve_seo"
+	RecommendedActionTypeImproveSiteSpeed            RecommendedActionType = "improve_site_speed"
+	RecommendedActionTypeCreateWebsite               RecommendedActionType = "create_website"
+	RecommendedActionTypeAddSeasonalCampaign         RecommendedActionType = "add_seasonal_campaign"
+	RecommendedActionTypeAddOrderBump                RecommendedActionType = "add_order_bump"
+	RecommendedActionTypeAddLeadCapture              RecommendedActionType = "add_lead_capture"
+	RecommendedActionTypeAddCompetitorComparison     RecommendedActionType = "add_competitor_comparison"
+	RecommendedActionTypeOptimizeCheckout            RecommendedActionType = "optimize_checkout"
+	RecommendedActionTypeAddPaymentMethod            RecommendedActionType = "add_payment_method"
+	RecommendedActionTypeMakeCheckoutOnbrand         RecommendedActionType = "make_checkout_onbrand"
+	RecommendedActionTypeCreateAndLaunchAdCampaign   RecommendedActionType = "create_and_launch_ad_campaign"
 )
 
 func NewRecommendedActionTypeFromString(s string) (RecommendedActionType, error) {
@@ -2521,6 +2526,16 @@ func NewRecommendedActionTypeFromString(s string) (RecommendedActionType, error)
 		return RecommendedActionTypeOptimizeMessageAutomation, nil
 	case "optimize_email_automation":
 		return RecommendedActionTypeOptimizeEmailAutomation, nil
+	case "recover_failed_renewals":
+		return RecommendedActionTypeRecoverFailedRenewals, nil
+	case "convert_trials":
+		return RecommendedActionTypeConvertTrials, nil
+	case "save_cancelling_members":
+		return RecommendedActionTypeSaveCancellingMembers, nil
+	case "cross_sell_after_first_purchase":
+		return RecommendedActionTypeCrossSellAfterFirstPurchase, nil
+	case "nurture_captured_leads":
+		return RecommendedActionTypeNurtureCapturedLeads, nil
 	case "improve_landing_page":
 		return RecommendedActionTypeImproveLandingPage, nil
 	case "fix_broken_website":

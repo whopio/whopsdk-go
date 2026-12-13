@@ -8140,6 +8140,41 @@ func TestEnumRecommendedActionType(t *testing.T) {
 		assert.Equal(t, RecommendedActionType("optimize_email_automation"), val, "enum value should match expected wire value")
 	})
 
+	t.Run("NewFromString_recover_failed_renewals", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewRecommendedActionTypeFromString("recover_failed_renewals")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, RecommendedActionType("recover_failed_renewals"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_convert_trials", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewRecommendedActionTypeFromString("convert_trials")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, RecommendedActionType("convert_trials"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_save_cancelling_members", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewRecommendedActionTypeFromString("save_cancelling_members")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, RecommendedActionType("save_cancelling_members"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_cross_sell_after_first_purchase", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewRecommendedActionTypeFromString("cross_sell_after_first_purchase")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, RecommendedActionType("cross_sell_after_first_purchase"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_nurture_captured_leads", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewRecommendedActionTypeFromString("nurture_captured_leads")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, RecommendedActionType("nurture_captured_leads"), val, "enum value should match expected wire value")
+	})
+
 	t.Run("NewFromString_improve_landing_page", func(t *testing.T) {
 		t.Parallel()
 		val, err := NewRecommendedActionTypeFromString("improve_landing_page")
