@@ -178,7 +178,7 @@ var (
 type CancelMembershipsRequest struct {
 	// Membership ID (`mem_` tag).
 	ID string `json:"-" url:"-"`
-	// Deprecated: send `cancel_at_period_end` to `PATCH /memberships/:id` instead. `true` stops auto-renewal and keeps access until the current billing period ends. Omit or `false` revokes access immediately.
+	// Deprecated. Use `PATCH /memberships/{id}` to schedule a cancellation. On this endpoint, `true` cancels at period end unless the membership is past due. Past-due memberships end immediately. Omitting this field or sending `false` ends access immediately.
 	CancelAtPeriodEnd *bool `json:"cancel_at_period_end,omitempty" url:"-"`
 	// The ID of the feedback option the customer picked as their reason for canceling, from the account's `feedback_options` preference. The membership records the option's label as the customer saw it and its category as `cancel_option`.
 	FeedbackOptionID *string `json:"feedback_option_id,omitempty" url:"-"`
@@ -4463,7 +4463,7 @@ type UpdateMembershipsRequest struct {
 	ID string `json:"-" url:"-"`
 	// Number of days between recurring charges, applied to every recurring variant so future renewals use the same cadence. Sets the current period end to the current period start plus this value; when the value is a multiple of 30 or is 365, a membership that renews on a fixed day of the month (for example, after `current_period_end` was set) ends on that day instead. The new period end must remain in the future. Only for active, trialing, or past-due memberships billed automatically by Whop; invoice, externally billed, and canceling memberships are not supported. Existing non-daily memberships cannot be changed to daily billing. Cannot be combined with other fields.
 	BillingPeriodDays *int `json:"billing_period_days,omitempty" url:"-"`
-	// `true` cancels at the end of the current billing period (the customer keeps access until then); `false` reverses a pending cancellation.
+	// Set to `true` to end access at the end of the billing period. Past-due memberships end immediately. Set to `false` with `member:manage` to undo a period-end cancellation. This keeps any separate `cancels_at` date.
 	CancelAtPeriodEnd *bool `json:"cancel_at_period_end,omitempty" url:"-"`
 	// The date after which the membership stops renewing, as an ISO 8601 timestamp. Renewals due before it still charge, and the membership cancels at the first renewal on or after it. It must be in the future. Pass `null` to remove the date. Only for active, trialing, or past-due renewing memberships billed by Whop that are not already canceling at period end. Canceling at period end later ends the membership sooner and keeps the date, which applies again if that cancellation is reversed. Requires the `member:manage` permission. Cannot be combined with `cancel_at_period_end`.
 	CancelsAt *time.Time `json:"cancels_at,omitempty" url:"-"`
