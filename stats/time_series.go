@@ -290,7 +290,7 @@ var (
 )
 
 type RetrieveTimeSeriesRequest struct {
-	// The metric to retrieve, for example `net_revenue`. The Stats overview lists every metric key. The metric sets the unit and the properties you can filter or break down by.
+	// The metric key, for example `net_revenue`. See the Stats glossary for units, filters, and breakdowns. Use `GET /stats/{metric}/time_series` for keys from `GET /stats`.
 	Metric string `json:"-" url:"-"`
 	// Account this query concerns, prefixed `biz_`, or `platform` for all of Whop.
 	AccountID *string `json:"-" url:"account_id,omitempty"`
@@ -326,11 +326,11 @@ type RetrieveTimeSeriesRequest struct {
 	DeviceType *string `json:"-" url:"device_type,omitempty"`
 	// Filter traffic metrics to one visitor country (uppercase ISO 3166-1 alpha-2, for example US). Pair with breakdown_by=country_code to split by country.
 	CountryCode *string `json:"-" url:"country_code,omitempty"`
-	// Filter the events metric to one tracked event name, for example pixel.page or pixel.custom. Pair with breakdown_by=event_name to split by event.
+	// Filter `traffic_events` by event name, such as `pixel.page` or `pixel.custom`. Use `breakdown_by=event_name` to split by event.
 	EventName *string `json:"-" url:"event_name,omitempty"`
-	// Filter the events metric to a canonical group of events: page_view (pixel page views plus whop.com store views), checkout_start (hosted and embedded checkout views), or other. Pair with breakdown_by=event_type to split by group.
+	// Filter `traffic_events` by group. `page_view` counts pixel page views and whop.com store views. `checkout_start` counts hosted and embedded checkout views. `other` counts the remaining events. Use `breakdown_by=event_type` to split by group.
 	EventType *RetrieveTimeSeriesRequestEventType `json:"-" url:"event_type,omitempty"`
-	// Filter the events metric to one merchant-defined custom event name. Only valid alongside event_name=pixel.custom. Pair with breakdown_by=custom_name to split custom events by name.
+	// Filter `traffic_events` by custom event name. Requires `event_name=pixel.custom`. Use `breakdown_by=custom_name` to split by name.
 	CustomName *string `json:"-" url:"custom_name,omitempty"`
 	// Filter to a single wallet-balance segment, for example available. Pair with breakdown_by=segment to split the balance. Available on metrics that list segment.
 	Segment *string `json:"-" url:"segment,omitempty"`
