@@ -1101,9 +1101,10 @@ var (
 	membershipFieldSplitPayCurrentPayments  = big.NewInt(1 << 32)
 	membershipFieldSplitPayRequiredPayments = big.NewInt(1 << 33)
 	membershipFieldStatus                   = big.NewInt(1 << 34)
-	membershipFieldUpdatedAt                = big.NewInt(1 << 35)
-	membershipFieldUserID                   = big.NewInt(1 << 36)
-	membershipFieldVariantID                = big.NewInt(1 << 37)
+	membershipFieldTopUpEligible            = big.NewInt(1 << 35)
+	membershipFieldUpdatedAt                = big.NewInt(1 << 36)
+	membershipFieldUserID                   = big.NewInt(1 << 37)
+	membershipFieldVariantID                = big.NewInt(1 << 38)
 )
 
 // membershipNullableFields maps the wire names of Membership's nullable fields (required or optional) to their field bits.
@@ -1207,6 +1208,8 @@ type Membership struct {
 	SplitPayRequiredPayments *int `json:"split_pay_required_payments,omitempty" url:"split_pay_required_payments,omitempty"`
 	// Billing state of the membership. `active` and `trialing` memberships grant access. `past_due` is the grace period after a failed payment. `completed` one-time purchases keep access. `scheduled` memberships wait for their variant's start date, when the first charge runs and access starts. `canceled` and `expired` memberships do not grant access.
 	Status MembershipStatus `json:"status" url:"status"`
+	// Whether the buyer can pay now to add another term to this membership. To do this, create a checkout session for its variant and set `top_up_membership` to this membership. Only memberships on an expiring one-time variant are eligible.
+	TopUpEligible bool `json:"top_up_eligible" url:"top_up_eligible"`
 	// When the membership was last changed, as an ISO 8601 timestamp. Reflects the most recent change to the membership itself, so you can reconcile against webhook retries, replays, and backfills.
 	UpdatedAt string `json:"updated_at" url:"updated_at"`
 	// The buyer, prefixed `user_`. `null` when the buyer is another business or the membership is unclaimed.
@@ -1464,6 +1467,13 @@ func (m *Membership) GetStatus() MembershipStatus {
 		return ""
 	}
 	return m.Status
+}
+
+func (m *Membership) GetTopUpEligible() bool {
+	if m == nil {
+		return false
+	}
+	return m.TopUpEligible
 }
 
 func (m *Membership) GetUpdatedAt() string {
@@ -1746,6 +1756,13 @@ func (m *Membership) SetSplitPayRequiredPayments(splitPayRequiredPayments *int) 
 func (m *Membership) SetStatus(status MembershipStatus) {
 	m.Status = status
 	m.require(membershipFieldStatus)
+}
+
+// SetTopUpEligible sets the TopUpEligible field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (m *Membership) SetTopUpEligible(topUpEligible bool) {
+	m.TopUpEligible = topUpEligible
+	m.require(membershipFieldTopUpEligible)
 }
 
 // SetUpdatedAt sets the UpdatedAt field and marks it as non-optional;
