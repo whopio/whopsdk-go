@@ -2468,14 +2468,6 @@ func TestSettersAccount(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
-	t.Run("SetCheckoutLimitUsd", func(t *testing.T) {
-		obj := &Account{}
-		var fernTestValueCheckoutLimitUsd int
-		obj.SetCheckoutLimitUsd(fernTestValueCheckoutLimitUsd)
-		assert.Equal(t, fernTestValueCheckoutLimitUsd, obj.CheckoutLimitUsd)
-		assert.NotNil(t, obj.explicitFields)
-	})
-
 	t.Run("SetCollectVatID", func(t *testing.T) {
 		obj := &Account{}
 		var fernTestValueCollectVatID bool
@@ -3437,29 +3429,6 @@ func TestGettersAccount(t *testing.T) {
 			}
 		}()
 		_ = obj.GetCards() // Should return zero value
-	})
-
-	t.Run("GetCheckoutLimitUsd", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &Account{}
-		var expected int
-		obj.CheckoutLimitUsd = expected
-
-		// Act & Assert
-		assert.Equal(t, expected, obj.GetCheckoutLimitUsd(), "getter should return the property value")
-	})
-
-	t.Run("GetCheckoutLimitUsd_NilReceiver", func(t *testing.T) {
-		t.Parallel()
-		var obj *Account
-		// Should not panic - getters should handle nil receiver gracefully
-		defer func() {
-			if r := recover(); r != nil {
-				t.Errorf("Getter panicked on nil receiver: %v", r)
-			}
-		}()
-		_ = obj.GetCheckoutLimitUsd() // Should return zero value
 	})
 
 	t.Run("GetCollectVatID", func(t *testing.T) {
@@ -6073,37 +6042,6 @@ func TestSettersMarkExplicitAccount(t *testing.T) {
 
 		// Act
 		obj.SetCards(fernTestValueCards)
-
-		// Assert - object with explicitly set field can be marshaled/unmarshaled
-		bytes, err := json.Marshal(obj)
-		require.NoError(t, err, "marshaling should succeed for test setup")
-
-		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
-		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
-		if len(bytes) > 0 && bytes[0] == '{' {
-			// JSON object - unmarshal into map
-			var unmarshaled map[string]interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		} else {
-			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
-			var unmarshaled interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		}
-
-		// Note: This does not explicitly assert the presence of a specific JSON field
-		// It verifies that setting a field via setter allows successful JSON round-trip
-	})
-
-	t.Run("SetCheckoutLimitUsd_MarksExplicit", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &Account{}
-		var fernTestValueCheckoutLimitUsd int
-
-		// Act
-		obj.SetCheckoutLimitUsd(fernTestValueCheckoutLimitUsd)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -11245,6 +11183,14 @@ func TestSettersMarkExplicitAccountPartnerReward(t *testing.T) {
 }
 
 func TestSettersAccountPaymentControls(t *testing.T) {
+	t.Run("SetCheckoutLimit", func(t *testing.T) {
+		obj := &AccountPaymentControls{}
+		var fernTestValueCheckoutLimit *Money
+		obj.SetCheckoutLimit(fernTestValueCheckoutLimit)
+		assert.Equal(t, fernTestValueCheckoutLimit, obj.CheckoutLimit)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 	t.Run("SetDisputeAlertAutoRefund", func(t *testing.T) {
 		obj := &AccountPaymentControls{}
 		var fernTestValueDisputeAlertAutoRefund *AccountDisputeAlertAutoRefundControl
@@ -11360,6 +11306,39 @@ func TestSettersAccountPaymentControls(t *testing.T) {
 }
 
 func TestGettersAccountPaymentControls(t *testing.T) {
+	t.Run("GetCheckoutLimit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AccountPaymentControls{}
+		var expected *Money
+		obj.CheckoutLimit = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetCheckoutLimit(), "getter should return the property value")
+	})
+
+	t.Run("GetCheckoutLimit_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AccountPaymentControls{}
+		obj.CheckoutLimit = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetCheckoutLimit(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetCheckoutLimit_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AccountPaymentControls
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetCheckoutLimit() // Should return zero value
+	})
+
 	t.Run("GetDisputeAlertAutoRefund", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
@@ -11775,6 +11754,37 @@ func TestGettersAccountPaymentControls(t *testing.T) {
 }
 
 func TestSettersMarkExplicitAccountPaymentControls(t *testing.T) {
+	t.Run("SetCheckoutLimit_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AccountPaymentControls{}
+		var fernTestValueCheckoutLimit *Money
+
+		// Act
+		obj.SetCheckoutLimit(fernTestValueCheckoutLimit)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
 	t.Run("SetDisputeAlertAutoRefund_MarksExplicit", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
@@ -24252,6 +24262,7 @@ func TestRequiredNullableRoundTripAccountPartner(t *testing.T) {
 
 func TestRequiredNullableRoundTripAccountPaymentControls(t *testing.T) {
 	requiredNullableKeys := []string{
+		"checkout_limit",
 		"dispute_alert_fee_usd",
 		"dispute_insurance",
 		"undated_pending_reason",
@@ -24267,7 +24278,7 @@ func TestRequiredNullableRoundTripAccountPaymentControls(t *testing.T) {
 	t.Run("NullPreserved", func(t *testing.T) {
 		t.Parallel()
 		var obj AccountPaymentControls
-		require.NoError(t, json.Unmarshal([]byte(`{"dispute_alert_fee_usd":null,"dispute_insurance":null,"undated_pending_reason":null}`), &obj))
+		require.NoError(t, json.Unmarshal([]byte(`{"checkout_limit":null,"dispute_alert_fee_usd":null,"dispute_insurance":null,"undated_pending_reason":null}`), &obj))
 		result := marshalToMap(t, &obj)
 		for _, key := range requiredNullableKeys {
 			value, ok := result[key]
