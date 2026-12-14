@@ -68,16 +68,17 @@ var (
 	retrievePreferencesResponseFieldEconomicIntelligencePreviousPeriod      = big.NewInt(1 << 26)
 	retrievePreferencesResponseFieldFailedPaymentEmails                     = big.NewInt(1 << 27)
 	retrievePreferencesResponseFieldFeedbackOptions                         = big.NewInt(1 << 28)
-	retrievePreferencesResponseFieldMerchantOfRecord                        = big.NewInt(1 << 29)
-	retrievePreferencesResponseFieldOffSessionPaymentRules                  = big.NewInt(1 << 30)
-	retrievePreferencesResponseFieldPosReceipt                              = big.NewInt(1 << 31)
-	retrievePreferencesResponseFieldPreferredSettlementCurrency             = big.NewInt(1 << 32)
-	retrievePreferencesResponseFieldPreferredSettlementCurrencyChangeableAt = big.NewInt(1 << 33)
-	retrievePreferencesResponseFieldRenewalReminderEmails                   = big.NewInt(1 << 34)
-	retrievePreferencesResponseFieldReviewRequestEmails                     = big.NewInt(1 << 35)
-	retrievePreferencesResponseFieldSubaccountNotifications                 = big.NewInt(1 << 36)
-	retrievePreferencesResponseFieldSubaccountTeamViewOnly                  = big.NewInt(1 << 37)
-	retrievePreferencesResponseFieldSubscriptionFailureBehavior             = big.NewInt(1 << 38)
+	retrievePreferencesResponseFieldInvoiceReminderEmails                   = big.NewInt(1 << 29)
+	retrievePreferencesResponseFieldMerchantOfRecord                        = big.NewInt(1 << 30)
+	retrievePreferencesResponseFieldOffSessionPaymentRules                  = big.NewInt(1 << 31)
+	retrievePreferencesResponseFieldPosReceipt                              = big.NewInt(1 << 32)
+	retrievePreferencesResponseFieldPreferredSettlementCurrency             = big.NewInt(1 << 33)
+	retrievePreferencesResponseFieldPreferredSettlementCurrencyChangeableAt = big.NewInt(1 << 34)
+	retrievePreferencesResponseFieldRenewalReminderEmails                   = big.NewInt(1 << 35)
+	retrievePreferencesResponseFieldReviewRequestEmails                     = big.NewInt(1 << 36)
+	retrievePreferencesResponseFieldSubaccountNotifications                 = big.NewInt(1 << 37)
+	retrievePreferencesResponseFieldSubaccountTeamViewOnly                  = big.NewInt(1 << 38)
+	retrievePreferencesResponseFieldSubscriptionFailureBehavior             = big.NewInt(1 << 39)
 )
 
 // retrievePreferencesResponseNullableFields maps the wire names of RetrievePreferencesResponse's nullable fields (required or optional) to their field bits.
@@ -152,10 +153,12 @@ type RetrievePreferencesResponse struct {
 	EconomicIntelligenceOffers []*RetrievePreferencesResponseEconomicIntelligenceOffersItem `json:"economic_intelligence_offers" url:"economic_intelligence_offers"`
 	// The account's last Economic Intelligence period, once it has ended. `null` while Economic Intelligence is on, or when it has never been on.
 	EconomicIntelligencePreviousPeriod *RetrievePreferencesResponseEconomicIntelligencePreviousPeriod `json:"economic_intelligence_previous_period,omitempty" url:"economic_intelligence_previous_period,omitempty"`
-	// Whether Whop emails members when a renewal payment fails or needs them to verify it. `true` by default. Set it to `false` to stop these emails while keeping the account's other customer emails. Subscriptions billed by invoice still get the invoice and its past-due reminders, since that is how the member pays. These emails also stop while the account's `send_customer_emails` is `false`.
+	// Whether Whop emails members when a renewal payment fails or needs them to verify it. `true` by default. Set it to `false` to stop these emails while keeping the account's other customer emails. Subscriptions billed by invoice still get the invoice, since that is how the member pays, and its past due reminders unless `invoice_reminder_emails` is `false`. These emails also stop while the account's `send_customer_emails` is `false`.
 	FailedPaymentEmails bool `json:"failed_payment_emails" url:"failed_payment_emails"`
 	// The account's own cancel reasons, in the order members see them when they cancel. Each is filed under a standard category, saved as the membership's `cancel_option`, so reports keep grouping cancellations. Empty when the account uses Whop's default reasons.
 	FeedbackOptions []*RetrievePreferencesResponseFeedbackOptionsItem `json:"feedback_options" url:"feedback_options"`
+	// Whether Whop emails customers past due reminders for unpaid invoices, from the day after the due date up to 60 days after it. `true` by default. Set it to `false` to stop them, including ones already scheduled. The invoice itself is still sent.
+	InvoiceReminderEmails bool `json:"invoice_reminder_emails" url:"invoice_reminder_emails"`
 	// The merchant of record for the account's payments. `whop` means Whop is the merchant of record and the account can switch. `null` means Whop is the merchant of record and the account cannot switch. `pending` means the account switched and waits for approval. Checkout takes no payments until then. `rejected` means the payment provider declined the account. Checkout takes no payments. Contact support. `account` means the account is the merchant of record.
 	MerchantOfRecord *RetrievePreferencesResponseMerchantOfRecord `json:"merchant_of_record,omitempty" url:"merchant_of_record,omitempty"`
 	// Whether all active account payment rules apply to future off-session charges, including renewals. Off by default. Requires the payment:manage scope to change.
@@ -385,6 +388,13 @@ func (r *RetrievePreferencesResponse) GetFeedbackOptions() []*RetrievePreference
 		return nil
 	}
 	return r.FeedbackOptions
+}
+
+func (r *RetrievePreferencesResponse) GetInvoiceReminderEmails() bool {
+	if r == nil {
+		return false
+	}
+	return r.InvoiceReminderEmails
 }
 
 func (r *RetrievePreferencesResponse) GetMerchantOfRecord() *RetrievePreferencesResponseMerchantOfRecord {
@@ -674,6 +684,13 @@ func (r *RetrievePreferencesResponse) SetFailedPaymentEmails(failedPaymentEmails
 func (r *RetrievePreferencesResponse) SetFeedbackOptions(feedbackOptions []*RetrievePreferencesResponseFeedbackOptionsItem) {
 	r.FeedbackOptions = feedbackOptions
 	r.require(retrievePreferencesResponseFieldFeedbackOptions)
+}
+
+// SetInvoiceReminderEmails sets the InvoiceReminderEmails field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (r *RetrievePreferencesResponse) SetInvoiceReminderEmails(invoiceReminderEmails bool) {
+	r.InvoiceReminderEmails = invoiceReminderEmails
+	r.require(retrievePreferencesResponseFieldInvoiceReminderEmails)
 }
 
 // SetMerchantOfRecord sets the MerchantOfRecord field and marks it as non-optional;
@@ -4875,16 +4892,17 @@ var (
 	updatePreferencesResponseFieldEconomicIntelligencePreviousPeriod      = big.NewInt(1 << 26)
 	updatePreferencesResponseFieldFailedPaymentEmails                     = big.NewInt(1 << 27)
 	updatePreferencesResponseFieldFeedbackOptions                         = big.NewInt(1 << 28)
-	updatePreferencesResponseFieldMerchantOfRecord                        = big.NewInt(1 << 29)
-	updatePreferencesResponseFieldOffSessionPaymentRules                  = big.NewInt(1 << 30)
-	updatePreferencesResponseFieldPosReceipt                              = big.NewInt(1 << 31)
-	updatePreferencesResponseFieldPreferredSettlementCurrency             = big.NewInt(1 << 32)
-	updatePreferencesResponseFieldPreferredSettlementCurrencyChangeableAt = big.NewInt(1 << 33)
-	updatePreferencesResponseFieldRenewalReminderEmails                   = big.NewInt(1 << 34)
-	updatePreferencesResponseFieldReviewRequestEmails                     = big.NewInt(1 << 35)
-	updatePreferencesResponseFieldSubaccountNotifications                 = big.NewInt(1 << 36)
-	updatePreferencesResponseFieldSubaccountTeamViewOnly                  = big.NewInt(1 << 37)
-	updatePreferencesResponseFieldSubscriptionFailureBehavior             = big.NewInt(1 << 38)
+	updatePreferencesResponseFieldInvoiceReminderEmails                   = big.NewInt(1 << 29)
+	updatePreferencesResponseFieldMerchantOfRecord                        = big.NewInt(1 << 30)
+	updatePreferencesResponseFieldOffSessionPaymentRules                  = big.NewInt(1 << 31)
+	updatePreferencesResponseFieldPosReceipt                              = big.NewInt(1 << 32)
+	updatePreferencesResponseFieldPreferredSettlementCurrency             = big.NewInt(1 << 33)
+	updatePreferencesResponseFieldPreferredSettlementCurrencyChangeableAt = big.NewInt(1 << 34)
+	updatePreferencesResponseFieldRenewalReminderEmails                   = big.NewInt(1 << 35)
+	updatePreferencesResponseFieldReviewRequestEmails                     = big.NewInt(1 << 36)
+	updatePreferencesResponseFieldSubaccountNotifications                 = big.NewInt(1 << 37)
+	updatePreferencesResponseFieldSubaccountTeamViewOnly                  = big.NewInt(1 << 38)
+	updatePreferencesResponseFieldSubscriptionFailureBehavior             = big.NewInt(1 << 39)
 )
 
 // updatePreferencesResponseNullableFields maps the wire names of UpdatePreferencesResponse's nullable fields (required or optional) to their field bits.
@@ -4959,10 +4977,12 @@ type UpdatePreferencesResponse struct {
 	EconomicIntelligenceOffers []*UpdatePreferencesResponseEconomicIntelligenceOffersItem `json:"economic_intelligence_offers" url:"economic_intelligence_offers"`
 	// The account's last Economic Intelligence period, once it has ended. `null` while Economic Intelligence is on, or when it has never been on.
 	EconomicIntelligencePreviousPeriod *UpdatePreferencesResponseEconomicIntelligencePreviousPeriod `json:"economic_intelligence_previous_period,omitempty" url:"economic_intelligence_previous_period,omitempty"`
-	// Whether Whop emails members when a renewal payment fails or needs them to verify it. `true` by default. Set it to `false` to stop these emails while keeping the account's other customer emails. Subscriptions billed by invoice still get the invoice and its past-due reminders, since that is how the member pays. These emails also stop while the account's `send_customer_emails` is `false`.
+	// Whether Whop emails members when a renewal payment fails or needs them to verify it. `true` by default. Set it to `false` to stop these emails while keeping the account's other customer emails. Subscriptions billed by invoice still get the invoice, since that is how the member pays, and its past due reminders unless `invoice_reminder_emails` is `false`. These emails also stop while the account's `send_customer_emails` is `false`.
 	FailedPaymentEmails bool `json:"failed_payment_emails" url:"failed_payment_emails"`
 	// The account's own cancel reasons, in the order members see them when they cancel. Each is filed under a standard category, saved as the membership's `cancel_option`, so reports keep grouping cancellations. Empty when the account uses Whop's default reasons.
 	FeedbackOptions []*UpdatePreferencesResponseFeedbackOptionsItem `json:"feedback_options" url:"feedback_options"`
+	// Whether Whop emails customers past due reminders for unpaid invoices, from the day after the due date up to 60 days after it. `true` by default. Set it to `false` to stop them, including ones already scheduled. The invoice itself is still sent.
+	InvoiceReminderEmails bool `json:"invoice_reminder_emails" url:"invoice_reminder_emails"`
 	// The merchant of record for the account's payments. `whop` means Whop is the merchant of record and the account can switch. `null` means Whop is the merchant of record and the account cannot switch. `pending` means the account switched and waits for approval. Checkout takes no payments until then. `rejected` means the payment provider declined the account. Checkout takes no payments. Contact support. `account` means the account is the merchant of record.
 	MerchantOfRecord *UpdatePreferencesResponseMerchantOfRecord `json:"merchant_of_record,omitempty" url:"merchant_of_record,omitempty"`
 	// Whether all active account payment rules apply to future off-session charges, including renewals. Off by default. Requires the payment:manage scope to change.
@@ -5192,6 +5212,13 @@ func (u *UpdatePreferencesResponse) GetFeedbackOptions() []*UpdatePreferencesRes
 		return nil
 	}
 	return u.FeedbackOptions
+}
+
+func (u *UpdatePreferencesResponse) GetInvoiceReminderEmails() bool {
+	if u == nil {
+		return false
+	}
+	return u.InvoiceReminderEmails
 }
 
 func (u *UpdatePreferencesResponse) GetMerchantOfRecord() *UpdatePreferencesResponseMerchantOfRecord {
@@ -5481,6 +5508,13 @@ func (u *UpdatePreferencesResponse) SetFailedPaymentEmails(failedPaymentEmails b
 func (u *UpdatePreferencesResponse) SetFeedbackOptions(feedbackOptions []*UpdatePreferencesResponseFeedbackOptionsItem) {
 	u.FeedbackOptions = feedbackOptions
 	u.require(updatePreferencesResponseFieldFeedbackOptions)
+}
+
+// SetInvoiceReminderEmails sets the InvoiceReminderEmails field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdatePreferencesResponse) SetInvoiceReminderEmails(invoiceReminderEmails bool) {
+	u.InvoiceReminderEmails = invoiceReminderEmails
+	u.require(updatePreferencesResponseFieldInvoiceReminderEmails)
 }
 
 // SetMerchantOfRecord sets the MerchantOfRecord field and marks it as non-optional;
@@ -7468,15 +7502,16 @@ var (
 	updatePreferencesRequestFieldEconomicIntelligenceDurationKey    = big.NewInt(1 << 19)
 	updatePreferencesRequestFieldFailedPaymentEmails                = big.NewInt(1 << 20)
 	updatePreferencesRequestFieldFeedbackOptions                    = big.NewInt(1 << 21)
-	updatePreferencesRequestFieldMerchantOfRecord                   = big.NewInt(1 << 22)
-	updatePreferencesRequestFieldOffSessionPaymentRules             = big.NewInt(1 << 23)
-	updatePreferencesRequestFieldPosReceipt                         = big.NewInt(1 << 24)
-	updatePreferencesRequestFieldPreferredSettlementCurrency        = big.NewInt(1 << 25)
-	updatePreferencesRequestFieldRenewalReminderEmails              = big.NewInt(1 << 26)
-	updatePreferencesRequestFieldReviewRequestEmails                = big.NewInt(1 << 27)
-	updatePreferencesRequestFieldSubaccountNotifications            = big.NewInt(1 << 28)
-	updatePreferencesRequestFieldSubaccountTeamViewOnly             = big.NewInt(1 << 29)
-	updatePreferencesRequestFieldSubscriptionFailureBehavior        = big.NewInt(1 << 30)
+	updatePreferencesRequestFieldInvoiceReminderEmails              = big.NewInt(1 << 22)
+	updatePreferencesRequestFieldMerchantOfRecord                   = big.NewInt(1 << 23)
+	updatePreferencesRequestFieldOffSessionPaymentRules             = big.NewInt(1 << 24)
+	updatePreferencesRequestFieldPosReceipt                         = big.NewInt(1 << 25)
+	updatePreferencesRequestFieldPreferredSettlementCurrency        = big.NewInt(1 << 26)
+	updatePreferencesRequestFieldRenewalReminderEmails              = big.NewInt(1 << 27)
+	updatePreferencesRequestFieldReviewRequestEmails                = big.NewInt(1 << 28)
+	updatePreferencesRequestFieldSubaccountNotifications            = big.NewInt(1 << 29)
+	updatePreferencesRequestFieldSubaccountTeamViewOnly             = big.NewInt(1 << 30)
+	updatePreferencesRequestFieldSubscriptionFailureBehavior        = big.NewInt(1 << 31)
 )
 
 type UpdatePreferencesRequest struct {
@@ -7524,6 +7559,8 @@ type UpdatePreferencesRequest struct {
 	FailedPaymentEmails *bool `json:"failed_payment_emails,omitempty" url:"-"`
 	// Replaces the account's own cancel reasons, shown to members in this order when they cancel. Pass an option's `id` to keep it, for example when renaming it. Options without an `id` are added, and options left out are removed. Pass an empty array to go back to Whop's default reasons. Members who already picked an option keep the label they saw. Requires the `company:manage_checkout` scope on your API key.
 	FeedbackOptions []*UpdatePreferencesRequestFeedbackOptionsItem `json:"feedback_options,omitempty" url:"-"`
+	// Whether Whop emails customers past due reminders for unpaid invoices. Set it to `false` to stop them, including ones already scheduled. The invoice itself is still sent. Requires the `company:update` scope on your API key.
+	InvoiceReminderEmails *bool `json:"invoice_reminder_emails,omitempty" url:"-"`
 	// Set it to `account` to make the account the merchant of record. Only some business categories can switch. A subaccount can also switch when Whop has approved its platform. Its business category must not be prohibited. The business must be verified and registered in the United States. The switch cannot be undone. The response shows `pending` until approval. Checkout takes no payments until then. After the switch, the account accepts only card, Apple Pay, Google Pay, crypto and bank wire payments. PayPal, buy now pay later and local payment methods stop. Requires the `payout:account:update` scope on your API key.
 	MerchantOfRecord *UpdatePreferencesRequestMerchantOfRecord `json:"merchant_of_record,omitempty" url:"-"`
 	// Whether this account's active payment rules apply to future off-session charges, including renewals. Off by default. Requires the payment:manage scope on your API key.
@@ -7708,6 +7745,13 @@ func (u *UpdatePreferencesRequest) SetFailedPaymentEmails(failedPaymentEmails *b
 func (u *UpdatePreferencesRequest) SetFeedbackOptions(feedbackOptions []*UpdatePreferencesRequestFeedbackOptionsItem) {
 	u.FeedbackOptions = feedbackOptions
 	u.require(updatePreferencesRequestFieldFeedbackOptions)
+}
+
+// SetInvoiceReminderEmails sets the InvoiceReminderEmails field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdatePreferencesRequest) SetInvoiceReminderEmails(invoiceReminderEmails *bool) {
+	u.InvoiceReminderEmails = invoiceReminderEmails
+	u.require(updatePreferencesRequestFieldInvoiceReminderEmails)
 }
 
 // SetMerchantOfRecord sets the MerchantOfRecord field and marks it as non-optional;

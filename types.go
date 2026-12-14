@@ -4973,16 +4973,17 @@ var (
 	accountPreferencesFieldEconomicIntelligencePreviousPeriod      = big.NewInt(1 << 26)
 	accountPreferencesFieldFailedPaymentEmails                     = big.NewInt(1 << 27)
 	accountPreferencesFieldFeedbackOptions                         = big.NewInt(1 << 28)
-	accountPreferencesFieldMerchantOfRecord                        = big.NewInt(1 << 29)
-	accountPreferencesFieldOffSessionPaymentRules                  = big.NewInt(1 << 30)
-	accountPreferencesFieldPosReceipt                              = big.NewInt(1 << 31)
-	accountPreferencesFieldPreferredSettlementCurrency             = big.NewInt(1 << 32)
-	accountPreferencesFieldPreferredSettlementCurrencyChangeableAt = big.NewInt(1 << 33)
-	accountPreferencesFieldRenewalReminderEmails                   = big.NewInt(1 << 34)
-	accountPreferencesFieldReviewRequestEmails                     = big.NewInt(1 << 35)
-	accountPreferencesFieldSubaccountNotifications                 = big.NewInt(1 << 36)
-	accountPreferencesFieldSubaccountTeamViewOnly                  = big.NewInt(1 << 37)
-	accountPreferencesFieldSubscriptionFailureBehavior             = big.NewInt(1 << 38)
+	accountPreferencesFieldInvoiceReminderEmails                   = big.NewInt(1 << 29)
+	accountPreferencesFieldMerchantOfRecord                        = big.NewInt(1 << 30)
+	accountPreferencesFieldOffSessionPaymentRules                  = big.NewInt(1 << 31)
+	accountPreferencesFieldPosReceipt                              = big.NewInt(1 << 32)
+	accountPreferencesFieldPreferredSettlementCurrency             = big.NewInt(1 << 33)
+	accountPreferencesFieldPreferredSettlementCurrencyChangeableAt = big.NewInt(1 << 34)
+	accountPreferencesFieldRenewalReminderEmails                   = big.NewInt(1 << 35)
+	accountPreferencesFieldReviewRequestEmails                     = big.NewInt(1 << 36)
+	accountPreferencesFieldSubaccountNotifications                 = big.NewInt(1 << 37)
+	accountPreferencesFieldSubaccountTeamViewOnly                  = big.NewInt(1 << 38)
+	accountPreferencesFieldSubscriptionFailureBehavior             = big.NewInt(1 << 39)
 )
 
 // accountPreferencesNullableFields maps the wire names of AccountPreferences's nullable fields (required or optional) to their field bits.
@@ -5055,9 +5056,11 @@ type AccountPreferences struct {
 	EconomicIntelligenceOffers         []*AccountEconomicIntelligenceOffer `json:"economic_intelligence_offers" url:"economic_intelligence_offers"`
 	// The account's last Economic Intelligence period, once it has ended. `null` while Economic Intelligence is on, or when it has never been on.
 	EconomicIntelligencePreviousPeriod *AccountEconomicIntelligencePreviousPeriod `json:"economic_intelligence_previous_period,omitempty" url:"economic_intelligence_previous_period,omitempty"`
-	// Whether Whop emails members when a renewal payment fails or needs them to verify it. `true` by default. Set it to `false` to stop these emails while keeping the account's other customer emails. Subscriptions billed by invoice still get the invoice and its past-due reminders, since that is how the member pays. These emails also stop while the account's `send_customer_emails` is `false`.
+	// Whether Whop emails members when a renewal payment fails or needs them to verify it. `true` by default. Set it to `false` to stop these emails while keeping the account's other customer emails. Subscriptions billed by invoice still get the invoice, since that is how the member pays, and its past due reminders unless `invoice_reminder_emails` is `false`. These emails also stop while the account's `send_customer_emails` is `false`.
 	FailedPaymentEmails bool              `json:"failed_payment_emails" url:"failed_payment_emails"`
 	FeedbackOptions     []*FeedbackOption `json:"feedback_options" url:"feedback_options"`
+	// Whether Whop emails customers past due reminders for unpaid invoices, from the day after the due date up to 60 days after it. `true` by default. Set it to `false` to stop them, including ones already scheduled. The invoice itself is still sent.
+	InvoiceReminderEmails bool `json:"invoice_reminder_emails" url:"invoice_reminder_emails"`
 	// The merchant of record for the account's payments. `whop` means Whop is the merchant of record and the account can switch. `null` means Whop is the merchant of record and the account cannot switch. `pending` means the account switched and waits for approval. Checkout takes no payments until then. `rejected` means the payment provider declined the account. Checkout takes no payments. Contact support. `account` means the account is the merchant of record.
 	MerchantOfRecord *AccountPreferencesMerchantOfRecord `json:"merchant_of_record,omitempty" url:"merchant_of_record,omitempty"`
 	// Whether all of this account's payment rules apply to off-session charges, including subscription renewals. Off by default, when renewals skip the rules and other off-session charges use only block and allow rules. Off-session payments still skip 3D Secure rule actions, and review requires an eligible card payment.
@@ -5287,6 +5290,13 @@ func (a *AccountPreferences) GetFeedbackOptions() []*FeedbackOption {
 		return nil
 	}
 	return a.FeedbackOptions
+}
+
+func (a *AccountPreferences) GetInvoiceReminderEmails() bool {
+	if a == nil {
+		return false
+	}
+	return a.InvoiceReminderEmails
 }
 
 func (a *AccountPreferences) GetMerchantOfRecord() *AccountPreferencesMerchantOfRecord {
@@ -5576,6 +5586,13 @@ func (a *AccountPreferences) SetFailedPaymentEmails(failedPaymentEmails bool) {
 func (a *AccountPreferences) SetFeedbackOptions(feedbackOptions []*FeedbackOption) {
 	a.FeedbackOptions = feedbackOptions
 	a.require(accountPreferencesFieldFeedbackOptions)
+}
+
+// SetInvoiceReminderEmails sets the InvoiceReminderEmails field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AccountPreferences) SetInvoiceReminderEmails(invoiceReminderEmails bool) {
+	a.InvoiceReminderEmails = invoiceReminderEmails
+	a.require(accountPreferencesFieldInvoiceReminderEmails)
 }
 
 // SetMerchantOfRecord sets the MerchantOfRecord field and marks it as non-optional;
