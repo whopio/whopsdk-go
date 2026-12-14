@@ -18,7 +18,7 @@ var (
 type ConnectSocialAccountsRequest struct {
 	// The Account (biz_ identifier) to connect the external account for. An account-scoped API key may omit this to default to its own account. Omit for user profile connections.
 	AccountID *string `json:"account_id,omitempty" url:"-"`
-	// The platform to connect the external account on. Use `tiktok` to connect the authenticated user’s TikTok profile, `linkedin` for their LinkedIn profile, `youtube` for their YouTube channel, or `x` for their X profile. Use `stripe` to let Whop read the past payments of the account’s Stripe account: pass `account_id`, and the user installs Whop’s app in Stripe. Use `square` to let Whop read the past payments of the account’s Square account: pass `account_id`, and the user approves Whop’s app in Square. `stripe` and `square` require the `payout:account:update` scope instead of `social_account:create`. Use `slack` to connect the authenticated user's Slack account to the account: pass `account_id`.
+	// The platform to connect the external account on. Use `tiktok` to connect the authenticated user’s TikTok profile, `linkedin` for their LinkedIn profile, `youtube` for their YouTube channel, or `x` for their X profile. Use `stripe` to let Whop read the past payments of the account’s Stripe account: pass `account_id`, and the user installs Whop’s app in Stripe. Use `square` to let Whop read the past payments of the account’s Square account: pass `account_id`, and the user approves Whop’s app in Square. Use `paypal` to let Whop read the history of the account’s PayPal business account: pass `account_id`, and the user approves Whop in PayPal. A `paypal` connection needs a user credential. `stripe`, `square` and `paypal` require the `payout:account:update` scope instead of `social_account:create`. Use `slack` to connect the authenticated user's Slack account to the account: pass `account_id`.
 	Platform ConnectSocialAccountsRequestPlatform `json:"platform" url:"-"`
 	// Where to send the user once they finish connecting their accounts. Must be an `https` URL on whop.com; any other host is rejected. On success, the user is redirected with an `external_account_connected` query param naming the platform; if the connection fails, with an `external_account_error` query param instead. The same values also arrive as `social_account_connected` / `social_account_error`.
 	RedirectURL string `json:"redirect_url" url:"-"`
@@ -144,7 +144,7 @@ type ListSocialAccountsRequest struct {
 	AccountID *string `json:"-" url:"account_id,omitempty"`
 	// The User that the external accounts are connected to. Provide either this or account_id.
 	UserID *string `json:"-" url:"user_id,omitempty"`
-	// Only return external accounts for the platform that is specified. An `aimerce` account is returned only with this filter, which requires the `company:manage_checkout` scope instead of `social_account:read`. A `stripe` or `shopify` account is also returned only with this filter, which requires the `payout:account:update` scope.
+	// Only return external accounts for the platform that is specified. An `aimerce` account is returned only with this filter, which requires the `company:manage_checkout` scope instead of `social_account:read`. A `stripe`, `shopify` or `paypal` account is also returned only with this filter, which requires the `payout:account:update` scope.
 	Platform *ListSocialAccountsRequestPlatform `json:"-" url:"platform,omitempty"`
 	// Only return external accounts linked with this trust level, such as `oauth` for accounts connected through OAuth.
 	TrustLevel *ListSocialAccountsRequestTrustLevel `json:"-" url:"trust_level,omitempty"`
@@ -818,6 +818,7 @@ const (
 	SocialAccountParentPlatformStripe     SocialAccountParentPlatform = "stripe"
 	SocialAccountParentPlatformShopify    SocialAccountParentPlatform = "shopify"
 	SocialAccountParentPlatformSquare     SocialAccountParentPlatform = "square"
+	SocialAccountParentPlatformPaypal     SocialAccountParentPlatform = "paypal"
 	SocialAccountParentPlatformSlack      SocialAccountParentPlatform = "slack"
 )
 
@@ -853,6 +854,8 @@ func NewSocialAccountParentPlatformFromString(s string) (SocialAccountParentPlat
 		return SocialAccountParentPlatformShopify, nil
 	case "square":
 		return SocialAccountParentPlatformSquare, nil
+	case "paypal":
+		return SocialAccountParentPlatformPaypal, nil
 	case "slack":
 		return SocialAccountParentPlatformSlack, nil
 	}
@@ -883,6 +886,7 @@ const (
 	SocialAccountPlatformStripe     SocialAccountPlatform = "stripe"
 	SocialAccountPlatformShopify    SocialAccountPlatform = "shopify"
 	SocialAccountPlatformSquare     SocialAccountPlatform = "square"
+	SocialAccountPlatformPaypal     SocialAccountPlatform = "paypal"
 	SocialAccountPlatformSlack      SocialAccountPlatform = "slack"
 )
 
@@ -918,6 +922,8 @@ func NewSocialAccountPlatformFromString(s string) (SocialAccountPlatform, error)
 		return SocialAccountPlatformShopify, nil
 	case "square":
 		return SocialAccountPlatformSquare, nil
+	case "paypal":
+		return SocialAccountPlatformPaypal, nil
 	case "slack":
 		return SocialAccountPlatformSlack, nil
 	}
@@ -929,7 +935,7 @@ func (s SocialAccountPlatform) Ptr() *SocialAccountPlatform {
 	return &s
 }
 
-// The platform to connect the external account on. Use `tiktok` to connect the authenticated user’s TikTok profile, `linkedin` for their LinkedIn profile, `youtube` for their YouTube channel, or `x` for their X profile. Use `stripe` to let Whop read the past payments of the account’s Stripe account: pass `account_id`, and the user installs Whop’s app in Stripe. Use `square` to let Whop read the past payments of the account’s Square account: pass `account_id`, and the user approves Whop’s app in Square. `stripe` and `square` require the `payout:account:update` scope instead of `social_account:create`. Use `slack` to connect the authenticated user's Slack account to the account: pass `account_id`.
+// The platform to connect the external account on. Use `tiktok` to connect the authenticated user’s TikTok profile, `linkedin` for their LinkedIn profile, `youtube` for their YouTube channel, or `x` for their X profile. Use `stripe` to let Whop read the past payments of the account’s Stripe account: pass `account_id`, and the user installs Whop’s app in Stripe. Use `square` to let Whop read the past payments of the account’s Square account: pass `account_id`, and the user approves Whop’s app in Square. Use `paypal` to let Whop read the history of the account’s PayPal business account: pass `account_id`, and the user approves Whop in PayPal. A `paypal` connection needs a user credential. `stripe`, `square` and `paypal` require the `payout:account:update` scope instead of `social_account:create`. Use `slack` to connect the authenticated user's Slack account to the account: pass `account_id`.
 type ConnectSocialAccountsRequestPlatform string
 
 const (
@@ -940,6 +946,7 @@ const (
 	ConnectSocialAccountsRequestPlatformQuickbooks ConnectSocialAccountsRequestPlatform = "quickbooks"
 	ConnectSocialAccountsRequestPlatformStripe     ConnectSocialAccountsRequestPlatform = "stripe"
 	ConnectSocialAccountsRequestPlatformSquare     ConnectSocialAccountsRequestPlatform = "square"
+	ConnectSocialAccountsRequestPlatformPaypal     ConnectSocialAccountsRequestPlatform = "paypal"
 	ConnectSocialAccountsRequestPlatformSlack      ConnectSocialAccountsRequestPlatform = "slack"
 )
 
@@ -959,6 +966,8 @@ func NewConnectSocialAccountsRequestPlatformFromString(s string) (ConnectSocialA
 		return ConnectSocialAccountsRequestPlatformStripe, nil
 	case "square":
 		return ConnectSocialAccountsRequestPlatformSquare, nil
+	case "paypal":
+		return ConnectSocialAccountsRequestPlatformPaypal, nil
 	case "slack":
 		return ConnectSocialAccountsRequestPlatformSlack, nil
 	}
@@ -1418,6 +1427,7 @@ const (
 	ListSocialAccountsRequestPlatformStripe     ListSocialAccountsRequestPlatform = "stripe"
 	ListSocialAccountsRequestPlatformShopify    ListSocialAccountsRequestPlatform = "shopify"
 	ListSocialAccountsRequestPlatformSquare     ListSocialAccountsRequestPlatform = "square"
+	ListSocialAccountsRequestPlatformPaypal     ListSocialAccountsRequestPlatform = "paypal"
 	ListSocialAccountsRequestPlatformSlack      ListSocialAccountsRequestPlatform = "slack"
 )
 
@@ -1453,6 +1463,8 @@ func NewListSocialAccountsRequestPlatformFromString(s string) (ListSocialAccount
 		return ListSocialAccountsRequestPlatformShopify, nil
 	case "square":
 		return ListSocialAccountsRequestPlatformSquare, nil
+	case "paypal":
+		return ListSocialAccountsRequestPlatformPaypal, nil
 	case "slack":
 		return ListSocialAccountsRequestPlatformSlack, nil
 	}

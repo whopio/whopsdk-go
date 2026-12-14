@@ -3448,6 +3448,13 @@ func TestEnumConnectExternalAccountsRequestPlatform(t *testing.T) {
 		assert.Equal(t, ConnectExternalAccountsRequestPlatform("square"), val, "enum value should match expected wire value")
 	})
 
+	t.Run("NewFromString_paypal", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewConnectExternalAccountsRequestPlatformFromString("paypal")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ConnectExternalAccountsRequestPlatform("paypal"), val, "enum value should match expected wire value")
+	})
+
 	t.Run("NewFromString_slack", func(t *testing.T) {
 		t.Parallel()
 		val, err := NewConnectExternalAccountsRequestPlatformFromString("slack")
@@ -3590,6 +3597,13 @@ func TestEnumExternalAccountParentPlatform(t *testing.T) {
 		assert.Equal(t, ExternalAccountParentPlatform("square"), val, "enum value should match expected wire value")
 	})
 
+	t.Run("NewFromString_paypal", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewExternalAccountParentPlatformFromString("paypal")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ExternalAccountParentPlatform("paypal"), val, "enum value should match expected wire value")
+	})
+
 	t.Run("NewFromString_slack", func(t *testing.T) {
 		t.Parallel()
 		val, err := NewExternalAccountParentPlatformFromString("slack")
@@ -3701,6 +3715,13 @@ func TestEnumExternalAccountPlatform(t *testing.T) {
 		val, err := NewExternalAccountPlatformFromString("square")
 		assert.NoError(t, err, "valid enum value should not return error")
 		assert.Equal(t, ExternalAccountPlatform("square"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_paypal", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewExternalAccountPlatformFromString("paypal")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ExternalAccountPlatform("paypal"), val, "enum value should match expected wire value")
 	})
 
 	t.Run("NewFromString_slack", func(t *testing.T) {
@@ -3886,6 +3907,13 @@ func TestEnumListExternalAccountsRequestPlatform(t *testing.T) {
 		val, err := NewListExternalAccountsRequestPlatformFromString("square")
 		assert.NoError(t, err, "valid enum value should not return error")
 		assert.Equal(t, ListExternalAccountsRequestPlatform("square"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_paypal", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewListExternalAccountsRequestPlatformFromString("paypal")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ListExternalAccountsRequestPlatform("paypal"), val, "enum value should match expected wire value")
 	})
 
 	t.Run("NewFromString_slack", func(t *testing.T) {

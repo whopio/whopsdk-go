@@ -3375,6 +3375,13 @@ func TestEnumConnectSocialAccountsRequestPlatform(t *testing.T) {
 		assert.Equal(t, ConnectSocialAccountsRequestPlatform("square"), val, "enum value should match expected wire value")
 	})
 
+	t.Run("NewFromString_paypal", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewConnectSocialAccountsRequestPlatformFromString("paypal")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ConnectSocialAccountsRequestPlatform("paypal"), val, "enum value should match expected wire value")
+	})
+
 	t.Run("NewFromString_slack", func(t *testing.T) {
 		t.Parallel()
 		val, err := NewConnectSocialAccountsRequestPlatformFromString("slack")
@@ -3558,6 +3565,13 @@ func TestEnumListSocialAccountsRequestPlatform(t *testing.T) {
 		val, err := NewListSocialAccountsRequestPlatformFromString("square")
 		assert.NoError(t, err, "valid enum value should not return error")
 		assert.Equal(t, ListSocialAccountsRequestPlatform("square"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_paypal", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewListSocialAccountsRequestPlatformFromString("paypal")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ListSocialAccountsRequestPlatform("paypal"), val, "enum value should match expected wire value")
 	})
 
 	t.Run("NewFromString_slack", func(t *testing.T) {
@@ -3766,6 +3780,13 @@ func TestEnumSocialAccountParentPlatform(t *testing.T) {
 		assert.Equal(t, SocialAccountParentPlatform("square"), val, "enum value should match expected wire value")
 	})
 
+	t.Run("NewFromString_paypal", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewSocialAccountParentPlatformFromString("paypal")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, SocialAccountParentPlatform("paypal"), val, "enum value should match expected wire value")
+	})
+
 	t.Run("NewFromString_slack", func(t *testing.T) {
 		t.Parallel()
 		val, err := NewSocialAccountParentPlatformFromString("slack")
@@ -3891,6 +3912,13 @@ func TestEnumSocialAccountPlatform(t *testing.T) {
 		val, err := NewSocialAccountPlatformFromString("square")
 		assert.NoError(t, err, "valid enum value should not return error")
 		assert.Equal(t, SocialAccountPlatform("square"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_paypal", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewSocialAccountPlatformFromString("paypal")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, SocialAccountPlatform("paypal"), val, "enum value should match expected wire value")
 	})
 
 	t.Run("NewFromString_slack", func(t *testing.T) {
