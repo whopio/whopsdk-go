@@ -19,8 +19,9 @@ var (
 	createCheckoutConfigurationsRequestFieldPaymentMethodConfiguration = big.NewInt(1 << 6)
 	createCheckoutConfigurationsRequestFieldRedirectURL                = big.NewInt(1 << 7)
 	createCheckoutConfigurationsRequestFieldThreeDsLevel               = big.NewInt(1 << 8)
-	createCheckoutConfigurationsRequestFieldVariant                    = big.NewInt(1 << 9)
-	createCheckoutConfigurationsRequestFieldVariantID                  = big.NewInt(1 << 10)
+	createCheckoutConfigurationsRequestFieldTrialEligibility           = big.NewInt(1 << 9)
+	createCheckoutConfigurationsRequestFieldVariant                    = big.NewInt(1 << 10)
+	createCheckoutConfigurationsRequestFieldVariantID                  = big.NewInt(1 << 11)
 )
 
 type CreateCheckoutConfigurationsRequest struct {
@@ -42,6 +43,8 @@ type CreateCheckoutConfigurationsRequest struct {
 	RedirectURL *string `json:"redirect_url,omitempty" url:"-"`
 	// 3D Secure behavior for supported on-session card payments. `mandate_challenge` requires a 3DS challenge before payment processing; `mandate_if_required` mandates a challenge only when the payment processor requires it; `frictionless_if_required` uses the regular frictionless 3DS flow. Payments of $1,000 or more use `mandate_if_required` unless `mandate_challenge` is selected. Risk and authentication recovery requirements can override the preference. Applies in setup mode; `null` uses frictionless 3DS. Payment mode uses the variant policy.
 	ThreeDsLevel *CreateCheckoutConfigurationsRequestThreeDsLevel `json:"three_ds_level,omitempty" url:"-"`
+	// `once_per_variant` skips repeat trials. `always` ignores history and requires `plan:update`.
+	TrialEligibility *CreateCheckoutConfigurationsRequestTrialEligibility `json:"trial_eligibility,omitempty" url:"-"`
 	// Variant attributes used to create or find a variant for this checkout configuration. Mutually exclusive with `variant_id`.
 	Variant *CreateCheckoutConfigurationsRequestVariant `json:"variant,omitempty" url:"-"`
 	// Existing variant ID, prefixed `plan_`. Mutually exclusive with `variant`.
@@ -121,6 +124,13 @@ func (c *CreateCheckoutConfigurationsRequest) SetRedirectURL(redirectURL *string
 func (c *CreateCheckoutConfigurationsRequest) SetThreeDsLevel(threeDsLevel *CreateCheckoutConfigurationsRequestThreeDsLevel) {
 	c.ThreeDsLevel = threeDsLevel
 	c.require(createCheckoutConfigurationsRequestFieldThreeDsLevel)
+}
+
+// SetTrialEligibility sets the TrialEligibility field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateCheckoutConfigurationsRequest) SetTrialEligibility(trialEligibility *CreateCheckoutConfigurationsRequestTrialEligibility) {
+	c.TrialEligibility = trialEligibility
+	c.require(createCheckoutConfigurationsRequestFieldTrialEligibility)
 }
 
 // SetVariant sets the Variant field and marks it as non-optional;
@@ -655,6 +665,29 @@ func NewCreateCheckoutConfigurationsRequestThreeDsLevelFromString(s string) (Cre
 }
 
 func (c CreateCheckoutConfigurationsRequestThreeDsLevel) Ptr() *CreateCheckoutConfigurationsRequestThreeDsLevel {
+	return &c
+}
+
+// `once_per_variant` skips repeat trials. `always` ignores history and requires `plan:update`.
+type CreateCheckoutConfigurationsRequestTrialEligibility string
+
+const (
+	CreateCheckoutConfigurationsRequestTrialEligibilityOncePerVariant CreateCheckoutConfigurationsRequestTrialEligibility = "once_per_variant"
+	CreateCheckoutConfigurationsRequestTrialEligibilityAlways         CreateCheckoutConfigurationsRequestTrialEligibility = "always"
+)
+
+func NewCreateCheckoutConfigurationsRequestTrialEligibilityFromString(s string) (CreateCheckoutConfigurationsRequestTrialEligibility, error) {
+	switch s {
+	case "once_per_variant":
+		return CreateCheckoutConfigurationsRequestTrialEligibilityOncePerVariant, nil
+	case "always":
+		return CreateCheckoutConfigurationsRequestTrialEligibilityAlways, nil
+	}
+	var t CreateCheckoutConfigurationsRequestTrialEligibility
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (c CreateCheckoutConfigurationsRequestTrialEligibility) Ptr() *CreateCheckoutConfigurationsRequestTrialEligibility {
 	return &c
 }
 
@@ -1354,8 +1387,9 @@ var (
 	createCheckoutConfigurationsResponseFieldPurchaseURL                         = big.NewInt(1 << 9)
 	createCheckoutConfigurationsResponseFieldRedirectURL                         = big.NewInt(1 << 10)
 	createCheckoutConfigurationsResponseFieldThreeDsLevel                        = big.NewInt(1 << 11)
-	createCheckoutConfigurationsResponseFieldUpdatedAt                           = big.NewInt(1 << 12)
-	createCheckoutConfigurationsResponseFieldVariant                             = big.NewInt(1 << 13)
+	createCheckoutConfigurationsResponseFieldTrialEligibility                    = big.NewInt(1 << 12)
+	createCheckoutConfigurationsResponseFieldUpdatedAt                           = big.NewInt(1 << 13)
+	createCheckoutConfigurationsResponseFieldVariant                             = big.NewInt(1 << 14)
 )
 
 // createCheckoutConfigurationsResponseNullableFields maps the wire names of CreateCheckoutConfigurationsResponse's nullable fields (required or optional) to their field bits.
@@ -1396,6 +1430,8 @@ type CreateCheckoutConfigurationsResponse struct {
 	RedirectURL *string `json:"redirect_url,omitempty" url:"redirect_url,omitempty"`
 	// 3D Secure behavior for supported on-session card payments. `mandate_challenge` requires a 3DS challenge before payment processing; `mandate_if_required` mandates a challenge only when the payment processor requires it; `frictionless_if_required` uses the regular frictionless 3DS flow. Payments of $1,000 or more use `mandate_if_required` unless `mandate_challenge` is selected. Risk and authentication recovery requirements can override the preference. Applies in setup mode; `null` uses frictionless 3DS. Payment mode uses the variant policy.
 	ThreeDsLevel *CreateCheckoutConfigurationsResponseThreeDsLevel `json:"three_ds_level,omitempty" url:"three_ds_level,omitempty"`
+	// Free trial eligibility for the checkout variant. `once_per_variant` skips the trial if the buyer previously held the variant. `always` applies the configured trial regardless of buyer history.
+	TrialEligibility CreateCheckoutConfigurationsResponseTrialEligibility `json:"trial_eligibility" url:"trial_eligibility"`
 	// When the checkout configuration was last updated, as an ISO 8601 timestamp.
 	UpdatedAt string `json:"updated_at" url:"updated_at"`
 	// Variant used for payment checkout. `null` in setup mode.
@@ -1490,6 +1526,13 @@ func (c *CreateCheckoutConfigurationsResponse) GetThreeDsLevel() *CreateCheckout
 		return nil
 	}
 	return c.ThreeDsLevel
+}
+
+func (c *CreateCheckoutConfigurationsResponse) GetTrialEligibility() CreateCheckoutConfigurationsResponseTrialEligibility {
+	if c == nil {
+		return ""
+	}
+	return c.TrialEligibility
 }
 
 func (c *CreateCheckoutConfigurationsResponse) GetUpdatedAt() string {
@@ -1604,6 +1647,13 @@ func (c *CreateCheckoutConfigurationsResponse) SetRedirectURL(redirectURL *strin
 func (c *CreateCheckoutConfigurationsResponse) SetThreeDsLevel(threeDsLevel *CreateCheckoutConfigurationsResponseThreeDsLevel) {
 	c.ThreeDsLevel = threeDsLevel
 	c.require(createCheckoutConfigurationsResponseFieldThreeDsLevel)
+}
+
+// SetTrialEligibility sets the TrialEligibility field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateCheckoutConfigurationsResponse) SetTrialEligibility(trialEligibility CreateCheckoutConfigurationsResponseTrialEligibility) {
+	c.TrialEligibility = trialEligibility
+	c.require(createCheckoutConfigurationsResponseFieldTrialEligibility)
 }
 
 // SetUpdatedAt sets the UpdatedAt field and marks it as non-optional;
@@ -1959,6 +2009,29 @@ func NewCreateCheckoutConfigurationsResponseThreeDsLevelFromString(s string) (Cr
 }
 
 func (c CreateCheckoutConfigurationsResponseThreeDsLevel) Ptr() *CreateCheckoutConfigurationsResponseThreeDsLevel {
+	return &c
+}
+
+// Free trial eligibility for the checkout variant. `once_per_variant` skips the trial if the buyer previously held the variant. `always` applies the configured trial regardless of buyer history.
+type CreateCheckoutConfigurationsResponseTrialEligibility string
+
+const (
+	CreateCheckoutConfigurationsResponseTrialEligibilityOncePerVariant CreateCheckoutConfigurationsResponseTrialEligibility = "once_per_variant"
+	CreateCheckoutConfigurationsResponseTrialEligibilityAlways         CreateCheckoutConfigurationsResponseTrialEligibility = "always"
+)
+
+func NewCreateCheckoutConfigurationsResponseTrialEligibilityFromString(s string) (CreateCheckoutConfigurationsResponseTrialEligibility, error) {
+	switch s {
+	case "once_per_variant":
+		return CreateCheckoutConfigurationsResponseTrialEligibilityOncePerVariant, nil
+	case "always":
+		return CreateCheckoutConfigurationsResponseTrialEligibilityAlways, nil
+	}
+	var t CreateCheckoutConfigurationsResponseTrialEligibility
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (c CreateCheckoutConfigurationsResponseTrialEligibility) Ptr() *CreateCheckoutConfigurationsResponseTrialEligibility {
 	return &c
 }
 
@@ -2613,8 +2686,9 @@ var (
 	listCheckoutConfigurationsResponseDataItemFieldPurchaseURL                         = big.NewInt(1 << 9)
 	listCheckoutConfigurationsResponseDataItemFieldRedirectURL                         = big.NewInt(1 << 10)
 	listCheckoutConfigurationsResponseDataItemFieldThreeDsLevel                        = big.NewInt(1 << 11)
-	listCheckoutConfigurationsResponseDataItemFieldUpdatedAt                           = big.NewInt(1 << 12)
-	listCheckoutConfigurationsResponseDataItemFieldVariant                             = big.NewInt(1 << 13)
+	listCheckoutConfigurationsResponseDataItemFieldTrialEligibility                    = big.NewInt(1 << 12)
+	listCheckoutConfigurationsResponseDataItemFieldUpdatedAt                           = big.NewInt(1 << 13)
+	listCheckoutConfigurationsResponseDataItemFieldVariant                             = big.NewInt(1 << 14)
 )
 
 // listCheckoutConfigurationsResponseDataItemNullableFields maps the wire names of ListCheckoutConfigurationsResponseDataItem's nullable fields (required or optional) to their field bits.
@@ -2655,6 +2729,8 @@ type ListCheckoutConfigurationsResponseDataItem struct {
 	RedirectURL *string `json:"redirect_url,omitempty" url:"redirect_url,omitempty"`
 	// 3D Secure behavior for supported on-session card payments. `mandate_challenge` requires a 3DS challenge before payment processing; `mandate_if_required` mandates a challenge only when the payment processor requires it; `frictionless_if_required` uses the regular frictionless 3DS flow. Payments of $1,000 or more use `mandate_if_required` unless `mandate_challenge` is selected. Risk and authentication recovery requirements can override the preference. Applies in setup mode; `null` uses frictionless 3DS. Payment mode uses the variant policy.
 	ThreeDsLevel *ListCheckoutConfigurationsResponseDataItemThreeDsLevel `json:"three_ds_level,omitempty" url:"three_ds_level,omitempty"`
+	// Free trial eligibility for the checkout variant. `once_per_variant` skips the trial if the buyer previously held the variant. `always` applies the configured trial regardless of buyer history.
+	TrialEligibility ListCheckoutConfigurationsResponseDataItemTrialEligibility `json:"trial_eligibility" url:"trial_eligibility"`
 	// When the checkout configuration was last updated, as an ISO 8601 timestamp.
 	UpdatedAt string `json:"updated_at" url:"updated_at"`
 	// Variant used for payment checkout. `null` in setup mode.
@@ -2749,6 +2825,13 @@ func (l *ListCheckoutConfigurationsResponseDataItem) GetThreeDsLevel() *ListChec
 		return nil
 	}
 	return l.ThreeDsLevel
+}
+
+func (l *ListCheckoutConfigurationsResponseDataItem) GetTrialEligibility() ListCheckoutConfigurationsResponseDataItemTrialEligibility {
+	if l == nil {
+		return ""
+	}
+	return l.TrialEligibility
 }
 
 func (l *ListCheckoutConfigurationsResponseDataItem) GetUpdatedAt() string {
@@ -2863,6 +2946,13 @@ func (l *ListCheckoutConfigurationsResponseDataItem) SetRedirectURL(redirectURL 
 func (l *ListCheckoutConfigurationsResponseDataItem) SetThreeDsLevel(threeDsLevel *ListCheckoutConfigurationsResponseDataItemThreeDsLevel) {
 	l.ThreeDsLevel = threeDsLevel
 	l.require(listCheckoutConfigurationsResponseDataItemFieldThreeDsLevel)
+}
+
+// SetTrialEligibility sets the TrialEligibility field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *ListCheckoutConfigurationsResponseDataItem) SetTrialEligibility(trialEligibility ListCheckoutConfigurationsResponseDataItemTrialEligibility) {
+	l.TrialEligibility = trialEligibility
+	l.require(listCheckoutConfigurationsResponseDataItemFieldTrialEligibility)
 }
 
 // SetUpdatedAt sets the UpdatedAt field and marks it as non-optional;
@@ -3218,6 +3308,29 @@ func NewListCheckoutConfigurationsResponseDataItemThreeDsLevelFromString(s strin
 }
 
 func (l ListCheckoutConfigurationsResponseDataItemThreeDsLevel) Ptr() *ListCheckoutConfigurationsResponseDataItemThreeDsLevel {
+	return &l
+}
+
+// Free trial eligibility for the checkout variant. `once_per_variant` skips the trial if the buyer previously held the variant. `always` applies the configured trial regardless of buyer history.
+type ListCheckoutConfigurationsResponseDataItemTrialEligibility string
+
+const (
+	ListCheckoutConfigurationsResponseDataItemTrialEligibilityOncePerVariant ListCheckoutConfigurationsResponseDataItemTrialEligibility = "once_per_variant"
+	ListCheckoutConfigurationsResponseDataItemTrialEligibilityAlways         ListCheckoutConfigurationsResponseDataItemTrialEligibility = "always"
+)
+
+func NewListCheckoutConfigurationsResponseDataItemTrialEligibilityFromString(s string) (ListCheckoutConfigurationsResponseDataItemTrialEligibility, error) {
+	switch s {
+	case "once_per_variant":
+		return ListCheckoutConfigurationsResponseDataItemTrialEligibilityOncePerVariant, nil
+	case "always":
+		return ListCheckoutConfigurationsResponseDataItemTrialEligibilityAlways, nil
+	}
+	var t ListCheckoutConfigurationsResponseDataItemTrialEligibility
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (l ListCheckoutConfigurationsResponseDataItemTrialEligibility) Ptr() *ListCheckoutConfigurationsResponseDataItemTrialEligibility {
 	return &l
 }
 
@@ -3772,8 +3885,9 @@ var (
 	retrieveCheckoutConfigurationsResponseFieldPurchaseURL                         = big.NewInt(1 << 9)
 	retrieveCheckoutConfigurationsResponseFieldRedirectURL                         = big.NewInt(1 << 10)
 	retrieveCheckoutConfigurationsResponseFieldThreeDsLevel                        = big.NewInt(1 << 11)
-	retrieveCheckoutConfigurationsResponseFieldUpdatedAt                           = big.NewInt(1 << 12)
-	retrieveCheckoutConfigurationsResponseFieldVariant                             = big.NewInt(1 << 13)
+	retrieveCheckoutConfigurationsResponseFieldTrialEligibility                    = big.NewInt(1 << 12)
+	retrieveCheckoutConfigurationsResponseFieldUpdatedAt                           = big.NewInt(1 << 13)
+	retrieveCheckoutConfigurationsResponseFieldVariant                             = big.NewInt(1 << 14)
 )
 
 // retrieveCheckoutConfigurationsResponseNullableFields maps the wire names of RetrieveCheckoutConfigurationsResponse's nullable fields (required or optional) to their field bits.
@@ -3814,6 +3928,8 @@ type RetrieveCheckoutConfigurationsResponse struct {
 	RedirectURL *string `json:"redirect_url,omitempty" url:"redirect_url,omitempty"`
 	// 3D Secure behavior for supported on-session card payments. `mandate_challenge` requires a 3DS challenge before payment processing; `mandate_if_required` mandates a challenge only when the payment processor requires it; `frictionless_if_required` uses the regular frictionless 3DS flow. Payments of $1,000 or more use `mandate_if_required` unless `mandate_challenge` is selected. Risk and authentication recovery requirements can override the preference. Applies in setup mode; `null` uses frictionless 3DS. Payment mode uses the variant policy.
 	ThreeDsLevel *RetrieveCheckoutConfigurationsResponseThreeDsLevel `json:"three_ds_level,omitempty" url:"three_ds_level,omitempty"`
+	// Free trial eligibility for the checkout variant. `once_per_variant` skips the trial if the buyer previously held the variant. `always` applies the configured trial regardless of buyer history.
+	TrialEligibility RetrieveCheckoutConfigurationsResponseTrialEligibility `json:"trial_eligibility" url:"trial_eligibility"`
 	// When the checkout configuration was last updated, as an ISO 8601 timestamp.
 	UpdatedAt string `json:"updated_at" url:"updated_at"`
 	// Variant used for payment checkout. `null` in setup mode.
@@ -3908,6 +4024,13 @@ func (r *RetrieveCheckoutConfigurationsResponse) GetThreeDsLevel() *RetrieveChec
 		return nil
 	}
 	return r.ThreeDsLevel
+}
+
+func (r *RetrieveCheckoutConfigurationsResponse) GetTrialEligibility() RetrieveCheckoutConfigurationsResponseTrialEligibility {
+	if r == nil {
+		return ""
+	}
+	return r.TrialEligibility
 }
 
 func (r *RetrieveCheckoutConfigurationsResponse) GetUpdatedAt() string {
@@ -4022,6 +4145,13 @@ func (r *RetrieveCheckoutConfigurationsResponse) SetRedirectURL(redirectURL *str
 func (r *RetrieveCheckoutConfigurationsResponse) SetThreeDsLevel(threeDsLevel *RetrieveCheckoutConfigurationsResponseThreeDsLevel) {
 	r.ThreeDsLevel = threeDsLevel
 	r.require(retrieveCheckoutConfigurationsResponseFieldThreeDsLevel)
+}
+
+// SetTrialEligibility sets the TrialEligibility field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (r *RetrieveCheckoutConfigurationsResponse) SetTrialEligibility(trialEligibility RetrieveCheckoutConfigurationsResponseTrialEligibility) {
+	r.TrialEligibility = trialEligibility
+	r.require(retrieveCheckoutConfigurationsResponseFieldTrialEligibility)
 }
 
 // SetUpdatedAt sets the UpdatedAt field and marks it as non-optional;
@@ -4377,6 +4507,29 @@ func NewRetrieveCheckoutConfigurationsResponseThreeDsLevelFromString(s string) (
 }
 
 func (r RetrieveCheckoutConfigurationsResponseThreeDsLevel) Ptr() *RetrieveCheckoutConfigurationsResponseThreeDsLevel {
+	return &r
+}
+
+// Free trial eligibility for the checkout variant. `once_per_variant` skips the trial if the buyer previously held the variant. `always` applies the configured trial regardless of buyer history.
+type RetrieveCheckoutConfigurationsResponseTrialEligibility string
+
+const (
+	RetrieveCheckoutConfigurationsResponseTrialEligibilityOncePerVariant RetrieveCheckoutConfigurationsResponseTrialEligibility = "once_per_variant"
+	RetrieveCheckoutConfigurationsResponseTrialEligibilityAlways         RetrieveCheckoutConfigurationsResponseTrialEligibility = "always"
+)
+
+func NewRetrieveCheckoutConfigurationsResponseTrialEligibilityFromString(s string) (RetrieveCheckoutConfigurationsResponseTrialEligibility, error) {
+	switch s {
+	case "once_per_variant":
+		return RetrieveCheckoutConfigurationsResponseTrialEligibilityOncePerVariant, nil
+	case "always":
+		return RetrieveCheckoutConfigurationsResponseTrialEligibilityAlways, nil
+	}
+	var t RetrieveCheckoutConfigurationsResponseTrialEligibility
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (r RetrieveCheckoutConfigurationsResponseTrialEligibility) Ptr() *RetrieveCheckoutConfigurationsResponseTrialEligibility {
 	return &r
 }
 

@@ -82,6 +82,14 @@ func TestSettersCreateCheckoutConfigurationsRequest(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetTrialEligibility", func(t *testing.T) {
+		obj := &CreateCheckoutConfigurationsRequest{}
+		var fernTestValueTrialEligibility *CreateCheckoutConfigurationsRequestTrialEligibility
+		obj.SetTrialEligibility(fernTestValueTrialEligibility)
+		assert.Equal(t, fernTestValueTrialEligibility, obj.TrialEligibility)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 	t.Run("SetVariant", func(t *testing.T) {
 		obj := &CreateCheckoutConfigurationsRequest{}
 		var fernTestValueVariant *CreateCheckoutConfigurationsRequestVariant
@@ -357,6 +365,37 @@ func TestSettersMarkExplicitCreateCheckoutConfigurationsRequest(t *testing.T) {
 
 		// Act
 		obj.SetThreeDsLevel(fernTestValueThreeDsLevel)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetTrialEligibility_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateCheckoutConfigurationsRequest{}
+		var fernTestValueTrialEligibility *CreateCheckoutConfigurationsRequestTrialEligibility
+
+		// Act
+		obj.SetTrialEligibility(fernTestValueTrialEligibility)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -3217,6 +3256,14 @@ func TestSettersCreateCheckoutConfigurationsResponse(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetTrialEligibility", func(t *testing.T) {
+		obj := &CreateCheckoutConfigurationsResponse{}
+		var fernTestValueTrialEligibility CreateCheckoutConfigurationsResponseTrialEligibility
+		obj.SetTrialEligibility(fernTestValueTrialEligibility)
+		assert.Equal(t, fernTestValueTrialEligibility, obj.TrialEligibility)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 	t.Run("SetUpdatedAt", func(t *testing.T) {
 		obj := &CreateCheckoutConfigurationsResponse{}
 		var fernTestValueUpdatedAt string
@@ -3590,6 +3637,29 @@ func TestGettersCreateCheckoutConfigurationsResponse(t *testing.T) {
 			}
 		}()
 		_ = obj.GetThreeDsLevel() // Should return zero value
+	})
+
+	t.Run("GetTrialEligibility", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateCheckoutConfigurationsResponse{}
+		var expected CreateCheckoutConfigurationsResponseTrialEligibility
+		obj.TrialEligibility = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetTrialEligibility(), "getter should return the property value")
+	})
+
+	t.Run("GetTrialEligibility_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CreateCheckoutConfigurationsResponse
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetTrialEligibility() // Should return zero value
 	})
 
 	t.Run("GetUpdatedAt", func(t *testing.T) {
@@ -4000,6 +4070,37 @@ func TestSettersMarkExplicitCreateCheckoutConfigurationsResponse(t *testing.T) {
 
 		// Act
 		obj.SetThreeDsLevel(fernTestValueThreeDsLevel)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetTrialEligibility_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateCheckoutConfigurationsResponse{}
+		var fernTestValueTrialEligibility CreateCheckoutConfigurationsResponseTrialEligibility
+
+		// Act
+		obj.SetTrialEligibility(fernTestValueTrialEligibility)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -5713,6 +5814,14 @@ func TestSettersListCheckoutConfigurationsResponseDataItem(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetTrialEligibility", func(t *testing.T) {
+		obj := &ListCheckoutConfigurationsResponseDataItem{}
+		var fernTestValueTrialEligibility ListCheckoutConfigurationsResponseDataItemTrialEligibility
+		obj.SetTrialEligibility(fernTestValueTrialEligibility)
+		assert.Equal(t, fernTestValueTrialEligibility, obj.TrialEligibility)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 	t.Run("SetUpdatedAt", func(t *testing.T) {
 		obj := &ListCheckoutConfigurationsResponseDataItem{}
 		var fernTestValueUpdatedAt string
@@ -6086,6 +6195,29 @@ func TestGettersListCheckoutConfigurationsResponseDataItem(t *testing.T) {
 			}
 		}()
 		_ = obj.GetThreeDsLevel() // Should return zero value
+	})
+
+	t.Run("GetTrialEligibility", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ListCheckoutConfigurationsResponseDataItem{}
+		var expected ListCheckoutConfigurationsResponseDataItemTrialEligibility
+		obj.TrialEligibility = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetTrialEligibility(), "getter should return the property value")
+	})
+
+	t.Run("GetTrialEligibility_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *ListCheckoutConfigurationsResponseDataItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetTrialEligibility() // Should return zero value
 	})
 
 	t.Run("GetUpdatedAt", func(t *testing.T) {
@@ -6496,6 +6628,37 @@ func TestSettersMarkExplicitListCheckoutConfigurationsResponseDataItem(t *testin
 
 		// Act
 		obj.SetThreeDsLevel(fernTestValueThreeDsLevel)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetTrialEligibility_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ListCheckoutConfigurationsResponseDataItem{}
+		var fernTestValueTrialEligibility ListCheckoutConfigurationsResponseDataItemTrialEligibility
+
+		// Act
+		obj.SetTrialEligibility(fernTestValueTrialEligibility)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -8200,6 +8363,14 @@ func TestSettersRetrieveCheckoutConfigurationsResponse(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetTrialEligibility", func(t *testing.T) {
+		obj := &RetrieveCheckoutConfigurationsResponse{}
+		var fernTestValueTrialEligibility RetrieveCheckoutConfigurationsResponseTrialEligibility
+		obj.SetTrialEligibility(fernTestValueTrialEligibility)
+		assert.Equal(t, fernTestValueTrialEligibility, obj.TrialEligibility)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 	t.Run("SetUpdatedAt", func(t *testing.T) {
 		obj := &RetrieveCheckoutConfigurationsResponse{}
 		var fernTestValueUpdatedAt string
@@ -8573,6 +8744,29 @@ func TestGettersRetrieveCheckoutConfigurationsResponse(t *testing.T) {
 			}
 		}()
 		_ = obj.GetThreeDsLevel() // Should return zero value
+	})
+
+	t.Run("GetTrialEligibility", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &RetrieveCheckoutConfigurationsResponse{}
+		var expected RetrieveCheckoutConfigurationsResponseTrialEligibility
+		obj.TrialEligibility = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetTrialEligibility(), "getter should return the property value")
+	})
+
+	t.Run("GetTrialEligibility_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *RetrieveCheckoutConfigurationsResponse
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetTrialEligibility() // Should return zero value
 	})
 
 	t.Run("GetUpdatedAt", func(t *testing.T) {
@@ -8983,6 +9177,37 @@ func TestSettersMarkExplicitRetrieveCheckoutConfigurationsResponse(t *testing.T)
 
 		// Act
 		obj.SetThreeDsLevel(fernTestValueThreeDsLevel)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetTrialEligibility_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &RetrieveCheckoutConfigurationsResponse{}
+		var fernTestValueTrialEligibility RetrieveCheckoutConfigurationsResponseTrialEligibility
+
+		// Act
+		obj.SetTrialEligibility(fernTestValueTrialEligibility)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -11789,6 +12014,35 @@ func TestEnumCreateCheckoutConfigurationsRequestThreeDsLevel(t *testing.T) {
 	})
 }
 
+func TestEnumCreateCheckoutConfigurationsRequestTrialEligibility(t *testing.T) {
+	t.Run("NewFromString_once_per_variant", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewCreateCheckoutConfigurationsRequestTrialEligibilityFromString("once_per_variant")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, CreateCheckoutConfigurationsRequestTrialEligibility("once_per_variant"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_always", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewCreateCheckoutConfigurationsRequestTrialEligibilityFromString("always")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, CreateCheckoutConfigurationsRequestTrialEligibility("always"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_Invalid", func(t *testing.T) {
+		_, err := NewCreateCheckoutConfigurationsRequestTrialEligibilityFromString("invalid_value_that_does_not_exist")
+		assert.Error(t, err)
+	})
+
+	t.Run("Ptr", func(t *testing.T) {
+		val, err := NewCreateCheckoutConfigurationsRequestTrialEligibilityFromString("once_per_variant")
+		assert.NoError(t, err)
+		ptr := val.Ptr()
+		assert.NotNil(t, ptr)
+		assert.Equal(t, val, *ptr)
+	})
+}
+
 func TestEnumCreateCheckoutConfigurationsRequestVariantBillingType(t *testing.T) {
 	t.Run("NewFromString_renewal", func(t *testing.T) {
 		t.Parallel()
@@ -11984,6 +12238,35 @@ func TestEnumCreateCheckoutConfigurationsResponseThreeDsLevel(t *testing.T) {
 
 	t.Run("Ptr", func(t *testing.T) {
 		val, err := NewCreateCheckoutConfigurationsResponseThreeDsLevelFromString("mandate_challenge")
+		assert.NoError(t, err)
+		ptr := val.Ptr()
+		assert.NotNil(t, ptr)
+		assert.Equal(t, val, *ptr)
+	})
+}
+
+func TestEnumCreateCheckoutConfigurationsResponseTrialEligibility(t *testing.T) {
+	t.Run("NewFromString_once_per_variant", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewCreateCheckoutConfigurationsResponseTrialEligibilityFromString("once_per_variant")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, CreateCheckoutConfigurationsResponseTrialEligibility("once_per_variant"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_always", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewCreateCheckoutConfigurationsResponseTrialEligibilityFromString("always")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, CreateCheckoutConfigurationsResponseTrialEligibility("always"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_Invalid", func(t *testing.T) {
+		_, err := NewCreateCheckoutConfigurationsResponseTrialEligibilityFromString("invalid_value_that_does_not_exist")
+		assert.Error(t, err)
+	})
+
+	t.Run("Ptr", func(t *testing.T) {
+		val, err := NewCreateCheckoutConfigurationsResponseTrialEligibilityFromString("once_per_variant")
 		assert.NoError(t, err)
 		ptr := val.Ptr()
 		assert.NotNil(t, ptr)
@@ -12244,6 +12527,35 @@ func TestEnumListCheckoutConfigurationsResponseDataItemThreeDsLevel(t *testing.T
 	})
 }
 
+func TestEnumListCheckoutConfigurationsResponseDataItemTrialEligibility(t *testing.T) {
+	t.Run("NewFromString_once_per_variant", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewListCheckoutConfigurationsResponseDataItemTrialEligibilityFromString("once_per_variant")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ListCheckoutConfigurationsResponseDataItemTrialEligibility("once_per_variant"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_always", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewListCheckoutConfigurationsResponseDataItemTrialEligibilityFromString("always")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ListCheckoutConfigurationsResponseDataItemTrialEligibility("always"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_Invalid", func(t *testing.T) {
+		_, err := NewListCheckoutConfigurationsResponseDataItemTrialEligibilityFromString("invalid_value_that_does_not_exist")
+		assert.Error(t, err)
+	})
+
+	t.Run("Ptr", func(t *testing.T) {
+		val, err := NewListCheckoutConfigurationsResponseDataItemTrialEligibilityFromString("once_per_variant")
+		assert.NoError(t, err)
+		ptr := val.Ptr()
+		assert.NotNil(t, ptr)
+		assert.Equal(t, val, *ptr)
+	})
+}
+
 func TestEnumListCheckoutConfigurationsResponseDataItemVariantBillingType(t *testing.T) {
 	t.Run("NewFromString_renewal", func(t *testing.T) {
 		t.Parallel()
@@ -12439,6 +12751,35 @@ func TestEnumRetrieveCheckoutConfigurationsResponseThreeDsLevel(t *testing.T) {
 
 	t.Run("Ptr", func(t *testing.T) {
 		val, err := NewRetrieveCheckoutConfigurationsResponseThreeDsLevelFromString("mandate_challenge")
+		assert.NoError(t, err)
+		ptr := val.Ptr()
+		assert.NotNil(t, ptr)
+		assert.Equal(t, val, *ptr)
+	})
+}
+
+func TestEnumRetrieveCheckoutConfigurationsResponseTrialEligibility(t *testing.T) {
+	t.Run("NewFromString_once_per_variant", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewRetrieveCheckoutConfigurationsResponseTrialEligibilityFromString("once_per_variant")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, RetrieveCheckoutConfigurationsResponseTrialEligibility("once_per_variant"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_always", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewRetrieveCheckoutConfigurationsResponseTrialEligibilityFromString("always")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, RetrieveCheckoutConfigurationsResponseTrialEligibility("always"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_Invalid", func(t *testing.T) {
+		_, err := NewRetrieveCheckoutConfigurationsResponseTrialEligibilityFromString("invalid_value_that_does_not_exist")
+		assert.Error(t, err)
+	})
+
+	t.Run("Ptr", func(t *testing.T) {
+		val, err := NewRetrieveCheckoutConfigurationsResponseTrialEligibilityFromString("once_per_variant")
 		assert.NoError(t, err)
 		ptr := val.Ptr()
 		assert.NotNil(t, ptr)

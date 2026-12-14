@@ -11672,8 +11672,9 @@ var (
 	checkoutConfigurationFieldPurchaseURL                         = big.NewInt(1 << 9)
 	checkoutConfigurationFieldRedirectURL                         = big.NewInt(1 << 10)
 	checkoutConfigurationFieldThreeDsLevel                        = big.NewInt(1 << 11)
-	checkoutConfigurationFieldUpdatedAt                           = big.NewInt(1 << 12)
-	checkoutConfigurationFieldVariant                             = big.NewInt(1 << 13)
+	checkoutConfigurationFieldTrialEligibility                    = big.NewInt(1 << 12)
+	checkoutConfigurationFieldUpdatedAt                           = big.NewInt(1 << 13)
+	checkoutConfigurationFieldVariant                             = big.NewInt(1 << 14)
 )
 
 // checkoutConfigurationNullableFields maps the wire names of CheckoutConfiguration's nullable fields (required or optional) to their field bits.
@@ -11713,6 +11714,8 @@ type CheckoutConfiguration struct {
 	RedirectURL *string `json:"redirect_url,omitempty" url:"redirect_url,omitempty"`
 	// 3D Secure behavior for supported on-session card payments. `mandate_challenge` requires a 3DS challenge before payment processing; `mandate_if_required` mandates a challenge only when the payment processor requires it; `frictionless_if_required` uses the regular frictionless 3DS flow. Payments of $1,000 or more use `mandate_if_required` unless `mandate_challenge` is selected. Risk and authentication recovery requirements can override the preference. Applies in setup mode; `null` uses frictionless 3DS. Payment mode uses the variant policy.
 	ThreeDsLevel *CheckoutConfigurationThreeDsLevel `json:"three_ds_level,omitempty" url:"three_ds_level,omitempty"`
+	// Free trial eligibility for the checkout variant. `once_per_variant` skips the trial if the buyer previously held the variant. `always` applies the configured trial regardless of buyer history.
+	TrialEligibility CheckoutConfigurationTrialEligibility `json:"trial_eligibility" url:"trial_eligibility"`
 	// When the checkout configuration was last updated, as an ISO 8601 timestamp.
 	UpdatedAt string `json:"updated_at" url:"updated_at"`
 	// Variant used for payment checkout. `null` in setup mode.
@@ -11807,6 +11810,13 @@ func (c *CheckoutConfiguration) GetThreeDsLevel() *CheckoutConfigurationThreeDsL
 		return nil
 	}
 	return c.ThreeDsLevel
+}
+
+func (c *CheckoutConfiguration) GetTrialEligibility() CheckoutConfigurationTrialEligibility {
+	if c == nil {
+		return ""
+	}
+	return c.TrialEligibility
 }
 
 func (c *CheckoutConfiguration) GetUpdatedAt() string {
@@ -11921,6 +11931,13 @@ func (c *CheckoutConfiguration) SetRedirectURL(redirectURL *string) {
 func (c *CheckoutConfiguration) SetThreeDsLevel(threeDsLevel *CheckoutConfigurationThreeDsLevel) {
 	c.ThreeDsLevel = threeDsLevel
 	c.require(checkoutConfigurationFieldThreeDsLevel)
+}
+
+// SetTrialEligibility sets the TrialEligibility field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CheckoutConfiguration) SetTrialEligibility(trialEligibility CheckoutConfigurationTrialEligibility) {
+	c.TrialEligibility = trialEligibility
+	c.require(checkoutConfigurationFieldTrialEligibility)
 }
 
 // SetUpdatedAt sets the UpdatedAt field and marks it as non-optional;
@@ -13009,6 +13026,29 @@ func NewCheckoutConfigurationThreeDsLevelFromString(s string) (CheckoutConfigura
 }
 
 func (c CheckoutConfigurationThreeDsLevel) Ptr() *CheckoutConfigurationThreeDsLevel {
+	return &c
+}
+
+// Free trial eligibility for the checkout variant. `once_per_variant` skips the trial if the buyer previously held the variant. `always` applies the configured trial regardless of buyer history.
+type CheckoutConfigurationTrialEligibility string
+
+const (
+	CheckoutConfigurationTrialEligibilityOncePerVariant CheckoutConfigurationTrialEligibility = "once_per_variant"
+	CheckoutConfigurationTrialEligibilityAlways         CheckoutConfigurationTrialEligibility = "always"
+)
+
+func NewCheckoutConfigurationTrialEligibilityFromString(s string) (CheckoutConfigurationTrialEligibility, error) {
+	switch s {
+	case "once_per_variant":
+		return CheckoutConfigurationTrialEligibilityOncePerVariant, nil
+	case "always":
+		return CheckoutConfigurationTrialEligibilityAlways, nil
+	}
+	var t CheckoutConfigurationTrialEligibility
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (c CheckoutConfigurationTrialEligibility) Ptr() *CheckoutConfigurationTrialEligibility {
 	return &c
 }
 
@@ -85888,7 +85928,7 @@ type VariantListItem struct {
 	Image map[string]any `json:"image,omitempty" url:"image,omitempty"`
 	// Initial purchase price, in `currency`.
 	InitialPrice float64 `json:"initial_price" url:"initial_price"`
-	// Total charged at checkout for one unit, before promo codes and tax. For recurring variants it is `initial_price` plus the first `renewal_price`. It is `initial_price` alone while a free trial applies or the `subscription_starts_at` metadata key is in the future. The trial does not apply when the viewing user has already used one for this variant. Stated in `currency`.
+	// Total charged at checkout for one unit, before promo codes and tax. For recurring variants it is `initial_price` plus the first `renewal_price`. It is `initial_price` alone while a free trial applies or the `subscription_starts_at` metadata key is in the future. This estimate uses the viewing user's variant history. A checkout configuration with `trial_eligibility: always` can apply the configured trial regardless of this history. Stated in `currency`.
 	InitialPriceDue *Money `json:"initial_price_due" url:"initial_price_due"`
 	// Private notes not shown to customers. `null` unless the actor has the `plan:basic:read` scope on the variant's account.
 	InternalNotes *string `json:"internal_notes,omitempty" url:"internal_notes,omitempty"`

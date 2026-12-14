@@ -24116,6 +24116,14 @@ func TestSettersCheckoutConfiguration(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetTrialEligibility", func(t *testing.T) {
+		obj := &CheckoutConfiguration{}
+		var fernTestValueTrialEligibility CheckoutConfigurationTrialEligibility
+		obj.SetTrialEligibility(fernTestValueTrialEligibility)
+		assert.Equal(t, fernTestValueTrialEligibility, obj.TrialEligibility)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 	t.Run("SetUpdatedAt", func(t *testing.T) {
 		obj := &CheckoutConfiguration{}
 		var fernTestValueUpdatedAt string
@@ -24489,6 +24497,29 @@ func TestGettersCheckoutConfiguration(t *testing.T) {
 			}
 		}()
 		_ = obj.GetThreeDsLevel() // Should return zero value
+	})
+
+	t.Run("GetTrialEligibility", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CheckoutConfiguration{}
+		var expected CheckoutConfigurationTrialEligibility
+		obj.TrialEligibility = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetTrialEligibility(), "getter should return the property value")
+	})
+
+	t.Run("GetTrialEligibility_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CheckoutConfiguration
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetTrialEligibility() // Should return zero value
 	})
 
 	t.Run("GetUpdatedAt", func(t *testing.T) {
@@ -24899,6 +24930,37 @@ func TestSettersMarkExplicitCheckoutConfiguration(t *testing.T) {
 
 		// Act
 		obj.SetThreeDsLevel(fernTestValueThreeDsLevel)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetTrialEligibility_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CheckoutConfiguration{}
+		var fernTestValueTrialEligibility CheckoutConfigurationTrialEligibility
+
+		// Act
+		obj.SetTrialEligibility(fernTestValueTrialEligibility)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -207821,6 +207883,35 @@ func TestEnumCheckoutConfigurationThreeDsLevel(t *testing.T) {
 
 	t.Run("Ptr", func(t *testing.T) {
 		val, err := NewCheckoutConfigurationThreeDsLevelFromString("mandate_challenge")
+		assert.NoError(t, err)
+		ptr := val.Ptr()
+		assert.NotNil(t, ptr)
+		assert.Equal(t, val, *ptr)
+	})
+}
+
+func TestEnumCheckoutConfigurationTrialEligibility(t *testing.T) {
+	t.Run("NewFromString_once_per_variant", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewCheckoutConfigurationTrialEligibilityFromString("once_per_variant")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, CheckoutConfigurationTrialEligibility("once_per_variant"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_always", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewCheckoutConfigurationTrialEligibilityFromString("always")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, CheckoutConfigurationTrialEligibility("always"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_Invalid", func(t *testing.T) {
+		_, err := NewCheckoutConfigurationTrialEligibilityFromString("invalid_value_that_does_not_exist")
+		assert.Error(t, err)
+	})
+
+	t.Run("Ptr", func(t *testing.T) {
+		val, err := NewCheckoutConfigurationTrialEligibilityFromString("once_per_variant")
 		assert.NoError(t, err)
 		ptr := val.Ptr()
 		assert.NotNil(t, ptr)
