@@ -2506,10 +2506,15 @@ const (
 	RecommendedActionTypeAddOrderBump                RecommendedActionType = "add_order_bump"
 	RecommendedActionTypeAddLeadCapture              RecommendedActionType = "add_lead_capture"
 	RecommendedActionTypeAddCompetitorComparison     RecommendedActionType = "add_competitor_comparison"
+	RecommendedActionTypeAddAnnualPlan               RecommendedActionType = "add_annual_plan"
+	RecommendedActionTypeAddPaymentPlan              RecommendedActionType = "add_payment_plan"
+	RecommendedActionTypeAddFreeTrial                RecommendedActionType = "add_free_trial"
+	RecommendedActionTypeAddSocialProof              RecommendedActionType = "add_social_proof"
 	RecommendedActionTypeOptimizeCheckout            RecommendedActionType = "optimize_checkout"
 	RecommendedActionTypeAddPaymentMethod            RecommendedActionType = "add_payment_method"
 	RecommendedActionTypeMakeCheckoutOnbrand         RecommendedActionType = "make_checkout_onbrand"
 	RecommendedActionTypeCreateAndLaunchAdCampaign   RecommendedActionType = "create_and_launch_ad_campaign"
+	RecommendedActionTypeRefreshAdCreative           RecommendedActionType = "refresh_ad_creative"
 )
 
 func NewRecommendedActionTypeFromString(s string) (RecommendedActionType, error) {
@@ -2554,6 +2559,14 @@ func NewRecommendedActionTypeFromString(s string) (RecommendedActionType, error)
 		return RecommendedActionTypeAddLeadCapture, nil
 	case "add_competitor_comparison":
 		return RecommendedActionTypeAddCompetitorComparison, nil
+	case "add_annual_plan":
+		return RecommendedActionTypeAddAnnualPlan, nil
+	case "add_payment_plan":
+		return RecommendedActionTypeAddPaymentPlan, nil
+	case "add_free_trial":
+		return RecommendedActionTypeAddFreeTrial, nil
+	case "add_social_proof":
+		return RecommendedActionTypeAddSocialProof, nil
 	case "optimize_checkout":
 		return RecommendedActionTypeOptimizeCheckout, nil
 	case "add_payment_method":
@@ -2562,6 +2575,8 @@ func NewRecommendedActionTypeFromString(s string) (RecommendedActionType, error)
 		return RecommendedActionTypeMakeCheckoutOnbrand, nil
 	case "create_and_launch_ad_campaign":
 		return RecommendedActionTypeCreateAndLaunchAdCampaign, nil
+	case "refresh_ad_creative":
+		return RecommendedActionTypeRefreshAdCreative, nil
 	}
 	var t RecommendedActionType
 	return "", fmt.Errorf("%s is not a valid %T", s, t)
