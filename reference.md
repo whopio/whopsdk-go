@@ -1265,7 +1265,7 @@ client.Accounts.Update(
 <dl>
 <dd>
 
-**threeDsLevel:** `*whopsdk.UpdateAccountsRequestThreeDsLevel` — 3D Secure behavior for supported on-session card payments. `mandate_challenge` requires a 3DS challenge before payment processing; `mandate_if_required` mandates a challenge only when the payment processor requires it; `frictionless_if_required` uses the regular frictionless 3DS flow. Payments of $1,000 or more use `mandate_if_required` unless `mandate_challenge` is selected. Risk and authentication recovery requirements can override the preference. `null` uses the standard checkout flow.
+**threeDsLevel:** `*whopsdk.UpdateAccountsRequestThreeDsLevel` — 3D Secure behavior for supported on-session card payments. `mandate_challenge` requires a 3DS challenge before payment processing. `mandate_if_required` mandates a challenge only when the payment processor requires it. `frictionless_if_required` uses the regular frictionless 3DS flow. Payments of $1,000 or more use `mandate_if_required` unless `mandate_challenge` is selected. Risk and authentication recovery requirements can override the preference. `null` uses the standard checkout flow.
     
 </dd>
 </dl>
@@ -14825,7 +14825,7 @@ client.CheckoutConfigurations.Create(
 <dl>
 <dd>
 
-**threeDsLevel:** `*whopsdk.CreateCheckoutConfigurationsRequestThreeDsLevel` — 3D Secure behavior for supported on-session card payments. `mandate_challenge` requires a 3DS challenge before payment processing; `mandate_if_required` mandates a challenge only when the payment processor requires it; `frictionless_if_required` uses the regular frictionless 3DS flow. Payments of $1,000 or more use `mandate_if_required` unless `mandate_challenge` is selected. Risk and authentication recovery requirements can override the preference. Applies in setup mode; `null` uses frictionless 3DS. Payment mode uses the variant policy.
+**threeDsLevel:** `*whopsdk.CreateCheckoutConfigurationsRequestThreeDsLevel` — 3D Secure behavior for supported on-session card payments. `mandate_challenge` requires a 3DS challenge before payment processing. `mandate_if_required` mandates a challenge only when the payment processor requires it. `frictionless_if_required` uses the regular frictionless 3DS flow. Payments of $1,000 or more use `mandate_if_required` unless `mandate_challenge` is selected. Risk and authentication recovery requirements can override the preference. Applies in setup mode. In setup mode, `null` uses frictionless 3DS. Payment mode uses the variant policy.
     
 </dd>
 </dl>
@@ -41613,7 +41613,7 @@ client.SetupIntents.Create(
 <dl>
 <dd>
 
-**threeDsLevel:** `*whopsdk.CreateSetupIntentsRequestThreeDsLevel` — 3D Secure behavior for supported on-session card payments. `mandate_challenge` requires a 3DS challenge before payment processing; `mandate_if_required` mandates a challenge only when the payment processor requires it; `frictionless_if_required` uses the regular frictionless 3DS flow. Payments of $1,000 or more use `mandate_if_required` unless `mandate_challenge` is selected. Risk and authentication recovery requirements can override the preference. Applies to this setup only, and only while the buyer is present: ignored with `payment_method_id`, which re-verifies off session. Not available with `purpose: ads_billing`. Defaults to `frictionless_if_required`.
+**threeDsLevel:** `*whopsdk.CreateSetupIntentsRequestThreeDsLevel` — 3D Secure behavior for supported on-session card payments. `mandate_challenge` requires a 3DS challenge before payment processing. `mandate_if_required` mandates a challenge only when the payment processor requires it. `frictionless_if_required` uses the regular frictionless 3DS flow. Payments of $1,000 or more use `mandate_if_required` unless `mandate_challenge` is selected. Risk and authentication recovery requirements can override the preference. Applies to this setup only, and only while the buyer is present: ignored with `payment_method_id`, which re-verifies off session. Not available with `purpose: ads_billing`. Defaults to `frictionless_if_required`.
     
 </dd>
 </dl>
@@ -42009,7 +42009,7 @@ client.Shipments.List(
 <dl>
 <dd>
 
-Ships one box with a carrier tracking number and starts tracking it. The box carries the named lines, such as part of an order, or a checkout and its add-ons. All lines must be on paid payments of one order: one membership, or one payment without a membership. The shipment lists each payment it carries in `payment_ids`. When the account already has a box with this tracking number on the same order, the lines join that shipment. For a line that shipment already carries, a request without `quantity` adds the units left to ship. A request with `quantity` leaves that line as it is, so a repeated request changes nothing. To change a line's units, update the shipment. Otherwise each call creates a new shipment and never replaces tracking. One tracking number can cover up to 50 orders. A line item whose `id` is `null` can't be shipped.
+Creates a shipment with an external tracking number or a Whop label. For a Whop label, pass `label.rate_id` and the same lines you quoted. Use `label.variant_id` and `label.seller_account_id` for the payment element. Create the checkout session with `label.checkout_configuration_id` to link the payment to this shipment. An unpaid shipment expires after an hour. The box carries the named lines, such as part of an order, or a checkout and its add-ons. All lines must be on paid payments of one order: one membership, or one payment without a membership. The shipment lists each payment it carries in `payment_ids`. When the account already has a box with this tracking number on the same order, the lines join that shipment. For a line that shipment already carries, a request without `quantity` adds the units left to ship. A request with `quantity` leaves that line as it is, so a repeated request changes nothing. To change a line's units, update the shipment. Otherwise each call creates a new shipment and never replaces tracking. One tracking number can cover up to 50 orders. A line item whose `id` is `null` can't be shipped.
 </dd>
 </dl>
 </dd>
@@ -42025,12 +42025,12 @@ Ships one box with a carrier tracking number and starts tracking it. The box car
 
 ```go
 request := &whopsdk.CreateShipmentsRequest{
+    Label: &whopsdk.CreateShipmentsRequestLabel{},
     LineItems: []*whopsdk.CreateShipmentsRequestLineItemsItem{
         &whopsdk.CreateShipmentsRequestLineItemsItem{
             LineItemID: "li_xxxxxxxxxxxxxx",
         },
     },
-    TrackingNumber: "1Z999AA10123456784",
 }
 client.Shipments.Create(
     context.TODO(),
@@ -42058,7 +42058,7 @@ client.Shipments.Create(
 <dl>
 <dd>
 
-**lineItems:** `[]*whopsdk.CreateShipmentsRequestLineItemsItem` — The payment lines this box carries. The payments come from these lines.
+**label:** `*whopsdk.CreateShipmentsRequestLabel` — Pass exactly one of `tracking_number` or `rate_id`.
     
 </dd>
 </dl>
@@ -42066,7 +42066,7 @@ client.Shipments.Create(
 <dl>
 <dd>
 
-**trackingNumber:** `string` — The carrier-assigned tracking number.
+**lineItems:** `[]*whopsdk.CreateShipmentsRequestLineItemsItem` — The payment lines this box carries. The payments come from these lines.
     
 </dd>
 </dl>
@@ -42163,6 +42163,113 @@ client.Shipments.Lookup(
 </dl>
 </details>
 
+<details><summary><code>client.Shipments.CreateQuote(request) -> *whopsdk.CreateQuoteShipmentsResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Quotes rates to the shipping address without reserving items or charging for a label. Pass either `line_items` or `shipment_id`. Pass the selected `id` as `label.rate_id` to create or update the shipment within 30 minutes.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```go
+request := &whopsdk.CreateQuoteShipmentsRequest{
+    Parcel: &whopsdk.CreateQuoteShipmentsRequestParcel{
+        DimensionUnit: whopsdk.CreateQuoteShipmentsRequestParcelDimensionUnitIn,
+        Height: 4,
+        Length: 6,
+        Weight: 16,
+        WeightUnit: whopsdk.CreateQuoteShipmentsRequestParcelWeightUnitOz,
+        Width: 6,
+    },
+    ShipFrom: &whopsdk.CreateQuoteShipmentsRequestShipFrom{
+        City: "San Francisco",
+        Country: whopsdk.CreateQuoteShipmentsRequestShipFromCountryUs,
+        Line1: "1 Market St",
+        Name: "Shop",
+        PostalCode: "94105",
+        State: "CA",
+    },
+}
+client.Shipments.CreateQuote(
+    context.TODO(),
+    request,
+)
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**accountID:** `*string` — The account that owns the payments, prefixed `biz_`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**lineItems:** `[]*whopsdk.CreateQuoteShipmentsRequestLineItemsItem` — The payment lines the parcel carries. Their shipping address is where the parcel goes.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**parcel:** `*whopsdk.CreateQuoteShipmentsRequestParcel` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**shipFrom:** `*whopsdk.CreateQuoteShipmentsRequestShipFrom` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**shipmentID:** `*string` — Existing shipment ID, prefixed `ship_`. Omit `line_items` for an existing shipment.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 <details><summary><code>client.Shipments.Retrieve(ID) -> *whopsdk.Shipment</code></summary>
 <dl>
 <dd>
@@ -42235,7 +42342,7 @@ client.Shipments.Retrieve(
 <dl>
 <dd>
 
-Updates a shipment's tracking number or contents. A new tracking number re-tracks the shipment with the carrier. It is refused when another shipment of the same order already has that number. One tracking number can cover up to 50 orders. Pass `line_items` to replace what the box carries.
+Updates a shipment's label or contents. Pass `label.rate_id` from a quote for this shipment to request a Whop label. A new rate replaces any unpaid checkout. If the checkout expires, the previous external label returns. Update the contents separately before requesting a quote. A new tracking number re-tracks the shipment with the carrier. It is refused when another shipment of the same order already has that number. One tracking number can cover up to 50 orders. Pass `line_items` to replace what the box carries.
 </dd>
 </dl>
 </dd>
@@ -42279,7 +42386,7 @@ client.Shipments.Update(
 <dl>
 <dd>
 
-**lineItems:** `[]*whopsdk.UpdateShipmentsRequestLineItemsItem` — The lines this box carries, replaced as a whole. Each line must be on a paid payment of the shipment's order.
+**label:** `*whopsdk.UpdateShipmentsRequestLabel` — Pass exactly one of `tracking_number` or `rate_id`.
     
 </dd>
 </dl>
@@ -42287,7 +42394,67 @@ client.Shipments.Update(
 <dl>
 <dd>
 
-**trackingNumber:** `*string` — The new carrier-assigned tracking number.
+**lineItems:** `[]*whopsdk.UpdateShipmentsRequestLineItemsItem` — The lines this box carries, replaced as a whole. Each line must be on a paid payment of the shipment's order.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.Shipments.VoidLabel(ID) -> *whopsdk.Shipment</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Voids a purchased label that the carrier has not scanned yet. The label's payment is refunded and the shipment is cancelled and removed. Needs the same permission as buying the label.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```go
+request := &whopsdk.VoidLabelShipmentsRequest{
+    ID: "id",
+}
+client.Shipments.VoidLabel(
+    context.TODO(),
+    request,
+)
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**id:** `string` — The shipment id (`ship_`).
     
 </dd>
 </dl>
@@ -46487,7 +46654,7 @@ client.Variants.Create(
 <dl>
 <dd>
 
-**threeDsLevel:** `*whopsdk.CreateVariantsRequestThreeDsLevel` — 3D Secure behavior for supported on-session card payments. `mandate_challenge` requires a 3DS challenge before payment processing; `mandate_if_required` mandates a challenge only when the payment processor requires it; `frictionless_if_required` uses the regular frictionless 3DS flow. Payments of $1,000 or more use `mandate_if_required` unless `mandate_challenge` is selected. Risk and authentication recovery requirements can override the preference. Send `null` to inherit the account default.
+**threeDsLevel:** `*whopsdk.CreateVariantsRequestThreeDsLevel` — 3D Secure behavior for supported on-session card payments. `mandate_challenge` requires a 3DS challenge before payment processing. `mandate_if_required` mandates a challenge only when the payment processor requires it. `frictionless_if_required` uses the regular frictionless 3DS flow. Payments of $1,000 or more use `mandate_if_required` unless `mandate_challenge` is selected. Risk and authentication recovery requirements can override the preference. Send `null` to inherit the account default.
     
 </dd>
 </dl>
@@ -46948,7 +47115,7 @@ client.Variants.Update(
 <dl>
 <dd>
 
-**threeDsLevel:** `*whopsdk.UpdateVariantsRequestThreeDsLevel` — 3D Secure behavior for supported on-session card payments. `mandate_challenge` requires a 3DS challenge before payment processing; `mandate_if_required` mandates a challenge only when the payment processor requires it; `frictionless_if_required` uses the regular frictionless 3DS flow. Payments of $1,000 or more use `mandate_if_required` unless `mandate_challenge` is selected. Risk and authentication recovery requirements can override the preference. Send `null` to inherit the account default.
+**threeDsLevel:** `*whopsdk.UpdateVariantsRequestThreeDsLevel` — 3D Secure behavior for supported on-session card payments. `mandate_challenge` requires a 3DS challenge before payment processing. `mandate_if_required` mandates a challenge only when the payment processor requires it. `frictionless_if_required` uses the regular frictionless 3DS flow. Payments of $1,000 or more use `mandate_if_required` unless `mandate_challenge` is selected. Risk and authentication recovery requirements can override the preference. Send `null` to inherit the account default.
     
 </dd>
 </dl>

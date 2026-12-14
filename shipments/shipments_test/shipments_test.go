@@ -125,12 +125,12 @@ func TestShipmentsCreateWithWireMock(
 		option.WithToken("test-token"),
 	)
 	request := &whopsdk.CreateShipmentsRequest{
+		Label: &whopsdk.CreateShipmentsRequestLabel{},
 		LineItems: []*whopsdk.CreateShipmentsRequestLineItemsItem{
 			&whopsdk.CreateShipmentsRequestLineItemsItem{
 				LineItemID: "li_xxxxxxxxxxxxxx",
 			},
 		},
-		TrackingNumber: "1Z999AA10123456784",
 	}
 	_, invocationErr := client.Shipments.Create(
 		context.TODO(),
@@ -168,6 +168,47 @@ func TestShipmentsLookupWithWireMock(
 
 	require.NoError(t, invocationErr, "Client method call should succeed")
 	VerifyRequestCount(t, "TestShipmentsLookupWithWireMock", "POST", "/shipments/lookup", nil, 1)
+}
+
+func TestShipmentsCreateQuoteWithWireMock(
+	t *testing.T,
+) {
+	WireMockBaseURL := os.Getenv("WIREMOCK_URL")
+	if WireMockBaseURL == "" {
+		WireMockBaseURL = "http://localhost:8080"
+	}
+	client := client.NewWhop(
+		option.WithBaseURL(WireMockBaseURL),
+		option.WithToken("test-token"),
+	)
+	request := &whopsdk.CreateQuoteShipmentsRequest{
+		Parcel: &whopsdk.CreateQuoteShipmentsRequestParcel{
+			DimensionUnit: whopsdk.CreateQuoteShipmentsRequestParcelDimensionUnitIn,
+			Height:        4,
+			Length:        6,
+			Weight:        16,
+			WeightUnit:    whopsdk.CreateQuoteShipmentsRequestParcelWeightUnitOz,
+			Width:         6,
+		},
+		ShipFrom: &whopsdk.CreateQuoteShipmentsRequestShipFrom{
+			City:       "San Francisco",
+			Country:    whopsdk.CreateQuoteShipmentsRequestShipFromCountryUs,
+			Line1:      "1 Market St",
+			Name:       "Shop",
+			PostalCode: "94105",
+			State:      "CA",
+		},
+	}
+	_, invocationErr := client.Shipments.CreateQuote(
+		context.TODO(),
+		request,
+		option.WithHTTPHeader(
+			http.Header{"X-Test-Id": []string{"TestShipmentsCreateQuoteWithWireMock"}},
+		),
+	)
+
+	require.NoError(t, invocationErr, "Client method call should succeed")
+	VerifyRequestCount(t, "TestShipmentsCreateQuoteWithWireMock", "POST", "/shipments/quotes", nil, 1)
 }
 
 func TestShipmentsRetrieveWithWireMock(
@@ -220,4 +261,30 @@ func TestShipmentsUpdateWithWireMock(
 
 	require.NoError(t, invocationErr, "Client method call should succeed")
 	VerifyRequestCount(t, "TestShipmentsUpdateWithWireMock", "PATCH", "/shipments/id", nil, 1)
+}
+
+func TestShipmentsVoidLabelWithWireMock(
+	t *testing.T,
+) {
+	WireMockBaseURL := os.Getenv("WIREMOCK_URL")
+	if WireMockBaseURL == "" {
+		WireMockBaseURL = "http://localhost:8080"
+	}
+	client := client.NewWhop(
+		option.WithBaseURL(WireMockBaseURL),
+		option.WithToken("test-token"),
+	)
+	request := &whopsdk.VoidLabelShipmentsRequest{
+		ID: "id",
+	}
+	_, invocationErr := client.Shipments.VoidLabel(
+		context.TODO(),
+		request,
+		option.WithHTTPHeader(
+			http.Header{"X-Test-Id": []string{"TestShipmentsVoidLabelWithWireMock"}},
+		),
+	)
+
+	require.NoError(t, invocationErr, "Client method call should succeed")
+	VerifyRequestCount(t, "TestShipmentsVoidLabelWithWireMock", "POST", "/shipments/id/void_label", nil, 1)
 }

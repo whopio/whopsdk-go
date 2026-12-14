@@ -15648,7 +15648,7 @@
       },
       "response": {
         "status": 200,
-        "body": "{\n  \"data\": [\n    {\n      \"account_id\": \"biz_xxxxxxxxxxxxxx\",\n      \"carrier\": \"ups\",\n      \"checkpoints\": [\n        {\n          \"location\": \"PHILADELPHIA, PA\",\n          \"message\": \"Picked up\",\n          \"status\": \"unknown\",\n          \"timestamp\": \"2026-01-01T12:00:00.000Z\"\n        }\n      ],\n      \"created_at\": \"2026-01-01T12:00:00.000Z\",\n      \"id\": \"ship_xxxxxxxxxxxxxx\",\n      \"line_items\": [\n        {\n          \"id\": \"id\",\n          \"label\": null,\n          \"product_id\": null,\n          \"product_title\": null,\n          \"quantity\": 1.1,\n          \"variant_id\": null,\n          \"variant_title\": null\n        }\n      ],\n      \"membership_id\": \"mem_xxxxxxxxxxxxxx\",\n      \"payment_ids\": [\n        \"pay_xxxxxxxxxxxxxx\"\n      ],\n      \"product\": {\n        \"id\": \"prod_xxxxxxxxxxxxxx\",\n        \"image_url\": null,\n        \"title\": \"Persevering actuating local...\"\n      },\n      \"status\": \"unknown\",\n      \"tracking_number\": \"1Z999AA10123456784\",\n      \"tracking_url\": \"https://track.aftership.com/xxxxxxxxxxxxxxxxxx\",\n      \"updated_at\": \"2026-01-01T12:00:00.000Z\"\n    }\n  ],\n  \"page_info\": {\n    \"end_cursor\": \"end_cursor\",\n    \"has_next_page\": false,\n    \"has_previous_page\": false,\n    \"start_cursor\": \"WyJjdXJzb3IiLDFd\"\n  }\n}",
+        "body": "{\n  \"data\": [\n    {\n      \"account_id\": \"biz_xxxxxxxxxxxxxx\",\n      \"checkpoints\": [\n        {\n          \"location\": \"PHILADELPHIA, PA\",\n          \"message\": \"Picked up\",\n          \"status\": \"unknown\",\n          \"timestamp\": \"2026-01-01T12:00:00.000Z\"\n        }\n      ],\n      \"created_at\": \"2026-01-01T12:00:00.000Z\",\n      \"id\": \"ship_xxxxxxxxxxxxxx\",\n      \"label\": {\n        \"amount\": {\n          \"amount\": \"-1234.56\",\n          \"currency\": \"usd\",\n          \"decimals\": 2,\n          \"display_decimals\": 2\n        },\n        \"carrier\": \"ups\",\n        \"checkout_configuration_id\": null,\n        \"label_format\": null,\n        \"label_url\": null,\n        \"payment_id\": \"pay_xxxxxxxxxxxxxx\",\n        \"purchased_at\": null,\n        \"seller_account_id\": null,\n        \"service\": null,\n        \"ship_from\": {\n          \"city\": \"San Francisco\",\n          \"country\": \"US\",\n          \"line1\": \"1 Market St\",\n          \"line2\": null,\n          \"name\": \"Shop\",\n          \"phone\": null,\n          \"postal_code\": \"94105\",\n          \"state\": \"CA\"\n        },\n        \"source\": \"whop\",\n        \"status\": \"awaiting_payment\",\n        \"tracking_number\": \"9400111899223197428490\",\n        \"tracking_url\": \"https://track.aftership.com/trk_xxxxxxxxxxxxxx\",\n        \"variant_id\": null\n      },\n      \"line_items\": [\n        {\n          \"id\": \"id\",\n          \"label\": null,\n          \"product_id\": null,\n          \"product_title\": null,\n          \"quantity\": 1.1,\n          \"variant_id\": null,\n          \"variant_title\": null\n        }\n      ],\n      \"membership_id\": \"mem_xxxxxxxxxxxxxx\",\n      \"parcel\": {\n        \"dimension_unit\": \"in\",\n        \"height\": 4,\n        \"length\": 6,\n        \"weight\": 16,\n        \"weight_unit\": \"oz\",\n        \"width\": 6\n      },\n      \"payment_ids\": [\n        \"pay_xxxxxxxxxxxxxx\"\n      ],\n      \"product\": {\n        \"id\": \"prod_xxxxxxxxxxxxxx\",\n        \"image_url\": null,\n        \"title\": \"Persevering actuating local...\"\n      },\n      \"status\": \"unknown\",\n      \"updated_at\": \"2026-01-01T12:00:00.000Z\"\n    }\n  ],\n  \"page_info\": {\n    \"end_cursor\": \"end_cursor\",\n    \"has_next_page\": false,\n    \"has_previous_page\": false,\n    \"start_cursor\": \"WyJjdXJzb3IiLDFd\"\n  }\n}",
         "headers": {
           "Content-Type": "application/json"
         }
@@ -15680,7 +15680,7 @@
       },
       "response": {
         "status": 201,
-        "body": "{\n  \"account_id\": \"biz_xxxxxxxxxxxxxx\",\n  \"carrier\": \"ups\",\n  \"checkpoints\": [\n    {\n      \"location\": \"PHILADELPHIA, PA\",\n      \"message\": \"Picked up\",\n      \"status\": \"unknown\",\n      \"timestamp\": \"2026-01-01T12:00:00.000Z\"\n    }\n  ],\n  \"created_at\": \"2026-01-01T12:00:00.000Z\",\n  \"id\": \"ship_xxxxxxxxxxxxxx\",\n  \"line_items\": [\n    {\n      \"id\": \"id\",\n      \"label\": \"label\",\n      \"product_id\": \"product_id\",\n      \"product_title\": \"product_title\",\n      \"quantity\": 1.1,\n      \"variant_id\": \"variant_id\",\n      \"variant_title\": \"variant_title\"\n    }\n  ],\n  \"membership_id\": \"mem_xxxxxxxxxxxxxx\",\n  \"payment_ids\": [\n    \"pay_xxxxxxxxxxxxxx\"\n  ],\n  \"product\": {\n    \"id\": \"prod_xxxxxxxxxxxxxx\",\n    \"image_url\": \"image_url\",\n    \"title\": \"Persevering actuating local...\"\n  },\n  \"status\": \"unknown\",\n  \"tracking_number\": \"1Z999AA10123456784\",\n  \"tracking_url\": \"https://track.aftership.com/xxxxxxxxxxxxxxxxxx\",\n  \"updated_at\": \"2026-01-01T12:00:00.000Z\"\n}",
+        "body": "{\n  \"account_id\": \"biz_xxxxxxxxxxxxxx\",\n  \"checkpoints\": [\n    {\n      \"location\": \"PHILADELPHIA, PA\",\n      \"message\": \"Picked up\",\n      \"status\": \"unknown\",\n      \"timestamp\": \"2026-01-01T12:00:00.000Z\"\n    }\n  ],\n  \"created_at\": \"2026-01-01T12:00:00.000Z\",\n  \"id\": \"ship_xxxxxxxxxxxxxx\",\n  \"label\": {\n    \"amount\": {\n      \"amount\": \"-1234.56\",\n      \"currency\": \"usd\",\n      \"decimals\": 2,\n      \"display_decimals\": 2\n    },\n    \"carrier\": \"ups\",\n    \"checkout_configuration_id\": \"checkout_configuration_id\",\n    \"label_format\": \"pdf\",\n    \"label_url\": \"label_url\",\n    \"payment_id\": \"pay_xxxxxxxxxxxxxx\",\n    \"purchased_at\": \"purchased_at\",\n    \"seller_account_id\": \"seller_account_id\",\n    \"service\": \"service\",\n    \"ship_from\": {\n      \"city\": \"San Francisco\",\n      \"country\": \"US\",\n      \"line1\": \"1 Market St\",\n      \"line2\": \"line2\",\n      \"name\": \"Shop\",\n      \"phone\": \"phone\",\n      \"postal_code\": \"94105\",\n      \"state\": \"CA\"\n    },\n    \"source\": \"whop\",\n    \"status\": \"awaiting_payment\",\n    \"tracking_number\": \"9400111899223197428490\",\n    \"tracking_url\": \"https://track.aftership.com/trk_xxxxxxxxxxxxxx\",\n    \"variant_id\": \"variant_id\"\n  },\n  \"line_items\": [\n    {\n      \"id\": \"id\",\n      \"label\": \"label\",\n      \"product_id\": \"product_id\",\n      \"product_title\": \"product_title\",\n      \"quantity\": 1.1,\n      \"variant_id\": \"variant_id\",\n      \"variant_title\": \"variant_title\"\n    }\n  ],\n  \"membership_id\": \"mem_xxxxxxxxxxxxxx\",\n  \"parcel\": {\n    \"dimension_unit\": \"in\",\n    \"height\": 4,\n    \"length\": 6,\n    \"weight\": 16,\n    \"weight_unit\": \"oz\",\n    \"width\": 6\n  },\n  \"payment_ids\": [\n    \"pay_xxxxxxxxxxxxxx\"\n  ],\n  \"product\": {\n    \"id\": \"prod_xxxxxxxxxxxxxx\",\n    \"image_url\": \"image_url\",\n    \"title\": \"Persevering actuating local...\"\n  },\n  \"status\": \"unknown\",\n  \"updated_at\": \"2026-01-01T12:00:00.000Z\"\n}",
         "headers": {
           "Content-Type": "application/json"
         }
@@ -15706,12 +15706,43 @@
       },
       "response": {
         "status": 200,
-        "body": "{\n  \"payment_id\": \"pay_xxxxxxxxxxxxxx\",\n  \"shipment\": {\n    \"account_id\": \"biz_xxxxxxxxxxxxxx\",\n    \"carrier\": \"ups\",\n    \"checkpoints\": [\n      {\n        \"location\": \"PHILADELPHIA, PA\",\n        \"message\": \"Picked up\",\n        \"status\": \"unknown\",\n        \"timestamp\": \"2026-01-01T12:00:00.000Z\"\n      }\n    ],\n    \"created_at\": \"2026-01-01T12:00:00.000Z\",\n    \"id\": \"ship_xxxxxxxxxxxxxx\",\n    \"line_items\": [\n      {\n        \"id\": \"id\",\n        \"label\": null,\n        \"product_id\": null,\n        \"product_title\": null,\n        \"quantity\": 1.1,\n        \"variant_id\": null,\n        \"variant_title\": null\n      }\n    ],\n    \"membership_id\": \"mem_xxxxxxxxxxxxxx\",\n    \"payment_ids\": [\n      \"pay_xxxxxxxxxxxxxx\"\n    ],\n    \"product\": {\n      \"id\": \"prod_xxxxxxxxxxxxxx\",\n      \"image_url\": \"image_url\",\n      \"title\": \"Persevering actuating local...\"\n    },\n    \"status\": \"unknown\",\n    \"tracking_number\": \"1Z999AA10123456784\",\n    \"tracking_url\": \"https://track.aftership.com/xxxxxxxxxxxxxxxxxx\",\n    \"updated_at\": \"2026-01-01T12:00:00.000Z\"\n  }\n}",
+        "body": "{\n  \"payment_id\": \"pay_xxxxxxxxxxxxxx\",\n  \"shipment\": {\n    \"account_id\": \"biz_xxxxxxxxxxxxxx\",\n    \"checkpoints\": [\n      {\n        \"location\": \"PHILADELPHIA, PA\",\n        \"message\": \"Picked up\",\n        \"status\": \"unknown\",\n        \"timestamp\": \"2026-01-01T12:00:00.000Z\"\n      }\n    ],\n    \"created_at\": \"2026-01-01T12:00:00.000Z\",\n    \"id\": \"ship_xxxxxxxxxxxxxx\",\n    \"label\": {\n      \"amount\": {\n        \"amount\": \"-1234.56\",\n        \"currency\": \"usd\",\n        \"decimals\": 2,\n        \"display_decimals\": 2\n      },\n      \"carrier\": \"ups\",\n      \"checkout_configuration_id\": \"checkout_configuration_id\",\n      \"label_format\": \"pdf\",\n      \"label_url\": \"label_url\",\n      \"payment_id\": \"pay_xxxxxxxxxxxxxx\",\n      \"purchased_at\": \"purchased_at\",\n      \"seller_account_id\": \"seller_account_id\",\n      \"service\": \"service\",\n      \"ship_from\": {\n        \"city\": \"San Francisco\",\n        \"country\": \"US\",\n        \"line1\": \"1 Market St\",\n        \"line2\": null,\n        \"name\": \"Shop\",\n        \"phone\": null,\n        \"postal_code\": \"94105\",\n        \"state\": \"CA\"\n      },\n      \"source\": \"whop\",\n      \"status\": \"awaiting_payment\",\n      \"tracking_number\": \"9400111899223197428490\",\n      \"tracking_url\": \"https://track.aftership.com/trk_xxxxxxxxxxxxxx\",\n      \"variant_id\": \"variant_id\"\n    },\n    \"line_items\": [\n      {\n        \"id\": \"id\",\n        \"label\": null,\n        \"product_id\": null,\n        \"product_title\": null,\n        \"quantity\": 1.1,\n        \"variant_id\": null,\n        \"variant_title\": null\n      }\n    ],\n    \"membership_id\": \"mem_xxxxxxxxxxxxxx\",\n    \"parcel\": {\n      \"dimension_unit\": \"in\",\n      \"height\": 4,\n      \"length\": 6,\n      \"weight\": 16,\n      \"weight_unit\": \"oz\",\n      \"width\": 6\n    },\n    \"payment_ids\": [\n      \"pay_xxxxxxxxxxxxxx\"\n    ],\n    \"product\": {\n      \"id\": \"prod_xxxxxxxxxxxxxx\",\n      \"image_url\": \"image_url\",\n      \"title\": \"Persevering actuating local...\"\n    },\n    \"status\": \"unknown\",\n    \"updated_at\": \"2026-01-01T12:00:00.000Z\"\n  }\n}",
         "headers": {
           "Content-Type": "application/json"
         }
       },
       "uuid": "3d8f06c9-49f5-4d83-a6aa-7c373f3aa72a",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
+      "id": "9040d13d-0f11-4a1e-9dc9-e659b6629b8c",
+      "name": "Create Shipment Quote - default",
+      "request": {
+        "urlPathTemplate": "/shipments/quotes",
+        "method": "POST",
+        "headers": {
+          "Authorization": {
+            "matches": "Bearer .+"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "{\n  \"data\": [\n    {\n      \"amount\": {\n        \"amount\": \"-1234.56\",\n        \"currency\": \"usd\",\n        \"decimals\": 2,\n        \"display_decimals\": 2\n      },\n      \"carrier\": \"USPS\",\n      \"estimated_days\": 5,\n      \"id\": \"rate_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\n      \"name\": \"USPS Ground Advantage\",\n      \"service\": \"GroundAdvantage\"\n    }\n  ]\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "9040d13d-0f11-4a1e-9dc9-e659b6629b8c",
       "persistent": true,
       "priority": 3,
       "metadata": {
@@ -15742,7 +15773,7 @@
       },
       "response": {
         "status": 200,
-        "body": "{\n  \"account_id\": \"biz_xxxxxxxxxxxxxx\",\n  \"carrier\": \"ups\",\n  \"checkpoints\": [\n    {\n      \"location\": \"PHILADELPHIA, PA\",\n      \"message\": \"Picked up\",\n      \"status\": \"unknown\",\n      \"timestamp\": \"2026-01-01T12:00:00.000Z\"\n    }\n  ],\n  \"created_at\": \"2026-01-01T12:00:00.000Z\",\n  \"id\": \"ship_xxxxxxxxxxxxxx\",\n  \"line_items\": [\n    {\n      \"id\": \"id\",\n      \"label\": \"label\",\n      \"product_id\": \"product_id\",\n      \"product_title\": \"product_title\",\n      \"quantity\": 1.1,\n      \"variant_id\": \"variant_id\",\n      \"variant_title\": \"variant_title\"\n    }\n  ],\n  \"membership_id\": \"mem_xxxxxxxxxxxxxx\",\n  \"payment_ids\": [\n    \"pay_xxxxxxxxxxxxxx\"\n  ],\n  \"product\": {\n    \"id\": \"prod_xxxxxxxxxxxxxx\",\n    \"image_url\": \"image_url\",\n    \"title\": \"Persevering actuating local...\"\n  },\n  \"status\": \"unknown\",\n  \"tracking_number\": \"1Z999AA10123456784\",\n  \"tracking_url\": \"https://track.aftership.com/xxxxxxxxxxxxxxxxxx\",\n  \"updated_at\": \"2026-01-01T12:00:00.000Z\"\n}",
+        "body": "{\n  \"account_id\": \"biz_xxxxxxxxxxxxxx\",\n  \"checkpoints\": [\n    {\n      \"location\": \"PHILADELPHIA, PA\",\n      \"message\": \"Picked up\",\n      \"status\": \"unknown\",\n      \"timestamp\": \"2026-01-01T12:00:00.000Z\"\n    }\n  ],\n  \"created_at\": \"2026-01-01T12:00:00.000Z\",\n  \"id\": \"ship_xxxxxxxxxxxxxx\",\n  \"label\": {\n    \"amount\": {\n      \"amount\": \"-1234.56\",\n      \"currency\": \"usd\",\n      \"decimals\": 2,\n      \"display_decimals\": 2\n    },\n    \"carrier\": \"ups\",\n    \"checkout_configuration_id\": \"checkout_configuration_id\",\n    \"label_format\": \"pdf\",\n    \"label_url\": \"label_url\",\n    \"payment_id\": \"pay_xxxxxxxxxxxxxx\",\n    \"purchased_at\": \"purchased_at\",\n    \"seller_account_id\": \"seller_account_id\",\n    \"service\": \"service\",\n    \"ship_from\": {\n      \"city\": \"San Francisco\",\n      \"country\": \"US\",\n      \"line1\": \"1 Market St\",\n      \"line2\": \"line2\",\n      \"name\": \"Shop\",\n      \"phone\": \"phone\",\n      \"postal_code\": \"94105\",\n      \"state\": \"CA\"\n    },\n    \"source\": \"whop\",\n    \"status\": \"awaiting_payment\",\n    \"tracking_number\": \"9400111899223197428490\",\n    \"tracking_url\": \"https://track.aftership.com/trk_xxxxxxxxxxxxxx\",\n    \"variant_id\": \"variant_id\"\n  },\n  \"line_items\": [\n    {\n      \"id\": \"id\",\n      \"label\": \"label\",\n      \"product_id\": \"product_id\",\n      \"product_title\": \"product_title\",\n      \"quantity\": 1.1,\n      \"variant_id\": \"variant_id\",\n      \"variant_title\": \"variant_title\"\n    }\n  ],\n  \"membership_id\": \"mem_xxxxxxxxxxxxxx\",\n  \"parcel\": {\n    \"dimension_unit\": \"in\",\n    \"height\": 4,\n    \"length\": 6,\n    \"weight\": 16,\n    \"weight_unit\": \"oz\",\n    \"width\": 6\n  },\n  \"payment_ids\": [\n    \"pay_xxxxxxxxxxxxxx\"\n  ],\n  \"product\": {\n    \"id\": \"prod_xxxxxxxxxxxxxx\",\n    \"image_url\": \"image_url\",\n    \"title\": \"Persevering actuating local...\"\n  },\n  \"status\": \"unknown\",\n  \"updated_at\": \"2026-01-01T12:00:00.000Z\"\n}",
         "headers": {
           "Content-Type": "application/json"
         }
@@ -15778,12 +15809,48 @@
       },
       "response": {
         "status": 200,
-        "body": "{\n  \"account_id\": \"biz_xxxxxxxxxxxxxx\",\n  \"carrier\": \"ups\",\n  \"checkpoints\": [\n    {\n      \"location\": \"PHILADELPHIA, PA\",\n      \"message\": \"Picked up\",\n      \"status\": \"unknown\",\n      \"timestamp\": \"2026-01-01T12:00:00.000Z\"\n    }\n  ],\n  \"created_at\": \"2026-01-01T12:00:00.000Z\",\n  \"id\": \"ship_xxxxxxxxxxxxxx\",\n  \"line_items\": [\n    {\n      \"id\": \"id\",\n      \"label\": \"label\",\n      \"product_id\": \"product_id\",\n      \"product_title\": \"product_title\",\n      \"quantity\": 1.1,\n      \"variant_id\": \"variant_id\",\n      \"variant_title\": \"variant_title\"\n    }\n  ],\n  \"membership_id\": \"mem_xxxxxxxxxxxxxx\",\n  \"payment_ids\": [\n    \"pay_xxxxxxxxxxxxxx\"\n  ],\n  \"product\": {\n    \"id\": \"prod_xxxxxxxxxxxxxx\",\n    \"image_url\": \"image_url\",\n    \"title\": \"Persevering actuating local...\"\n  },\n  \"status\": \"unknown\",\n  \"tracking_number\": \"1Z999AA10123456784\",\n  \"tracking_url\": \"https://track.aftership.com/xxxxxxxxxxxxxxxxxx\",\n  \"updated_at\": \"2026-01-01T12:00:00.000Z\"\n}",
+        "body": "{\n  \"account_id\": \"biz_xxxxxxxxxxxxxx\",\n  \"checkpoints\": [\n    {\n      \"location\": \"PHILADELPHIA, PA\",\n      \"message\": \"Picked up\",\n      \"status\": \"unknown\",\n      \"timestamp\": \"2026-01-01T12:00:00.000Z\"\n    }\n  ],\n  \"created_at\": \"2026-01-01T12:00:00.000Z\",\n  \"id\": \"ship_xxxxxxxxxxxxxx\",\n  \"label\": {\n    \"amount\": {\n      \"amount\": \"-1234.56\",\n      \"currency\": \"usd\",\n      \"decimals\": 2,\n      \"display_decimals\": 2\n    },\n    \"carrier\": \"ups\",\n    \"checkout_configuration_id\": \"checkout_configuration_id\",\n    \"label_format\": \"pdf\",\n    \"label_url\": \"label_url\",\n    \"payment_id\": \"pay_xxxxxxxxxxxxxx\",\n    \"purchased_at\": \"purchased_at\",\n    \"seller_account_id\": \"seller_account_id\",\n    \"service\": \"service\",\n    \"ship_from\": {\n      \"city\": \"San Francisco\",\n      \"country\": \"US\",\n      \"line1\": \"1 Market St\",\n      \"line2\": \"line2\",\n      \"name\": \"Shop\",\n      \"phone\": \"phone\",\n      \"postal_code\": \"94105\",\n      \"state\": \"CA\"\n    },\n    \"source\": \"whop\",\n    \"status\": \"awaiting_payment\",\n    \"tracking_number\": \"9400111899223197428490\",\n    \"tracking_url\": \"https://track.aftership.com/trk_xxxxxxxxxxxxxx\",\n    \"variant_id\": \"variant_id\"\n  },\n  \"line_items\": [\n    {\n      \"id\": \"id\",\n      \"label\": \"label\",\n      \"product_id\": \"product_id\",\n      \"product_title\": \"product_title\",\n      \"quantity\": 1.1,\n      \"variant_id\": \"variant_id\",\n      \"variant_title\": \"variant_title\"\n    }\n  ],\n  \"membership_id\": \"mem_xxxxxxxxxxxxxx\",\n  \"parcel\": {\n    \"dimension_unit\": \"in\",\n    \"height\": 4,\n    \"length\": 6,\n    \"weight\": 16,\n    \"weight_unit\": \"oz\",\n    \"width\": 6\n  },\n  \"payment_ids\": [\n    \"pay_xxxxxxxxxxxxxx\"\n  ],\n  \"product\": {\n    \"id\": \"prod_xxxxxxxxxxxxxx\",\n    \"image_url\": \"image_url\",\n    \"title\": \"Persevering actuating local...\"\n  },\n  \"status\": \"unknown\",\n  \"updated_at\": \"2026-01-01T12:00:00.000Z\"\n}",
         "headers": {
           "Content-Type": "application/json"
         }
       },
       "uuid": "2182b5c4-d0b5-4c95-a115-09a4dd272e73",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
+      "id": "bc89a75f-8b78-42b6-835d-91c87c8f1169",
+      "name": "Void Shipment Label - default",
+      "request": {
+        "urlPathTemplate": "/shipments/{id}/void_label",
+        "method": "POST",
+        "headers": {
+          "Authorization": {
+            "matches": "Bearer .+"
+          }
+        },
+        "pathParameters": {
+          "id": {
+            "equalTo": "id"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "{\n  \"account_id\": \"biz_xxxxxxxxxxxxxx\",\n  \"checkpoints\": [\n    {\n      \"location\": \"PHILADELPHIA, PA\",\n      \"message\": \"Picked up\",\n      \"status\": \"unknown\",\n      \"timestamp\": \"2026-01-01T12:00:00.000Z\"\n    }\n  ],\n  \"created_at\": \"2026-01-01T12:00:00.000Z\",\n  \"id\": \"ship_xxxxxxxxxxxxxx\",\n  \"label\": {\n    \"amount\": {\n      \"amount\": \"-1234.56\",\n      \"currency\": \"usd\",\n      \"decimals\": 2,\n      \"display_decimals\": 2\n    },\n    \"carrier\": \"ups\",\n    \"checkout_configuration_id\": \"checkout_configuration_id\",\n    \"label_format\": \"pdf\",\n    \"label_url\": \"label_url\",\n    \"payment_id\": \"pay_xxxxxxxxxxxxxx\",\n    \"purchased_at\": \"purchased_at\",\n    \"seller_account_id\": \"seller_account_id\",\n    \"service\": \"service\",\n    \"ship_from\": {\n      \"city\": \"San Francisco\",\n      \"country\": \"US\",\n      \"line1\": \"1 Market St\",\n      \"line2\": \"line2\",\n      \"name\": \"Shop\",\n      \"phone\": \"phone\",\n      \"postal_code\": \"94105\",\n      \"state\": \"CA\"\n    },\n    \"source\": \"whop\",\n    \"status\": \"awaiting_payment\",\n    \"tracking_number\": \"9400111899223197428490\",\n    \"tracking_url\": \"https://track.aftership.com/trk_xxxxxxxxxxxxxx\",\n    \"variant_id\": \"variant_id\"\n  },\n  \"line_items\": [\n    {\n      \"id\": \"id\",\n      \"label\": \"label\",\n      \"product_id\": \"product_id\",\n      \"product_title\": \"product_title\",\n      \"quantity\": 1.1,\n      \"variant_id\": \"variant_id\",\n      \"variant_title\": \"variant_title\"\n    }\n  ],\n  \"membership_id\": \"mem_xxxxxxxxxxxxxx\",\n  \"parcel\": {\n    \"dimension_unit\": \"in\",\n    \"height\": 4,\n    \"length\": 6,\n    \"weight\": 16,\n    \"weight_unit\": \"oz\",\n    \"width\": 6\n  },\n  \"payment_ids\": [\n    \"pay_xxxxxxxxxxxxxx\"\n  ],\n  \"product\": {\n    \"id\": \"prod_xxxxxxxxxxxxxx\",\n    \"image_url\": \"image_url\",\n    \"title\": \"Persevering actuating local...\"\n  },\n  \"status\": \"unknown\",\n  \"updated_at\": \"2026-01-01T12:00:00.000Z\"\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "bc89a75f-8b78-42b6-835d-91c87c8f1169",
       "persistent": true,
       "priority": 3,
       "metadata": {
@@ -17641,7 +17708,7 @@
       },
       "response": {
         "status": 200,
-        "body": "{\n  \"data\": [\n    {\n      \"api_version\": \"v1\",\n      \"api_version_date\": \"2026-01-01\",\n      \"child_resource_events\": false,\n      \"consecutive_failures\": 0,\n      \"created_at\": \"2026-01-01T12:00:00.000Z\",\n      \"disabled_at\": \"2026-01-01T12:00:00.000Z\",\n      \"disabled_reason\": \"delivery_failures\",\n      \"enabled\": false,\n      \"events\": [\n        \"account.updated\"\n      ],\n      \"failing_since\": \"2026-01-01T12:00:00.000Z\",\n      \"id\": \"hook_xxxxxxxxxxxxxx\",\n      \"last_failure_at\": \"2026-01-01T12:00:00.000Z\",\n      \"resource_id\": \"biz_xxxxxxxxxxxxxx\",\n      \"title\": \"title\",\n      \"url\": \"https://shinetime.example/whop\",\n      \"webhook_secret\": \"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\"\n    }\n  ],\n  \"page_info\": {\n    \"end_cursor\": \"end_cursor\",\n    \"has_next_page\": false,\n    \"has_previous_page\": false,\n    \"start_cursor\": \"WyJjdXJzb3IiLDFd\"\n  }\n}",
+        "body": "{\n  \"data\": [\n    {\n      \"api_version\": \"v1\",\n      \"api_version_date\": \"2026-12-13-1\",\n      \"child_resource_events\": false,\n      \"consecutive_failures\": 0,\n      \"created_at\": \"2026-01-01T12:00:00.000Z\",\n      \"disabled_at\": \"2026-01-01T12:00:00.000Z\",\n      \"disabled_reason\": \"delivery_failures\",\n      \"enabled\": false,\n      \"events\": [\n        \"account.updated\"\n      ],\n      \"failing_since\": \"2026-01-01T12:00:00.000Z\",\n      \"id\": \"hook_xxxxxxxxxxxxxx\",\n      \"last_failure_at\": \"2026-01-01T12:00:00.000Z\",\n      \"resource_id\": \"biz_xxxxxxxxxxxxxx\",\n      \"title\": \"title\",\n      \"url\": \"https://shinetime.example/whop\",\n      \"webhook_secret\": \"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\"\n    }\n  ],\n  \"page_info\": {\n    \"end_cursor\": \"end_cursor\",\n    \"has_next_page\": false,\n    \"has_previous_page\": false,\n    \"start_cursor\": \"WyJjdXJzb3IiLDFd\"\n  }\n}",
         "headers": {
           "Content-Type": "application/json"
         }
@@ -17673,7 +17740,7 @@
       },
       "response": {
         "status": 200,
-        "body": "{\n  \"api_version\": \"v1\",\n  \"api_version_date\": \"2026-01-01\",\n  \"child_resource_events\": false,\n  \"consecutive_failures\": 9,\n  \"created_at\": \"2026-01-01T12:00:00.000Z\",\n  \"disabled_at\": \"2026-01-01T12:00:00.000Z\",\n  \"disabled_reason\": \"delivery_failures\",\n  \"enabled\": false,\n  \"events\": [\n    \"account.updated\"\n  ],\n  \"failing_since\": \"2026-01-01T12:00:00.000Z\",\n  \"id\": \"hook_xxxxxxxxxxxxxx\",\n  \"last_failure_at\": \"2026-01-01T12:00:00.000Z\",\n  \"resource_id\": \"biz_xxxxxxxxxxxxxx\",\n  \"testable_events\": [\n    \"account.updated\"\n  ],\n  \"title\": \"Production\",\n  \"url\": \"https://example.com/hooks\",\n  \"webhook_secret\": \"ws_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\"\n}",
+        "body": "{\n  \"api_version\": \"v1\",\n  \"api_version_date\": \"2026-12-13-1\",\n  \"child_resource_events\": false,\n  \"consecutive_failures\": 9,\n  \"created_at\": \"2026-01-01T12:00:00.000Z\",\n  \"disabled_at\": \"2026-01-01T12:00:00.000Z\",\n  \"disabled_reason\": \"delivery_failures\",\n  \"enabled\": false,\n  \"events\": [\n    \"account.updated\"\n  ],\n  \"failing_since\": \"2026-01-01T12:00:00.000Z\",\n  \"id\": \"hook_xxxxxxxxxxxxxx\",\n  \"last_failure_at\": \"2026-01-01T12:00:00.000Z\",\n  \"resource_id\": \"biz_xxxxxxxxxxxxxx\",\n  \"testable_events\": [\n    \"account.updated\"\n  ],\n  \"title\": \"Production\",\n  \"url\": \"https://example.com/hooks\",\n  \"webhook_secret\": \"ws_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\"\n}",
         "headers": {
           "Content-Type": "application/json"
         }
@@ -17709,7 +17776,7 @@
       },
       "response": {
         "status": 200,
-        "body": "{\n  \"api_version\": \"v1\",\n  \"api_version_date\": \"2026-01-01\",\n  \"child_resource_events\": false,\n  \"consecutive_failures\": 9,\n  \"created_at\": \"2026-01-01T12:00:00.000Z\",\n  \"disabled_at\": \"2026-01-01T12:00:00.000Z\",\n  \"disabled_reason\": \"delivery_failures\",\n  \"enabled\": false,\n  \"events\": [\n    \"account.updated\"\n  ],\n  \"failing_since\": \"2026-01-01T12:00:00.000Z\",\n  \"id\": \"hook_xxxxxxxxxxxxxx\",\n  \"last_failure_at\": \"2026-01-01T12:00:00.000Z\",\n  \"resource_id\": \"biz_xxxxxxxxxxxxxx\",\n  \"testable_events\": [\n    \"account.updated\"\n  ],\n  \"title\": \"Production\",\n  \"url\": \"https://example.com/hooks\",\n  \"webhook_secret\": \"ws_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\"\n}",
+        "body": "{\n  \"api_version\": \"v1\",\n  \"api_version_date\": \"2026-12-13-1\",\n  \"child_resource_events\": false,\n  \"consecutive_failures\": 9,\n  \"created_at\": \"2026-01-01T12:00:00.000Z\",\n  \"disabled_at\": \"2026-01-01T12:00:00.000Z\",\n  \"disabled_reason\": \"delivery_failures\",\n  \"enabled\": false,\n  \"events\": [\n    \"account.updated\"\n  ],\n  \"failing_since\": \"2026-01-01T12:00:00.000Z\",\n  \"id\": \"hook_xxxxxxxxxxxxxx\",\n  \"last_failure_at\": \"2026-01-01T12:00:00.000Z\",\n  \"resource_id\": \"biz_xxxxxxxxxxxxxx\",\n  \"testable_events\": [\n    \"account.updated\"\n  ],\n  \"title\": \"Production\",\n  \"url\": \"https://example.com/hooks\",\n  \"webhook_secret\": \"ws_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\"\n}",
         "headers": {
           "Content-Type": "application/json"
         }
@@ -17781,7 +17848,7 @@
       },
       "response": {
         "status": 200,
-        "body": "{\n  \"api_version\": \"v1\",\n  \"api_version_date\": \"2026-01-01\",\n  \"child_resource_events\": false,\n  \"consecutive_failures\": 9,\n  \"created_at\": \"2026-01-01T12:00:00.000Z\",\n  \"disabled_at\": \"2026-01-01T12:00:00.000Z\",\n  \"disabled_reason\": \"delivery_failures\",\n  \"enabled\": false,\n  \"events\": [\n    \"account.updated\"\n  ],\n  \"failing_since\": \"2026-01-01T12:00:00.000Z\",\n  \"id\": \"hook_xxxxxxxxxxxxxx\",\n  \"last_failure_at\": \"2026-01-01T12:00:00.000Z\",\n  \"resource_id\": \"biz_xxxxxxxxxxxxxx\",\n  \"testable_events\": [\n    \"account.updated\"\n  ],\n  \"title\": \"Production\",\n  \"url\": \"https://example.com/hooks\",\n  \"webhook_secret\": \"ws_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\"\n}",
+        "body": "{\n  \"api_version\": \"v1\",\n  \"api_version_date\": \"2026-12-13-1\",\n  \"child_resource_events\": false,\n  \"consecutive_failures\": 9,\n  \"created_at\": \"2026-01-01T12:00:00.000Z\",\n  \"disabled_at\": \"2026-01-01T12:00:00.000Z\",\n  \"disabled_reason\": \"delivery_failures\",\n  \"enabled\": false,\n  \"events\": [\n    \"account.updated\"\n  ],\n  \"failing_since\": \"2026-01-01T12:00:00.000Z\",\n  \"id\": \"hook_xxxxxxxxxxxxxx\",\n  \"last_failure_at\": \"2026-01-01T12:00:00.000Z\",\n  \"resource_id\": \"biz_xxxxxxxxxxxxxx\",\n  \"testable_events\": [\n    \"account.updated\"\n  ],\n  \"title\": \"Production\",\n  \"url\": \"https://example.com/hooks\",\n  \"webhook_secret\": \"ws_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\"\n}",
         "headers": {
           "Content-Type": "application/json"
         }
@@ -20141,6 +20208,6 @@
     }
   ],
   "meta": {
-    "total": 562
+    "total": 564
   }
 }

@@ -11,18 +11,18 @@ import (
 )
 
 var (
-	createShipmentsRequestFieldAccountID      = big.NewInt(1 << 0)
-	createShipmentsRequestFieldLineItems      = big.NewInt(1 << 1)
-	createShipmentsRequestFieldTrackingNumber = big.NewInt(1 << 2)
+	createShipmentsRequestFieldAccountID = big.NewInt(1 << 0)
+	createShipmentsRequestFieldLabel     = big.NewInt(1 << 1)
+	createShipmentsRequestFieldLineItems = big.NewInt(1 << 2)
 )
 
 type CreateShipmentsRequest struct {
 	// The unique identifier of the account, prefixed `biz_`.
 	AccountID *string `json:"account_id,omitempty" url:"-"`
+	// Pass exactly one of `tracking_number` or `rate_id`.
+	Label *CreateShipmentsRequestLabel `json:"label" url:"-"`
 	// The payment lines this box carries. The payments come from these lines.
 	LineItems []*CreateShipmentsRequestLineItemsItem `json:"line_items" url:"-"`
-	// The carrier-assigned tracking number.
-	TrackingNumber string `json:"tracking_number" url:"-"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -44,18 +44,18 @@ func (c *CreateShipmentsRequest) SetAccountID(accountID *string) {
 	c.require(createShipmentsRequestFieldAccountID)
 }
 
+// SetLabel sets the Label field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateShipmentsRequest) SetLabel(label *CreateShipmentsRequestLabel) {
+	c.Label = label
+	c.require(createShipmentsRequestFieldLabel)
+}
+
 // SetLineItems sets the LineItems field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
 func (c *CreateShipmentsRequest) SetLineItems(lineItems []*CreateShipmentsRequestLineItemsItem) {
 	c.LineItems = lineItems
 	c.require(createShipmentsRequestFieldLineItems)
-}
-
-// SetTrackingNumber sets the TrackingNumber field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (c *CreateShipmentsRequest) SetTrackingNumber(trackingNumber string) {
-	c.TrackingNumber = trackingNumber
-	c.require(createShipmentsRequestFieldTrackingNumber)
 }
 
 func (c *CreateShipmentsRequest) UnmarshalJSON(data []byte) error {
@@ -70,6 +70,93 @@ func (c *CreateShipmentsRequest) UnmarshalJSON(data []byte) error {
 
 func (c *CreateShipmentsRequest) MarshalJSON() ([]byte, error) {
 	type embed CreateShipmentsRequest
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*c),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, c.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+var (
+	createQuoteShipmentsRequestFieldAccountID  = big.NewInt(1 << 0)
+	createQuoteShipmentsRequestFieldLineItems  = big.NewInt(1 << 1)
+	createQuoteShipmentsRequestFieldParcel     = big.NewInt(1 << 2)
+	createQuoteShipmentsRequestFieldShipFrom   = big.NewInt(1 << 3)
+	createQuoteShipmentsRequestFieldShipmentID = big.NewInt(1 << 4)
+)
+
+type CreateQuoteShipmentsRequest struct {
+	// The account that owns the payments, prefixed `biz_`.
+	AccountID *string `json:"account_id,omitempty" url:"-"`
+	// The payment lines the parcel carries. Their shipping address is where the parcel goes.
+	LineItems []*CreateQuoteShipmentsRequestLineItemsItem `json:"line_items,omitempty" url:"-"`
+	Parcel    *CreateQuoteShipmentsRequestParcel          `json:"parcel" url:"-"`
+	ShipFrom  *CreateQuoteShipmentsRequestShipFrom        `json:"ship_from" url:"-"`
+	// Existing shipment ID, prefixed `ship_`. Omit `line_items` for an existing shipment.
+	ShipmentID *string `json:"shipment_id,omitempty" url:"-"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+}
+
+func (c *CreateQuoteShipmentsRequest) require(field *big.Int) {
+	next := new(big.Int)
+	if c.explicitFields != nil {
+		next.Set(c.explicitFields)
+	}
+	next.Or(next, field)
+	c.explicitFields = next
+}
+
+// SetAccountID sets the AccountID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateQuoteShipmentsRequest) SetAccountID(accountID *string) {
+	c.AccountID = accountID
+	c.require(createQuoteShipmentsRequestFieldAccountID)
+}
+
+// SetLineItems sets the LineItems field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateQuoteShipmentsRequest) SetLineItems(lineItems []*CreateQuoteShipmentsRequestLineItemsItem) {
+	c.LineItems = lineItems
+	c.require(createQuoteShipmentsRequestFieldLineItems)
+}
+
+// SetParcel sets the Parcel field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateQuoteShipmentsRequest) SetParcel(parcel *CreateQuoteShipmentsRequestParcel) {
+	c.Parcel = parcel
+	c.require(createQuoteShipmentsRequestFieldParcel)
+}
+
+// SetShipFrom sets the ShipFrom field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateQuoteShipmentsRequest) SetShipFrom(shipFrom *CreateQuoteShipmentsRequestShipFrom) {
+	c.ShipFrom = shipFrom
+	c.require(createQuoteShipmentsRequestFieldShipFrom)
+}
+
+// SetShipmentID sets the ShipmentID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateQuoteShipmentsRequest) SetShipmentID(shipmentID *string) {
+	c.ShipmentID = shipmentID
+	c.require(createQuoteShipmentsRequestFieldShipmentID)
+}
+
+func (c *CreateQuoteShipmentsRequest) UnmarshalJSON(data []byte) error {
+	type unmarshaler CreateQuoteShipmentsRequest
+	var body unmarshaler
+	if err := json.Unmarshal(data, &body); err != nil {
+		return err
+	}
+	*c = CreateQuoteShipmentsRequest(body)
+	return nil
+}
+
+func (c *CreateQuoteShipmentsRequest) MarshalJSON() ([]byte, error) {
+	type embed CreateQuoteShipmentsRequest
 	var marshaler = struct {
 		embed
 	}{
@@ -335,50 +422,48 @@ func (r *RetrieveShipmentsRequest) SetID(id string) {
 }
 
 var (
-	shipmentFieldAccountID      = big.NewInt(1 << 0)
-	shipmentFieldCarrier        = big.NewInt(1 << 1)
-	shipmentFieldCheckpoints    = big.NewInt(1 << 2)
-	shipmentFieldCreatedAt      = big.NewInt(1 << 3)
-	shipmentFieldID             = big.NewInt(1 << 4)
-	shipmentFieldLineItems      = big.NewInt(1 << 5)
-	shipmentFieldMembershipID   = big.NewInt(1 << 6)
-	shipmentFieldPaymentIDs     = big.NewInt(1 << 7)
-	shipmentFieldProduct        = big.NewInt(1 << 8)
-	shipmentFieldStatus         = big.NewInt(1 << 9)
-	shipmentFieldTrackingNumber = big.NewInt(1 << 10)
-	shipmentFieldTrackingURL    = big.NewInt(1 << 11)
-	shipmentFieldUpdatedAt      = big.NewInt(1 << 12)
+	shipmentFieldAccountID    = big.NewInt(1 << 0)
+	shipmentFieldCheckpoints  = big.NewInt(1 << 1)
+	shipmentFieldCreatedAt    = big.NewInt(1 << 2)
+	shipmentFieldID           = big.NewInt(1 << 3)
+	shipmentFieldLabel        = big.NewInt(1 << 4)
+	shipmentFieldLineItems    = big.NewInt(1 << 5)
+	shipmentFieldMembershipID = big.NewInt(1 << 6)
+	shipmentFieldParcel       = big.NewInt(1 << 7)
+	shipmentFieldPaymentIDs   = big.NewInt(1 << 8)
+	shipmentFieldProduct      = big.NewInt(1 << 9)
+	shipmentFieldStatus       = big.NewInt(1 << 10)
+	shipmentFieldUpdatedAt    = big.NewInt(1 << 11)
 )
 
 // shipmentNullableFields maps the wire names of Shipment's nullable fields (required or optional) to their field bits.
 var shipmentNullableFields = map[string]*big.Int{
-	"carrier":       shipmentFieldCarrier,
+	"label":         shipmentFieldLabel,
 	"membership_id": shipmentFieldMembershipID,
+	"parcel":        shipmentFieldParcel,
 	"product":       shipmentFieldProduct,
 }
 
 type Shipment struct {
 	// The account that owns this shipment, prefixed `biz_`.
-	AccountID string `json:"account_id" url:"account_id"`
-	// The shipping carrier detected for this shipment. Null until a tracking update identifies it.
-	Carrier     *string               `json:"carrier,omitempty" url:"carrier,omitempty"`
+	AccountID   string                `json:"account_id" url:"account_id"`
 	Checkpoints []*ShipmentCheckpoint `json:"checkpoints" url:"checkpoints"`
 	// The datetime the shipment was created (ISO 8601).
 	CreatedAt string `json:"created_at" url:"created_at"`
 	// Shipment ID, prefixed `ship_`.
-	ID        string              `json:"id" url:"id"`
+	ID string `json:"id" url:"id"`
+	// The shipment's label with its tracking number, carrier and tracking URL, whether it was bought through Whop or added with a tracking number. `null` for a shipment with no label.
+	Label     *ShipmentLabel      `json:"label,omitempty" url:"label,omitempty"`
 	LineItems []*ShipmentLineItem `json:"line_items" url:"line_items"`
 	// The membership of the order this parcel ships, prefixed `mem_`. `null` when the payment has no membership.
-	MembershipID *string  `json:"membership_id,omitempty" url:"membership_id,omitempty"`
-	PaymentIDs   []string `json:"payment_ids" url:"payment_ids"`
+	MembershipID *string `json:"membership_id,omitempty" url:"membership_id,omitempty"`
+	// The parcel the shipment was packed in. `null` for a shipment with no Whop label.
+	Parcel     *ShipmentLabelParcel `json:"parcel,omitempty" url:"parcel,omitempty"`
+	PaymentIDs []string             `json:"payment_ids" url:"payment_ids"`
 	// The product bought with the payment this shipment fulfills. `null` when the payment has no product.
 	Product *ShipmentProduct `json:"product,omitempty" url:"product,omitempty"`
 	// The current delivery status of this shipment.
 	Status ShipmentStatus `json:"status" url:"status"`
-	// The carrier-assigned tracking number used to look up shipment progress.
-	TrackingNumber string `json:"tracking_number" url:"tracking_number"`
-	// A customer-facing URL to track this shipment's progress.
-	TrackingURL string `json:"tracking_url" url:"tracking_url"`
 	// The datetime the shipment was last updated (ISO 8601).
 	UpdatedAt string `json:"updated_at" url:"updated_at"`
 
@@ -394,13 +479,6 @@ func (s *Shipment) GetAccountID() string {
 		return ""
 	}
 	return s.AccountID
-}
-
-func (s *Shipment) GetCarrier() *string {
-	if s == nil {
-		return nil
-	}
-	return s.Carrier
 }
 
 func (s *Shipment) GetCheckpoints() []*ShipmentCheckpoint {
@@ -424,6 +502,13 @@ func (s *Shipment) GetID() string {
 	return s.ID
 }
 
+func (s *Shipment) GetLabel() *ShipmentLabel {
+	if s == nil {
+		return nil
+	}
+	return s.Label
+}
+
 func (s *Shipment) GetLineItems() []*ShipmentLineItem {
 	if s == nil {
 		return nil
@@ -436,6 +521,13 @@ func (s *Shipment) GetMembershipID() *string {
 		return nil
 	}
 	return s.MembershipID
+}
+
+func (s *Shipment) GetParcel() *ShipmentLabelParcel {
+	if s == nil {
+		return nil
+	}
+	return s.Parcel
 }
 
 func (s *Shipment) GetPaymentIDs() []string {
@@ -457,20 +549,6 @@ func (s *Shipment) GetStatus() ShipmentStatus {
 		return ""
 	}
 	return s.Status
-}
-
-func (s *Shipment) GetTrackingNumber() string {
-	if s == nil {
-		return ""
-	}
-	return s.TrackingNumber
-}
-
-func (s *Shipment) GetTrackingURL() string {
-	if s == nil {
-		return ""
-	}
-	return s.TrackingURL
 }
 
 func (s *Shipment) GetUpdatedAt() string {
@@ -503,13 +581,6 @@ func (s *Shipment) SetAccountID(accountID string) {
 	s.require(shipmentFieldAccountID)
 }
 
-// SetCarrier sets the Carrier field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (s *Shipment) SetCarrier(carrier *string) {
-	s.Carrier = carrier
-	s.require(shipmentFieldCarrier)
-}
-
 // SetCheckpoints sets the Checkpoints field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
 func (s *Shipment) SetCheckpoints(checkpoints []*ShipmentCheckpoint) {
@@ -531,6 +602,13 @@ func (s *Shipment) SetID(id string) {
 	s.require(shipmentFieldID)
 }
 
+// SetLabel sets the Label field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *Shipment) SetLabel(label *ShipmentLabel) {
+	s.Label = label
+	s.require(shipmentFieldLabel)
+}
+
 // SetLineItems sets the LineItems field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
 func (s *Shipment) SetLineItems(lineItems []*ShipmentLineItem) {
@@ -543,6 +621,13 @@ func (s *Shipment) SetLineItems(lineItems []*ShipmentLineItem) {
 func (s *Shipment) SetMembershipID(membershipID *string) {
 	s.MembershipID = membershipID
 	s.require(shipmentFieldMembershipID)
+}
+
+// SetParcel sets the Parcel field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *Shipment) SetParcel(parcel *ShipmentLabelParcel) {
+	s.Parcel = parcel
+	s.require(shipmentFieldParcel)
 }
 
 // SetPaymentIDs sets the PaymentIDs field and marks it as non-optional;
@@ -564,20 +649,6 @@ func (s *Shipment) SetProduct(product *ShipmentProduct) {
 func (s *Shipment) SetStatus(status ShipmentStatus) {
 	s.Status = status
 	s.require(shipmentFieldStatus)
-}
-
-// SetTrackingNumber sets the TrackingNumber field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (s *Shipment) SetTrackingNumber(trackingNumber string) {
-	s.TrackingNumber = trackingNumber
-	s.require(shipmentFieldTrackingNumber)
-}
-
-// SetTrackingURL sets the TrackingURL field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (s *Shipment) SetTrackingURL(trackingURL string) {
-	s.TrackingURL = trackingURL
-	s.require(shipmentFieldTrackingURL)
 }
 
 // SetUpdatedAt sets the UpdatedAt field and marks it as non-optional;
@@ -832,6 +903,896 @@ func NewShipmentCheckpointStatusFromString(s string) (ShipmentCheckpointStatus, 
 }
 
 func (s ShipmentCheckpointStatus) Ptr() *ShipmentCheckpointStatus {
+	return &s
+}
+
+var (
+	shipmentLabelFieldAmount                  = big.NewInt(1 << 0)
+	shipmentLabelFieldCarrier                 = big.NewInt(1 << 1)
+	shipmentLabelFieldCheckoutConfigurationID = big.NewInt(1 << 2)
+	shipmentLabelFieldLabelFormat             = big.NewInt(1 << 3)
+	shipmentLabelFieldLabelURL                = big.NewInt(1 << 4)
+	shipmentLabelFieldPaymentID               = big.NewInt(1 << 5)
+	shipmentLabelFieldPurchasedAt             = big.NewInt(1 << 6)
+	shipmentLabelFieldSellerAccountID         = big.NewInt(1 << 7)
+	shipmentLabelFieldService                 = big.NewInt(1 << 8)
+	shipmentLabelFieldShipFrom                = big.NewInt(1 << 9)
+	shipmentLabelFieldSource                  = big.NewInt(1 << 10)
+	shipmentLabelFieldStatus                  = big.NewInt(1 << 11)
+	shipmentLabelFieldTrackingNumber          = big.NewInt(1 << 12)
+	shipmentLabelFieldTrackingURL             = big.NewInt(1 << 13)
+	shipmentLabelFieldVariantID               = big.NewInt(1 << 14)
+)
+
+// shipmentLabelNullableFields maps the wire names of ShipmentLabel's nullable fields (required or optional) to their field bits.
+var shipmentLabelNullableFields = map[string]*big.Int{
+	"amount":                    shipmentLabelFieldAmount,
+	"carrier":                   shipmentLabelFieldCarrier,
+	"checkout_configuration_id": shipmentLabelFieldCheckoutConfigurationID,
+	"label_format":              shipmentLabelFieldLabelFormat,
+	"label_url":                 shipmentLabelFieldLabelURL,
+	"payment_id":                shipmentLabelFieldPaymentID,
+	"purchased_at":              shipmentLabelFieldPurchasedAt,
+	"seller_account_id":         shipmentLabelFieldSellerAccountID,
+	"service":                   shipmentLabelFieldService,
+	"ship_from":                 shipmentLabelFieldShipFrom,
+	"tracking_number":           shipmentLabelFieldTrackingNumber,
+	"tracking_url":              shipmentLabelFieldTrackingURL,
+	"variant_id":                shipmentLabelFieldVariantID,
+}
+
+type ShipmentLabel struct {
+	// Price of the label, including postage and the label fee. `null` for external labels and buyers.
+	Amount *Money `json:"amount,omitempty" url:"amount,omitempty"`
+	// Carrier for the selected rate or external tracking number. `null` until a tracking update identifies the external carrier.
+	Carrier *string `json:"carrier,omitempty" url:"carrier,omitempty"`
+	// Checkout configuration ID, prefixed `ch_`. Pass it as `checkout_configuration` to create a checkout session. `null` unless the label awaits payment and you have `shipment:create`.
+	CheckoutConfigurationID *string `json:"checkout_configuration_id,omitempty" url:"checkout_configuration_id,omitempty"`
+	// The file format of the label at `label_url`. `null` for an external label and until purchased.
+	LabelFormat *ShipmentLabelLabelFormat `json:"label_format,omitempty" url:"label_format,omitempty"`
+	// A URL to download the 4x6 label. `null` for an external label and until purchased.
+	LabelURL *string `json:"label_url,omitempty" url:"label_url,omitempty"`
+	// Payment ID for the label, prefixed `pay_`. `null` before payment, for external labels and for buyers.
+	PaymentID *string `json:"payment_id,omitempty" url:"payment_id,omitempty"`
+	// The datetime the label was purchased (ISO 8601). `null` for an external label and until purchased.
+	PurchasedAt *string `json:"purchased_at,omitempty" url:"purchased_at,omitempty"`
+	// Whop Shipping account ID for the payment element, prefixed `biz_`. `null` unless the label awaits payment and you have `shipment:create`.
+	SellerAccountID *string `json:"seller_account_id,omitempty" url:"seller_account_id,omitempty"`
+	// Carrier service for the selected rate. `null` for external labels and buyers.
+	Service *string `json:"service,omitempty" url:"service,omitempty"`
+	// The address the parcel ships from. `null` for an external label.
+	ShipFrom *ShipmentLabelAddress `json:"ship_from,omitempty" url:"ship_from,omitempty"`
+	// `whop` for a label bought through Whop, `external` for a tracking number added directly.
+	Source ShipmentLabelSource `json:"source" url:"source"`
+	// `awaiting_payment` until you pay for the label. `purchasing` while Whop buys the label. `purchased` once the label exists, and always for an external label. `voiding` while Whop waits for the carrier to refund a void. `voided` after a refund.
+	Status ShipmentLabelStatus `json:"status" url:"status"`
+	// The carrier-assigned tracking number used to look up shipment progress. `null` while a label is still being purchased.
+	TrackingNumber *string `json:"tracking_number,omitempty" url:"tracking_number,omitempty"`
+	// A customer-facing URL to track this shipment's progress. `null` while a label is still being purchased.
+	TrackingURL *string `json:"tracking_url,omitempty" url:"tracking_url,omitempty"`
+	// Variant ID for the selected price, prefixed `plan_`. Use it to render the payment element. `null` unless the label awaits payment and you have `shipment:create`.
+	VariantID *string `json:"variant_id,omitempty" url:"variant_id,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (s *ShipmentLabel) GetAmount() *Money {
+	if s == nil {
+		return nil
+	}
+	return s.Amount
+}
+
+func (s *ShipmentLabel) GetCarrier() *string {
+	if s == nil {
+		return nil
+	}
+	return s.Carrier
+}
+
+func (s *ShipmentLabel) GetCheckoutConfigurationID() *string {
+	if s == nil {
+		return nil
+	}
+	return s.CheckoutConfigurationID
+}
+
+func (s *ShipmentLabel) GetLabelFormat() *ShipmentLabelLabelFormat {
+	if s == nil {
+		return nil
+	}
+	return s.LabelFormat
+}
+
+func (s *ShipmentLabel) GetLabelURL() *string {
+	if s == nil {
+		return nil
+	}
+	return s.LabelURL
+}
+
+func (s *ShipmentLabel) GetPaymentID() *string {
+	if s == nil {
+		return nil
+	}
+	return s.PaymentID
+}
+
+func (s *ShipmentLabel) GetPurchasedAt() *string {
+	if s == nil {
+		return nil
+	}
+	return s.PurchasedAt
+}
+
+func (s *ShipmentLabel) GetSellerAccountID() *string {
+	if s == nil {
+		return nil
+	}
+	return s.SellerAccountID
+}
+
+func (s *ShipmentLabel) GetService() *string {
+	if s == nil {
+		return nil
+	}
+	return s.Service
+}
+
+func (s *ShipmentLabel) GetShipFrom() *ShipmentLabelAddress {
+	if s == nil {
+		return nil
+	}
+	return s.ShipFrom
+}
+
+func (s *ShipmentLabel) GetSource() ShipmentLabelSource {
+	if s == nil {
+		return ""
+	}
+	return s.Source
+}
+
+func (s *ShipmentLabel) GetStatus() ShipmentLabelStatus {
+	if s == nil {
+		return ""
+	}
+	return s.Status
+}
+
+func (s *ShipmentLabel) GetTrackingNumber() *string {
+	if s == nil {
+		return nil
+	}
+	return s.TrackingNumber
+}
+
+func (s *ShipmentLabel) GetTrackingURL() *string {
+	if s == nil {
+		return nil
+	}
+	return s.TrackingURL
+}
+
+func (s *ShipmentLabel) GetVariantID() *string {
+	if s == nil {
+		return nil
+	}
+	return s.VariantID
+}
+
+func (s *ShipmentLabel) GetExtraProperties() map[string]interface{} {
+	if s == nil {
+		return nil
+	}
+	return s.extraProperties
+}
+
+func (s *ShipmentLabel) require(field *big.Int) {
+	next := new(big.Int)
+	if s.explicitFields != nil {
+		next.Set(s.explicitFields)
+	}
+	next.Or(next, field)
+	s.explicitFields = next
+}
+
+// SetAmount sets the Amount field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *ShipmentLabel) SetAmount(amount *Money) {
+	s.Amount = amount
+	s.require(shipmentLabelFieldAmount)
+}
+
+// SetCarrier sets the Carrier field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *ShipmentLabel) SetCarrier(carrier *string) {
+	s.Carrier = carrier
+	s.require(shipmentLabelFieldCarrier)
+}
+
+// SetCheckoutConfigurationID sets the CheckoutConfigurationID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *ShipmentLabel) SetCheckoutConfigurationID(checkoutConfigurationID *string) {
+	s.CheckoutConfigurationID = checkoutConfigurationID
+	s.require(shipmentLabelFieldCheckoutConfigurationID)
+}
+
+// SetLabelFormat sets the LabelFormat field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *ShipmentLabel) SetLabelFormat(labelFormat *ShipmentLabelLabelFormat) {
+	s.LabelFormat = labelFormat
+	s.require(shipmentLabelFieldLabelFormat)
+}
+
+// SetLabelURL sets the LabelURL field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *ShipmentLabel) SetLabelURL(labelURL *string) {
+	s.LabelURL = labelURL
+	s.require(shipmentLabelFieldLabelURL)
+}
+
+// SetPaymentID sets the PaymentID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *ShipmentLabel) SetPaymentID(paymentID *string) {
+	s.PaymentID = paymentID
+	s.require(shipmentLabelFieldPaymentID)
+}
+
+// SetPurchasedAt sets the PurchasedAt field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *ShipmentLabel) SetPurchasedAt(purchasedAt *string) {
+	s.PurchasedAt = purchasedAt
+	s.require(shipmentLabelFieldPurchasedAt)
+}
+
+// SetSellerAccountID sets the SellerAccountID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *ShipmentLabel) SetSellerAccountID(sellerAccountID *string) {
+	s.SellerAccountID = sellerAccountID
+	s.require(shipmentLabelFieldSellerAccountID)
+}
+
+// SetService sets the Service field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *ShipmentLabel) SetService(service *string) {
+	s.Service = service
+	s.require(shipmentLabelFieldService)
+}
+
+// SetShipFrom sets the ShipFrom field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *ShipmentLabel) SetShipFrom(shipFrom *ShipmentLabelAddress) {
+	s.ShipFrom = shipFrom
+	s.require(shipmentLabelFieldShipFrom)
+}
+
+// SetSource sets the Source field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *ShipmentLabel) SetSource(source ShipmentLabelSource) {
+	s.Source = source
+	s.require(shipmentLabelFieldSource)
+}
+
+// SetStatus sets the Status field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *ShipmentLabel) SetStatus(status ShipmentLabelStatus) {
+	s.Status = status
+	s.require(shipmentLabelFieldStatus)
+}
+
+// SetTrackingNumber sets the TrackingNumber field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *ShipmentLabel) SetTrackingNumber(trackingNumber *string) {
+	s.TrackingNumber = trackingNumber
+	s.require(shipmentLabelFieldTrackingNumber)
+}
+
+// SetTrackingURL sets the TrackingURL field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *ShipmentLabel) SetTrackingURL(trackingURL *string) {
+	s.TrackingURL = trackingURL
+	s.require(shipmentLabelFieldTrackingURL)
+}
+
+// SetVariantID sets the VariantID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *ShipmentLabel) SetVariantID(variantID *string) {
+	s.VariantID = variantID
+	s.require(shipmentLabelFieldVariantID)
+}
+
+func (s *ShipmentLabel) UnmarshalJSON(data []byte) error {
+	type unmarshaler ShipmentLabel
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*s = ShipmentLabel(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *s)
+	if err != nil {
+		return err
+	}
+	s.extraProperties = extraProperties
+	presentFields, err := internal.ExplicitFieldsFromJSON(data, shipmentLabelNullableFields)
+	if err != nil {
+		return err
+	}
+	if presentFields != nil {
+		s.require(presentFields)
+	}
+	s.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (s *ShipmentLabel) MarshalJSON() ([]byte, error) {
+	type embed ShipmentLabel
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*s),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, s.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (s *ShipmentLabel) String() string {
+	if s == nil {
+		return "<nil>"
+	}
+	if len(s.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(s.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(s); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", s)
+}
+
+var (
+	shipmentLabelAddressFieldCity       = big.NewInt(1 << 0)
+	shipmentLabelAddressFieldCountry    = big.NewInt(1 << 1)
+	shipmentLabelAddressFieldLine1      = big.NewInt(1 << 2)
+	shipmentLabelAddressFieldLine2      = big.NewInt(1 << 3)
+	shipmentLabelAddressFieldName       = big.NewInt(1 << 4)
+	shipmentLabelAddressFieldPhone      = big.NewInt(1 << 5)
+	shipmentLabelAddressFieldPostalCode = big.NewInt(1 << 6)
+	shipmentLabelAddressFieldState      = big.NewInt(1 << 7)
+)
+
+// shipmentLabelAddressNullableFields maps the wire names of ShipmentLabelAddress's nullable fields (required or optional) to their field bits.
+var shipmentLabelAddressNullableFields = map[string]*big.Int{
+	"line2": shipmentLabelAddressFieldLine2,
+	"phone": shipmentLabelAddressFieldPhone,
+}
+
+type ShipmentLabelAddress struct {
+	// The city.
+	City string `json:"city" url:"city"`
+	// The two-letter country code. Only `US` is supported.
+	Country ShipmentLabelAddressCountry `json:"country" url:"country"`
+	// The street address.
+	Line1 string `json:"line1" url:"line1"`
+	// The apartment, suite or unit.
+	Line2 *string `json:"line2,omitempty" url:"line2,omitempty"`
+	// The sender's name or business name.
+	Name string `json:"name" url:"name"`
+	// The phone number the carrier can reach.
+	Phone *string `json:"phone,omitempty" url:"phone,omitempty"`
+	// The ZIP code.
+	PostalCode string `json:"postal_code" url:"postal_code"`
+	// The two-letter state code.
+	State string `json:"state" url:"state"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (s *ShipmentLabelAddress) GetCity() string {
+	if s == nil {
+		return ""
+	}
+	return s.City
+}
+
+func (s *ShipmentLabelAddress) GetCountry() ShipmentLabelAddressCountry {
+	if s == nil {
+		return ""
+	}
+	return s.Country
+}
+
+func (s *ShipmentLabelAddress) GetLine1() string {
+	if s == nil {
+		return ""
+	}
+	return s.Line1
+}
+
+func (s *ShipmentLabelAddress) GetLine2() *string {
+	if s == nil {
+		return nil
+	}
+	return s.Line2
+}
+
+func (s *ShipmentLabelAddress) GetName() string {
+	if s == nil {
+		return ""
+	}
+	return s.Name
+}
+
+func (s *ShipmentLabelAddress) GetPhone() *string {
+	if s == nil {
+		return nil
+	}
+	return s.Phone
+}
+
+func (s *ShipmentLabelAddress) GetPostalCode() string {
+	if s == nil {
+		return ""
+	}
+	return s.PostalCode
+}
+
+func (s *ShipmentLabelAddress) GetState() string {
+	if s == nil {
+		return ""
+	}
+	return s.State
+}
+
+func (s *ShipmentLabelAddress) GetExtraProperties() map[string]interface{} {
+	if s == nil {
+		return nil
+	}
+	return s.extraProperties
+}
+
+func (s *ShipmentLabelAddress) require(field *big.Int) {
+	next := new(big.Int)
+	if s.explicitFields != nil {
+		next.Set(s.explicitFields)
+	}
+	next.Or(next, field)
+	s.explicitFields = next
+}
+
+// SetCity sets the City field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *ShipmentLabelAddress) SetCity(city string) {
+	s.City = city
+	s.require(shipmentLabelAddressFieldCity)
+}
+
+// SetCountry sets the Country field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *ShipmentLabelAddress) SetCountry(country ShipmentLabelAddressCountry) {
+	s.Country = country
+	s.require(shipmentLabelAddressFieldCountry)
+}
+
+// SetLine1 sets the Line1 field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *ShipmentLabelAddress) SetLine1(line1 string) {
+	s.Line1 = line1
+	s.require(shipmentLabelAddressFieldLine1)
+}
+
+// SetLine2 sets the Line2 field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *ShipmentLabelAddress) SetLine2(line2 *string) {
+	s.Line2 = line2
+	s.require(shipmentLabelAddressFieldLine2)
+}
+
+// SetName sets the Name field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *ShipmentLabelAddress) SetName(name string) {
+	s.Name = name
+	s.require(shipmentLabelAddressFieldName)
+}
+
+// SetPhone sets the Phone field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *ShipmentLabelAddress) SetPhone(phone *string) {
+	s.Phone = phone
+	s.require(shipmentLabelAddressFieldPhone)
+}
+
+// SetPostalCode sets the PostalCode field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *ShipmentLabelAddress) SetPostalCode(postalCode string) {
+	s.PostalCode = postalCode
+	s.require(shipmentLabelAddressFieldPostalCode)
+}
+
+// SetState sets the State field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *ShipmentLabelAddress) SetState(state string) {
+	s.State = state
+	s.require(shipmentLabelAddressFieldState)
+}
+
+func (s *ShipmentLabelAddress) UnmarshalJSON(data []byte) error {
+	type unmarshaler ShipmentLabelAddress
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*s = ShipmentLabelAddress(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *s)
+	if err != nil {
+		return err
+	}
+	s.extraProperties = extraProperties
+	presentFields, err := internal.ExplicitFieldsFromJSON(data, shipmentLabelAddressNullableFields)
+	if err != nil {
+		return err
+	}
+	if presentFields != nil {
+		s.require(presentFields)
+	}
+	s.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (s *ShipmentLabelAddress) MarshalJSON() ([]byte, error) {
+	type embed ShipmentLabelAddress
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*s),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, s.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (s *ShipmentLabelAddress) String() string {
+	if s == nil {
+		return "<nil>"
+	}
+	if len(s.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(s.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(s); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", s)
+}
+
+// The two-letter country code. Only `US` is supported.
+type ShipmentLabelAddressCountry string
+
+const (
+	ShipmentLabelAddressCountryUs ShipmentLabelAddressCountry = "US"
+)
+
+func NewShipmentLabelAddressCountryFromString(s string) (ShipmentLabelAddressCountry, error) {
+	switch s {
+	case "US":
+		return ShipmentLabelAddressCountryUs, nil
+	}
+	var t ShipmentLabelAddressCountry
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (s ShipmentLabelAddressCountry) Ptr() *ShipmentLabelAddressCountry {
+	return &s
+}
+
+// The file format of the label at `label_url`. `null` for an external label and until purchased.
+type ShipmentLabelLabelFormat string
+
+const (
+	ShipmentLabelLabelFormatPdf ShipmentLabelLabelFormat = "pdf"
+	ShipmentLabelLabelFormatPng ShipmentLabelLabelFormat = "png"
+)
+
+func NewShipmentLabelLabelFormatFromString(s string) (ShipmentLabelLabelFormat, error) {
+	switch s {
+	case "pdf":
+		return ShipmentLabelLabelFormatPdf, nil
+	case "png":
+		return ShipmentLabelLabelFormatPng, nil
+	}
+	var t ShipmentLabelLabelFormat
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (s ShipmentLabelLabelFormat) Ptr() *ShipmentLabelLabelFormat {
+	return &s
+}
+
+var (
+	shipmentLabelParcelFieldDimensionUnit = big.NewInt(1 << 0)
+	shipmentLabelParcelFieldHeight        = big.NewInt(1 << 1)
+	shipmentLabelParcelFieldLength        = big.NewInt(1 << 2)
+	shipmentLabelParcelFieldWeight        = big.NewInt(1 << 3)
+	shipmentLabelParcelFieldWeightUnit    = big.NewInt(1 << 4)
+	shipmentLabelParcelFieldWidth         = big.NewInt(1 << 5)
+)
+
+type ShipmentLabelParcel struct {
+	// The unit of `length`, `width` and `height`.
+	DimensionUnit ShipmentLabelParcelDimensionUnit `json:"dimension_unit" url:"dimension_unit"`
+	// The parcel's height.
+	Height float64 `json:"height" url:"height"`
+	// The parcel's length.
+	Length float64 `json:"length" url:"length"`
+	// The parcel's weight.
+	Weight float64 `json:"weight" url:"weight"`
+	// The unit of `weight`.
+	WeightUnit ShipmentLabelParcelWeightUnit `json:"weight_unit" url:"weight_unit"`
+	// The parcel's width.
+	Width float64 `json:"width" url:"width"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (s *ShipmentLabelParcel) GetDimensionUnit() ShipmentLabelParcelDimensionUnit {
+	if s == nil {
+		return ""
+	}
+	return s.DimensionUnit
+}
+
+func (s *ShipmentLabelParcel) GetHeight() float64 {
+	if s == nil {
+		return 0
+	}
+	return s.Height
+}
+
+func (s *ShipmentLabelParcel) GetLength() float64 {
+	if s == nil {
+		return 0
+	}
+	return s.Length
+}
+
+func (s *ShipmentLabelParcel) GetWeight() float64 {
+	if s == nil {
+		return 0
+	}
+	return s.Weight
+}
+
+func (s *ShipmentLabelParcel) GetWeightUnit() ShipmentLabelParcelWeightUnit {
+	if s == nil {
+		return ""
+	}
+	return s.WeightUnit
+}
+
+func (s *ShipmentLabelParcel) GetWidth() float64 {
+	if s == nil {
+		return 0
+	}
+	return s.Width
+}
+
+func (s *ShipmentLabelParcel) GetExtraProperties() map[string]interface{} {
+	if s == nil {
+		return nil
+	}
+	return s.extraProperties
+}
+
+func (s *ShipmentLabelParcel) require(field *big.Int) {
+	next := new(big.Int)
+	if s.explicitFields != nil {
+		next.Set(s.explicitFields)
+	}
+	next.Or(next, field)
+	s.explicitFields = next
+}
+
+// SetDimensionUnit sets the DimensionUnit field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *ShipmentLabelParcel) SetDimensionUnit(dimensionUnit ShipmentLabelParcelDimensionUnit) {
+	s.DimensionUnit = dimensionUnit
+	s.require(shipmentLabelParcelFieldDimensionUnit)
+}
+
+// SetHeight sets the Height field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *ShipmentLabelParcel) SetHeight(height float64) {
+	s.Height = height
+	s.require(shipmentLabelParcelFieldHeight)
+}
+
+// SetLength sets the Length field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *ShipmentLabelParcel) SetLength(length float64) {
+	s.Length = length
+	s.require(shipmentLabelParcelFieldLength)
+}
+
+// SetWeight sets the Weight field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *ShipmentLabelParcel) SetWeight(weight float64) {
+	s.Weight = weight
+	s.require(shipmentLabelParcelFieldWeight)
+}
+
+// SetWeightUnit sets the WeightUnit field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *ShipmentLabelParcel) SetWeightUnit(weightUnit ShipmentLabelParcelWeightUnit) {
+	s.WeightUnit = weightUnit
+	s.require(shipmentLabelParcelFieldWeightUnit)
+}
+
+// SetWidth sets the Width field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *ShipmentLabelParcel) SetWidth(width float64) {
+	s.Width = width
+	s.require(shipmentLabelParcelFieldWidth)
+}
+
+func (s *ShipmentLabelParcel) UnmarshalJSON(data []byte) error {
+	type unmarshaler ShipmentLabelParcel
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*s = ShipmentLabelParcel(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *s)
+	if err != nil {
+		return err
+	}
+	s.extraProperties = extraProperties
+	s.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (s *ShipmentLabelParcel) MarshalJSON() ([]byte, error) {
+	type embed ShipmentLabelParcel
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*s),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, s.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (s *ShipmentLabelParcel) String() string {
+	if s == nil {
+		return "<nil>"
+	}
+	if len(s.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(s.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(s); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", s)
+}
+
+// The unit of `length`, `width` and `height`.
+type ShipmentLabelParcelDimensionUnit string
+
+const (
+	ShipmentLabelParcelDimensionUnitIn ShipmentLabelParcelDimensionUnit = "in"
+	ShipmentLabelParcelDimensionUnitCm ShipmentLabelParcelDimensionUnit = "cm"
+)
+
+func NewShipmentLabelParcelDimensionUnitFromString(s string) (ShipmentLabelParcelDimensionUnit, error) {
+	switch s {
+	case "in":
+		return ShipmentLabelParcelDimensionUnitIn, nil
+	case "cm":
+		return ShipmentLabelParcelDimensionUnitCm, nil
+	}
+	var t ShipmentLabelParcelDimensionUnit
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (s ShipmentLabelParcelDimensionUnit) Ptr() *ShipmentLabelParcelDimensionUnit {
+	return &s
+}
+
+// The unit of `weight`.
+type ShipmentLabelParcelWeightUnit string
+
+const (
+	ShipmentLabelParcelWeightUnitOz ShipmentLabelParcelWeightUnit = "oz"
+	ShipmentLabelParcelWeightUnitLb ShipmentLabelParcelWeightUnit = "lb"
+	ShipmentLabelParcelWeightUnitG  ShipmentLabelParcelWeightUnit = "g"
+	ShipmentLabelParcelWeightUnitKg ShipmentLabelParcelWeightUnit = "kg"
+)
+
+func NewShipmentLabelParcelWeightUnitFromString(s string) (ShipmentLabelParcelWeightUnit, error) {
+	switch s {
+	case "oz":
+		return ShipmentLabelParcelWeightUnitOz, nil
+	case "lb":
+		return ShipmentLabelParcelWeightUnitLb, nil
+	case "g":
+		return ShipmentLabelParcelWeightUnitG, nil
+	case "kg":
+		return ShipmentLabelParcelWeightUnitKg, nil
+	}
+	var t ShipmentLabelParcelWeightUnit
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (s ShipmentLabelParcelWeightUnit) Ptr() *ShipmentLabelParcelWeightUnit {
+	return &s
+}
+
+// `whop` for a label bought through Whop, `external` for a tracking number added directly.
+type ShipmentLabelSource string
+
+const (
+	ShipmentLabelSourceWhop     ShipmentLabelSource = "whop"
+	ShipmentLabelSourceExternal ShipmentLabelSource = "external"
+)
+
+func NewShipmentLabelSourceFromString(s string) (ShipmentLabelSource, error) {
+	switch s {
+	case "whop":
+		return ShipmentLabelSourceWhop, nil
+	case "external":
+		return ShipmentLabelSourceExternal, nil
+	}
+	var t ShipmentLabelSource
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (s ShipmentLabelSource) Ptr() *ShipmentLabelSource {
+	return &s
+}
+
+// `awaiting_payment` until you pay for the label. `purchasing` while Whop buys the label. `purchased` once the label exists, and always for an external label. `voiding` while Whop waits for the carrier to refund a void. `voided` after a refund.
+type ShipmentLabelStatus string
+
+const (
+	ShipmentLabelStatusAwaitingPayment ShipmentLabelStatus = "awaiting_payment"
+	ShipmentLabelStatusPurchasing      ShipmentLabelStatus = "purchasing"
+	ShipmentLabelStatusPurchased       ShipmentLabelStatus = "purchased"
+	ShipmentLabelStatusVoiding         ShipmentLabelStatus = "voiding"
+	ShipmentLabelStatusVoided          ShipmentLabelStatus = "voided"
+)
+
+func NewShipmentLabelStatusFromString(s string) (ShipmentLabelStatus, error) {
+	switch s {
+	case "awaiting_payment":
+		return ShipmentLabelStatusAwaitingPayment, nil
+	case "purchasing":
+		return ShipmentLabelStatusPurchasing, nil
+	case "purchased":
+		return ShipmentLabelStatusPurchased, nil
+	case "voiding":
+		return ShipmentLabelStatusVoiding, nil
+	case "voided":
+		return ShipmentLabelStatusVoided, nil
+	}
+	var t ShipmentLabelStatus
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (s ShipmentLabelStatus) Ptr() *ShipmentLabelStatus {
 	return &s
 }
 
@@ -1289,6 +2250,190 @@ func (s *ShipmentProduct) String() string {
 	return fmt.Sprintf("%#v", s)
 }
 
+var (
+	shipmentRateFieldAmount        = big.NewInt(1 << 0)
+	shipmentRateFieldCarrier       = big.NewInt(1 << 1)
+	shipmentRateFieldEstimatedDays = big.NewInt(1 << 2)
+	shipmentRateFieldID            = big.NewInt(1 << 3)
+	shipmentRateFieldName          = big.NewInt(1 << 4)
+	shipmentRateFieldService       = big.NewInt(1 << 5)
+)
+
+// shipmentRateNullableFields maps the wire names of ShipmentRate's nullable fields (required or optional) to their field bits.
+var shipmentRateNullableFields = map[string]*big.Int{
+	"estimated_days": shipmentRateFieldEstimatedDays,
+}
+
+type ShipmentRate struct {
+	// What the payer pays for the label.
+	Amount *Money `json:"amount" url:"amount"`
+	// The carrier, such as `USPS`.
+	Carrier string `json:"carrier" url:"carrier"`
+	// Estimated days in transit. `null` when the carrier gives no estimate.
+	EstimatedDays *int `json:"estimated_days,omitempty" url:"estimated_days,omitempty"`
+	// The rate id, prefixed `rate_`. Pass it as `label.rate_id` to create or update a shipment within 30 minutes.
+	ID string `json:"id" url:"id"`
+	// The rate as a person reads it, such as `USPS Ground Advantage`.
+	Name string `json:"name" url:"name"`
+	// The carrier's own name for the service, such as `GroundAdvantage`.
+	Service string `json:"service" url:"service"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (s *ShipmentRate) GetAmount() *Money {
+	if s == nil {
+		return nil
+	}
+	return s.Amount
+}
+
+func (s *ShipmentRate) GetCarrier() string {
+	if s == nil {
+		return ""
+	}
+	return s.Carrier
+}
+
+func (s *ShipmentRate) GetEstimatedDays() *int {
+	if s == nil {
+		return nil
+	}
+	return s.EstimatedDays
+}
+
+func (s *ShipmentRate) GetID() string {
+	if s == nil {
+		return ""
+	}
+	return s.ID
+}
+
+func (s *ShipmentRate) GetName() string {
+	if s == nil {
+		return ""
+	}
+	return s.Name
+}
+
+func (s *ShipmentRate) GetService() string {
+	if s == nil {
+		return ""
+	}
+	return s.Service
+}
+
+func (s *ShipmentRate) GetExtraProperties() map[string]interface{} {
+	if s == nil {
+		return nil
+	}
+	return s.extraProperties
+}
+
+func (s *ShipmentRate) require(field *big.Int) {
+	next := new(big.Int)
+	if s.explicitFields != nil {
+		next.Set(s.explicitFields)
+	}
+	next.Or(next, field)
+	s.explicitFields = next
+}
+
+// SetAmount sets the Amount field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *ShipmentRate) SetAmount(amount *Money) {
+	s.Amount = amount
+	s.require(shipmentRateFieldAmount)
+}
+
+// SetCarrier sets the Carrier field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *ShipmentRate) SetCarrier(carrier string) {
+	s.Carrier = carrier
+	s.require(shipmentRateFieldCarrier)
+}
+
+// SetEstimatedDays sets the EstimatedDays field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *ShipmentRate) SetEstimatedDays(estimatedDays *int) {
+	s.EstimatedDays = estimatedDays
+	s.require(shipmentRateFieldEstimatedDays)
+}
+
+// SetID sets the ID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *ShipmentRate) SetID(id string) {
+	s.ID = id
+	s.require(shipmentRateFieldID)
+}
+
+// SetName sets the Name field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *ShipmentRate) SetName(name string) {
+	s.Name = name
+	s.require(shipmentRateFieldName)
+}
+
+// SetService sets the Service field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *ShipmentRate) SetService(service string) {
+	s.Service = service
+	s.require(shipmentRateFieldService)
+}
+
+func (s *ShipmentRate) UnmarshalJSON(data []byte) error {
+	type unmarshaler ShipmentRate
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*s = ShipmentRate(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *s)
+	if err != nil {
+		return err
+	}
+	s.extraProperties = extraProperties
+	presentFields, err := internal.ExplicitFieldsFromJSON(data, shipmentRateNullableFields)
+	if err != nil {
+		return err
+	}
+	if presentFields != nil {
+		s.require(presentFields)
+	}
+	s.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (s *ShipmentRate) MarshalJSON() ([]byte, error) {
+	type embed ShipmentRate
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*s),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, s.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (s *ShipmentRate) String() string {
+	if s == nil {
+		return "<nil>"
+	}
+	if len(s.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(s.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(s); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", s)
+}
+
 // The current delivery status of this shipment.
 type ShipmentStatus string
 
@@ -1334,6 +2479,746 @@ func NewShipmentStatusFromString(s string) (ShipmentStatus, error) {
 
 func (s ShipmentStatus) Ptr() *ShipmentStatus {
 	return &s
+}
+
+var (
+	createQuoteShipmentsRequestLineItemsItemFieldLineItemID = big.NewInt(1 << 0)
+	createQuoteShipmentsRequestLineItemsItemFieldQuantity   = big.NewInt(1 << 1)
+)
+
+// createQuoteShipmentsRequestLineItemsItemNullableFields maps the wire names of CreateQuoteShipmentsRequestLineItemsItem's nullable fields (required or optional) to their field bits.
+var createQuoteShipmentsRequestLineItemsItemNullableFields = map[string]*big.Int{
+	"quantity": createQuoteShipmentsRequestLineItemsItemFieldQuantity,
+}
+
+type CreateQuoteShipmentsRequestLineItemsItem struct {
+	// The payment line item to ship, prefixed `li_`.
+	LineItemID string `json:"line_item_id" url:"line_item_id"`
+	// How many units of the line to ship. Defaults to the line's units that are not yet in a shipment or refunded.
+	Quantity *float64 `json:"quantity,omitempty" url:"quantity,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (c *CreateQuoteShipmentsRequestLineItemsItem) GetLineItemID() string {
+	if c == nil {
+		return ""
+	}
+	return c.LineItemID
+}
+
+func (c *CreateQuoteShipmentsRequestLineItemsItem) GetQuantity() *float64 {
+	if c == nil {
+		return nil
+	}
+	return c.Quantity
+}
+
+func (c *CreateQuoteShipmentsRequestLineItemsItem) GetExtraProperties() map[string]interface{} {
+	if c == nil {
+		return nil
+	}
+	return c.extraProperties
+}
+
+func (c *CreateQuoteShipmentsRequestLineItemsItem) require(field *big.Int) {
+	next := new(big.Int)
+	if c.explicitFields != nil {
+		next.Set(c.explicitFields)
+	}
+	next.Or(next, field)
+	c.explicitFields = next
+}
+
+// SetLineItemID sets the LineItemID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateQuoteShipmentsRequestLineItemsItem) SetLineItemID(lineItemID string) {
+	c.LineItemID = lineItemID
+	c.require(createQuoteShipmentsRequestLineItemsItemFieldLineItemID)
+}
+
+// SetQuantity sets the Quantity field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateQuoteShipmentsRequestLineItemsItem) SetQuantity(quantity *float64) {
+	c.Quantity = quantity
+	c.require(createQuoteShipmentsRequestLineItemsItemFieldQuantity)
+}
+
+func (c *CreateQuoteShipmentsRequestLineItemsItem) UnmarshalJSON(data []byte) error {
+	type unmarshaler CreateQuoteShipmentsRequestLineItemsItem
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*c = CreateQuoteShipmentsRequestLineItemsItem(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *c)
+	if err != nil {
+		return err
+	}
+	c.extraProperties = extraProperties
+	presentFields, err := internal.ExplicitFieldsFromJSON(data, createQuoteShipmentsRequestLineItemsItemNullableFields)
+	if err != nil {
+		return err
+	}
+	if presentFields != nil {
+		c.require(presentFields)
+	}
+	c.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (c *CreateQuoteShipmentsRequestLineItemsItem) MarshalJSON() ([]byte, error) {
+	type embed CreateQuoteShipmentsRequestLineItemsItem
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*c),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, c.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (c *CreateQuoteShipmentsRequestLineItemsItem) String() string {
+	if c == nil {
+		return "<nil>"
+	}
+	if len(c.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(c.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(c); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", c)
+}
+
+var (
+	createQuoteShipmentsRequestParcelFieldDimensionUnit = big.NewInt(1 << 0)
+	createQuoteShipmentsRequestParcelFieldHeight        = big.NewInt(1 << 1)
+	createQuoteShipmentsRequestParcelFieldLength        = big.NewInt(1 << 2)
+	createQuoteShipmentsRequestParcelFieldWeight        = big.NewInt(1 << 3)
+	createQuoteShipmentsRequestParcelFieldWeightUnit    = big.NewInt(1 << 4)
+	createQuoteShipmentsRequestParcelFieldWidth         = big.NewInt(1 << 5)
+)
+
+type CreateQuoteShipmentsRequestParcel struct {
+	DimensionUnit CreateQuoteShipmentsRequestParcelDimensionUnit `json:"dimension_unit" url:"dimension_unit"`
+	Height        float64                                        `json:"height" url:"height"`
+	Length        float64                                        `json:"length" url:"length"`
+	Weight        float64                                        `json:"weight" url:"weight"`
+	WeightUnit    CreateQuoteShipmentsRequestParcelWeightUnit    `json:"weight_unit" url:"weight_unit"`
+	Width         float64                                        `json:"width" url:"width"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (c *CreateQuoteShipmentsRequestParcel) GetDimensionUnit() CreateQuoteShipmentsRequestParcelDimensionUnit {
+	if c == nil {
+		return ""
+	}
+	return c.DimensionUnit
+}
+
+func (c *CreateQuoteShipmentsRequestParcel) GetHeight() float64 {
+	if c == nil {
+		return 0
+	}
+	return c.Height
+}
+
+func (c *CreateQuoteShipmentsRequestParcel) GetLength() float64 {
+	if c == nil {
+		return 0
+	}
+	return c.Length
+}
+
+func (c *CreateQuoteShipmentsRequestParcel) GetWeight() float64 {
+	if c == nil {
+		return 0
+	}
+	return c.Weight
+}
+
+func (c *CreateQuoteShipmentsRequestParcel) GetWeightUnit() CreateQuoteShipmentsRequestParcelWeightUnit {
+	if c == nil {
+		return ""
+	}
+	return c.WeightUnit
+}
+
+func (c *CreateQuoteShipmentsRequestParcel) GetWidth() float64 {
+	if c == nil {
+		return 0
+	}
+	return c.Width
+}
+
+func (c *CreateQuoteShipmentsRequestParcel) GetExtraProperties() map[string]interface{} {
+	if c == nil {
+		return nil
+	}
+	return c.extraProperties
+}
+
+func (c *CreateQuoteShipmentsRequestParcel) require(field *big.Int) {
+	next := new(big.Int)
+	if c.explicitFields != nil {
+		next.Set(c.explicitFields)
+	}
+	next.Or(next, field)
+	c.explicitFields = next
+}
+
+// SetDimensionUnit sets the DimensionUnit field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateQuoteShipmentsRequestParcel) SetDimensionUnit(dimensionUnit CreateQuoteShipmentsRequestParcelDimensionUnit) {
+	c.DimensionUnit = dimensionUnit
+	c.require(createQuoteShipmentsRequestParcelFieldDimensionUnit)
+}
+
+// SetHeight sets the Height field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateQuoteShipmentsRequestParcel) SetHeight(height float64) {
+	c.Height = height
+	c.require(createQuoteShipmentsRequestParcelFieldHeight)
+}
+
+// SetLength sets the Length field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateQuoteShipmentsRequestParcel) SetLength(length float64) {
+	c.Length = length
+	c.require(createQuoteShipmentsRequestParcelFieldLength)
+}
+
+// SetWeight sets the Weight field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateQuoteShipmentsRequestParcel) SetWeight(weight float64) {
+	c.Weight = weight
+	c.require(createQuoteShipmentsRequestParcelFieldWeight)
+}
+
+// SetWeightUnit sets the WeightUnit field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateQuoteShipmentsRequestParcel) SetWeightUnit(weightUnit CreateQuoteShipmentsRequestParcelWeightUnit) {
+	c.WeightUnit = weightUnit
+	c.require(createQuoteShipmentsRequestParcelFieldWeightUnit)
+}
+
+// SetWidth sets the Width field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateQuoteShipmentsRequestParcel) SetWidth(width float64) {
+	c.Width = width
+	c.require(createQuoteShipmentsRequestParcelFieldWidth)
+}
+
+func (c *CreateQuoteShipmentsRequestParcel) UnmarshalJSON(data []byte) error {
+	type unmarshaler CreateQuoteShipmentsRequestParcel
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*c = CreateQuoteShipmentsRequestParcel(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *c)
+	if err != nil {
+		return err
+	}
+	c.extraProperties = extraProperties
+	c.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (c *CreateQuoteShipmentsRequestParcel) MarshalJSON() ([]byte, error) {
+	type embed CreateQuoteShipmentsRequestParcel
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*c),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, c.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (c *CreateQuoteShipmentsRequestParcel) String() string {
+	if c == nil {
+		return "<nil>"
+	}
+	if len(c.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(c.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(c); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", c)
+}
+
+type CreateQuoteShipmentsRequestParcelDimensionUnit string
+
+const (
+	CreateQuoteShipmentsRequestParcelDimensionUnitIn CreateQuoteShipmentsRequestParcelDimensionUnit = "in"
+	CreateQuoteShipmentsRequestParcelDimensionUnitCm CreateQuoteShipmentsRequestParcelDimensionUnit = "cm"
+)
+
+func NewCreateQuoteShipmentsRequestParcelDimensionUnitFromString(s string) (CreateQuoteShipmentsRequestParcelDimensionUnit, error) {
+	switch s {
+	case "in":
+		return CreateQuoteShipmentsRequestParcelDimensionUnitIn, nil
+	case "cm":
+		return CreateQuoteShipmentsRequestParcelDimensionUnitCm, nil
+	}
+	var t CreateQuoteShipmentsRequestParcelDimensionUnit
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (c CreateQuoteShipmentsRequestParcelDimensionUnit) Ptr() *CreateQuoteShipmentsRequestParcelDimensionUnit {
+	return &c
+}
+
+type CreateQuoteShipmentsRequestParcelWeightUnit string
+
+const (
+	CreateQuoteShipmentsRequestParcelWeightUnitOz CreateQuoteShipmentsRequestParcelWeightUnit = "oz"
+	CreateQuoteShipmentsRequestParcelWeightUnitLb CreateQuoteShipmentsRequestParcelWeightUnit = "lb"
+	CreateQuoteShipmentsRequestParcelWeightUnitG  CreateQuoteShipmentsRequestParcelWeightUnit = "g"
+	CreateQuoteShipmentsRequestParcelWeightUnitKg CreateQuoteShipmentsRequestParcelWeightUnit = "kg"
+)
+
+func NewCreateQuoteShipmentsRequestParcelWeightUnitFromString(s string) (CreateQuoteShipmentsRequestParcelWeightUnit, error) {
+	switch s {
+	case "oz":
+		return CreateQuoteShipmentsRequestParcelWeightUnitOz, nil
+	case "lb":
+		return CreateQuoteShipmentsRequestParcelWeightUnitLb, nil
+	case "g":
+		return CreateQuoteShipmentsRequestParcelWeightUnitG, nil
+	case "kg":
+		return CreateQuoteShipmentsRequestParcelWeightUnitKg, nil
+	}
+	var t CreateQuoteShipmentsRequestParcelWeightUnit
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (c CreateQuoteShipmentsRequestParcelWeightUnit) Ptr() *CreateQuoteShipmentsRequestParcelWeightUnit {
+	return &c
+}
+
+var (
+	createQuoteShipmentsRequestShipFromFieldCity       = big.NewInt(1 << 0)
+	createQuoteShipmentsRequestShipFromFieldCountry    = big.NewInt(1 << 1)
+	createQuoteShipmentsRequestShipFromFieldLine1      = big.NewInt(1 << 2)
+	createQuoteShipmentsRequestShipFromFieldLine2      = big.NewInt(1 << 3)
+	createQuoteShipmentsRequestShipFromFieldName       = big.NewInt(1 << 4)
+	createQuoteShipmentsRequestShipFromFieldPhone      = big.NewInt(1 << 5)
+	createQuoteShipmentsRequestShipFromFieldPostalCode = big.NewInt(1 << 6)
+	createQuoteShipmentsRequestShipFromFieldState      = big.NewInt(1 << 7)
+)
+
+type CreateQuoteShipmentsRequestShipFrom struct {
+	City       string                                     `json:"city" url:"city"`
+	Country    CreateQuoteShipmentsRequestShipFromCountry `json:"country" url:"country"`
+	Line1      string                                     `json:"line1" url:"line1"`
+	Line2      *string                                    `json:"line2,omitempty" url:"line2,omitempty"`
+	Name       string                                     `json:"name" url:"name"`
+	Phone      *string                                    `json:"phone,omitempty" url:"phone,omitempty"`
+	PostalCode string                                     `json:"postal_code" url:"postal_code"`
+	State      string                                     `json:"state" url:"state"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (c *CreateQuoteShipmentsRequestShipFrom) GetCity() string {
+	if c == nil {
+		return ""
+	}
+	return c.City
+}
+
+func (c *CreateQuoteShipmentsRequestShipFrom) GetCountry() CreateQuoteShipmentsRequestShipFromCountry {
+	if c == nil {
+		return ""
+	}
+	return c.Country
+}
+
+func (c *CreateQuoteShipmentsRequestShipFrom) GetLine1() string {
+	if c == nil {
+		return ""
+	}
+	return c.Line1
+}
+
+func (c *CreateQuoteShipmentsRequestShipFrom) GetLine2() *string {
+	if c == nil {
+		return nil
+	}
+	return c.Line2
+}
+
+func (c *CreateQuoteShipmentsRequestShipFrom) GetName() string {
+	if c == nil {
+		return ""
+	}
+	return c.Name
+}
+
+func (c *CreateQuoteShipmentsRequestShipFrom) GetPhone() *string {
+	if c == nil {
+		return nil
+	}
+	return c.Phone
+}
+
+func (c *CreateQuoteShipmentsRequestShipFrom) GetPostalCode() string {
+	if c == nil {
+		return ""
+	}
+	return c.PostalCode
+}
+
+func (c *CreateQuoteShipmentsRequestShipFrom) GetState() string {
+	if c == nil {
+		return ""
+	}
+	return c.State
+}
+
+func (c *CreateQuoteShipmentsRequestShipFrom) GetExtraProperties() map[string]interface{} {
+	if c == nil {
+		return nil
+	}
+	return c.extraProperties
+}
+
+func (c *CreateQuoteShipmentsRequestShipFrom) require(field *big.Int) {
+	next := new(big.Int)
+	if c.explicitFields != nil {
+		next.Set(c.explicitFields)
+	}
+	next.Or(next, field)
+	c.explicitFields = next
+}
+
+// SetCity sets the City field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateQuoteShipmentsRequestShipFrom) SetCity(city string) {
+	c.City = city
+	c.require(createQuoteShipmentsRequestShipFromFieldCity)
+}
+
+// SetCountry sets the Country field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateQuoteShipmentsRequestShipFrom) SetCountry(country CreateQuoteShipmentsRequestShipFromCountry) {
+	c.Country = country
+	c.require(createQuoteShipmentsRequestShipFromFieldCountry)
+}
+
+// SetLine1 sets the Line1 field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateQuoteShipmentsRequestShipFrom) SetLine1(line1 string) {
+	c.Line1 = line1
+	c.require(createQuoteShipmentsRequestShipFromFieldLine1)
+}
+
+// SetLine2 sets the Line2 field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateQuoteShipmentsRequestShipFrom) SetLine2(line2 *string) {
+	c.Line2 = line2
+	c.require(createQuoteShipmentsRequestShipFromFieldLine2)
+}
+
+// SetName sets the Name field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateQuoteShipmentsRequestShipFrom) SetName(name string) {
+	c.Name = name
+	c.require(createQuoteShipmentsRequestShipFromFieldName)
+}
+
+// SetPhone sets the Phone field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateQuoteShipmentsRequestShipFrom) SetPhone(phone *string) {
+	c.Phone = phone
+	c.require(createQuoteShipmentsRequestShipFromFieldPhone)
+}
+
+// SetPostalCode sets the PostalCode field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateQuoteShipmentsRequestShipFrom) SetPostalCode(postalCode string) {
+	c.PostalCode = postalCode
+	c.require(createQuoteShipmentsRequestShipFromFieldPostalCode)
+}
+
+// SetState sets the State field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateQuoteShipmentsRequestShipFrom) SetState(state string) {
+	c.State = state
+	c.require(createQuoteShipmentsRequestShipFromFieldState)
+}
+
+func (c *CreateQuoteShipmentsRequestShipFrom) UnmarshalJSON(data []byte) error {
+	type unmarshaler CreateQuoteShipmentsRequestShipFrom
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*c = CreateQuoteShipmentsRequestShipFrom(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *c)
+	if err != nil {
+		return err
+	}
+	c.extraProperties = extraProperties
+	c.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (c *CreateQuoteShipmentsRequestShipFrom) MarshalJSON() ([]byte, error) {
+	type embed CreateQuoteShipmentsRequestShipFrom
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*c),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, c.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (c *CreateQuoteShipmentsRequestShipFrom) String() string {
+	if c == nil {
+		return "<nil>"
+	}
+	if len(c.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(c.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(c); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", c)
+}
+
+type CreateQuoteShipmentsRequestShipFromCountry string
+
+const (
+	CreateQuoteShipmentsRequestShipFromCountryUs CreateQuoteShipmentsRequestShipFromCountry = "US"
+)
+
+func NewCreateQuoteShipmentsRequestShipFromCountryFromString(s string) (CreateQuoteShipmentsRequestShipFromCountry, error) {
+	switch s {
+	case "US":
+		return CreateQuoteShipmentsRequestShipFromCountryUs, nil
+	}
+	var t CreateQuoteShipmentsRequestShipFromCountry
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (c CreateQuoteShipmentsRequestShipFromCountry) Ptr() *CreateQuoteShipmentsRequestShipFromCountry {
+	return &c
+}
+
+var (
+	createQuoteShipmentsResponseFieldData = big.NewInt(1 << 0)
+)
+
+type CreateQuoteShipmentsResponse struct {
+	Data []*ShipmentRate `json:"data" url:"data"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (c *CreateQuoteShipmentsResponse) GetData() []*ShipmentRate {
+	if c == nil {
+		return nil
+	}
+	return c.Data
+}
+
+func (c *CreateQuoteShipmentsResponse) GetExtraProperties() map[string]interface{} {
+	if c == nil {
+		return nil
+	}
+	return c.extraProperties
+}
+
+func (c *CreateQuoteShipmentsResponse) require(field *big.Int) {
+	next := new(big.Int)
+	if c.explicitFields != nil {
+		next.Set(c.explicitFields)
+	}
+	next.Or(next, field)
+	c.explicitFields = next
+}
+
+// SetData sets the Data field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateQuoteShipmentsResponse) SetData(data []*ShipmentRate) {
+	c.Data = data
+	c.require(createQuoteShipmentsResponseFieldData)
+}
+
+func (c *CreateQuoteShipmentsResponse) UnmarshalJSON(data []byte) error {
+	type unmarshaler CreateQuoteShipmentsResponse
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*c = CreateQuoteShipmentsResponse(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *c)
+	if err != nil {
+		return err
+	}
+	c.extraProperties = extraProperties
+	c.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (c *CreateQuoteShipmentsResponse) MarshalJSON() ([]byte, error) {
+	type embed CreateQuoteShipmentsResponse
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*c),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, c.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (c *CreateQuoteShipmentsResponse) String() string {
+	if c == nil {
+		return "<nil>"
+	}
+	if len(c.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(c.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(c); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", c)
+}
+
+var (
+	createShipmentsRequestLabelFieldRateID         = big.NewInt(1 << 0)
+	createShipmentsRequestLabelFieldTrackingNumber = big.NewInt(1 << 1)
+)
+
+// Pass exactly one of `tracking_number` or `rate_id`.
+type CreateShipmentsRequestLabel struct {
+	// Rate ID from Create Shipment Quote, prefixed `rate_`. The rate expires after 30 minutes.
+	RateID *string `json:"rate_id,omitempty" url:"rate_id,omitempty"`
+	// Carrier tracking number for an external label.
+	TrackingNumber *string `json:"tracking_number,omitempty" url:"tracking_number,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (c *CreateShipmentsRequestLabel) GetRateID() *string {
+	if c == nil {
+		return nil
+	}
+	return c.RateID
+}
+
+func (c *CreateShipmentsRequestLabel) GetTrackingNumber() *string {
+	if c == nil {
+		return nil
+	}
+	return c.TrackingNumber
+}
+
+func (c *CreateShipmentsRequestLabel) GetExtraProperties() map[string]interface{} {
+	if c == nil {
+		return nil
+	}
+	return c.extraProperties
+}
+
+func (c *CreateShipmentsRequestLabel) require(field *big.Int) {
+	next := new(big.Int)
+	if c.explicitFields != nil {
+		next.Set(c.explicitFields)
+	}
+	next.Or(next, field)
+	c.explicitFields = next
+}
+
+// SetRateID sets the RateID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateShipmentsRequestLabel) SetRateID(rateID *string) {
+	c.RateID = rateID
+	c.require(createShipmentsRequestLabelFieldRateID)
+}
+
+// SetTrackingNumber sets the TrackingNumber field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateShipmentsRequestLabel) SetTrackingNumber(trackingNumber *string) {
+	c.TrackingNumber = trackingNumber
+	c.require(createShipmentsRequestLabelFieldTrackingNumber)
+}
+
+func (c *CreateShipmentsRequestLabel) UnmarshalJSON(data []byte) error {
+	type unmarshaler CreateShipmentsRequestLabel
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*c = CreateShipmentsRequestLabel(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *c)
+	if err != nil {
+		return err
+	}
+	c.extraProperties = extraProperties
+	c.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (c *CreateShipmentsRequestLabel) MarshalJSON() ([]byte, error) {
+	type embed CreateShipmentsRequestLabel
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*c),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, c.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (c *CreateShipmentsRequestLabel) String() string {
+	if c == nil {
+		return "<nil>"
+	}
+	if len(c.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(c.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(c); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", c)
 }
 
 var (
@@ -2321,6 +4206,111 @@ func (p PostShipmentUpdatedPayloadType) Ptr() *PostShipmentUpdatedPayloadType {
 }
 
 var (
+	updateShipmentsRequestLabelFieldRateID         = big.NewInt(1 << 0)
+	updateShipmentsRequestLabelFieldTrackingNumber = big.NewInt(1 << 1)
+)
+
+// Pass exactly one of `tracking_number` or `rate_id`.
+type UpdateShipmentsRequestLabel struct {
+	// Rate ID from Create Shipment Quote, prefixed `rate_`. The rate expires after 30 minutes.
+	RateID *string `json:"rate_id,omitempty" url:"rate_id,omitempty"`
+	// Carrier tracking number for an external label.
+	TrackingNumber *string `json:"tracking_number,omitempty" url:"tracking_number,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (u *UpdateShipmentsRequestLabel) GetRateID() *string {
+	if u == nil {
+		return nil
+	}
+	return u.RateID
+}
+
+func (u *UpdateShipmentsRequestLabel) GetTrackingNumber() *string {
+	if u == nil {
+		return nil
+	}
+	return u.TrackingNumber
+}
+
+func (u *UpdateShipmentsRequestLabel) GetExtraProperties() map[string]interface{} {
+	if u == nil {
+		return nil
+	}
+	return u.extraProperties
+}
+
+func (u *UpdateShipmentsRequestLabel) require(field *big.Int) {
+	next := new(big.Int)
+	if u.explicitFields != nil {
+		next.Set(u.explicitFields)
+	}
+	next.Or(next, field)
+	u.explicitFields = next
+}
+
+// SetRateID sets the RateID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateShipmentsRequestLabel) SetRateID(rateID *string) {
+	u.RateID = rateID
+	u.require(updateShipmentsRequestLabelFieldRateID)
+}
+
+// SetTrackingNumber sets the TrackingNumber field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateShipmentsRequestLabel) SetTrackingNumber(trackingNumber *string) {
+	u.TrackingNumber = trackingNumber
+	u.require(updateShipmentsRequestLabelFieldTrackingNumber)
+}
+
+func (u *UpdateShipmentsRequestLabel) UnmarshalJSON(data []byte) error {
+	type unmarshaler UpdateShipmentsRequestLabel
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*u = UpdateShipmentsRequestLabel(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *u)
+	if err != nil {
+		return err
+	}
+	u.extraProperties = extraProperties
+	u.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (u *UpdateShipmentsRequestLabel) MarshalJSON() ([]byte, error) {
+	type embed UpdateShipmentsRequestLabel
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*u),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, u.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (u *UpdateShipmentsRequestLabel) String() string {
+	if u == nil {
+		return "<nil>"
+	}
+	if len(u.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(u.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(u); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", u)
+}
+
+var (
 	updateShipmentsRequestLineItemsItemFieldLineItemID = big.NewInt(1 << 0)
 	updateShipmentsRequestLineItemsItemFieldQuantity   = big.NewInt(1 << 1)
 )
@@ -2437,18 +4427,18 @@ func (u *UpdateShipmentsRequestLineItemsItem) String() string {
 }
 
 var (
-	updateShipmentsRequestFieldID             = big.NewInt(1 << 0)
-	updateShipmentsRequestFieldLineItems      = big.NewInt(1 << 1)
-	updateShipmentsRequestFieldTrackingNumber = big.NewInt(1 << 2)
+	updateShipmentsRequestFieldID        = big.NewInt(1 << 0)
+	updateShipmentsRequestFieldLabel     = big.NewInt(1 << 1)
+	updateShipmentsRequestFieldLineItems = big.NewInt(1 << 2)
 )
 
 type UpdateShipmentsRequest struct {
 	// The shipment id (`ship_`), or the payment id (`pay_`) it fulfills.
 	ID string `json:"-" url:"-"`
+	// Pass exactly one of `tracking_number` or `rate_id`.
+	Label *UpdateShipmentsRequestLabel `json:"label,omitempty" url:"-"`
 	// The lines this box carries, replaced as a whole. Each line must be on a paid payment of the shipment's order.
 	LineItems []*UpdateShipmentsRequestLineItemsItem `json:"line_items,omitempty" url:"-"`
-	// The new carrier-assigned tracking number.
-	TrackingNumber *string `json:"tracking_number,omitempty" url:"-"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -2470,18 +4460,18 @@ func (u *UpdateShipmentsRequest) SetID(id string) {
 	u.require(updateShipmentsRequestFieldID)
 }
 
+// SetLabel sets the Label field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateShipmentsRequest) SetLabel(label *UpdateShipmentsRequestLabel) {
+	u.Label = label
+	u.require(updateShipmentsRequestFieldLabel)
+}
+
 // SetLineItems sets the LineItems field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
 func (u *UpdateShipmentsRequest) SetLineItems(lineItems []*UpdateShipmentsRequestLineItemsItem) {
 	u.LineItems = lineItems
 	u.require(updateShipmentsRequestFieldLineItems)
-}
-
-// SetTrackingNumber sets the TrackingNumber field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (u *UpdateShipmentsRequest) SetTrackingNumber(trackingNumber *string) {
-	u.TrackingNumber = trackingNumber
-	u.require(updateShipmentsRequestFieldTrackingNumber)
 }
 
 func (u *UpdateShipmentsRequest) UnmarshalJSON(data []byte) error {
@@ -2503,4 +4493,32 @@ func (u *UpdateShipmentsRequest) MarshalJSON() ([]byte, error) {
 	}
 	explicitMarshaler := internal.HandleExplicitFields(marshaler, u.explicitFields)
 	return json.Marshal(explicitMarshaler)
+}
+
+var (
+	voidLabelShipmentsRequestFieldID = big.NewInt(1 << 0)
+)
+
+type VoidLabelShipmentsRequest struct {
+	// The shipment id (`ship_`).
+	ID string `json:"-" url:"-"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+}
+
+func (v *VoidLabelShipmentsRequest) require(field *big.Int) {
+	next := new(big.Int)
+	if v.explicitFields != nil {
+		next.Set(v.explicitFields)
+	}
+	next.Or(next, field)
+	v.explicitFields = next
+}
+
+// SetID sets the ID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (v *VoidLabelShipmentsRequest) SetID(id string) {
+	v.ID = id
+	v.require(voidLabelShipmentsRequestFieldID)
 }
