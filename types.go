@@ -51057,7 +51057,7 @@ type PaymentInputVariant struct {
 	BillingType *PaymentInputVariantBillingType `json:"billing_type,omitempty" url:"billing_type,omitempty"`
 	// Currency code for the variant prices.
 	Currency PaymentInputVariantCurrency `json:"currency" url:"currency"`
-	// Variant description.
+	// Variant description. Maximum 1000 characters.
 	Description *string `json:"description,omitempty" url:"description,omitempty"`
 	// Days until access expires.
 	ExpirationDays *int `json:"expiration_days,omitempty" url:"expiration_days,omitempty"`

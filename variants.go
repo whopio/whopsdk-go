@@ -140,23 +140,23 @@ type CreateVariantsRequest struct {
 	CancelDiscountIntervals *int `json:"cancel_discount_intervals,omitempty" url:"-"`
 	// Percentage taken off each discounted renewal, as a whole number from 1 to 100. Required when `offer_cancel_discount` is true.
 	CancelDiscountPercentage *int `json:"cancel_discount_percentage,omitempty" url:"-"`
-	// Checkout styling overrides for this variant.
+	// Checkout styling overrides for this variant. `background_color` and `button_color` take six-digit hex colors such as `#0B1117`. `font_family` is one of `system`, `roboto`, `open_sans`. `border_style` is one of `rounded`, `pill`, `rectangular`.
 	CheckoutStyling map[string]any `json:"checkout_styling,omitempty" url:"-"`
 	// The three-letter ISO currency code for the variant's pricing. Defaults to USD.
 	Currency *string `json:"currency,omitempty" url:"-"`
 	// An array of custom field definitions to collect from customers at checkout. On update, omitting this field leaves existing custom fields unchanged. Send an empty array to clear them.
 	CustomFields []*CreateVariantsRequestCustomFieldsItem `json:"custom_fields,omitempty" url:"-"`
-	// A text description of the variant displayed to customers on the product page.
+	// A text description of the variant displayed to customers on the product page. Maximum 1000 characters.
 	Description *string `json:"description,omitempty" url:"-"`
 	// Access duration in days before the membership expires.
 	ExpirationDays *int `json:"expiration_days,omitempty" url:"-"`
 	// An image displayed on the product page to represent this variant.
 	Image *CreateVariantsRequestImage `json:"image,omitempty" url:"-"`
-	// Initial amount charged in the variant's currency, e.g. 10.43 for $10.43. A paid fiat variant charges at least 1.00 in its currency; use 0 for free.
+	// Initial amount charged in the variant's currency, such as 10.43 for $10.43. A paid fiat variant charges at least 1.00 in its currency. Use 0 for free. `null` is rejected.
 	InitialPrice *float64 `json:"initial_price,omitempty" url:"-"`
 	// Private notes visible only to the account owner. Not shown to customers.
 	InternalNotes *string `json:"internal_notes,omitempty" url:"-"`
-	// Custom key-value pairs to store on the variant. Included in webhook payloads for payment and membership events. Max 50 keys, 100 chars per key, 500 chars per string value. The reserved keys `custom_cta` (a checkout call-to-action button label — one of the product custom CTA values, e.g. `subscribe`, `get_offer`) and `custom_cta_url` (a URL the button links to; web or `tel:`) override the product's call to action for this variant and are validated on save.
+	// Custom key-value pairs to store on the variant. Included in webhook payloads for payment and membership events. Max 50 keys, 100 chars per key, 500 chars per string value. Reserved keys are validated on save. `custom_cta` is the checkout button label, such as `subscribe` or `get_offer`. `custom_cta_url` is the web or `tel:` link it opens. `subscription_starts_at` is an ISO 8601 time when a `renewal` variant's first billing period starts. It can't be combined with a free trial or split pay.
 	Metadata map[string]any `json:"metadata,omitempty" url:"-"`
 	// Whether to offer a retention discount when a customer attempts to cancel.
 	OfferCancelDiscount *bool `json:"offer_cancel_discount,omitempty" url:"-"`
@@ -168,13 +168,13 @@ type CreateVariantsRequest struct {
 	ProductID *string `json:"product_id,omitempty" url:"-"`
 	// Sales method for this variant.
 	ReleaseMethod *string `json:"release_method,omitempty" url:"-"`
-	// The amount charged each billing period for recurring variants, in the variant's currency. A paid fiat variant charges at least 1.00 in its currency.
+	// The amount charged each billing period for recurring variants, in the variant's currency. A paid fiat variant charges at least 1.00 in its currency. `null` is rejected.
 	RenewalPrice *float64 `json:"renewal_price,omitempty" url:"-"`
 	// Stock keeping unit for this variant. Maximum 100 characters. Free text, not enforced unique.
 	Sku *string `json:"sku,omitempty" url:"-"`
 	// Installment payments required before the subscription pauses, from 2 to 115. Only valid on `renewal` variants.
 	SplitPayRequiredPayments *int `json:"split_pay_required_payments,omitempty" url:"-"`
-	// The maximum number of units available for purchase. Ignored when unlimited_stock is true.
+	// The maximum number of units available for purchase. Ignored when unlimited_stock is true. `null` is rejected.
 	Stock *int `json:"stock,omitempty" url:"-"`
 	// 3D Secure behavior for supported on-session card payments. `mandate_challenge` requires a 3DS challenge before payment processing; `mandate_if_required` mandates a challenge only when the payment processor requires it; `frictionless_if_required` uses the regular frictionless 3DS flow. Payments of $1,000 or more use `mandate_if_required` unless `mandate_challenge` is selected. Risk and authentication recovery requirements can override the preference. Send `null` to inherit the account default.
 	ThreeDsLevel *CreateVariantsRequestThreeDsLevel `json:"three_ds_level,omitempty" url:"-"`
@@ -2609,7 +2609,7 @@ type CreateVariantsRequestCustomFieldsItem struct {
 	FieldType *CreateVariantsRequestCustomFieldsItemFieldType `json:"field_type,omitempty" url:"field_type,omitempty"`
 	// The ID of the custom field (if being updated).
 	ID *string `json:"id,omitempty" url:"id,omitempty"`
-	// The name of the custom field.
+	// The question shown at checkout. Required for a new field.
 	Name *string `json:"name,omitempty" url:"name,omitempty"`
 	// The order of the field.
 	Order *int `json:"order,omitempty" url:"order,omitempty"`
@@ -4267,7 +4267,7 @@ type UpdateVariantsRequestCustomFieldsItem struct {
 	FieldType *UpdateVariantsRequestCustomFieldsItemFieldType `json:"field_type,omitempty" url:"field_type,omitempty"`
 	// The ID of the custom field (if being updated).
 	ID *string `json:"id,omitempty" url:"id,omitempty"`
-	// The name of the custom field.
+	// The question shown at checkout. Required for a new field.
 	Name *string `json:"name,omitempty" url:"name,omitempty"`
 	// The order of the field.
 	Order *int `json:"order,omitempty" url:"order,omitempty"`
@@ -4752,23 +4752,23 @@ type UpdateVariantsRequest struct {
 	CancelDiscountIntervals *int `json:"cancel_discount_intervals,omitempty" url:"-"`
 	// Percentage taken off each discounted renewal, as a whole number from 1 to 100. Required when `offer_cancel_discount` is true.
 	CancelDiscountPercentage *int `json:"cancel_discount_percentage,omitempty" url:"-"`
-	// Checkout styling overrides for this variant.
+	// Checkout styling overrides for this variant. `background_color` and `button_color` take six-digit hex colors such as `#0B1117`. `font_family` is one of `system`, `roboto`, `open_sans`. `border_style` is one of `rounded`, `pill`, `rectangular`.
 	CheckoutStyling map[string]any `json:"checkout_styling,omitempty" url:"-"`
 	// The three-letter ISO currency code for the variant's pricing. Defaults to USD.
 	Currency *string `json:"currency,omitempty" url:"-"`
 	// An array of custom field definitions to collect from customers at checkout. On update, omitting this field leaves existing custom fields unchanged. Send an empty array to clear them.
 	CustomFields []*UpdateVariantsRequestCustomFieldsItem `json:"custom_fields,omitempty" url:"-"`
-	// A text description of the variant displayed to customers on the product page.
+	// A text description of the variant displayed to customers on the product page. Maximum 1000 characters.
 	Description *string `json:"description,omitempty" url:"-"`
 	// Access duration in days before the membership expires.
 	ExpirationDays *int `json:"expiration_days,omitempty" url:"-"`
 	// An image displayed on the product page to represent this variant.
 	Image *UpdateVariantsRequestImage `json:"image,omitempty" url:"-"`
-	// Initial amount charged in the variant's currency, e.g. 10.43 for $10.43. A paid fiat variant charges at least 1.00 in its currency; use 0 for free.
+	// Initial amount charged in the variant's currency, such as 10.43 for $10.43. A paid fiat variant charges at least 1.00 in its currency. Use 0 for free. `null` is rejected.
 	InitialPrice *float64 `json:"initial_price,omitempty" url:"-"`
 	// Private notes visible only to the account owner. Not shown to customers.
 	InternalNotes *string `json:"internal_notes,omitempty" url:"-"`
-	// Custom key-value pairs to store on the variant. Included in webhook payloads for payment and membership events. Max 50 keys, 100 chars per key, 500 chars per string value. The reserved keys `custom_cta` (a checkout call-to-action button label — one of the product custom CTA values, e.g. `subscribe`, `get_offer`) and `custom_cta_url` (a URL the button links to; web or `tel:`) override the product's call to action for this variant and are validated on save.
+	// Custom key-value pairs to store on the variant. Included in webhook payloads for payment and membership events. Max 50 keys, 100 chars per key, 500 chars per string value. Reserved keys are validated on save. `custom_cta` is the checkout button label, such as `subscribe` or `get_offer`. `custom_cta_url` is the web or `tel:` link it opens. `subscription_starts_at` is an ISO 8601 time when a `renewal` variant's first billing period starts. It can't be combined with a free trial or split pay.
 	Metadata map[string]any `json:"metadata,omitempty" url:"-"`
 	// Whether to offer a retention discount when a customer attempts to cancel.
 	OfferCancelDiscount *bool `json:"offer_cancel_discount,omitempty" url:"-"`
@@ -4778,13 +4778,13 @@ type UpdateVariantsRequest struct {
 	PaymentMethodConfiguration *UpdateVariantsRequestPaymentMethodConfiguration `json:"payment_method_configuration,omitempty" url:"-"`
 	// Sales method for this variant.
 	ReleaseMethod *string `json:"release_method,omitempty" url:"-"`
-	// The amount charged each billing period for recurring variants, in the variant's currency. A paid fiat variant charges at least 1.00 in its currency.
+	// The amount charged each billing period for recurring variants, in the variant's currency. A paid fiat variant charges at least 1.00 in its currency. `null` is rejected.
 	RenewalPrice *float64 `json:"renewal_price,omitempty" url:"-"`
 	// Stock keeping unit for this variant. Maximum 100 characters. Free text, not enforced unique.
 	Sku *string `json:"sku,omitempty" url:"-"`
 	// Installment payments required before the subscription pauses, from 2 to 115. Only valid on `renewal` variants.
 	SplitPayRequiredPayments *int `json:"split_pay_required_payments,omitempty" url:"-"`
-	// The maximum number of units available for purchase. Ignored when unlimited_stock is true.
+	// The maximum number of units available for purchase. Ignored when unlimited_stock is true. `null` is rejected.
 	Stock *int `json:"stock,omitempty" url:"-"`
 	// The number of units to add to the current stock. Use a negative number to remove units. The change applies after the other changes in this request, to the stock at that time. This keeps a sale made at the same time. Do not send 0, and do not send it with `stock`. A variant with unlimited stock, or a change that takes the stock below 0, returns a `409`.
 	StockAdjustment *int `json:"stock_adjustment,omitempty" url:"-"`

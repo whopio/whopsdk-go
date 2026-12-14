@@ -2827,7 +2827,7 @@ type CreateInvoicesRequestItemsItemVariant struct {
 	BillingType *CreateInvoicesRequestItemsItemVariantBillingType `json:"billing_type,omitempty" url:"billing_type,omitempty"`
 	// Currency code for the variant prices.
 	Currency CreateInvoicesRequestItemsItemVariantCurrency `json:"currency" url:"currency"`
-	// Variant description.
+	// Variant description. Maximum 1000 characters.
 	Description *string `json:"description,omitempty" url:"description,omitempty"`
 	// Days until access expires.
 	ExpirationDays *int `json:"expiration_days,omitempty" url:"expiration_days,omitempty"`
@@ -6486,7 +6486,7 @@ type UpdateInvoicesRequestItemsItemVariant struct {
 	BillingType *UpdateInvoicesRequestItemsItemVariantBillingType `json:"billing_type,omitempty" url:"billing_type,omitempty"`
 	// Currency code for the variant prices.
 	Currency UpdateInvoicesRequestItemsItemVariantCurrency `json:"currency" url:"currency"`
-	// Variant description.
+	// Variant description. Maximum 1000 characters.
 	Description *string `json:"description,omitempty" url:"description,omitempty"`
 	// Days until access expires.
 	ExpirationDays *int `json:"expiration_days,omitempty" url:"expiration_days,omitempty"`

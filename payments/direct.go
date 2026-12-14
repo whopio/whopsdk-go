@@ -1097,7 +1097,7 @@ type CreateDirectRequestPlan struct {
 	BillingPeriod *int `json:"billing_period,omitempty" url:"billing_period,omitempty"`
 	// Currency code for the variant prices.
 	Currency CreateDirectRequestPlanCurrency `json:"currency" url:"currency"`
-	// Variant description.
+	// Variant description. Maximum 1000 characters.
 	Description *string `json:"description,omitempty" url:"description,omitempty"`
 	// Days until access expires.
 	ExpirationDays *int `json:"expiration_days,omitempty" url:"expiration_days,omitempty"`

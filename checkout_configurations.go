@@ -342,7 +342,8 @@ type CreateCheckoutConfigurationsRequestCheckoutStyling struct {
 	BackgroundColor *string                                                        `json:"background_color,omitempty" url:"background_color,omitempty"`
 	BorderStyle     *CreateCheckoutConfigurationsRequestCheckoutStylingBorderStyle `json:"border_style,omitempty" url:"border_style,omitempty"`
 	ButtonColor     *string                                                        `json:"button_color,omitempty" url:"button_color,omitempty"`
-	FontFamily      *string                                                        `json:"font_family,omitempty" url:"font_family,omitempty"`
+	// One of `system`, `roboto`, `open_sans`.
+	FontFamily *string `json:"font_family,omitempty" url:"font_family,omitempty"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -752,13 +753,13 @@ type CreateCheckoutConfigurationsRequestVariant struct {
 	BillingType *CreateCheckoutConfigurationsRequestVariantBillingType `json:"billing_type,omitempty" url:"billing_type,omitempty"`
 	// Three-letter ISO currency code for the variant's prices.
 	Currency *string `json:"currency,omitempty" url:"currency,omitempty"`
-	// Customer-visible variant description.
+	// Customer-visible variant description. Maximum 1000 characters.
 	Description *string `json:"description,omitempty" url:"description,omitempty"`
 	// Access duration in days for expiration-based variants.
 	ExpirationDays *int `json:"expiration_days,omitempty" url:"expiration_days,omitempty"`
 	// Whether to create a new variant instead of reusing a matching one.
 	ForceCreateNewPlan *bool `json:"force_create_new_plan,omitempty" url:"force_create_new_plan,omitempty"`
-	// Initial purchase price in the variant currency.
+	// Initial purchase price in the variant currency. Omit it for 0.
 	InitialPrice *float64 `json:"initial_price,omitempty" url:"initial_price,omitempty"`
 	// Custom key-value metadata stored on the variant.
 	Metadata map[string]any `json:"metadata,omitempty" url:"metadata,omitempty"`
@@ -770,9 +771,9 @@ type CreateCheckoutConfigurationsRequestVariant struct {
 	ProductID *string `json:"product_id,omitempty" url:"product_id,omitempty"`
 	// Sales method for the variant.
 	ReleaseMethod *CreateCheckoutConfigurationsRequestVariantReleaseMethod `json:"release_method,omitempty" url:"release_method,omitempty"`
-	// Recurring price charged each billing period.
+	// Recurring price charged each billing period. Omit it for 0.
 	RenewalPrice *float64 `json:"renewal_price,omitempty" url:"renewal_price,omitempty"`
-	// Units available for purchase.
+	// Units available for purchase. Omit it for unlimited stock.
 	Stock *int `json:"stock,omitempty" url:"stock,omitempty"`
 	// 3D Secure behavior for supported on-session card payments. `mandate_challenge` requires a 3DS challenge before payment processing; `mandate_if_required` mandates a challenge only when the payment processor requires it; `frictionless_if_required` uses the regular frictionless 3DS flow. Payments of $1,000 or more use `mandate_if_required` unless `mandate_challenge` is selected. Risk and authentication recovery requirements can override the preference. `null` inherits the account default.
 	ThreeDsLevel *CreateCheckoutConfigurationsRequestVariantThreeDsLevel `json:"three_ds_level,omitempty" url:"three_ds_level,omitempty"`
