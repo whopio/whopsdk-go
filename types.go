@@ -22166,28 +22166,36 @@ func (e ExternalAccountResourceType) Ptr() *ExternalAccountResourceType {
 type ExternalMessage = *ExternalMessageEmail
 
 var (
-	externalMessageEmailFieldFromAddress = big.NewInt(1 << 0)
-	externalMessageEmailFieldID          = big.NewInt(1 << 1)
-	externalMessageEmailFieldObject      = big.NewInt(1 << 2)
-	externalMessageEmailFieldStatus      = big.NewInt(1 << 3)
-	externalMessageEmailFieldSubject     = big.NewInt(1 << 4)
-	externalMessageEmailFieldToAddress   = big.NewInt(1 << 5)
+	externalMessageEmailFieldClickedAt   = big.NewInt(1 << 0)
+	externalMessageEmailFieldFromAddress = big.NewInt(1 << 1)
+	externalMessageEmailFieldID          = big.NewInt(1 << 2)
+	externalMessageEmailFieldObject      = big.NewInt(1 << 3)
+	externalMessageEmailFieldOpenedAt    = big.NewInt(1 << 4)
+	externalMessageEmailFieldStatus      = big.NewInt(1 << 5)
+	externalMessageEmailFieldSubject     = big.NewInt(1 << 6)
+	externalMessageEmailFieldToAddress   = big.NewInt(1 << 7)
 )
 
 // externalMessageEmailNullableFields maps the wire names of ExternalMessageEmail's nullable fields (required or optional) to their field bits.
 var externalMessageEmailNullableFields = map[string]*big.Int{
+	"clicked_at":   externalMessageEmailFieldClickedAt,
 	"from_address": externalMessageEmailFieldFromAddress,
+	"opened_at":    externalMessageEmailFieldOpenedAt,
 	"subject":      externalMessageEmailFieldSubject,
 	"to_address":   externalMessageEmailFieldToAddress,
 }
 
 type ExternalMessageEmail struct {
+	// When the recipient first clicked a link in the email, as an ISO 8601 timestamp. `null` when no click was reported.
+	ClickedAt *string `json:"clicked_at,omitempty" url:"clicked_at,omitempty"`
 	// The address the email was sent from.
 	FromAddress *string `json:"from_address,omitempty" url:"from_address,omitempty"`
 	// The email's ID, prefixed `emsg_`.
 	ID string `json:"id" url:"id"`
 	// Always `email_message`.
 	Object ExternalMessageEmailObject `json:"object" url:"object"`
+	// When the recipient first opened the email, as an ISO 8601 timestamp. `null` when no open was reported.
+	OpenedAt *string `json:"opened_at,omitempty" url:"opened_at,omitempty"`
 	// The delivery status for this email.
 	Status ExternalMessageEmailStatus `json:"status" url:"status"`
 	// The email's subject.
@@ -22200,6 +22208,13 @@ type ExternalMessageEmail struct {
 
 	extraProperties map[string]interface{}
 	rawJSON         json.RawMessage
+}
+
+func (e *ExternalMessageEmail) GetClickedAt() *string {
+	if e == nil {
+		return nil
+	}
+	return e.ClickedAt
 }
 
 func (e *ExternalMessageEmail) GetFromAddress() *string {
@@ -22221,6 +22236,13 @@ func (e *ExternalMessageEmail) GetObject() ExternalMessageEmailObject {
 		return ""
 	}
 	return e.Object
+}
+
+func (e *ExternalMessageEmail) GetOpenedAt() *string {
+	if e == nil {
+		return nil
+	}
+	return e.OpenedAt
 }
 
 func (e *ExternalMessageEmail) GetStatus() ExternalMessageEmailStatus {
@@ -22260,6 +22282,13 @@ func (e *ExternalMessageEmail) require(field *big.Int) {
 	e.explicitFields = next
 }
 
+// SetClickedAt sets the ClickedAt field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *ExternalMessageEmail) SetClickedAt(clickedAt *string) {
+	e.ClickedAt = clickedAt
+	e.require(externalMessageEmailFieldClickedAt)
+}
+
 // SetFromAddress sets the FromAddress field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
 func (e *ExternalMessageEmail) SetFromAddress(fromAddress *string) {
@@ -22279,6 +22308,13 @@ func (e *ExternalMessageEmail) SetID(id string) {
 func (e *ExternalMessageEmail) SetObject(object ExternalMessageEmailObject) {
 	e.Object = object
 	e.require(externalMessageEmailFieldObject)
+}
+
+// SetOpenedAt sets the OpenedAt field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *ExternalMessageEmail) SetOpenedAt(openedAt *string) {
+	e.OpenedAt = openedAt
+	e.require(externalMessageEmailFieldOpenedAt)
 }
 
 // SetStatus sets the Status field and marks it as non-optional;
