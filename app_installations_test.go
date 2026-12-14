@@ -624,6 +624,14 @@ func TestSettersAppInstallation(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetAppScript", func(t *testing.T) {
+		obj := &AppInstallation{}
+		var fernTestValueAppScript *AppInstallationAppScript
+		obj.SetAppScript(fernTestValueAppScript)
+		assert.Equal(t, fernTestValueAppScript, obj.AppScript)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 	t.Run("SetCreatedAt", func(t *testing.T) {
 		obj := &AppInstallation{}
 		var fernTestValueCreatedAt string
@@ -669,14 +677,6 @@ func TestSettersAppInstallation(t *testing.T) {
 		var fernTestValueUpdatedAt string
 		obj.SetUpdatedAt(fernTestValueUpdatedAt)
 		assert.Equal(t, fernTestValueUpdatedAt, obj.UpdatedAt)
-		assert.NotNil(t, obj.explicitFields)
-	})
-
-	t.Run("SetWebsiteScript", func(t *testing.T) {
-		obj := &AppInstallation{}
-		var fernTestValueWebsiteScript *AppInstallationWebsiteScript
-		obj.SetWebsiteScript(fernTestValueWebsiteScript)
-		assert.Equal(t, fernTestValueWebsiteScript, obj.WebsiteScript)
 		assert.NotNil(t, obj.explicitFields)
 	})
 
@@ -747,6 +747,39 @@ func TestGettersAppInstallation(t *testing.T) {
 			}
 		}()
 		_ = obj.GetApp() // Should return zero value
+	})
+
+	t.Run("GetAppScript", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AppInstallation{}
+		var expected *AppInstallationAppScript
+		obj.AppScript = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetAppScript(), "getter should return the property value")
+	})
+
+	t.Run("GetAppScript_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AppInstallation{}
+		obj.AppScript = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetAppScript(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetAppScript_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AppInstallation
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetAppScript() // Should return zero value
 	})
 
 	t.Run("GetCreatedAt", func(t *testing.T) {
@@ -907,39 +940,6 @@ func TestGettersAppInstallation(t *testing.T) {
 		_ = obj.GetUpdatedAt() // Should return zero value
 	})
 
-	t.Run("GetWebsiteScript", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &AppInstallation{}
-		var expected *AppInstallationWebsiteScript
-		obj.WebsiteScript = expected
-
-		// Act & Assert
-		assert.Equal(t, expected, obj.GetWebsiteScript(), "getter should return the property value")
-	})
-
-	t.Run("GetWebsiteScript_NilValue", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &AppInstallation{}
-		obj.WebsiteScript = nil
-
-		// Act & Assert
-		assert.Nil(t, obj.GetWebsiteScript(), "getter should return nil when property is nil")
-	})
-
-	t.Run("GetWebsiteScript_NilReceiver", func(t *testing.T) {
-		t.Parallel()
-		var obj *AppInstallation
-		// Should not panic - getters should handle nil receiver gracefully
-		defer func() {
-			if r := recover(); r != nil {
-				t.Errorf("Getter panicked on nil receiver: %v", r)
-			}
-		}()
-		_ = obj.GetWebsiteScript() // Should return zero value
-	})
-
 }
 
 func TestSettersMarkExplicitAppInstallation(t *testing.T) {
@@ -982,6 +982,37 @@ func TestSettersMarkExplicitAppInstallation(t *testing.T) {
 
 		// Act
 		obj.SetApp(fernTestValueApp)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetAppScript_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AppInstallation{}
+		var fernTestValueAppScript *AppInstallationAppScript
+
+		// Act
+		obj.SetAppScript(fernTestValueAppScript)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -1191,157 +1222,64 @@ func TestSettersMarkExplicitAppInstallation(t *testing.T) {
 		// It verifies that setting a field via setter allows successful JSON round-trip
 	})
 
-	t.Run("SetWebsiteScript_MarksExplicit", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &AppInstallation{}
-		var fernTestValueWebsiteScript *AppInstallationWebsiteScript
-
-		// Act
-		obj.SetWebsiteScript(fernTestValueWebsiteScript)
-
-		// Assert - object with explicitly set field can be marshaled/unmarshaled
-		bytes, err := json.Marshal(obj)
-		require.NoError(t, err, "marshaling should succeed for test setup")
-
-		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
-		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
-		if len(bytes) > 0 && bytes[0] == '{' {
-			// JSON object - unmarshal into map
-			var unmarshaled map[string]interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		} else {
-			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
-			var unmarshaled interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		}
-
-		// Note: This does not explicitly assert the presence of a specific JSON field
-		// It verifies that setting a field via setter allows successful JSON round-trip
-	})
-
 }
 
-func TestSettersAppInstallationWebsiteScript(t *testing.T) {
-	t.Run("SetAllWebsites", func(t *testing.T) {
-		obj := &AppInstallationWebsiteScript{}
-		var fernTestValueAllWebsites bool
-		obj.SetAllWebsites(fernTestValueAllWebsites)
-		assert.Equal(t, fernTestValueAllWebsites, obj.AllWebsites)
-		assert.NotNil(t, obj.explicitFields)
-	})
-
-	t.Run("SetWebsiteIDs", func(t *testing.T) {
-		obj := &AppInstallationWebsiteScript{}
-		var fernTestValueWebsiteIDs []string
-		obj.SetWebsiteIDs(fernTestValueWebsiteIDs)
-		assert.Equal(t, fernTestValueWebsiteIDs, obj.WebsiteIDs)
+func TestSettersAppInstallationAppScript(t *testing.T) {
+	t.Run("SetAllowedAppIDs", func(t *testing.T) {
+		obj := &AppInstallationAppScript{}
+		var fernTestValueAllowedAppIDs []string
+		obj.SetAllowedAppIDs(fernTestValueAllowedAppIDs)
+		assert.Equal(t, fernTestValueAllowedAppIDs, obj.AllowedAppIDs)
 		assert.NotNil(t, obj.explicitFields)
 	})
 
 }
 
-func TestGettersAppInstallationWebsiteScript(t *testing.T) {
-	t.Run("GetAllWebsites", func(t *testing.T) {
+func TestGettersAppInstallationAppScript(t *testing.T) {
+	t.Run("GetAllowedAppIDs", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &AppInstallationWebsiteScript{}
-		var expected bool
-		obj.AllWebsites = expected
-
-		// Act & Assert
-		assert.Equal(t, expected, obj.GetAllWebsites(), "getter should return the property value")
-	})
-
-	t.Run("GetAllWebsites_NilReceiver", func(t *testing.T) {
-		t.Parallel()
-		var obj *AppInstallationWebsiteScript
-		// Should not panic - getters should handle nil receiver gracefully
-		defer func() {
-			if r := recover(); r != nil {
-				t.Errorf("Getter panicked on nil receiver: %v", r)
-			}
-		}()
-		_ = obj.GetAllWebsites() // Should return zero value
-	})
-
-	t.Run("GetWebsiteIDs", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &AppInstallationWebsiteScript{}
+		obj := &AppInstallationAppScript{}
 		var expected []string
-		obj.WebsiteIDs = expected
+		obj.AllowedAppIDs = expected
 
 		// Act & Assert
-		assert.Equal(t, expected, obj.GetWebsiteIDs(), "getter should return the property value")
+		assert.Equal(t, expected, obj.GetAllowedAppIDs(), "getter should return the property value")
 	})
 
-	t.Run("GetWebsiteIDs_NilValue", func(t *testing.T) {
+	t.Run("GetAllowedAppIDs_NilValue", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &AppInstallationWebsiteScript{}
-		obj.WebsiteIDs = nil
+		obj := &AppInstallationAppScript{}
+		obj.AllowedAppIDs = nil
 
 		// Act & Assert
-		assert.Nil(t, obj.GetWebsiteIDs(), "getter should return nil when property is nil")
+		assert.Nil(t, obj.GetAllowedAppIDs(), "getter should return nil when property is nil")
 	})
 
-	t.Run("GetWebsiteIDs_NilReceiver", func(t *testing.T) {
+	t.Run("GetAllowedAppIDs_NilReceiver", func(t *testing.T) {
 		t.Parallel()
-		var obj *AppInstallationWebsiteScript
+		var obj *AppInstallationAppScript
 		// Should not panic - getters should handle nil receiver gracefully
 		defer func() {
 			if r := recover(); r != nil {
 				t.Errorf("Getter panicked on nil receiver: %v", r)
 			}
 		}()
-		_ = obj.GetWebsiteIDs() // Should return zero value
+		_ = obj.GetAllowedAppIDs() // Should return zero value
 	})
 
 }
 
-func TestSettersMarkExplicitAppInstallationWebsiteScript(t *testing.T) {
-	t.Run("SetAllWebsites_MarksExplicit", func(t *testing.T) {
+func TestSettersMarkExplicitAppInstallationAppScript(t *testing.T) {
+	t.Run("SetAllowedAppIDs_MarksExplicit", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &AppInstallationWebsiteScript{}
-		var fernTestValueAllWebsites bool
+		obj := &AppInstallationAppScript{}
+		var fernTestValueAllowedAppIDs []string
 
 		// Act
-		obj.SetAllWebsites(fernTestValueAllWebsites)
-
-		// Assert - object with explicitly set field can be marshaled/unmarshaled
-		bytes, err := json.Marshal(obj)
-		require.NoError(t, err, "marshaling should succeed for test setup")
-
-		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
-		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
-		if len(bytes) > 0 && bytes[0] == '{' {
-			// JSON object - unmarshal into map
-			var unmarshaled map[string]interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		} else {
-			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
-			var unmarshaled interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		}
-
-		// Note: This does not explicitly assert the presence of a specific JSON field
-		// It verifies that setting a field via setter allows successful JSON round-trip
-	})
-
-	t.Run("SetWebsiteIDs_MarksExplicit", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &AppInstallationWebsiteScript{}
-		var fernTestValueWebsiteIDs []string
-
-		// Act
-		obj.SetWebsiteIDs(fernTestValueWebsiteIDs)
+		obj.SetAllowedAppIDs(fernTestValueAllowedAppIDs)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -3298,124 +3236,62 @@ func TestSettersMarkExplicitPostAppInstallationDeletedPayload(t *testing.T) {
 
 }
 
-func TestSettersUpdateAppInstallationsRequestWebsiteScript(t *testing.T) {
-	t.Run("SetAllWebsites", func(t *testing.T) {
-		obj := &UpdateAppInstallationsRequestWebsiteScript{}
-		var fernTestValueAllWebsites bool
-		obj.SetAllWebsites(fernTestValueAllWebsites)
-		assert.Equal(t, fernTestValueAllWebsites, obj.AllWebsites)
-		assert.NotNil(t, obj.explicitFields)
-	})
-
-	t.Run("SetWebsiteIDs", func(t *testing.T) {
-		obj := &UpdateAppInstallationsRequestWebsiteScript{}
-		var fernTestValueWebsiteIDs []string
-		obj.SetWebsiteIDs(fernTestValueWebsiteIDs)
-		assert.Equal(t, fernTestValueWebsiteIDs, obj.WebsiteIDs)
+func TestSettersUpdateAppInstallationsRequestAppScript(t *testing.T) {
+	t.Run("SetAllowedAppIDs", func(t *testing.T) {
+		obj := &UpdateAppInstallationsRequestAppScript{}
+		var fernTestValueAllowedAppIDs []string
+		obj.SetAllowedAppIDs(fernTestValueAllowedAppIDs)
+		assert.Equal(t, fernTestValueAllowedAppIDs, obj.AllowedAppIDs)
 		assert.NotNil(t, obj.explicitFields)
 	})
 
 }
 
-func TestGettersUpdateAppInstallationsRequestWebsiteScript(t *testing.T) {
-	t.Run("GetAllWebsites", func(t *testing.T) {
+func TestGettersUpdateAppInstallationsRequestAppScript(t *testing.T) {
+	t.Run("GetAllowedAppIDs", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &UpdateAppInstallationsRequestWebsiteScript{}
-		var expected bool
-		obj.AllWebsites = expected
-
-		// Act & Assert
-		assert.Equal(t, expected, obj.GetAllWebsites(), "getter should return the property value")
-	})
-
-	t.Run("GetAllWebsites_NilReceiver", func(t *testing.T) {
-		t.Parallel()
-		var obj *UpdateAppInstallationsRequestWebsiteScript
-		// Should not panic - getters should handle nil receiver gracefully
-		defer func() {
-			if r := recover(); r != nil {
-				t.Errorf("Getter panicked on nil receiver: %v", r)
-			}
-		}()
-		_ = obj.GetAllWebsites() // Should return zero value
-	})
-
-	t.Run("GetWebsiteIDs", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &UpdateAppInstallationsRequestWebsiteScript{}
+		obj := &UpdateAppInstallationsRequestAppScript{}
 		var expected []string
-		obj.WebsiteIDs = expected
+		obj.AllowedAppIDs = expected
 
 		// Act & Assert
-		assert.Equal(t, expected, obj.GetWebsiteIDs(), "getter should return the property value")
+		assert.Equal(t, expected, obj.GetAllowedAppIDs(), "getter should return the property value")
 	})
 
-	t.Run("GetWebsiteIDs_NilValue", func(t *testing.T) {
+	t.Run("GetAllowedAppIDs_NilValue", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &UpdateAppInstallationsRequestWebsiteScript{}
-		obj.WebsiteIDs = nil
+		obj := &UpdateAppInstallationsRequestAppScript{}
+		obj.AllowedAppIDs = nil
 
 		// Act & Assert
-		assert.Nil(t, obj.GetWebsiteIDs(), "getter should return nil when property is nil")
+		assert.Nil(t, obj.GetAllowedAppIDs(), "getter should return nil when property is nil")
 	})
 
-	t.Run("GetWebsiteIDs_NilReceiver", func(t *testing.T) {
+	t.Run("GetAllowedAppIDs_NilReceiver", func(t *testing.T) {
 		t.Parallel()
-		var obj *UpdateAppInstallationsRequestWebsiteScript
+		var obj *UpdateAppInstallationsRequestAppScript
 		// Should not panic - getters should handle nil receiver gracefully
 		defer func() {
 			if r := recover(); r != nil {
 				t.Errorf("Getter panicked on nil receiver: %v", r)
 			}
 		}()
-		_ = obj.GetWebsiteIDs() // Should return zero value
+		_ = obj.GetAllowedAppIDs() // Should return zero value
 	})
 
 }
 
-func TestSettersMarkExplicitUpdateAppInstallationsRequestWebsiteScript(t *testing.T) {
-	t.Run("SetAllWebsites_MarksExplicit", func(t *testing.T) {
+func TestSettersMarkExplicitUpdateAppInstallationsRequestAppScript(t *testing.T) {
+	t.Run("SetAllowedAppIDs_MarksExplicit", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &UpdateAppInstallationsRequestWebsiteScript{}
-		var fernTestValueAllWebsites bool
+		obj := &UpdateAppInstallationsRequestAppScript{}
+		var fernTestValueAllowedAppIDs []string
 
 		// Act
-		obj.SetAllWebsites(fernTestValueAllWebsites)
-
-		// Assert - object with explicitly set field can be marshaled/unmarshaled
-		bytes, err := json.Marshal(obj)
-		require.NoError(t, err, "marshaling should succeed for test setup")
-
-		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
-		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
-		if len(bytes) > 0 && bytes[0] == '{' {
-			// JSON object - unmarshal into map
-			var unmarshaled map[string]interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		} else {
-			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
-			var unmarshaled interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		}
-
-		// Note: This does not explicitly assert the presence of a specific JSON field
-		// It verifies that setting a field via setter allows successful JSON round-trip
-	})
-
-	t.Run("SetWebsiteIDs_MarksExplicit", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &UpdateAppInstallationsRequestWebsiteScript{}
-		var fernTestValueWebsiteIDs []string
-
-		// Act
-		obj.SetWebsiteIDs(fernTestValueWebsiteIDs)
+		obj.SetAllowedAppIDs(fernTestValueAllowedAppIDs)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -3450,6 +3326,14 @@ func TestSettersUpdateAppInstallationsRequest(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetAppScript", func(t *testing.T) {
+		obj := &UpdateAppInstallationsRequest{}
+		var fernTestValueAppScript *UpdateAppInstallationsRequestAppScript
+		obj.SetAppScript(fernTestValueAppScript)
+		assert.Equal(t, fernTestValueAppScript, obj.AppScript)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 	t.Run("SetExternalID", func(t *testing.T) {
 		obj := &UpdateAppInstallationsRequest{}
 		var fernTestValueExternalID *string
@@ -3466,14 +3350,6 @@ func TestSettersUpdateAppInstallationsRequest(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
-	t.Run("SetWebsiteScript", func(t *testing.T) {
-		obj := &UpdateAppInstallationsRequest{}
-		var fernTestValueWebsiteScript *UpdateAppInstallationsRequestWebsiteScript
-		obj.SetWebsiteScript(fernTestValueWebsiteScript)
-		assert.Equal(t, fernTestValueWebsiteScript, obj.WebsiteScript)
-		assert.NotNil(t, obj.explicitFields)
-	})
-
 }
 
 func TestSettersMarkExplicitUpdateAppInstallationsRequest(t *testing.T) {
@@ -3485,6 +3361,37 @@ func TestSettersMarkExplicitUpdateAppInstallationsRequest(t *testing.T) {
 
 		// Act
 		obj.SetID(fernTestValueID)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetAppScript_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &UpdateAppInstallationsRequest{}
+		var fernTestValueAppScript *UpdateAppInstallationsRequestAppScript
+
+		// Act
+		obj.SetAppScript(fernTestValueAppScript)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -3570,37 +3477,6 @@ func TestSettersMarkExplicitUpdateAppInstallationsRequest(t *testing.T) {
 		// It verifies that setting a field via setter allows successful JSON round-trip
 	})
 
-	t.Run("SetWebsiteScript_MarksExplicit", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &UpdateAppInstallationsRequest{}
-		var fernTestValueWebsiteScript *UpdateAppInstallationsRequestWebsiteScript
-
-		// Act
-		obj.SetWebsiteScript(fernTestValueWebsiteScript)
-
-		// Assert - object with explicitly set field can be marshaled/unmarshaled
-		bytes, err := json.Marshal(obj)
-		require.NoError(t, err, "marshaling should succeed for test setup")
-
-		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
-		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
-		if len(bytes) > 0 && bytes[0] == '{' {
-			// JSON object - unmarshal into map
-			var unmarshaled map[string]interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		} else {
-			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
-			var unmarshaled interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		}
-
-		// Note: This does not explicitly assert the presence of a specific JSON field
-		// It verifies that setting a field via setter allows successful JSON round-trip
-	})
-
 }
 
 func TestJSONMarshalingAppInstallation(t *testing.T) {
@@ -3636,11 +3512,11 @@ func TestJSONMarshalingAppInstallation(t *testing.T) {
 	})
 }
 
-func TestJSONMarshalingAppInstallationWebsiteScript(t *testing.T) {
+func TestJSONMarshalingAppInstallationAppScript(t *testing.T) {
 	t.Run("MarshalUnmarshal", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &AppInstallationWebsiteScript{}
+		obj := &AppInstallationAppScript{}
 
 		// Act - Marshal to JSON
 		data, err := json.Marshal(obj)
@@ -3649,21 +3525,21 @@ func TestJSONMarshalingAppInstallationWebsiteScript(t *testing.T) {
 		assert.NotEmpty(t, data, "marshaled data should not be empty")
 
 		// Unmarshal back and verify round-trip
-		var unmarshaled AppInstallationWebsiteScript
+		var unmarshaled AppInstallationAppScript
 		err = json.Unmarshal(data, &unmarshaled)
 		assert.NoError(t, err, "round-trip unmarshal should succeed")
 	})
 
 	t.Run("UnmarshalInvalidJSON", func(t *testing.T) {
 		t.Parallel()
-		var obj AppInstallationWebsiteScript
+		var obj AppInstallationAppScript
 		err := json.Unmarshal([]byte(`{invalid json}`), &obj)
 		assert.Error(t, err, "unmarshaling invalid JSON should return an error")
 	})
 
 	t.Run("UnmarshalEmptyObject", func(t *testing.T) {
 		t.Parallel()
-		var obj AppInstallationWebsiteScript
+		var obj AppInstallationAppScript
 		err := json.Unmarshal([]byte(`{}`), &obj)
 		assert.NoError(t, err, "unmarshaling empty object should succeed")
 	})
@@ -3834,11 +3710,11 @@ func TestJSONMarshalingPostAppInstallationDeletedPayload(t *testing.T) {
 	})
 }
 
-func TestJSONMarshalingUpdateAppInstallationsRequestWebsiteScript(t *testing.T) {
+func TestJSONMarshalingUpdateAppInstallationsRequestAppScript(t *testing.T) {
 	t.Run("MarshalUnmarshal", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &UpdateAppInstallationsRequestWebsiteScript{}
+		obj := &UpdateAppInstallationsRequestAppScript{}
 
 		// Act - Marshal to JSON
 		data, err := json.Marshal(obj)
@@ -3847,21 +3723,21 @@ func TestJSONMarshalingUpdateAppInstallationsRequestWebsiteScript(t *testing.T) 
 		assert.NotEmpty(t, data, "marshaled data should not be empty")
 
 		// Unmarshal back and verify round-trip
-		var unmarshaled UpdateAppInstallationsRequestWebsiteScript
+		var unmarshaled UpdateAppInstallationsRequestAppScript
 		err = json.Unmarshal(data, &unmarshaled)
 		assert.NoError(t, err, "round-trip unmarshal should succeed")
 	})
 
 	t.Run("UnmarshalInvalidJSON", func(t *testing.T) {
 		t.Parallel()
-		var obj UpdateAppInstallationsRequestWebsiteScript
+		var obj UpdateAppInstallationsRequestAppScript
 		err := json.Unmarshal([]byte(`{invalid json}`), &obj)
 		assert.Error(t, err, "unmarshaling invalid JSON should return an error")
 	})
 
 	t.Run("UnmarshalEmptyObject", func(t *testing.T) {
 		t.Parallel()
-		var obj UpdateAppInstallationsRequestWebsiteScript
+		var obj UpdateAppInstallationsRequestAppScript
 		err := json.Unmarshal([]byte(`{}`), &obj)
 		assert.NoError(t, err, "unmarshaling empty object should succeed")
 	})
@@ -3869,9 +3745,9 @@ func TestJSONMarshalingUpdateAppInstallationsRequestWebsiteScript(t *testing.T) 
 
 func TestRequiredNullableRoundTripAppInstallation(t *testing.T) {
 	requiredNullableKeys := []string{
+		"app_script",
 		"external_id",
 		"metadata",
-		"website_script",
 	}
 	marshalToMap := func(t *testing.T, obj *AppInstallation) map[string]json.RawMessage {
 		data, err := json.Marshal(obj)
@@ -3884,7 +3760,7 @@ func TestRequiredNullableRoundTripAppInstallation(t *testing.T) {
 	t.Run("NullPreserved", func(t *testing.T) {
 		t.Parallel()
 		var obj AppInstallation
-		require.NoError(t, json.Unmarshal([]byte(`{"external_id":null,"metadata":null,"website_script":null}`), &obj))
+		require.NoError(t, json.Unmarshal([]byte(`{"app_script":null,"external_id":null,"metadata":null}`), &obj))
 		result := marshalToMap(t, &obj)
 		for _, key := range requiredNullableKeys {
 			value, ok := result[key]
@@ -4145,17 +4021,17 @@ func TestStringAppInstallation(t *testing.T) {
 	})
 }
 
-func TestStringAppInstallationWebsiteScript(t *testing.T) {
+func TestStringAppInstallationAppScript(t *testing.T) {
 	t.Run("StringMethod", func(t *testing.T) {
 		t.Parallel()
-		obj := &AppInstallationWebsiteScript{}
+		obj := &AppInstallationAppScript{}
 		result := obj.String()
 		assert.NotEmpty(t, result, "String() should return a non-empty representation")
 	})
 
 	t.Run("StringMethod_NilReceiver", func(t *testing.T) {
 		t.Parallel()
-		var obj *AppInstallationWebsiteScript
+		var obj *AppInstallationAppScript
 		result := obj.String()
 		assert.Equal(t, "<nil>", result, "String() should return <nil> for nil receiver")
 	})
@@ -4241,17 +4117,17 @@ func TestStringPostAppInstallationDeletedPayload(t *testing.T) {
 	})
 }
 
-func TestStringUpdateAppInstallationsRequestWebsiteScript(t *testing.T) {
+func TestStringUpdateAppInstallationsRequestAppScript(t *testing.T) {
 	t.Run("StringMethod", func(t *testing.T) {
 		t.Parallel()
-		obj := &UpdateAppInstallationsRequestWebsiteScript{}
+		obj := &UpdateAppInstallationsRequestAppScript{}
 		result := obj.String()
 		assert.NotEmpty(t, result, "String() should return a non-empty representation")
 	})
 
 	t.Run("StringMethod_NilReceiver", func(t *testing.T) {
 		t.Parallel()
-		var obj *UpdateAppInstallationsRequestWebsiteScript
+		var obj *UpdateAppInstallationsRequestAppScript
 		result := obj.String()
 		assert.Equal(t, "<nil>", result, "String() should return <nil> for nil receiver")
 	})
@@ -4490,10 +4366,10 @@ func TestExtraPropertiesAppInstallation(t *testing.T) {
 	})
 }
 
-func TestExtraPropertiesAppInstallationWebsiteScript(t *testing.T) {
+func TestExtraPropertiesAppInstallationAppScript(t *testing.T) {
 	t.Run("GetExtraProperties", func(t *testing.T) {
 		t.Parallel()
-		obj := &AppInstallationWebsiteScript{}
+		obj := &AppInstallationAppScript{}
 		// Should not panic when calling GetExtraProperties()
 		defer func() {
 			if r := recover(); r != nil {
@@ -4507,7 +4383,7 @@ func TestExtraPropertiesAppInstallationWebsiteScript(t *testing.T) {
 
 	t.Run("GetExtraProperties_NilReceiver", func(t *testing.T) {
 		t.Parallel()
-		var obj *AppInstallationWebsiteScript
+		var obj *AppInstallationAppScript
 		extraProps := obj.GetExtraProperties()
 		assert.Nil(t, extraProps, "nil receiver should return nil without panicking")
 	})
@@ -4628,10 +4504,10 @@ func TestExtraPropertiesPostAppInstallationDeletedPayload(t *testing.T) {
 	})
 }
 
-func TestExtraPropertiesUpdateAppInstallationsRequestWebsiteScript(t *testing.T) {
+func TestExtraPropertiesUpdateAppInstallationsRequestAppScript(t *testing.T) {
 	t.Run("GetExtraProperties", func(t *testing.T) {
 		t.Parallel()
-		obj := &UpdateAppInstallationsRequestWebsiteScript{}
+		obj := &UpdateAppInstallationsRequestAppScript{}
 		// Should not panic when calling GetExtraProperties()
 		defer func() {
 			if r := recover(); r != nil {
@@ -4645,7 +4521,7 @@ func TestExtraPropertiesUpdateAppInstallationsRequestWebsiteScript(t *testing.T)
 
 	t.Run("GetExtraProperties_NilReceiver", func(t *testing.T) {
 		t.Parallel()
-		var obj *UpdateAppInstallationsRequestWebsiteScript
+		var obj *UpdateAppInstallationsRequestAppScript
 		extraProps := obj.GetExtraProperties()
 		assert.Nil(t, extraProps, "nil receiver should return nil without panicking")
 	})

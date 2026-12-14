@@ -563,62 +563,63 @@ func (r *RetrieveAppsRequest) SetID(id string) {
 var (
 	appFieldAccount                        = big.NewInt(1 << 0)
 	appFieldAPIKey                         = big.NewInt(1 << 1)
-	appFieldAppStoreDescription            = big.NewInt(1 << 2)
-	appFieldAppType                        = big.NewInt(1 << 3)
-	appFieldAverageReviewRating            = big.NewInt(1 << 4)
-	appFieldBannerImage                    = big.NewInt(1 << 5)
-	appFieldBaseURL                        = big.NewInt(1 << 6)
-	appFieldBusinessesCreatedCount         = big.NewInt(1 << 7)
-	appFieldBusinessesCreatedLogoURLs      = big.NewInt(1 << 8)
-	appFieldBusinessesWithRecentSalesCount = big.NewInt(1 << 9)
-	appFieldCategory                       = big.NewInt(1 << 10)
-	appFieldCreator                        = big.NewInt(1 << 11)
-	appFieldDashboardPath                  = big.NewInt(1 << 12)
-	appFieldDefaultAPIKey                  = big.NewInt(1 << 13)
-	appFieldDeployment                     = big.NewInt(1 << 14)
-	appFieldDescription                    = big.NewInt(1 << 15)
-	appFieldDiscoverPath                   = big.NewInt(1 << 16)
-	appFieldDomainID                       = big.NewInt(1 << 17)
-	appFieldDomains                        = big.NewInt(1 << 18)
-	appFieldElementsUsed                   = big.NewInt(1 << 19)
-	appFieldExperiencePath                 = big.NewInt(1 << 20)
-	appFieldHostedURL                      = big.NewInt(1 << 21)
-	appFieldIcon                           = big.NewInt(1 << 22)
-	appFieldID                             = big.NewInt(1 << 23)
-	appFieldImportedFromURL                = big.NewInt(1 << 24)
-	appFieldIsAppStoreListed               = big.NewInt(1 << 25)
-	appFieldIsWhopApp                      = big.NewInt(1 << 26)
-	appFieldLocalizedDescription           = big.NewInt(1 << 27)
-	appFieldLocalizedName                  = big.NewInt(1 << 28)
-	appFieldMarketplaceStatus              = big.NewInt(1 << 29)
-	appFieldMigratedFromWebsite            = big.NewInt(1 << 30)
-	appFieldName                           = big.NewInt(1 << 31)
-	appFieldOauthClientType                = big.NewInt(1 << 32)
-	appFieldOpenapiPath                    = big.NewInt(1 << 33)
-	appFieldOrigin                         = big.NewInt(1 << 34)
-	appFieldPerInstallSchedule             = big.NewInt(1 << 35)
-	appFieldPreviewToken                   = big.NewInt(1 << 36)
-	appFieldProductCategory                = big.NewInt(1 << 37)
-	appFieldProductID                      = big.NewInt(1 << 38)
-	appFieldProductionAndroidBuild         = big.NewInt(1 << 39)
-	appFieldProductionIosBuild             = big.NewInt(1 << 40)
-	appFieldProductionWebBuild             = big.NewInt(1 << 41)
-	appFieldPublishedReviewsCount          = big.NewInt(1 << 42)
-	appFieldRedirectURIs                   = big.NewInt(1 << 43)
-	appFieldRequestedPermissions           = big.NewInt(1 << 44)
-	appFieldRequiredScopes                 = big.NewInt(1 << 45)
-	appFieldRoute                          = big.NewInt(1 << 46)
-	appFieldSchedule                       = big.NewInt(1 << 47)
-	appFieldSecrets                        = big.NewInt(1 << 48)
-	appFieldSkillsPath                     = big.NewInt(1 << 49)
-	appFieldStatus                         = big.NewInt(1 << 50)
-	appFieldVerified                       = big.NewInt(1 << 51)
-	appFieldWebsiteScriptURL               = big.NewInt(1 << 52)
+	appFieldAppScriptURL                   = big.NewInt(1 << 2)
+	appFieldAppStoreDescription            = big.NewInt(1 << 3)
+	appFieldAppType                        = big.NewInt(1 << 4)
+	appFieldAverageReviewRating            = big.NewInt(1 << 5)
+	appFieldBannerImage                    = big.NewInt(1 << 6)
+	appFieldBaseURL                        = big.NewInt(1 << 7)
+	appFieldBusinessesCreatedCount         = big.NewInt(1 << 8)
+	appFieldBusinessesCreatedLogoURLs      = big.NewInt(1 << 9)
+	appFieldBusinessesWithRecentSalesCount = big.NewInt(1 << 10)
+	appFieldCategory                       = big.NewInt(1 << 11)
+	appFieldCreator                        = big.NewInt(1 << 12)
+	appFieldDashboardPath                  = big.NewInt(1 << 13)
+	appFieldDefaultAPIKey                  = big.NewInt(1 << 14)
+	appFieldDeployment                     = big.NewInt(1 << 15)
+	appFieldDescription                    = big.NewInt(1 << 16)
+	appFieldDiscoverPath                   = big.NewInt(1 << 17)
+	appFieldDomainID                       = big.NewInt(1 << 18)
+	appFieldDomains                        = big.NewInt(1 << 19)
+	appFieldElementsUsed                   = big.NewInt(1 << 20)
+	appFieldExperiencePath                 = big.NewInt(1 << 21)
+	appFieldHostedURL                      = big.NewInt(1 << 22)
+	appFieldIcon                           = big.NewInt(1 << 23)
+	appFieldID                             = big.NewInt(1 << 24)
+	appFieldImportedFromURL                = big.NewInt(1 << 25)
+	appFieldIsAppStoreListed               = big.NewInt(1 << 26)
+	appFieldIsWhopApp                      = big.NewInt(1 << 27)
+	appFieldLocalizedDescription           = big.NewInt(1 << 28)
+	appFieldLocalizedName                  = big.NewInt(1 << 29)
+	appFieldMarketplaceStatus              = big.NewInt(1 << 30)
+	appFieldMigratedFromWebsite            = big.NewInt(1 << 31)
+	appFieldName                           = big.NewInt(1 << 32)
+	appFieldOauthClientType                = big.NewInt(1 << 33)
+	appFieldOpenapiPath                    = big.NewInt(1 << 34)
+	appFieldOrigin                         = big.NewInt(1 << 35)
+	appFieldPerInstallSchedule             = big.NewInt(1 << 36)
+	appFieldPreviewToken                   = big.NewInt(1 << 37)
+	appFieldProductCategory                = big.NewInt(1 << 38)
+	appFieldProductID                      = big.NewInt(1 << 39)
+	appFieldProductionAndroidBuild         = big.NewInt(1 << 40)
+	appFieldProductionIosBuild             = big.NewInt(1 << 41)
+	appFieldProductionWebBuild             = big.NewInt(1 << 42)
+	appFieldPublishedReviewsCount          = big.NewInt(1 << 43)
+	appFieldRedirectURIs                   = big.NewInt(1 << 44)
+	appFieldRequestedPermissions           = big.NewInt(1 << 45)
+	appFieldRequiredScopes                 = big.NewInt(1 << 46)
+	appFieldRoute                          = big.NewInt(1 << 47)
+	appFieldSchedule                       = big.NewInt(1 << 48)
+	appFieldSecrets                        = big.NewInt(1 << 49)
+	appFieldSkillsPath                     = big.NewInt(1 << 50)
+	appFieldStatus                         = big.NewInt(1 << 51)
+	appFieldVerified                       = big.NewInt(1 << 52)
 )
 
 // appNullableFields maps the wire names of App's nullable fields (required or optional) to their field bits.
 var appNullableFields = map[string]*big.Int{
 	"api_key":                  appFieldAPIKey,
+	"app_script_url":           appFieldAppScriptURL,
 	"app_store_description":    appFieldAppStoreDescription,
 	"banner_image":             appFieldBannerImage,
 	"base_url":                 appFieldBaseURL,
@@ -647,7 +648,6 @@ var appNullableFields = map[string]*big.Int{
 	"schedule":                 appFieldSchedule,
 	"secrets":                  appFieldSecrets,
 	"skills_path":              appFieldSkillsPath,
-	"website_script_url":       appFieldWebsiteScriptURL,
 }
 
 type App struct {
@@ -655,6 +655,8 @@ type App struct {
 	Account *AccountParent `json:"account" url:"account"`
 	// Legacy app API key used to authenticate requests on the app's behalf. `null` when no key exists or the caller lacks the `developer:manage_api_key` permission.
 	APIKey *AppAPIKey `json:"api_key,omitempty" url:"api_key,omitempty"`
+	// The `https` address of the script Whop adds to the websites of each business that lets this app add its script, such as `https://cdn.example.com/pixel.js`. `null` if the app adds no script.
+	AppScriptURL *string `json:"app_script_url,omitempty" url:"app_script_url,omitempty"`
 	// Detailed description shown on the app store's in-depth app page, or `null` when none has been set.
 	AppStoreDescription *string `json:"app_store_description,omitempty" url:"app_store_description,omitempty"`
 	// The type of end-user the app is built for.
@@ -751,8 +753,6 @@ type App struct {
 	Status AppStatus `json:"status" url:"status"`
 	// Whether the app has been verified by Whop and is eligible for the featured apps section.
 	Verified bool `json:"verified" url:"verified"`
-	// The `https` address of the script Whop adds to the websites of each business that lets this app add its script, such as `https://cdn.example.com/pixel.js`. `null` if the app adds no script.
-	WebsiteScriptURL *string `json:"website_script_url,omitempty" url:"website_script_url,omitempty"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -773,6 +773,13 @@ func (a *App) GetAPIKey() *AppAPIKey {
 		return nil
 	}
 	return a.APIKey
+}
+
+func (a *App) GetAppScriptURL() *string {
+	if a == nil {
+		return nil
+	}
+	return a.AppScriptURL
 }
 
 func (a *App) GetAppStoreDescription() *string {
@@ -1125,13 +1132,6 @@ func (a *App) GetVerified() bool {
 	return a.Verified
 }
 
-func (a *App) GetWebsiteScriptURL() *string {
-	if a == nil {
-		return nil
-	}
-	return a.WebsiteScriptURL
-}
-
 func (a *App) GetExtraProperties() map[string]interface{} {
 	if a == nil {
 		return nil
@@ -1160,6 +1160,13 @@ func (a *App) SetAccount(account *AccountParent) {
 func (a *App) SetAPIKey(apiKey *AppAPIKey) {
 	a.APIKey = apiKey
 	a.require(appFieldAPIKey)
+}
+
+// SetAppScriptURL sets the AppScriptURL field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *App) SetAppScriptURL(appScriptURL *string) {
+	a.AppScriptURL = appScriptURL
+	a.require(appFieldAppScriptURL)
 }
 
 // SetAppStoreDescription sets the AppStoreDescription field and marks it as non-optional;
@@ -1510,13 +1517,6 @@ func (a *App) SetStatus(status AppStatus) {
 func (a *App) SetVerified(verified bool) {
 	a.Verified = verified
 	a.require(appFieldVerified)
-}
-
-// SetWebsiteScriptURL sets the WebsiteScriptURL field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (a *App) SetWebsiteScriptURL(websiteScriptURL *string) {
-	a.WebsiteScriptURL = websiteScriptURL
-	a.require(appFieldWebsiteScriptURL)
 }
 
 func (a *App) UnmarshalJSON(data []byte) error {
@@ -5747,36 +5747,38 @@ func (u *UpdatePermissionsAppsRequestRequestedPermissionsItem) String() string {
 
 var (
 	updateAppsRequestFieldID                       = big.NewInt(1 << 0)
-	updateAppsRequestFieldAppStoreDescription      = big.NewInt(1 << 1)
-	updateAppsRequestFieldAppType                  = big.NewInt(1 << 2)
-	updateAppsRequestFieldBaseURL                  = big.NewInt(1 << 3)
-	updateAppsRequestFieldCategoryID               = big.NewInt(1 << 4)
-	updateAppsRequestFieldDashboardPath            = big.NewInt(1 << 5)
-	updateAppsRequestFieldDescription              = big.NewInt(1 << 6)
-	updateAppsRequestFieldDiscoverPath             = big.NewInt(1 << 7)
-	updateAppsRequestFieldExperiencePath           = big.NewInt(1 << 8)
-	updateAppsRequestFieldIcon                     = big.NewInt(1 << 9)
-	updateAppsRequestFieldImportedFromURL          = big.NewInt(1 << 10)
-	updateAppsRequestFieldName                     = big.NewInt(1 << 11)
-	updateAppsRequestFieldOauthClientType          = big.NewInt(1 << 12)
-	updateAppsRequestFieldOpenapiPath              = big.NewInt(1 << 13)
-	updateAppsRequestFieldPerInstallSchedule       = big.NewInt(1 << 14)
-	updateAppsRequestFieldProductionAndroidBuildID = big.NewInt(1 << 15)
-	updateAppsRequestFieldProductionIosBuildID     = big.NewInt(1 << 16)
-	updateAppsRequestFieldProductionWebBuildID     = big.NewInt(1 << 17)
-	updateAppsRequestFieldRedirectURIs             = big.NewInt(1 << 18)
-	updateAppsRequestFieldRequiredScopes           = big.NewInt(1 << 19)
-	updateAppsRequestFieldRoute                    = big.NewInt(1 << 20)
-	updateAppsRequestFieldSchedule                 = big.NewInt(1 << 21)
-	updateAppsRequestFieldSecrets                  = big.NewInt(1 << 22)
-	updateAppsRequestFieldSkillsPath               = big.NewInt(1 << 23)
-	updateAppsRequestFieldStatus                   = big.NewInt(1 << 24)
-	updateAppsRequestFieldWebsiteScriptURL         = big.NewInt(1 << 25)
+	updateAppsRequestFieldAppScriptURL             = big.NewInt(1 << 1)
+	updateAppsRequestFieldAppStoreDescription      = big.NewInt(1 << 2)
+	updateAppsRequestFieldAppType                  = big.NewInt(1 << 3)
+	updateAppsRequestFieldBaseURL                  = big.NewInt(1 << 4)
+	updateAppsRequestFieldCategoryID               = big.NewInt(1 << 5)
+	updateAppsRequestFieldDashboardPath            = big.NewInt(1 << 6)
+	updateAppsRequestFieldDescription              = big.NewInt(1 << 7)
+	updateAppsRequestFieldDiscoverPath             = big.NewInt(1 << 8)
+	updateAppsRequestFieldExperiencePath           = big.NewInt(1 << 9)
+	updateAppsRequestFieldIcon                     = big.NewInt(1 << 10)
+	updateAppsRequestFieldImportedFromURL          = big.NewInt(1 << 11)
+	updateAppsRequestFieldName                     = big.NewInt(1 << 12)
+	updateAppsRequestFieldOauthClientType          = big.NewInt(1 << 13)
+	updateAppsRequestFieldOpenapiPath              = big.NewInt(1 << 14)
+	updateAppsRequestFieldPerInstallSchedule       = big.NewInt(1 << 15)
+	updateAppsRequestFieldProductionAndroidBuildID = big.NewInt(1 << 16)
+	updateAppsRequestFieldProductionIosBuildID     = big.NewInt(1 << 17)
+	updateAppsRequestFieldProductionWebBuildID     = big.NewInt(1 << 18)
+	updateAppsRequestFieldRedirectURIs             = big.NewInt(1 << 19)
+	updateAppsRequestFieldRequiredScopes           = big.NewInt(1 << 20)
+	updateAppsRequestFieldRoute                    = big.NewInt(1 << 21)
+	updateAppsRequestFieldSchedule                 = big.NewInt(1 << 22)
+	updateAppsRequestFieldSecrets                  = big.NewInt(1 << 23)
+	updateAppsRequestFieldSkillsPath               = big.NewInt(1 << 24)
+	updateAppsRequestFieldStatus                   = big.NewInt(1 << 25)
 )
 
 type UpdateAppsRequest struct {
 	// App ID (prefixed `app_`). Retrieval also accepts the app's claimed route, an active verified custom hostname, or its proxy domain id. A custom hostname returns `404` when its assignment is inactive or the app or its owning account is deleted.
 	ID string `json:"-" url:"-"`
+	// The `https` address of the script Whop adds to the websites of each business that lets this app add its script, such as `https://cdn.example.com/pixel.js`. Set to `null` to stop adding it.
+	AppScriptURL *string `json:"app_script_url,omitempty" url:"-"`
 	// The detailed description shown on the app store's in-depth app view page.
 	AppStoreDescription *string `json:"app_store_description,omitempty" url:"-"`
 	// The type of end-user the app is built for. Cannot be changed on an app whose type is already `website`.
@@ -5825,8 +5827,6 @@ type UpdateAppsRequest struct {
 	SkillsPath *string `json:"skills_path,omitempty" url:"-"`
 	// Controls whether the app is published on Whop discovery or accessible only through its direct link. Publishing requires a name, icon, and description.
 	Status *UpdateAppsRequestStatus `json:"status,omitempty" url:"-"`
-	// The `https` address of the script Whop adds to the websites of each business that lets this app add its script, such as `https://cdn.example.com/pixel.js`. Set to `null` to stop adding it.
-	WebsiteScriptURL *string `json:"website_script_url,omitempty" url:"-"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -5846,6 +5846,13 @@ func (u *UpdateAppsRequest) require(field *big.Int) {
 func (u *UpdateAppsRequest) SetID(id string) {
 	u.ID = id
 	u.require(updateAppsRequestFieldID)
+}
+
+// SetAppScriptURL sets the AppScriptURL field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateAppsRequest) SetAppScriptURL(appScriptURL *string) {
+	u.AppScriptURL = appScriptURL
+	u.require(updateAppsRequestFieldAppScriptURL)
 }
 
 // SetAppStoreDescription sets the AppStoreDescription field and marks it as non-optional;
@@ -6014,13 +6021,6 @@ func (u *UpdateAppsRequest) SetSkillsPath(skillsPath *string) {
 func (u *UpdateAppsRequest) SetStatus(status *UpdateAppsRequestStatus) {
 	u.Status = status
 	u.require(updateAppsRequestFieldStatus)
-}
-
-// SetWebsiteScriptURL sets the WebsiteScriptURL field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (u *UpdateAppsRequest) SetWebsiteScriptURL(websiteScriptURL *string) {
-	u.WebsiteScriptURL = websiteScriptURL
-	u.require(updateAppsRequestFieldWebsiteScriptURL)
 }
 
 func (u *UpdateAppsRequest) UnmarshalJSON(data []byte) error {

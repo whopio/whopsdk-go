@@ -161,6 +161,7 @@ const (
 	PermissionActionCustomEmojiUpdate                 PermissionAction = "custom_emoji:update"
 	PermissionActionDeveloperAppInstallationRead      PermissionAction = "developer:app_installation:read"
 	PermissionActionDeveloperAppInstallationUpdate    PermissionAction = "developer:app_installation:update"
+	PermissionActionDeveloperAppScriptCreate          PermissionAction = "developer:app_script:create"
 	PermissionActionDeveloperBasicRead                PermissionAction = "developer:basic:read"
 	PermissionActionDeveloperCreateApp                PermissionAction = "developer:create_app"
 	PermissionActionDeveloperLogsRead                 PermissionAction = "developer:logs:read"
@@ -171,7 +172,6 @@ const (
 	PermissionActionDeveloperManageWebhook            PermissionAction = "developer:manage_webhook"
 	PermissionActionDeveloperUpdateApp                PermissionAction = "developer:update_app"
 	PermissionActionDeveloperUpdateAppAuthorization   PermissionAction = "developer:update_app_authorization"
-	PermissionActionDeveloperWebsiteScriptCreate      PermissionAction = "developer:website_script:create"
 	PermissionActionDmsChannelManage                  PermissionAction = "dms:channel:manage"
 	PermissionActionDmsMessageManage                  PermissionAction = "dms:message:manage"
 	PermissionActionDmsRead                           PermissionAction = "dms:read"
@@ -589,6 +589,8 @@ func NewPermissionActionFromString(s string) (PermissionAction, error) {
 		return PermissionActionDeveloperAppInstallationRead, nil
 	case "developer:app_installation:update":
 		return PermissionActionDeveloperAppInstallationUpdate, nil
+	case "developer:app_script:create":
+		return PermissionActionDeveloperAppScriptCreate, nil
 	case "developer:basic:read":
 		return PermissionActionDeveloperBasicRead, nil
 	case "developer:create_app":
@@ -609,8 +611,6 @@ func NewPermissionActionFromString(s string) (PermissionAction, error) {
 		return PermissionActionDeveloperUpdateApp, nil
 	case "developer:update_app_authorization":
 		return PermissionActionDeveloperUpdateAppAuthorization, nil
-	case "developer:website_script:create":
-		return PermissionActionDeveloperWebsiteScriptCreate, nil
 	case "dms:channel:manage":
 		return PermissionActionDmsChannelManage, nil
 	case "dms:message:manage":

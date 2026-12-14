@@ -1176,6 +1176,13 @@ func TestEnumPermissionAction(t *testing.T) {
 		assert.Equal(t, PermissionAction("developer:app_installation:update"), val, "enum value should match expected wire value")
 	})
 
+	t.Run("NewFromString_developer_app_script_create", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewPermissionActionFromString("developer:app_script:create")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, PermissionAction("developer:app_script:create"), val, "enum value should match expected wire value")
+	})
+
 	t.Run("NewFromString_developer_basic_read", func(t *testing.T) {
 		t.Parallel()
 		val, err := NewPermissionActionFromString("developer:basic:read")
@@ -1244,13 +1251,6 @@ func TestEnumPermissionAction(t *testing.T) {
 		val, err := NewPermissionActionFromString("developer:update_app_authorization")
 		assert.NoError(t, err, "valid enum value should not return error")
 		assert.Equal(t, PermissionAction("developer:update_app_authorization"), val, "enum value should match expected wire value")
-	})
-
-	t.Run("NewFromString_developer_website_script_create", func(t *testing.T) {
-		t.Parallel()
-		val, err := NewPermissionActionFromString("developer:website_script:create")
-		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, PermissionAction("developer:website_script:create"), val, "enum value should match expected wire value")
 	})
 
 	t.Run("NewFromString_dms_channel_manage", func(t *testing.T) {
