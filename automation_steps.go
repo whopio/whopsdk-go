@@ -245,16 +245,19 @@ func (l *ListAutomationStepsRequest) SetBefore(before *string) {
 
 var (
 	previewAutomationStepsRequestFieldID                = big.NewInt(1 << 0)
-	previewAutomationStepsRequestFieldMemberID          = big.NewInt(1 << 1)
-	previewAutomationStepsRequestFieldTriggerResourceID = big.NewInt(1 << 2)
+	previewAutomationStepsRequestFieldAccountID         = big.NewInt(1 << 1)
+	previewAutomationStepsRequestFieldMemberID          = big.NewInt(1 << 2)
+	previewAutomationStepsRequestFieldTriggerResourceID = big.NewInt(1 << 3)
 )
 
 type PreviewAutomationStepsRequest struct {
 	// Automation step ID, prefixed `atos_`.
 	ID string `json:"-" url:"-"`
-	// The member to preview the step for, prefixed `mber_`.
-	MemberID string `json:"member_id" url:"-"`
-	// ID of the record the automation's trigger event was about for this member, such as a `pay_` payment.
+	// The account to preview for, prefixed `biz_`. Required without `member_id`.
+	AccountID *string `json:"account_id,omitempty" url:"-"`
+	// The member to preview the step for, prefixed `mber_`. Without one, the step previews with its code's `example`.
+	MemberID *string `json:"member_id,omitempty" url:"-"`
+	// ID of the record the automation's trigger event was about for this member, such as a `pay_` payment. Needs `member_id`.
 	TriggerResourceID *string `json:"trigger_resource_id,omitempty" url:"-"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
@@ -277,9 +280,16 @@ func (p *PreviewAutomationStepsRequest) SetID(id string) {
 	p.require(previewAutomationStepsRequestFieldID)
 }
 
+// SetAccountID sets the AccountID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PreviewAutomationStepsRequest) SetAccountID(accountID *string) {
+	p.AccountID = accountID
+	p.require(previewAutomationStepsRequestFieldAccountID)
+}
+
 // SetMemberID sets the MemberID field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PreviewAutomationStepsRequest) SetMemberID(memberID string) {
+func (p *PreviewAutomationStepsRequest) SetMemberID(memberID *string) {
 	p.MemberID = memberID
 	p.require(previewAutomationStepsRequestFieldMemberID)
 }

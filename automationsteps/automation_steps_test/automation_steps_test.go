@@ -218,8 +218,7 @@ func TestAutomationStepsPreviewWithWireMock(
 		option.WithToken("test-token"),
 	)
 	request := &whopsdk.PreviewAutomationStepsRequest{
-		ID:       "id",
-		MemberID: "mber_xxxxxxxxxxxxxx",
+		ID: "id",
 	}
 	_, invocationErr := client.AutomationSteps.Preview(
 		context.TODO(),

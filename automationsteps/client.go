@@ -234,7 +234,6 @@ func (c *Client) Update(
 //
 //	request := &whopsdk.PreviewAutomationStepsRequest{
 //	    ID: "id",
-//	    MemberID: "mber_xxxxxxxxxxxxxx",
 //	}
 //	client.AutomationSteps.Preview(
 //	    context.TODO(),

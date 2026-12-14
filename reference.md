@@ -10437,7 +10437,6 @@ Runs an `email`, `message` or `logic_branch` step's code for one member, as if t
 ```go
 request := &whopsdk.PreviewAutomationStepsRequest{
     ID: "id",
-    MemberID: "mber_xxxxxxxxxxxxxx",
 }
 client.AutomationSteps.Preview(
     context.TODO(),
@@ -10465,7 +10464,7 @@ client.AutomationSteps.Preview(
 <dl>
 <dd>
 
-**memberID:** `string` — The member to preview the step for, prefixed `mber_`.
+**accountID:** `*string` — The account to preview for, prefixed `biz_`. Required without `member_id`.
     
 </dd>
 </dl>
@@ -10473,7 +10472,15 @@ client.AutomationSteps.Preview(
 <dl>
 <dd>
 
-**triggerResourceID:** `*string` — ID of the record the automation's trigger event was about for this member, such as a `pay_` payment.
+**memberID:** `*string` — The member to preview the step for, prefixed `mber_`. Without one, the step previews with its code's `example`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**triggerResourceID:** `*string` — ID of the record the automation's trigger event was about for this member, such as a `pay_` payment. Needs `member_id`.
     
 </dd>
 </dl>
