@@ -4682,6 +4682,7 @@ func (a AccountPaymentControlsUndatedPendingReason) Ptr() *AccountPaymentControl
 var (
 	accountReserveControlFieldHoldPeriodDays = big.NewInt(1 << 0)
 	accountReserveControlFieldPercentage     = big.NewInt(1 << 1)
+	accountReserveControlFieldSetBy          = big.NewInt(1 << 2)
 )
 
 // accountReserveControlNullableFields maps the wire names of AccountReserveControl's nullable fields (required or optional) to their field bits.
@@ -4694,6 +4695,8 @@ type AccountReserveControl struct {
 	HoldPeriodDays int `json:"hold_period_days" url:"hold_period_days"`
 	// Percentage of incoming payment volume held in reserve. `null` when no reserve is applied.
 	Percentage *float64 `json:"percentage,omitempty" url:"percentage,omitempty"`
+	// Who sets this reserve. `whop` when Whop sets it. `platform` when the platform that covers this subaccount's negative balances set it with `PATCH /accounts/{id}`. Whop then leaves it alone. It goes back to Whop when the platform sends `whop`, Whop stops the cover, or Whop staff set another reserve.
+	SetBy AccountReserveControlSetBy `json:"set_by" url:"set_by"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -4714,6 +4717,13 @@ func (a *AccountReserveControl) GetPercentage() *float64 {
 		return nil
 	}
 	return a.Percentage
+}
+
+func (a *AccountReserveControl) GetSetBy() AccountReserveControlSetBy {
+	if a == nil {
+		return ""
+	}
+	return a.SetBy
 }
 
 func (a *AccountReserveControl) GetExtraProperties() map[string]interface{} {
@@ -4744,6 +4754,13 @@ func (a *AccountReserveControl) SetHoldPeriodDays(holdPeriodDays int) {
 func (a *AccountReserveControl) SetPercentage(percentage *float64) {
 	a.Percentage = percentage
 	a.require(accountReserveControlFieldPercentage)
+}
+
+// SetSetBy sets the SetBy field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AccountReserveControl) SetSetBy(setBy AccountReserveControlSetBy) {
+	a.SetBy = setBy
+	a.require(accountReserveControlFieldSetBy)
 }
 
 func (a *AccountReserveControl) UnmarshalJSON(data []byte) error {
@@ -4793,6 +4810,29 @@ func (a *AccountReserveControl) String() string {
 		return value
 	}
 	return fmt.Sprintf("%#v", a)
+}
+
+// Who sets this reserve. `whop` when Whop sets it. `platform` when the platform that covers this subaccount's negative balances set it with `PATCH /accounts/{id}`. Whop then leaves it alone. It goes back to Whop when the platform sends `whop`, Whop stops the cover, or Whop staff set another reserve.
+type AccountReserveControlSetBy string
+
+const (
+	AccountReserveControlSetByWhop     AccountReserveControlSetBy = "whop"
+	AccountReserveControlSetByPlatform AccountReserveControlSetBy = "platform"
+)
+
+func NewAccountReserveControlSetByFromString(s string) (AccountReserveControlSetBy, error) {
+	switch s {
+	case "whop":
+		return AccountReserveControlSetByWhop, nil
+	case "platform":
+		return AccountReserveControlSetByPlatform, nil
+	}
+	var t AccountReserveControlSetBy
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (a AccountReserveControlSetBy) Ptr() *AccountReserveControlSetBy {
+	return &a
 }
 
 var (
@@ -9895,11 +9935,14 @@ func (u UpdateAccountsRequestOpengraphImageVariant) Ptr() *UpdateAccountsRequest
 }
 
 var (
-	updateAccountsRequestPaymentControlsFieldResolutionCenterAutoRefund = big.NewInt(1 << 0)
+	updateAccountsRequestPaymentControlsFieldReserve                    = big.NewInt(1 << 0)
+	updateAccountsRequestPaymentControlsFieldResolutionCenterAutoRefund = big.NewInt(1 << 1)
 )
 
-// Payment controls to change. Only `resolution_center_auto_refund` can change. Whop ignores the other fields, so you can send back the object from `GET`. Requires the `payment:resolution_center` and `company:balance:read` scopes.
+// Payment controls to change. Only `resolution_center_auto_refund` and `reserve` can change. Whop ignores the other fields, so you can send back the object from `GET`. `resolution_center_auto_refund` requires the `payment:resolution_center` and `company:balance:read` scopes. `reserve` requires `company:balance:read`.
 type UpdateAccountsRequestPaymentControls struct {
+	// Who sets the subaccount's reserve, and the reserve itself. Send `set_by` `platform` with `percentage` to take the reserve, or `set_by` `whop` to hand it back to Whop. Only the platform that covers this subaccount's negative balances can change it, with its API key. Sending back the object from `GET` unchanged, or without `set_by`, changes nothing. A reserve applies to payments from now on and doesn't release funds already in reserve.
+	Reserve *UpdateAccountsRequestPaymentControlsReserve `json:"reserve,omitempty" url:"reserve,omitempty"`
 	// Settings for automatic refunds of Resolution Center cases. Fields you leave out keep their value. A threshold change while `locked` is `true` returns a `403`. You can send back the object from `GET` unchanged.
 	ResolutionCenterAutoRefund *UpdateAccountsRequestPaymentControlsResolutionCenterAutoRefund `json:"resolution_center_auto_refund,omitempty" url:"resolution_center_auto_refund,omitempty"`
 
@@ -9908,6 +9951,13 @@ type UpdateAccountsRequestPaymentControls struct {
 
 	extraProperties map[string]interface{}
 	rawJSON         json.RawMessage
+}
+
+func (u *UpdateAccountsRequestPaymentControls) GetReserve() *UpdateAccountsRequestPaymentControlsReserve {
+	if u == nil {
+		return nil
+	}
+	return u.Reserve
 }
 
 func (u *UpdateAccountsRequestPaymentControls) GetResolutionCenterAutoRefund() *UpdateAccountsRequestPaymentControlsResolutionCenterAutoRefund {
@@ -9931,6 +9981,13 @@ func (u *UpdateAccountsRequestPaymentControls) require(field *big.Int) {
 	}
 	next.Or(next, field)
 	u.explicitFields = next
+}
+
+// SetReserve sets the Reserve field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateAccountsRequestPaymentControls) SetReserve(reserve *UpdateAccountsRequestPaymentControlsReserve) {
+	u.Reserve = reserve
+	u.require(updateAccountsRequestPaymentControlsFieldReserve)
 }
 
 // SetResolutionCenterAutoRefund sets the ResolutionCenterAutoRefund field and marks it as non-optional;
@@ -9980,6 +10037,164 @@ func (u *UpdateAccountsRequestPaymentControls) String() string {
 		return value
 	}
 	return fmt.Sprintf("%#v", u)
+}
+
+var (
+	updateAccountsRequestPaymentControlsReserveFieldHoldPeriodDays = big.NewInt(1 << 0)
+	updateAccountsRequestPaymentControlsReserveFieldPercentage     = big.NewInt(1 << 1)
+	updateAccountsRequestPaymentControlsReserveFieldSetBy          = big.NewInt(1 << 2)
+)
+
+// updateAccountsRequestPaymentControlsReserveNullableFields maps the wire names of UpdateAccountsRequestPaymentControlsReserve's nullable fields (required or optional) to their field bits.
+var updateAccountsRequestPaymentControlsReserveNullableFields = map[string]*big.Int{
+	"hold_period_days": updateAccountsRequestPaymentControlsReserveFieldHoldPeriodDays,
+	"percentage":       updateAccountsRequestPaymentControlsReserveFieldPercentage,
+}
+
+// Who sets the subaccount's reserve, and the reserve itself. Send `set_by` `platform` with `percentage` to take the reserve, or `set_by` `whop` to hand it back to Whop. Only the platform that covers this subaccount's negative balances can change it, with its API key. Sending back the object from `GET` unchanged, or without `set_by`, changes nothing. A reserve applies to payments from now on and doesn't release funds already in reserve.
+type UpdateAccountsRequestPaymentControlsReserve struct {
+	// How many days each reserved amount is held before it is released, from `1` to `365`. Required when `percentage` is above `0`. Left out, the current hold period stays.
+	HoldPeriodDays *int `json:"hold_period_days,omitempty" url:"hold_period_days,omitempty"`
+	// The percentage of each payment held in reserve, from `0` to `100`, with at most one decimal place. `0` or `null` holds no reserve. Left out, the current percentage stays.
+	Percentage *float64 `json:"percentage,omitempty" url:"percentage,omitempty"`
+	// `platform` to set the reserve yourself. `whop` to let Whop set it again. With `whop`, Whop ignores `percentage` and `hold_period_days`.
+	SetBy UpdateAccountsRequestPaymentControlsReserveSetBy `json:"set_by" url:"set_by"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (u *UpdateAccountsRequestPaymentControlsReserve) GetHoldPeriodDays() *int {
+	if u == nil {
+		return nil
+	}
+	return u.HoldPeriodDays
+}
+
+func (u *UpdateAccountsRequestPaymentControlsReserve) GetPercentage() *float64 {
+	if u == nil {
+		return nil
+	}
+	return u.Percentage
+}
+
+func (u *UpdateAccountsRequestPaymentControlsReserve) GetSetBy() UpdateAccountsRequestPaymentControlsReserveSetBy {
+	if u == nil {
+		return ""
+	}
+	return u.SetBy
+}
+
+func (u *UpdateAccountsRequestPaymentControlsReserve) GetExtraProperties() map[string]interface{} {
+	if u == nil {
+		return nil
+	}
+	return u.extraProperties
+}
+
+func (u *UpdateAccountsRequestPaymentControlsReserve) require(field *big.Int) {
+	next := new(big.Int)
+	if u.explicitFields != nil {
+		next.Set(u.explicitFields)
+	}
+	next.Or(next, field)
+	u.explicitFields = next
+}
+
+// SetHoldPeriodDays sets the HoldPeriodDays field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateAccountsRequestPaymentControlsReserve) SetHoldPeriodDays(holdPeriodDays *int) {
+	u.HoldPeriodDays = holdPeriodDays
+	u.require(updateAccountsRequestPaymentControlsReserveFieldHoldPeriodDays)
+}
+
+// SetPercentage sets the Percentage field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateAccountsRequestPaymentControlsReserve) SetPercentage(percentage *float64) {
+	u.Percentage = percentage
+	u.require(updateAccountsRequestPaymentControlsReserveFieldPercentage)
+}
+
+// SetSetBy sets the SetBy field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateAccountsRequestPaymentControlsReserve) SetSetBy(setBy UpdateAccountsRequestPaymentControlsReserveSetBy) {
+	u.SetBy = setBy
+	u.require(updateAccountsRequestPaymentControlsReserveFieldSetBy)
+}
+
+func (u *UpdateAccountsRequestPaymentControlsReserve) UnmarshalJSON(data []byte) error {
+	type unmarshaler UpdateAccountsRequestPaymentControlsReserve
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*u = UpdateAccountsRequestPaymentControlsReserve(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *u)
+	if err != nil {
+		return err
+	}
+	u.extraProperties = extraProperties
+	presentFields, err := internal.ExplicitFieldsFromJSON(data, updateAccountsRequestPaymentControlsReserveNullableFields)
+	if err != nil {
+		return err
+	}
+	if presentFields != nil {
+		u.require(presentFields)
+	}
+	u.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (u *UpdateAccountsRequestPaymentControlsReserve) MarshalJSON() ([]byte, error) {
+	type embed UpdateAccountsRequestPaymentControlsReserve
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*u),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, u.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (u *UpdateAccountsRequestPaymentControlsReserve) String() string {
+	if u == nil {
+		return "<nil>"
+	}
+	if len(u.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(u.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(u); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", u)
+}
+
+// `platform` to set the reserve yourself. `whop` to let Whop set it again. With `whop`, Whop ignores `percentage` and `hold_period_days`.
+type UpdateAccountsRequestPaymentControlsReserveSetBy string
+
+const (
+	UpdateAccountsRequestPaymentControlsReserveSetByWhop     UpdateAccountsRequestPaymentControlsReserveSetBy = "whop"
+	UpdateAccountsRequestPaymentControlsReserveSetByPlatform UpdateAccountsRequestPaymentControlsReserveSetBy = "platform"
+)
+
+func NewUpdateAccountsRequestPaymentControlsReserveSetByFromString(s string) (UpdateAccountsRequestPaymentControlsReserveSetBy, error) {
+	switch s {
+	case "whop":
+		return UpdateAccountsRequestPaymentControlsReserveSetByWhop, nil
+	case "platform":
+		return UpdateAccountsRequestPaymentControlsReserveSetByPlatform, nil
+	}
+	var t UpdateAccountsRequestPaymentControlsReserveSetBy
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (u UpdateAccountsRequestPaymentControlsReserveSetBy) Ptr() *UpdateAccountsRequestPaymentControlsReserveSetBy {
+	return &u
 }
 
 var (
@@ -11624,7 +11839,7 @@ type UpdateAccountsRequest struct {
 	OtherBusinessDescription *string `json:"other_business_description,omitempty" url:"-"`
 	// The description of the industry type when industry_type is other.
 	OtherIndustryDescription *string `json:"other_industry_description,omitempty" url:"-"`
-	// Payment controls to change. Only `resolution_center_auto_refund` can change. Whop ignores the other fields, so you can send back the object from `GET`. Requires the `payment:resolution_center` and `company:balance:read` scopes.
+	// Payment controls to change. Only `resolution_center_auto_refund` and `reserve` can change. Whop ignores the other fields, so you can send back the object from `GET`. `resolution_center_auto_refund` requires the `payment:resolution_center` and `company:balance:read` scopes. `reserve` requires `company:balance:read`.
 	PaymentControls *UpdateAccountsRequestPaymentControls `json:"payment_controls,omitempty" url:"-"`
 	// The account's privacy policy document. PDF only. Pass a JSON object containing an `id` from [Create File](/api-reference/files/create-file), or `null` to remove it.
 	PrivacyPolicy *UpdateAccountsRequestPrivacyPolicy `json:"privacy_policy,omitempty" url:"-"`

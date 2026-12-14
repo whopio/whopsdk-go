@@ -12238,6 +12238,14 @@ func TestSettersAccountReserveControl(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetSetBy", func(t *testing.T) {
+		obj := &AccountReserveControl{}
+		var fernTestValueSetBy AccountReserveControlSetBy
+		obj.SetSetBy(fernTestValueSetBy)
+		assert.Equal(t, fernTestValueSetBy, obj.SetBy)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 }
 
 func TestGettersAccountReserveControl(t *testing.T) {
@@ -12297,6 +12305,29 @@ func TestGettersAccountReserveControl(t *testing.T) {
 		_ = obj.GetPercentage() // Should return zero value
 	})
 
+	t.Run("GetSetBy", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AccountReserveControl{}
+		var expected AccountReserveControlSetBy
+		obj.SetBy = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetSetBy(), "getter should return the property value")
+	})
+
+	t.Run("GetSetBy_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AccountReserveControl
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetSetBy() // Should return zero value
+	})
+
 }
 
 func TestSettersMarkExplicitAccountReserveControl(t *testing.T) {
@@ -12339,6 +12370,37 @@ func TestSettersMarkExplicitAccountReserveControl(t *testing.T) {
 
 		// Act
 		obj.SetPercentage(fernTestValuePercentage)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetSetBy_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AccountReserveControl{}
+		var fernTestValueSetBy AccountReserveControlSetBy
+
+		// Act
+		obj.SetSetBy(fernTestValueSetBy)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -19339,6 +19401,14 @@ func TestSettersMarkExplicitUpdateAccountsRequestOpengraphImage(t *testing.T) {
 }
 
 func TestSettersUpdateAccountsRequestPaymentControls(t *testing.T) {
+	t.Run("SetReserve", func(t *testing.T) {
+		obj := &UpdateAccountsRequestPaymentControls{}
+		var fernTestValueReserve *UpdateAccountsRequestPaymentControlsReserve
+		obj.SetReserve(fernTestValueReserve)
+		assert.Equal(t, fernTestValueReserve, obj.Reserve)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 	t.Run("SetResolutionCenterAutoRefund", func(t *testing.T) {
 		obj := &UpdateAccountsRequestPaymentControls{}
 		var fernTestValueResolutionCenterAutoRefund *UpdateAccountsRequestPaymentControlsResolutionCenterAutoRefund
@@ -19350,6 +19420,39 @@ func TestSettersUpdateAccountsRequestPaymentControls(t *testing.T) {
 }
 
 func TestGettersUpdateAccountsRequestPaymentControls(t *testing.T) {
+	t.Run("GetReserve", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &UpdateAccountsRequestPaymentControls{}
+		var expected *UpdateAccountsRequestPaymentControlsReserve
+		obj.Reserve = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetReserve(), "getter should return the property value")
+	})
+
+	t.Run("GetReserve_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &UpdateAccountsRequestPaymentControls{}
+		obj.Reserve = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetReserve(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetReserve_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *UpdateAccountsRequestPaymentControls
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetReserve() // Should return zero value
+	})
+
 	t.Run("GetResolutionCenterAutoRefund", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
@@ -19386,6 +19489,37 @@ func TestGettersUpdateAccountsRequestPaymentControls(t *testing.T) {
 }
 
 func TestSettersMarkExplicitUpdateAccountsRequestPaymentControls(t *testing.T) {
+	t.Run("SetReserve_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &UpdateAccountsRequestPaymentControls{}
+		var fernTestValueReserve *UpdateAccountsRequestPaymentControlsReserve
+
+		// Act
+		obj.SetReserve(fernTestValueReserve)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
 	t.Run("SetResolutionCenterAutoRefund_MarksExplicit", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
@@ -19394,6 +19528,221 @@ func TestSettersMarkExplicitUpdateAccountsRequestPaymentControls(t *testing.T) {
 
 		// Act
 		obj.SetResolutionCenterAutoRefund(fernTestValueResolutionCenterAutoRefund)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+}
+
+func TestSettersUpdateAccountsRequestPaymentControlsReserve(t *testing.T) {
+	t.Run("SetHoldPeriodDays", func(t *testing.T) {
+		obj := &UpdateAccountsRequestPaymentControlsReserve{}
+		var fernTestValueHoldPeriodDays *int
+		obj.SetHoldPeriodDays(fernTestValueHoldPeriodDays)
+		assert.Equal(t, fernTestValueHoldPeriodDays, obj.HoldPeriodDays)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetPercentage", func(t *testing.T) {
+		obj := &UpdateAccountsRequestPaymentControlsReserve{}
+		var fernTestValuePercentage *float64
+		obj.SetPercentage(fernTestValuePercentage)
+		assert.Equal(t, fernTestValuePercentage, obj.Percentage)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetSetBy", func(t *testing.T) {
+		obj := &UpdateAccountsRequestPaymentControlsReserve{}
+		var fernTestValueSetBy UpdateAccountsRequestPaymentControlsReserveSetBy
+		obj.SetSetBy(fernTestValueSetBy)
+		assert.Equal(t, fernTestValueSetBy, obj.SetBy)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+}
+
+func TestGettersUpdateAccountsRequestPaymentControlsReserve(t *testing.T) {
+	t.Run("GetHoldPeriodDays", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &UpdateAccountsRequestPaymentControlsReserve{}
+		var expected *int
+		obj.HoldPeriodDays = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetHoldPeriodDays(), "getter should return the property value")
+	})
+
+	t.Run("GetHoldPeriodDays_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &UpdateAccountsRequestPaymentControlsReserve{}
+		obj.HoldPeriodDays = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetHoldPeriodDays(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetHoldPeriodDays_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *UpdateAccountsRequestPaymentControlsReserve
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetHoldPeriodDays() // Should return zero value
+	})
+
+	t.Run("GetPercentage", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &UpdateAccountsRequestPaymentControlsReserve{}
+		var expected *float64
+		obj.Percentage = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetPercentage(), "getter should return the property value")
+	})
+
+	t.Run("GetPercentage_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &UpdateAccountsRequestPaymentControlsReserve{}
+		obj.Percentage = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetPercentage(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetPercentage_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *UpdateAccountsRequestPaymentControlsReserve
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetPercentage() // Should return zero value
+	})
+
+	t.Run("GetSetBy", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &UpdateAccountsRequestPaymentControlsReserve{}
+		var expected UpdateAccountsRequestPaymentControlsReserveSetBy
+		obj.SetBy = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetSetBy(), "getter should return the property value")
+	})
+
+	t.Run("GetSetBy_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *UpdateAccountsRequestPaymentControlsReserve
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetSetBy() // Should return zero value
+	})
+
+}
+
+func TestSettersMarkExplicitUpdateAccountsRequestPaymentControlsReserve(t *testing.T) {
+	t.Run("SetHoldPeriodDays_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &UpdateAccountsRequestPaymentControlsReserve{}
+		var fernTestValueHoldPeriodDays *int
+
+		// Act
+		obj.SetHoldPeriodDays(fernTestValueHoldPeriodDays)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetPercentage_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &UpdateAccountsRequestPaymentControlsReserve{}
+		var fernTestValuePercentage *float64
+
+		// Act
+		obj.SetPercentage(fernTestValuePercentage)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetSetBy_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &UpdateAccountsRequestPaymentControlsReserve{}
+		var fernTestValueSetBy UpdateAccountsRequestPaymentControlsReserveSetBy
+
+		// Act
+		obj.SetSetBy(fernTestValueSetBy)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -23845,6 +24194,39 @@ func TestJSONMarshalingUpdateAccountsRequestPaymentControls(t *testing.T) {
 	})
 }
 
+func TestJSONMarshalingUpdateAccountsRequestPaymentControlsReserve(t *testing.T) {
+	t.Run("MarshalUnmarshal", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &UpdateAccountsRequestPaymentControlsReserve{}
+
+		// Act - Marshal to JSON
+		data, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed")
+		assert.NotNil(t, data, "marshaled data should not be nil")
+		assert.NotEmpty(t, data, "marshaled data should not be empty")
+
+		// Unmarshal back and verify round-trip
+		var unmarshaled UpdateAccountsRequestPaymentControlsReserve
+		err = json.Unmarshal(data, &unmarshaled)
+		assert.NoError(t, err, "round-trip unmarshal should succeed")
+	})
+
+	t.Run("UnmarshalInvalidJSON", func(t *testing.T) {
+		t.Parallel()
+		var obj UpdateAccountsRequestPaymentControlsReserve
+		err := json.Unmarshal([]byte(`{invalid json}`), &obj)
+		assert.Error(t, err, "unmarshaling invalid JSON should return an error")
+	})
+
+	t.Run("UnmarshalEmptyObject", func(t *testing.T) {
+		t.Parallel()
+		var obj UpdateAccountsRequestPaymentControlsReserve
+		err := json.Unmarshal([]byte(`{}`), &obj)
+		assert.NoError(t, err, "unmarshaling empty object should succeed")
+	})
+}
+
 func TestJSONMarshalingUpdateAccountsRequestPaymentControlsResolutionCenterAutoRefund(t *testing.T) {
 	t.Run("MarshalUnmarshal", func(t *testing.T) {
 		t.Parallel()
@@ -24963,6 +25345,50 @@ func TestOptionalNullableRoundTripUpdateAccountsRequestBusinessAddress(t *testin
 	})
 }
 
+func TestOptionalNullableRoundTripUpdateAccountsRequestPaymentControlsReserve(t *testing.T) {
+	optionalNullableKeys := []string{
+		"hold_period_days",
+		"percentage",
+	}
+	marshalToMap := func(t *testing.T, obj *UpdateAccountsRequestPaymentControlsReserve) map[string]json.RawMessage {
+		data, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed")
+		var result map[string]json.RawMessage
+		require.NoError(t, json.Unmarshal(data, &result), "marshaled data should be a JSON object")
+		return result
+	}
+
+	t.Run("NullPreserved", func(t *testing.T) {
+		t.Parallel()
+		var obj UpdateAccountsRequestPaymentControlsReserve
+		require.NoError(t, json.Unmarshal([]byte(`{"hold_period_days":null,"percentage":null}`), &obj))
+		result := marshalToMap(t, &obj)
+		for _, key := range optionalNullableKeys {
+			value, ok := result[key]
+			require.True(t, ok, "optional nullable field %q received as null should be present in the output", key)
+			assert.Equal(t, "null", string(value), "optional nullable field %q received as null should be null in the output", key)
+		}
+	})
+
+	t.Run("AbsentStaysAbsent", func(t *testing.T) {
+		t.Parallel()
+		var obj UpdateAccountsRequestPaymentControlsReserve
+		require.NoError(t, json.Unmarshal([]byte(`{}`), &obj))
+		result := marshalToMap(t, &obj)
+		for _, key := range optionalNullableKeys {
+			assert.NotContains(t, result, key, "optional nullable field %q absent from the input should be absent from the output", key)
+		}
+	})
+
+	t.Run("FreshValueOmits", func(t *testing.T) {
+		t.Parallel()
+		result := marshalToMap(t, &UpdateAccountsRequestPaymentControlsReserve{})
+		for _, key := range optionalNullableKeys {
+			assert.NotContains(t, result, key, "optional nullable field %q should be omitted from a freshly constructed value", key)
+		}
+	})
+}
+
 func TestOptionalNullableRoundTripUpdateAccountsRequestPaymentControlsResolutionCenterAutoRefund(t *testing.T) {
 	optionalNullableKeys := []string{
 		"card_threshold_usd",
@@ -25721,6 +26147,22 @@ func TestStringUpdateAccountsRequestPaymentControls(t *testing.T) {
 	t.Run("StringMethod_NilReceiver", func(t *testing.T) {
 		t.Parallel()
 		var obj *UpdateAccountsRequestPaymentControls
+		result := obj.String()
+		assert.Equal(t, "<nil>", result, "String() should return <nil> for nil receiver")
+	})
+}
+
+func TestStringUpdateAccountsRequestPaymentControlsReserve(t *testing.T) {
+	t.Run("StringMethod", func(t *testing.T) {
+		t.Parallel()
+		obj := &UpdateAccountsRequestPaymentControlsReserve{}
+		result := obj.String()
+		assert.NotEmpty(t, result, "String() should return a non-empty representation")
+	})
+
+	t.Run("StringMethod_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *UpdateAccountsRequestPaymentControlsReserve
 		result := obj.String()
 		assert.Equal(t, "<nil>", result, "String() should return <nil> for nil receiver")
 	})
@@ -26642,6 +27084,35 @@ func TestEnumAccountPaymentControlsUndatedPendingReason(t *testing.T) {
 
 	t.Run("Ptr", func(t *testing.T) {
 		val, err := NewAccountPaymentControlsUndatedPendingReasonFromString("kyc_incomplete")
+		assert.NoError(t, err)
+		ptr := val.Ptr()
+		assert.NotNil(t, ptr)
+		assert.Equal(t, val, *ptr)
+	})
+}
+
+func TestEnumAccountReserveControlSetBy(t *testing.T) {
+	t.Run("NewFromString_whop", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountReserveControlSetByFromString("whop")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountReserveControlSetBy("whop"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_platform", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountReserveControlSetByFromString("platform")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountReserveControlSetBy("platform"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_Invalid", func(t *testing.T) {
+		_, err := NewAccountReserveControlSetByFromString("invalid_value_that_does_not_exist")
+		assert.Error(t, err)
+	})
+
+	t.Run("Ptr", func(t *testing.T) {
+		val, err := NewAccountReserveControlSetByFromString("whop")
 		assert.NoError(t, err)
 		ptr := val.Ptr()
 		assert.NotNil(t, ptr)
@@ -28917,6 +29388,35 @@ func TestEnumUpdateAccountsRequestOpengraphImageVariant(t *testing.T) {
 
 	t.Run("Ptr", func(t *testing.T) {
 		val, err := NewUpdateAccountsRequestOpengraphImageVariantFromString("white")
+		assert.NoError(t, err)
+		ptr := val.Ptr()
+		assert.NotNil(t, ptr)
+		assert.Equal(t, val, *ptr)
+	})
+}
+
+func TestEnumUpdateAccountsRequestPaymentControlsReserveSetBy(t *testing.T) {
+	t.Run("NewFromString_whop", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewUpdateAccountsRequestPaymentControlsReserveSetByFromString("whop")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, UpdateAccountsRequestPaymentControlsReserveSetBy("whop"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_platform", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewUpdateAccountsRequestPaymentControlsReserveSetByFromString("platform")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, UpdateAccountsRequestPaymentControlsReserveSetBy("platform"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_Invalid", func(t *testing.T) {
+		_, err := NewUpdateAccountsRequestPaymentControlsReserveSetByFromString("invalid_value_that_does_not_exist")
+		assert.Error(t, err)
+	})
+
+	t.Run("Ptr", func(t *testing.T) {
+		val, err := NewUpdateAccountsRequestPaymentControlsReserveSetByFromString("whop")
 		assert.NoError(t, err)
 		ptr := val.Ptr()
 		assert.NotNil(t, ptr)
@@ -31419,6 +31919,29 @@ func TestExtraPropertiesUpdateAccountsRequestPaymentControls(t *testing.T) {
 	t.Run("GetExtraProperties_NilReceiver", func(t *testing.T) {
 		t.Parallel()
 		var obj *UpdateAccountsRequestPaymentControls
+		extraProps := obj.GetExtraProperties()
+		assert.Nil(t, extraProps, "nil receiver should return nil without panicking")
+	})
+}
+
+func TestExtraPropertiesUpdateAccountsRequestPaymentControlsReserve(t *testing.T) {
+	t.Run("GetExtraProperties", func(t *testing.T) {
+		t.Parallel()
+		obj := &UpdateAccountsRequestPaymentControlsReserve{}
+		// Should not panic when calling GetExtraProperties()
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("GetExtraProperties() panicked: %v", r)
+			}
+		}()
+		extraProps := obj.GetExtraProperties()
+		// Result can be nil or an empty/non-empty map
+		_ = extraProps
+	})
+
+	t.Run("GetExtraProperties_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *UpdateAccountsRequestPaymentControlsReserve
 		extraProps := obj.GetExtraProperties()
 		assert.Nil(t, extraProps, "nil receiver should return nil without panicking")
 	})
