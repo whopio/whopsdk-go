@@ -247,6 +247,34 @@ func (l *ListOauthGrantsRequest) SetDirection(direction *ListOauthGrantsRequestD
 	l.require(listOauthGrantsRequestFieldDirection)
 }
 
+var (
+	revokeOauthGrantsRequestFieldID = big.NewInt(1 << 0)
+)
+
+type RevokeOauthGrantsRequest struct {
+	// The ID of the grant to revoke, prefixed `oag_`.
+	ID string `json:"-" url:"-"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+}
+
+func (r *RevokeOauthGrantsRequest) require(field *big.Int) {
+	next := new(big.Int)
+	if r.explicitFields != nil {
+		next.Set(r.explicitFields)
+	}
+	next.Or(next, field)
+	r.explicitFields = next
+}
+
+// SetID sets the ID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (r *RevokeOauthGrantsRequest) SetID(id string) {
+	r.ID = id
+	r.require(revokeOauthGrantsRequestFieldID)
+}
+
 // How `code_challenge` was derived. Only `S256` is accepted. Required with `code_challenge`.
 type CreateOauthGrantsRequestCodeChallengeMethod string
 

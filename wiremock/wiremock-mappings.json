@@ -19780,6 +19780,42 @@
       }
     },
     {
+      "id": "5ddbdc9a-c7e0-4053-bf04-b3419ebbd47f",
+      "name": "Revoke an OAuth Grant - default",
+      "request": {
+        "urlPathTemplate": "/users/me/oauth_grants/{id}/revoke",
+        "method": "POST",
+        "headers": {
+          "Authorization": {
+            "matches": "Bearer .+"
+          }
+        },
+        "pathParameters": {
+          "id": {
+            "equalTo": "id"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "{\n  \"account_id\": \"biz_xxxxxxxxxxxxxx\",\n  \"app_id\": \"app_xxxxxxxxxxxxxx\",\n  \"authorized_at\": \"2026-01-01T12:00:00.000Z\",\n  \"created_at\": \"2026-01-01T12:00:00.000Z\",\n  \"id\": \"oag_xxxxxxxxxxxxxx\",\n  \"redirect_url\": \"https://Booking.Shinetime.example:8443/oauth/Callback/\",\n  \"revoked_at\": \"2026-01-01T12:00:00.000Z\",\n  \"scopes\": [\n    \"email\"\n  ]\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "5ddbdc9a-c7e0-4053-bf04-b3419ebbd47f",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
       "id": "11ab17e0-e96a-4000-93ed-de0118c704c9",
       "name": "List - default",
       "request": {
@@ -20105,6 +20141,6 @@
     }
   ],
   "meta": {
-    "total": 561
+    "total": 562
   }
 }

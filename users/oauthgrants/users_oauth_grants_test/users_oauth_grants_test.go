@@ -130,3 +130,29 @@ func TestUsersOauthGrantsCreateWithWireMock(
 	require.NoError(t, invocationErr, "Client method call should succeed")
 	VerifyRequestCount(t, "TestUsersOauthGrantsCreateWithWireMock", "POST", "/users/me/oauth_grants", nil, 1)
 }
+
+func TestUsersOauthGrantsRevokeWithWireMock(
+	t *testing.T,
+) {
+	WireMockBaseURL := os.Getenv("WIREMOCK_URL")
+	if WireMockBaseURL == "" {
+		WireMockBaseURL = "http://localhost:8080"
+	}
+	client := client.NewWhop(
+		option.WithBaseURL(WireMockBaseURL),
+		option.WithToken("test-token"),
+	)
+	request := &users.RevokeOauthGrantsRequest{
+		ID: "id",
+	}
+	_, invocationErr := client.Users.OauthGrants.Revoke(
+		context.TODO(),
+		request,
+		option.WithHTTPHeader(
+			http.Header{"X-Test-Id": []string{"TestUsersOauthGrantsRevokeWithWireMock"}},
+		),
+	)
+
+	require.NoError(t, invocationErr, "Client method call should succeed")
+	VerifyRequestCount(t, "TestUsersOauthGrantsRevokeWithWireMock", "POST", "/users/me/oauth_grants/id/revoke", nil, 1)
+}

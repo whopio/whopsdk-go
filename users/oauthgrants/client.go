@@ -150,3 +150,30 @@ func (c *Client) Create(
 	}
 	return response.Body, nil
 }
+
+// Revokes one of the authenticated user's own OAuth grants. The app's refresh tokens stop working immediately. An access token the app already has stays valid until it expires, at most one hour later. The grant stays in the list with `revoked_at` set and no `scopes`. The app must ask the user to authorize it again to get access back. Revoking a grant that is already revoked changes nothing. A grant that belongs to another user returns 404. Requires a user session. An API key or an OAuth token is refused.
+//
+// Example:
+//
+//	request := &users.RevokeOauthGrantsRequest{
+//	    ID: "id",
+//	}
+//	client.Users.OauthGrants.Revoke(
+//	    context.TODO(),
+//	    request,
+//	)
+func (c *Client) Revoke(
+	ctx context.Context,
+	request *users.RevokeOauthGrantsRequest,
+	opts ...option.RequestOption,
+) (*whopsdk.OauthGrant, error) {
+	response, err := c.WithRawResponse.Revoke(
+		ctx,
+		request,
+		opts...,
+	)
+	if err != nil {
+		return nil, err
+	}
+	return response.Body, nil
+}
