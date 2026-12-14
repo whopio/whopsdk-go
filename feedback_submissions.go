@@ -11,17 +11,26 @@ import (
 )
 
 var (
-	createFeedbackSubmissionsRequestFieldAccountID = big.NewInt(1 << 0)
-	createFeedbackSubmissionsRequestFieldContent   = big.NewInt(1 << 1)
-	createFeedbackSubmissionsRequestFieldSource    = big.NewInt(1 << 2)
+	createFeedbackSubmissionsRequestFieldAccountID  = big.NewInt(1 << 0)
+	createFeedbackSubmissionsRequestFieldAppVersion = big.NewInt(1 << 1)
+	createFeedbackSubmissionsRequestFieldContent    = big.NewInt(1 << 2)
+	createFeedbackSubmissionsRequestFieldDevice     = big.NewInt(1 << 3)
+	createFeedbackSubmissionsRequestFieldOsVersion  = big.NewInt(1 << 4)
+	createFeedbackSubmissionsRequestFieldSource     = big.NewInt(1 << 5)
 )
 
 type CreateFeedbackSubmissionsRequest struct {
 	// The ID of the account the feedback is about (biz_...), if any. Recorded as context only; it does not require or grant access to that account.
 	AccountID *string `json:"account_id,omitempty" url:"-"`
+	// The version of the Whop app the feedback was sent from. Whop's iOS and Android apps set this field. Other sources cannot send it.
+	AppVersion *string `json:"app_version,omitempty" url:"-"`
 	// The problem or question in plain text, with enough context to act on. Leave out credentials, personal data, and payment details.
 	Content string `json:"content" url:"-"`
-	// What kind of submission this is. Use api_report_feedback for an issue or api_ask_question for an unanswered question. The other values are reserved for Whop's own clients: the hosted MCP server, the Whop CLI, and Whop AI chat.
+	// The model of the device the Whop app runs on. Whop's iOS and Android apps set this field. Other sources cannot send it.
+	Device *string `json:"device,omitempty" url:"-"`
+	// The version of the operating system the Whop app runs on. Whop's iOS and Android apps set this field. Other sources cannot send it.
+	OsVersion *string `json:"os_version,omitempty" url:"-"`
+	// What kind of submission this is. Use api_report_feedback for an issue or api_ask_question for an unanswered question. The other values are reserved for Whop's own clients. These are the hosted MCP server, the Whop CLI, Whop AI chat, and the Whop iOS and Android apps.
 	Source CreateFeedbackSubmissionsRequestSource `json:"source" url:"-"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
@@ -44,11 +53,32 @@ func (c *CreateFeedbackSubmissionsRequest) SetAccountID(accountID *string) {
 	c.require(createFeedbackSubmissionsRequestFieldAccountID)
 }
 
+// SetAppVersion sets the AppVersion field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateFeedbackSubmissionsRequest) SetAppVersion(appVersion *string) {
+	c.AppVersion = appVersion
+	c.require(createFeedbackSubmissionsRequestFieldAppVersion)
+}
+
 // SetContent sets the Content field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
 func (c *CreateFeedbackSubmissionsRequest) SetContent(content string) {
 	c.Content = content
 	c.require(createFeedbackSubmissionsRequestFieldContent)
+}
+
+// SetDevice sets the Device field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateFeedbackSubmissionsRequest) SetDevice(device *string) {
+	c.Device = device
+	c.require(createFeedbackSubmissionsRequestFieldDevice)
+}
+
+// SetOsVersion sets the OsVersion field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateFeedbackSubmissionsRequest) SetOsVersion(osVersion *string) {
+	c.OsVersion = osVersion
+	c.require(createFeedbackSubmissionsRequestFieldOsVersion)
 }
 
 // SetSource sets the Source field and marks it as non-optional;
@@ -79,18 +109,20 @@ func (c *CreateFeedbackSubmissionsRequest) MarshalJSON() ([]byte, error) {
 	return json.Marshal(explicitMarshaler)
 }
 
-// What kind of submission this is. Use api_report_feedback for an issue or api_ask_question for an unanswered question. The other values are reserved for Whop's own clients: the hosted MCP server, the Whop CLI, and Whop AI chat.
+// What kind of submission this is. Use api_report_feedback for an issue or api_ask_question for an unanswered question. The other values are reserved for Whop's own clients. These are the hosted MCP server, the Whop CLI, Whop AI chat, and the Whop iOS and Android apps.
 type CreateFeedbackSubmissionsRequestSource string
 
 const (
-	CreateFeedbackSubmissionsRequestSourceMcpReportFeedback    CreateFeedbackSubmissionsRequestSource = "mcp_report_feedback"
-	CreateFeedbackSubmissionsRequestSourceMcpAskQuestion       CreateFeedbackSubmissionsRequestSource = "mcp_ask_question"
-	CreateFeedbackSubmissionsRequestSourceCliReportFeedback    CreateFeedbackSubmissionsRequestSource = "cli_report_feedback"
-	CreateFeedbackSubmissionsRequestSourceCliAskQuestion       CreateFeedbackSubmissionsRequestSource = "cli_ask_question"
-	CreateFeedbackSubmissionsRequestSourceAiChatReportFeedback CreateFeedbackSubmissionsRequestSource = "ai_chat_report_feedback"
-	CreateFeedbackSubmissionsRequestSourceAiChatAskQuestion    CreateFeedbackSubmissionsRequestSource = "ai_chat_ask_question"
-	CreateFeedbackSubmissionsRequestSourceAPIReportFeedback    CreateFeedbackSubmissionsRequestSource = "api_report_feedback"
-	CreateFeedbackSubmissionsRequestSourceAPIAskQuestion       CreateFeedbackSubmissionsRequestSource = "api_ask_question"
+	CreateFeedbackSubmissionsRequestSourceMcpReportFeedback     CreateFeedbackSubmissionsRequestSource = "mcp_report_feedback"
+	CreateFeedbackSubmissionsRequestSourceMcpAskQuestion        CreateFeedbackSubmissionsRequestSource = "mcp_ask_question"
+	CreateFeedbackSubmissionsRequestSourceCliReportFeedback     CreateFeedbackSubmissionsRequestSource = "cli_report_feedback"
+	CreateFeedbackSubmissionsRequestSourceCliAskQuestion        CreateFeedbackSubmissionsRequestSource = "cli_ask_question"
+	CreateFeedbackSubmissionsRequestSourceAiChatReportFeedback  CreateFeedbackSubmissionsRequestSource = "ai_chat_report_feedback"
+	CreateFeedbackSubmissionsRequestSourceAiChatAskQuestion     CreateFeedbackSubmissionsRequestSource = "ai_chat_ask_question"
+	CreateFeedbackSubmissionsRequestSourceAPIReportFeedback     CreateFeedbackSubmissionsRequestSource = "api_report_feedback"
+	CreateFeedbackSubmissionsRequestSourceAPIAskQuestion        CreateFeedbackSubmissionsRequestSource = "api_ask_question"
+	CreateFeedbackSubmissionsRequestSourceIosReportFeedback     CreateFeedbackSubmissionsRequestSource = "ios_report_feedback"
+	CreateFeedbackSubmissionsRequestSourceAndroidReportFeedback CreateFeedbackSubmissionsRequestSource = "android_report_feedback"
 )
 
 func NewCreateFeedbackSubmissionsRequestSourceFromString(s string) (CreateFeedbackSubmissionsRequestSource, error) {
@@ -111,6 +143,10 @@ func NewCreateFeedbackSubmissionsRequestSourceFromString(s string) (CreateFeedba
 		return CreateFeedbackSubmissionsRequestSourceAPIReportFeedback, nil
 	case "api_ask_question":
 		return CreateFeedbackSubmissionsRequestSourceAPIAskQuestion, nil
+	case "ios_report_feedback":
+		return CreateFeedbackSubmissionsRequestSourceIosReportFeedback, nil
+	case "android_report_feedback":
+		return CreateFeedbackSubmissionsRequestSourceAndroidReportFeedback, nil
 	}
 	var t CreateFeedbackSubmissionsRequestSource
 	return "", fmt.Errorf("%s is not a valid %T", s, t)

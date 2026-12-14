@@ -22810,6 +22810,14 @@ client.FeedbackSubmissions.Create(
 <dl>
 <dd>
 
+**appVersion:** `*string` — The version of the Whop app the feedback was sent from. Whop's iOS and Android apps set this field. Other sources cannot send it.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
 **content:** `string` — The problem or question in plain text, with enough context to act on. Leave out credentials, personal data, and payment details.
     
 </dd>
@@ -22818,7 +22826,23 @@ client.FeedbackSubmissions.Create(
 <dl>
 <dd>
 
-**source:** `whopsdk.CreateFeedbackSubmissionsRequestSource` — What kind of submission this is. Use api_report_feedback for an issue or api_ask_question for an unanswered question. The other values are reserved for Whop's own clients: the hosted MCP server, the Whop CLI, and Whop AI chat.
+**device:** `*string` — The model of the device the Whop app runs on. Whop's iOS and Android apps set this field. Other sources cannot send it.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**osVersion:** `*string` — The version of the operating system the Whop app runs on. Whop's iOS and Android apps set this field. Other sources cannot send it.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**source:** `whopsdk.CreateFeedbackSubmissionsRequestSource` — What kind of submission this is. Use api_report_feedback for an issue or api_ask_question for an unanswered question. The other values are reserved for Whop's own clients. These are the hosted MCP server, the Whop CLI, Whop AI chat, and the Whop iOS and Android apps.
     
 </dd>
 </dl>

@@ -19,11 +19,35 @@ func TestSettersCreateFeedbackSubmissionsRequest(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetAppVersion", func(t *testing.T) {
+		obj := &CreateFeedbackSubmissionsRequest{}
+		var fernTestValueAppVersion *string
+		obj.SetAppVersion(fernTestValueAppVersion)
+		assert.Equal(t, fernTestValueAppVersion, obj.AppVersion)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 	t.Run("SetContent", func(t *testing.T) {
 		obj := &CreateFeedbackSubmissionsRequest{}
 		var fernTestValueContent string
 		obj.SetContent(fernTestValueContent)
 		assert.Equal(t, fernTestValueContent, obj.Content)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetDevice", func(t *testing.T) {
+		obj := &CreateFeedbackSubmissionsRequest{}
+		var fernTestValueDevice *string
+		obj.SetDevice(fernTestValueDevice)
+		assert.Equal(t, fernTestValueDevice, obj.Device)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetOsVersion", func(t *testing.T) {
+		obj := &CreateFeedbackSubmissionsRequest{}
+		var fernTestValueOsVersion *string
+		obj.SetOsVersion(fernTestValueOsVersion)
+		assert.Equal(t, fernTestValueOsVersion, obj.OsVersion)
 		assert.NotNil(t, obj.explicitFields)
 	})
 
@@ -69,6 +93,37 @@ func TestSettersMarkExplicitCreateFeedbackSubmissionsRequest(t *testing.T) {
 		// It verifies that setting a field via setter allows successful JSON round-trip
 	})
 
+	t.Run("SetAppVersion_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateFeedbackSubmissionsRequest{}
+		var fernTestValueAppVersion *string
+
+		// Act
+		obj.SetAppVersion(fernTestValueAppVersion)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
 	t.Run("SetContent_MarksExplicit", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
@@ -77,6 +132,68 @@ func TestSettersMarkExplicitCreateFeedbackSubmissionsRequest(t *testing.T) {
 
 		// Act
 		obj.SetContent(fernTestValueContent)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetDevice_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateFeedbackSubmissionsRequest{}
+		var fernTestValueDevice *string
+
+		// Act
+		obj.SetDevice(fernTestValueDevice)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetOsVersion_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateFeedbackSubmissionsRequest{}
+		var fernTestValueOsVersion *string
+
+		// Act
+		obj.SetOsVersion(fernTestValueOsVersion)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -370,6 +487,20 @@ func TestEnumCreateFeedbackSubmissionsRequestSource(t *testing.T) {
 		val, err := NewCreateFeedbackSubmissionsRequestSourceFromString("api_ask_question")
 		assert.NoError(t, err, "valid enum value should not return error")
 		assert.Equal(t, CreateFeedbackSubmissionsRequestSource("api_ask_question"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_ios_report_feedback", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewCreateFeedbackSubmissionsRequestSourceFromString("ios_report_feedback")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, CreateFeedbackSubmissionsRequestSource("ios_report_feedback"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_android_report_feedback", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewCreateFeedbackSubmissionsRequestSourceFromString("android_report_feedback")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, CreateFeedbackSubmissionsRequestSource("android_report_feedback"), val, "enum value should match expected wire value")
 	})
 
 	t.Run("NewFromString_Invalid", func(t *testing.T) {
