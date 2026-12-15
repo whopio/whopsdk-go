@@ -10513,6 +10513,89 @@ func (u *UpdatePaymentsRequestLineItemsItemVariantProduct) String() string {
 	return fmt.Sprintf("%#v", u)
 }
 
+type UpdatePaymentsRequestMetadataValue struct {
+	String  string
+	Double  float64
+	Boolean bool
+
+	typ string
+}
+
+func (u *UpdatePaymentsRequestMetadataValue) GetString() string {
+	if u == nil {
+		return ""
+	}
+	return u.String
+}
+
+func (u *UpdatePaymentsRequestMetadataValue) GetDouble() float64 {
+	if u == nil {
+		return 0
+	}
+	return u.Double
+}
+
+func (u *UpdatePaymentsRequestMetadataValue) GetBoolean() bool {
+	if u == nil {
+		return false
+	}
+	return u.Boolean
+}
+
+func (u *UpdatePaymentsRequestMetadataValue) UnmarshalJSON(data []byte) error {
+	var valueString string
+	if err := json.Unmarshal(data, &valueString); err == nil {
+		u.typ = "String"
+		u.String = valueString
+		return nil
+	}
+	var valueDouble float64
+	if err := json.Unmarshal(data, &valueDouble); err == nil {
+		u.typ = "Double"
+		u.Double = valueDouble
+		return nil
+	}
+	var valueBoolean bool
+	if err := json.Unmarshal(data, &valueBoolean); err == nil {
+		u.typ = "Boolean"
+		u.Boolean = valueBoolean
+		return nil
+	}
+	return fmt.Errorf("%s cannot be deserialized as a %T", data, u)
+}
+
+func (u UpdatePaymentsRequestMetadataValue) MarshalJSON() ([]byte, error) {
+	if u.typ == "String" || u.String != "" {
+		return json.Marshal(u.String)
+	}
+	if u.typ == "Double" || u.Double != 0 {
+		return json.Marshal(u.Double)
+	}
+	if u.typ == "Boolean" || u.Boolean != false {
+		return json.Marshal(u.Boolean)
+	}
+	return nil, fmt.Errorf("type %T does not include a non-empty union type", u)
+}
+
+type UpdatePaymentsRequestMetadataValueVisitor interface {
+	VisitString(string) error
+	VisitDouble(float64) error
+	VisitBoolean(bool) error
+}
+
+func (u *UpdatePaymentsRequestMetadataValue) Accept(visitor UpdatePaymentsRequestMetadataValueVisitor) error {
+	if u.typ == "String" || u.String != "" {
+		return visitor.VisitString(u.String)
+	}
+	if u.typ == "Double" || u.Double != 0 {
+		return visitor.VisitDouble(u.Double)
+	}
+	if u.typ == "Boolean" || u.Boolean != false {
+		return visitor.VisitBoolean(u.Boolean)
+	}
+	return fmt.Errorf("type %T does not include a non-empty union type", u)
+}
+
 var (
 	updatePaymentsRequestShippingAddressFieldCity       = big.NewInt(1 << 0)
 	updatePaymentsRequestShippingAddressFieldCountry    = big.NewInt(1 << 1)
@@ -10724,8 +10807,9 @@ func (u *UpdatePaymentsRequestShippingAddress) String() string {
 var (
 	updatePaymentsRequestFieldID              = big.NewInt(1 << 0)
 	updatePaymentsRequestFieldLineItems       = big.NewInt(1 << 1)
-	updatePaymentsRequestFieldReturnURL       = big.NewInt(1 << 2)
-	updatePaymentsRequestFieldShippingAddress = big.NewInt(1 << 3)
+	updatePaymentsRequestFieldMetadata        = big.NewInt(1 << 2)
+	updatePaymentsRequestFieldReturnURL       = big.NewInt(1 << 3)
+	updatePaymentsRequestFieldShippingAddress = big.NewInt(1 << 4)
 )
 
 type UpdatePaymentsRequest struct {
@@ -10733,6 +10817,8 @@ type UpdatePaymentsRequest struct {
 	ID string `json:"-" url:"-"`
 	// The payment's line items. Send every line already on the payment back by `id`. On a paid payment that isn't `card_present`, `variant_id` moves a line to another variant of the same product. The payment must have a `shipping_address`. Lines can change only in the 30 minutes after the membership's first paid payment, or after this payment when it has no membership. The new variant must be one-time. It must have the same `initial_price`, `currency`, `application_fee_amount`, `tax_type` and `expiration_days` as the line's variant. When the payment has a promo code, the promo code must apply to both variants or to neither of them. The line keeps the amounts it was charged. The new variant gives up stock for the line's quantity, and the old variant gets that stock back. The membership's items move to the new variant too. A paid payment can't add or remove lines. A paid payment with a refund, a dispute or a shipment can't change its lines. A `card_present` payment taken in the US in USD adds lines with `variant` after the card is read. On an open payment, update within 30 seconds of the card read, before the reader confirms it. On a `capture: false` payment, update before you capture it for the new `total`. Added lines can be kept by `id`, added with `variant`, or removed by leaving them out. Added lines aren't taxed.
 	LineItems []*UpdatePaymentsRequestLineItemsItem `json:"line_items,omitempty" url:"-"`
+	// Changes to the payment's own key-value data, merged key by key: a value sets the key and null removes it. Keys left out are unchanged. At most 50 keys, with keys up to 100 characters and text values up to 500. Keys Whop manages are refused.
+	Metadata map[string]*UpdatePaymentsRequestMetadataValue `json:"metadata,omitempty" url:"-"`
 	// Where the buyer continues after completing an off-site step. An absolute https URL without credentials, at most 2,048 characters. Only for payments created with a `confirmation_token`, and only until the buyer has returned. Omit it to leave it unchanged.
 	ReturnURL *string `json:"return_url,omitempty" url:"-"`
 	// The complete new shipping address. It replaces the current address as a whole and is never merged with it. Send every field the address should have, including the ones that are not changing. Any field you leave out is cleared: sending only `city` leaves an address with nothing but a city. Pass null to remove the address, or omit `shipping_address` to leave it unchanged. It cannot change once a shipment exists for the payment. It can change only in the 30 minutes after the membership's first paid payment, or after this payment when it has no membership.
@@ -10763,6 +10849,13 @@ func (u *UpdatePaymentsRequest) SetID(id string) {
 func (u *UpdatePaymentsRequest) SetLineItems(lineItems []*UpdatePaymentsRequestLineItemsItem) {
 	u.LineItems = lineItems
 	u.require(updatePaymentsRequestFieldLineItems)
+}
+
+// SetMetadata sets the Metadata field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdatePaymentsRequest) SetMetadata(metadata map[string]*UpdatePaymentsRequestMetadataValue) {
+	u.Metadata = metadata
+	u.require(updatePaymentsRequestFieldMetadata)
 }
 
 // SetReturnURL sets the ReturnURL field and marks it as non-optional;
