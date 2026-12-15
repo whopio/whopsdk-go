@@ -2497,6 +2497,15 @@ const (
 	RecommendedActionTypeSaveCancellingMembers       RecommendedActionType = "save_cancelling_members"
 	RecommendedActionTypeCrossSellAfterFirstPurchase RecommendedActionType = "cross_sell_after_first_purchase"
 	RecommendedActionTypeNurtureCapturedLeads        RecommendedActionType = "nurture_captured_leads"
+	RecommendedActionTypeWelcomeNewMembers           RecommendedActionType = "welcome_new_members"
+	RecommendedActionTypeEncourageLessonProgress     RecommendedActionType = "encourage_lesson_progress"
+	RecommendedActionTypeFollowUpRefunds             RecommendedActionType = "follow_up_refunds"
+	RecommendedActionTypeRespondToDisputes           RecommendedActionType = "respond_to_disputes"
+	RecommendedActionTypeAcknowledgeResolutionCases  RecommendedActionType = "acknowledge_resolution_cases"
+	RecommendedActionTypeFollowUpDecidedCases        RecommendedActionType = "follow_up_decided_cases"
+	RecommendedActionTypeAnnounceNewInvoices         RecommendedActionType = "announce_new_invoices"
+	RecommendedActionTypeCollectPastDueInvoices      RecommendedActionType = "collect_past_due_invoices"
+	RecommendedActionTypeThankInvoicePayers          RecommendedActionType = "thank_invoice_payers"
 	RecommendedActionTypeImproveLandingPage          RecommendedActionType = "improve_landing_page"
 	RecommendedActionTypeFixBrokenWebsite            RecommendedActionType = "fix_broken_website"
 	RecommendedActionTypeImproveSeo                  RecommendedActionType = "improve_seo"
@@ -2541,6 +2550,24 @@ func NewRecommendedActionTypeFromString(s string) (RecommendedActionType, error)
 		return RecommendedActionTypeCrossSellAfterFirstPurchase, nil
 	case "nurture_captured_leads":
 		return RecommendedActionTypeNurtureCapturedLeads, nil
+	case "welcome_new_members":
+		return RecommendedActionTypeWelcomeNewMembers, nil
+	case "encourage_lesson_progress":
+		return RecommendedActionTypeEncourageLessonProgress, nil
+	case "follow_up_refunds":
+		return RecommendedActionTypeFollowUpRefunds, nil
+	case "respond_to_disputes":
+		return RecommendedActionTypeRespondToDisputes, nil
+	case "acknowledge_resolution_cases":
+		return RecommendedActionTypeAcknowledgeResolutionCases, nil
+	case "follow_up_decided_cases":
+		return RecommendedActionTypeFollowUpDecidedCases, nil
+	case "announce_new_invoices":
+		return RecommendedActionTypeAnnounceNewInvoices, nil
+	case "collect_past_due_invoices":
+		return RecommendedActionTypeCollectPastDueInvoices, nil
+	case "thank_invoice_payers":
+		return RecommendedActionTypeThankInvoicePayers, nil
 	case "improve_landing_page":
 		return RecommendedActionTypeImproveLandingPage, nil
 	case "fix_broken_website":
