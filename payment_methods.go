@@ -11,18 +11,15 @@ import (
 )
 
 var (
-	deletePaymentMethodRequestFieldID        = big.NewInt(1 << 0)
-	deletePaymentMethodRequestFieldMemberID  = big.NewInt(1 << 1)
-	deletePaymentMethodRequestFieldAccountID = big.NewInt(1 << 2)
+	deletePaymentMethodRequestFieldID       = big.NewInt(1 << 0)
+	deletePaymentMethodRequestFieldMemberID = big.NewInt(1 << 1)
 )
 
 type DeletePaymentMethodRequest struct {
-	// The unique identifier of the payment method to delete.
+	// The ID of the payment method, prefixed `payt_`.
 	ID string `json:"-" url:"-"`
-	// The unique identifier of the member. Provide either this or account_id, not both. Omit both to address your own saved payment methods.
+	// The member whose wallet to remove the payment method from, prefixed `mber_`.
 	MemberID *string `json:"-" url:"member_id,omitempty"`
-	// The unique identifier of the company. Provide either this or member_id, not both. Omit both to address your own saved payment methods.
-	AccountID *string `json:"-" url:"account_id,omitempty"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -51,63 +48,61 @@ func (d *DeletePaymentMethodRequest) SetMemberID(memberID *string) {
 	d.require(deletePaymentMethodRequestFieldMemberID)
 }
 
-// SetAccountID sets the AccountID field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (d *DeletePaymentMethodRequest) SetAccountID(accountID *string) {
-	d.AccountID = accountID
-	d.require(deletePaymentMethodRequestFieldAccountID)
-}
-
 var (
-	listPaymentMethodsRequestFieldAfter              = big.NewInt(1 << 0)
-	listPaymentMethodsRequestFieldBefore             = big.NewInt(1 << 1)
-	listPaymentMethodsRequestFieldFirst              = big.NewInt(1 << 2)
-	listPaymentMethodsRequestFieldLast               = big.NewInt(1 << 3)
-	listPaymentMethodsRequestFieldMemberID           = big.NewInt(1 << 4)
-	listPaymentMethodsRequestFieldDirection          = big.NewInt(1 << 5)
-	listPaymentMethodsRequestFieldCreatedBefore      = big.NewInt(1 << 6)
-	listPaymentMethodsRequestFieldCreatedAfter       = big.NewInt(1 << 7)
-	listPaymentMethodsRequestFieldFutureUsage        = big.NewInt(1 << 8)
-	listPaymentMethodsRequestFieldPaymentMethodTypes = big.NewInt(1 << 9)
-	listPaymentMethodsRequestFieldCardBrands         = big.NewInt(1 << 10)
-	listPaymentMethodsRequestFieldCardFundingTypes   = big.NewInt(1 << 11)
-	listPaymentMethodsRequestFieldHasPayerDocument   = big.NewInt(1 << 12)
-	listPaymentMethodsRequestFieldExpired            = big.NewInt(1 << 13)
-	listPaymentMethodsRequestFieldBroken             = big.NewInt(1 << 14)
-	listPaymentMethodsRequestFieldAccountID          = big.NewInt(1 << 15)
+	listPaymentMethodsRequestFieldMemberID           = big.NewInt(1 << 0)
+	listPaymentMethodsRequestFieldAccountID          = big.NewInt(1 << 1)
+	listPaymentMethodsRequestFieldCreatedBefore      = big.NewInt(1 << 2)
+	listPaymentMethodsRequestFieldCreatedAfter       = big.NewInt(1 << 3)
+	listPaymentMethodsRequestFieldFutureUsage        = big.NewInt(1 << 4)
+	listPaymentMethodsRequestFieldPaymentMethodTypes = big.NewInt(1 << 5)
+	listPaymentMethodsRequestFieldCardBrands         = big.NewInt(1 << 6)
+	listPaymentMethodsRequestFieldCardFundingTypes   = big.NewInt(1 << 7)
+	listPaymentMethodsRequestFieldHasPayerDocument   = big.NewInt(1 << 8)
+	listPaymentMethodsRequestFieldExpired            = big.NewInt(1 << 9)
+	listPaymentMethodsRequestFieldBroken             = big.NewInt(1 << 10)
+	listPaymentMethodsRequestFieldOrder              = big.NewInt(1 << 11)
+	listPaymentMethodsRequestFieldDirection          = big.NewInt(1 << 12)
+	listPaymentMethodsRequestFieldFirst              = big.NewInt(1 << 13)
+	listPaymentMethodsRequestFieldAfter              = big.NewInt(1 << 14)
+	listPaymentMethodsRequestFieldLast               = big.NewInt(1 << 15)
+	listPaymentMethodsRequestFieldBefore             = big.NewInt(1 << 16)
 )
 
 type ListPaymentMethodsRequest struct {
-	// Returns the elements in the list that come after the specified cursor.
-	After *string `json:"-" url:"after,omitempty"`
-	// Returns the elements in the list that come before the specified cursor.
-	Before *string `json:"-" url:"before,omitempty"`
-	// Returns the first _n_ elements from the list.
-	First *int `json:"-" url:"first,omitempty"`
-	// Returns the last _n_ elements from the list.
-	Last *int `json:"-" url:"last,omitempty"`
-	// The unique identifier of the member to list payment methods for. Omit this and account_id to list your own saved payment methods.
-	MemberID  *string    `json:"-" url:"member_id,omitempty"`
-	Direction *Direction `json:"-" url:"direction,omitempty"`
-	// Only return payment methods created before this timestamp.
-	CreatedBefore *time.Time `json:"-" url:"created_before,omitempty"`
-	// Only return payment methods created after this timestamp.
-	CreatedAfter *time.Time        `json:"-" url:"created_after,omitempty"`
-	FutureUsage  *FutureUsageTypes `json:"-" url:"future_usage,omitempty"`
-	// Only return payment methods of these types. Pass the eligible `type` values from the payment method types catalogue so the list holds nothing the purchase cannot take. An empty list returns no payment methods.
-	PaymentMethodTypes []*PaymentMethodTypes `json:"-" url:"payment_method_types,omitempty"`
-	// Only return cards on these networks, such as the networks the seller accepts. Payment methods that are not cards are unaffected.
-	CardBrands []*CardBrands `json:"-" url:"card_brands,omitempty"`
-	// Only return cards funded this way. A card whose funding could not be determined is excluded, and payment methods that are not cards are unaffected.
-	CardFundingTypes []*CardFundingTypes `json:"-" url:"card_funding_types,omitempty"`
-	// Filter cards by whether they carry the payer identity document their payment provider requires. Payment methods that are not cards are unaffected.
-	HasPayerDocument *bool `json:"-" url:"has_payer_document,omitempty"`
-	// Filter by expiry. Only a card can expire, so `false` keeps every payment method that is not past its expiration month and `true` returns expired cards alone.
-	Expired *bool `json:"-" url:"expired,omitempty"`
-	// Filter by whether the stored credential has permanently stopped charging, such as a vault entry its provider closed.
-	Broken *bool `json:"-" url:"broken,omitempty"`
-	// The unique identifier of the company. Provide either this or member_id, not both. Omit both to address your own saved payment methods.
+	// The member whose wallet to list, prefixed `mber_`. Provide this or `account_id`, not both.
+	MemberID *string `json:"-" url:"member_id,omitempty"`
+	// The account whose own wallet to list, prefixed `biz_`. Provide this or `member_id`, not both.
 	AccountID *string `json:"-" url:"account_id,omitempty"`
+	// Only payment methods saved before this ISO 8601 timestamp.
+	CreatedBefore *time.Time `json:"-" url:"created_before,omitempty"`
+	// Only payment methods saved after this ISO 8601 timestamp.
+	CreatedAfter *time.Time `json:"-" url:"created_after,omitempty"`
+	// Only payment methods that can be charged this way. `on_session` leaves out saved Apple Pay and Google Pay cards. They cannot be charged again while the buyer is present. `off_session` keeps every saved payment method.
+	FutureUsage *ListPaymentMethodsRequestFutureUsage `json:"-" url:"future_usage,omitempty"`
+	// Only payment methods of these types. Pass the eligible `type` values from the payment method types catalogue, so the list holds only methods the purchase can take.
+	PaymentMethodTypes []*PaymentMethodTypes `json:"-" url:"payment_method_types,omitempty"`
+	// Only cards on these networks, such as the networks the seller accepts. Payment methods that are not cards are not filtered.
+	CardBrands []*CardBrands `json:"-" url:"card_brands,omitempty"`
+	// Only cards funded this way. A card with an unknown funding type is left out. Payment methods that are not cards are not filtered.
+	CardFundingTypes []*CardFundingTypes `json:"-" url:"card_funding_types,omitempty"`
+	// Filter cards by whether they have the payer identity document that their payment provider requires. Payment methods that are not cards are not filtered.
+	HasPayerDocument *bool `json:"-" url:"has_payer_document,omitempty"`
+	// Filter by expiry. Only a card can expire. `false` keeps every payment method that is not past its expiration month, and `true` returns only expired cards.
+	Expired *bool `json:"-" url:"expired,omitempty"`
+	// Filter by whether the saved payment method can no longer be charged, such as a vault entry that its provider closed.
+	Broken *bool `json:"-" url:"broken,omitempty"`
+	// The field to sort by.
+	Order *ListPaymentMethodsRequestOrder `json:"-" url:"order,omitempty"`
+	// The sort direction.
+	Direction *ListPaymentMethodsRequestDirection `json:"-" url:"direction,omitempty"`
+	// Number of results to return from the start of the range.
+	First *int `json:"-" url:"first,omitempty"`
+	// Return results after this cursor. Use `page_info.end_cursor` from the previous response to fetch the next page.
+	After *string `json:"-" url:"after,omitempty"`
+	// Number of results to return from the end of the range.
+	Last *int `json:"-" url:"last,omitempty"`
+	// Return results before this cursor. Use `page_info.start_cursor` from the previous response to fetch the previous page.
+	Before *string `json:"-" url:"before,omitempty"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -122,34 +117,6 @@ func (l *ListPaymentMethodsRequest) require(field *big.Int) {
 	l.explicitFields = next
 }
 
-// SetAfter sets the After field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (l *ListPaymentMethodsRequest) SetAfter(after *string) {
-	l.After = after
-	l.require(listPaymentMethodsRequestFieldAfter)
-}
-
-// SetBefore sets the Before field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (l *ListPaymentMethodsRequest) SetBefore(before *string) {
-	l.Before = before
-	l.require(listPaymentMethodsRequestFieldBefore)
-}
-
-// SetFirst sets the First field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (l *ListPaymentMethodsRequest) SetFirst(first *int) {
-	l.First = first
-	l.require(listPaymentMethodsRequestFieldFirst)
-}
-
-// SetLast sets the Last field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (l *ListPaymentMethodsRequest) SetLast(last *int) {
-	l.Last = last
-	l.require(listPaymentMethodsRequestFieldLast)
-}
-
 // SetMemberID sets the MemberID field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
 func (l *ListPaymentMethodsRequest) SetMemberID(memberID *string) {
@@ -157,11 +124,11 @@ func (l *ListPaymentMethodsRequest) SetMemberID(memberID *string) {
 	l.require(listPaymentMethodsRequestFieldMemberID)
 }
 
-// SetDirection sets the Direction field and marks it as non-optional;
+// SetAccountID sets the AccountID field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (l *ListPaymentMethodsRequest) SetDirection(direction *Direction) {
-	l.Direction = direction
-	l.require(listPaymentMethodsRequestFieldDirection)
+func (l *ListPaymentMethodsRequest) SetAccountID(accountID *string) {
+	l.AccountID = accountID
+	l.require(listPaymentMethodsRequestFieldAccountID)
 }
 
 // SetCreatedBefore sets the CreatedBefore field and marks it as non-optional;
@@ -180,7 +147,7 @@ func (l *ListPaymentMethodsRequest) SetCreatedAfter(createdAfter *time.Time) {
 
 // SetFutureUsage sets the FutureUsage field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (l *ListPaymentMethodsRequest) SetFutureUsage(futureUsage *FutureUsageTypes) {
+func (l *ListPaymentMethodsRequest) SetFutureUsage(futureUsage *ListPaymentMethodsRequestFutureUsage) {
 	l.FutureUsage = futureUsage
 	l.require(listPaymentMethodsRequestFieldFutureUsage)
 }
@@ -227,11 +194,46 @@ func (l *ListPaymentMethodsRequest) SetBroken(broken *bool) {
 	l.require(listPaymentMethodsRequestFieldBroken)
 }
 
-// SetAccountID sets the AccountID field and marks it as non-optional;
+// SetOrder sets the Order field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (l *ListPaymentMethodsRequest) SetAccountID(accountID *string) {
-	l.AccountID = accountID
-	l.require(listPaymentMethodsRequestFieldAccountID)
+func (l *ListPaymentMethodsRequest) SetOrder(order *ListPaymentMethodsRequestOrder) {
+	l.Order = order
+	l.require(listPaymentMethodsRequestFieldOrder)
+}
+
+// SetDirection sets the Direction field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *ListPaymentMethodsRequest) SetDirection(direction *ListPaymentMethodsRequestDirection) {
+	l.Direction = direction
+	l.require(listPaymentMethodsRequestFieldDirection)
+}
+
+// SetFirst sets the First field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *ListPaymentMethodsRequest) SetFirst(first *int) {
+	l.First = first
+	l.require(listPaymentMethodsRequestFieldFirst)
+}
+
+// SetAfter sets the After field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *ListPaymentMethodsRequest) SetAfter(after *string) {
+	l.After = after
+	l.require(listPaymentMethodsRequestFieldAfter)
+}
+
+// SetLast sets the Last field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *ListPaymentMethodsRequest) SetLast(last *int) {
+	l.Last = last
+	l.require(listPaymentMethodsRequestFieldLast)
+}
+
+// SetBefore sets the Before field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *ListPaymentMethodsRequest) SetBefore(before *string) {
+	l.Before = before
+	l.require(listPaymentMethodsRequestFieldBefore)
 }
 
 var (
@@ -241,11 +243,11 @@ var (
 )
 
 type RetrievePaymentMethodsRequest struct {
-	// The unique identifier of the payment method.
+	// The ID of the payment method, prefixed `payt_`.
 	ID string `json:"-" url:"-"`
-	// The unique identifier of the member. Provide either this or account_id, not both. Omit both to address your own saved payment methods.
+	// The member whose wallet holds the payment method, prefixed `mber_`. Provide this or `account_id`, not both.
 	MemberID *string `json:"-" url:"member_id,omitempty"`
-	// The unique identifier of the company. Provide either this or member_id, not both. Omit both to address your own saved payment methods.
+	// The account whose own wallet holds the payment method, prefixed `biz_`. Provide this or `member_id`, not both.
 	AccountID *string `json:"-" url:"account_id,omitempty"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
@@ -280,6 +282,144 @@ func (r *RetrievePaymentMethodsRequest) SetMemberID(memberID *string) {
 func (r *RetrievePaymentMethodsRequest) SetAccountID(accountID *string) {
 	r.AccountID = accountID
 	r.require(retrievePaymentMethodsRequestFieldAccountID)
+}
+
+var (
+	basePaymentMethodFieldCreatedAt         = big.NewInt(1 << 0)
+	basePaymentMethodFieldIcons             = big.NewInt(1 << 1)
+	basePaymentMethodFieldID                = big.NewInt(1 << 2)
+	basePaymentMethodFieldPaymentMethodType = big.NewInt(1 << 3)
+)
+
+type BasePaymentMethod struct {
+	// When the payment method was saved, as an ISO 8601 timestamp.
+	CreatedAt string `json:"created_at" url:"created_at"`
+	// Every rendition of the icon for this payment method. A saved card has the icon of its brand, such as Visa, and not the generic card icon.
+	Icons *PaymentMethodIcons `json:"icons" url:"icons"`
+	// The ID of the saved payment method, prefixed `payt_`.
+	ID string `json:"id" url:"id"`
+	// The type of payment method saved, such as `card` or `us_bank_account`.
+	PaymentMethodType PaymentMethodTypes `json:"payment_method_type" url:"payment_method_type"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (b *BasePaymentMethod) GetCreatedAt() string {
+	if b == nil {
+		return ""
+	}
+	return b.CreatedAt
+}
+
+func (b *BasePaymentMethod) GetIcons() *PaymentMethodIcons {
+	if b == nil {
+		return nil
+	}
+	return b.Icons
+}
+
+func (b *BasePaymentMethod) GetID() string {
+	if b == nil {
+		return ""
+	}
+	return b.ID
+}
+
+func (b *BasePaymentMethod) GetPaymentMethodType() PaymentMethodTypes {
+	if b == nil {
+		return ""
+	}
+	return b.PaymentMethodType
+}
+
+func (b *BasePaymentMethod) GetExtraProperties() map[string]interface{} {
+	if b == nil {
+		return nil
+	}
+	return b.extraProperties
+}
+
+func (b *BasePaymentMethod) require(field *big.Int) {
+	next := new(big.Int)
+	if b.explicitFields != nil {
+		next.Set(b.explicitFields)
+	}
+	next.Or(next, field)
+	b.explicitFields = next
+}
+
+// SetCreatedAt sets the CreatedAt field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (b *BasePaymentMethod) SetCreatedAt(createdAt string) {
+	b.CreatedAt = createdAt
+	b.require(basePaymentMethodFieldCreatedAt)
+}
+
+// SetIcons sets the Icons field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (b *BasePaymentMethod) SetIcons(icons *PaymentMethodIcons) {
+	b.Icons = icons
+	b.require(basePaymentMethodFieldIcons)
+}
+
+// SetID sets the ID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (b *BasePaymentMethod) SetID(id string) {
+	b.ID = id
+	b.require(basePaymentMethodFieldID)
+}
+
+// SetPaymentMethodType sets the PaymentMethodType field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (b *BasePaymentMethod) SetPaymentMethodType(paymentMethodType PaymentMethodTypes) {
+	b.PaymentMethodType = paymentMethodType
+	b.require(basePaymentMethodFieldPaymentMethodType)
+}
+
+func (b *BasePaymentMethod) UnmarshalJSON(data []byte) error {
+	type unmarshaler BasePaymentMethod
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*b = BasePaymentMethod(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *b)
+	if err != nil {
+		return err
+	}
+	b.extraProperties = extraProperties
+	b.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (b *BasePaymentMethod) MarshalJSON() ([]byte, error) {
+	type embed BasePaymentMethod
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*b),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, b.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (b *BasePaymentMethod) String() string {
+	if b == nil {
+		return "<nil>"
+	}
+	if len(b.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(b.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(b); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", b)
 }
 
 // Possible card brands that a payment token can have
@@ -475,43 +615,497 @@ func (c CardFundingTypes) Ptr() *CardFundingTypes {
 	return &c
 }
 
-// How a payment method will be charged after the buyer leaves — the same vocabulary as a confirmation token's setup_future_usage.
-type FutureUsageTypes string
-
-const (
-	FutureUsageTypesOffSession FutureUsageTypes = "off_session"
-	FutureUsageTypesOnSession  FutureUsageTypes = "on_session"
+var (
+	cardPaymentMethodFieldCard              = big.NewInt(1 << 0)
+	cardPaymentMethodFieldCreatedAt         = big.NewInt(1 << 1)
+	cardPaymentMethodFieldHasPayerDocument  = big.NewInt(1 << 2)
+	cardPaymentMethodFieldIcons             = big.NewInt(1 << 3)
+	cardPaymentMethodFieldID                = big.NewInt(1 << 4)
+	cardPaymentMethodFieldPaymentMethodType = big.NewInt(1 << 5)
 )
 
-func NewFutureUsageTypesFromString(s string) (FutureUsageTypes, error) {
-	switch s {
-	case "off_session":
-		return FutureUsageTypesOffSession, nil
-	case "on_session":
-		return FutureUsageTypesOnSession, nil
+type CardPaymentMethod struct {
+	// The brand, last four digits, and expiration of the card.
+	Card *PaymentMethodCard `json:"card" url:"card"`
+	// When the payment method was saved, as an ISO 8601 timestamp.
+	CreatedAt string `json:"created_at" url:"created_at"`
+	// Whether the card has the payer identity document that its payment provider requires.
+	HasPayerDocument bool `json:"has_payer_document" url:"has_payer_document"`
+	// Every rendition of the icon for this payment method. A saved card has the icon of its brand, such as Visa, and not the generic card icon.
+	Icons *PaymentMethodIcons `json:"icons" url:"icons"`
+	// The ID of the saved payment method, prefixed `payt_`.
+	ID string `json:"id" url:"id"`
+	// The type of payment method saved, such as `card` or `us_bank_account`.
+	PaymentMethodType PaymentMethodTypes `json:"payment_method_type" url:"payment_method_type"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (c *CardPaymentMethod) GetCard() *PaymentMethodCard {
+	if c == nil {
+		return nil
 	}
-	var t FutureUsageTypes
-	return "", fmt.Errorf("%s is not a valid %T", s, t)
+	return c.Card
 }
 
-func (f FutureUsageTypes) Ptr() *FutureUsageTypes {
-	return &f
+func (c *CardPaymentMethod) GetCreatedAt() string {
+	if c == nil {
+		return ""
+	}
+	return c.CreatedAt
 }
 
+func (c *CardPaymentMethod) GetHasPayerDocument() bool {
+	if c == nil {
+		return false
+	}
+	return c.HasPayerDocument
+}
+
+func (c *CardPaymentMethod) GetIcons() *PaymentMethodIcons {
+	if c == nil {
+		return nil
+	}
+	return c.Icons
+}
+
+func (c *CardPaymentMethod) GetID() string {
+	if c == nil {
+		return ""
+	}
+	return c.ID
+}
+
+func (c *CardPaymentMethod) GetPaymentMethodType() PaymentMethodTypes {
+	if c == nil {
+		return ""
+	}
+	return c.PaymentMethodType
+}
+
+func (c *CardPaymentMethod) GetExtraProperties() map[string]interface{} {
+	if c == nil {
+		return nil
+	}
+	return c.extraProperties
+}
+
+func (c *CardPaymentMethod) require(field *big.Int) {
+	next := new(big.Int)
+	if c.explicitFields != nil {
+		next.Set(c.explicitFields)
+	}
+	next.Or(next, field)
+	c.explicitFields = next
+}
+
+// SetCard sets the Card field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CardPaymentMethod) SetCard(card *PaymentMethodCard) {
+	c.Card = card
+	c.require(cardPaymentMethodFieldCard)
+}
+
+// SetCreatedAt sets the CreatedAt field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CardPaymentMethod) SetCreatedAt(createdAt string) {
+	c.CreatedAt = createdAt
+	c.require(cardPaymentMethodFieldCreatedAt)
+}
+
+// SetHasPayerDocument sets the HasPayerDocument field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CardPaymentMethod) SetHasPayerDocument(hasPayerDocument bool) {
+	c.HasPayerDocument = hasPayerDocument
+	c.require(cardPaymentMethodFieldHasPayerDocument)
+}
+
+// SetIcons sets the Icons field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CardPaymentMethod) SetIcons(icons *PaymentMethodIcons) {
+	c.Icons = icons
+	c.require(cardPaymentMethodFieldIcons)
+}
+
+// SetID sets the ID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CardPaymentMethod) SetID(id string) {
+	c.ID = id
+	c.require(cardPaymentMethodFieldID)
+}
+
+// SetPaymentMethodType sets the PaymentMethodType field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CardPaymentMethod) SetPaymentMethodType(paymentMethodType PaymentMethodTypes) {
+	c.PaymentMethodType = paymentMethodType
+	c.require(cardPaymentMethodFieldPaymentMethodType)
+}
+
+func (c *CardPaymentMethod) UnmarshalJSON(data []byte) error {
+	type unmarshaler CardPaymentMethod
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*c = CardPaymentMethod(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *c)
+	if err != nil {
+		return err
+	}
+	c.extraProperties = extraProperties
+	c.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (c *CardPaymentMethod) MarshalJSON() ([]byte, error) {
+	type embed CardPaymentMethod
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*c),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, c.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (c *CardPaymentMethod) String() string {
+	if c == nil {
+		return "<nil>"
+	}
+	if len(c.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(c.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(c); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", c)
+}
+
+var (
+	cashappPaymentMethodFieldCashapp           = big.NewInt(1 << 0)
+	cashappPaymentMethodFieldCreatedAt         = big.NewInt(1 << 1)
+	cashappPaymentMethodFieldIcons             = big.NewInt(1 << 2)
+	cashappPaymentMethodFieldID                = big.NewInt(1 << 3)
+	cashappPaymentMethodFieldPaymentMethodType = big.NewInt(1 << 4)
+)
+
+type CashappPaymentMethod struct {
+	// The cashtag and Cash App ID of the buyer.
+	Cashapp *PaymentMethodCashapp `json:"cashapp" url:"cashapp"`
+	// When the payment method was saved, as an ISO 8601 timestamp.
+	CreatedAt string `json:"created_at" url:"created_at"`
+	// Every rendition of the icon for this payment method. A saved card has the icon of its brand, such as Visa, and not the generic card icon.
+	Icons *PaymentMethodIcons `json:"icons" url:"icons"`
+	// The ID of the saved payment method, prefixed `payt_`.
+	ID string `json:"id" url:"id"`
+	// The type of payment method saved, such as `card` or `us_bank_account`.
+	PaymentMethodType PaymentMethodTypes `json:"payment_method_type" url:"payment_method_type"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (c *CashappPaymentMethod) GetCashapp() *PaymentMethodCashapp {
+	if c == nil {
+		return nil
+	}
+	return c.Cashapp
+}
+
+func (c *CashappPaymentMethod) GetCreatedAt() string {
+	if c == nil {
+		return ""
+	}
+	return c.CreatedAt
+}
+
+func (c *CashappPaymentMethod) GetIcons() *PaymentMethodIcons {
+	if c == nil {
+		return nil
+	}
+	return c.Icons
+}
+
+func (c *CashappPaymentMethod) GetID() string {
+	if c == nil {
+		return ""
+	}
+	return c.ID
+}
+
+func (c *CashappPaymentMethod) GetPaymentMethodType() PaymentMethodTypes {
+	if c == nil {
+		return ""
+	}
+	return c.PaymentMethodType
+}
+
+func (c *CashappPaymentMethod) GetExtraProperties() map[string]interface{} {
+	if c == nil {
+		return nil
+	}
+	return c.extraProperties
+}
+
+func (c *CashappPaymentMethod) require(field *big.Int) {
+	next := new(big.Int)
+	if c.explicitFields != nil {
+		next.Set(c.explicitFields)
+	}
+	next.Or(next, field)
+	c.explicitFields = next
+}
+
+// SetCashapp sets the Cashapp field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CashappPaymentMethod) SetCashapp(cashapp *PaymentMethodCashapp) {
+	c.Cashapp = cashapp
+	c.require(cashappPaymentMethodFieldCashapp)
+}
+
+// SetCreatedAt sets the CreatedAt field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CashappPaymentMethod) SetCreatedAt(createdAt string) {
+	c.CreatedAt = createdAt
+	c.require(cashappPaymentMethodFieldCreatedAt)
+}
+
+// SetIcons sets the Icons field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CashappPaymentMethod) SetIcons(icons *PaymentMethodIcons) {
+	c.Icons = icons
+	c.require(cashappPaymentMethodFieldIcons)
+}
+
+// SetID sets the ID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CashappPaymentMethod) SetID(id string) {
+	c.ID = id
+	c.require(cashappPaymentMethodFieldID)
+}
+
+// SetPaymentMethodType sets the PaymentMethodType field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CashappPaymentMethod) SetPaymentMethodType(paymentMethodType PaymentMethodTypes) {
+	c.PaymentMethodType = paymentMethodType
+	c.require(cashappPaymentMethodFieldPaymentMethodType)
+}
+
+func (c *CashappPaymentMethod) UnmarshalJSON(data []byte) error {
+	type unmarshaler CashappPaymentMethod
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*c = CashappPaymentMethod(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *c)
+	if err != nil {
+		return err
+	}
+	c.extraProperties = extraProperties
+	c.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (c *CashappPaymentMethod) MarshalJSON() ([]byte, error) {
+	type embed CashappPaymentMethod
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*c),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, c.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (c *CashappPaymentMethod) String() string {
+	if c == nil {
+		return "<nil>"
+	}
+	if len(c.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(c.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(c); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", c)
+}
+
+var (
+	idealPaymentMethodFieldCreatedAt         = big.NewInt(1 << 0)
+	idealPaymentMethodFieldIcons             = big.NewInt(1 << 1)
+	idealPaymentMethodFieldID                = big.NewInt(1 << 2)
+	idealPaymentMethodFieldIdeal             = big.NewInt(1 << 3)
+	idealPaymentMethodFieldPaymentMethodType = big.NewInt(1 << 4)
+)
+
+type IdealPaymentMethod struct {
+	// When the payment method was saved, as an ISO 8601 timestamp.
+	CreatedAt string `json:"created_at" url:"created_at"`
+	// Every rendition of the icon for this payment method. A saved card has the icon of its brand, such as Visa, and not the generic card icon.
+	Icons *PaymentMethodIcons `json:"icons" url:"icons"`
+	// The ID of the saved payment method, prefixed `payt_`.
+	ID string `json:"id" url:"id"`
+	// The bank and BIC of the buyer's iDEAL account.
+	Ideal *PaymentMethodIdeal `json:"ideal" url:"ideal"`
+	// The type of payment method saved, such as `card` or `us_bank_account`.
+	PaymentMethodType PaymentMethodTypes `json:"payment_method_type" url:"payment_method_type"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (i *IdealPaymentMethod) GetCreatedAt() string {
+	if i == nil {
+		return ""
+	}
+	return i.CreatedAt
+}
+
+func (i *IdealPaymentMethod) GetIcons() *PaymentMethodIcons {
+	if i == nil {
+		return nil
+	}
+	return i.Icons
+}
+
+func (i *IdealPaymentMethod) GetID() string {
+	if i == nil {
+		return ""
+	}
+	return i.ID
+}
+
+func (i *IdealPaymentMethod) GetIdeal() *PaymentMethodIdeal {
+	if i == nil {
+		return nil
+	}
+	return i.Ideal
+}
+
+func (i *IdealPaymentMethod) GetPaymentMethodType() PaymentMethodTypes {
+	if i == nil {
+		return ""
+	}
+	return i.PaymentMethodType
+}
+
+func (i *IdealPaymentMethod) GetExtraProperties() map[string]interface{} {
+	if i == nil {
+		return nil
+	}
+	return i.extraProperties
+}
+
+func (i *IdealPaymentMethod) require(field *big.Int) {
+	next := new(big.Int)
+	if i.explicitFields != nil {
+		next.Set(i.explicitFields)
+	}
+	next.Or(next, field)
+	i.explicitFields = next
+}
+
+// SetCreatedAt sets the CreatedAt field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *IdealPaymentMethod) SetCreatedAt(createdAt string) {
+	i.CreatedAt = createdAt
+	i.require(idealPaymentMethodFieldCreatedAt)
+}
+
+// SetIcons sets the Icons field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *IdealPaymentMethod) SetIcons(icons *PaymentMethodIcons) {
+	i.Icons = icons
+	i.require(idealPaymentMethodFieldIcons)
+}
+
+// SetID sets the ID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *IdealPaymentMethod) SetID(id string) {
+	i.ID = id
+	i.require(idealPaymentMethodFieldID)
+}
+
+// SetIdeal sets the Ideal field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *IdealPaymentMethod) SetIdeal(ideal *PaymentMethodIdeal) {
+	i.Ideal = ideal
+	i.require(idealPaymentMethodFieldIdeal)
+}
+
+// SetPaymentMethodType sets the PaymentMethodType field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *IdealPaymentMethod) SetPaymentMethodType(paymentMethodType PaymentMethodTypes) {
+	i.PaymentMethodType = paymentMethodType
+	i.require(idealPaymentMethodFieldPaymentMethodType)
+}
+
+func (i *IdealPaymentMethod) UnmarshalJSON(data []byte) error {
+	type unmarshaler IdealPaymentMethod
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*i = IdealPaymentMethod(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *i)
+	if err != nil {
+		return err
+	}
+	i.extraProperties = extraProperties
+	i.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (i *IdealPaymentMethod) MarshalJSON() ([]byte, error) {
+	type embed IdealPaymentMethod
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*i),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, i.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (i *IdealPaymentMethod) String() string {
+	if i == nil {
+		return "<nil>"
+	}
+	if len(i.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(i.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(i); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", i)
+}
+
+// A saved payment method. `typename` picks the schema, and each type keeps its details under a key of its own, such as `card`.
 type PaymentMethod struct {
-	Typename string
-	// A saved payment method with no type-specific details available.
-	BasePaymentMethod *PaymentMethodBasePaymentMethod
-	// A saved card payment method, including brand, last four digits, and expiration details.
-	CardPaymentMethod *PaymentMethodCardPaymentMethod
-	// A saved US bank account payment method, including bank name, last four digits, and account type.
-	UsBankAccountPaymentMethod *PaymentMethodUsBankAccountPaymentMethod
-	// A saved Cash App payment method, including the buyer's cashtag and unique identifier.
-	CashappPaymentMethod *PaymentMethodCashappPaymentMethod
-	// A saved iDEAL payment method, including the customer's bank name and BIC code.
-	IdealPaymentMethod *PaymentMethodIdealPaymentMethod
-	// A saved SEPA Direct Debit payment method, including the bank code, country, and last four IBAN digits.
-	SepaDebitPaymentMethod *PaymentMethodSepaDebitPaymentMethod
+	Typename                   string
+	BasePaymentMethod          *BasePaymentMethod
+	CardPaymentMethod          *CardPaymentMethod
+	CashappPaymentMethod       *CashappPaymentMethod
+	IdealPaymentMethod         *IdealPaymentMethod
+	SepaDebitPaymentMethod     *SepaDebitPaymentMethod
+	UsBankAccountPaymentMethod *UsBankAccountPaymentMethod
 
 	rawJSON json.RawMessage
 }
@@ -523,46 +1117,46 @@ func (p *PaymentMethod) GetTypename() string {
 	return p.Typename
 }
 
-func (p *PaymentMethod) GetBasePaymentMethod() *PaymentMethodBasePaymentMethod {
+func (p *PaymentMethod) GetBasePaymentMethod() *BasePaymentMethod {
 	if p == nil {
 		return nil
 	}
 	return p.BasePaymentMethod
 }
 
-func (p *PaymentMethod) GetCardPaymentMethod() *PaymentMethodCardPaymentMethod {
+func (p *PaymentMethod) GetCardPaymentMethod() *CardPaymentMethod {
 	if p == nil {
 		return nil
 	}
 	return p.CardPaymentMethod
 }
 
-func (p *PaymentMethod) GetUsBankAccountPaymentMethod() *PaymentMethodUsBankAccountPaymentMethod {
-	if p == nil {
-		return nil
-	}
-	return p.UsBankAccountPaymentMethod
-}
-
-func (p *PaymentMethod) GetCashappPaymentMethod() *PaymentMethodCashappPaymentMethod {
+func (p *PaymentMethod) GetCashappPaymentMethod() *CashappPaymentMethod {
 	if p == nil {
 		return nil
 	}
 	return p.CashappPaymentMethod
 }
 
-func (p *PaymentMethod) GetIdealPaymentMethod() *PaymentMethodIdealPaymentMethod {
+func (p *PaymentMethod) GetIdealPaymentMethod() *IdealPaymentMethod {
 	if p == nil {
 		return nil
 	}
 	return p.IdealPaymentMethod
 }
 
-func (p *PaymentMethod) GetSepaDebitPaymentMethod() *PaymentMethodSepaDebitPaymentMethod {
+func (p *PaymentMethod) GetSepaDebitPaymentMethod() *SepaDebitPaymentMethod {
 	if p == nil {
 		return nil
 	}
 	return p.SepaDebitPaymentMethod
+}
+
+func (p *PaymentMethod) GetUsBankAccountPaymentMethod() *UsBankAccountPaymentMethod {
+	if p == nil {
+		return nil
+	}
+	return p.UsBankAccountPaymentMethod
 }
 
 func (p *PaymentMethod) UnmarshalJSON(data []byte) error {
@@ -578,41 +1172,41 @@ func (p *PaymentMethod) UnmarshalJSON(data []byte) error {
 	}
 	switch unmarshaler.Typename {
 	case "BasePaymentMethod":
-		value := new(PaymentMethodBasePaymentMethod)
+		value := new(BasePaymentMethod)
 		if err := json.Unmarshal(data, &value); err != nil {
 			return err
 		}
 		p.BasePaymentMethod = value
 	case "CardPaymentMethod":
-		value := new(PaymentMethodCardPaymentMethod)
+		value := new(CardPaymentMethod)
 		if err := json.Unmarshal(data, &value); err != nil {
 			return err
 		}
 		p.CardPaymentMethod = value
-	case "UsBankAccountPaymentMethod":
-		value := new(PaymentMethodUsBankAccountPaymentMethod)
-		if err := json.Unmarshal(data, &value); err != nil {
-			return err
-		}
-		p.UsBankAccountPaymentMethod = value
 	case "CashappPaymentMethod":
-		value := new(PaymentMethodCashappPaymentMethod)
+		value := new(CashappPaymentMethod)
 		if err := json.Unmarshal(data, &value); err != nil {
 			return err
 		}
 		p.CashappPaymentMethod = value
 	case "IdealPaymentMethod":
-		value := new(PaymentMethodIdealPaymentMethod)
+		value := new(IdealPaymentMethod)
 		if err := json.Unmarshal(data, &value); err != nil {
 			return err
 		}
 		p.IdealPaymentMethod = value
 	case "SepaDebitPaymentMethod":
-		value := new(PaymentMethodSepaDebitPaymentMethod)
+		value := new(SepaDebitPaymentMethod)
 		if err := json.Unmarshal(data, &value); err != nil {
 			return err
 		}
 		p.SepaDebitPaymentMethod = value
+	case "UsBankAccountPaymentMethod":
+		value := new(UsBankAccountPaymentMethod)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		p.UsBankAccountPaymentMethod = value
 	}
 	p.rawJSON = json.RawMessage(data)
 	return nil
@@ -628,9 +1222,6 @@ func (p PaymentMethod) MarshalJSON() ([]byte, error) {
 	if p.CardPaymentMethod != nil {
 		return internal.MarshalJSONWithExtraProperty(p.CardPaymentMethod, "typename", "CardPaymentMethod")
 	}
-	if p.UsBankAccountPaymentMethod != nil {
-		return internal.MarshalJSONWithExtraProperty(p.UsBankAccountPaymentMethod, "typename", "UsBankAccountPaymentMethod")
-	}
 	if p.CashappPaymentMethod != nil {
 		return internal.MarshalJSONWithExtraProperty(p.CashappPaymentMethod, "typename", "CashappPaymentMethod")
 	}
@@ -640,6 +1231,9 @@ func (p PaymentMethod) MarshalJSON() ([]byte, error) {
 	if p.SepaDebitPaymentMethod != nil {
 		return internal.MarshalJSONWithExtraProperty(p.SepaDebitPaymentMethod, "typename", "SepaDebitPaymentMethod")
 	}
+	if p.UsBankAccountPaymentMethod != nil {
+		return internal.MarshalJSONWithExtraProperty(p.UsBankAccountPaymentMethod, "typename", "UsBankAccountPaymentMethod")
+	}
 	if len(p.rawJSON) > 0 {
 		return p.rawJSON, nil
 	}
@@ -647,12 +1241,12 @@ func (p PaymentMethod) MarshalJSON() ([]byte, error) {
 }
 
 type PaymentMethodVisitor interface {
-	VisitBasePaymentMethod(*PaymentMethodBasePaymentMethod) error
-	VisitCardPaymentMethod(*PaymentMethodCardPaymentMethod) error
-	VisitUsBankAccountPaymentMethod(*PaymentMethodUsBankAccountPaymentMethod) error
-	VisitCashappPaymentMethod(*PaymentMethodCashappPaymentMethod) error
-	VisitIdealPaymentMethod(*PaymentMethodIdealPaymentMethod) error
-	VisitSepaDebitPaymentMethod(*PaymentMethodSepaDebitPaymentMethod) error
+	VisitBasePaymentMethod(*BasePaymentMethod) error
+	VisitCardPaymentMethod(*CardPaymentMethod) error
+	VisitCashappPaymentMethod(*CashappPaymentMethod) error
+	VisitIdealPaymentMethod(*IdealPaymentMethod) error
+	VisitSepaDebitPaymentMethod(*SepaDebitPaymentMethod) error
+	VisitUsBankAccountPaymentMethod(*UsBankAccountPaymentMethod) error
 }
 
 func (p *PaymentMethod) Accept(visitor PaymentMethodVisitor) error {
@@ -662,9 +1256,6 @@ func (p *PaymentMethod) Accept(visitor PaymentMethodVisitor) error {
 	if p.CardPaymentMethod != nil {
 		return visitor.VisitCardPaymentMethod(p.CardPaymentMethod)
 	}
-	if p.UsBankAccountPaymentMethod != nil {
-		return visitor.VisitUsBankAccountPaymentMethod(p.UsBankAccountPaymentMethod)
-	}
 	if p.CashappPaymentMethod != nil {
 		return visitor.VisitCashappPaymentMethod(p.CashappPaymentMethod)
 	}
@@ -673,6 +1264,9 @@ func (p *PaymentMethod) Accept(visitor PaymentMethodVisitor) error {
 	}
 	if p.SepaDebitPaymentMethod != nil {
 		return visitor.VisitSepaDebitPaymentMethod(p.SepaDebitPaymentMethod)
+	}
+	if p.UsBankAccountPaymentMethod != nil {
+		return visitor.VisitUsBankAccountPaymentMethod(p.UsBankAccountPaymentMethod)
 	}
 	return fmt.Errorf("type %T does not define a non-empty union type", p)
 }
@@ -688,9 +1282,6 @@ func (p *PaymentMethod) validate() error {
 	if p.CardPaymentMethod != nil {
 		fields = append(fields, "CardPaymentMethod")
 	}
-	if p.UsBankAccountPaymentMethod != nil {
-		fields = append(fields, "UsBankAccountPaymentMethod")
-	}
 	if p.CashappPaymentMethod != nil {
 		fields = append(fields, "CashappPaymentMethod")
 	}
@@ -699,6 +1290,9 @@ func (p *PaymentMethod) validate() error {
 	}
 	if p.SepaDebitPaymentMethod != nil {
 		fields = append(fields, "SepaDebitPaymentMethod")
+	}
+	if p.UsBankAccountPaymentMethod != nil {
+		fields = append(fields, "UsBankAccountPaymentMethod")
 	}
 	if len(fields) == 0 {
 		if p.Typename != "" {
@@ -727,1242 +1321,42 @@ func (p *PaymentMethod) validate() error {
 }
 
 var (
-	paymentMethodBasePaymentMethodFieldCreatedAt         = big.NewInt(1 << 0)
-	paymentMethodBasePaymentMethodFieldIcons             = big.NewInt(1 << 1)
-	paymentMethodBasePaymentMethodFieldID                = big.NewInt(1 << 2)
-	paymentMethodBasePaymentMethodFieldPaymentMethodType = big.NewInt(1 << 3)
+	paymentMethodCardFieldBrand           = big.NewInt(1 << 0)
+	paymentMethodCardFieldExpMonth        = big.NewInt(1 << 1)
+	paymentMethodCardFieldExpYear         = big.NewInt(1 << 2)
+	paymentMethodCardFieldExpired         = big.NewInt(1 << 3)
+	paymentMethodCardFieldFingerprint     = big.NewInt(1 << 4)
+	paymentMethodCardFieldFundingType     = big.NewInt(1 << 5)
+	paymentMethodCardFieldLast4           = big.NewInt(1 << 6)
+	paymentMethodCardFieldThreeDsVerified = big.NewInt(1 << 7)
 )
 
-// A saved payment method with no type-specific details available.
-type PaymentMethodBasePaymentMethod struct {
-	// The time of the event in ISO 8601 UTC format with millisecond precision
-	CreatedAt time.Time `json:"created_at" url:"created_at"`
-	// Every rendition of the icon to display this payment method with. A saved card carries its brand's icon (Visa, Mastercard, ...) rather than the generic card art.
-	Icons *PaymentMethodBasePaymentMethodIcons `json:"icons" url:"icons"`
-	// Represents a unique identifier that is Base64 obfuscated. It is often used to refetch an object or as key for a cache. The ID type appears in a JSON response as a String; however, it is not intended to be human-readable. When expected as an input type, any string (such as `"VXNlci0xMA=="`) or integer (such as `4`) input value will be accepted as an ID.
-	ID string `json:"id" url:"id"`
-	// The type of payment instrument stored on file (e.g., card, us_bank_account, cashapp, ideal, sepa_debit).
-	PaymentMethodType PaymentMethodTypes `json:"payment_method_type" url:"payment_method_type"`
-
-	// Private bitmask of fields set to an explicit value and therefore not to be omitted
-	explicitFields *big.Int `json:"-" url:"-"`
-
-	extraProperties map[string]interface{}
-	rawJSON         json.RawMessage
-}
-
-func (p *PaymentMethodBasePaymentMethod) GetCreatedAt() time.Time {
-	if p == nil {
-		return time.Time{}
-	}
-	return p.CreatedAt
-}
-
-func (p *PaymentMethodBasePaymentMethod) GetIcons() *PaymentMethodBasePaymentMethodIcons {
-	if p == nil {
-		return nil
-	}
-	return p.Icons
-}
-
-func (p *PaymentMethodBasePaymentMethod) GetID() string {
-	if p == nil {
-		return ""
-	}
-	return p.ID
-}
-
-func (p *PaymentMethodBasePaymentMethod) GetPaymentMethodType() PaymentMethodTypes {
-	if p == nil {
-		return ""
-	}
-	return p.PaymentMethodType
-}
-
-func (p *PaymentMethodBasePaymentMethod) GetExtraProperties() map[string]interface{} {
-	if p == nil {
-		return nil
-	}
-	return p.extraProperties
-}
-
-func (p *PaymentMethodBasePaymentMethod) require(field *big.Int) {
-	next := new(big.Int)
-	if p.explicitFields != nil {
-		next.Set(p.explicitFields)
-	}
-	next.Or(next, field)
-	p.explicitFields = next
-}
-
-// SetCreatedAt sets the CreatedAt field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodBasePaymentMethod) SetCreatedAt(createdAt time.Time) {
-	p.CreatedAt = createdAt
-	p.require(paymentMethodBasePaymentMethodFieldCreatedAt)
-}
-
-// SetIcons sets the Icons field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodBasePaymentMethod) SetIcons(icons *PaymentMethodBasePaymentMethodIcons) {
-	p.Icons = icons
-	p.require(paymentMethodBasePaymentMethodFieldIcons)
-}
-
-// SetID sets the ID field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodBasePaymentMethod) SetID(id string) {
-	p.ID = id
-	p.require(paymentMethodBasePaymentMethodFieldID)
-}
-
-// SetPaymentMethodType sets the PaymentMethodType field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodBasePaymentMethod) SetPaymentMethodType(paymentMethodType PaymentMethodTypes) {
-	p.PaymentMethodType = paymentMethodType
-	p.require(paymentMethodBasePaymentMethodFieldPaymentMethodType)
-}
-
-func (p *PaymentMethodBasePaymentMethod) UnmarshalJSON(data []byte) error {
-	type embed PaymentMethodBasePaymentMethod
-	var unmarshaler = struct {
-		embed
-		CreatedAt *internal.DateTime `json:"created_at"`
-	}{
-		embed: embed(*p),
-	}
-	if err := json.Unmarshal(data, &unmarshaler); err != nil {
-		return err
-	}
-	*p = PaymentMethodBasePaymentMethod(unmarshaler.embed)
-	p.CreatedAt = unmarshaler.CreatedAt.Time()
-	extraProperties, err := internal.ExtractExtraProperties(data, *p)
-	if err != nil {
-		return err
-	}
-	p.extraProperties = extraProperties
-	p.rawJSON = json.RawMessage(data)
-	return nil
-}
-
-func (p *PaymentMethodBasePaymentMethod) MarshalJSON() ([]byte, error) {
-	type embed PaymentMethodBasePaymentMethod
-	var marshaler = struct {
-		embed
-		CreatedAt *internal.DateTime `json:"created_at"`
-	}{
-		embed:     embed(*p),
-		CreatedAt: internal.NewDateTime(p.CreatedAt),
-	}
-	explicitMarshaler := internal.HandleExplicitFields(marshaler, p.explicitFields)
-	return json.Marshal(explicitMarshaler)
-}
-
-func (p *PaymentMethodBasePaymentMethod) String() string {
-	if p == nil {
-		return "<nil>"
-	}
-	if len(p.rawJSON) > 0 {
-		if value, err := internal.StringifyJSON(p.rawJSON); err == nil {
-			return value
-		}
-	}
-	if value, err := internal.StringifyJSON(p); err == nil {
-		return value
-	}
-	return fmt.Sprintf("%#v", p)
-}
-
-var (
-	paymentMethodBasePaymentMethodIconsFieldCard   = big.NewInt(1 << 0)
-	paymentMethodBasePaymentMethodIconsFieldSquare = big.NewInt(1 << 1)
-)
-
-// Every rendition of the icon to display this payment method with. A saved card carries its brand's icon (Visa, Mastercard, ...) rather than the generic card art.
-type PaymentMethodBasePaymentMethodIcons struct {
-	// The credit-card-proportioned tile (48x30).
-	Card *PaymentMethodBasePaymentMethodIconsCard `json:"card" url:"card"`
-	// The square tile (32x32).
-	Square *PaymentMethodBasePaymentMethodIconsSquare `json:"square" url:"square"`
-
-	// Private bitmask of fields set to an explicit value and therefore not to be omitted
-	explicitFields *big.Int `json:"-" url:"-"`
-
-	extraProperties map[string]interface{}
-	rawJSON         json.RawMessage
-}
-
-func (p *PaymentMethodBasePaymentMethodIcons) GetCard() *PaymentMethodBasePaymentMethodIconsCard {
-	if p == nil {
-		return nil
-	}
-	return p.Card
-}
-
-func (p *PaymentMethodBasePaymentMethodIcons) GetSquare() *PaymentMethodBasePaymentMethodIconsSquare {
-	if p == nil {
-		return nil
-	}
-	return p.Square
-}
-
-func (p *PaymentMethodBasePaymentMethodIcons) GetExtraProperties() map[string]interface{} {
-	if p == nil {
-		return nil
-	}
-	return p.extraProperties
-}
-
-func (p *PaymentMethodBasePaymentMethodIcons) require(field *big.Int) {
-	next := new(big.Int)
-	if p.explicitFields != nil {
-		next.Set(p.explicitFields)
-	}
-	next.Or(next, field)
-	p.explicitFields = next
-}
-
-// SetCard sets the Card field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodBasePaymentMethodIcons) SetCard(card *PaymentMethodBasePaymentMethodIconsCard) {
-	p.Card = card
-	p.require(paymentMethodBasePaymentMethodIconsFieldCard)
-}
-
-// SetSquare sets the Square field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodBasePaymentMethodIcons) SetSquare(square *PaymentMethodBasePaymentMethodIconsSquare) {
-	p.Square = square
-	p.require(paymentMethodBasePaymentMethodIconsFieldSquare)
-}
-
-func (p *PaymentMethodBasePaymentMethodIcons) UnmarshalJSON(data []byte) error {
-	type unmarshaler PaymentMethodBasePaymentMethodIcons
-	var value unmarshaler
-	if err := json.Unmarshal(data, &value); err != nil {
-		return err
-	}
-	*p = PaymentMethodBasePaymentMethodIcons(value)
-	extraProperties, err := internal.ExtractExtraProperties(data, *p)
-	if err != nil {
-		return err
-	}
-	p.extraProperties = extraProperties
-	p.rawJSON = json.RawMessage(data)
-	return nil
-}
-
-func (p *PaymentMethodBasePaymentMethodIcons) MarshalJSON() ([]byte, error) {
-	type embed PaymentMethodBasePaymentMethodIcons
-	var marshaler = struct {
-		embed
-	}{
-		embed: embed(*p),
-	}
-	explicitMarshaler := internal.HandleExplicitFields(marshaler, p.explicitFields)
-	return json.Marshal(explicitMarshaler)
-}
-
-func (p *PaymentMethodBasePaymentMethodIcons) String() string {
-	if p == nil {
-		return "<nil>"
-	}
-	if len(p.rawJSON) > 0 {
-		if value, err := internal.StringifyJSON(p.rawJSON); err == nil {
-			return value
-		}
-	}
-	if value, err := internal.StringifyJSON(p); err == nil {
-		return value
-	}
-	return fmt.Sprintf("%#v", p)
-}
-
-var (
-	paymentMethodBasePaymentMethodIconsCardFieldDark  = big.NewInt(1 << 0)
-	paymentMethodBasePaymentMethodIconsCardFieldLight = big.NewInt(1 << 1)
-)
-
-// The credit-card-proportioned tile (48x30).
-type PaymentMethodBasePaymentMethodIconsCard struct {
-	// The colorway for dark surfaces.
-	Dark *PaymentMethodBasePaymentMethodIconsCardDark `json:"dark" url:"dark"`
-	// The colorway for light surfaces.
-	Light *PaymentMethodBasePaymentMethodIconsCardLight `json:"light" url:"light"`
-
-	// Private bitmask of fields set to an explicit value and therefore not to be omitted
-	explicitFields *big.Int `json:"-" url:"-"`
-
-	extraProperties map[string]interface{}
-	rawJSON         json.RawMessage
-}
-
-func (p *PaymentMethodBasePaymentMethodIconsCard) GetDark() *PaymentMethodBasePaymentMethodIconsCardDark {
-	if p == nil {
-		return nil
-	}
-	return p.Dark
-}
-
-func (p *PaymentMethodBasePaymentMethodIconsCard) GetLight() *PaymentMethodBasePaymentMethodIconsCardLight {
-	if p == nil {
-		return nil
-	}
-	return p.Light
-}
-
-func (p *PaymentMethodBasePaymentMethodIconsCard) GetExtraProperties() map[string]interface{} {
-	if p == nil {
-		return nil
-	}
-	return p.extraProperties
-}
-
-func (p *PaymentMethodBasePaymentMethodIconsCard) require(field *big.Int) {
-	next := new(big.Int)
-	if p.explicitFields != nil {
-		next.Set(p.explicitFields)
-	}
-	next.Or(next, field)
-	p.explicitFields = next
-}
-
-// SetDark sets the Dark field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodBasePaymentMethodIconsCard) SetDark(dark *PaymentMethodBasePaymentMethodIconsCardDark) {
-	p.Dark = dark
-	p.require(paymentMethodBasePaymentMethodIconsCardFieldDark)
-}
-
-// SetLight sets the Light field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodBasePaymentMethodIconsCard) SetLight(light *PaymentMethodBasePaymentMethodIconsCardLight) {
-	p.Light = light
-	p.require(paymentMethodBasePaymentMethodIconsCardFieldLight)
-}
-
-func (p *PaymentMethodBasePaymentMethodIconsCard) UnmarshalJSON(data []byte) error {
-	type unmarshaler PaymentMethodBasePaymentMethodIconsCard
-	var value unmarshaler
-	if err := json.Unmarshal(data, &value); err != nil {
-		return err
-	}
-	*p = PaymentMethodBasePaymentMethodIconsCard(value)
-	extraProperties, err := internal.ExtractExtraProperties(data, *p)
-	if err != nil {
-		return err
-	}
-	p.extraProperties = extraProperties
-	p.rawJSON = json.RawMessage(data)
-	return nil
-}
-
-func (p *PaymentMethodBasePaymentMethodIconsCard) MarshalJSON() ([]byte, error) {
-	type embed PaymentMethodBasePaymentMethodIconsCard
-	var marshaler = struct {
-		embed
-	}{
-		embed: embed(*p),
-	}
-	explicitMarshaler := internal.HandleExplicitFields(marshaler, p.explicitFields)
-	return json.Marshal(explicitMarshaler)
-}
-
-func (p *PaymentMethodBasePaymentMethodIconsCard) String() string {
-	if p == nil {
-		return "<nil>"
-	}
-	if len(p.rawJSON) > 0 {
-		if value, err := internal.StringifyJSON(p.rawJSON); err == nil {
-			return value
-		}
-	}
-	if value, err := internal.StringifyJSON(p); err == nil {
-		return value
-	}
-	return fmt.Sprintf("%#v", p)
-}
-
-var (
-	paymentMethodBasePaymentMethodIconsCardDarkFieldPng1X = big.NewInt(1 << 0)
-	paymentMethodBasePaymentMethodIconsCardDarkFieldPng2X = big.NewInt(1 << 1)
-	paymentMethodBasePaymentMethodIconsCardDarkFieldPng4X = big.NewInt(1 << 2)
-	paymentMethodBasePaymentMethodIconsCardDarkFieldSvg   = big.NewInt(1 << 3)
-)
-
-// The colorway for dark surfaces.
-type PaymentMethodBasePaymentMethodIconsCardDark struct {
-	// Raster fallback at the shape's native size.
-	Png1X string `json:"png_1x" url:"png_1x"`
-	// Raster fallback at double density.
-	Png2X string `json:"png_2x" url:"png_2x"`
-	// Raster fallback at quadruple density.
-	Png4X string `json:"png_4x" url:"png_4x"`
-	// The vector file. Prefer this everywhere SVG renders.
-	Svg string `json:"svg" url:"svg"`
-
-	// Private bitmask of fields set to an explicit value and therefore not to be omitted
-	explicitFields *big.Int `json:"-" url:"-"`
-
-	extraProperties map[string]interface{}
-	rawJSON         json.RawMessage
-}
-
-func (p *PaymentMethodBasePaymentMethodIconsCardDark) GetPng1X() string {
-	if p == nil {
-		return ""
-	}
-	return p.Png1X
-}
-
-func (p *PaymentMethodBasePaymentMethodIconsCardDark) GetPng2X() string {
-	if p == nil {
-		return ""
-	}
-	return p.Png2X
-}
-
-func (p *PaymentMethodBasePaymentMethodIconsCardDark) GetPng4X() string {
-	if p == nil {
-		return ""
-	}
-	return p.Png4X
-}
-
-func (p *PaymentMethodBasePaymentMethodIconsCardDark) GetSvg() string {
-	if p == nil {
-		return ""
-	}
-	return p.Svg
-}
-
-func (p *PaymentMethodBasePaymentMethodIconsCardDark) GetExtraProperties() map[string]interface{} {
-	if p == nil {
-		return nil
-	}
-	return p.extraProperties
-}
-
-func (p *PaymentMethodBasePaymentMethodIconsCardDark) require(field *big.Int) {
-	next := new(big.Int)
-	if p.explicitFields != nil {
-		next.Set(p.explicitFields)
-	}
-	next.Or(next, field)
-	p.explicitFields = next
-}
-
-// SetPng1X sets the Png1X field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodBasePaymentMethodIconsCardDark) SetPng1X(png1X string) {
-	p.Png1X = png1X
-	p.require(paymentMethodBasePaymentMethodIconsCardDarkFieldPng1X)
-}
-
-// SetPng2X sets the Png2X field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodBasePaymentMethodIconsCardDark) SetPng2X(png2X string) {
-	p.Png2X = png2X
-	p.require(paymentMethodBasePaymentMethodIconsCardDarkFieldPng2X)
-}
-
-// SetPng4X sets the Png4X field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodBasePaymentMethodIconsCardDark) SetPng4X(png4X string) {
-	p.Png4X = png4X
-	p.require(paymentMethodBasePaymentMethodIconsCardDarkFieldPng4X)
-}
-
-// SetSvg sets the Svg field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodBasePaymentMethodIconsCardDark) SetSvg(svg string) {
-	p.Svg = svg
-	p.require(paymentMethodBasePaymentMethodIconsCardDarkFieldSvg)
-}
-
-func (p *PaymentMethodBasePaymentMethodIconsCardDark) UnmarshalJSON(data []byte) error {
-	type unmarshaler PaymentMethodBasePaymentMethodIconsCardDark
-	var value unmarshaler
-	if err := json.Unmarshal(data, &value); err != nil {
-		return err
-	}
-	*p = PaymentMethodBasePaymentMethodIconsCardDark(value)
-	extraProperties, err := internal.ExtractExtraProperties(data, *p)
-	if err != nil {
-		return err
-	}
-	p.extraProperties = extraProperties
-	p.rawJSON = json.RawMessage(data)
-	return nil
-}
-
-func (p *PaymentMethodBasePaymentMethodIconsCardDark) MarshalJSON() ([]byte, error) {
-	type embed PaymentMethodBasePaymentMethodIconsCardDark
-	var marshaler = struct {
-		embed
-	}{
-		embed: embed(*p),
-	}
-	explicitMarshaler := internal.HandleExplicitFields(marshaler, p.explicitFields)
-	return json.Marshal(explicitMarshaler)
-}
-
-func (p *PaymentMethodBasePaymentMethodIconsCardDark) String() string {
-	if p == nil {
-		return "<nil>"
-	}
-	if len(p.rawJSON) > 0 {
-		if value, err := internal.StringifyJSON(p.rawJSON); err == nil {
-			return value
-		}
-	}
-	if value, err := internal.StringifyJSON(p); err == nil {
-		return value
-	}
-	return fmt.Sprintf("%#v", p)
-}
-
-var (
-	paymentMethodBasePaymentMethodIconsCardLightFieldPng1X = big.NewInt(1 << 0)
-	paymentMethodBasePaymentMethodIconsCardLightFieldPng2X = big.NewInt(1 << 1)
-	paymentMethodBasePaymentMethodIconsCardLightFieldPng4X = big.NewInt(1 << 2)
-	paymentMethodBasePaymentMethodIconsCardLightFieldSvg   = big.NewInt(1 << 3)
-)
-
-// The colorway for light surfaces.
-type PaymentMethodBasePaymentMethodIconsCardLight struct {
-	// Raster fallback at the shape's native size.
-	Png1X string `json:"png_1x" url:"png_1x"`
-	// Raster fallback at double density.
-	Png2X string `json:"png_2x" url:"png_2x"`
-	// Raster fallback at quadruple density.
-	Png4X string `json:"png_4x" url:"png_4x"`
-	// The vector file. Prefer this everywhere SVG renders.
-	Svg string `json:"svg" url:"svg"`
-
-	// Private bitmask of fields set to an explicit value and therefore not to be omitted
-	explicitFields *big.Int `json:"-" url:"-"`
-
-	extraProperties map[string]interface{}
-	rawJSON         json.RawMessage
-}
-
-func (p *PaymentMethodBasePaymentMethodIconsCardLight) GetPng1X() string {
-	if p == nil {
-		return ""
-	}
-	return p.Png1X
-}
-
-func (p *PaymentMethodBasePaymentMethodIconsCardLight) GetPng2X() string {
-	if p == nil {
-		return ""
-	}
-	return p.Png2X
-}
-
-func (p *PaymentMethodBasePaymentMethodIconsCardLight) GetPng4X() string {
-	if p == nil {
-		return ""
-	}
-	return p.Png4X
-}
-
-func (p *PaymentMethodBasePaymentMethodIconsCardLight) GetSvg() string {
-	if p == nil {
-		return ""
-	}
-	return p.Svg
-}
-
-func (p *PaymentMethodBasePaymentMethodIconsCardLight) GetExtraProperties() map[string]interface{} {
-	if p == nil {
-		return nil
-	}
-	return p.extraProperties
-}
-
-func (p *PaymentMethodBasePaymentMethodIconsCardLight) require(field *big.Int) {
-	next := new(big.Int)
-	if p.explicitFields != nil {
-		next.Set(p.explicitFields)
-	}
-	next.Or(next, field)
-	p.explicitFields = next
-}
-
-// SetPng1X sets the Png1X field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodBasePaymentMethodIconsCardLight) SetPng1X(png1X string) {
-	p.Png1X = png1X
-	p.require(paymentMethodBasePaymentMethodIconsCardLightFieldPng1X)
-}
-
-// SetPng2X sets the Png2X field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodBasePaymentMethodIconsCardLight) SetPng2X(png2X string) {
-	p.Png2X = png2X
-	p.require(paymentMethodBasePaymentMethodIconsCardLightFieldPng2X)
-}
-
-// SetPng4X sets the Png4X field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodBasePaymentMethodIconsCardLight) SetPng4X(png4X string) {
-	p.Png4X = png4X
-	p.require(paymentMethodBasePaymentMethodIconsCardLightFieldPng4X)
-}
-
-// SetSvg sets the Svg field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodBasePaymentMethodIconsCardLight) SetSvg(svg string) {
-	p.Svg = svg
-	p.require(paymentMethodBasePaymentMethodIconsCardLightFieldSvg)
-}
-
-func (p *PaymentMethodBasePaymentMethodIconsCardLight) UnmarshalJSON(data []byte) error {
-	type unmarshaler PaymentMethodBasePaymentMethodIconsCardLight
-	var value unmarshaler
-	if err := json.Unmarshal(data, &value); err != nil {
-		return err
-	}
-	*p = PaymentMethodBasePaymentMethodIconsCardLight(value)
-	extraProperties, err := internal.ExtractExtraProperties(data, *p)
-	if err != nil {
-		return err
-	}
-	p.extraProperties = extraProperties
-	p.rawJSON = json.RawMessage(data)
-	return nil
-}
-
-func (p *PaymentMethodBasePaymentMethodIconsCardLight) MarshalJSON() ([]byte, error) {
-	type embed PaymentMethodBasePaymentMethodIconsCardLight
-	var marshaler = struct {
-		embed
-	}{
-		embed: embed(*p),
-	}
-	explicitMarshaler := internal.HandleExplicitFields(marshaler, p.explicitFields)
-	return json.Marshal(explicitMarshaler)
-}
-
-func (p *PaymentMethodBasePaymentMethodIconsCardLight) String() string {
-	if p == nil {
-		return "<nil>"
-	}
-	if len(p.rawJSON) > 0 {
-		if value, err := internal.StringifyJSON(p.rawJSON); err == nil {
-			return value
-		}
-	}
-	if value, err := internal.StringifyJSON(p); err == nil {
-		return value
-	}
-	return fmt.Sprintf("%#v", p)
-}
-
-var (
-	paymentMethodBasePaymentMethodIconsSquareFieldDark  = big.NewInt(1 << 0)
-	paymentMethodBasePaymentMethodIconsSquareFieldLight = big.NewInt(1 << 1)
-)
-
-// The square tile (32x32).
-type PaymentMethodBasePaymentMethodIconsSquare struct {
-	// The colorway for dark surfaces.
-	Dark *PaymentMethodBasePaymentMethodIconsSquareDark `json:"dark" url:"dark"`
-	// The colorway for light surfaces.
-	Light *PaymentMethodBasePaymentMethodIconsSquareLight `json:"light" url:"light"`
-
-	// Private bitmask of fields set to an explicit value and therefore not to be omitted
-	explicitFields *big.Int `json:"-" url:"-"`
-
-	extraProperties map[string]interface{}
-	rawJSON         json.RawMessage
-}
-
-func (p *PaymentMethodBasePaymentMethodIconsSquare) GetDark() *PaymentMethodBasePaymentMethodIconsSquareDark {
-	if p == nil {
-		return nil
-	}
-	return p.Dark
-}
-
-func (p *PaymentMethodBasePaymentMethodIconsSquare) GetLight() *PaymentMethodBasePaymentMethodIconsSquareLight {
-	if p == nil {
-		return nil
-	}
-	return p.Light
-}
-
-func (p *PaymentMethodBasePaymentMethodIconsSquare) GetExtraProperties() map[string]interface{} {
-	if p == nil {
-		return nil
-	}
-	return p.extraProperties
-}
-
-func (p *PaymentMethodBasePaymentMethodIconsSquare) require(field *big.Int) {
-	next := new(big.Int)
-	if p.explicitFields != nil {
-		next.Set(p.explicitFields)
-	}
-	next.Or(next, field)
-	p.explicitFields = next
-}
-
-// SetDark sets the Dark field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodBasePaymentMethodIconsSquare) SetDark(dark *PaymentMethodBasePaymentMethodIconsSquareDark) {
-	p.Dark = dark
-	p.require(paymentMethodBasePaymentMethodIconsSquareFieldDark)
-}
-
-// SetLight sets the Light field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodBasePaymentMethodIconsSquare) SetLight(light *PaymentMethodBasePaymentMethodIconsSquareLight) {
-	p.Light = light
-	p.require(paymentMethodBasePaymentMethodIconsSquareFieldLight)
-}
-
-func (p *PaymentMethodBasePaymentMethodIconsSquare) UnmarshalJSON(data []byte) error {
-	type unmarshaler PaymentMethodBasePaymentMethodIconsSquare
-	var value unmarshaler
-	if err := json.Unmarshal(data, &value); err != nil {
-		return err
-	}
-	*p = PaymentMethodBasePaymentMethodIconsSquare(value)
-	extraProperties, err := internal.ExtractExtraProperties(data, *p)
-	if err != nil {
-		return err
-	}
-	p.extraProperties = extraProperties
-	p.rawJSON = json.RawMessage(data)
-	return nil
-}
-
-func (p *PaymentMethodBasePaymentMethodIconsSquare) MarshalJSON() ([]byte, error) {
-	type embed PaymentMethodBasePaymentMethodIconsSquare
-	var marshaler = struct {
-		embed
-	}{
-		embed: embed(*p),
-	}
-	explicitMarshaler := internal.HandleExplicitFields(marshaler, p.explicitFields)
-	return json.Marshal(explicitMarshaler)
-}
-
-func (p *PaymentMethodBasePaymentMethodIconsSquare) String() string {
-	if p == nil {
-		return "<nil>"
-	}
-	if len(p.rawJSON) > 0 {
-		if value, err := internal.StringifyJSON(p.rawJSON); err == nil {
-			return value
-		}
-	}
-	if value, err := internal.StringifyJSON(p); err == nil {
-		return value
-	}
-	return fmt.Sprintf("%#v", p)
-}
-
-var (
-	paymentMethodBasePaymentMethodIconsSquareDarkFieldPng1X = big.NewInt(1 << 0)
-	paymentMethodBasePaymentMethodIconsSquareDarkFieldPng2X = big.NewInt(1 << 1)
-	paymentMethodBasePaymentMethodIconsSquareDarkFieldPng4X = big.NewInt(1 << 2)
-	paymentMethodBasePaymentMethodIconsSquareDarkFieldSvg   = big.NewInt(1 << 3)
-)
-
-// The colorway for dark surfaces.
-type PaymentMethodBasePaymentMethodIconsSquareDark struct {
-	// Raster fallback at the shape's native size.
-	Png1X string `json:"png_1x" url:"png_1x"`
-	// Raster fallback at double density.
-	Png2X string `json:"png_2x" url:"png_2x"`
-	// Raster fallback at quadruple density.
-	Png4X string `json:"png_4x" url:"png_4x"`
-	// The vector file. Prefer this everywhere SVG renders.
-	Svg string `json:"svg" url:"svg"`
-
-	// Private bitmask of fields set to an explicit value and therefore not to be omitted
-	explicitFields *big.Int `json:"-" url:"-"`
-
-	extraProperties map[string]interface{}
-	rawJSON         json.RawMessage
-}
-
-func (p *PaymentMethodBasePaymentMethodIconsSquareDark) GetPng1X() string {
-	if p == nil {
-		return ""
-	}
-	return p.Png1X
-}
-
-func (p *PaymentMethodBasePaymentMethodIconsSquareDark) GetPng2X() string {
-	if p == nil {
-		return ""
-	}
-	return p.Png2X
-}
-
-func (p *PaymentMethodBasePaymentMethodIconsSquareDark) GetPng4X() string {
-	if p == nil {
-		return ""
-	}
-	return p.Png4X
-}
-
-func (p *PaymentMethodBasePaymentMethodIconsSquareDark) GetSvg() string {
-	if p == nil {
-		return ""
-	}
-	return p.Svg
-}
-
-func (p *PaymentMethodBasePaymentMethodIconsSquareDark) GetExtraProperties() map[string]interface{} {
-	if p == nil {
-		return nil
-	}
-	return p.extraProperties
-}
-
-func (p *PaymentMethodBasePaymentMethodIconsSquareDark) require(field *big.Int) {
-	next := new(big.Int)
-	if p.explicitFields != nil {
-		next.Set(p.explicitFields)
-	}
-	next.Or(next, field)
-	p.explicitFields = next
-}
-
-// SetPng1X sets the Png1X field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodBasePaymentMethodIconsSquareDark) SetPng1X(png1X string) {
-	p.Png1X = png1X
-	p.require(paymentMethodBasePaymentMethodIconsSquareDarkFieldPng1X)
-}
-
-// SetPng2X sets the Png2X field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodBasePaymentMethodIconsSquareDark) SetPng2X(png2X string) {
-	p.Png2X = png2X
-	p.require(paymentMethodBasePaymentMethodIconsSquareDarkFieldPng2X)
-}
-
-// SetPng4X sets the Png4X field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodBasePaymentMethodIconsSquareDark) SetPng4X(png4X string) {
-	p.Png4X = png4X
-	p.require(paymentMethodBasePaymentMethodIconsSquareDarkFieldPng4X)
-}
-
-// SetSvg sets the Svg field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodBasePaymentMethodIconsSquareDark) SetSvg(svg string) {
-	p.Svg = svg
-	p.require(paymentMethodBasePaymentMethodIconsSquareDarkFieldSvg)
-}
-
-func (p *PaymentMethodBasePaymentMethodIconsSquareDark) UnmarshalJSON(data []byte) error {
-	type unmarshaler PaymentMethodBasePaymentMethodIconsSquareDark
-	var value unmarshaler
-	if err := json.Unmarshal(data, &value); err != nil {
-		return err
-	}
-	*p = PaymentMethodBasePaymentMethodIconsSquareDark(value)
-	extraProperties, err := internal.ExtractExtraProperties(data, *p)
-	if err != nil {
-		return err
-	}
-	p.extraProperties = extraProperties
-	p.rawJSON = json.RawMessage(data)
-	return nil
-}
-
-func (p *PaymentMethodBasePaymentMethodIconsSquareDark) MarshalJSON() ([]byte, error) {
-	type embed PaymentMethodBasePaymentMethodIconsSquareDark
-	var marshaler = struct {
-		embed
-	}{
-		embed: embed(*p),
-	}
-	explicitMarshaler := internal.HandleExplicitFields(marshaler, p.explicitFields)
-	return json.Marshal(explicitMarshaler)
-}
-
-func (p *PaymentMethodBasePaymentMethodIconsSquareDark) String() string {
-	if p == nil {
-		return "<nil>"
-	}
-	if len(p.rawJSON) > 0 {
-		if value, err := internal.StringifyJSON(p.rawJSON); err == nil {
-			return value
-		}
-	}
-	if value, err := internal.StringifyJSON(p); err == nil {
-		return value
-	}
-	return fmt.Sprintf("%#v", p)
-}
-
-var (
-	paymentMethodBasePaymentMethodIconsSquareLightFieldPng1X = big.NewInt(1 << 0)
-	paymentMethodBasePaymentMethodIconsSquareLightFieldPng2X = big.NewInt(1 << 1)
-	paymentMethodBasePaymentMethodIconsSquareLightFieldPng4X = big.NewInt(1 << 2)
-	paymentMethodBasePaymentMethodIconsSquareLightFieldSvg   = big.NewInt(1 << 3)
-)
-
-// The colorway for light surfaces.
-type PaymentMethodBasePaymentMethodIconsSquareLight struct {
-	// Raster fallback at the shape's native size.
-	Png1X string `json:"png_1x" url:"png_1x"`
-	// Raster fallback at double density.
-	Png2X string `json:"png_2x" url:"png_2x"`
-	// Raster fallback at quadruple density.
-	Png4X string `json:"png_4x" url:"png_4x"`
-	// The vector file. Prefer this everywhere SVG renders.
-	Svg string `json:"svg" url:"svg"`
-
-	// Private bitmask of fields set to an explicit value and therefore not to be omitted
-	explicitFields *big.Int `json:"-" url:"-"`
-
-	extraProperties map[string]interface{}
-	rawJSON         json.RawMessage
-}
-
-func (p *PaymentMethodBasePaymentMethodIconsSquareLight) GetPng1X() string {
-	if p == nil {
-		return ""
-	}
-	return p.Png1X
-}
-
-func (p *PaymentMethodBasePaymentMethodIconsSquareLight) GetPng2X() string {
-	if p == nil {
-		return ""
-	}
-	return p.Png2X
-}
-
-func (p *PaymentMethodBasePaymentMethodIconsSquareLight) GetPng4X() string {
-	if p == nil {
-		return ""
-	}
-	return p.Png4X
-}
-
-func (p *PaymentMethodBasePaymentMethodIconsSquareLight) GetSvg() string {
-	if p == nil {
-		return ""
-	}
-	return p.Svg
-}
-
-func (p *PaymentMethodBasePaymentMethodIconsSquareLight) GetExtraProperties() map[string]interface{} {
-	if p == nil {
-		return nil
-	}
-	return p.extraProperties
-}
-
-func (p *PaymentMethodBasePaymentMethodIconsSquareLight) require(field *big.Int) {
-	next := new(big.Int)
-	if p.explicitFields != nil {
-		next.Set(p.explicitFields)
-	}
-	next.Or(next, field)
-	p.explicitFields = next
-}
-
-// SetPng1X sets the Png1X field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodBasePaymentMethodIconsSquareLight) SetPng1X(png1X string) {
-	p.Png1X = png1X
-	p.require(paymentMethodBasePaymentMethodIconsSquareLightFieldPng1X)
-}
-
-// SetPng2X sets the Png2X field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodBasePaymentMethodIconsSquareLight) SetPng2X(png2X string) {
-	p.Png2X = png2X
-	p.require(paymentMethodBasePaymentMethodIconsSquareLightFieldPng2X)
-}
-
-// SetPng4X sets the Png4X field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodBasePaymentMethodIconsSquareLight) SetPng4X(png4X string) {
-	p.Png4X = png4X
-	p.require(paymentMethodBasePaymentMethodIconsSquareLightFieldPng4X)
-}
-
-// SetSvg sets the Svg field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodBasePaymentMethodIconsSquareLight) SetSvg(svg string) {
-	p.Svg = svg
-	p.require(paymentMethodBasePaymentMethodIconsSquareLightFieldSvg)
-}
-
-func (p *PaymentMethodBasePaymentMethodIconsSquareLight) UnmarshalJSON(data []byte) error {
-	type unmarshaler PaymentMethodBasePaymentMethodIconsSquareLight
-	var value unmarshaler
-	if err := json.Unmarshal(data, &value); err != nil {
-		return err
-	}
-	*p = PaymentMethodBasePaymentMethodIconsSquareLight(value)
-	extraProperties, err := internal.ExtractExtraProperties(data, *p)
-	if err != nil {
-		return err
-	}
-	p.extraProperties = extraProperties
-	p.rawJSON = json.RawMessage(data)
-	return nil
-}
-
-func (p *PaymentMethodBasePaymentMethodIconsSquareLight) MarshalJSON() ([]byte, error) {
-	type embed PaymentMethodBasePaymentMethodIconsSquareLight
-	var marshaler = struct {
-		embed
-	}{
-		embed: embed(*p),
-	}
-	explicitMarshaler := internal.HandleExplicitFields(marshaler, p.explicitFields)
-	return json.Marshal(explicitMarshaler)
-}
-
-func (p *PaymentMethodBasePaymentMethodIconsSquareLight) String() string {
-	if p == nil {
-		return "<nil>"
-	}
-	if len(p.rawJSON) > 0 {
-		if value, err := internal.StringifyJSON(p.rawJSON); err == nil {
-			return value
-		}
-	}
-	if value, err := internal.StringifyJSON(p); err == nil {
-		return value
-	}
-	return fmt.Sprintf("%#v", p)
-}
-
-var (
-	paymentMethodCardPaymentMethodFieldCard              = big.NewInt(1 << 0)
-	paymentMethodCardPaymentMethodFieldCreatedAt         = big.NewInt(1 << 1)
-	paymentMethodCardPaymentMethodFieldHasPayerDocument  = big.NewInt(1 << 2)
-	paymentMethodCardPaymentMethodFieldIcons             = big.NewInt(1 << 3)
-	paymentMethodCardPaymentMethodFieldID                = big.NewInt(1 << 4)
-	paymentMethodCardPaymentMethodFieldPaymentMethodType = big.NewInt(1 << 5)
-)
-
-// A saved card payment method, including brand, last four digits, and expiration details.
-type PaymentMethodCardPaymentMethod struct {
-	// The card-specific details for this payment method, including brand, last four digits, and expiration.
-	Card *PaymentMethodCardPaymentMethodCard `json:"card" url:"card"`
-	// The time of the event in ISO 8601 UTC format with millisecond precision
-	CreatedAt time.Time `json:"created_at" url:"created_at"`
-	// Whether this card has the payer identity document required by its payment provider.
-	HasPayerDocument bool `json:"has_payer_document" url:"has_payer_document"`
-	// Every rendition of the icon to display this payment method with. A saved card carries its brand's icon (Visa, Mastercard, ...) rather than the generic card art.
-	Icons *PaymentMethodCardPaymentMethodIcons `json:"icons" url:"icons"`
-	// Represents a unique identifier that is Base64 obfuscated. It is often used to refetch an object or as key for a cache. The ID type appears in a JSON response as a String; however, it is not intended to be human-readable. When expected as an input type, any string (such as `"VXNlci0xMA=="`) or integer (such as `4`) input value will be accepted as an ID.
-	ID string `json:"id" url:"id"`
-	// The type of payment instrument stored on file (e.g., card, us_bank_account, cashapp, ideal, sepa_debit).
-	PaymentMethodType PaymentMethodTypes `json:"payment_method_type" url:"payment_method_type"`
-
-	// Private bitmask of fields set to an explicit value and therefore not to be omitted
-	explicitFields *big.Int `json:"-" url:"-"`
-
-	extraProperties map[string]interface{}
-	rawJSON         json.RawMessage
-}
-
-func (p *PaymentMethodCardPaymentMethod) GetCard() *PaymentMethodCardPaymentMethodCard {
-	if p == nil {
-		return nil
-	}
-	return p.Card
-}
-
-func (p *PaymentMethodCardPaymentMethod) GetCreatedAt() time.Time {
-	if p == nil {
-		return time.Time{}
-	}
-	return p.CreatedAt
-}
-
-func (p *PaymentMethodCardPaymentMethod) GetHasPayerDocument() bool {
-	if p == nil {
-		return false
-	}
-	return p.HasPayerDocument
-}
-
-func (p *PaymentMethodCardPaymentMethod) GetIcons() *PaymentMethodCardPaymentMethodIcons {
-	if p == nil {
-		return nil
-	}
-	return p.Icons
-}
-
-func (p *PaymentMethodCardPaymentMethod) GetID() string {
-	if p == nil {
-		return ""
-	}
-	return p.ID
-}
-
-func (p *PaymentMethodCardPaymentMethod) GetPaymentMethodType() PaymentMethodTypes {
-	if p == nil {
-		return ""
-	}
-	return p.PaymentMethodType
-}
-
-func (p *PaymentMethodCardPaymentMethod) GetExtraProperties() map[string]interface{} {
-	if p == nil {
-		return nil
-	}
-	return p.extraProperties
-}
-
-func (p *PaymentMethodCardPaymentMethod) require(field *big.Int) {
-	next := new(big.Int)
-	if p.explicitFields != nil {
-		next.Set(p.explicitFields)
-	}
-	next.Or(next, field)
-	p.explicitFields = next
-}
-
-// SetCard sets the Card field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodCardPaymentMethod) SetCard(card *PaymentMethodCardPaymentMethodCard) {
-	p.Card = card
-	p.require(paymentMethodCardPaymentMethodFieldCard)
-}
-
-// SetCreatedAt sets the CreatedAt field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodCardPaymentMethod) SetCreatedAt(createdAt time.Time) {
-	p.CreatedAt = createdAt
-	p.require(paymentMethodCardPaymentMethodFieldCreatedAt)
-}
-
-// SetHasPayerDocument sets the HasPayerDocument field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodCardPaymentMethod) SetHasPayerDocument(hasPayerDocument bool) {
-	p.HasPayerDocument = hasPayerDocument
-	p.require(paymentMethodCardPaymentMethodFieldHasPayerDocument)
-}
-
-// SetIcons sets the Icons field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodCardPaymentMethod) SetIcons(icons *PaymentMethodCardPaymentMethodIcons) {
-	p.Icons = icons
-	p.require(paymentMethodCardPaymentMethodFieldIcons)
-}
-
-// SetID sets the ID field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodCardPaymentMethod) SetID(id string) {
-	p.ID = id
-	p.require(paymentMethodCardPaymentMethodFieldID)
-}
-
-// SetPaymentMethodType sets the PaymentMethodType field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodCardPaymentMethod) SetPaymentMethodType(paymentMethodType PaymentMethodTypes) {
-	p.PaymentMethodType = paymentMethodType
-	p.require(paymentMethodCardPaymentMethodFieldPaymentMethodType)
-}
-
-func (p *PaymentMethodCardPaymentMethod) UnmarshalJSON(data []byte) error {
-	type embed PaymentMethodCardPaymentMethod
-	var unmarshaler = struct {
-		embed
-		CreatedAt *internal.DateTime `json:"created_at"`
-	}{
-		embed: embed(*p),
-	}
-	if err := json.Unmarshal(data, &unmarshaler); err != nil {
-		return err
-	}
-	*p = PaymentMethodCardPaymentMethod(unmarshaler.embed)
-	p.CreatedAt = unmarshaler.CreatedAt.Time()
-	extraProperties, err := internal.ExtractExtraProperties(data, *p)
-	if err != nil {
-		return err
-	}
-	p.extraProperties = extraProperties
-	p.rawJSON = json.RawMessage(data)
-	return nil
-}
-
-func (p *PaymentMethodCardPaymentMethod) MarshalJSON() ([]byte, error) {
-	type embed PaymentMethodCardPaymentMethod
-	var marshaler = struct {
-		embed
-		CreatedAt *internal.DateTime `json:"created_at"`
-	}{
-		embed:     embed(*p),
-		CreatedAt: internal.NewDateTime(p.CreatedAt),
-	}
-	explicitMarshaler := internal.HandleExplicitFields(marshaler, p.explicitFields)
-	return json.Marshal(explicitMarshaler)
-}
-
-func (p *PaymentMethodCardPaymentMethod) String() string {
-	if p == nil {
-		return "<nil>"
-	}
-	if len(p.rawJSON) > 0 {
-		if value, err := internal.StringifyJSON(p.rawJSON); err == nil {
-			return value
-		}
-	}
-	if value, err := internal.StringifyJSON(p); err == nil {
-		return value
-	}
-	return fmt.Sprintf("%#v", p)
-}
-
-var (
-	paymentMethodCardPaymentMethodCardFieldBrand           = big.NewInt(1 << 0)
-	paymentMethodCardPaymentMethodCardFieldExpMonth        = big.NewInt(1 << 1)
-	paymentMethodCardPaymentMethodCardFieldExpYear         = big.NewInt(1 << 2)
-	paymentMethodCardPaymentMethodCardFieldExpired         = big.NewInt(1 << 3)
-	paymentMethodCardPaymentMethodCardFieldFingerprint     = big.NewInt(1 << 4)
-	paymentMethodCardPaymentMethodCardFieldFundingType     = big.NewInt(1 << 5)
-	paymentMethodCardPaymentMethodCardFieldLast4           = big.NewInt(1 << 6)
-	paymentMethodCardPaymentMethodCardFieldThreeDsVerified = big.NewInt(1 << 7)
-)
-
-// paymentMethodCardPaymentMethodCardNullableFields maps the wire names of PaymentMethodCardPaymentMethodCard's nullable fields (required or optional) to their field bits.
-var paymentMethodCardPaymentMethodCardNullableFields = map[string]*big.Int{
-	"brand":        paymentMethodCardPaymentMethodCardFieldBrand,
-	"exp_month":    paymentMethodCardPaymentMethodCardFieldExpMonth,
-	"exp_year":     paymentMethodCardPaymentMethodCardFieldExpYear,
-	"fingerprint":  paymentMethodCardPaymentMethodCardFieldFingerprint,
-	"funding_type": paymentMethodCardPaymentMethodCardFieldFundingType,
-	"last4":        paymentMethodCardPaymentMethodCardFieldLast4,
-}
-
-// The card-specific details for this payment method, including brand, last four digits, and expiration.
-type PaymentMethodCardPaymentMethodCard struct {
-	// The card network (e.g., visa, mastercard, amex). Null if the brand could not be determined.
+// paymentMethodCardNullableFields maps the wire names of PaymentMethodCard's nullable fields (required or optional) to their field bits.
+var paymentMethodCardNullableFields = map[string]*big.Int{
+	"brand":        paymentMethodCardFieldBrand,
+	"exp_month":    paymentMethodCardFieldExpMonth,
+	"exp_year":     paymentMethodCardFieldExpYear,
+	"fingerprint":  paymentMethodCardFieldFingerprint,
+	"funding_type": paymentMethodCardFieldFundingType,
+	"last4":        paymentMethodCardFieldLast4,
+}
+
+type PaymentMethodCard struct {
+	// The card network, such as `visa` or `mastercard`. Null when the network is not known.
 	Brand *CardBrands `json:"brand,omitempty" url:"brand,omitempty"`
-	// The two-digit expiration month of the card (1-12). Null if not available.
+	// The expiration month of the card, from 1 to 12. Null when not available.
 	ExpMonth *int `json:"exp_month,omitempty" url:"exp_month,omitempty"`
-	// The two-digit expiration year of the card (e.g., 27 for 2027). Null if not available.
+	// The expiration year of the card. Null when not available.
 	ExpYear *int `json:"exp_year,omitempty" url:"exp_year,omitempty"`
 	// Whether the card is past its expiration month. An expired card cannot take a new charge.
 	Expired bool `json:"expired" url:"expired"`
-	// A stable identifier for the underlying card. Two payment methods with the same fingerprint are the same card. Null if not available.
+	// A stable identifier for the card. Two payment methods with the same fingerprint are the same card. Null when not available.
 	Fingerprint *string `json:"fingerprint,omitempty" url:"fingerprint,omitempty"`
-	// How the card is funded by the issuer. Null if the funding type could not be determined.
+	// How the issuer funds the card. Null when the funding type is not known.
 	FundingType *CardFundingTypes `json:"funding_type,omitempty" url:"funding_type,omitempty"`
-	// The last four digits of the card number. Null if not available.
+	// The last four digits of the card number. Null when not available.
 	Last4 *string `json:"last4,omitempty" url:"last4,omitempty"`
-	// Whether this card was verified with 3D Secure, either when it was saved or on a payment that used it.
+	// Whether 3D Secure verified the card, when it was saved or on a payment that used it.
 	ThreeDsVerified bool `json:"three_ds_verified" url:"three_ds_verified"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
@@ -1972,70 +1366,70 @@ type PaymentMethodCardPaymentMethodCard struct {
 	rawJSON         json.RawMessage
 }
 
-func (p *PaymentMethodCardPaymentMethodCard) GetBrand() *CardBrands {
+func (p *PaymentMethodCard) GetBrand() *CardBrands {
 	if p == nil {
 		return nil
 	}
 	return p.Brand
 }
 
-func (p *PaymentMethodCardPaymentMethodCard) GetExpMonth() *int {
+func (p *PaymentMethodCard) GetExpMonth() *int {
 	if p == nil {
 		return nil
 	}
 	return p.ExpMonth
 }
 
-func (p *PaymentMethodCardPaymentMethodCard) GetExpYear() *int {
+func (p *PaymentMethodCard) GetExpYear() *int {
 	if p == nil {
 		return nil
 	}
 	return p.ExpYear
 }
 
-func (p *PaymentMethodCardPaymentMethodCard) GetExpired() bool {
+func (p *PaymentMethodCard) GetExpired() bool {
 	if p == nil {
 		return false
 	}
 	return p.Expired
 }
 
-func (p *PaymentMethodCardPaymentMethodCard) GetFingerprint() *string {
+func (p *PaymentMethodCard) GetFingerprint() *string {
 	if p == nil {
 		return nil
 	}
 	return p.Fingerprint
 }
 
-func (p *PaymentMethodCardPaymentMethodCard) GetFundingType() *CardFundingTypes {
+func (p *PaymentMethodCard) GetFundingType() *CardFundingTypes {
 	if p == nil {
 		return nil
 	}
 	return p.FundingType
 }
 
-func (p *PaymentMethodCardPaymentMethodCard) GetLast4() *string {
+func (p *PaymentMethodCard) GetLast4() *string {
 	if p == nil {
 		return nil
 	}
 	return p.Last4
 }
 
-func (p *PaymentMethodCardPaymentMethodCard) GetThreeDsVerified() bool {
+func (p *PaymentMethodCard) GetThreeDsVerified() bool {
 	if p == nil {
 		return false
 	}
 	return p.ThreeDsVerified
 }
 
-func (p *PaymentMethodCardPaymentMethodCard) GetExtraProperties() map[string]interface{} {
+func (p *PaymentMethodCard) GetExtraProperties() map[string]interface{} {
 	if p == nil {
 		return nil
 	}
 	return p.extraProperties
 }
 
-func (p *PaymentMethodCardPaymentMethodCard) require(field *big.Int) {
+func (p *PaymentMethodCard) require(field *big.Int) {
 	next := new(big.Int)
 	if p.explicitFields != nil {
 		next.Set(p.explicitFields)
@@ -2046,73 +1440,73 @@ func (p *PaymentMethodCardPaymentMethodCard) require(field *big.Int) {
 
 // SetBrand sets the Brand field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodCardPaymentMethodCard) SetBrand(brand *CardBrands) {
+func (p *PaymentMethodCard) SetBrand(brand *CardBrands) {
 	p.Brand = brand
-	p.require(paymentMethodCardPaymentMethodCardFieldBrand)
+	p.require(paymentMethodCardFieldBrand)
 }
 
 // SetExpMonth sets the ExpMonth field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodCardPaymentMethodCard) SetExpMonth(expMonth *int) {
+func (p *PaymentMethodCard) SetExpMonth(expMonth *int) {
 	p.ExpMonth = expMonth
-	p.require(paymentMethodCardPaymentMethodCardFieldExpMonth)
+	p.require(paymentMethodCardFieldExpMonth)
 }
 
 // SetExpYear sets the ExpYear field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodCardPaymentMethodCard) SetExpYear(expYear *int) {
+func (p *PaymentMethodCard) SetExpYear(expYear *int) {
 	p.ExpYear = expYear
-	p.require(paymentMethodCardPaymentMethodCardFieldExpYear)
+	p.require(paymentMethodCardFieldExpYear)
 }
 
 // SetExpired sets the Expired field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodCardPaymentMethodCard) SetExpired(expired bool) {
+func (p *PaymentMethodCard) SetExpired(expired bool) {
 	p.Expired = expired
-	p.require(paymentMethodCardPaymentMethodCardFieldExpired)
+	p.require(paymentMethodCardFieldExpired)
 }
 
 // SetFingerprint sets the Fingerprint field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodCardPaymentMethodCard) SetFingerprint(fingerprint *string) {
+func (p *PaymentMethodCard) SetFingerprint(fingerprint *string) {
 	p.Fingerprint = fingerprint
-	p.require(paymentMethodCardPaymentMethodCardFieldFingerprint)
+	p.require(paymentMethodCardFieldFingerprint)
 }
 
 // SetFundingType sets the FundingType field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodCardPaymentMethodCard) SetFundingType(fundingType *CardFundingTypes) {
+func (p *PaymentMethodCard) SetFundingType(fundingType *CardFundingTypes) {
 	p.FundingType = fundingType
-	p.require(paymentMethodCardPaymentMethodCardFieldFundingType)
+	p.require(paymentMethodCardFieldFundingType)
 }
 
 // SetLast4 sets the Last4 field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodCardPaymentMethodCard) SetLast4(last4 *string) {
+func (p *PaymentMethodCard) SetLast4(last4 *string) {
 	p.Last4 = last4
-	p.require(paymentMethodCardPaymentMethodCardFieldLast4)
+	p.require(paymentMethodCardFieldLast4)
 }
 
 // SetThreeDsVerified sets the ThreeDsVerified field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodCardPaymentMethodCard) SetThreeDsVerified(threeDsVerified bool) {
+func (p *PaymentMethodCard) SetThreeDsVerified(threeDsVerified bool) {
 	p.ThreeDsVerified = threeDsVerified
-	p.require(paymentMethodCardPaymentMethodCardFieldThreeDsVerified)
+	p.require(paymentMethodCardFieldThreeDsVerified)
 }
 
-func (p *PaymentMethodCardPaymentMethodCard) UnmarshalJSON(data []byte) error {
-	type unmarshaler PaymentMethodCardPaymentMethodCard
+func (p *PaymentMethodCard) UnmarshalJSON(data []byte) error {
+	type unmarshaler PaymentMethodCard
 	var value unmarshaler
 	if err := json.Unmarshal(data, &value); err != nil {
 		return err
 	}
-	*p = PaymentMethodCardPaymentMethodCard(value)
+	*p = PaymentMethodCard(value)
 	extraProperties, err := internal.ExtractExtraProperties(data, *p)
 	if err != nil {
 		return err
 	}
 	p.extraProperties = extraProperties
-	presentFields, err := internal.ExplicitFieldsFromJSON(data, paymentMethodCardPaymentMethodCardNullableFields)
+	presentFields, err := internal.ExplicitFieldsFromJSON(data, paymentMethodCardNullableFields)
 	if err != nil {
 		return err
 	}
@@ -2123,8 +1517,8 @@ func (p *PaymentMethodCardPaymentMethodCard) UnmarshalJSON(data []byte) error {
 	return nil
 }
 
-func (p *PaymentMethodCardPaymentMethodCard) MarshalJSON() ([]byte, error) {
-	type embed PaymentMethodCardPaymentMethodCard
+func (p *PaymentMethodCard) MarshalJSON() ([]byte, error) {
+	type embed PaymentMethodCard
 	var marshaler = struct {
 		embed
 	}{
@@ -2134,7 +1528,7 @@ func (p *PaymentMethodCardPaymentMethodCard) MarshalJSON() ([]byte, error) {
 	return json.Marshal(explicitMarshaler)
 }
 
-func (p *PaymentMethodCardPaymentMethodCard) String() string {
+func (p *PaymentMethodCard) String() string {
 	if p == nil {
 		return "<nil>"
 	}
@@ -2150,1056 +1544,20 @@ func (p *PaymentMethodCardPaymentMethodCard) String() string {
 }
 
 var (
-	paymentMethodCardPaymentMethodIconsFieldCard   = big.NewInt(1 << 0)
-	paymentMethodCardPaymentMethodIconsFieldSquare = big.NewInt(1 << 1)
+	paymentMethodCashappFieldBuyerID = big.NewInt(1 << 0)
+	paymentMethodCashappFieldCashtag = big.NewInt(1 << 1)
 )
 
-// Every rendition of the icon to display this payment method with. A saved card carries its brand's icon (Visa, Mastercard, ...) rather than the generic card art.
-type PaymentMethodCardPaymentMethodIcons struct {
-	// The credit-card-proportioned tile (48x30).
-	Card *PaymentMethodCardPaymentMethodIconsCard `json:"card" url:"card"`
-	// The square tile (32x32).
-	Square *PaymentMethodCardPaymentMethodIconsSquare `json:"square" url:"square"`
-
-	// Private bitmask of fields set to an explicit value and therefore not to be omitted
-	explicitFields *big.Int `json:"-" url:"-"`
-
-	extraProperties map[string]interface{}
-	rawJSON         json.RawMessage
-}
-
-func (p *PaymentMethodCardPaymentMethodIcons) GetCard() *PaymentMethodCardPaymentMethodIconsCard {
-	if p == nil {
-		return nil
-	}
-	return p.Card
-}
-
-func (p *PaymentMethodCardPaymentMethodIcons) GetSquare() *PaymentMethodCardPaymentMethodIconsSquare {
-	if p == nil {
-		return nil
-	}
-	return p.Square
-}
-
-func (p *PaymentMethodCardPaymentMethodIcons) GetExtraProperties() map[string]interface{} {
-	if p == nil {
-		return nil
-	}
-	return p.extraProperties
-}
-
-func (p *PaymentMethodCardPaymentMethodIcons) require(field *big.Int) {
-	next := new(big.Int)
-	if p.explicitFields != nil {
-		next.Set(p.explicitFields)
-	}
-	next.Or(next, field)
-	p.explicitFields = next
-}
-
-// SetCard sets the Card field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodCardPaymentMethodIcons) SetCard(card *PaymentMethodCardPaymentMethodIconsCard) {
-	p.Card = card
-	p.require(paymentMethodCardPaymentMethodIconsFieldCard)
-}
-
-// SetSquare sets the Square field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodCardPaymentMethodIcons) SetSquare(square *PaymentMethodCardPaymentMethodIconsSquare) {
-	p.Square = square
-	p.require(paymentMethodCardPaymentMethodIconsFieldSquare)
-}
-
-func (p *PaymentMethodCardPaymentMethodIcons) UnmarshalJSON(data []byte) error {
-	type unmarshaler PaymentMethodCardPaymentMethodIcons
-	var value unmarshaler
-	if err := json.Unmarshal(data, &value); err != nil {
-		return err
-	}
-	*p = PaymentMethodCardPaymentMethodIcons(value)
-	extraProperties, err := internal.ExtractExtraProperties(data, *p)
-	if err != nil {
-		return err
-	}
-	p.extraProperties = extraProperties
-	p.rawJSON = json.RawMessage(data)
-	return nil
-}
-
-func (p *PaymentMethodCardPaymentMethodIcons) MarshalJSON() ([]byte, error) {
-	type embed PaymentMethodCardPaymentMethodIcons
-	var marshaler = struct {
-		embed
-	}{
-		embed: embed(*p),
-	}
-	explicitMarshaler := internal.HandleExplicitFields(marshaler, p.explicitFields)
-	return json.Marshal(explicitMarshaler)
-}
-
-func (p *PaymentMethodCardPaymentMethodIcons) String() string {
-	if p == nil {
-		return "<nil>"
-	}
-	if len(p.rawJSON) > 0 {
-		if value, err := internal.StringifyJSON(p.rawJSON); err == nil {
-			return value
-		}
-	}
-	if value, err := internal.StringifyJSON(p); err == nil {
-		return value
-	}
-	return fmt.Sprintf("%#v", p)
-}
-
-var (
-	paymentMethodCardPaymentMethodIconsCardFieldDark  = big.NewInt(1 << 0)
-	paymentMethodCardPaymentMethodIconsCardFieldLight = big.NewInt(1 << 1)
-)
-
-// The credit-card-proportioned tile (48x30).
-type PaymentMethodCardPaymentMethodIconsCard struct {
-	// The colorway for dark surfaces.
-	Dark *PaymentMethodCardPaymentMethodIconsCardDark `json:"dark" url:"dark"`
-	// The colorway for light surfaces.
-	Light *PaymentMethodCardPaymentMethodIconsCardLight `json:"light" url:"light"`
-
-	// Private bitmask of fields set to an explicit value and therefore not to be omitted
-	explicitFields *big.Int `json:"-" url:"-"`
-
-	extraProperties map[string]interface{}
-	rawJSON         json.RawMessage
-}
-
-func (p *PaymentMethodCardPaymentMethodIconsCard) GetDark() *PaymentMethodCardPaymentMethodIconsCardDark {
-	if p == nil {
-		return nil
-	}
-	return p.Dark
-}
-
-func (p *PaymentMethodCardPaymentMethodIconsCard) GetLight() *PaymentMethodCardPaymentMethodIconsCardLight {
-	if p == nil {
-		return nil
-	}
-	return p.Light
-}
-
-func (p *PaymentMethodCardPaymentMethodIconsCard) GetExtraProperties() map[string]interface{} {
-	if p == nil {
-		return nil
-	}
-	return p.extraProperties
-}
-
-func (p *PaymentMethodCardPaymentMethodIconsCard) require(field *big.Int) {
-	next := new(big.Int)
-	if p.explicitFields != nil {
-		next.Set(p.explicitFields)
-	}
-	next.Or(next, field)
-	p.explicitFields = next
-}
-
-// SetDark sets the Dark field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodCardPaymentMethodIconsCard) SetDark(dark *PaymentMethodCardPaymentMethodIconsCardDark) {
-	p.Dark = dark
-	p.require(paymentMethodCardPaymentMethodIconsCardFieldDark)
-}
-
-// SetLight sets the Light field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodCardPaymentMethodIconsCard) SetLight(light *PaymentMethodCardPaymentMethodIconsCardLight) {
-	p.Light = light
-	p.require(paymentMethodCardPaymentMethodIconsCardFieldLight)
-}
-
-func (p *PaymentMethodCardPaymentMethodIconsCard) UnmarshalJSON(data []byte) error {
-	type unmarshaler PaymentMethodCardPaymentMethodIconsCard
-	var value unmarshaler
-	if err := json.Unmarshal(data, &value); err != nil {
-		return err
-	}
-	*p = PaymentMethodCardPaymentMethodIconsCard(value)
-	extraProperties, err := internal.ExtractExtraProperties(data, *p)
-	if err != nil {
-		return err
-	}
-	p.extraProperties = extraProperties
-	p.rawJSON = json.RawMessage(data)
-	return nil
-}
-
-func (p *PaymentMethodCardPaymentMethodIconsCard) MarshalJSON() ([]byte, error) {
-	type embed PaymentMethodCardPaymentMethodIconsCard
-	var marshaler = struct {
-		embed
-	}{
-		embed: embed(*p),
-	}
-	explicitMarshaler := internal.HandleExplicitFields(marshaler, p.explicitFields)
-	return json.Marshal(explicitMarshaler)
-}
-
-func (p *PaymentMethodCardPaymentMethodIconsCard) String() string {
-	if p == nil {
-		return "<nil>"
-	}
-	if len(p.rawJSON) > 0 {
-		if value, err := internal.StringifyJSON(p.rawJSON); err == nil {
-			return value
-		}
-	}
-	if value, err := internal.StringifyJSON(p); err == nil {
-		return value
-	}
-	return fmt.Sprintf("%#v", p)
-}
-
-var (
-	paymentMethodCardPaymentMethodIconsCardDarkFieldPng1X = big.NewInt(1 << 0)
-	paymentMethodCardPaymentMethodIconsCardDarkFieldPng2X = big.NewInt(1 << 1)
-	paymentMethodCardPaymentMethodIconsCardDarkFieldPng4X = big.NewInt(1 << 2)
-	paymentMethodCardPaymentMethodIconsCardDarkFieldSvg   = big.NewInt(1 << 3)
-)
-
-// The colorway for dark surfaces.
-type PaymentMethodCardPaymentMethodIconsCardDark struct {
-	// Raster fallback at the shape's native size.
-	Png1X string `json:"png_1x" url:"png_1x"`
-	// Raster fallback at double density.
-	Png2X string `json:"png_2x" url:"png_2x"`
-	// Raster fallback at quadruple density.
-	Png4X string `json:"png_4x" url:"png_4x"`
-	// The vector file. Prefer this everywhere SVG renders.
-	Svg string `json:"svg" url:"svg"`
-
-	// Private bitmask of fields set to an explicit value and therefore not to be omitted
-	explicitFields *big.Int `json:"-" url:"-"`
-
-	extraProperties map[string]interface{}
-	rawJSON         json.RawMessage
-}
-
-func (p *PaymentMethodCardPaymentMethodIconsCardDark) GetPng1X() string {
-	if p == nil {
-		return ""
-	}
-	return p.Png1X
-}
-
-func (p *PaymentMethodCardPaymentMethodIconsCardDark) GetPng2X() string {
-	if p == nil {
-		return ""
-	}
-	return p.Png2X
-}
-
-func (p *PaymentMethodCardPaymentMethodIconsCardDark) GetPng4X() string {
-	if p == nil {
-		return ""
-	}
-	return p.Png4X
-}
-
-func (p *PaymentMethodCardPaymentMethodIconsCardDark) GetSvg() string {
-	if p == nil {
-		return ""
-	}
-	return p.Svg
-}
-
-func (p *PaymentMethodCardPaymentMethodIconsCardDark) GetExtraProperties() map[string]interface{} {
-	if p == nil {
-		return nil
-	}
-	return p.extraProperties
-}
-
-func (p *PaymentMethodCardPaymentMethodIconsCardDark) require(field *big.Int) {
-	next := new(big.Int)
-	if p.explicitFields != nil {
-		next.Set(p.explicitFields)
-	}
-	next.Or(next, field)
-	p.explicitFields = next
-}
-
-// SetPng1X sets the Png1X field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodCardPaymentMethodIconsCardDark) SetPng1X(png1X string) {
-	p.Png1X = png1X
-	p.require(paymentMethodCardPaymentMethodIconsCardDarkFieldPng1X)
-}
-
-// SetPng2X sets the Png2X field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodCardPaymentMethodIconsCardDark) SetPng2X(png2X string) {
-	p.Png2X = png2X
-	p.require(paymentMethodCardPaymentMethodIconsCardDarkFieldPng2X)
-}
-
-// SetPng4X sets the Png4X field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodCardPaymentMethodIconsCardDark) SetPng4X(png4X string) {
-	p.Png4X = png4X
-	p.require(paymentMethodCardPaymentMethodIconsCardDarkFieldPng4X)
-}
-
-// SetSvg sets the Svg field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodCardPaymentMethodIconsCardDark) SetSvg(svg string) {
-	p.Svg = svg
-	p.require(paymentMethodCardPaymentMethodIconsCardDarkFieldSvg)
-}
-
-func (p *PaymentMethodCardPaymentMethodIconsCardDark) UnmarshalJSON(data []byte) error {
-	type unmarshaler PaymentMethodCardPaymentMethodIconsCardDark
-	var value unmarshaler
-	if err := json.Unmarshal(data, &value); err != nil {
-		return err
-	}
-	*p = PaymentMethodCardPaymentMethodIconsCardDark(value)
-	extraProperties, err := internal.ExtractExtraProperties(data, *p)
-	if err != nil {
-		return err
-	}
-	p.extraProperties = extraProperties
-	p.rawJSON = json.RawMessage(data)
-	return nil
-}
-
-func (p *PaymentMethodCardPaymentMethodIconsCardDark) MarshalJSON() ([]byte, error) {
-	type embed PaymentMethodCardPaymentMethodIconsCardDark
-	var marshaler = struct {
-		embed
-	}{
-		embed: embed(*p),
-	}
-	explicitMarshaler := internal.HandleExplicitFields(marshaler, p.explicitFields)
-	return json.Marshal(explicitMarshaler)
-}
-
-func (p *PaymentMethodCardPaymentMethodIconsCardDark) String() string {
-	if p == nil {
-		return "<nil>"
-	}
-	if len(p.rawJSON) > 0 {
-		if value, err := internal.StringifyJSON(p.rawJSON); err == nil {
-			return value
-		}
-	}
-	if value, err := internal.StringifyJSON(p); err == nil {
-		return value
-	}
-	return fmt.Sprintf("%#v", p)
-}
-
-var (
-	paymentMethodCardPaymentMethodIconsCardLightFieldPng1X = big.NewInt(1 << 0)
-	paymentMethodCardPaymentMethodIconsCardLightFieldPng2X = big.NewInt(1 << 1)
-	paymentMethodCardPaymentMethodIconsCardLightFieldPng4X = big.NewInt(1 << 2)
-	paymentMethodCardPaymentMethodIconsCardLightFieldSvg   = big.NewInt(1 << 3)
-)
-
-// The colorway for light surfaces.
-type PaymentMethodCardPaymentMethodIconsCardLight struct {
-	// Raster fallback at the shape's native size.
-	Png1X string `json:"png_1x" url:"png_1x"`
-	// Raster fallback at double density.
-	Png2X string `json:"png_2x" url:"png_2x"`
-	// Raster fallback at quadruple density.
-	Png4X string `json:"png_4x" url:"png_4x"`
-	// The vector file. Prefer this everywhere SVG renders.
-	Svg string `json:"svg" url:"svg"`
-
-	// Private bitmask of fields set to an explicit value and therefore not to be omitted
-	explicitFields *big.Int `json:"-" url:"-"`
-
-	extraProperties map[string]interface{}
-	rawJSON         json.RawMessage
-}
-
-func (p *PaymentMethodCardPaymentMethodIconsCardLight) GetPng1X() string {
-	if p == nil {
-		return ""
-	}
-	return p.Png1X
-}
-
-func (p *PaymentMethodCardPaymentMethodIconsCardLight) GetPng2X() string {
-	if p == nil {
-		return ""
-	}
-	return p.Png2X
-}
-
-func (p *PaymentMethodCardPaymentMethodIconsCardLight) GetPng4X() string {
-	if p == nil {
-		return ""
-	}
-	return p.Png4X
-}
-
-func (p *PaymentMethodCardPaymentMethodIconsCardLight) GetSvg() string {
-	if p == nil {
-		return ""
-	}
-	return p.Svg
-}
-
-func (p *PaymentMethodCardPaymentMethodIconsCardLight) GetExtraProperties() map[string]interface{} {
-	if p == nil {
-		return nil
-	}
-	return p.extraProperties
-}
-
-func (p *PaymentMethodCardPaymentMethodIconsCardLight) require(field *big.Int) {
-	next := new(big.Int)
-	if p.explicitFields != nil {
-		next.Set(p.explicitFields)
-	}
-	next.Or(next, field)
-	p.explicitFields = next
-}
-
-// SetPng1X sets the Png1X field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodCardPaymentMethodIconsCardLight) SetPng1X(png1X string) {
-	p.Png1X = png1X
-	p.require(paymentMethodCardPaymentMethodIconsCardLightFieldPng1X)
-}
-
-// SetPng2X sets the Png2X field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodCardPaymentMethodIconsCardLight) SetPng2X(png2X string) {
-	p.Png2X = png2X
-	p.require(paymentMethodCardPaymentMethodIconsCardLightFieldPng2X)
-}
-
-// SetPng4X sets the Png4X field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodCardPaymentMethodIconsCardLight) SetPng4X(png4X string) {
-	p.Png4X = png4X
-	p.require(paymentMethodCardPaymentMethodIconsCardLightFieldPng4X)
-}
-
-// SetSvg sets the Svg field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodCardPaymentMethodIconsCardLight) SetSvg(svg string) {
-	p.Svg = svg
-	p.require(paymentMethodCardPaymentMethodIconsCardLightFieldSvg)
-}
-
-func (p *PaymentMethodCardPaymentMethodIconsCardLight) UnmarshalJSON(data []byte) error {
-	type unmarshaler PaymentMethodCardPaymentMethodIconsCardLight
-	var value unmarshaler
-	if err := json.Unmarshal(data, &value); err != nil {
-		return err
-	}
-	*p = PaymentMethodCardPaymentMethodIconsCardLight(value)
-	extraProperties, err := internal.ExtractExtraProperties(data, *p)
-	if err != nil {
-		return err
-	}
-	p.extraProperties = extraProperties
-	p.rawJSON = json.RawMessage(data)
-	return nil
-}
-
-func (p *PaymentMethodCardPaymentMethodIconsCardLight) MarshalJSON() ([]byte, error) {
-	type embed PaymentMethodCardPaymentMethodIconsCardLight
-	var marshaler = struct {
-		embed
-	}{
-		embed: embed(*p),
-	}
-	explicitMarshaler := internal.HandleExplicitFields(marshaler, p.explicitFields)
-	return json.Marshal(explicitMarshaler)
-}
-
-func (p *PaymentMethodCardPaymentMethodIconsCardLight) String() string {
-	if p == nil {
-		return "<nil>"
-	}
-	if len(p.rawJSON) > 0 {
-		if value, err := internal.StringifyJSON(p.rawJSON); err == nil {
-			return value
-		}
-	}
-	if value, err := internal.StringifyJSON(p); err == nil {
-		return value
-	}
-	return fmt.Sprintf("%#v", p)
-}
-
-var (
-	paymentMethodCardPaymentMethodIconsSquareFieldDark  = big.NewInt(1 << 0)
-	paymentMethodCardPaymentMethodIconsSquareFieldLight = big.NewInt(1 << 1)
-)
-
-// The square tile (32x32).
-type PaymentMethodCardPaymentMethodIconsSquare struct {
-	// The colorway for dark surfaces.
-	Dark *PaymentMethodCardPaymentMethodIconsSquareDark `json:"dark" url:"dark"`
-	// The colorway for light surfaces.
-	Light *PaymentMethodCardPaymentMethodIconsSquareLight `json:"light" url:"light"`
-
-	// Private bitmask of fields set to an explicit value and therefore not to be omitted
-	explicitFields *big.Int `json:"-" url:"-"`
-
-	extraProperties map[string]interface{}
-	rawJSON         json.RawMessage
-}
-
-func (p *PaymentMethodCardPaymentMethodIconsSquare) GetDark() *PaymentMethodCardPaymentMethodIconsSquareDark {
-	if p == nil {
-		return nil
-	}
-	return p.Dark
-}
-
-func (p *PaymentMethodCardPaymentMethodIconsSquare) GetLight() *PaymentMethodCardPaymentMethodIconsSquareLight {
-	if p == nil {
-		return nil
-	}
-	return p.Light
-}
-
-func (p *PaymentMethodCardPaymentMethodIconsSquare) GetExtraProperties() map[string]interface{} {
-	if p == nil {
-		return nil
-	}
-	return p.extraProperties
-}
-
-func (p *PaymentMethodCardPaymentMethodIconsSquare) require(field *big.Int) {
-	next := new(big.Int)
-	if p.explicitFields != nil {
-		next.Set(p.explicitFields)
-	}
-	next.Or(next, field)
-	p.explicitFields = next
-}
-
-// SetDark sets the Dark field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodCardPaymentMethodIconsSquare) SetDark(dark *PaymentMethodCardPaymentMethodIconsSquareDark) {
-	p.Dark = dark
-	p.require(paymentMethodCardPaymentMethodIconsSquareFieldDark)
-}
-
-// SetLight sets the Light field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodCardPaymentMethodIconsSquare) SetLight(light *PaymentMethodCardPaymentMethodIconsSquareLight) {
-	p.Light = light
-	p.require(paymentMethodCardPaymentMethodIconsSquareFieldLight)
-}
-
-func (p *PaymentMethodCardPaymentMethodIconsSquare) UnmarshalJSON(data []byte) error {
-	type unmarshaler PaymentMethodCardPaymentMethodIconsSquare
-	var value unmarshaler
-	if err := json.Unmarshal(data, &value); err != nil {
-		return err
-	}
-	*p = PaymentMethodCardPaymentMethodIconsSquare(value)
-	extraProperties, err := internal.ExtractExtraProperties(data, *p)
-	if err != nil {
-		return err
-	}
-	p.extraProperties = extraProperties
-	p.rawJSON = json.RawMessage(data)
-	return nil
-}
-
-func (p *PaymentMethodCardPaymentMethodIconsSquare) MarshalJSON() ([]byte, error) {
-	type embed PaymentMethodCardPaymentMethodIconsSquare
-	var marshaler = struct {
-		embed
-	}{
-		embed: embed(*p),
-	}
-	explicitMarshaler := internal.HandleExplicitFields(marshaler, p.explicitFields)
-	return json.Marshal(explicitMarshaler)
-}
-
-func (p *PaymentMethodCardPaymentMethodIconsSquare) String() string {
-	if p == nil {
-		return "<nil>"
-	}
-	if len(p.rawJSON) > 0 {
-		if value, err := internal.StringifyJSON(p.rawJSON); err == nil {
-			return value
-		}
-	}
-	if value, err := internal.StringifyJSON(p); err == nil {
-		return value
-	}
-	return fmt.Sprintf("%#v", p)
-}
-
-var (
-	paymentMethodCardPaymentMethodIconsSquareDarkFieldPng1X = big.NewInt(1 << 0)
-	paymentMethodCardPaymentMethodIconsSquareDarkFieldPng2X = big.NewInt(1 << 1)
-	paymentMethodCardPaymentMethodIconsSquareDarkFieldPng4X = big.NewInt(1 << 2)
-	paymentMethodCardPaymentMethodIconsSquareDarkFieldSvg   = big.NewInt(1 << 3)
-)
-
-// The colorway for dark surfaces.
-type PaymentMethodCardPaymentMethodIconsSquareDark struct {
-	// Raster fallback at the shape's native size.
-	Png1X string `json:"png_1x" url:"png_1x"`
-	// Raster fallback at double density.
-	Png2X string `json:"png_2x" url:"png_2x"`
-	// Raster fallback at quadruple density.
-	Png4X string `json:"png_4x" url:"png_4x"`
-	// The vector file. Prefer this everywhere SVG renders.
-	Svg string `json:"svg" url:"svg"`
-
-	// Private bitmask of fields set to an explicit value and therefore not to be omitted
-	explicitFields *big.Int `json:"-" url:"-"`
-
-	extraProperties map[string]interface{}
-	rawJSON         json.RawMessage
-}
-
-func (p *PaymentMethodCardPaymentMethodIconsSquareDark) GetPng1X() string {
-	if p == nil {
-		return ""
-	}
-	return p.Png1X
-}
-
-func (p *PaymentMethodCardPaymentMethodIconsSquareDark) GetPng2X() string {
-	if p == nil {
-		return ""
-	}
-	return p.Png2X
-}
-
-func (p *PaymentMethodCardPaymentMethodIconsSquareDark) GetPng4X() string {
-	if p == nil {
-		return ""
-	}
-	return p.Png4X
-}
-
-func (p *PaymentMethodCardPaymentMethodIconsSquareDark) GetSvg() string {
-	if p == nil {
-		return ""
-	}
-	return p.Svg
-}
-
-func (p *PaymentMethodCardPaymentMethodIconsSquareDark) GetExtraProperties() map[string]interface{} {
-	if p == nil {
-		return nil
-	}
-	return p.extraProperties
-}
-
-func (p *PaymentMethodCardPaymentMethodIconsSquareDark) require(field *big.Int) {
-	next := new(big.Int)
-	if p.explicitFields != nil {
-		next.Set(p.explicitFields)
-	}
-	next.Or(next, field)
-	p.explicitFields = next
-}
-
-// SetPng1X sets the Png1X field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodCardPaymentMethodIconsSquareDark) SetPng1X(png1X string) {
-	p.Png1X = png1X
-	p.require(paymentMethodCardPaymentMethodIconsSquareDarkFieldPng1X)
-}
-
-// SetPng2X sets the Png2X field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodCardPaymentMethodIconsSquareDark) SetPng2X(png2X string) {
-	p.Png2X = png2X
-	p.require(paymentMethodCardPaymentMethodIconsSquareDarkFieldPng2X)
-}
-
-// SetPng4X sets the Png4X field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodCardPaymentMethodIconsSquareDark) SetPng4X(png4X string) {
-	p.Png4X = png4X
-	p.require(paymentMethodCardPaymentMethodIconsSquareDarkFieldPng4X)
-}
-
-// SetSvg sets the Svg field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodCardPaymentMethodIconsSquareDark) SetSvg(svg string) {
-	p.Svg = svg
-	p.require(paymentMethodCardPaymentMethodIconsSquareDarkFieldSvg)
-}
-
-func (p *PaymentMethodCardPaymentMethodIconsSquareDark) UnmarshalJSON(data []byte) error {
-	type unmarshaler PaymentMethodCardPaymentMethodIconsSquareDark
-	var value unmarshaler
-	if err := json.Unmarshal(data, &value); err != nil {
-		return err
-	}
-	*p = PaymentMethodCardPaymentMethodIconsSquareDark(value)
-	extraProperties, err := internal.ExtractExtraProperties(data, *p)
-	if err != nil {
-		return err
-	}
-	p.extraProperties = extraProperties
-	p.rawJSON = json.RawMessage(data)
-	return nil
-}
-
-func (p *PaymentMethodCardPaymentMethodIconsSquareDark) MarshalJSON() ([]byte, error) {
-	type embed PaymentMethodCardPaymentMethodIconsSquareDark
-	var marshaler = struct {
-		embed
-	}{
-		embed: embed(*p),
-	}
-	explicitMarshaler := internal.HandleExplicitFields(marshaler, p.explicitFields)
-	return json.Marshal(explicitMarshaler)
-}
-
-func (p *PaymentMethodCardPaymentMethodIconsSquareDark) String() string {
-	if p == nil {
-		return "<nil>"
-	}
-	if len(p.rawJSON) > 0 {
-		if value, err := internal.StringifyJSON(p.rawJSON); err == nil {
-			return value
-		}
-	}
-	if value, err := internal.StringifyJSON(p); err == nil {
-		return value
-	}
-	return fmt.Sprintf("%#v", p)
-}
-
-var (
-	paymentMethodCardPaymentMethodIconsSquareLightFieldPng1X = big.NewInt(1 << 0)
-	paymentMethodCardPaymentMethodIconsSquareLightFieldPng2X = big.NewInt(1 << 1)
-	paymentMethodCardPaymentMethodIconsSquareLightFieldPng4X = big.NewInt(1 << 2)
-	paymentMethodCardPaymentMethodIconsSquareLightFieldSvg   = big.NewInt(1 << 3)
-)
-
-// The colorway for light surfaces.
-type PaymentMethodCardPaymentMethodIconsSquareLight struct {
-	// Raster fallback at the shape's native size.
-	Png1X string `json:"png_1x" url:"png_1x"`
-	// Raster fallback at double density.
-	Png2X string `json:"png_2x" url:"png_2x"`
-	// Raster fallback at quadruple density.
-	Png4X string `json:"png_4x" url:"png_4x"`
-	// The vector file. Prefer this everywhere SVG renders.
-	Svg string `json:"svg" url:"svg"`
-
-	// Private bitmask of fields set to an explicit value and therefore not to be omitted
-	explicitFields *big.Int `json:"-" url:"-"`
-
-	extraProperties map[string]interface{}
-	rawJSON         json.RawMessage
-}
-
-func (p *PaymentMethodCardPaymentMethodIconsSquareLight) GetPng1X() string {
-	if p == nil {
-		return ""
-	}
-	return p.Png1X
-}
-
-func (p *PaymentMethodCardPaymentMethodIconsSquareLight) GetPng2X() string {
-	if p == nil {
-		return ""
-	}
-	return p.Png2X
-}
-
-func (p *PaymentMethodCardPaymentMethodIconsSquareLight) GetPng4X() string {
-	if p == nil {
-		return ""
-	}
-	return p.Png4X
-}
-
-func (p *PaymentMethodCardPaymentMethodIconsSquareLight) GetSvg() string {
-	if p == nil {
-		return ""
-	}
-	return p.Svg
-}
-
-func (p *PaymentMethodCardPaymentMethodIconsSquareLight) GetExtraProperties() map[string]interface{} {
-	if p == nil {
-		return nil
-	}
-	return p.extraProperties
-}
-
-func (p *PaymentMethodCardPaymentMethodIconsSquareLight) require(field *big.Int) {
-	next := new(big.Int)
-	if p.explicitFields != nil {
-		next.Set(p.explicitFields)
-	}
-	next.Or(next, field)
-	p.explicitFields = next
-}
-
-// SetPng1X sets the Png1X field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodCardPaymentMethodIconsSquareLight) SetPng1X(png1X string) {
-	p.Png1X = png1X
-	p.require(paymentMethodCardPaymentMethodIconsSquareLightFieldPng1X)
-}
-
-// SetPng2X sets the Png2X field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodCardPaymentMethodIconsSquareLight) SetPng2X(png2X string) {
-	p.Png2X = png2X
-	p.require(paymentMethodCardPaymentMethodIconsSquareLightFieldPng2X)
-}
-
-// SetPng4X sets the Png4X field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodCardPaymentMethodIconsSquareLight) SetPng4X(png4X string) {
-	p.Png4X = png4X
-	p.require(paymentMethodCardPaymentMethodIconsSquareLightFieldPng4X)
-}
-
-// SetSvg sets the Svg field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodCardPaymentMethodIconsSquareLight) SetSvg(svg string) {
-	p.Svg = svg
-	p.require(paymentMethodCardPaymentMethodIconsSquareLightFieldSvg)
-}
-
-func (p *PaymentMethodCardPaymentMethodIconsSquareLight) UnmarshalJSON(data []byte) error {
-	type unmarshaler PaymentMethodCardPaymentMethodIconsSquareLight
-	var value unmarshaler
-	if err := json.Unmarshal(data, &value); err != nil {
-		return err
-	}
-	*p = PaymentMethodCardPaymentMethodIconsSquareLight(value)
-	extraProperties, err := internal.ExtractExtraProperties(data, *p)
-	if err != nil {
-		return err
-	}
-	p.extraProperties = extraProperties
-	p.rawJSON = json.RawMessage(data)
-	return nil
-}
-
-func (p *PaymentMethodCardPaymentMethodIconsSquareLight) MarshalJSON() ([]byte, error) {
-	type embed PaymentMethodCardPaymentMethodIconsSquareLight
-	var marshaler = struct {
-		embed
-	}{
-		embed: embed(*p),
-	}
-	explicitMarshaler := internal.HandleExplicitFields(marshaler, p.explicitFields)
-	return json.Marshal(explicitMarshaler)
-}
-
-func (p *PaymentMethodCardPaymentMethodIconsSquareLight) String() string {
-	if p == nil {
-		return "<nil>"
-	}
-	if len(p.rawJSON) > 0 {
-		if value, err := internal.StringifyJSON(p.rawJSON); err == nil {
-			return value
-		}
-	}
-	if value, err := internal.StringifyJSON(p); err == nil {
-		return value
-	}
-	return fmt.Sprintf("%#v", p)
-}
-
-var (
-	paymentMethodCashappPaymentMethodFieldCashapp           = big.NewInt(1 << 0)
-	paymentMethodCashappPaymentMethodFieldCreatedAt         = big.NewInt(1 << 1)
-	paymentMethodCashappPaymentMethodFieldIcons             = big.NewInt(1 << 2)
-	paymentMethodCashappPaymentMethodFieldID                = big.NewInt(1 << 3)
-	paymentMethodCashappPaymentMethodFieldPaymentMethodType = big.NewInt(1 << 4)
-)
-
-// A saved Cash App payment method, including the buyer's cashtag and unique identifier.
-type PaymentMethodCashappPaymentMethod struct {
-	// The Cash App-specific details for this payment method, including cashtag and buyer ID.
-	Cashapp *PaymentMethodCashappPaymentMethodCashapp `json:"cashapp" url:"cashapp"`
-	// The time of the event in ISO 8601 UTC format with millisecond precision
-	CreatedAt time.Time `json:"created_at" url:"created_at"`
-	// Every rendition of the icon to display this payment method with. A saved card carries its brand's icon (Visa, Mastercard, ...) rather than the generic card art.
-	Icons *PaymentMethodCashappPaymentMethodIcons `json:"icons" url:"icons"`
-	// Represents a unique identifier that is Base64 obfuscated. It is often used to refetch an object or as key for a cache. The ID type appears in a JSON response as a String; however, it is not intended to be human-readable. When expected as an input type, any string (such as `"VXNlci0xMA=="`) or integer (such as `4`) input value will be accepted as an ID.
-	ID string `json:"id" url:"id"`
-	// The type of payment instrument stored on file (e.g., card, us_bank_account, cashapp, ideal, sepa_debit).
-	PaymentMethodType PaymentMethodTypes `json:"payment_method_type" url:"payment_method_type"`
-
-	// Private bitmask of fields set to an explicit value and therefore not to be omitted
-	explicitFields *big.Int `json:"-" url:"-"`
-
-	extraProperties map[string]interface{}
-	rawJSON         json.RawMessage
-}
-
-func (p *PaymentMethodCashappPaymentMethod) GetCashapp() *PaymentMethodCashappPaymentMethodCashapp {
-	if p == nil {
-		return nil
-	}
-	return p.Cashapp
-}
-
-func (p *PaymentMethodCashappPaymentMethod) GetCreatedAt() time.Time {
-	if p == nil {
-		return time.Time{}
-	}
-	return p.CreatedAt
-}
-
-func (p *PaymentMethodCashappPaymentMethod) GetIcons() *PaymentMethodCashappPaymentMethodIcons {
-	if p == nil {
-		return nil
-	}
-	return p.Icons
-}
-
-func (p *PaymentMethodCashappPaymentMethod) GetID() string {
-	if p == nil {
-		return ""
-	}
-	return p.ID
-}
-
-func (p *PaymentMethodCashappPaymentMethod) GetPaymentMethodType() PaymentMethodTypes {
-	if p == nil {
-		return ""
-	}
-	return p.PaymentMethodType
-}
-
-func (p *PaymentMethodCashappPaymentMethod) GetExtraProperties() map[string]interface{} {
-	if p == nil {
-		return nil
-	}
-	return p.extraProperties
-}
-
-func (p *PaymentMethodCashappPaymentMethod) require(field *big.Int) {
-	next := new(big.Int)
-	if p.explicitFields != nil {
-		next.Set(p.explicitFields)
-	}
-	next.Or(next, field)
-	p.explicitFields = next
-}
-
-// SetCashapp sets the Cashapp field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodCashappPaymentMethod) SetCashapp(cashapp *PaymentMethodCashappPaymentMethodCashapp) {
-	p.Cashapp = cashapp
-	p.require(paymentMethodCashappPaymentMethodFieldCashapp)
-}
-
-// SetCreatedAt sets the CreatedAt field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodCashappPaymentMethod) SetCreatedAt(createdAt time.Time) {
-	p.CreatedAt = createdAt
-	p.require(paymentMethodCashappPaymentMethodFieldCreatedAt)
-}
-
-// SetIcons sets the Icons field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodCashappPaymentMethod) SetIcons(icons *PaymentMethodCashappPaymentMethodIcons) {
-	p.Icons = icons
-	p.require(paymentMethodCashappPaymentMethodFieldIcons)
-}
-
-// SetID sets the ID field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodCashappPaymentMethod) SetID(id string) {
-	p.ID = id
-	p.require(paymentMethodCashappPaymentMethodFieldID)
-}
-
-// SetPaymentMethodType sets the PaymentMethodType field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodCashappPaymentMethod) SetPaymentMethodType(paymentMethodType PaymentMethodTypes) {
-	p.PaymentMethodType = paymentMethodType
-	p.require(paymentMethodCashappPaymentMethodFieldPaymentMethodType)
-}
-
-func (p *PaymentMethodCashappPaymentMethod) UnmarshalJSON(data []byte) error {
-	type embed PaymentMethodCashappPaymentMethod
-	var unmarshaler = struct {
-		embed
-		CreatedAt *internal.DateTime `json:"created_at"`
-	}{
-		embed: embed(*p),
-	}
-	if err := json.Unmarshal(data, &unmarshaler); err != nil {
-		return err
-	}
-	*p = PaymentMethodCashappPaymentMethod(unmarshaler.embed)
-	p.CreatedAt = unmarshaler.CreatedAt.Time()
-	extraProperties, err := internal.ExtractExtraProperties(data, *p)
-	if err != nil {
-		return err
-	}
-	p.extraProperties = extraProperties
-	p.rawJSON = json.RawMessage(data)
-	return nil
-}
-
-func (p *PaymentMethodCashappPaymentMethod) MarshalJSON() ([]byte, error) {
-	type embed PaymentMethodCashappPaymentMethod
-	var marshaler = struct {
-		embed
-		CreatedAt *internal.DateTime `json:"created_at"`
-	}{
-		embed:     embed(*p),
-		CreatedAt: internal.NewDateTime(p.CreatedAt),
-	}
-	explicitMarshaler := internal.HandleExplicitFields(marshaler, p.explicitFields)
-	return json.Marshal(explicitMarshaler)
-}
-
-func (p *PaymentMethodCashappPaymentMethod) String() string {
-	if p == nil {
-		return "<nil>"
-	}
-	if len(p.rawJSON) > 0 {
-		if value, err := internal.StringifyJSON(p.rawJSON); err == nil {
-			return value
-		}
-	}
-	if value, err := internal.StringifyJSON(p); err == nil {
-		return value
-	}
-	return fmt.Sprintf("%#v", p)
-}
-
-var (
-	paymentMethodCashappPaymentMethodCashappFieldBuyerID = big.NewInt(1 << 0)
-	paymentMethodCashappPaymentMethodCashappFieldCashtag = big.NewInt(1 << 1)
-)
-
-// paymentMethodCashappPaymentMethodCashappNullableFields maps the wire names of PaymentMethodCashappPaymentMethodCashapp's nullable fields (required or optional) to their field bits.
-var paymentMethodCashappPaymentMethodCashappNullableFields = map[string]*big.Int{
-	"buyer_id": paymentMethodCashappPaymentMethodCashappFieldBuyerID,
-	"cashtag":  paymentMethodCashappPaymentMethodCashappFieldCashtag,
+// paymentMethodCashappNullableFields maps the wire names of PaymentMethodCashapp's nullable fields (required or optional) to their field bits.
+var paymentMethodCashappNullableFields = map[string]*big.Int{
+	"buyer_id": paymentMethodCashappFieldBuyerID,
+	"cashtag":  paymentMethodCashappFieldCashtag,
 }
 
-// The Cash App-specific details for this payment method, including cashtag and buyer ID.
-type PaymentMethodCashappPaymentMethodCashapp struct {
-	// The unique and immutable identifier assigned by Cash App to the buyer. Null if not available.
+type PaymentMethodCashapp struct {
+	// The ID that Cash App gives the buyer. It does not change. Null when not available.
 	BuyerID *string `json:"buyer_id,omitempty" url:"buyer_id,omitempty"`
-	// The public cashtag handle of the buyer on Cash App. Null if not available.
+	// The public cashtag of the buyer on Cash App. Null when not available.
 	Cashtag *string `json:"cashtag,omitempty" url:"cashtag,omitempty"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
@@ -3209,28 +1567,28 @@ type PaymentMethodCashappPaymentMethodCashapp struct {
 	rawJSON         json.RawMessage
 }
 
-func (p *PaymentMethodCashappPaymentMethodCashapp) GetBuyerID() *string {
+func (p *PaymentMethodCashapp) GetBuyerID() *string {
 	if p == nil {
 		return nil
 	}
 	return p.BuyerID
 }
 
-func (p *PaymentMethodCashappPaymentMethodCashapp) GetCashtag() *string {
+func (p *PaymentMethodCashapp) GetCashtag() *string {
 	if p == nil {
 		return nil
 	}
 	return p.Cashtag
 }
 
-func (p *PaymentMethodCashappPaymentMethodCashapp) GetExtraProperties() map[string]interface{} {
+func (p *PaymentMethodCashapp) GetExtraProperties() map[string]interface{} {
 	if p == nil {
 		return nil
 	}
 	return p.extraProperties
 }
 
-func (p *PaymentMethodCashappPaymentMethodCashapp) require(field *big.Int) {
+func (p *PaymentMethodCashapp) require(field *big.Int) {
 	next := new(big.Int)
 	if p.explicitFields != nil {
 		next.Set(p.explicitFields)
@@ -3241,31 +1599,31 @@ func (p *PaymentMethodCashappPaymentMethodCashapp) require(field *big.Int) {
 
 // SetBuyerID sets the BuyerID field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodCashappPaymentMethodCashapp) SetBuyerID(buyerID *string) {
+func (p *PaymentMethodCashapp) SetBuyerID(buyerID *string) {
 	p.BuyerID = buyerID
-	p.require(paymentMethodCashappPaymentMethodCashappFieldBuyerID)
+	p.require(paymentMethodCashappFieldBuyerID)
 }
 
 // SetCashtag sets the Cashtag field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodCashappPaymentMethodCashapp) SetCashtag(cashtag *string) {
+func (p *PaymentMethodCashapp) SetCashtag(cashtag *string) {
 	p.Cashtag = cashtag
-	p.require(paymentMethodCashappPaymentMethodCashappFieldCashtag)
+	p.require(paymentMethodCashappFieldCashtag)
 }
 
-func (p *PaymentMethodCashappPaymentMethodCashapp) UnmarshalJSON(data []byte) error {
-	type unmarshaler PaymentMethodCashappPaymentMethodCashapp
+func (p *PaymentMethodCashapp) UnmarshalJSON(data []byte) error {
+	type unmarshaler PaymentMethodCashapp
 	var value unmarshaler
 	if err := json.Unmarshal(data, &value); err != nil {
 		return err
 	}
-	*p = PaymentMethodCashappPaymentMethodCashapp(value)
+	*p = PaymentMethodCashapp(value)
 	extraProperties, err := internal.ExtractExtraProperties(data, *p)
 	if err != nil {
 		return err
 	}
 	p.extraProperties = extraProperties
-	presentFields, err := internal.ExplicitFieldsFromJSON(data, paymentMethodCashappPaymentMethodCashappNullableFields)
+	presentFields, err := internal.ExplicitFieldsFromJSON(data, paymentMethodCashappNullableFields)
 	if err != nil {
 		return err
 	}
@@ -3276,8 +1634,8 @@ func (p *PaymentMethodCashappPaymentMethodCashapp) UnmarshalJSON(data []byte) er
 	return nil
 }
 
-func (p *PaymentMethodCashappPaymentMethodCashapp) MarshalJSON() ([]byte, error) {
-	type embed PaymentMethodCashappPaymentMethodCashapp
+func (p *PaymentMethodCashapp) MarshalJSON() ([]byte, error) {
+	type embed PaymentMethodCashapp
 	var marshaler = struct {
 		embed
 	}{
@@ -3287,7 +1645,7 @@ func (p *PaymentMethodCashappPaymentMethodCashapp) MarshalJSON() ([]byte, error)
 	return json.Marshal(explicitMarshaler)
 }
 
-func (p *PaymentMethodCashappPaymentMethodCashapp) String() string {
+func (p *PaymentMethodCashapp) String() string {
 	if p == nil {
 		return "<nil>"
 	}
@@ -3303,1927 +1661,20 @@ func (p *PaymentMethodCashappPaymentMethodCashapp) String() string {
 }
 
 var (
-	paymentMethodCashappPaymentMethodIconsFieldCard   = big.NewInt(1 << 0)
-	paymentMethodCashappPaymentMethodIconsFieldSquare = big.NewInt(1 << 1)
+	paymentMethodIdealFieldBank = big.NewInt(1 << 0)
+	paymentMethodIdealFieldBic  = big.NewInt(1 << 1)
 )
 
-// Every rendition of the icon to display this payment method with. A saved card carries its brand's icon (Visa, Mastercard, ...) rather than the generic card art.
-type PaymentMethodCashappPaymentMethodIcons struct {
-	// The credit-card-proportioned tile (48x30).
-	Card *PaymentMethodCashappPaymentMethodIconsCard `json:"card" url:"card"`
-	// The square tile (32x32).
-	Square *PaymentMethodCashappPaymentMethodIconsSquare `json:"square" url:"square"`
-
-	// Private bitmask of fields set to an explicit value and therefore not to be omitted
-	explicitFields *big.Int `json:"-" url:"-"`
-
-	extraProperties map[string]interface{}
-	rawJSON         json.RawMessage
-}
-
-func (p *PaymentMethodCashappPaymentMethodIcons) GetCard() *PaymentMethodCashappPaymentMethodIconsCard {
-	if p == nil {
-		return nil
-	}
-	return p.Card
-}
-
-func (p *PaymentMethodCashappPaymentMethodIcons) GetSquare() *PaymentMethodCashappPaymentMethodIconsSquare {
-	if p == nil {
-		return nil
-	}
-	return p.Square
-}
-
-func (p *PaymentMethodCashappPaymentMethodIcons) GetExtraProperties() map[string]interface{} {
-	if p == nil {
-		return nil
-	}
-	return p.extraProperties
-}
-
-func (p *PaymentMethodCashappPaymentMethodIcons) require(field *big.Int) {
-	next := new(big.Int)
-	if p.explicitFields != nil {
-		next.Set(p.explicitFields)
-	}
-	next.Or(next, field)
-	p.explicitFields = next
-}
-
-// SetCard sets the Card field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodCashappPaymentMethodIcons) SetCard(card *PaymentMethodCashappPaymentMethodIconsCard) {
-	p.Card = card
-	p.require(paymentMethodCashappPaymentMethodIconsFieldCard)
-}
-
-// SetSquare sets the Square field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodCashappPaymentMethodIcons) SetSquare(square *PaymentMethodCashappPaymentMethodIconsSquare) {
-	p.Square = square
-	p.require(paymentMethodCashappPaymentMethodIconsFieldSquare)
-}
-
-func (p *PaymentMethodCashappPaymentMethodIcons) UnmarshalJSON(data []byte) error {
-	type unmarshaler PaymentMethodCashappPaymentMethodIcons
-	var value unmarshaler
-	if err := json.Unmarshal(data, &value); err != nil {
-		return err
-	}
-	*p = PaymentMethodCashappPaymentMethodIcons(value)
-	extraProperties, err := internal.ExtractExtraProperties(data, *p)
-	if err != nil {
-		return err
-	}
-	p.extraProperties = extraProperties
-	p.rawJSON = json.RawMessage(data)
-	return nil
-}
-
-func (p *PaymentMethodCashappPaymentMethodIcons) MarshalJSON() ([]byte, error) {
-	type embed PaymentMethodCashappPaymentMethodIcons
-	var marshaler = struct {
-		embed
-	}{
-		embed: embed(*p),
-	}
-	explicitMarshaler := internal.HandleExplicitFields(marshaler, p.explicitFields)
-	return json.Marshal(explicitMarshaler)
-}
-
-func (p *PaymentMethodCashappPaymentMethodIcons) String() string {
-	if p == nil {
-		return "<nil>"
-	}
-	if len(p.rawJSON) > 0 {
-		if value, err := internal.StringifyJSON(p.rawJSON); err == nil {
-			return value
-		}
-	}
-	if value, err := internal.StringifyJSON(p); err == nil {
-		return value
-	}
-	return fmt.Sprintf("%#v", p)
-}
-
-var (
-	paymentMethodCashappPaymentMethodIconsCardFieldDark  = big.NewInt(1 << 0)
-	paymentMethodCashappPaymentMethodIconsCardFieldLight = big.NewInt(1 << 1)
-)
-
-// The credit-card-proportioned tile (48x30).
-type PaymentMethodCashappPaymentMethodIconsCard struct {
-	// The colorway for dark surfaces.
-	Dark *PaymentMethodCashappPaymentMethodIconsCardDark `json:"dark" url:"dark"`
-	// The colorway for light surfaces.
-	Light *PaymentMethodCashappPaymentMethodIconsCardLight `json:"light" url:"light"`
-
-	// Private bitmask of fields set to an explicit value and therefore not to be omitted
-	explicitFields *big.Int `json:"-" url:"-"`
-
-	extraProperties map[string]interface{}
-	rawJSON         json.RawMessage
-}
-
-func (p *PaymentMethodCashappPaymentMethodIconsCard) GetDark() *PaymentMethodCashappPaymentMethodIconsCardDark {
-	if p == nil {
-		return nil
-	}
-	return p.Dark
-}
-
-func (p *PaymentMethodCashappPaymentMethodIconsCard) GetLight() *PaymentMethodCashappPaymentMethodIconsCardLight {
-	if p == nil {
-		return nil
-	}
-	return p.Light
-}
-
-func (p *PaymentMethodCashappPaymentMethodIconsCard) GetExtraProperties() map[string]interface{} {
-	if p == nil {
-		return nil
-	}
-	return p.extraProperties
-}
-
-func (p *PaymentMethodCashappPaymentMethodIconsCard) require(field *big.Int) {
-	next := new(big.Int)
-	if p.explicitFields != nil {
-		next.Set(p.explicitFields)
-	}
-	next.Or(next, field)
-	p.explicitFields = next
-}
-
-// SetDark sets the Dark field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodCashappPaymentMethodIconsCard) SetDark(dark *PaymentMethodCashappPaymentMethodIconsCardDark) {
-	p.Dark = dark
-	p.require(paymentMethodCashappPaymentMethodIconsCardFieldDark)
-}
-
-// SetLight sets the Light field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodCashappPaymentMethodIconsCard) SetLight(light *PaymentMethodCashappPaymentMethodIconsCardLight) {
-	p.Light = light
-	p.require(paymentMethodCashappPaymentMethodIconsCardFieldLight)
-}
-
-func (p *PaymentMethodCashappPaymentMethodIconsCard) UnmarshalJSON(data []byte) error {
-	type unmarshaler PaymentMethodCashappPaymentMethodIconsCard
-	var value unmarshaler
-	if err := json.Unmarshal(data, &value); err != nil {
-		return err
-	}
-	*p = PaymentMethodCashappPaymentMethodIconsCard(value)
-	extraProperties, err := internal.ExtractExtraProperties(data, *p)
-	if err != nil {
-		return err
-	}
-	p.extraProperties = extraProperties
-	p.rawJSON = json.RawMessage(data)
-	return nil
-}
-
-func (p *PaymentMethodCashappPaymentMethodIconsCard) MarshalJSON() ([]byte, error) {
-	type embed PaymentMethodCashappPaymentMethodIconsCard
-	var marshaler = struct {
-		embed
-	}{
-		embed: embed(*p),
-	}
-	explicitMarshaler := internal.HandleExplicitFields(marshaler, p.explicitFields)
-	return json.Marshal(explicitMarshaler)
-}
-
-func (p *PaymentMethodCashappPaymentMethodIconsCard) String() string {
-	if p == nil {
-		return "<nil>"
-	}
-	if len(p.rawJSON) > 0 {
-		if value, err := internal.StringifyJSON(p.rawJSON); err == nil {
-			return value
-		}
-	}
-	if value, err := internal.StringifyJSON(p); err == nil {
-		return value
-	}
-	return fmt.Sprintf("%#v", p)
-}
-
-var (
-	paymentMethodCashappPaymentMethodIconsCardDarkFieldPng1X = big.NewInt(1 << 0)
-	paymentMethodCashappPaymentMethodIconsCardDarkFieldPng2X = big.NewInt(1 << 1)
-	paymentMethodCashappPaymentMethodIconsCardDarkFieldPng4X = big.NewInt(1 << 2)
-	paymentMethodCashappPaymentMethodIconsCardDarkFieldSvg   = big.NewInt(1 << 3)
-)
-
-// The colorway for dark surfaces.
-type PaymentMethodCashappPaymentMethodIconsCardDark struct {
-	// Raster fallback at the shape's native size.
-	Png1X string `json:"png_1x" url:"png_1x"`
-	// Raster fallback at double density.
-	Png2X string `json:"png_2x" url:"png_2x"`
-	// Raster fallback at quadruple density.
-	Png4X string `json:"png_4x" url:"png_4x"`
-	// The vector file. Prefer this everywhere SVG renders.
-	Svg string `json:"svg" url:"svg"`
-
-	// Private bitmask of fields set to an explicit value and therefore not to be omitted
-	explicitFields *big.Int `json:"-" url:"-"`
-
-	extraProperties map[string]interface{}
-	rawJSON         json.RawMessage
-}
-
-func (p *PaymentMethodCashappPaymentMethodIconsCardDark) GetPng1X() string {
-	if p == nil {
-		return ""
-	}
-	return p.Png1X
-}
-
-func (p *PaymentMethodCashappPaymentMethodIconsCardDark) GetPng2X() string {
-	if p == nil {
-		return ""
-	}
-	return p.Png2X
-}
-
-func (p *PaymentMethodCashappPaymentMethodIconsCardDark) GetPng4X() string {
-	if p == nil {
-		return ""
-	}
-	return p.Png4X
-}
-
-func (p *PaymentMethodCashappPaymentMethodIconsCardDark) GetSvg() string {
-	if p == nil {
-		return ""
-	}
-	return p.Svg
-}
-
-func (p *PaymentMethodCashappPaymentMethodIconsCardDark) GetExtraProperties() map[string]interface{} {
-	if p == nil {
-		return nil
-	}
-	return p.extraProperties
-}
-
-func (p *PaymentMethodCashappPaymentMethodIconsCardDark) require(field *big.Int) {
-	next := new(big.Int)
-	if p.explicitFields != nil {
-		next.Set(p.explicitFields)
-	}
-	next.Or(next, field)
-	p.explicitFields = next
-}
-
-// SetPng1X sets the Png1X field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodCashappPaymentMethodIconsCardDark) SetPng1X(png1X string) {
-	p.Png1X = png1X
-	p.require(paymentMethodCashappPaymentMethodIconsCardDarkFieldPng1X)
-}
-
-// SetPng2X sets the Png2X field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodCashappPaymentMethodIconsCardDark) SetPng2X(png2X string) {
-	p.Png2X = png2X
-	p.require(paymentMethodCashappPaymentMethodIconsCardDarkFieldPng2X)
-}
-
-// SetPng4X sets the Png4X field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodCashappPaymentMethodIconsCardDark) SetPng4X(png4X string) {
-	p.Png4X = png4X
-	p.require(paymentMethodCashappPaymentMethodIconsCardDarkFieldPng4X)
-}
-
-// SetSvg sets the Svg field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodCashappPaymentMethodIconsCardDark) SetSvg(svg string) {
-	p.Svg = svg
-	p.require(paymentMethodCashappPaymentMethodIconsCardDarkFieldSvg)
-}
-
-func (p *PaymentMethodCashappPaymentMethodIconsCardDark) UnmarshalJSON(data []byte) error {
-	type unmarshaler PaymentMethodCashappPaymentMethodIconsCardDark
-	var value unmarshaler
-	if err := json.Unmarshal(data, &value); err != nil {
-		return err
-	}
-	*p = PaymentMethodCashappPaymentMethodIconsCardDark(value)
-	extraProperties, err := internal.ExtractExtraProperties(data, *p)
-	if err != nil {
-		return err
-	}
-	p.extraProperties = extraProperties
-	p.rawJSON = json.RawMessage(data)
-	return nil
-}
-
-func (p *PaymentMethodCashappPaymentMethodIconsCardDark) MarshalJSON() ([]byte, error) {
-	type embed PaymentMethodCashappPaymentMethodIconsCardDark
-	var marshaler = struct {
-		embed
-	}{
-		embed: embed(*p),
-	}
-	explicitMarshaler := internal.HandleExplicitFields(marshaler, p.explicitFields)
-	return json.Marshal(explicitMarshaler)
-}
-
-func (p *PaymentMethodCashappPaymentMethodIconsCardDark) String() string {
-	if p == nil {
-		return "<nil>"
-	}
-	if len(p.rawJSON) > 0 {
-		if value, err := internal.StringifyJSON(p.rawJSON); err == nil {
-			return value
-		}
-	}
-	if value, err := internal.StringifyJSON(p); err == nil {
-		return value
-	}
-	return fmt.Sprintf("%#v", p)
-}
-
-var (
-	paymentMethodCashappPaymentMethodIconsCardLightFieldPng1X = big.NewInt(1 << 0)
-	paymentMethodCashappPaymentMethodIconsCardLightFieldPng2X = big.NewInt(1 << 1)
-	paymentMethodCashappPaymentMethodIconsCardLightFieldPng4X = big.NewInt(1 << 2)
-	paymentMethodCashappPaymentMethodIconsCardLightFieldSvg   = big.NewInt(1 << 3)
-)
-
-// The colorway for light surfaces.
-type PaymentMethodCashappPaymentMethodIconsCardLight struct {
-	// Raster fallback at the shape's native size.
-	Png1X string `json:"png_1x" url:"png_1x"`
-	// Raster fallback at double density.
-	Png2X string `json:"png_2x" url:"png_2x"`
-	// Raster fallback at quadruple density.
-	Png4X string `json:"png_4x" url:"png_4x"`
-	// The vector file. Prefer this everywhere SVG renders.
-	Svg string `json:"svg" url:"svg"`
-
-	// Private bitmask of fields set to an explicit value and therefore not to be omitted
-	explicitFields *big.Int `json:"-" url:"-"`
-
-	extraProperties map[string]interface{}
-	rawJSON         json.RawMessage
-}
-
-func (p *PaymentMethodCashappPaymentMethodIconsCardLight) GetPng1X() string {
-	if p == nil {
-		return ""
-	}
-	return p.Png1X
-}
-
-func (p *PaymentMethodCashappPaymentMethodIconsCardLight) GetPng2X() string {
-	if p == nil {
-		return ""
-	}
-	return p.Png2X
-}
-
-func (p *PaymentMethodCashappPaymentMethodIconsCardLight) GetPng4X() string {
-	if p == nil {
-		return ""
-	}
-	return p.Png4X
-}
-
-func (p *PaymentMethodCashappPaymentMethodIconsCardLight) GetSvg() string {
-	if p == nil {
-		return ""
-	}
-	return p.Svg
-}
-
-func (p *PaymentMethodCashappPaymentMethodIconsCardLight) GetExtraProperties() map[string]interface{} {
-	if p == nil {
-		return nil
-	}
-	return p.extraProperties
-}
-
-func (p *PaymentMethodCashappPaymentMethodIconsCardLight) require(field *big.Int) {
-	next := new(big.Int)
-	if p.explicitFields != nil {
-		next.Set(p.explicitFields)
-	}
-	next.Or(next, field)
-	p.explicitFields = next
-}
-
-// SetPng1X sets the Png1X field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodCashappPaymentMethodIconsCardLight) SetPng1X(png1X string) {
-	p.Png1X = png1X
-	p.require(paymentMethodCashappPaymentMethodIconsCardLightFieldPng1X)
-}
-
-// SetPng2X sets the Png2X field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodCashappPaymentMethodIconsCardLight) SetPng2X(png2X string) {
-	p.Png2X = png2X
-	p.require(paymentMethodCashappPaymentMethodIconsCardLightFieldPng2X)
-}
-
-// SetPng4X sets the Png4X field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodCashappPaymentMethodIconsCardLight) SetPng4X(png4X string) {
-	p.Png4X = png4X
-	p.require(paymentMethodCashappPaymentMethodIconsCardLightFieldPng4X)
-}
-
-// SetSvg sets the Svg field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodCashappPaymentMethodIconsCardLight) SetSvg(svg string) {
-	p.Svg = svg
-	p.require(paymentMethodCashappPaymentMethodIconsCardLightFieldSvg)
-}
-
-func (p *PaymentMethodCashappPaymentMethodIconsCardLight) UnmarshalJSON(data []byte) error {
-	type unmarshaler PaymentMethodCashappPaymentMethodIconsCardLight
-	var value unmarshaler
-	if err := json.Unmarshal(data, &value); err != nil {
-		return err
-	}
-	*p = PaymentMethodCashappPaymentMethodIconsCardLight(value)
-	extraProperties, err := internal.ExtractExtraProperties(data, *p)
-	if err != nil {
-		return err
-	}
-	p.extraProperties = extraProperties
-	p.rawJSON = json.RawMessage(data)
-	return nil
-}
-
-func (p *PaymentMethodCashappPaymentMethodIconsCardLight) MarshalJSON() ([]byte, error) {
-	type embed PaymentMethodCashappPaymentMethodIconsCardLight
-	var marshaler = struct {
-		embed
-	}{
-		embed: embed(*p),
-	}
-	explicitMarshaler := internal.HandleExplicitFields(marshaler, p.explicitFields)
-	return json.Marshal(explicitMarshaler)
-}
-
-func (p *PaymentMethodCashappPaymentMethodIconsCardLight) String() string {
-	if p == nil {
-		return "<nil>"
-	}
-	if len(p.rawJSON) > 0 {
-		if value, err := internal.StringifyJSON(p.rawJSON); err == nil {
-			return value
-		}
-	}
-	if value, err := internal.StringifyJSON(p); err == nil {
-		return value
-	}
-	return fmt.Sprintf("%#v", p)
-}
-
-var (
-	paymentMethodCashappPaymentMethodIconsSquareFieldDark  = big.NewInt(1 << 0)
-	paymentMethodCashappPaymentMethodIconsSquareFieldLight = big.NewInt(1 << 1)
-)
-
-// The square tile (32x32).
-type PaymentMethodCashappPaymentMethodIconsSquare struct {
-	// The colorway for dark surfaces.
-	Dark *PaymentMethodCashappPaymentMethodIconsSquareDark `json:"dark" url:"dark"`
-	// The colorway for light surfaces.
-	Light *PaymentMethodCashappPaymentMethodIconsSquareLight `json:"light" url:"light"`
-
-	// Private bitmask of fields set to an explicit value and therefore not to be omitted
-	explicitFields *big.Int `json:"-" url:"-"`
-
-	extraProperties map[string]interface{}
-	rawJSON         json.RawMessage
-}
-
-func (p *PaymentMethodCashappPaymentMethodIconsSquare) GetDark() *PaymentMethodCashappPaymentMethodIconsSquareDark {
-	if p == nil {
-		return nil
-	}
-	return p.Dark
-}
-
-func (p *PaymentMethodCashappPaymentMethodIconsSquare) GetLight() *PaymentMethodCashappPaymentMethodIconsSquareLight {
-	if p == nil {
-		return nil
-	}
-	return p.Light
-}
-
-func (p *PaymentMethodCashappPaymentMethodIconsSquare) GetExtraProperties() map[string]interface{} {
-	if p == nil {
-		return nil
-	}
-	return p.extraProperties
-}
-
-func (p *PaymentMethodCashappPaymentMethodIconsSquare) require(field *big.Int) {
-	next := new(big.Int)
-	if p.explicitFields != nil {
-		next.Set(p.explicitFields)
-	}
-	next.Or(next, field)
-	p.explicitFields = next
-}
-
-// SetDark sets the Dark field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodCashappPaymentMethodIconsSquare) SetDark(dark *PaymentMethodCashappPaymentMethodIconsSquareDark) {
-	p.Dark = dark
-	p.require(paymentMethodCashappPaymentMethodIconsSquareFieldDark)
-}
-
-// SetLight sets the Light field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodCashappPaymentMethodIconsSquare) SetLight(light *PaymentMethodCashappPaymentMethodIconsSquareLight) {
-	p.Light = light
-	p.require(paymentMethodCashappPaymentMethodIconsSquareFieldLight)
-}
-
-func (p *PaymentMethodCashappPaymentMethodIconsSquare) UnmarshalJSON(data []byte) error {
-	type unmarshaler PaymentMethodCashappPaymentMethodIconsSquare
-	var value unmarshaler
-	if err := json.Unmarshal(data, &value); err != nil {
-		return err
-	}
-	*p = PaymentMethodCashappPaymentMethodIconsSquare(value)
-	extraProperties, err := internal.ExtractExtraProperties(data, *p)
-	if err != nil {
-		return err
-	}
-	p.extraProperties = extraProperties
-	p.rawJSON = json.RawMessage(data)
-	return nil
-}
-
-func (p *PaymentMethodCashappPaymentMethodIconsSquare) MarshalJSON() ([]byte, error) {
-	type embed PaymentMethodCashappPaymentMethodIconsSquare
-	var marshaler = struct {
-		embed
-	}{
-		embed: embed(*p),
-	}
-	explicitMarshaler := internal.HandleExplicitFields(marshaler, p.explicitFields)
-	return json.Marshal(explicitMarshaler)
-}
-
-func (p *PaymentMethodCashappPaymentMethodIconsSquare) String() string {
-	if p == nil {
-		return "<nil>"
-	}
-	if len(p.rawJSON) > 0 {
-		if value, err := internal.StringifyJSON(p.rawJSON); err == nil {
-			return value
-		}
-	}
-	if value, err := internal.StringifyJSON(p); err == nil {
-		return value
-	}
-	return fmt.Sprintf("%#v", p)
-}
-
-var (
-	paymentMethodCashappPaymentMethodIconsSquareDarkFieldPng1X = big.NewInt(1 << 0)
-	paymentMethodCashappPaymentMethodIconsSquareDarkFieldPng2X = big.NewInt(1 << 1)
-	paymentMethodCashappPaymentMethodIconsSquareDarkFieldPng4X = big.NewInt(1 << 2)
-	paymentMethodCashappPaymentMethodIconsSquareDarkFieldSvg   = big.NewInt(1 << 3)
-)
-
-// The colorway for dark surfaces.
-type PaymentMethodCashappPaymentMethodIconsSquareDark struct {
-	// Raster fallback at the shape's native size.
-	Png1X string `json:"png_1x" url:"png_1x"`
-	// Raster fallback at double density.
-	Png2X string `json:"png_2x" url:"png_2x"`
-	// Raster fallback at quadruple density.
-	Png4X string `json:"png_4x" url:"png_4x"`
-	// The vector file. Prefer this everywhere SVG renders.
-	Svg string `json:"svg" url:"svg"`
-
-	// Private bitmask of fields set to an explicit value and therefore not to be omitted
-	explicitFields *big.Int `json:"-" url:"-"`
-
-	extraProperties map[string]interface{}
-	rawJSON         json.RawMessage
-}
-
-func (p *PaymentMethodCashappPaymentMethodIconsSquareDark) GetPng1X() string {
-	if p == nil {
-		return ""
-	}
-	return p.Png1X
-}
-
-func (p *PaymentMethodCashappPaymentMethodIconsSquareDark) GetPng2X() string {
-	if p == nil {
-		return ""
-	}
-	return p.Png2X
-}
-
-func (p *PaymentMethodCashappPaymentMethodIconsSquareDark) GetPng4X() string {
-	if p == nil {
-		return ""
-	}
-	return p.Png4X
-}
-
-func (p *PaymentMethodCashappPaymentMethodIconsSquareDark) GetSvg() string {
-	if p == nil {
-		return ""
-	}
-	return p.Svg
-}
-
-func (p *PaymentMethodCashappPaymentMethodIconsSquareDark) GetExtraProperties() map[string]interface{} {
-	if p == nil {
-		return nil
-	}
-	return p.extraProperties
-}
-
-func (p *PaymentMethodCashappPaymentMethodIconsSquareDark) require(field *big.Int) {
-	next := new(big.Int)
-	if p.explicitFields != nil {
-		next.Set(p.explicitFields)
-	}
-	next.Or(next, field)
-	p.explicitFields = next
-}
-
-// SetPng1X sets the Png1X field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodCashappPaymentMethodIconsSquareDark) SetPng1X(png1X string) {
-	p.Png1X = png1X
-	p.require(paymentMethodCashappPaymentMethodIconsSquareDarkFieldPng1X)
-}
-
-// SetPng2X sets the Png2X field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodCashappPaymentMethodIconsSquareDark) SetPng2X(png2X string) {
-	p.Png2X = png2X
-	p.require(paymentMethodCashappPaymentMethodIconsSquareDarkFieldPng2X)
-}
-
-// SetPng4X sets the Png4X field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodCashappPaymentMethodIconsSquareDark) SetPng4X(png4X string) {
-	p.Png4X = png4X
-	p.require(paymentMethodCashappPaymentMethodIconsSquareDarkFieldPng4X)
-}
-
-// SetSvg sets the Svg field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodCashappPaymentMethodIconsSquareDark) SetSvg(svg string) {
-	p.Svg = svg
-	p.require(paymentMethodCashappPaymentMethodIconsSquareDarkFieldSvg)
-}
-
-func (p *PaymentMethodCashappPaymentMethodIconsSquareDark) UnmarshalJSON(data []byte) error {
-	type unmarshaler PaymentMethodCashappPaymentMethodIconsSquareDark
-	var value unmarshaler
-	if err := json.Unmarshal(data, &value); err != nil {
-		return err
-	}
-	*p = PaymentMethodCashappPaymentMethodIconsSquareDark(value)
-	extraProperties, err := internal.ExtractExtraProperties(data, *p)
-	if err != nil {
-		return err
-	}
-	p.extraProperties = extraProperties
-	p.rawJSON = json.RawMessage(data)
-	return nil
-}
-
-func (p *PaymentMethodCashappPaymentMethodIconsSquareDark) MarshalJSON() ([]byte, error) {
-	type embed PaymentMethodCashappPaymentMethodIconsSquareDark
-	var marshaler = struct {
-		embed
-	}{
-		embed: embed(*p),
-	}
-	explicitMarshaler := internal.HandleExplicitFields(marshaler, p.explicitFields)
-	return json.Marshal(explicitMarshaler)
-}
-
-func (p *PaymentMethodCashappPaymentMethodIconsSquareDark) String() string {
-	if p == nil {
-		return "<nil>"
-	}
-	if len(p.rawJSON) > 0 {
-		if value, err := internal.StringifyJSON(p.rawJSON); err == nil {
-			return value
-		}
-	}
-	if value, err := internal.StringifyJSON(p); err == nil {
-		return value
-	}
-	return fmt.Sprintf("%#v", p)
-}
-
-var (
-	paymentMethodCashappPaymentMethodIconsSquareLightFieldPng1X = big.NewInt(1 << 0)
-	paymentMethodCashappPaymentMethodIconsSquareLightFieldPng2X = big.NewInt(1 << 1)
-	paymentMethodCashappPaymentMethodIconsSquareLightFieldPng4X = big.NewInt(1 << 2)
-	paymentMethodCashappPaymentMethodIconsSquareLightFieldSvg   = big.NewInt(1 << 3)
-)
-
-// The colorway for light surfaces.
-type PaymentMethodCashappPaymentMethodIconsSquareLight struct {
-	// Raster fallback at the shape's native size.
-	Png1X string `json:"png_1x" url:"png_1x"`
-	// Raster fallback at double density.
-	Png2X string `json:"png_2x" url:"png_2x"`
-	// Raster fallback at quadruple density.
-	Png4X string `json:"png_4x" url:"png_4x"`
-	// The vector file. Prefer this everywhere SVG renders.
-	Svg string `json:"svg" url:"svg"`
-
-	// Private bitmask of fields set to an explicit value and therefore not to be omitted
-	explicitFields *big.Int `json:"-" url:"-"`
-
-	extraProperties map[string]interface{}
-	rawJSON         json.RawMessage
-}
-
-func (p *PaymentMethodCashappPaymentMethodIconsSquareLight) GetPng1X() string {
-	if p == nil {
-		return ""
-	}
-	return p.Png1X
-}
-
-func (p *PaymentMethodCashappPaymentMethodIconsSquareLight) GetPng2X() string {
-	if p == nil {
-		return ""
-	}
-	return p.Png2X
-}
-
-func (p *PaymentMethodCashappPaymentMethodIconsSquareLight) GetPng4X() string {
-	if p == nil {
-		return ""
-	}
-	return p.Png4X
-}
-
-func (p *PaymentMethodCashappPaymentMethodIconsSquareLight) GetSvg() string {
-	if p == nil {
-		return ""
-	}
-	return p.Svg
-}
-
-func (p *PaymentMethodCashappPaymentMethodIconsSquareLight) GetExtraProperties() map[string]interface{} {
-	if p == nil {
-		return nil
-	}
-	return p.extraProperties
-}
-
-func (p *PaymentMethodCashappPaymentMethodIconsSquareLight) require(field *big.Int) {
-	next := new(big.Int)
-	if p.explicitFields != nil {
-		next.Set(p.explicitFields)
-	}
-	next.Or(next, field)
-	p.explicitFields = next
-}
-
-// SetPng1X sets the Png1X field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodCashappPaymentMethodIconsSquareLight) SetPng1X(png1X string) {
-	p.Png1X = png1X
-	p.require(paymentMethodCashappPaymentMethodIconsSquareLightFieldPng1X)
-}
-
-// SetPng2X sets the Png2X field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodCashappPaymentMethodIconsSquareLight) SetPng2X(png2X string) {
-	p.Png2X = png2X
-	p.require(paymentMethodCashappPaymentMethodIconsSquareLightFieldPng2X)
-}
-
-// SetPng4X sets the Png4X field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodCashappPaymentMethodIconsSquareLight) SetPng4X(png4X string) {
-	p.Png4X = png4X
-	p.require(paymentMethodCashappPaymentMethodIconsSquareLightFieldPng4X)
-}
-
-// SetSvg sets the Svg field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodCashappPaymentMethodIconsSquareLight) SetSvg(svg string) {
-	p.Svg = svg
-	p.require(paymentMethodCashappPaymentMethodIconsSquareLightFieldSvg)
-}
-
-func (p *PaymentMethodCashappPaymentMethodIconsSquareLight) UnmarshalJSON(data []byte) error {
-	type unmarshaler PaymentMethodCashappPaymentMethodIconsSquareLight
-	var value unmarshaler
-	if err := json.Unmarshal(data, &value); err != nil {
-		return err
-	}
-	*p = PaymentMethodCashappPaymentMethodIconsSquareLight(value)
-	extraProperties, err := internal.ExtractExtraProperties(data, *p)
-	if err != nil {
-		return err
-	}
-	p.extraProperties = extraProperties
-	p.rawJSON = json.RawMessage(data)
-	return nil
-}
-
-func (p *PaymentMethodCashappPaymentMethodIconsSquareLight) MarshalJSON() ([]byte, error) {
-	type embed PaymentMethodCashappPaymentMethodIconsSquareLight
-	var marshaler = struct {
-		embed
-	}{
-		embed: embed(*p),
-	}
-	explicitMarshaler := internal.HandleExplicitFields(marshaler, p.explicitFields)
-	return json.Marshal(explicitMarshaler)
-}
-
-func (p *PaymentMethodCashappPaymentMethodIconsSquareLight) String() string {
-	if p == nil {
-		return "<nil>"
-	}
-	if len(p.rawJSON) > 0 {
-		if value, err := internal.StringifyJSON(p.rawJSON); err == nil {
-			return value
-		}
-	}
-	if value, err := internal.StringifyJSON(p); err == nil {
-		return value
-	}
-	return fmt.Sprintf("%#v", p)
-}
-
-var (
-	paymentMethodIdealPaymentMethodFieldCreatedAt         = big.NewInt(1 << 0)
-	paymentMethodIdealPaymentMethodFieldIcons             = big.NewInt(1 << 1)
-	paymentMethodIdealPaymentMethodFieldID                = big.NewInt(1 << 2)
-	paymentMethodIdealPaymentMethodFieldIdeal             = big.NewInt(1 << 3)
-	paymentMethodIdealPaymentMethodFieldPaymentMethodType = big.NewInt(1 << 4)
-)
-
-// A saved iDEAL payment method, including the customer's bank name and BIC code.
-type PaymentMethodIdealPaymentMethod struct {
-	// The time of the event in ISO 8601 UTC format with millisecond precision
-	CreatedAt time.Time `json:"created_at" url:"created_at"`
-	// Every rendition of the icon to display this payment method with. A saved card carries its brand's icon (Visa, Mastercard, ...) rather than the generic card art.
-	Icons *PaymentMethodIdealPaymentMethodIcons `json:"icons" url:"icons"`
-	// Represents a unique identifier that is Base64 obfuscated. It is often used to refetch an object or as key for a cache. The ID type appears in a JSON response as a String; however, it is not intended to be human-readable. When expected as an input type, any string (such as `"VXNlci0xMA=="`) or integer (such as `4`) input value will be accepted as an ID.
-	ID string `json:"id" url:"id"`
-	// The iDEAL-specific details for this payment method, including bank name and BIC.
-	Ideal *PaymentMethodIdealPaymentMethodIdeal `json:"ideal" url:"ideal"`
-	// The type of payment instrument stored on file (e.g., card, us_bank_account, cashapp, ideal, sepa_debit).
-	PaymentMethodType PaymentMethodTypes `json:"payment_method_type" url:"payment_method_type"`
-
-	// Private bitmask of fields set to an explicit value and therefore not to be omitted
-	explicitFields *big.Int `json:"-" url:"-"`
-
-	extraProperties map[string]interface{}
-	rawJSON         json.RawMessage
-}
-
-func (p *PaymentMethodIdealPaymentMethod) GetCreatedAt() time.Time {
-	if p == nil {
-		return time.Time{}
-	}
-	return p.CreatedAt
-}
-
-func (p *PaymentMethodIdealPaymentMethod) GetIcons() *PaymentMethodIdealPaymentMethodIcons {
-	if p == nil {
-		return nil
-	}
-	return p.Icons
-}
-
-func (p *PaymentMethodIdealPaymentMethod) GetID() string {
-	if p == nil {
-		return ""
-	}
-	return p.ID
-}
-
-func (p *PaymentMethodIdealPaymentMethod) GetIdeal() *PaymentMethodIdealPaymentMethodIdeal {
-	if p == nil {
-		return nil
-	}
-	return p.Ideal
-}
-
-func (p *PaymentMethodIdealPaymentMethod) GetPaymentMethodType() PaymentMethodTypes {
-	if p == nil {
-		return ""
-	}
-	return p.PaymentMethodType
-}
-
-func (p *PaymentMethodIdealPaymentMethod) GetExtraProperties() map[string]interface{} {
-	if p == nil {
-		return nil
-	}
-	return p.extraProperties
-}
-
-func (p *PaymentMethodIdealPaymentMethod) require(field *big.Int) {
-	next := new(big.Int)
-	if p.explicitFields != nil {
-		next.Set(p.explicitFields)
-	}
-	next.Or(next, field)
-	p.explicitFields = next
-}
-
-// SetCreatedAt sets the CreatedAt field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodIdealPaymentMethod) SetCreatedAt(createdAt time.Time) {
-	p.CreatedAt = createdAt
-	p.require(paymentMethodIdealPaymentMethodFieldCreatedAt)
-}
-
-// SetIcons sets the Icons field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodIdealPaymentMethod) SetIcons(icons *PaymentMethodIdealPaymentMethodIcons) {
-	p.Icons = icons
-	p.require(paymentMethodIdealPaymentMethodFieldIcons)
-}
-
-// SetID sets the ID field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodIdealPaymentMethod) SetID(id string) {
-	p.ID = id
-	p.require(paymentMethodIdealPaymentMethodFieldID)
-}
-
-// SetIdeal sets the Ideal field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodIdealPaymentMethod) SetIdeal(ideal *PaymentMethodIdealPaymentMethodIdeal) {
-	p.Ideal = ideal
-	p.require(paymentMethodIdealPaymentMethodFieldIdeal)
-}
-
-// SetPaymentMethodType sets the PaymentMethodType field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodIdealPaymentMethod) SetPaymentMethodType(paymentMethodType PaymentMethodTypes) {
-	p.PaymentMethodType = paymentMethodType
-	p.require(paymentMethodIdealPaymentMethodFieldPaymentMethodType)
-}
-
-func (p *PaymentMethodIdealPaymentMethod) UnmarshalJSON(data []byte) error {
-	type embed PaymentMethodIdealPaymentMethod
-	var unmarshaler = struct {
-		embed
-		CreatedAt *internal.DateTime `json:"created_at"`
-	}{
-		embed: embed(*p),
-	}
-	if err := json.Unmarshal(data, &unmarshaler); err != nil {
-		return err
-	}
-	*p = PaymentMethodIdealPaymentMethod(unmarshaler.embed)
-	p.CreatedAt = unmarshaler.CreatedAt.Time()
-	extraProperties, err := internal.ExtractExtraProperties(data, *p)
-	if err != nil {
-		return err
-	}
-	p.extraProperties = extraProperties
-	p.rawJSON = json.RawMessage(data)
-	return nil
-}
-
-func (p *PaymentMethodIdealPaymentMethod) MarshalJSON() ([]byte, error) {
-	type embed PaymentMethodIdealPaymentMethod
-	var marshaler = struct {
-		embed
-		CreatedAt *internal.DateTime `json:"created_at"`
-	}{
-		embed:     embed(*p),
-		CreatedAt: internal.NewDateTime(p.CreatedAt),
-	}
-	explicitMarshaler := internal.HandleExplicitFields(marshaler, p.explicitFields)
-	return json.Marshal(explicitMarshaler)
-}
-
-func (p *PaymentMethodIdealPaymentMethod) String() string {
-	if p == nil {
-		return "<nil>"
-	}
-	if len(p.rawJSON) > 0 {
-		if value, err := internal.StringifyJSON(p.rawJSON); err == nil {
-			return value
-		}
-	}
-	if value, err := internal.StringifyJSON(p); err == nil {
-		return value
-	}
-	return fmt.Sprintf("%#v", p)
-}
-
-var (
-	paymentMethodIdealPaymentMethodIconsFieldCard   = big.NewInt(1 << 0)
-	paymentMethodIdealPaymentMethodIconsFieldSquare = big.NewInt(1 << 1)
-)
-
-// Every rendition of the icon to display this payment method with. A saved card carries its brand's icon (Visa, Mastercard, ...) rather than the generic card art.
-type PaymentMethodIdealPaymentMethodIcons struct {
-	// The credit-card-proportioned tile (48x30).
-	Card *PaymentMethodIdealPaymentMethodIconsCard `json:"card" url:"card"`
-	// The square tile (32x32).
-	Square *PaymentMethodIdealPaymentMethodIconsSquare `json:"square" url:"square"`
-
-	// Private bitmask of fields set to an explicit value and therefore not to be omitted
-	explicitFields *big.Int `json:"-" url:"-"`
-
-	extraProperties map[string]interface{}
-	rawJSON         json.RawMessage
-}
-
-func (p *PaymentMethodIdealPaymentMethodIcons) GetCard() *PaymentMethodIdealPaymentMethodIconsCard {
-	if p == nil {
-		return nil
-	}
-	return p.Card
-}
-
-func (p *PaymentMethodIdealPaymentMethodIcons) GetSquare() *PaymentMethodIdealPaymentMethodIconsSquare {
-	if p == nil {
-		return nil
-	}
-	return p.Square
-}
-
-func (p *PaymentMethodIdealPaymentMethodIcons) GetExtraProperties() map[string]interface{} {
-	if p == nil {
-		return nil
-	}
-	return p.extraProperties
-}
-
-func (p *PaymentMethodIdealPaymentMethodIcons) require(field *big.Int) {
-	next := new(big.Int)
-	if p.explicitFields != nil {
-		next.Set(p.explicitFields)
-	}
-	next.Or(next, field)
-	p.explicitFields = next
-}
-
-// SetCard sets the Card field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodIdealPaymentMethodIcons) SetCard(card *PaymentMethodIdealPaymentMethodIconsCard) {
-	p.Card = card
-	p.require(paymentMethodIdealPaymentMethodIconsFieldCard)
-}
-
-// SetSquare sets the Square field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodIdealPaymentMethodIcons) SetSquare(square *PaymentMethodIdealPaymentMethodIconsSquare) {
-	p.Square = square
-	p.require(paymentMethodIdealPaymentMethodIconsFieldSquare)
-}
-
-func (p *PaymentMethodIdealPaymentMethodIcons) UnmarshalJSON(data []byte) error {
-	type unmarshaler PaymentMethodIdealPaymentMethodIcons
-	var value unmarshaler
-	if err := json.Unmarshal(data, &value); err != nil {
-		return err
-	}
-	*p = PaymentMethodIdealPaymentMethodIcons(value)
-	extraProperties, err := internal.ExtractExtraProperties(data, *p)
-	if err != nil {
-		return err
-	}
-	p.extraProperties = extraProperties
-	p.rawJSON = json.RawMessage(data)
-	return nil
-}
-
-func (p *PaymentMethodIdealPaymentMethodIcons) MarshalJSON() ([]byte, error) {
-	type embed PaymentMethodIdealPaymentMethodIcons
-	var marshaler = struct {
-		embed
-	}{
-		embed: embed(*p),
-	}
-	explicitMarshaler := internal.HandleExplicitFields(marshaler, p.explicitFields)
-	return json.Marshal(explicitMarshaler)
-}
-
-func (p *PaymentMethodIdealPaymentMethodIcons) String() string {
-	if p == nil {
-		return "<nil>"
-	}
-	if len(p.rawJSON) > 0 {
-		if value, err := internal.StringifyJSON(p.rawJSON); err == nil {
-			return value
-		}
-	}
-	if value, err := internal.StringifyJSON(p); err == nil {
-		return value
-	}
-	return fmt.Sprintf("%#v", p)
-}
-
-var (
-	paymentMethodIdealPaymentMethodIconsCardFieldDark  = big.NewInt(1 << 0)
-	paymentMethodIdealPaymentMethodIconsCardFieldLight = big.NewInt(1 << 1)
-)
-
-// The credit-card-proportioned tile (48x30).
-type PaymentMethodIdealPaymentMethodIconsCard struct {
-	// The colorway for dark surfaces.
-	Dark *PaymentMethodIdealPaymentMethodIconsCardDark `json:"dark" url:"dark"`
-	// The colorway for light surfaces.
-	Light *PaymentMethodIdealPaymentMethodIconsCardLight `json:"light" url:"light"`
-
-	// Private bitmask of fields set to an explicit value and therefore not to be omitted
-	explicitFields *big.Int `json:"-" url:"-"`
-
-	extraProperties map[string]interface{}
-	rawJSON         json.RawMessage
-}
-
-func (p *PaymentMethodIdealPaymentMethodIconsCard) GetDark() *PaymentMethodIdealPaymentMethodIconsCardDark {
-	if p == nil {
-		return nil
-	}
-	return p.Dark
-}
-
-func (p *PaymentMethodIdealPaymentMethodIconsCard) GetLight() *PaymentMethodIdealPaymentMethodIconsCardLight {
-	if p == nil {
-		return nil
-	}
-	return p.Light
-}
-
-func (p *PaymentMethodIdealPaymentMethodIconsCard) GetExtraProperties() map[string]interface{} {
-	if p == nil {
-		return nil
-	}
-	return p.extraProperties
-}
-
-func (p *PaymentMethodIdealPaymentMethodIconsCard) require(field *big.Int) {
-	next := new(big.Int)
-	if p.explicitFields != nil {
-		next.Set(p.explicitFields)
-	}
-	next.Or(next, field)
-	p.explicitFields = next
-}
-
-// SetDark sets the Dark field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodIdealPaymentMethodIconsCard) SetDark(dark *PaymentMethodIdealPaymentMethodIconsCardDark) {
-	p.Dark = dark
-	p.require(paymentMethodIdealPaymentMethodIconsCardFieldDark)
-}
-
-// SetLight sets the Light field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodIdealPaymentMethodIconsCard) SetLight(light *PaymentMethodIdealPaymentMethodIconsCardLight) {
-	p.Light = light
-	p.require(paymentMethodIdealPaymentMethodIconsCardFieldLight)
-}
-
-func (p *PaymentMethodIdealPaymentMethodIconsCard) UnmarshalJSON(data []byte) error {
-	type unmarshaler PaymentMethodIdealPaymentMethodIconsCard
-	var value unmarshaler
-	if err := json.Unmarshal(data, &value); err != nil {
-		return err
-	}
-	*p = PaymentMethodIdealPaymentMethodIconsCard(value)
-	extraProperties, err := internal.ExtractExtraProperties(data, *p)
-	if err != nil {
-		return err
-	}
-	p.extraProperties = extraProperties
-	p.rawJSON = json.RawMessage(data)
-	return nil
-}
-
-func (p *PaymentMethodIdealPaymentMethodIconsCard) MarshalJSON() ([]byte, error) {
-	type embed PaymentMethodIdealPaymentMethodIconsCard
-	var marshaler = struct {
-		embed
-	}{
-		embed: embed(*p),
-	}
-	explicitMarshaler := internal.HandleExplicitFields(marshaler, p.explicitFields)
-	return json.Marshal(explicitMarshaler)
-}
-
-func (p *PaymentMethodIdealPaymentMethodIconsCard) String() string {
-	if p == nil {
-		return "<nil>"
-	}
-	if len(p.rawJSON) > 0 {
-		if value, err := internal.StringifyJSON(p.rawJSON); err == nil {
-			return value
-		}
-	}
-	if value, err := internal.StringifyJSON(p); err == nil {
-		return value
-	}
-	return fmt.Sprintf("%#v", p)
-}
-
-var (
-	paymentMethodIdealPaymentMethodIconsCardDarkFieldPng1X = big.NewInt(1 << 0)
-	paymentMethodIdealPaymentMethodIconsCardDarkFieldPng2X = big.NewInt(1 << 1)
-	paymentMethodIdealPaymentMethodIconsCardDarkFieldPng4X = big.NewInt(1 << 2)
-	paymentMethodIdealPaymentMethodIconsCardDarkFieldSvg   = big.NewInt(1 << 3)
-)
-
-// The colorway for dark surfaces.
-type PaymentMethodIdealPaymentMethodIconsCardDark struct {
-	// Raster fallback at the shape's native size.
-	Png1X string `json:"png_1x" url:"png_1x"`
-	// Raster fallback at double density.
-	Png2X string `json:"png_2x" url:"png_2x"`
-	// Raster fallback at quadruple density.
-	Png4X string `json:"png_4x" url:"png_4x"`
-	// The vector file. Prefer this everywhere SVG renders.
-	Svg string `json:"svg" url:"svg"`
-
-	// Private bitmask of fields set to an explicit value and therefore not to be omitted
-	explicitFields *big.Int `json:"-" url:"-"`
-
-	extraProperties map[string]interface{}
-	rawJSON         json.RawMessage
-}
-
-func (p *PaymentMethodIdealPaymentMethodIconsCardDark) GetPng1X() string {
-	if p == nil {
-		return ""
-	}
-	return p.Png1X
-}
-
-func (p *PaymentMethodIdealPaymentMethodIconsCardDark) GetPng2X() string {
-	if p == nil {
-		return ""
-	}
-	return p.Png2X
-}
-
-func (p *PaymentMethodIdealPaymentMethodIconsCardDark) GetPng4X() string {
-	if p == nil {
-		return ""
-	}
-	return p.Png4X
-}
-
-func (p *PaymentMethodIdealPaymentMethodIconsCardDark) GetSvg() string {
-	if p == nil {
-		return ""
-	}
-	return p.Svg
-}
-
-func (p *PaymentMethodIdealPaymentMethodIconsCardDark) GetExtraProperties() map[string]interface{} {
-	if p == nil {
-		return nil
-	}
-	return p.extraProperties
-}
-
-func (p *PaymentMethodIdealPaymentMethodIconsCardDark) require(field *big.Int) {
-	next := new(big.Int)
-	if p.explicitFields != nil {
-		next.Set(p.explicitFields)
-	}
-	next.Or(next, field)
-	p.explicitFields = next
-}
-
-// SetPng1X sets the Png1X field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodIdealPaymentMethodIconsCardDark) SetPng1X(png1X string) {
-	p.Png1X = png1X
-	p.require(paymentMethodIdealPaymentMethodIconsCardDarkFieldPng1X)
-}
-
-// SetPng2X sets the Png2X field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodIdealPaymentMethodIconsCardDark) SetPng2X(png2X string) {
-	p.Png2X = png2X
-	p.require(paymentMethodIdealPaymentMethodIconsCardDarkFieldPng2X)
-}
-
-// SetPng4X sets the Png4X field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodIdealPaymentMethodIconsCardDark) SetPng4X(png4X string) {
-	p.Png4X = png4X
-	p.require(paymentMethodIdealPaymentMethodIconsCardDarkFieldPng4X)
-}
-
-// SetSvg sets the Svg field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodIdealPaymentMethodIconsCardDark) SetSvg(svg string) {
-	p.Svg = svg
-	p.require(paymentMethodIdealPaymentMethodIconsCardDarkFieldSvg)
-}
-
-func (p *PaymentMethodIdealPaymentMethodIconsCardDark) UnmarshalJSON(data []byte) error {
-	type unmarshaler PaymentMethodIdealPaymentMethodIconsCardDark
-	var value unmarshaler
-	if err := json.Unmarshal(data, &value); err != nil {
-		return err
-	}
-	*p = PaymentMethodIdealPaymentMethodIconsCardDark(value)
-	extraProperties, err := internal.ExtractExtraProperties(data, *p)
-	if err != nil {
-		return err
-	}
-	p.extraProperties = extraProperties
-	p.rawJSON = json.RawMessage(data)
-	return nil
-}
-
-func (p *PaymentMethodIdealPaymentMethodIconsCardDark) MarshalJSON() ([]byte, error) {
-	type embed PaymentMethodIdealPaymentMethodIconsCardDark
-	var marshaler = struct {
-		embed
-	}{
-		embed: embed(*p),
-	}
-	explicitMarshaler := internal.HandleExplicitFields(marshaler, p.explicitFields)
-	return json.Marshal(explicitMarshaler)
-}
-
-func (p *PaymentMethodIdealPaymentMethodIconsCardDark) String() string {
-	if p == nil {
-		return "<nil>"
-	}
-	if len(p.rawJSON) > 0 {
-		if value, err := internal.StringifyJSON(p.rawJSON); err == nil {
-			return value
-		}
-	}
-	if value, err := internal.StringifyJSON(p); err == nil {
-		return value
-	}
-	return fmt.Sprintf("%#v", p)
-}
-
-var (
-	paymentMethodIdealPaymentMethodIconsCardLightFieldPng1X = big.NewInt(1 << 0)
-	paymentMethodIdealPaymentMethodIconsCardLightFieldPng2X = big.NewInt(1 << 1)
-	paymentMethodIdealPaymentMethodIconsCardLightFieldPng4X = big.NewInt(1 << 2)
-	paymentMethodIdealPaymentMethodIconsCardLightFieldSvg   = big.NewInt(1 << 3)
-)
-
-// The colorway for light surfaces.
-type PaymentMethodIdealPaymentMethodIconsCardLight struct {
-	// Raster fallback at the shape's native size.
-	Png1X string `json:"png_1x" url:"png_1x"`
-	// Raster fallback at double density.
-	Png2X string `json:"png_2x" url:"png_2x"`
-	// Raster fallback at quadruple density.
-	Png4X string `json:"png_4x" url:"png_4x"`
-	// The vector file. Prefer this everywhere SVG renders.
-	Svg string `json:"svg" url:"svg"`
-
-	// Private bitmask of fields set to an explicit value and therefore not to be omitted
-	explicitFields *big.Int `json:"-" url:"-"`
-
-	extraProperties map[string]interface{}
-	rawJSON         json.RawMessage
-}
-
-func (p *PaymentMethodIdealPaymentMethodIconsCardLight) GetPng1X() string {
-	if p == nil {
-		return ""
-	}
-	return p.Png1X
-}
-
-func (p *PaymentMethodIdealPaymentMethodIconsCardLight) GetPng2X() string {
-	if p == nil {
-		return ""
-	}
-	return p.Png2X
-}
-
-func (p *PaymentMethodIdealPaymentMethodIconsCardLight) GetPng4X() string {
-	if p == nil {
-		return ""
-	}
-	return p.Png4X
-}
-
-func (p *PaymentMethodIdealPaymentMethodIconsCardLight) GetSvg() string {
-	if p == nil {
-		return ""
-	}
-	return p.Svg
-}
-
-func (p *PaymentMethodIdealPaymentMethodIconsCardLight) GetExtraProperties() map[string]interface{} {
-	if p == nil {
-		return nil
-	}
-	return p.extraProperties
-}
-
-func (p *PaymentMethodIdealPaymentMethodIconsCardLight) require(field *big.Int) {
-	next := new(big.Int)
-	if p.explicitFields != nil {
-		next.Set(p.explicitFields)
-	}
-	next.Or(next, field)
-	p.explicitFields = next
-}
-
-// SetPng1X sets the Png1X field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodIdealPaymentMethodIconsCardLight) SetPng1X(png1X string) {
-	p.Png1X = png1X
-	p.require(paymentMethodIdealPaymentMethodIconsCardLightFieldPng1X)
-}
-
-// SetPng2X sets the Png2X field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodIdealPaymentMethodIconsCardLight) SetPng2X(png2X string) {
-	p.Png2X = png2X
-	p.require(paymentMethodIdealPaymentMethodIconsCardLightFieldPng2X)
-}
-
-// SetPng4X sets the Png4X field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodIdealPaymentMethodIconsCardLight) SetPng4X(png4X string) {
-	p.Png4X = png4X
-	p.require(paymentMethodIdealPaymentMethodIconsCardLightFieldPng4X)
-}
-
-// SetSvg sets the Svg field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodIdealPaymentMethodIconsCardLight) SetSvg(svg string) {
-	p.Svg = svg
-	p.require(paymentMethodIdealPaymentMethodIconsCardLightFieldSvg)
-}
-
-func (p *PaymentMethodIdealPaymentMethodIconsCardLight) UnmarshalJSON(data []byte) error {
-	type unmarshaler PaymentMethodIdealPaymentMethodIconsCardLight
-	var value unmarshaler
-	if err := json.Unmarshal(data, &value); err != nil {
-		return err
-	}
-	*p = PaymentMethodIdealPaymentMethodIconsCardLight(value)
-	extraProperties, err := internal.ExtractExtraProperties(data, *p)
-	if err != nil {
-		return err
-	}
-	p.extraProperties = extraProperties
-	p.rawJSON = json.RawMessage(data)
-	return nil
-}
-
-func (p *PaymentMethodIdealPaymentMethodIconsCardLight) MarshalJSON() ([]byte, error) {
-	type embed PaymentMethodIdealPaymentMethodIconsCardLight
-	var marshaler = struct {
-		embed
-	}{
-		embed: embed(*p),
-	}
-	explicitMarshaler := internal.HandleExplicitFields(marshaler, p.explicitFields)
-	return json.Marshal(explicitMarshaler)
-}
-
-func (p *PaymentMethodIdealPaymentMethodIconsCardLight) String() string {
-	if p == nil {
-		return "<nil>"
-	}
-	if len(p.rawJSON) > 0 {
-		if value, err := internal.StringifyJSON(p.rawJSON); err == nil {
-			return value
-		}
-	}
-	if value, err := internal.StringifyJSON(p); err == nil {
-		return value
-	}
-	return fmt.Sprintf("%#v", p)
-}
-
-var (
-	paymentMethodIdealPaymentMethodIconsSquareFieldDark  = big.NewInt(1 << 0)
-	paymentMethodIdealPaymentMethodIconsSquareFieldLight = big.NewInt(1 << 1)
-)
-
-// The square tile (32x32).
-type PaymentMethodIdealPaymentMethodIconsSquare struct {
-	// The colorway for dark surfaces.
-	Dark *PaymentMethodIdealPaymentMethodIconsSquareDark `json:"dark" url:"dark"`
-	// The colorway for light surfaces.
-	Light *PaymentMethodIdealPaymentMethodIconsSquareLight `json:"light" url:"light"`
-
-	// Private bitmask of fields set to an explicit value and therefore not to be omitted
-	explicitFields *big.Int `json:"-" url:"-"`
-
-	extraProperties map[string]interface{}
-	rawJSON         json.RawMessage
-}
-
-func (p *PaymentMethodIdealPaymentMethodIconsSquare) GetDark() *PaymentMethodIdealPaymentMethodIconsSquareDark {
-	if p == nil {
-		return nil
-	}
-	return p.Dark
-}
-
-func (p *PaymentMethodIdealPaymentMethodIconsSquare) GetLight() *PaymentMethodIdealPaymentMethodIconsSquareLight {
-	if p == nil {
-		return nil
-	}
-	return p.Light
-}
-
-func (p *PaymentMethodIdealPaymentMethodIconsSquare) GetExtraProperties() map[string]interface{} {
-	if p == nil {
-		return nil
-	}
-	return p.extraProperties
-}
-
-func (p *PaymentMethodIdealPaymentMethodIconsSquare) require(field *big.Int) {
-	next := new(big.Int)
-	if p.explicitFields != nil {
-		next.Set(p.explicitFields)
-	}
-	next.Or(next, field)
-	p.explicitFields = next
-}
-
-// SetDark sets the Dark field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodIdealPaymentMethodIconsSquare) SetDark(dark *PaymentMethodIdealPaymentMethodIconsSquareDark) {
-	p.Dark = dark
-	p.require(paymentMethodIdealPaymentMethodIconsSquareFieldDark)
-}
-
-// SetLight sets the Light field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodIdealPaymentMethodIconsSquare) SetLight(light *PaymentMethodIdealPaymentMethodIconsSquareLight) {
-	p.Light = light
-	p.require(paymentMethodIdealPaymentMethodIconsSquareFieldLight)
-}
-
-func (p *PaymentMethodIdealPaymentMethodIconsSquare) UnmarshalJSON(data []byte) error {
-	type unmarshaler PaymentMethodIdealPaymentMethodIconsSquare
-	var value unmarshaler
-	if err := json.Unmarshal(data, &value); err != nil {
-		return err
-	}
-	*p = PaymentMethodIdealPaymentMethodIconsSquare(value)
-	extraProperties, err := internal.ExtractExtraProperties(data, *p)
-	if err != nil {
-		return err
-	}
-	p.extraProperties = extraProperties
-	p.rawJSON = json.RawMessage(data)
-	return nil
-}
-
-func (p *PaymentMethodIdealPaymentMethodIconsSquare) MarshalJSON() ([]byte, error) {
-	type embed PaymentMethodIdealPaymentMethodIconsSquare
-	var marshaler = struct {
-		embed
-	}{
-		embed: embed(*p),
-	}
-	explicitMarshaler := internal.HandleExplicitFields(marshaler, p.explicitFields)
-	return json.Marshal(explicitMarshaler)
-}
-
-func (p *PaymentMethodIdealPaymentMethodIconsSquare) String() string {
-	if p == nil {
-		return "<nil>"
-	}
-	if len(p.rawJSON) > 0 {
-		if value, err := internal.StringifyJSON(p.rawJSON); err == nil {
-			return value
-		}
-	}
-	if value, err := internal.StringifyJSON(p); err == nil {
-		return value
-	}
-	return fmt.Sprintf("%#v", p)
-}
-
-var (
-	paymentMethodIdealPaymentMethodIconsSquareDarkFieldPng1X = big.NewInt(1 << 0)
-	paymentMethodIdealPaymentMethodIconsSquareDarkFieldPng2X = big.NewInt(1 << 1)
-	paymentMethodIdealPaymentMethodIconsSquareDarkFieldPng4X = big.NewInt(1 << 2)
-	paymentMethodIdealPaymentMethodIconsSquareDarkFieldSvg   = big.NewInt(1 << 3)
-)
-
-// The colorway for dark surfaces.
-type PaymentMethodIdealPaymentMethodIconsSquareDark struct {
-	// Raster fallback at the shape's native size.
-	Png1X string `json:"png_1x" url:"png_1x"`
-	// Raster fallback at double density.
-	Png2X string `json:"png_2x" url:"png_2x"`
-	// Raster fallback at quadruple density.
-	Png4X string `json:"png_4x" url:"png_4x"`
-	// The vector file. Prefer this everywhere SVG renders.
-	Svg string `json:"svg" url:"svg"`
-
-	// Private bitmask of fields set to an explicit value and therefore not to be omitted
-	explicitFields *big.Int `json:"-" url:"-"`
-
-	extraProperties map[string]interface{}
-	rawJSON         json.RawMessage
-}
-
-func (p *PaymentMethodIdealPaymentMethodIconsSquareDark) GetPng1X() string {
-	if p == nil {
-		return ""
-	}
-	return p.Png1X
-}
-
-func (p *PaymentMethodIdealPaymentMethodIconsSquareDark) GetPng2X() string {
-	if p == nil {
-		return ""
-	}
-	return p.Png2X
-}
-
-func (p *PaymentMethodIdealPaymentMethodIconsSquareDark) GetPng4X() string {
-	if p == nil {
-		return ""
-	}
-	return p.Png4X
-}
-
-func (p *PaymentMethodIdealPaymentMethodIconsSquareDark) GetSvg() string {
-	if p == nil {
-		return ""
-	}
-	return p.Svg
-}
-
-func (p *PaymentMethodIdealPaymentMethodIconsSquareDark) GetExtraProperties() map[string]interface{} {
-	if p == nil {
-		return nil
-	}
-	return p.extraProperties
-}
-
-func (p *PaymentMethodIdealPaymentMethodIconsSquareDark) require(field *big.Int) {
-	next := new(big.Int)
-	if p.explicitFields != nil {
-		next.Set(p.explicitFields)
-	}
-	next.Or(next, field)
-	p.explicitFields = next
-}
-
-// SetPng1X sets the Png1X field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodIdealPaymentMethodIconsSquareDark) SetPng1X(png1X string) {
-	p.Png1X = png1X
-	p.require(paymentMethodIdealPaymentMethodIconsSquareDarkFieldPng1X)
-}
-
-// SetPng2X sets the Png2X field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodIdealPaymentMethodIconsSquareDark) SetPng2X(png2X string) {
-	p.Png2X = png2X
-	p.require(paymentMethodIdealPaymentMethodIconsSquareDarkFieldPng2X)
-}
-
-// SetPng4X sets the Png4X field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodIdealPaymentMethodIconsSquareDark) SetPng4X(png4X string) {
-	p.Png4X = png4X
-	p.require(paymentMethodIdealPaymentMethodIconsSquareDarkFieldPng4X)
-}
-
-// SetSvg sets the Svg field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodIdealPaymentMethodIconsSquareDark) SetSvg(svg string) {
-	p.Svg = svg
-	p.require(paymentMethodIdealPaymentMethodIconsSquareDarkFieldSvg)
-}
-
-func (p *PaymentMethodIdealPaymentMethodIconsSquareDark) UnmarshalJSON(data []byte) error {
-	type unmarshaler PaymentMethodIdealPaymentMethodIconsSquareDark
-	var value unmarshaler
-	if err := json.Unmarshal(data, &value); err != nil {
-		return err
-	}
-	*p = PaymentMethodIdealPaymentMethodIconsSquareDark(value)
-	extraProperties, err := internal.ExtractExtraProperties(data, *p)
-	if err != nil {
-		return err
-	}
-	p.extraProperties = extraProperties
-	p.rawJSON = json.RawMessage(data)
-	return nil
-}
-
-func (p *PaymentMethodIdealPaymentMethodIconsSquareDark) MarshalJSON() ([]byte, error) {
-	type embed PaymentMethodIdealPaymentMethodIconsSquareDark
-	var marshaler = struct {
-		embed
-	}{
-		embed: embed(*p),
-	}
-	explicitMarshaler := internal.HandleExplicitFields(marshaler, p.explicitFields)
-	return json.Marshal(explicitMarshaler)
-}
-
-func (p *PaymentMethodIdealPaymentMethodIconsSquareDark) String() string {
-	if p == nil {
-		return "<nil>"
-	}
-	if len(p.rawJSON) > 0 {
-		if value, err := internal.StringifyJSON(p.rawJSON); err == nil {
-			return value
-		}
-	}
-	if value, err := internal.StringifyJSON(p); err == nil {
-		return value
-	}
-	return fmt.Sprintf("%#v", p)
-}
-
-var (
-	paymentMethodIdealPaymentMethodIconsSquareLightFieldPng1X = big.NewInt(1 << 0)
-	paymentMethodIdealPaymentMethodIconsSquareLightFieldPng2X = big.NewInt(1 << 1)
-	paymentMethodIdealPaymentMethodIconsSquareLightFieldPng4X = big.NewInt(1 << 2)
-	paymentMethodIdealPaymentMethodIconsSquareLightFieldSvg   = big.NewInt(1 << 3)
-)
-
-// The colorway for light surfaces.
-type PaymentMethodIdealPaymentMethodIconsSquareLight struct {
-	// Raster fallback at the shape's native size.
-	Png1X string `json:"png_1x" url:"png_1x"`
-	// Raster fallback at double density.
-	Png2X string `json:"png_2x" url:"png_2x"`
-	// Raster fallback at quadruple density.
-	Png4X string `json:"png_4x" url:"png_4x"`
-	// The vector file. Prefer this everywhere SVG renders.
-	Svg string `json:"svg" url:"svg"`
-
-	// Private bitmask of fields set to an explicit value and therefore not to be omitted
-	explicitFields *big.Int `json:"-" url:"-"`
-
-	extraProperties map[string]interface{}
-	rawJSON         json.RawMessage
-}
-
-func (p *PaymentMethodIdealPaymentMethodIconsSquareLight) GetPng1X() string {
-	if p == nil {
-		return ""
-	}
-	return p.Png1X
-}
-
-func (p *PaymentMethodIdealPaymentMethodIconsSquareLight) GetPng2X() string {
-	if p == nil {
-		return ""
-	}
-	return p.Png2X
-}
-
-func (p *PaymentMethodIdealPaymentMethodIconsSquareLight) GetPng4X() string {
-	if p == nil {
-		return ""
-	}
-	return p.Png4X
-}
-
-func (p *PaymentMethodIdealPaymentMethodIconsSquareLight) GetSvg() string {
-	if p == nil {
-		return ""
-	}
-	return p.Svg
-}
-
-func (p *PaymentMethodIdealPaymentMethodIconsSquareLight) GetExtraProperties() map[string]interface{} {
-	if p == nil {
-		return nil
-	}
-	return p.extraProperties
-}
-
-func (p *PaymentMethodIdealPaymentMethodIconsSquareLight) require(field *big.Int) {
-	next := new(big.Int)
-	if p.explicitFields != nil {
-		next.Set(p.explicitFields)
-	}
-	next.Or(next, field)
-	p.explicitFields = next
-}
-
-// SetPng1X sets the Png1X field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodIdealPaymentMethodIconsSquareLight) SetPng1X(png1X string) {
-	p.Png1X = png1X
-	p.require(paymentMethodIdealPaymentMethodIconsSquareLightFieldPng1X)
-}
-
-// SetPng2X sets the Png2X field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodIdealPaymentMethodIconsSquareLight) SetPng2X(png2X string) {
-	p.Png2X = png2X
-	p.require(paymentMethodIdealPaymentMethodIconsSquareLightFieldPng2X)
-}
-
-// SetPng4X sets the Png4X field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodIdealPaymentMethodIconsSquareLight) SetPng4X(png4X string) {
-	p.Png4X = png4X
-	p.require(paymentMethodIdealPaymentMethodIconsSquareLightFieldPng4X)
-}
-
-// SetSvg sets the Svg field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodIdealPaymentMethodIconsSquareLight) SetSvg(svg string) {
-	p.Svg = svg
-	p.require(paymentMethodIdealPaymentMethodIconsSquareLightFieldSvg)
-}
-
-func (p *PaymentMethodIdealPaymentMethodIconsSquareLight) UnmarshalJSON(data []byte) error {
-	type unmarshaler PaymentMethodIdealPaymentMethodIconsSquareLight
-	var value unmarshaler
-	if err := json.Unmarshal(data, &value); err != nil {
-		return err
-	}
-	*p = PaymentMethodIdealPaymentMethodIconsSquareLight(value)
-	extraProperties, err := internal.ExtractExtraProperties(data, *p)
-	if err != nil {
-		return err
-	}
-	p.extraProperties = extraProperties
-	p.rawJSON = json.RawMessage(data)
-	return nil
-}
-
-func (p *PaymentMethodIdealPaymentMethodIconsSquareLight) MarshalJSON() ([]byte, error) {
-	type embed PaymentMethodIdealPaymentMethodIconsSquareLight
-	var marshaler = struct {
-		embed
-	}{
-		embed: embed(*p),
-	}
-	explicitMarshaler := internal.HandleExplicitFields(marshaler, p.explicitFields)
-	return json.Marshal(explicitMarshaler)
-}
-
-func (p *PaymentMethodIdealPaymentMethodIconsSquareLight) String() string {
-	if p == nil {
-		return "<nil>"
-	}
-	if len(p.rawJSON) > 0 {
-		if value, err := internal.StringifyJSON(p.rawJSON); err == nil {
-			return value
-		}
-	}
-	if value, err := internal.StringifyJSON(p); err == nil {
-		return value
-	}
-	return fmt.Sprintf("%#v", p)
-}
-
-var (
-	paymentMethodIdealPaymentMethodIdealFieldBank = big.NewInt(1 << 0)
-	paymentMethodIdealPaymentMethodIdealFieldBic  = big.NewInt(1 << 1)
-)
-
-// paymentMethodIdealPaymentMethodIdealNullableFields maps the wire names of PaymentMethodIdealPaymentMethodIdeal's nullable fields (required or optional) to their field bits.
-var paymentMethodIdealPaymentMethodIdealNullableFields = map[string]*big.Int{
-	"bank": paymentMethodIdealPaymentMethodIdealFieldBank,
-	"bic":  paymentMethodIdealPaymentMethodIdealFieldBic,
+// paymentMethodIdealNullableFields maps the wire names of PaymentMethodIdeal's nullable fields (required or optional) to their field bits.
+var paymentMethodIdealNullableFields = map[string]*big.Int{
+	"bank": paymentMethodIdealFieldBank,
+	"bic":  paymentMethodIdealFieldBic,
 }
 
-// The iDEAL-specific details for this payment method, including bank name and BIC.
-type PaymentMethodIdealPaymentMethodIdeal struct {
-	// The name of the customer's bank used for the iDEAL transaction. Null if not available.
+type PaymentMethodIdeal struct {
+	// The name of the buyer's bank. Null when not available.
 	Bank *string `json:"bank,omitempty" url:"bank,omitempty"`
-	// The Bank Identifier Code (BIC/SWIFT) of the customer's bank. Null if not available.
+	// The bank identifier code (BIC) of the buyer's bank. Null when not available.
 	Bic *string `json:"bic,omitempty" url:"bic,omitempty"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
@@ -5233,28 +1684,28 @@ type PaymentMethodIdealPaymentMethodIdeal struct {
 	rawJSON         json.RawMessage
 }
 
-func (p *PaymentMethodIdealPaymentMethodIdeal) GetBank() *string {
+func (p *PaymentMethodIdeal) GetBank() *string {
 	if p == nil {
 		return nil
 	}
 	return p.Bank
 }
 
-func (p *PaymentMethodIdealPaymentMethodIdeal) GetBic() *string {
+func (p *PaymentMethodIdeal) GetBic() *string {
 	if p == nil {
 		return nil
 	}
 	return p.Bic
 }
 
-func (p *PaymentMethodIdealPaymentMethodIdeal) GetExtraProperties() map[string]interface{} {
+func (p *PaymentMethodIdeal) GetExtraProperties() map[string]interface{} {
 	if p == nil {
 		return nil
 	}
 	return p.extraProperties
 }
 
-func (p *PaymentMethodIdealPaymentMethodIdeal) require(field *big.Int) {
+func (p *PaymentMethodIdeal) require(field *big.Int) {
 	next := new(big.Int)
 	if p.explicitFields != nil {
 		next.Set(p.explicitFields)
@@ -5265,31 +1716,31 @@ func (p *PaymentMethodIdealPaymentMethodIdeal) require(field *big.Int) {
 
 // SetBank sets the Bank field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodIdealPaymentMethodIdeal) SetBank(bank *string) {
+func (p *PaymentMethodIdeal) SetBank(bank *string) {
 	p.Bank = bank
-	p.require(paymentMethodIdealPaymentMethodIdealFieldBank)
+	p.require(paymentMethodIdealFieldBank)
 }
 
 // SetBic sets the Bic field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodIdealPaymentMethodIdeal) SetBic(bic *string) {
+func (p *PaymentMethodIdeal) SetBic(bic *string) {
 	p.Bic = bic
-	p.require(paymentMethodIdealPaymentMethodIdealFieldBic)
+	p.require(paymentMethodIdealFieldBic)
 }
 
-func (p *PaymentMethodIdealPaymentMethodIdeal) UnmarshalJSON(data []byte) error {
-	type unmarshaler PaymentMethodIdealPaymentMethodIdeal
+func (p *PaymentMethodIdeal) UnmarshalJSON(data []byte) error {
+	type unmarshaler PaymentMethodIdeal
 	var value unmarshaler
 	if err := json.Unmarshal(data, &value); err != nil {
 		return err
 	}
-	*p = PaymentMethodIdealPaymentMethodIdeal(value)
+	*p = PaymentMethodIdeal(value)
 	extraProperties, err := internal.ExtractExtraProperties(data, *p)
 	if err != nil {
 		return err
 	}
 	p.extraProperties = extraProperties
-	presentFields, err := internal.ExplicitFieldsFromJSON(data, paymentMethodIdealPaymentMethodIdealNullableFields)
+	presentFields, err := internal.ExplicitFieldsFromJSON(data, paymentMethodIdealNullableFields)
 	if err != nil {
 		return err
 	}
@@ -5300,8 +1751,8 @@ func (p *PaymentMethodIdealPaymentMethodIdeal) UnmarshalJSON(data []byte) error 
 	return nil
 }
 
-func (p *PaymentMethodIdealPaymentMethodIdeal) MarshalJSON() ([]byte, error) {
-	type embed PaymentMethodIdealPaymentMethodIdeal
+func (p *PaymentMethodIdeal) MarshalJSON() ([]byte, error) {
+	type embed PaymentMethodIdeal
 	var marshaler = struct {
 		embed
 	}{
@@ -5311,7 +1762,7 @@ func (p *PaymentMethodIdealPaymentMethodIdeal) MarshalJSON() ([]byte, error) {
 	return json.Marshal(explicitMarshaler)
 }
 
-func (p *PaymentMethodIdealPaymentMethodIdeal) String() string {
+func (p *PaymentMethodIdeal) String() string {
 	if p == nil {
 		return "<nil>"
 	}
@@ -5326,20 +1777,15 @@ func (p *PaymentMethodIdealPaymentMethodIdeal) String() string {
 	return fmt.Sprintf("%#v", p)
 }
 
+// A saved payment method in a list. `typename` picks the schema, and each type keeps its details under a key of its own, such as `card`.
 type PaymentMethodListItem struct {
-	Typename string
-	// A saved payment method with no type-specific details available.
-	BasePaymentMethod *PaymentMethodListItemBasePaymentMethod
-	// A saved card payment method, including brand, last four digits, and expiration details.
-	CardPaymentMethod *PaymentMethodListItemCardPaymentMethod
-	// A saved US bank account payment method, including bank name, last four digits, and account type.
-	UsBankAccountPaymentMethod *PaymentMethodListItemUsBankAccountPaymentMethod
-	// A saved Cash App payment method, including the buyer's cashtag and unique identifier.
-	CashappPaymentMethod *PaymentMethodListItemCashappPaymentMethod
-	// A saved iDEAL payment method, including the customer's bank name and BIC code.
-	IdealPaymentMethod *PaymentMethodListItemIdealPaymentMethod
-	// A saved SEPA Direct Debit payment method, including the bank code, country, and last four IBAN digits.
-	SepaDebitPaymentMethod *PaymentMethodListItemSepaDebitPaymentMethod
+	Typename                   string
+	BasePaymentMethod          *BasePaymentMethod
+	CardPaymentMethod          *CardPaymentMethod
+	CashappPaymentMethod       *CashappPaymentMethod
+	IdealPaymentMethod         *IdealPaymentMethod
+	SepaDebitPaymentMethod     *SepaDebitPaymentMethod
+	UsBankAccountPaymentMethod *UsBankAccountPaymentMethod
 
 	rawJSON json.RawMessage
 }
@@ -5351,46 +1797,46 @@ func (p *PaymentMethodListItem) GetTypename() string {
 	return p.Typename
 }
 
-func (p *PaymentMethodListItem) GetBasePaymentMethod() *PaymentMethodListItemBasePaymentMethod {
+func (p *PaymentMethodListItem) GetBasePaymentMethod() *BasePaymentMethod {
 	if p == nil {
 		return nil
 	}
 	return p.BasePaymentMethod
 }
 
-func (p *PaymentMethodListItem) GetCardPaymentMethod() *PaymentMethodListItemCardPaymentMethod {
+func (p *PaymentMethodListItem) GetCardPaymentMethod() *CardPaymentMethod {
 	if p == nil {
 		return nil
 	}
 	return p.CardPaymentMethod
 }
 
-func (p *PaymentMethodListItem) GetUsBankAccountPaymentMethod() *PaymentMethodListItemUsBankAccountPaymentMethod {
-	if p == nil {
-		return nil
-	}
-	return p.UsBankAccountPaymentMethod
-}
-
-func (p *PaymentMethodListItem) GetCashappPaymentMethod() *PaymentMethodListItemCashappPaymentMethod {
+func (p *PaymentMethodListItem) GetCashappPaymentMethod() *CashappPaymentMethod {
 	if p == nil {
 		return nil
 	}
 	return p.CashappPaymentMethod
 }
 
-func (p *PaymentMethodListItem) GetIdealPaymentMethod() *PaymentMethodListItemIdealPaymentMethod {
+func (p *PaymentMethodListItem) GetIdealPaymentMethod() *IdealPaymentMethod {
 	if p == nil {
 		return nil
 	}
 	return p.IdealPaymentMethod
 }
 
-func (p *PaymentMethodListItem) GetSepaDebitPaymentMethod() *PaymentMethodListItemSepaDebitPaymentMethod {
+func (p *PaymentMethodListItem) GetSepaDebitPaymentMethod() *SepaDebitPaymentMethod {
 	if p == nil {
 		return nil
 	}
 	return p.SepaDebitPaymentMethod
+}
+
+func (p *PaymentMethodListItem) GetUsBankAccountPaymentMethod() *UsBankAccountPaymentMethod {
+	if p == nil {
+		return nil
+	}
+	return p.UsBankAccountPaymentMethod
 }
 
 func (p *PaymentMethodListItem) UnmarshalJSON(data []byte) error {
@@ -5406,41 +1852,41 @@ func (p *PaymentMethodListItem) UnmarshalJSON(data []byte) error {
 	}
 	switch unmarshaler.Typename {
 	case "BasePaymentMethod":
-		value := new(PaymentMethodListItemBasePaymentMethod)
+		value := new(BasePaymentMethod)
 		if err := json.Unmarshal(data, &value); err != nil {
 			return err
 		}
 		p.BasePaymentMethod = value
 	case "CardPaymentMethod":
-		value := new(PaymentMethodListItemCardPaymentMethod)
+		value := new(CardPaymentMethod)
 		if err := json.Unmarshal(data, &value); err != nil {
 			return err
 		}
 		p.CardPaymentMethod = value
-	case "UsBankAccountPaymentMethod":
-		value := new(PaymentMethodListItemUsBankAccountPaymentMethod)
-		if err := json.Unmarshal(data, &value); err != nil {
-			return err
-		}
-		p.UsBankAccountPaymentMethod = value
 	case "CashappPaymentMethod":
-		value := new(PaymentMethodListItemCashappPaymentMethod)
+		value := new(CashappPaymentMethod)
 		if err := json.Unmarshal(data, &value); err != nil {
 			return err
 		}
 		p.CashappPaymentMethod = value
 	case "IdealPaymentMethod":
-		value := new(PaymentMethodListItemIdealPaymentMethod)
+		value := new(IdealPaymentMethod)
 		if err := json.Unmarshal(data, &value); err != nil {
 			return err
 		}
 		p.IdealPaymentMethod = value
 	case "SepaDebitPaymentMethod":
-		value := new(PaymentMethodListItemSepaDebitPaymentMethod)
+		value := new(SepaDebitPaymentMethod)
 		if err := json.Unmarshal(data, &value); err != nil {
 			return err
 		}
 		p.SepaDebitPaymentMethod = value
+	case "UsBankAccountPaymentMethod":
+		value := new(UsBankAccountPaymentMethod)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		p.UsBankAccountPaymentMethod = value
 	}
 	p.rawJSON = json.RawMessage(data)
 	return nil
@@ -5456,9 +1902,6 @@ func (p PaymentMethodListItem) MarshalJSON() ([]byte, error) {
 	if p.CardPaymentMethod != nil {
 		return internal.MarshalJSONWithExtraProperty(p.CardPaymentMethod, "typename", "CardPaymentMethod")
 	}
-	if p.UsBankAccountPaymentMethod != nil {
-		return internal.MarshalJSONWithExtraProperty(p.UsBankAccountPaymentMethod, "typename", "UsBankAccountPaymentMethod")
-	}
 	if p.CashappPaymentMethod != nil {
 		return internal.MarshalJSONWithExtraProperty(p.CashappPaymentMethod, "typename", "CashappPaymentMethod")
 	}
@@ -5468,6 +1911,9 @@ func (p PaymentMethodListItem) MarshalJSON() ([]byte, error) {
 	if p.SepaDebitPaymentMethod != nil {
 		return internal.MarshalJSONWithExtraProperty(p.SepaDebitPaymentMethod, "typename", "SepaDebitPaymentMethod")
 	}
+	if p.UsBankAccountPaymentMethod != nil {
+		return internal.MarshalJSONWithExtraProperty(p.UsBankAccountPaymentMethod, "typename", "UsBankAccountPaymentMethod")
+	}
 	if len(p.rawJSON) > 0 {
 		return p.rawJSON, nil
 	}
@@ -5475,12 +1921,12 @@ func (p PaymentMethodListItem) MarshalJSON() ([]byte, error) {
 }
 
 type PaymentMethodListItemVisitor interface {
-	VisitBasePaymentMethod(*PaymentMethodListItemBasePaymentMethod) error
-	VisitCardPaymentMethod(*PaymentMethodListItemCardPaymentMethod) error
-	VisitUsBankAccountPaymentMethod(*PaymentMethodListItemUsBankAccountPaymentMethod) error
-	VisitCashappPaymentMethod(*PaymentMethodListItemCashappPaymentMethod) error
-	VisitIdealPaymentMethod(*PaymentMethodListItemIdealPaymentMethod) error
-	VisitSepaDebitPaymentMethod(*PaymentMethodListItemSepaDebitPaymentMethod) error
+	VisitBasePaymentMethod(*BasePaymentMethod) error
+	VisitCardPaymentMethod(*CardPaymentMethod) error
+	VisitCashappPaymentMethod(*CashappPaymentMethod) error
+	VisitIdealPaymentMethod(*IdealPaymentMethod) error
+	VisitSepaDebitPaymentMethod(*SepaDebitPaymentMethod) error
+	VisitUsBankAccountPaymentMethod(*UsBankAccountPaymentMethod) error
 }
 
 func (p *PaymentMethodListItem) Accept(visitor PaymentMethodListItemVisitor) error {
@@ -5490,9 +1936,6 @@ func (p *PaymentMethodListItem) Accept(visitor PaymentMethodListItemVisitor) err
 	if p.CardPaymentMethod != nil {
 		return visitor.VisitCardPaymentMethod(p.CardPaymentMethod)
 	}
-	if p.UsBankAccountPaymentMethod != nil {
-		return visitor.VisitUsBankAccountPaymentMethod(p.UsBankAccountPaymentMethod)
-	}
 	if p.CashappPaymentMethod != nil {
 		return visitor.VisitCashappPaymentMethod(p.CashappPaymentMethod)
 	}
@@ -5501,6 +1944,9 @@ func (p *PaymentMethodListItem) Accept(visitor PaymentMethodListItemVisitor) err
 	}
 	if p.SepaDebitPaymentMethod != nil {
 		return visitor.VisitSepaDebitPaymentMethod(p.SepaDebitPaymentMethod)
+	}
+	if p.UsBankAccountPaymentMethod != nil {
+		return visitor.VisitUsBankAccountPaymentMethod(p.UsBankAccountPaymentMethod)
 	}
 	return fmt.Errorf("type %T does not define a non-empty union type", p)
 }
@@ -5516,9 +1962,6 @@ func (p *PaymentMethodListItem) validate() error {
 	if p.CardPaymentMethod != nil {
 		fields = append(fields, "CardPaymentMethod")
 	}
-	if p.UsBankAccountPaymentMethod != nil {
-		fields = append(fields, "UsBankAccountPaymentMethod")
-	}
 	if p.CashappPaymentMethod != nil {
 		fields = append(fields, "CashappPaymentMethod")
 	}
@@ -5527,6 +1970,9 @@ func (p *PaymentMethodListItem) validate() error {
 	}
 	if p.SepaDebitPaymentMethod != nil {
 		fields = append(fields, "SepaDebitPaymentMethod")
+	}
+	if p.UsBankAccountPaymentMethod != nil {
+		fields = append(fields, "UsBankAccountPaymentMethod")
 	}
 	if len(fields) == 0 {
 		if p.Typename != "" {
@@ -5555,5664 +2001,28 @@ func (p *PaymentMethodListItem) validate() error {
 }
 
 var (
-	paymentMethodListItemBasePaymentMethodFieldCreatedAt         = big.NewInt(1 << 0)
-	paymentMethodListItemBasePaymentMethodFieldIcons             = big.NewInt(1 << 1)
-	paymentMethodListItemBasePaymentMethodFieldID                = big.NewInt(1 << 2)
-	paymentMethodListItemBasePaymentMethodFieldPaymentMethodType = big.NewInt(1 << 3)
+	paymentMethodSepaDebitFieldBankCode   = big.NewInt(1 << 0)
+	paymentMethodSepaDebitFieldBranchCode = big.NewInt(1 << 1)
+	paymentMethodSepaDebitFieldCountry    = big.NewInt(1 << 2)
+	paymentMethodSepaDebitFieldLast4      = big.NewInt(1 << 3)
 )
 
-// A saved payment method with no type-specific details available.
-type PaymentMethodListItemBasePaymentMethod struct {
-	// The time of the event in ISO 8601 UTC format with millisecond precision
-	CreatedAt time.Time `json:"created_at" url:"created_at"`
-	// Every rendition of the icon to display this payment method with. A saved card carries its brand's icon (Visa, Mastercard, ...) rather than the generic card art.
-	Icons *PaymentMethodListItemBasePaymentMethodIcons `json:"icons" url:"icons"`
-	// Represents a unique identifier that is Base64 obfuscated. It is often used to refetch an object or as key for a cache. The ID type appears in a JSON response as a String; however, it is not intended to be human-readable. When expected as an input type, any string (such as `"VXNlci0xMA=="`) or integer (such as `4`) input value will be accepted as an ID.
-	ID string `json:"id" url:"id"`
-	// The type of payment instrument stored on file (e.g., card, us_bank_account, cashapp, ideal, sepa_debit).
-	PaymentMethodType PaymentMethodTypes `json:"payment_method_type" url:"payment_method_type"`
-
-	// Private bitmask of fields set to an explicit value and therefore not to be omitted
-	explicitFields *big.Int `json:"-" url:"-"`
-
-	extraProperties map[string]interface{}
-	rawJSON         json.RawMessage
-}
-
-func (p *PaymentMethodListItemBasePaymentMethod) GetCreatedAt() time.Time {
-	if p == nil {
-		return time.Time{}
-	}
-	return p.CreatedAt
-}
-
-func (p *PaymentMethodListItemBasePaymentMethod) GetIcons() *PaymentMethodListItemBasePaymentMethodIcons {
-	if p == nil {
-		return nil
-	}
-	return p.Icons
-}
-
-func (p *PaymentMethodListItemBasePaymentMethod) GetID() string {
-	if p == nil {
-		return ""
-	}
-	return p.ID
-}
-
-func (p *PaymentMethodListItemBasePaymentMethod) GetPaymentMethodType() PaymentMethodTypes {
-	if p == nil {
-		return ""
-	}
-	return p.PaymentMethodType
-}
-
-func (p *PaymentMethodListItemBasePaymentMethod) GetExtraProperties() map[string]interface{} {
-	if p == nil {
-		return nil
-	}
-	return p.extraProperties
-}
-
-func (p *PaymentMethodListItemBasePaymentMethod) require(field *big.Int) {
-	next := new(big.Int)
-	if p.explicitFields != nil {
-		next.Set(p.explicitFields)
-	}
-	next.Or(next, field)
-	p.explicitFields = next
-}
-
-// SetCreatedAt sets the CreatedAt field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodListItemBasePaymentMethod) SetCreatedAt(createdAt time.Time) {
-	p.CreatedAt = createdAt
-	p.require(paymentMethodListItemBasePaymentMethodFieldCreatedAt)
-}
-
-// SetIcons sets the Icons field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodListItemBasePaymentMethod) SetIcons(icons *PaymentMethodListItemBasePaymentMethodIcons) {
-	p.Icons = icons
-	p.require(paymentMethodListItemBasePaymentMethodFieldIcons)
-}
-
-// SetID sets the ID field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodListItemBasePaymentMethod) SetID(id string) {
-	p.ID = id
-	p.require(paymentMethodListItemBasePaymentMethodFieldID)
-}
-
-// SetPaymentMethodType sets the PaymentMethodType field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodListItemBasePaymentMethod) SetPaymentMethodType(paymentMethodType PaymentMethodTypes) {
-	p.PaymentMethodType = paymentMethodType
-	p.require(paymentMethodListItemBasePaymentMethodFieldPaymentMethodType)
-}
-
-func (p *PaymentMethodListItemBasePaymentMethod) UnmarshalJSON(data []byte) error {
-	type embed PaymentMethodListItemBasePaymentMethod
-	var unmarshaler = struct {
-		embed
-		CreatedAt *internal.DateTime `json:"created_at"`
-	}{
-		embed: embed(*p),
-	}
-	if err := json.Unmarshal(data, &unmarshaler); err != nil {
-		return err
-	}
-	*p = PaymentMethodListItemBasePaymentMethod(unmarshaler.embed)
-	p.CreatedAt = unmarshaler.CreatedAt.Time()
-	extraProperties, err := internal.ExtractExtraProperties(data, *p)
-	if err != nil {
-		return err
-	}
-	p.extraProperties = extraProperties
-	p.rawJSON = json.RawMessage(data)
-	return nil
-}
-
-func (p *PaymentMethodListItemBasePaymentMethod) MarshalJSON() ([]byte, error) {
-	type embed PaymentMethodListItemBasePaymentMethod
-	var marshaler = struct {
-		embed
-		CreatedAt *internal.DateTime `json:"created_at"`
-	}{
-		embed:     embed(*p),
-		CreatedAt: internal.NewDateTime(p.CreatedAt),
-	}
-	explicitMarshaler := internal.HandleExplicitFields(marshaler, p.explicitFields)
-	return json.Marshal(explicitMarshaler)
-}
-
-func (p *PaymentMethodListItemBasePaymentMethod) String() string {
-	if p == nil {
-		return "<nil>"
-	}
-	if len(p.rawJSON) > 0 {
-		if value, err := internal.StringifyJSON(p.rawJSON); err == nil {
-			return value
-		}
-	}
-	if value, err := internal.StringifyJSON(p); err == nil {
-		return value
-	}
-	return fmt.Sprintf("%#v", p)
-}
-
-var (
-	paymentMethodListItemBasePaymentMethodIconsFieldCard   = big.NewInt(1 << 0)
-	paymentMethodListItemBasePaymentMethodIconsFieldSquare = big.NewInt(1 << 1)
-)
-
-// Every rendition of the icon to display this payment method with. A saved card carries its brand's icon (Visa, Mastercard, ...) rather than the generic card art.
-type PaymentMethodListItemBasePaymentMethodIcons struct {
-	// The credit-card-proportioned tile (48x30).
-	Card *PaymentMethodListItemBasePaymentMethodIconsCard `json:"card" url:"card"`
-	// The square tile (32x32).
-	Square *PaymentMethodListItemBasePaymentMethodIconsSquare `json:"square" url:"square"`
-
-	// Private bitmask of fields set to an explicit value and therefore not to be omitted
-	explicitFields *big.Int `json:"-" url:"-"`
-
-	extraProperties map[string]interface{}
-	rawJSON         json.RawMessage
-}
-
-func (p *PaymentMethodListItemBasePaymentMethodIcons) GetCard() *PaymentMethodListItemBasePaymentMethodIconsCard {
-	if p == nil {
-		return nil
-	}
-	return p.Card
-}
-
-func (p *PaymentMethodListItemBasePaymentMethodIcons) GetSquare() *PaymentMethodListItemBasePaymentMethodIconsSquare {
-	if p == nil {
-		return nil
-	}
-	return p.Square
-}
-
-func (p *PaymentMethodListItemBasePaymentMethodIcons) GetExtraProperties() map[string]interface{} {
-	if p == nil {
-		return nil
-	}
-	return p.extraProperties
-}
-
-func (p *PaymentMethodListItemBasePaymentMethodIcons) require(field *big.Int) {
-	next := new(big.Int)
-	if p.explicitFields != nil {
-		next.Set(p.explicitFields)
-	}
-	next.Or(next, field)
-	p.explicitFields = next
-}
-
-// SetCard sets the Card field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodListItemBasePaymentMethodIcons) SetCard(card *PaymentMethodListItemBasePaymentMethodIconsCard) {
-	p.Card = card
-	p.require(paymentMethodListItemBasePaymentMethodIconsFieldCard)
-}
-
-// SetSquare sets the Square field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodListItemBasePaymentMethodIcons) SetSquare(square *PaymentMethodListItemBasePaymentMethodIconsSquare) {
-	p.Square = square
-	p.require(paymentMethodListItemBasePaymentMethodIconsFieldSquare)
-}
-
-func (p *PaymentMethodListItemBasePaymentMethodIcons) UnmarshalJSON(data []byte) error {
-	type unmarshaler PaymentMethodListItemBasePaymentMethodIcons
-	var value unmarshaler
-	if err := json.Unmarshal(data, &value); err != nil {
-		return err
-	}
-	*p = PaymentMethodListItemBasePaymentMethodIcons(value)
-	extraProperties, err := internal.ExtractExtraProperties(data, *p)
-	if err != nil {
-		return err
-	}
-	p.extraProperties = extraProperties
-	p.rawJSON = json.RawMessage(data)
-	return nil
-}
-
-func (p *PaymentMethodListItemBasePaymentMethodIcons) MarshalJSON() ([]byte, error) {
-	type embed PaymentMethodListItemBasePaymentMethodIcons
-	var marshaler = struct {
-		embed
-	}{
-		embed: embed(*p),
-	}
-	explicitMarshaler := internal.HandleExplicitFields(marshaler, p.explicitFields)
-	return json.Marshal(explicitMarshaler)
-}
-
-func (p *PaymentMethodListItemBasePaymentMethodIcons) String() string {
-	if p == nil {
-		return "<nil>"
-	}
-	if len(p.rawJSON) > 0 {
-		if value, err := internal.StringifyJSON(p.rawJSON); err == nil {
-			return value
-		}
-	}
-	if value, err := internal.StringifyJSON(p); err == nil {
-		return value
-	}
-	return fmt.Sprintf("%#v", p)
-}
-
-var (
-	paymentMethodListItemBasePaymentMethodIconsCardFieldDark  = big.NewInt(1 << 0)
-	paymentMethodListItemBasePaymentMethodIconsCardFieldLight = big.NewInt(1 << 1)
-)
-
-// The credit-card-proportioned tile (48x30).
-type PaymentMethodListItemBasePaymentMethodIconsCard struct {
-	// The colorway for dark surfaces.
-	Dark *PaymentMethodListItemBasePaymentMethodIconsCardDark `json:"dark" url:"dark"`
-	// The colorway for light surfaces.
-	Light *PaymentMethodListItemBasePaymentMethodIconsCardLight `json:"light" url:"light"`
-
-	// Private bitmask of fields set to an explicit value and therefore not to be omitted
-	explicitFields *big.Int `json:"-" url:"-"`
-
-	extraProperties map[string]interface{}
-	rawJSON         json.RawMessage
-}
-
-func (p *PaymentMethodListItemBasePaymentMethodIconsCard) GetDark() *PaymentMethodListItemBasePaymentMethodIconsCardDark {
-	if p == nil {
-		return nil
-	}
-	return p.Dark
-}
-
-func (p *PaymentMethodListItemBasePaymentMethodIconsCard) GetLight() *PaymentMethodListItemBasePaymentMethodIconsCardLight {
-	if p == nil {
-		return nil
-	}
-	return p.Light
-}
-
-func (p *PaymentMethodListItemBasePaymentMethodIconsCard) GetExtraProperties() map[string]interface{} {
-	if p == nil {
-		return nil
-	}
-	return p.extraProperties
-}
-
-func (p *PaymentMethodListItemBasePaymentMethodIconsCard) require(field *big.Int) {
-	next := new(big.Int)
-	if p.explicitFields != nil {
-		next.Set(p.explicitFields)
-	}
-	next.Or(next, field)
-	p.explicitFields = next
-}
-
-// SetDark sets the Dark field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodListItemBasePaymentMethodIconsCard) SetDark(dark *PaymentMethodListItemBasePaymentMethodIconsCardDark) {
-	p.Dark = dark
-	p.require(paymentMethodListItemBasePaymentMethodIconsCardFieldDark)
-}
-
-// SetLight sets the Light field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodListItemBasePaymentMethodIconsCard) SetLight(light *PaymentMethodListItemBasePaymentMethodIconsCardLight) {
-	p.Light = light
-	p.require(paymentMethodListItemBasePaymentMethodIconsCardFieldLight)
-}
-
-func (p *PaymentMethodListItemBasePaymentMethodIconsCard) UnmarshalJSON(data []byte) error {
-	type unmarshaler PaymentMethodListItemBasePaymentMethodIconsCard
-	var value unmarshaler
-	if err := json.Unmarshal(data, &value); err != nil {
-		return err
-	}
-	*p = PaymentMethodListItemBasePaymentMethodIconsCard(value)
-	extraProperties, err := internal.ExtractExtraProperties(data, *p)
-	if err != nil {
-		return err
-	}
-	p.extraProperties = extraProperties
-	p.rawJSON = json.RawMessage(data)
-	return nil
-}
-
-func (p *PaymentMethodListItemBasePaymentMethodIconsCard) MarshalJSON() ([]byte, error) {
-	type embed PaymentMethodListItemBasePaymentMethodIconsCard
-	var marshaler = struct {
-		embed
-	}{
-		embed: embed(*p),
-	}
-	explicitMarshaler := internal.HandleExplicitFields(marshaler, p.explicitFields)
-	return json.Marshal(explicitMarshaler)
-}
-
-func (p *PaymentMethodListItemBasePaymentMethodIconsCard) String() string {
-	if p == nil {
-		return "<nil>"
-	}
-	if len(p.rawJSON) > 0 {
-		if value, err := internal.StringifyJSON(p.rawJSON); err == nil {
-			return value
-		}
-	}
-	if value, err := internal.StringifyJSON(p); err == nil {
-		return value
-	}
-	return fmt.Sprintf("%#v", p)
-}
-
-var (
-	paymentMethodListItemBasePaymentMethodIconsCardDarkFieldPng1X = big.NewInt(1 << 0)
-	paymentMethodListItemBasePaymentMethodIconsCardDarkFieldPng2X = big.NewInt(1 << 1)
-	paymentMethodListItemBasePaymentMethodIconsCardDarkFieldPng4X = big.NewInt(1 << 2)
-	paymentMethodListItemBasePaymentMethodIconsCardDarkFieldSvg   = big.NewInt(1 << 3)
-)
-
-// The colorway for dark surfaces.
-type PaymentMethodListItemBasePaymentMethodIconsCardDark struct {
-	// Raster fallback at the shape's native size.
-	Png1X string `json:"png_1x" url:"png_1x"`
-	// Raster fallback at double density.
-	Png2X string `json:"png_2x" url:"png_2x"`
-	// Raster fallback at quadruple density.
-	Png4X string `json:"png_4x" url:"png_4x"`
-	// The vector file. Prefer this everywhere SVG renders.
-	Svg string `json:"svg" url:"svg"`
-
-	// Private bitmask of fields set to an explicit value and therefore not to be omitted
-	explicitFields *big.Int `json:"-" url:"-"`
-
-	extraProperties map[string]interface{}
-	rawJSON         json.RawMessage
-}
-
-func (p *PaymentMethodListItemBasePaymentMethodIconsCardDark) GetPng1X() string {
-	if p == nil {
-		return ""
-	}
-	return p.Png1X
-}
-
-func (p *PaymentMethodListItemBasePaymentMethodIconsCardDark) GetPng2X() string {
-	if p == nil {
-		return ""
-	}
-	return p.Png2X
-}
-
-func (p *PaymentMethodListItemBasePaymentMethodIconsCardDark) GetPng4X() string {
-	if p == nil {
-		return ""
-	}
-	return p.Png4X
-}
-
-func (p *PaymentMethodListItemBasePaymentMethodIconsCardDark) GetSvg() string {
-	if p == nil {
-		return ""
-	}
-	return p.Svg
-}
-
-func (p *PaymentMethodListItemBasePaymentMethodIconsCardDark) GetExtraProperties() map[string]interface{} {
-	if p == nil {
-		return nil
-	}
-	return p.extraProperties
-}
-
-func (p *PaymentMethodListItemBasePaymentMethodIconsCardDark) require(field *big.Int) {
-	next := new(big.Int)
-	if p.explicitFields != nil {
-		next.Set(p.explicitFields)
-	}
-	next.Or(next, field)
-	p.explicitFields = next
-}
-
-// SetPng1X sets the Png1X field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodListItemBasePaymentMethodIconsCardDark) SetPng1X(png1X string) {
-	p.Png1X = png1X
-	p.require(paymentMethodListItemBasePaymentMethodIconsCardDarkFieldPng1X)
-}
-
-// SetPng2X sets the Png2X field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodListItemBasePaymentMethodIconsCardDark) SetPng2X(png2X string) {
-	p.Png2X = png2X
-	p.require(paymentMethodListItemBasePaymentMethodIconsCardDarkFieldPng2X)
-}
-
-// SetPng4X sets the Png4X field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodListItemBasePaymentMethodIconsCardDark) SetPng4X(png4X string) {
-	p.Png4X = png4X
-	p.require(paymentMethodListItemBasePaymentMethodIconsCardDarkFieldPng4X)
-}
-
-// SetSvg sets the Svg field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodListItemBasePaymentMethodIconsCardDark) SetSvg(svg string) {
-	p.Svg = svg
-	p.require(paymentMethodListItemBasePaymentMethodIconsCardDarkFieldSvg)
-}
-
-func (p *PaymentMethodListItemBasePaymentMethodIconsCardDark) UnmarshalJSON(data []byte) error {
-	type unmarshaler PaymentMethodListItemBasePaymentMethodIconsCardDark
-	var value unmarshaler
-	if err := json.Unmarshal(data, &value); err != nil {
-		return err
-	}
-	*p = PaymentMethodListItemBasePaymentMethodIconsCardDark(value)
-	extraProperties, err := internal.ExtractExtraProperties(data, *p)
-	if err != nil {
-		return err
-	}
-	p.extraProperties = extraProperties
-	p.rawJSON = json.RawMessage(data)
-	return nil
-}
-
-func (p *PaymentMethodListItemBasePaymentMethodIconsCardDark) MarshalJSON() ([]byte, error) {
-	type embed PaymentMethodListItemBasePaymentMethodIconsCardDark
-	var marshaler = struct {
-		embed
-	}{
-		embed: embed(*p),
-	}
-	explicitMarshaler := internal.HandleExplicitFields(marshaler, p.explicitFields)
-	return json.Marshal(explicitMarshaler)
-}
-
-func (p *PaymentMethodListItemBasePaymentMethodIconsCardDark) String() string {
-	if p == nil {
-		return "<nil>"
-	}
-	if len(p.rawJSON) > 0 {
-		if value, err := internal.StringifyJSON(p.rawJSON); err == nil {
-			return value
-		}
-	}
-	if value, err := internal.StringifyJSON(p); err == nil {
-		return value
-	}
-	return fmt.Sprintf("%#v", p)
-}
-
-var (
-	paymentMethodListItemBasePaymentMethodIconsCardLightFieldPng1X = big.NewInt(1 << 0)
-	paymentMethodListItemBasePaymentMethodIconsCardLightFieldPng2X = big.NewInt(1 << 1)
-	paymentMethodListItemBasePaymentMethodIconsCardLightFieldPng4X = big.NewInt(1 << 2)
-	paymentMethodListItemBasePaymentMethodIconsCardLightFieldSvg   = big.NewInt(1 << 3)
-)
-
-// The colorway for light surfaces.
-type PaymentMethodListItemBasePaymentMethodIconsCardLight struct {
-	// Raster fallback at the shape's native size.
-	Png1X string `json:"png_1x" url:"png_1x"`
-	// Raster fallback at double density.
-	Png2X string `json:"png_2x" url:"png_2x"`
-	// Raster fallback at quadruple density.
-	Png4X string `json:"png_4x" url:"png_4x"`
-	// The vector file. Prefer this everywhere SVG renders.
-	Svg string `json:"svg" url:"svg"`
-
-	// Private bitmask of fields set to an explicit value and therefore not to be omitted
-	explicitFields *big.Int `json:"-" url:"-"`
-
-	extraProperties map[string]interface{}
-	rawJSON         json.RawMessage
-}
-
-func (p *PaymentMethodListItemBasePaymentMethodIconsCardLight) GetPng1X() string {
-	if p == nil {
-		return ""
-	}
-	return p.Png1X
-}
-
-func (p *PaymentMethodListItemBasePaymentMethodIconsCardLight) GetPng2X() string {
-	if p == nil {
-		return ""
-	}
-	return p.Png2X
-}
-
-func (p *PaymentMethodListItemBasePaymentMethodIconsCardLight) GetPng4X() string {
-	if p == nil {
-		return ""
-	}
-	return p.Png4X
-}
-
-func (p *PaymentMethodListItemBasePaymentMethodIconsCardLight) GetSvg() string {
-	if p == nil {
-		return ""
-	}
-	return p.Svg
-}
-
-func (p *PaymentMethodListItemBasePaymentMethodIconsCardLight) GetExtraProperties() map[string]interface{} {
-	if p == nil {
-		return nil
-	}
-	return p.extraProperties
-}
-
-func (p *PaymentMethodListItemBasePaymentMethodIconsCardLight) require(field *big.Int) {
-	next := new(big.Int)
-	if p.explicitFields != nil {
-		next.Set(p.explicitFields)
-	}
-	next.Or(next, field)
-	p.explicitFields = next
-}
-
-// SetPng1X sets the Png1X field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodListItemBasePaymentMethodIconsCardLight) SetPng1X(png1X string) {
-	p.Png1X = png1X
-	p.require(paymentMethodListItemBasePaymentMethodIconsCardLightFieldPng1X)
-}
-
-// SetPng2X sets the Png2X field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodListItemBasePaymentMethodIconsCardLight) SetPng2X(png2X string) {
-	p.Png2X = png2X
-	p.require(paymentMethodListItemBasePaymentMethodIconsCardLightFieldPng2X)
-}
-
-// SetPng4X sets the Png4X field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodListItemBasePaymentMethodIconsCardLight) SetPng4X(png4X string) {
-	p.Png4X = png4X
-	p.require(paymentMethodListItemBasePaymentMethodIconsCardLightFieldPng4X)
-}
-
-// SetSvg sets the Svg field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodListItemBasePaymentMethodIconsCardLight) SetSvg(svg string) {
-	p.Svg = svg
-	p.require(paymentMethodListItemBasePaymentMethodIconsCardLightFieldSvg)
-}
-
-func (p *PaymentMethodListItemBasePaymentMethodIconsCardLight) UnmarshalJSON(data []byte) error {
-	type unmarshaler PaymentMethodListItemBasePaymentMethodIconsCardLight
-	var value unmarshaler
-	if err := json.Unmarshal(data, &value); err != nil {
-		return err
-	}
-	*p = PaymentMethodListItemBasePaymentMethodIconsCardLight(value)
-	extraProperties, err := internal.ExtractExtraProperties(data, *p)
-	if err != nil {
-		return err
-	}
-	p.extraProperties = extraProperties
-	p.rawJSON = json.RawMessage(data)
-	return nil
-}
-
-func (p *PaymentMethodListItemBasePaymentMethodIconsCardLight) MarshalJSON() ([]byte, error) {
-	type embed PaymentMethodListItemBasePaymentMethodIconsCardLight
-	var marshaler = struct {
-		embed
-	}{
-		embed: embed(*p),
-	}
-	explicitMarshaler := internal.HandleExplicitFields(marshaler, p.explicitFields)
-	return json.Marshal(explicitMarshaler)
-}
-
-func (p *PaymentMethodListItemBasePaymentMethodIconsCardLight) String() string {
-	if p == nil {
-		return "<nil>"
-	}
-	if len(p.rawJSON) > 0 {
-		if value, err := internal.StringifyJSON(p.rawJSON); err == nil {
-			return value
-		}
-	}
-	if value, err := internal.StringifyJSON(p); err == nil {
-		return value
-	}
-	return fmt.Sprintf("%#v", p)
-}
-
-var (
-	paymentMethodListItemBasePaymentMethodIconsSquareFieldDark  = big.NewInt(1 << 0)
-	paymentMethodListItemBasePaymentMethodIconsSquareFieldLight = big.NewInt(1 << 1)
-)
-
-// The square tile (32x32).
-type PaymentMethodListItemBasePaymentMethodIconsSquare struct {
-	// The colorway for dark surfaces.
-	Dark *PaymentMethodListItemBasePaymentMethodIconsSquareDark `json:"dark" url:"dark"`
-	// The colorway for light surfaces.
-	Light *PaymentMethodListItemBasePaymentMethodIconsSquareLight `json:"light" url:"light"`
-
-	// Private bitmask of fields set to an explicit value and therefore not to be omitted
-	explicitFields *big.Int `json:"-" url:"-"`
-
-	extraProperties map[string]interface{}
-	rawJSON         json.RawMessage
-}
-
-func (p *PaymentMethodListItemBasePaymentMethodIconsSquare) GetDark() *PaymentMethodListItemBasePaymentMethodIconsSquareDark {
-	if p == nil {
-		return nil
-	}
-	return p.Dark
-}
-
-func (p *PaymentMethodListItemBasePaymentMethodIconsSquare) GetLight() *PaymentMethodListItemBasePaymentMethodIconsSquareLight {
-	if p == nil {
-		return nil
-	}
-	return p.Light
-}
-
-func (p *PaymentMethodListItemBasePaymentMethodIconsSquare) GetExtraProperties() map[string]interface{} {
-	if p == nil {
-		return nil
-	}
-	return p.extraProperties
-}
-
-func (p *PaymentMethodListItemBasePaymentMethodIconsSquare) require(field *big.Int) {
-	next := new(big.Int)
-	if p.explicitFields != nil {
-		next.Set(p.explicitFields)
-	}
-	next.Or(next, field)
-	p.explicitFields = next
-}
-
-// SetDark sets the Dark field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodListItemBasePaymentMethodIconsSquare) SetDark(dark *PaymentMethodListItemBasePaymentMethodIconsSquareDark) {
-	p.Dark = dark
-	p.require(paymentMethodListItemBasePaymentMethodIconsSquareFieldDark)
-}
-
-// SetLight sets the Light field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodListItemBasePaymentMethodIconsSquare) SetLight(light *PaymentMethodListItemBasePaymentMethodIconsSquareLight) {
-	p.Light = light
-	p.require(paymentMethodListItemBasePaymentMethodIconsSquareFieldLight)
-}
-
-func (p *PaymentMethodListItemBasePaymentMethodIconsSquare) UnmarshalJSON(data []byte) error {
-	type unmarshaler PaymentMethodListItemBasePaymentMethodIconsSquare
-	var value unmarshaler
-	if err := json.Unmarshal(data, &value); err != nil {
-		return err
-	}
-	*p = PaymentMethodListItemBasePaymentMethodIconsSquare(value)
-	extraProperties, err := internal.ExtractExtraProperties(data, *p)
-	if err != nil {
-		return err
-	}
-	p.extraProperties = extraProperties
-	p.rawJSON = json.RawMessage(data)
-	return nil
-}
-
-func (p *PaymentMethodListItemBasePaymentMethodIconsSquare) MarshalJSON() ([]byte, error) {
-	type embed PaymentMethodListItemBasePaymentMethodIconsSquare
-	var marshaler = struct {
-		embed
-	}{
-		embed: embed(*p),
-	}
-	explicitMarshaler := internal.HandleExplicitFields(marshaler, p.explicitFields)
-	return json.Marshal(explicitMarshaler)
-}
-
-func (p *PaymentMethodListItemBasePaymentMethodIconsSquare) String() string {
-	if p == nil {
-		return "<nil>"
-	}
-	if len(p.rawJSON) > 0 {
-		if value, err := internal.StringifyJSON(p.rawJSON); err == nil {
-			return value
-		}
-	}
-	if value, err := internal.StringifyJSON(p); err == nil {
-		return value
-	}
-	return fmt.Sprintf("%#v", p)
-}
-
-var (
-	paymentMethodListItemBasePaymentMethodIconsSquareDarkFieldPng1X = big.NewInt(1 << 0)
-	paymentMethodListItemBasePaymentMethodIconsSquareDarkFieldPng2X = big.NewInt(1 << 1)
-	paymentMethodListItemBasePaymentMethodIconsSquareDarkFieldPng4X = big.NewInt(1 << 2)
-	paymentMethodListItemBasePaymentMethodIconsSquareDarkFieldSvg   = big.NewInt(1 << 3)
-)
-
-// The colorway for dark surfaces.
-type PaymentMethodListItemBasePaymentMethodIconsSquareDark struct {
-	// Raster fallback at the shape's native size.
-	Png1X string `json:"png_1x" url:"png_1x"`
-	// Raster fallback at double density.
-	Png2X string `json:"png_2x" url:"png_2x"`
-	// Raster fallback at quadruple density.
-	Png4X string `json:"png_4x" url:"png_4x"`
-	// The vector file. Prefer this everywhere SVG renders.
-	Svg string `json:"svg" url:"svg"`
-
-	// Private bitmask of fields set to an explicit value and therefore not to be omitted
-	explicitFields *big.Int `json:"-" url:"-"`
-
-	extraProperties map[string]interface{}
-	rawJSON         json.RawMessage
-}
-
-func (p *PaymentMethodListItemBasePaymentMethodIconsSquareDark) GetPng1X() string {
-	if p == nil {
-		return ""
-	}
-	return p.Png1X
-}
-
-func (p *PaymentMethodListItemBasePaymentMethodIconsSquareDark) GetPng2X() string {
-	if p == nil {
-		return ""
-	}
-	return p.Png2X
-}
-
-func (p *PaymentMethodListItemBasePaymentMethodIconsSquareDark) GetPng4X() string {
-	if p == nil {
-		return ""
-	}
-	return p.Png4X
-}
-
-func (p *PaymentMethodListItemBasePaymentMethodIconsSquareDark) GetSvg() string {
-	if p == nil {
-		return ""
-	}
-	return p.Svg
-}
-
-func (p *PaymentMethodListItemBasePaymentMethodIconsSquareDark) GetExtraProperties() map[string]interface{} {
-	if p == nil {
-		return nil
-	}
-	return p.extraProperties
-}
-
-func (p *PaymentMethodListItemBasePaymentMethodIconsSquareDark) require(field *big.Int) {
-	next := new(big.Int)
-	if p.explicitFields != nil {
-		next.Set(p.explicitFields)
-	}
-	next.Or(next, field)
-	p.explicitFields = next
-}
-
-// SetPng1X sets the Png1X field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodListItemBasePaymentMethodIconsSquareDark) SetPng1X(png1X string) {
-	p.Png1X = png1X
-	p.require(paymentMethodListItemBasePaymentMethodIconsSquareDarkFieldPng1X)
-}
-
-// SetPng2X sets the Png2X field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodListItemBasePaymentMethodIconsSquareDark) SetPng2X(png2X string) {
-	p.Png2X = png2X
-	p.require(paymentMethodListItemBasePaymentMethodIconsSquareDarkFieldPng2X)
-}
-
-// SetPng4X sets the Png4X field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodListItemBasePaymentMethodIconsSquareDark) SetPng4X(png4X string) {
-	p.Png4X = png4X
-	p.require(paymentMethodListItemBasePaymentMethodIconsSquareDarkFieldPng4X)
-}
-
-// SetSvg sets the Svg field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodListItemBasePaymentMethodIconsSquareDark) SetSvg(svg string) {
-	p.Svg = svg
-	p.require(paymentMethodListItemBasePaymentMethodIconsSquareDarkFieldSvg)
-}
-
-func (p *PaymentMethodListItemBasePaymentMethodIconsSquareDark) UnmarshalJSON(data []byte) error {
-	type unmarshaler PaymentMethodListItemBasePaymentMethodIconsSquareDark
-	var value unmarshaler
-	if err := json.Unmarshal(data, &value); err != nil {
-		return err
-	}
-	*p = PaymentMethodListItemBasePaymentMethodIconsSquareDark(value)
-	extraProperties, err := internal.ExtractExtraProperties(data, *p)
-	if err != nil {
-		return err
-	}
-	p.extraProperties = extraProperties
-	p.rawJSON = json.RawMessage(data)
-	return nil
-}
-
-func (p *PaymentMethodListItemBasePaymentMethodIconsSquareDark) MarshalJSON() ([]byte, error) {
-	type embed PaymentMethodListItemBasePaymentMethodIconsSquareDark
-	var marshaler = struct {
-		embed
-	}{
-		embed: embed(*p),
-	}
-	explicitMarshaler := internal.HandleExplicitFields(marshaler, p.explicitFields)
-	return json.Marshal(explicitMarshaler)
-}
-
-func (p *PaymentMethodListItemBasePaymentMethodIconsSquareDark) String() string {
-	if p == nil {
-		return "<nil>"
-	}
-	if len(p.rawJSON) > 0 {
-		if value, err := internal.StringifyJSON(p.rawJSON); err == nil {
-			return value
-		}
-	}
-	if value, err := internal.StringifyJSON(p); err == nil {
-		return value
-	}
-	return fmt.Sprintf("%#v", p)
-}
-
-var (
-	paymentMethodListItemBasePaymentMethodIconsSquareLightFieldPng1X = big.NewInt(1 << 0)
-	paymentMethodListItemBasePaymentMethodIconsSquareLightFieldPng2X = big.NewInt(1 << 1)
-	paymentMethodListItemBasePaymentMethodIconsSquareLightFieldPng4X = big.NewInt(1 << 2)
-	paymentMethodListItemBasePaymentMethodIconsSquareLightFieldSvg   = big.NewInt(1 << 3)
-)
-
-// The colorway for light surfaces.
-type PaymentMethodListItemBasePaymentMethodIconsSquareLight struct {
-	// Raster fallback at the shape's native size.
-	Png1X string `json:"png_1x" url:"png_1x"`
-	// Raster fallback at double density.
-	Png2X string `json:"png_2x" url:"png_2x"`
-	// Raster fallback at quadruple density.
-	Png4X string `json:"png_4x" url:"png_4x"`
-	// The vector file. Prefer this everywhere SVG renders.
-	Svg string `json:"svg" url:"svg"`
-
-	// Private bitmask of fields set to an explicit value and therefore not to be omitted
-	explicitFields *big.Int `json:"-" url:"-"`
-
-	extraProperties map[string]interface{}
-	rawJSON         json.RawMessage
-}
-
-func (p *PaymentMethodListItemBasePaymentMethodIconsSquareLight) GetPng1X() string {
-	if p == nil {
-		return ""
-	}
-	return p.Png1X
-}
-
-func (p *PaymentMethodListItemBasePaymentMethodIconsSquareLight) GetPng2X() string {
-	if p == nil {
-		return ""
-	}
-	return p.Png2X
-}
-
-func (p *PaymentMethodListItemBasePaymentMethodIconsSquareLight) GetPng4X() string {
-	if p == nil {
-		return ""
-	}
-	return p.Png4X
-}
-
-func (p *PaymentMethodListItemBasePaymentMethodIconsSquareLight) GetSvg() string {
-	if p == nil {
-		return ""
-	}
-	return p.Svg
-}
-
-func (p *PaymentMethodListItemBasePaymentMethodIconsSquareLight) GetExtraProperties() map[string]interface{} {
-	if p == nil {
-		return nil
-	}
-	return p.extraProperties
-}
-
-func (p *PaymentMethodListItemBasePaymentMethodIconsSquareLight) require(field *big.Int) {
-	next := new(big.Int)
-	if p.explicitFields != nil {
-		next.Set(p.explicitFields)
-	}
-	next.Or(next, field)
-	p.explicitFields = next
-}
-
-// SetPng1X sets the Png1X field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodListItemBasePaymentMethodIconsSquareLight) SetPng1X(png1X string) {
-	p.Png1X = png1X
-	p.require(paymentMethodListItemBasePaymentMethodIconsSquareLightFieldPng1X)
-}
-
-// SetPng2X sets the Png2X field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodListItemBasePaymentMethodIconsSquareLight) SetPng2X(png2X string) {
-	p.Png2X = png2X
-	p.require(paymentMethodListItemBasePaymentMethodIconsSquareLightFieldPng2X)
-}
-
-// SetPng4X sets the Png4X field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodListItemBasePaymentMethodIconsSquareLight) SetPng4X(png4X string) {
-	p.Png4X = png4X
-	p.require(paymentMethodListItemBasePaymentMethodIconsSquareLightFieldPng4X)
-}
-
-// SetSvg sets the Svg field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodListItemBasePaymentMethodIconsSquareLight) SetSvg(svg string) {
-	p.Svg = svg
-	p.require(paymentMethodListItemBasePaymentMethodIconsSquareLightFieldSvg)
-}
-
-func (p *PaymentMethodListItemBasePaymentMethodIconsSquareLight) UnmarshalJSON(data []byte) error {
-	type unmarshaler PaymentMethodListItemBasePaymentMethodIconsSquareLight
-	var value unmarshaler
-	if err := json.Unmarshal(data, &value); err != nil {
-		return err
-	}
-	*p = PaymentMethodListItemBasePaymentMethodIconsSquareLight(value)
-	extraProperties, err := internal.ExtractExtraProperties(data, *p)
-	if err != nil {
-		return err
-	}
-	p.extraProperties = extraProperties
-	p.rawJSON = json.RawMessage(data)
-	return nil
-}
-
-func (p *PaymentMethodListItemBasePaymentMethodIconsSquareLight) MarshalJSON() ([]byte, error) {
-	type embed PaymentMethodListItemBasePaymentMethodIconsSquareLight
-	var marshaler = struct {
-		embed
-	}{
-		embed: embed(*p),
-	}
-	explicitMarshaler := internal.HandleExplicitFields(marshaler, p.explicitFields)
-	return json.Marshal(explicitMarshaler)
-}
-
-func (p *PaymentMethodListItemBasePaymentMethodIconsSquareLight) String() string {
-	if p == nil {
-		return "<nil>"
-	}
-	if len(p.rawJSON) > 0 {
-		if value, err := internal.StringifyJSON(p.rawJSON); err == nil {
-			return value
-		}
-	}
-	if value, err := internal.StringifyJSON(p); err == nil {
-		return value
-	}
-	return fmt.Sprintf("%#v", p)
-}
-
-var (
-	paymentMethodListItemCardPaymentMethodFieldCard              = big.NewInt(1 << 0)
-	paymentMethodListItemCardPaymentMethodFieldCreatedAt         = big.NewInt(1 << 1)
-	paymentMethodListItemCardPaymentMethodFieldHasPayerDocument  = big.NewInt(1 << 2)
-	paymentMethodListItemCardPaymentMethodFieldIcons             = big.NewInt(1 << 3)
-	paymentMethodListItemCardPaymentMethodFieldID                = big.NewInt(1 << 4)
-	paymentMethodListItemCardPaymentMethodFieldPaymentMethodType = big.NewInt(1 << 5)
-)
-
-// A saved card payment method, including brand, last four digits, and expiration details.
-type PaymentMethodListItemCardPaymentMethod struct {
-	// The card-specific details for this payment method, including brand, last four digits, and expiration.
-	Card *PaymentMethodListItemCardPaymentMethodCard `json:"card" url:"card"`
-	// The time of the event in ISO 8601 UTC format with millisecond precision
-	CreatedAt time.Time `json:"created_at" url:"created_at"`
-	// Whether this card has the payer identity document required by its payment provider.
-	HasPayerDocument bool `json:"has_payer_document" url:"has_payer_document"`
-	// Every rendition of the icon to display this payment method with. A saved card carries its brand's icon (Visa, Mastercard, ...) rather than the generic card art.
-	Icons *PaymentMethodListItemCardPaymentMethodIcons `json:"icons" url:"icons"`
-	// Represents a unique identifier that is Base64 obfuscated. It is often used to refetch an object or as key for a cache. The ID type appears in a JSON response as a String; however, it is not intended to be human-readable. When expected as an input type, any string (such as `"VXNlci0xMA=="`) or integer (such as `4`) input value will be accepted as an ID.
-	ID string `json:"id" url:"id"`
-	// The type of payment instrument stored on file (e.g., card, us_bank_account, cashapp, ideal, sepa_debit).
-	PaymentMethodType PaymentMethodTypes `json:"payment_method_type" url:"payment_method_type"`
-
-	// Private bitmask of fields set to an explicit value and therefore not to be omitted
-	explicitFields *big.Int `json:"-" url:"-"`
-
-	extraProperties map[string]interface{}
-	rawJSON         json.RawMessage
-}
-
-func (p *PaymentMethodListItemCardPaymentMethod) GetCard() *PaymentMethodListItemCardPaymentMethodCard {
-	if p == nil {
-		return nil
-	}
-	return p.Card
-}
-
-func (p *PaymentMethodListItemCardPaymentMethod) GetCreatedAt() time.Time {
-	if p == nil {
-		return time.Time{}
-	}
-	return p.CreatedAt
-}
-
-func (p *PaymentMethodListItemCardPaymentMethod) GetHasPayerDocument() bool {
-	if p == nil {
-		return false
-	}
-	return p.HasPayerDocument
-}
-
-func (p *PaymentMethodListItemCardPaymentMethod) GetIcons() *PaymentMethodListItemCardPaymentMethodIcons {
-	if p == nil {
-		return nil
-	}
-	return p.Icons
-}
-
-func (p *PaymentMethodListItemCardPaymentMethod) GetID() string {
-	if p == nil {
-		return ""
-	}
-	return p.ID
-}
-
-func (p *PaymentMethodListItemCardPaymentMethod) GetPaymentMethodType() PaymentMethodTypes {
-	if p == nil {
-		return ""
-	}
-	return p.PaymentMethodType
-}
-
-func (p *PaymentMethodListItemCardPaymentMethod) GetExtraProperties() map[string]interface{} {
-	if p == nil {
-		return nil
-	}
-	return p.extraProperties
-}
-
-func (p *PaymentMethodListItemCardPaymentMethod) require(field *big.Int) {
-	next := new(big.Int)
-	if p.explicitFields != nil {
-		next.Set(p.explicitFields)
-	}
-	next.Or(next, field)
-	p.explicitFields = next
-}
-
-// SetCard sets the Card field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodListItemCardPaymentMethod) SetCard(card *PaymentMethodListItemCardPaymentMethodCard) {
-	p.Card = card
-	p.require(paymentMethodListItemCardPaymentMethodFieldCard)
-}
-
-// SetCreatedAt sets the CreatedAt field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodListItemCardPaymentMethod) SetCreatedAt(createdAt time.Time) {
-	p.CreatedAt = createdAt
-	p.require(paymentMethodListItemCardPaymentMethodFieldCreatedAt)
-}
-
-// SetHasPayerDocument sets the HasPayerDocument field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodListItemCardPaymentMethod) SetHasPayerDocument(hasPayerDocument bool) {
-	p.HasPayerDocument = hasPayerDocument
-	p.require(paymentMethodListItemCardPaymentMethodFieldHasPayerDocument)
-}
-
-// SetIcons sets the Icons field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodListItemCardPaymentMethod) SetIcons(icons *PaymentMethodListItemCardPaymentMethodIcons) {
-	p.Icons = icons
-	p.require(paymentMethodListItemCardPaymentMethodFieldIcons)
-}
-
-// SetID sets the ID field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodListItemCardPaymentMethod) SetID(id string) {
-	p.ID = id
-	p.require(paymentMethodListItemCardPaymentMethodFieldID)
-}
-
-// SetPaymentMethodType sets the PaymentMethodType field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodListItemCardPaymentMethod) SetPaymentMethodType(paymentMethodType PaymentMethodTypes) {
-	p.PaymentMethodType = paymentMethodType
-	p.require(paymentMethodListItemCardPaymentMethodFieldPaymentMethodType)
-}
-
-func (p *PaymentMethodListItemCardPaymentMethod) UnmarshalJSON(data []byte) error {
-	type embed PaymentMethodListItemCardPaymentMethod
-	var unmarshaler = struct {
-		embed
-		CreatedAt *internal.DateTime `json:"created_at"`
-	}{
-		embed: embed(*p),
-	}
-	if err := json.Unmarshal(data, &unmarshaler); err != nil {
-		return err
-	}
-	*p = PaymentMethodListItemCardPaymentMethod(unmarshaler.embed)
-	p.CreatedAt = unmarshaler.CreatedAt.Time()
-	extraProperties, err := internal.ExtractExtraProperties(data, *p)
-	if err != nil {
-		return err
-	}
-	p.extraProperties = extraProperties
-	p.rawJSON = json.RawMessage(data)
-	return nil
-}
-
-func (p *PaymentMethodListItemCardPaymentMethod) MarshalJSON() ([]byte, error) {
-	type embed PaymentMethodListItemCardPaymentMethod
-	var marshaler = struct {
-		embed
-		CreatedAt *internal.DateTime `json:"created_at"`
-	}{
-		embed:     embed(*p),
-		CreatedAt: internal.NewDateTime(p.CreatedAt),
-	}
-	explicitMarshaler := internal.HandleExplicitFields(marshaler, p.explicitFields)
-	return json.Marshal(explicitMarshaler)
-}
-
-func (p *PaymentMethodListItemCardPaymentMethod) String() string {
-	if p == nil {
-		return "<nil>"
-	}
-	if len(p.rawJSON) > 0 {
-		if value, err := internal.StringifyJSON(p.rawJSON); err == nil {
-			return value
-		}
-	}
-	if value, err := internal.StringifyJSON(p); err == nil {
-		return value
-	}
-	return fmt.Sprintf("%#v", p)
-}
-
-var (
-	paymentMethodListItemCardPaymentMethodCardFieldBrand           = big.NewInt(1 << 0)
-	paymentMethodListItemCardPaymentMethodCardFieldExpMonth        = big.NewInt(1 << 1)
-	paymentMethodListItemCardPaymentMethodCardFieldExpYear         = big.NewInt(1 << 2)
-	paymentMethodListItemCardPaymentMethodCardFieldExpired         = big.NewInt(1 << 3)
-	paymentMethodListItemCardPaymentMethodCardFieldFingerprint     = big.NewInt(1 << 4)
-	paymentMethodListItemCardPaymentMethodCardFieldFundingType     = big.NewInt(1 << 5)
-	paymentMethodListItemCardPaymentMethodCardFieldLast4           = big.NewInt(1 << 6)
-	paymentMethodListItemCardPaymentMethodCardFieldThreeDsVerified = big.NewInt(1 << 7)
-)
-
-// paymentMethodListItemCardPaymentMethodCardNullableFields maps the wire names of PaymentMethodListItemCardPaymentMethodCard's nullable fields (required or optional) to their field bits.
-var paymentMethodListItemCardPaymentMethodCardNullableFields = map[string]*big.Int{
-	"brand":        paymentMethodListItemCardPaymentMethodCardFieldBrand,
-	"exp_month":    paymentMethodListItemCardPaymentMethodCardFieldExpMonth,
-	"exp_year":     paymentMethodListItemCardPaymentMethodCardFieldExpYear,
-	"fingerprint":  paymentMethodListItemCardPaymentMethodCardFieldFingerprint,
-	"funding_type": paymentMethodListItemCardPaymentMethodCardFieldFundingType,
-	"last4":        paymentMethodListItemCardPaymentMethodCardFieldLast4,
-}
-
-// The card-specific details for this payment method, including brand, last four digits, and expiration.
-type PaymentMethodListItemCardPaymentMethodCard struct {
-	// The card network (e.g., visa, mastercard, amex). Null if the brand could not be determined.
-	Brand *CardBrands `json:"brand,omitempty" url:"brand,omitempty"`
-	// The two-digit expiration month of the card (1-12). Null if not available.
-	ExpMonth *int `json:"exp_month,omitempty" url:"exp_month,omitempty"`
-	// The two-digit expiration year of the card (e.g., 27 for 2027). Null if not available.
-	ExpYear *int `json:"exp_year,omitempty" url:"exp_year,omitempty"`
-	// Whether the card is past its expiration month. An expired card cannot take a new charge.
-	Expired bool `json:"expired" url:"expired"`
-	// A stable identifier for the underlying card. Two payment methods with the same fingerprint are the same card. Null if not available.
-	Fingerprint *string `json:"fingerprint,omitempty" url:"fingerprint,omitempty"`
-	// How the card is funded by the issuer. Null if the funding type could not be determined.
-	FundingType *CardFundingTypes `json:"funding_type,omitempty" url:"funding_type,omitempty"`
-	// The last four digits of the card number. Null if not available.
-	Last4 *string `json:"last4,omitempty" url:"last4,omitempty"`
-	// Whether this card was verified with 3D Secure, either when it was saved or on a payment that used it.
-	ThreeDsVerified bool `json:"three_ds_verified" url:"three_ds_verified"`
-
-	// Private bitmask of fields set to an explicit value and therefore not to be omitted
-	explicitFields *big.Int `json:"-" url:"-"`
-
-	extraProperties map[string]interface{}
-	rawJSON         json.RawMessage
-}
-
-func (p *PaymentMethodListItemCardPaymentMethodCard) GetBrand() *CardBrands {
-	if p == nil {
-		return nil
-	}
-	return p.Brand
-}
-
-func (p *PaymentMethodListItemCardPaymentMethodCard) GetExpMonth() *int {
-	if p == nil {
-		return nil
-	}
-	return p.ExpMonth
-}
-
-func (p *PaymentMethodListItemCardPaymentMethodCard) GetExpYear() *int {
-	if p == nil {
-		return nil
-	}
-	return p.ExpYear
-}
-
-func (p *PaymentMethodListItemCardPaymentMethodCard) GetExpired() bool {
-	if p == nil {
-		return false
-	}
-	return p.Expired
-}
-
-func (p *PaymentMethodListItemCardPaymentMethodCard) GetFingerprint() *string {
-	if p == nil {
-		return nil
-	}
-	return p.Fingerprint
-}
-
-func (p *PaymentMethodListItemCardPaymentMethodCard) GetFundingType() *CardFundingTypes {
-	if p == nil {
-		return nil
-	}
-	return p.FundingType
-}
-
-func (p *PaymentMethodListItemCardPaymentMethodCard) GetLast4() *string {
-	if p == nil {
-		return nil
-	}
-	return p.Last4
-}
-
-func (p *PaymentMethodListItemCardPaymentMethodCard) GetThreeDsVerified() bool {
-	if p == nil {
-		return false
-	}
-	return p.ThreeDsVerified
-}
-
-func (p *PaymentMethodListItemCardPaymentMethodCard) GetExtraProperties() map[string]interface{} {
-	if p == nil {
-		return nil
-	}
-	return p.extraProperties
-}
-
-func (p *PaymentMethodListItemCardPaymentMethodCard) require(field *big.Int) {
-	next := new(big.Int)
-	if p.explicitFields != nil {
-		next.Set(p.explicitFields)
-	}
-	next.Or(next, field)
-	p.explicitFields = next
-}
-
-// SetBrand sets the Brand field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodListItemCardPaymentMethodCard) SetBrand(brand *CardBrands) {
-	p.Brand = brand
-	p.require(paymentMethodListItemCardPaymentMethodCardFieldBrand)
-}
-
-// SetExpMonth sets the ExpMonth field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodListItemCardPaymentMethodCard) SetExpMonth(expMonth *int) {
-	p.ExpMonth = expMonth
-	p.require(paymentMethodListItemCardPaymentMethodCardFieldExpMonth)
-}
-
-// SetExpYear sets the ExpYear field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodListItemCardPaymentMethodCard) SetExpYear(expYear *int) {
-	p.ExpYear = expYear
-	p.require(paymentMethodListItemCardPaymentMethodCardFieldExpYear)
-}
-
-// SetExpired sets the Expired field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodListItemCardPaymentMethodCard) SetExpired(expired bool) {
-	p.Expired = expired
-	p.require(paymentMethodListItemCardPaymentMethodCardFieldExpired)
-}
-
-// SetFingerprint sets the Fingerprint field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodListItemCardPaymentMethodCard) SetFingerprint(fingerprint *string) {
-	p.Fingerprint = fingerprint
-	p.require(paymentMethodListItemCardPaymentMethodCardFieldFingerprint)
-}
-
-// SetFundingType sets the FundingType field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodListItemCardPaymentMethodCard) SetFundingType(fundingType *CardFundingTypes) {
-	p.FundingType = fundingType
-	p.require(paymentMethodListItemCardPaymentMethodCardFieldFundingType)
-}
-
-// SetLast4 sets the Last4 field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodListItemCardPaymentMethodCard) SetLast4(last4 *string) {
-	p.Last4 = last4
-	p.require(paymentMethodListItemCardPaymentMethodCardFieldLast4)
-}
-
-// SetThreeDsVerified sets the ThreeDsVerified field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodListItemCardPaymentMethodCard) SetThreeDsVerified(threeDsVerified bool) {
-	p.ThreeDsVerified = threeDsVerified
-	p.require(paymentMethodListItemCardPaymentMethodCardFieldThreeDsVerified)
-}
-
-func (p *PaymentMethodListItemCardPaymentMethodCard) UnmarshalJSON(data []byte) error {
-	type unmarshaler PaymentMethodListItemCardPaymentMethodCard
-	var value unmarshaler
-	if err := json.Unmarshal(data, &value); err != nil {
-		return err
-	}
-	*p = PaymentMethodListItemCardPaymentMethodCard(value)
-	extraProperties, err := internal.ExtractExtraProperties(data, *p)
-	if err != nil {
-		return err
-	}
-	p.extraProperties = extraProperties
-	presentFields, err := internal.ExplicitFieldsFromJSON(data, paymentMethodListItemCardPaymentMethodCardNullableFields)
-	if err != nil {
-		return err
-	}
-	if presentFields != nil {
-		p.require(presentFields)
-	}
-	p.rawJSON = json.RawMessage(data)
-	return nil
-}
-
-func (p *PaymentMethodListItemCardPaymentMethodCard) MarshalJSON() ([]byte, error) {
-	type embed PaymentMethodListItemCardPaymentMethodCard
-	var marshaler = struct {
-		embed
-	}{
-		embed: embed(*p),
-	}
-	explicitMarshaler := internal.HandleExplicitFields(marshaler, p.explicitFields)
-	return json.Marshal(explicitMarshaler)
-}
-
-func (p *PaymentMethodListItemCardPaymentMethodCard) String() string {
-	if p == nil {
-		return "<nil>"
-	}
-	if len(p.rawJSON) > 0 {
-		if value, err := internal.StringifyJSON(p.rawJSON); err == nil {
-			return value
-		}
-	}
-	if value, err := internal.StringifyJSON(p); err == nil {
-		return value
-	}
-	return fmt.Sprintf("%#v", p)
-}
-
-var (
-	paymentMethodListItemCardPaymentMethodIconsFieldCard   = big.NewInt(1 << 0)
-	paymentMethodListItemCardPaymentMethodIconsFieldSquare = big.NewInt(1 << 1)
-)
-
-// Every rendition of the icon to display this payment method with. A saved card carries its brand's icon (Visa, Mastercard, ...) rather than the generic card art.
-type PaymentMethodListItemCardPaymentMethodIcons struct {
-	// The credit-card-proportioned tile (48x30).
-	Card *PaymentMethodListItemCardPaymentMethodIconsCard `json:"card" url:"card"`
-	// The square tile (32x32).
-	Square *PaymentMethodListItemCardPaymentMethodIconsSquare `json:"square" url:"square"`
-
-	// Private bitmask of fields set to an explicit value and therefore not to be omitted
-	explicitFields *big.Int `json:"-" url:"-"`
-
-	extraProperties map[string]interface{}
-	rawJSON         json.RawMessage
-}
-
-func (p *PaymentMethodListItemCardPaymentMethodIcons) GetCard() *PaymentMethodListItemCardPaymentMethodIconsCard {
-	if p == nil {
-		return nil
-	}
-	return p.Card
-}
-
-func (p *PaymentMethodListItemCardPaymentMethodIcons) GetSquare() *PaymentMethodListItemCardPaymentMethodIconsSquare {
-	if p == nil {
-		return nil
-	}
-	return p.Square
-}
-
-func (p *PaymentMethodListItemCardPaymentMethodIcons) GetExtraProperties() map[string]interface{} {
-	if p == nil {
-		return nil
-	}
-	return p.extraProperties
-}
-
-func (p *PaymentMethodListItemCardPaymentMethodIcons) require(field *big.Int) {
-	next := new(big.Int)
-	if p.explicitFields != nil {
-		next.Set(p.explicitFields)
-	}
-	next.Or(next, field)
-	p.explicitFields = next
-}
-
-// SetCard sets the Card field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodListItemCardPaymentMethodIcons) SetCard(card *PaymentMethodListItemCardPaymentMethodIconsCard) {
-	p.Card = card
-	p.require(paymentMethodListItemCardPaymentMethodIconsFieldCard)
-}
-
-// SetSquare sets the Square field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodListItemCardPaymentMethodIcons) SetSquare(square *PaymentMethodListItemCardPaymentMethodIconsSquare) {
-	p.Square = square
-	p.require(paymentMethodListItemCardPaymentMethodIconsFieldSquare)
-}
-
-func (p *PaymentMethodListItemCardPaymentMethodIcons) UnmarshalJSON(data []byte) error {
-	type unmarshaler PaymentMethodListItemCardPaymentMethodIcons
-	var value unmarshaler
-	if err := json.Unmarshal(data, &value); err != nil {
-		return err
-	}
-	*p = PaymentMethodListItemCardPaymentMethodIcons(value)
-	extraProperties, err := internal.ExtractExtraProperties(data, *p)
-	if err != nil {
-		return err
-	}
-	p.extraProperties = extraProperties
-	p.rawJSON = json.RawMessage(data)
-	return nil
-}
-
-func (p *PaymentMethodListItemCardPaymentMethodIcons) MarshalJSON() ([]byte, error) {
-	type embed PaymentMethodListItemCardPaymentMethodIcons
-	var marshaler = struct {
-		embed
-	}{
-		embed: embed(*p),
-	}
-	explicitMarshaler := internal.HandleExplicitFields(marshaler, p.explicitFields)
-	return json.Marshal(explicitMarshaler)
-}
-
-func (p *PaymentMethodListItemCardPaymentMethodIcons) String() string {
-	if p == nil {
-		return "<nil>"
-	}
-	if len(p.rawJSON) > 0 {
-		if value, err := internal.StringifyJSON(p.rawJSON); err == nil {
-			return value
-		}
-	}
-	if value, err := internal.StringifyJSON(p); err == nil {
-		return value
-	}
-	return fmt.Sprintf("%#v", p)
-}
-
-var (
-	paymentMethodListItemCardPaymentMethodIconsCardFieldDark  = big.NewInt(1 << 0)
-	paymentMethodListItemCardPaymentMethodIconsCardFieldLight = big.NewInt(1 << 1)
-)
-
-// The credit-card-proportioned tile (48x30).
-type PaymentMethodListItemCardPaymentMethodIconsCard struct {
-	// The colorway for dark surfaces.
-	Dark *PaymentMethodListItemCardPaymentMethodIconsCardDark `json:"dark" url:"dark"`
-	// The colorway for light surfaces.
-	Light *PaymentMethodListItemCardPaymentMethodIconsCardLight `json:"light" url:"light"`
-
-	// Private bitmask of fields set to an explicit value and therefore not to be omitted
-	explicitFields *big.Int `json:"-" url:"-"`
-
-	extraProperties map[string]interface{}
-	rawJSON         json.RawMessage
-}
-
-func (p *PaymentMethodListItemCardPaymentMethodIconsCard) GetDark() *PaymentMethodListItemCardPaymentMethodIconsCardDark {
-	if p == nil {
-		return nil
-	}
-	return p.Dark
-}
-
-func (p *PaymentMethodListItemCardPaymentMethodIconsCard) GetLight() *PaymentMethodListItemCardPaymentMethodIconsCardLight {
-	if p == nil {
-		return nil
-	}
-	return p.Light
-}
-
-func (p *PaymentMethodListItemCardPaymentMethodIconsCard) GetExtraProperties() map[string]interface{} {
-	if p == nil {
-		return nil
-	}
-	return p.extraProperties
-}
-
-func (p *PaymentMethodListItemCardPaymentMethodIconsCard) require(field *big.Int) {
-	next := new(big.Int)
-	if p.explicitFields != nil {
-		next.Set(p.explicitFields)
-	}
-	next.Or(next, field)
-	p.explicitFields = next
-}
-
-// SetDark sets the Dark field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodListItemCardPaymentMethodIconsCard) SetDark(dark *PaymentMethodListItemCardPaymentMethodIconsCardDark) {
-	p.Dark = dark
-	p.require(paymentMethodListItemCardPaymentMethodIconsCardFieldDark)
-}
-
-// SetLight sets the Light field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodListItemCardPaymentMethodIconsCard) SetLight(light *PaymentMethodListItemCardPaymentMethodIconsCardLight) {
-	p.Light = light
-	p.require(paymentMethodListItemCardPaymentMethodIconsCardFieldLight)
-}
-
-func (p *PaymentMethodListItemCardPaymentMethodIconsCard) UnmarshalJSON(data []byte) error {
-	type unmarshaler PaymentMethodListItemCardPaymentMethodIconsCard
-	var value unmarshaler
-	if err := json.Unmarshal(data, &value); err != nil {
-		return err
-	}
-	*p = PaymentMethodListItemCardPaymentMethodIconsCard(value)
-	extraProperties, err := internal.ExtractExtraProperties(data, *p)
-	if err != nil {
-		return err
-	}
-	p.extraProperties = extraProperties
-	p.rawJSON = json.RawMessage(data)
-	return nil
-}
-
-func (p *PaymentMethodListItemCardPaymentMethodIconsCard) MarshalJSON() ([]byte, error) {
-	type embed PaymentMethodListItemCardPaymentMethodIconsCard
-	var marshaler = struct {
-		embed
-	}{
-		embed: embed(*p),
-	}
-	explicitMarshaler := internal.HandleExplicitFields(marshaler, p.explicitFields)
-	return json.Marshal(explicitMarshaler)
-}
-
-func (p *PaymentMethodListItemCardPaymentMethodIconsCard) String() string {
-	if p == nil {
-		return "<nil>"
-	}
-	if len(p.rawJSON) > 0 {
-		if value, err := internal.StringifyJSON(p.rawJSON); err == nil {
-			return value
-		}
-	}
-	if value, err := internal.StringifyJSON(p); err == nil {
-		return value
-	}
-	return fmt.Sprintf("%#v", p)
-}
-
-var (
-	paymentMethodListItemCardPaymentMethodIconsCardDarkFieldPng1X = big.NewInt(1 << 0)
-	paymentMethodListItemCardPaymentMethodIconsCardDarkFieldPng2X = big.NewInt(1 << 1)
-	paymentMethodListItemCardPaymentMethodIconsCardDarkFieldPng4X = big.NewInt(1 << 2)
-	paymentMethodListItemCardPaymentMethodIconsCardDarkFieldSvg   = big.NewInt(1 << 3)
-)
-
-// The colorway for dark surfaces.
-type PaymentMethodListItemCardPaymentMethodIconsCardDark struct {
-	// Raster fallback at the shape's native size.
-	Png1X string `json:"png_1x" url:"png_1x"`
-	// Raster fallback at double density.
-	Png2X string `json:"png_2x" url:"png_2x"`
-	// Raster fallback at quadruple density.
-	Png4X string `json:"png_4x" url:"png_4x"`
-	// The vector file. Prefer this everywhere SVG renders.
-	Svg string `json:"svg" url:"svg"`
-
-	// Private bitmask of fields set to an explicit value and therefore not to be omitted
-	explicitFields *big.Int `json:"-" url:"-"`
-
-	extraProperties map[string]interface{}
-	rawJSON         json.RawMessage
-}
-
-func (p *PaymentMethodListItemCardPaymentMethodIconsCardDark) GetPng1X() string {
-	if p == nil {
-		return ""
-	}
-	return p.Png1X
-}
-
-func (p *PaymentMethodListItemCardPaymentMethodIconsCardDark) GetPng2X() string {
-	if p == nil {
-		return ""
-	}
-	return p.Png2X
-}
-
-func (p *PaymentMethodListItemCardPaymentMethodIconsCardDark) GetPng4X() string {
-	if p == nil {
-		return ""
-	}
-	return p.Png4X
-}
-
-func (p *PaymentMethodListItemCardPaymentMethodIconsCardDark) GetSvg() string {
-	if p == nil {
-		return ""
-	}
-	return p.Svg
-}
-
-func (p *PaymentMethodListItemCardPaymentMethodIconsCardDark) GetExtraProperties() map[string]interface{} {
-	if p == nil {
-		return nil
-	}
-	return p.extraProperties
-}
-
-func (p *PaymentMethodListItemCardPaymentMethodIconsCardDark) require(field *big.Int) {
-	next := new(big.Int)
-	if p.explicitFields != nil {
-		next.Set(p.explicitFields)
-	}
-	next.Or(next, field)
-	p.explicitFields = next
-}
-
-// SetPng1X sets the Png1X field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodListItemCardPaymentMethodIconsCardDark) SetPng1X(png1X string) {
-	p.Png1X = png1X
-	p.require(paymentMethodListItemCardPaymentMethodIconsCardDarkFieldPng1X)
-}
-
-// SetPng2X sets the Png2X field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodListItemCardPaymentMethodIconsCardDark) SetPng2X(png2X string) {
-	p.Png2X = png2X
-	p.require(paymentMethodListItemCardPaymentMethodIconsCardDarkFieldPng2X)
-}
-
-// SetPng4X sets the Png4X field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodListItemCardPaymentMethodIconsCardDark) SetPng4X(png4X string) {
-	p.Png4X = png4X
-	p.require(paymentMethodListItemCardPaymentMethodIconsCardDarkFieldPng4X)
-}
-
-// SetSvg sets the Svg field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodListItemCardPaymentMethodIconsCardDark) SetSvg(svg string) {
-	p.Svg = svg
-	p.require(paymentMethodListItemCardPaymentMethodIconsCardDarkFieldSvg)
-}
-
-func (p *PaymentMethodListItemCardPaymentMethodIconsCardDark) UnmarshalJSON(data []byte) error {
-	type unmarshaler PaymentMethodListItemCardPaymentMethodIconsCardDark
-	var value unmarshaler
-	if err := json.Unmarshal(data, &value); err != nil {
-		return err
-	}
-	*p = PaymentMethodListItemCardPaymentMethodIconsCardDark(value)
-	extraProperties, err := internal.ExtractExtraProperties(data, *p)
-	if err != nil {
-		return err
-	}
-	p.extraProperties = extraProperties
-	p.rawJSON = json.RawMessage(data)
-	return nil
-}
-
-func (p *PaymentMethodListItemCardPaymentMethodIconsCardDark) MarshalJSON() ([]byte, error) {
-	type embed PaymentMethodListItemCardPaymentMethodIconsCardDark
-	var marshaler = struct {
-		embed
-	}{
-		embed: embed(*p),
-	}
-	explicitMarshaler := internal.HandleExplicitFields(marshaler, p.explicitFields)
-	return json.Marshal(explicitMarshaler)
-}
-
-func (p *PaymentMethodListItemCardPaymentMethodIconsCardDark) String() string {
-	if p == nil {
-		return "<nil>"
-	}
-	if len(p.rawJSON) > 0 {
-		if value, err := internal.StringifyJSON(p.rawJSON); err == nil {
-			return value
-		}
-	}
-	if value, err := internal.StringifyJSON(p); err == nil {
-		return value
-	}
-	return fmt.Sprintf("%#v", p)
-}
-
-var (
-	paymentMethodListItemCardPaymentMethodIconsCardLightFieldPng1X = big.NewInt(1 << 0)
-	paymentMethodListItemCardPaymentMethodIconsCardLightFieldPng2X = big.NewInt(1 << 1)
-	paymentMethodListItemCardPaymentMethodIconsCardLightFieldPng4X = big.NewInt(1 << 2)
-	paymentMethodListItemCardPaymentMethodIconsCardLightFieldSvg   = big.NewInt(1 << 3)
-)
-
-// The colorway for light surfaces.
-type PaymentMethodListItemCardPaymentMethodIconsCardLight struct {
-	// Raster fallback at the shape's native size.
-	Png1X string `json:"png_1x" url:"png_1x"`
-	// Raster fallback at double density.
-	Png2X string `json:"png_2x" url:"png_2x"`
-	// Raster fallback at quadruple density.
-	Png4X string `json:"png_4x" url:"png_4x"`
-	// The vector file. Prefer this everywhere SVG renders.
-	Svg string `json:"svg" url:"svg"`
-
-	// Private bitmask of fields set to an explicit value and therefore not to be omitted
-	explicitFields *big.Int `json:"-" url:"-"`
-
-	extraProperties map[string]interface{}
-	rawJSON         json.RawMessage
-}
-
-func (p *PaymentMethodListItemCardPaymentMethodIconsCardLight) GetPng1X() string {
-	if p == nil {
-		return ""
-	}
-	return p.Png1X
-}
-
-func (p *PaymentMethodListItemCardPaymentMethodIconsCardLight) GetPng2X() string {
-	if p == nil {
-		return ""
-	}
-	return p.Png2X
-}
-
-func (p *PaymentMethodListItemCardPaymentMethodIconsCardLight) GetPng4X() string {
-	if p == nil {
-		return ""
-	}
-	return p.Png4X
-}
-
-func (p *PaymentMethodListItemCardPaymentMethodIconsCardLight) GetSvg() string {
-	if p == nil {
-		return ""
-	}
-	return p.Svg
-}
-
-func (p *PaymentMethodListItemCardPaymentMethodIconsCardLight) GetExtraProperties() map[string]interface{} {
-	if p == nil {
-		return nil
-	}
-	return p.extraProperties
-}
-
-func (p *PaymentMethodListItemCardPaymentMethodIconsCardLight) require(field *big.Int) {
-	next := new(big.Int)
-	if p.explicitFields != nil {
-		next.Set(p.explicitFields)
-	}
-	next.Or(next, field)
-	p.explicitFields = next
-}
-
-// SetPng1X sets the Png1X field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodListItemCardPaymentMethodIconsCardLight) SetPng1X(png1X string) {
-	p.Png1X = png1X
-	p.require(paymentMethodListItemCardPaymentMethodIconsCardLightFieldPng1X)
-}
-
-// SetPng2X sets the Png2X field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodListItemCardPaymentMethodIconsCardLight) SetPng2X(png2X string) {
-	p.Png2X = png2X
-	p.require(paymentMethodListItemCardPaymentMethodIconsCardLightFieldPng2X)
-}
-
-// SetPng4X sets the Png4X field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodListItemCardPaymentMethodIconsCardLight) SetPng4X(png4X string) {
-	p.Png4X = png4X
-	p.require(paymentMethodListItemCardPaymentMethodIconsCardLightFieldPng4X)
-}
-
-// SetSvg sets the Svg field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodListItemCardPaymentMethodIconsCardLight) SetSvg(svg string) {
-	p.Svg = svg
-	p.require(paymentMethodListItemCardPaymentMethodIconsCardLightFieldSvg)
-}
-
-func (p *PaymentMethodListItemCardPaymentMethodIconsCardLight) UnmarshalJSON(data []byte) error {
-	type unmarshaler PaymentMethodListItemCardPaymentMethodIconsCardLight
-	var value unmarshaler
-	if err := json.Unmarshal(data, &value); err != nil {
-		return err
-	}
-	*p = PaymentMethodListItemCardPaymentMethodIconsCardLight(value)
-	extraProperties, err := internal.ExtractExtraProperties(data, *p)
-	if err != nil {
-		return err
-	}
-	p.extraProperties = extraProperties
-	p.rawJSON = json.RawMessage(data)
-	return nil
-}
-
-func (p *PaymentMethodListItemCardPaymentMethodIconsCardLight) MarshalJSON() ([]byte, error) {
-	type embed PaymentMethodListItemCardPaymentMethodIconsCardLight
-	var marshaler = struct {
-		embed
-	}{
-		embed: embed(*p),
-	}
-	explicitMarshaler := internal.HandleExplicitFields(marshaler, p.explicitFields)
-	return json.Marshal(explicitMarshaler)
-}
-
-func (p *PaymentMethodListItemCardPaymentMethodIconsCardLight) String() string {
-	if p == nil {
-		return "<nil>"
-	}
-	if len(p.rawJSON) > 0 {
-		if value, err := internal.StringifyJSON(p.rawJSON); err == nil {
-			return value
-		}
-	}
-	if value, err := internal.StringifyJSON(p); err == nil {
-		return value
-	}
-	return fmt.Sprintf("%#v", p)
-}
-
-var (
-	paymentMethodListItemCardPaymentMethodIconsSquareFieldDark  = big.NewInt(1 << 0)
-	paymentMethodListItemCardPaymentMethodIconsSquareFieldLight = big.NewInt(1 << 1)
-)
-
-// The square tile (32x32).
-type PaymentMethodListItemCardPaymentMethodIconsSquare struct {
-	// The colorway for dark surfaces.
-	Dark *PaymentMethodListItemCardPaymentMethodIconsSquareDark `json:"dark" url:"dark"`
-	// The colorway for light surfaces.
-	Light *PaymentMethodListItemCardPaymentMethodIconsSquareLight `json:"light" url:"light"`
-
-	// Private bitmask of fields set to an explicit value and therefore not to be omitted
-	explicitFields *big.Int `json:"-" url:"-"`
-
-	extraProperties map[string]interface{}
-	rawJSON         json.RawMessage
-}
-
-func (p *PaymentMethodListItemCardPaymentMethodIconsSquare) GetDark() *PaymentMethodListItemCardPaymentMethodIconsSquareDark {
-	if p == nil {
-		return nil
-	}
-	return p.Dark
-}
-
-func (p *PaymentMethodListItemCardPaymentMethodIconsSquare) GetLight() *PaymentMethodListItemCardPaymentMethodIconsSquareLight {
-	if p == nil {
-		return nil
-	}
-	return p.Light
-}
-
-func (p *PaymentMethodListItemCardPaymentMethodIconsSquare) GetExtraProperties() map[string]interface{} {
-	if p == nil {
-		return nil
-	}
-	return p.extraProperties
-}
-
-func (p *PaymentMethodListItemCardPaymentMethodIconsSquare) require(field *big.Int) {
-	next := new(big.Int)
-	if p.explicitFields != nil {
-		next.Set(p.explicitFields)
-	}
-	next.Or(next, field)
-	p.explicitFields = next
-}
-
-// SetDark sets the Dark field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodListItemCardPaymentMethodIconsSquare) SetDark(dark *PaymentMethodListItemCardPaymentMethodIconsSquareDark) {
-	p.Dark = dark
-	p.require(paymentMethodListItemCardPaymentMethodIconsSquareFieldDark)
-}
-
-// SetLight sets the Light field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodListItemCardPaymentMethodIconsSquare) SetLight(light *PaymentMethodListItemCardPaymentMethodIconsSquareLight) {
-	p.Light = light
-	p.require(paymentMethodListItemCardPaymentMethodIconsSquareFieldLight)
-}
-
-func (p *PaymentMethodListItemCardPaymentMethodIconsSquare) UnmarshalJSON(data []byte) error {
-	type unmarshaler PaymentMethodListItemCardPaymentMethodIconsSquare
-	var value unmarshaler
-	if err := json.Unmarshal(data, &value); err != nil {
-		return err
-	}
-	*p = PaymentMethodListItemCardPaymentMethodIconsSquare(value)
-	extraProperties, err := internal.ExtractExtraProperties(data, *p)
-	if err != nil {
-		return err
-	}
-	p.extraProperties = extraProperties
-	p.rawJSON = json.RawMessage(data)
-	return nil
-}
-
-func (p *PaymentMethodListItemCardPaymentMethodIconsSquare) MarshalJSON() ([]byte, error) {
-	type embed PaymentMethodListItemCardPaymentMethodIconsSquare
-	var marshaler = struct {
-		embed
-	}{
-		embed: embed(*p),
-	}
-	explicitMarshaler := internal.HandleExplicitFields(marshaler, p.explicitFields)
-	return json.Marshal(explicitMarshaler)
-}
-
-func (p *PaymentMethodListItemCardPaymentMethodIconsSquare) String() string {
-	if p == nil {
-		return "<nil>"
-	}
-	if len(p.rawJSON) > 0 {
-		if value, err := internal.StringifyJSON(p.rawJSON); err == nil {
-			return value
-		}
-	}
-	if value, err := internal.StringifyJSON(p); err == nil {
-		return value
-	}
-	return fmt.Sprintf("%#v", p)
-}
-
-var (
-	paymentMethodListItemCardPaymentMethodIconsSquareDarkFieldPng1X = big.NewInt(1 << 0)
-	paymentMethodListItemCardPaymentMethodIconsSquareDarkFieldPng2X = big.NewInt(1 << 1)
-	paymentMethodListItemCardPaymentMethodIconsSquareDarkFieldPng4X = big.NewInt(1 << 2)
-	paymentMethodListItemCardPaymentMethodIconsSquareDarkFieldSvg   = big.NewInt(1 << 3)
-)
-
-// The colorway for dark surfaces.
-type PaymentMethodListItemCardPaymentMethodIconsSquareDark struct {
-	// Raster fallback at the shape's native size.
-	Png1X string `json:"png_1x" url:"png_1x"`
-	// Raster fallback at double density.
-	Png2X string `json:"png_2x" url:"png_2x"`
-	// Raster fallback at quadruple density.
-	Png4X string `json:"png_4x" url:"png_4x"`
-	// The vector file. Prefer this everywhere SVG renders.
-	Svg string `json:"svg" url:"svg"`
-
-	// Private bitmask of fields set to an explicit value and therefore not to be omitted
-	explicitFields *big.Int `json:"-" url:"-"`
-
-	extraProperties map[string]interface{}
-	rawJSON         json.RawMessage
-}
-
-func (p *PaymentMethodListItemCardPaymentMethodIconsSquareDark) GetPng1X() string {
-	if p == nil {
-		return ""
-	}
-	return p.Png1X
-}
-
-func (p *PaymentMethodListItemCardPaymentMethodIconsSquareDark) GetPng2X() string {
-	if p == nil {
-		return ""
-	}
-	return p.Png2X
-}
-
-func (p *PaymentMethodListItemCardPaymentMethodIconsSquareDark) GetPng4X() string {
-	if p == nil {
-		return ""
-	}
-	return p.Png4X
-}
-
-func (p *PaymentMethodListItemCardPaymentMethodIconsSquareDark) GetSvg() string {
-	if p == nil {
-		return ""
-	}
-	return p.Svg
-}
-
-func (p *PaymentMethodListItemCardPaymentMethodIconsSquareDark) GetExtraProperties() map[string]interface{} {
-	if p == nil {
-		return nil
-	}
-	return p.extraProperties
-}
-
-func (p *PaymentMethodListItemCardPaymentMethodIconsSquareDark) require(field *big.Int) {
-	next := new(big.Int)
-	if p.explicitFields != nil {
-		next.Set(p.explicitFields)
-	}
-	next.Or(next, field)
-	p.explicitFields = next
-}
-
-// SetPng1X sets the Png1X field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodListItemCardPaymentMethodIconsSquareDark) SetPng1X(png1X string) {
-	p.Png1X = png1X
-	p.require(paymentMethodListItemCardPaymentMethodIconsSquareDarkFieldPng1X)
-}
-
-// SetPng2X sets the Png2X field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodListItemCardPaymentMethodIconsSquareDark) SetPng2X(png2X string) {
-	p.Png2X = png2X
-	p.require(paymentMethodListItemCardPaymentMethodIconsSquareDarkFieldPng2X)
-}
-
-// SetPng4X sets the Png4X field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodListItemCardPaymentMethodIconsSquareDark) SetPng4X(png4X string) {
-	p.Png4X = png4X
-	p.require(paymentMethodListItemCardPaymentMethodIconsSquareDarkFieldPng4X)
-}
-
-// SetSvg sets the Svg field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodListItemCardPaymentMethodIconsSquareDark) SetSvg(svg string) {
-	p.Svg = svg
-	p.require(paymentMethodListItemCardPaymentMethodIconsSquareDarkFieldSvg)
-}
-
-func (p *PaymentMethodListItemCardPaymentMethodIconsSquareDark) UnmarshalJSON(data []byte) error {
-	type unmarshaler PaymentMethodListItemCardPaymentMethodIconsSquareDark
-	var value unmarshaler
-	if err := json.Unmarshal(data, &value); err != nil {
-		return err
-	}
-	*p = PaymentMethodListItemCardPaymentMethodIconsSquareDark(value)
-	extraProperties, err := internal.ExtractExtraProperties(data, *p)
-	if err != nil {
-		return err
-	}
-	p.extraProperties = extraProperties
-	p.rawJSON = json.RawMessage(data)
-	return nil
-}
-
-func (p *PaymentMethodListItemCardPaymentMethodIconsSquareDark) MarshalJSON() ([]byte, error) {
-	type embed PaymentMethodListItemCardPaymentMethodIconsSquareDark
-	var marshaler = struct {
-		embed
-	}{
-		embed: embed(*p),
-	}
-	explicitMarshaler := internal.HandleExplicitFields(marshaler, p.explicitFields)
-	return json.Marshal(explicitMarshaler)
-}
-
-func (p *PaymentMethodListItemCardPaymentMethodIconsSquareDark) String() string {
-	if p == nil {
-		return "<nil>"
-	}
-	if len(p.rawJSON) > 0 {
-		if value, err := internal.StringifyJSON(p.rawJSON); err == nil {
-			return value
-		}
-	}
-	if value, err := internal.StringifyJSON(p); err == nil {
-		return value
-	}
-	return fmt.Sprintf("%#v", p)
-}
-
-var (
-	paymentMethodListItemCardPaymentMethodIconsSquareLightFieldPng1X = big.NewInt(1 << 0)
-	paymentMethodListItemCardPaymentMethodIconsSquareLightFieldPng2X = big.NewInt(1 << 1)
-	paymentMethodListItemCardPaymentMethodIconsSquareLightFieldPng4X = big.NewInt(1 << 2)
-	paymentMethodListItemCardPaymentMethodIconsSquareLightFieldSvg   = big.NewInt(1 << 3)
-)
-
-// The colorway for light surfaces.
-type PaymentMethodListItemCardPaymentMethodIconsSquareLight struct {
-	// Raster fallback at the shape's native size.
-	Png1X string `json:"png_1x" url:"png_1x"`
-	// Raster fallback at double density.
-	Png2X string `json:"png_2x" url:"png_2x"`
-	// Raster fallback at quadruple density.
-	Png4X string `json:"png_4x" url:"png_4x"`
-	// The vector file. Prefer this everywhere SVG renders.
-	Svg string `json:"svg" url:"svg"`
-
-	// Private bitmask of fields set to an explicit value and therefore not to be omitted
-	explicitFields *big.Int `json:"-" url:"-"`
-
-	extraProperties map[string]interface{}
-	rawJSON         json.RawMessage
-}
-
-func (p *PaymentMethodListItemCardPaymentMethodIconsSquareLight) GetPng1X() string {
-	if p == nil {
-		return ""
-	}
-	return p.Png1X
-}
-
-func (p *PaymentMethodListItemCardPaymentMethodIconsSquareLight) GetPng2X() string {
-	if p == nil {
-		return ""
-	}
-	return p.Png2X
-}
-
-func (p *PaymentMethodListItemCardPaymentMethodIconsSquareLight) GetPng4X() string {
-	if p == nil {
-		return ""
-	}
-	return p.Png4X
-}
-
-func (p *PaymentMethodListItemCardPaymentMethodIconsSquareLight) GetSvg() string {
-	if p == nil {
-		return ""
-	}
-	return p.Svg
-}
-
-func (p *PaymentMethodListItemCardPaymentMethodIconsSquareLight) GetExtraProperties() map[string]interface{} {
-	if p == nil {
-		return nil
-	}
-	return p.extraProperties
-}
-
-func (p *PaymentMethodListItemCardPaymentMethodIconsSquareLight) require(field *big.Int) {
-	next := new(big.Int)
-	if p.explicitFields != nil {
-		next.Set(p.explicitFields)
-	}
-	next.Or(next, field)
-	p.explicitFields = next
-}
-
-// SetPng1X sets the Png1X field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodListItemCardPaymentMethodIconsSquareLight) SetPng1X(png1X string) {
-	p.Png1X = png1X
-	p.require(paymentMethodListItemCardPaymentMethodIconsSquareLightFieldPng1X)
-}
-
-// SetPng2X sets the Png2X field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodListItemCardPaymentMethodIconsSquareLight) SetPng2X(png2X string) {
-	p.Png2X = png2X
-	p.require(paymentMethodListItemCardPaymentMethodIconsSquareLightFieldPng2X)
-}
-
-// SetPng4X sets the Png4X field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodListItemCardPaymentMethodIconsSquareLight) SetPng4X(png4X string) {
-	p.Png4X = png4X
-	p.require(paymentMethodListItemCardPaymentMethodIconsSquareLightFieldPng4X)
-}
-
-// SetSvg sets the Svg field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodListItemCardPaymentMethodIconsSquareLight) SetSvg(svg string) {
-	p.Svg = svg
-	p.require(paymentMethodListItemCardPaymentMethodIconsSquareLightFieldSvg)
-}
-
-func (p *PaymentMethodListItemCardPaymentMethodIconsSquareLight) UnmarshalJSON(data []byte) error {
-	type unmarshaler PaymentMethodListItemCardPaymentMethodIconsSquareLight
-	var value unmarshaler
-	if err := json.Unmarshal(data, &value); err != nil {
-		return err
-	}
-	*p = PaymentMethodListItemCardPaymentMethodIconsSquareLight(value)
-	extraProperties, err := internal.ExtractExtraProperties(data, *p)
-	if err != nil {
-		return err
-	}
-	p.extraProperties = extraProperties
-	p.rawJSON = json.RawMessage(data)
-	return nil
-}
-
-func (p *PaymentMethodListItemCardPaymentMethodIconsSquareLight) MarshalJSON() ([]byte, error) {
-	type embed PaymentMethodListItemCardPaymentMethodIconsSquareLight
-	var marshaler = struct {
-		embed
-	}{
-		embed: embed(*p),
-	}
-	explicitMarshaler := internal.HandleExplicitFields(marshaler, p.explicitFields)
-	return json.Marshal(explicitMarshaler)
-}
-
-func (p *PaymentMethodListItemCardPaymentMethodIconsSquareLight) String() string {
-	if p == nil {
-		return "<nil>"
-	}
-	if len(p.rawJSON) > 0 {
-		if value, err := internal.StringifyJSON(p.rawJSON); err == nil {
-			return value
-		}
-	}
-	if value, err := internal.StringifyJSON(p); err == nil {
-		return value
-	}
-	return fmt.Sprintf("%#v", p)
-}
-
-var (
-	paymentMethodListItemCashappPaymentMethodFieldCashapp           = big.NewInt(1 << 0)
-	paymentMethodListItemCashappPaymentMethodFieldCreatedAt         = big.NewInt(1 << 1)
-	paymentMethodListItemCashappPaymentMethodFieldIcons             = big.NewInt(1 << 2)
-	paymentMethodListItemCashappPaymentMethodFieldID                = big.NewInt(1 << 3)
-	paymentMethodListItemCashappPaymentMethodFieldPaymentMethodType = big.NewInt(1 << 4)
-)
-
-// A saved Cash App payment method, including the buyer's cashtag and unique identifier.
-type PaymentMethodListItemCashappPaymentMethod struct {
-	// The Cash App-specific details for this payment method, including cashtag and buyer ID.
-	Cashapp *PaymentMethodListItemCashappPaymentMethodCashapp `json:"cashapp" url:"cashapp"`
-	// The time of the event in ISO 8601 UTC format with millisecond precision
-	CreatedAt time.Time `json:"created_at" url:"created_at"`
-	// Every rendition of the icon to display this payment method with. A saved card carries its brand's icon (Visa, Mastercard, ...) rather than the generic card art.
-	Icons *PaymentMethodListItemCashappPaymentMethodIcons `json:"icons" url:"icons"`
-	// Represents a unique identifier that is Base64 obfuscated. It is often used to refetch an object or as key for a cache. The ID type appears in a JSON response as a String; however, it is not intended to be human-readable. When expected as an input type, any string (such as `"VXNlci0xMA=="`) or integer (such as `4`) input value will be accepted as an ID.
-	ID string `json:"id" url:"id"`
-	// The type of payment instrument stored on file (e.g., card, us_bank_account, cashapp, ideal, sepa_debit).
-	PaymentMethodType PaymentMethodTypes `json:"payment_method_type" url:"payment_method_type"`
-
-	// Private bitmask of fields set to an explicit value and therefore not to be omitted
-	explicitFields *big.Int `json:"-" url:"-"`
-
-	extraProperties map[string]interface{}
-	rawJSON         json.RawMessage
-}
-
-func (p *PaymentMethodListItemCashappPaymentMethod) GetCashapp() *PaymentMethodListItemCashappPaymentMethodCashapp {
-	if p == nil {
-		return nil
-	}
-	return p.Cashapp
-}
-
-func (p *PaymentMethodListItemCashappPaymentMethod) GetCreatedAt() time.Time {
-	if p == nil {
-		return time.Time{}
-	}
-	return p.CreatedAt
-}
-
-func (p *PaymentMethodListItemCashappPaymentMethod) GetIcons() *PaymentMethodListItemCashappPaymentMethodIcons {
-	if p == nil {
-		return nil
-	}
-	return p.Icons
-}
-
-func (p *PaymentMethodListItemCashappPaymentMethod) GetID() string {
-	if p == nil {
-		return ""
-	}
-	return p.ID
-}
-
-func (p *PaymentMethodListItemCashappPaymentMethod) GetPaymentMethodType() PaymentMethodTypes {
-	if p == nil {
-		return ""
-	}
-	return p.PaymentMethodType
-}
-
-func (p *PaymentMethodListItemCashappPaymentMethod) GetExtraProperties() map[string]interface{} {
-	if p == nil {
-		return nil
-	}
-	return p.extraProperties
-}
-
-func (p *PaymentMethodListItemCashappPaymentMethod) require(field *big.Int) {
-	next := new(big.Int)
-	if p.explicitFields != nil {
-		next.Set(p.explicitFields)
-	}
-	next.Or(next, field)
-	p.explicitFields = next
-}
-
-// SetCashapp sets the Cashapp field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodListItemCashappPaymentMethod) SetCashapp(cashapp *PaymentMethodListItemCashappPaymentMethodCashapp) {
-	p.Cashapp = cashapp
-	p.require(paymentMethodListItemCashappPaymentMethodFieldCashapp)
-}
-
-// SetCreatedAt sets the CreatedAt field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodListItemCashappPaymentMethod) SetCreatedAt(createdAt time.Time) {
-	p.CreatedAt = createdAt
-	p.require(paymentMethodListItemCashappPaymentMethodFieldCreatedAt)
-}
-
-// SetIcons sets the Icons field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodListItemCashappPaymentMethod) SetIcons(icons *PaymentMethodListItemCashappPaymentMethodIcons) {
-	p.Icons = icons
-	p.require(paymentMethodListItemCashappPaymentMethodFieldIcons)
-}
-
-// SetID sets the ID field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodListItemCashappPaymentMethod) SetID(id string) {
-	p.ID = id
-	p.require(paymentMethodListItemCashappPaymentMethodFieldID)
-}
-
-// SetPaymentMethodType sets the PaymentMethodType field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodListItemCashappPaymentMethod) SetPaymentMethodType(paymentMethodType PaymentMethodTypes) {
-	p.PaymentMethodType = paymentMethodType
-	p.require(paymentMethodListItemCashappPaymentMethodFieldPaymentMethodType)
-}
-
-func (p *PaymentMethodListItemCashappPaymentMethod) UnmarshalJSON(data []byte) error {
-	type embed PaymentMethodListItemCashappPaymentMethod
-	var unmarshaler = struct {
-		embed
-		CreatedAt *internal.DateTime `json:"created_at"`
-	}{
-		embed: embed(*p),
-	}
-	if err := json.Unmarshal(data, &unmarshaler); err != nil {
-		return err
-	}
-	*p = PaymentMethodListItemCashappPaymentMethod(unmarshaler.embed)
-	p.CreatedAt = unmarshaler.CreatedAt.Time()
-	extraProperties, err := internal.ExtractExtraProperties(data, *p)
-	if err != nil {
-		return err
-	}
-	p.extraProperties = extraProperties
-	p.rawJSON = json.RawMessage(data)
-	return nil
-}
-
-func (p *PaymentMethodListItemCashappPaymentMethod) MarshalJSON() ([]byte, error) {
-	type embed PaymentMethodListItemCashappPaymentMethod
-	var marshaler = struct {
-		embed
-		CreatedAt *internal.DateTime `json:"created_at"`
-	}{
-		embed:     embed(*p),
-		CreatedAt: internal.NewDateTime(p.CreatedAt),
-	}
-	explicitMarshaler := internal.HandleExplicitFields(marshaler, p.explicitFields)
-	return json.Marshal(explicitMarshaler)
-}
-
-func (p *PaymentMethodListItemCashappPaymentMethod) String() string {
-	if p == nil {
-		return "<nil>"
-	}
-	if len(p.rawJSON) > 0 {
-		if value, err := internal.StringifyJSON(p.rawJSON); err == nil {
-			return value
-		}
-	}
-	if value, err := internal.StringifyJSON(p); err == nil {
-		return value
-	}
-	return fmt.Sprintf("%#v", p)
-}
-
-var (
-	paymentMethodListItemCashappPaymentMethodCashappFieldBuyerID = big.NewInt(1 << 0)
-	paymentMethodListItemCashappPaymentMethodCashappFieldCashtag = big.NewInt(1 << 1)
-)
-
-// paymentMethodListItemCashappPaymentMethodCashappNullableFields maps the wire names of PaymentMethodListItemCashappPaymentMethodCashapp's nullable fields (required or optional) to their field bits.
-var paymentMethodListItemCashappPaymentMethodCashappNullableFields = map[string]*big.Int{
-	"buyer_id": paymentMethodListItemCashappPaymentMethodCashappFieldBuyerID,
-	"cashtag":  paymentMethodListItemCashappPaymentMethodCashappFieldCashtag,
-}
-
-// The Cash App-specific details for this payment method, including cashtag and buyer ID.
-type PaymentMethodListItemCashappPaymentMethodCashapp struct {
-	// The unique and immutable identifier assigned by Cash App to the buyer. Null if not available.
-	BuyerID *string `json:"buyer_id,omitempty" url:"buyer_id,omitempty"`
-	// The public cashtag handle of the buyer on Cash App. Null if not available.
-	Cashtag *string `json:"cashtag,omitempty" url:"cashtag,omitempty"`
-
-	// Private bitmask of fields set to an explicit value and therefore not to be omitted
-	explicitFields *big.Int `json:"-" url:"-"`
-
-	extraProperties map[string]interface{}
-	rawJSON         json.RawMessage
-}
-
-func (p *PaymentMethodListItemCashappPaymentMethodCashapp) GetBuyerID() *string {
-	if p == nil {
-		return nil
-	}
-	return p.BuyerID
-}
-
-func (p *PaymentMethodListItemCashappPaymentMethodCashapp) GetCashtag() *string {
-	if p == nil {
-		return nil
-	}
-	return p.Cashtag
-}
-
-func (p *PaymentMethodListItemCashappPaymentMethodCashapp) GetExtraProperties() map[string]interface{} {
-	if p == nil {
-		return nil
-	}
-	return p.extraProperties
-}
-
-func (p *PaymentMethodListItemCashappPaymentMethodCashapp) require(field *big.Int) {
-	next := new(big.Int)
-	if p.explicitFields != nil {
-		next.Set(p.explicitFields)
-	}
-	next.Or(next, field)
-	p.explicitFields = next
-}
-
-// SetBuyerID sets the BuyerID field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodListItemCashappPaymentMethodCashapp) SetBuyerID(buyerID *string) {
-	p.BuyerID = buyerID
-	p.require(paymentMethodListItemCashappPaymentMethodCashappFieldBuyerID)
-}
-
-// SetCashtag sets the Cashtag field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodListItemCashappPaymentMethodCashapp) SetCashtag(cashtag *string) {
-	p.Cashtag = cashtag
-	p.require(paymentMethodListItemCashappPaymentMethodCashappFieldCashtag)
-}
-
-func (p *PaymentMethodListItemCashappPaymentMethodCashapp) UnmarshalJSON(data []byte) error {
-	type unmarshaler PaymentMethodListItemCashappPaymentMethodCashapp
-	var value unmarshaler
-	if err := json.Unmarshal(data, &value); err != nil {
-		return err
-	}
-	*p = PaymentMethodListItemCashappPaymentMethodCashapp(value)
-	extraProperties, err := internal.ExtractExtraProperties(data, *p)
-	if err != nil {
-		return err
-	}
-	p.extraProperties = extraProperties
-	presentFields, err := internal.ExplicitFieldsFromJSON(data, paymentMethodListItemCashappPaymentMethodCashappNullableFields)
-	if err != nil {
-		return err
-	}
-	if presentFields != nil {
-		p.require(presentFields)
-	}
-	p.rawJSON = json.RawMessage(data)
-	return nil
-}
-
-func (p *PaymentMethodListItemCashappPaymentMethodCashapp) MarshalJSON() ([]byte, error) {
-	type embed PaymentMethodListItemCashappPaymentMethodCashapp
-	var marshaler = struct {
-		embed
-	}{
-		embed: embed(*p),
-	}
-	explicitMarshaler := internal.HandleExplicitFields(marshaler, p.explicitFields)
-	return json.Marshal(explicitMarshaler)
-}
-
-func (p *PaymentMethodListItemCashappPaymentMethodCashapp) String() string {
-	if p == nil {
-		return "<nil>"
-	}
-	if len(p.rawJSON) > 0 {
-		if value, err := internal.StringifyJSON(p.rawJSON); err == nil {
-			return value
-		}
-	}
-	if value, err := internal.StringifyJSON(p); err == nil {
-		return value
-	}
-	return fmt.Sprintf("%#v", p)
-}
-
-var (
-	paymentMethodListItemCashappPaymentMethodIconsFieldCard   = big.NewInt(1 << 0)
-	paymentMethodListItemCashappPaymentMethodIconsFieldSquare = big.NewInt(1 << 1)
-)
-
-// Every rendition of the icon to display this payment method with. A saved card carries its brand's icon (Visa, Mastercard, ...) rather than the generic card art.
-type PaymentMethodListItemCashappPaymentMethodIcons struct {
-	// The credit-card-proportioned tile (48x30).
-	Card *PaymentMethodListItemCashappPaymentMethodIconsCard `json:"card" url:"card"`
-	// The square tile (32x32).
-	Square *PaymentMethodListItemCashappPaymentMethodIconsSquare `json:"square" url:"square"`
-
-	// Private bitmask of fields set to an explicit value and therefore not to be omitted
-	explicitFields *big.Int `json:"-" url:"-"`
-
-	extraProperties map[string]interface{}
-	rawJSON         json.RawMessage
-}
-
-func (p *PaymentMethodListItemCashappPaymentMethodIcons) GetCard() *PaymentMethodListItemCashappPaymentMethodIconsCard {
-	if p == nil {
-		return nil
-	}
-	return p.Card
-}
-
-func (p *PaymentMethodListItemCashappPaymentMethodIcons) GetSquare() *PaymentMethodListItemCashappPaymentMethodIconsSquare {
-	if p == nil {
-		return nil
-	}
-	return p.Square
-}
-
-func (p *PaymentMethodListItemCashappPaymentMethodIcons) GetExtraProperties() map[string]interface{} {
-	if p == nil {
-		return nil
-	}
-	return p.extraProperties
-}
-
-func (p *PaymentMethodListItemCashappPaymentMethodIcons) require(field *big.Int) {
-	next := new(big.Int)
-	if p.explicitFields != nil {
-		next.Set(p.explicitFields)
-	}
-	next.Or(next, field)
-	p.explicitFields = next
-}
-
-// SetCard sets the Card field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodListItemCashappPaymentMethodIcons) SetCard(card *PaymentMethodListItemCashappPaymentMethodIconsCard) {
-	p.Card = card
-	p.require(paymentMethodListItemCashappPaymentMethodIconsFieldCard)
-}
-
-// SetSquare sets the Square field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodListItemCashappPaymentMethodIcons) SetSquare(square *PaymentMethodListItemCashappPaymentMethodIconsSquare) {
-	p.Square = square
-	p.require(paymentMethodListItemCashappPaymentMethodIconsFieldSquare)
-}
-
-func (p *PaymentMethodListItemCashappPaymentMethodIcons) UnmarshalJSON(data []byte) error {
-	type unmarshaler PaymentMethodListItemCashappPaymentMethodIcons
-	var value unmarshaler
-	if err := json.Unmarshal(data, &value); err != nil {
-		return err
-	}
-	*p = PaymentMethodListItemCashappPaymentMethodIcons(value)
-	extraProperties, err := internal.ExtractExtraProperties(data, *p)
-	if err != nil {
-		return err
-	}
-	p.extraProperties = extraProperties
-	p.rawJSON = json.RawMessage(data)
-	return nil
-}
-
-func (p *PaymentMethodListItemCashappPaymentMethodIcons) MarshalJSON() ([]byte, error) {
-	type embed PaymentMethodListItemCashappPaymentMethodIcons
-	var marshaler = struct {
-		embed
-	}{
-		embed: embed(*p),
-	}
-	explicitMarshaler := internal.HandleExplicitFields(marshaler, p.explicitFields)
-	return json.Marshal(explicitMarshaler)
-}
-
-func (p *PaymentMethodListItemCashappPaymentMethodIcons) String() string {
-	if p == nil {
-		return "<nil>"
-	}
-	if len(p.rawJSON) > 0 {
-		if value, err := internal.StringifyJSON(p.rawJSON); err == nil {
-			return value
-		}
-	}
-	if value, err := internal.StringifyJSON(p); err == nil {
-		return value
-	}
-	return fmt.Sprintf("%#v", p)
-}
-
-var (
-	paymentMethodListItemCashappPaymentMethodIconsCardFieldDark  = big.NewInt(1 << 0)
-	paymentMethodListItemCashappPaymentMethodIconsCardFieldLight = big.NewInt(1 << 1)
-)
-
-// The credit-card-proportioned tile (48x30).
-type PaymentMethodListItemCashappPaymentMethodIconsCard struct {
-	// The colorway for dark surfaces.
-	Dark *PaymentMethodListItemCashappPaymentMethodIconsCardDark `json:"dark" url:"dark"`
-	// The colorway for light surfaces.
-	Light *PaymentMethodListItemCashappPaymentMethodIconsCardLight `json:"light" url:"light"`
-
-	// Private bitmask of fields set to an explicit value and therefore not to be omitted
-	explicitFields *big.Int `json:"-" url:"-"`
-
-	extraProperties map[string]interface{}
-	rawJSON         json.RawMessage
-}
-
-func (p *PaymentMethodListItemCashappPaymentMethodIconsCard) GetDark() *PaymentMethodListItemCashappPaymentMethodIconsCardDark {
-	if p == nil {
-		return nil
-	}
-	return p.Dark
-}
-
-func (p *PaymentMethodListItemCashappPaymentMethodIconsCard) GetLight() *PaymentMethodListItemCashappPaymentMethodIconsCardLight {
-	if p == nil {
-		return nil
-	}
-	return p.Light
-}
-
-func (p *PaymentMethodListItemCashappPaymentMethodIconsCard) GetExtraProperties() map[string]interface{} {
-	if p == nil {
-		return nil
-	}
-	return p.extraProperties
-}
-
-func (p *PaymentMethodListItemCashappPaymentMethodIconsCard) require(field *big.Int) {
-	next := new(big.Int)
-	if p.explicitFields != nil {
-		next.Set(p.explicitFields)
-	}
-	next.Or(next, field)
-	p.explicitFields = next
-}
-
-// SetDark sets the Dark field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodListItemCashappPaymentMethodIconsCard) SetDark(dark *PaymentMethodListItemCashappPaymentMethodIconsCardDark) {
-	p.Dark = dark
-	p.require(paymentMethodListItemCashappPaymentMethodIconsCardFieldDark)
-}
-
-// SetLight sets the Light field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodListItemCashappPaymentMethodIconsCard) SetLight(light *PaymentMethodListItemCashappPaymentMethodIconsCardLight) {
-	p.Light = light
-	p.require(paymentMethodListItemCashappPaymentMethodIconsCardFieldLight)
-}
-
-func (p *PaymentMethodListItemCashappPaymentMethodIconsCard) UnmarshalJSON(data []byte) error {
-	type unmarshaler PaymentMethodListItemCashappPaymentMethodIconsCard
-	var value unmarshaler
-	if err := json.Unmarshal(data, &value); err != nil {
-		return err
-	}
-	*p = PaymentMethodListItemCashappPaymentMethodIconsCard(value)
-	extraProperties, err := internal.ExtractExtraProperties(data, *p)
-	if err != nil {
-		return err
-	}
-	p.extraProperties = extraProperties
-	p.rawJSON = json.RawMessage(data)
-	return nil
-}
-
-func (p *PaymentMethodListItemCashappPaymentMethodIconsCard) MarshalJSON() ([]byte, error) {
-	type embed PaymentMethodListItemCashappPaymentMethodIconsCard
-	var marshaler = struct {
-		embed
-	}{
-		embed: embed(*p),
-	}
-	explicitMarshaler := internal.HandleExplicitFields(marshaler, p.explicitFields)
-	return json.Marshal(explicitMarshaler)
-}
-
-func (p *PaymentMethodListItemCashappPaymentMethodIconsCard) String() string {
-	if p == nil {
-		return "<nil>"
-	}
-	if len(p.rawJSON) > 0 {
-		if value, err := internal.StringifyJSON(p.rawJSON); err == nil {
-			return value
-		}
-	}
-	if value, err := internal.StringifyJSON(p); err == nil {
-		return value
-	}
-	return fmt.Sprintf("%#v", p)
-}
-
-var (
-	paymentMethodListItemCashappPaymentMethodIconsCardDarkFieldPng1X = big.NewInt(1 << 0)
-	paymentMethodListItemCashappPaymentMethodIconsCardDarkFieldPng2X = big.NewInt(1 << 1)
-	paymentMethodListItemCashappPaymentMethodIconsCardDarkFieldPng4X = big.NewInt(1 << 2)
-	paymentMethodListItemCashappPaymentMethodIconsCardDarkFieldSvg   = big.NewInt(1 << 3)
-)
-
-// The colorway for dark surfaces.
-type PaymentMethodListItemCashappPaymentMethodIconsCardDark struct {
-	// Raster fallback at the shape's native size.
-	Png1X string `json:"png_1x" url:"png_1x"`
-	// Raster fallback at double density.
-	Png2X string `json:"png_2x" url:"png_2x"`
-	// Raster fallback at quadruple density.
-	Png4X string `json:"png_4x" url:"png_4x"`
-	// The vector file. Prefer this everywhere SVG renders.
-	Svg string `json:"svg" url:"svg"`
-
-	// Private bitmask of fields set to an explicit value and therefore not to be omitted
-	explicitFields *big.Int `json:"-" url:"-"`
-
-	extraProperties map[string]interface{}
-	rawJSON         json.RawMessage
-}
-
-func (p *PaymentMethodListItemCashappPaymentMethodIconsCardDark) GetPng1X() string {
-	if p == nil {
-		return ""
-	}
-	return p.Png1X
-}
-
-func (p *PaymentMethodListItemCashappPaymentMethodIconsCardDark) GetPng2X() string {
-	if p == nil {
-		return ""
-	}
-	return p.Png2X
-}
-
-func (p *PaymentMethodListItemCashappPaymentMethodIconsCardDark) GetPng4X() string {
-	if p == nil {
-		return ""
-	}
-	return p.Png4X
-}
-
-func (p *PaymentMethodListItemCashappPaymentMethodIconsCardDark) GetSvg() string {
-	if p == nil {
-		return ""
-	}
-	return p.Svg
-}
-
-func (p *PaymentMethodListItemCashappPaymentMethodIconsCardDark) GetExtraProperties() map[string]interface{} {
-	if p == nil {
-		return nil
-	}
-	return p.extraProperties
-}
-
-func (p *PaymentMethodListItemCashappPaymentMethodIconsCardDark) require(field *big.Int) {
-	next := new(big.Int)
-	if p.explicitFields != nil {
-		next.Set(p.explicitFields)
-	}
-	next.Or(next, field)
-	p.explicitFields = next
-}
-
-// SetPng1X sets the Png1X field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodListItemCashappPaymentMethodIconsCardDark) SetPng1X(png1X string) {
-	p.Png1X = png1X
-	p.require(paymentMethodListItemCashappPaymentMethodIconsCardDarkFieldPng1X)
-}
-
-// SetPng2X sets the Png2X field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodListItemCashappPaymentMethodIconsCardDark) SetPng2X(png2X string) {
-	p.Png2X = png2X
-	p.require(paymentMethodListItemCashappPaymentMethodIconsCardDarkFieldPng2X)
-}
-
-// SetPng4X sets the Png4X field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodListItemCashappPaymentMethodIconsCardDark) SetPng4X(png4X string) {
-	p.Png4X = png4X
-	p.require(paymentMethodListItemCashappPaymentMethodIconsCardDarkFieldPng4X)
-}
-
-// SetSvg sets the Svg field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodListItemCashappPaymentMethodIconsCardDark) SetSvg(svg string) {
-	p.Svg = svg
-	p.require(paymentMethodListItemCashappPaymentMethodIconsCardDarkFieldSvg)
-}
-
-func (p *PaymentMethodListItemCashappPaymentMethodIconsCardDark) UnmarshalJSON(data []byte) error {
-	type unmarshaler PaymentMethodListItemCashappPaymentMethodIconsCardDark
-	var value unmarshaler
-	if err := json.Unmarshal(data, &value); err != nil {
-		return err
-	}
-	*p = PaymentMethodListItemCashappPaymentMethodIconsCardDark(value)
-	extraProperties, err := internal.ExtractExtraProperties(data, *p)
-	if err != nil {
-		return err
-	}
-	p.extraProperties = extraProperties
-	p.rawJSON = json.RawMessage(data)
-	return nil
-}
-
-func (p *PaymentMethodListItemCashappPaymentMethodIconsCardDark) MarshalJSON() ([]byte, error) {
-	type embed PaymentMethodListItemCashappPaymentMethodIconsCardDark
-	var marshaler = struct {
-		embed
-	}{
-		embed: embed(*p),
-	}
-	explicitMarshaler := internal.HandleExplicitFields(marshaler, p.explicitFields)
-	return json.Marshal(explicitMarshaler)
-}
-
-func (p *PaymentMethodListItemCashappPaymentMethodIconsCardDark) String() string {
-	if p == nil {
-		return "<nil>"
-	}
-	if len(p.rawJSON) > 0 {
-		if value, err := internal.StringifyJSON(p.rawJSON); err == nil {
-			return value
-		}
-	}
-	if value, err := internal.StringifyJSON(p); err == nil {
-		return value
-	}
-	return fmt.Sprintf("%#v", p)
-}
-
-var (
-	paymentMethodListItemCashappPaymentMethodIconsCardLightFieldPng1X = big.NewInt(1 << 0)
-	paymentMethodListItemCashappPaymentMethodIconsCardLightFieldPng2X = big.NewInt(1 << 1)
-	paymentMethodListItemCashappPaymentMethodIconsCardLightFieldPng4X = big.NewInt(1 << 2)
-	paymentMethodListItemCashappPaymentMethodIconsCardLightFieldSvg   = big.NewInt(1 << 3)
-)
-
-// The colorway for light surfaces.
-type PaymentMethodListItemCashappPaymentMethodIconsCardLight struct {
-	// Raster fallback at the shape's native size.
-	Png1X string `json:"png_1x" url:"png_1x"`
-	// Raster fallback at double density.
-	Png2X string `json:"png_2x" url:"png_2x"`
-	// Raster fallback at quadruple density.
-	Png4X string `json:"png_4x" url:"png_4x"`
-	// The vector file. Prefer this everywhere SVG renders.
-	Svg string `json:"svg" url:"svg"`
-
-	// Private bitmask of fields set to an explicit value and therefore not to be omitted
-	explicitFields *big.Int `json:"-" url:"-"`
-
-	extraProperties map[string]interface{}
-	rawJSON         json.RawMessage
-}
-
-func (p *PaymentMethodListItemCashappPaymentMethodIconsCardLight) GetPng1X() string {
-	if p == nil {
-		return ""
-	}
-	return p.Png1X
-}
-
-func (p *PaymentMethodListItemCashappPaymentMethodIconsCardLight) GetPng2X() string {
-	if p == nil {
-		return ""
-	}
-	return p.Png2X
-}
-
-func (p *PaymentMethodListItemCashappPaymentMethodIconsCardLight) GetPng4X() string {
-	if p == nil {
-		return ""
-	}
-	return p.Png4X
-}
-
-func (p *PaymentMethodListItemCashappPaymentMethodIconsCardLight) GetSvg() string {
-	if p == nil {
-		return ""
-	}
-	return p.Svg
-}
-
-func (p *PaymentMethodListItemCashappPaymentMethodIconsCardLight) GetExtraProperties() map[string]interface{} {
-	if p == nil {
-		return nil
-	}
-	return p.extraProperties
-}
-
-func (p *PaymentMethodListItemCashappPaymentMethodIconsCardLight) require(field *big.Int) {
-	next := new(big.Int)
-	if p.explicitFields != nil {
-		next.Set(p.explicitFields)
-	}
-	next.Or(next, field)
-	p.explicitFields = next
-}
-
-// SetPng1X sets the Png1X field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodListItemCashappPaymentMethodIconsCardLight) SetPng1X(png1X string) {
-	p.Png1X = png1X
-	p.require(paymentMethodListItemCashappPaymentMethodIconsCardLightFieldPng1X)
-}
-
-// SetPng2X sets the Png2X field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodListItemCashappPaymentMethodIconsCardLight) SetPng2X(png2X string) {
-	p.Png2X = png2X
-	p.require(paymentMethodListItemCashappPaymentMethodIconsCardLightFieldPng2X)
-}
-
-// SetPng4X sets the Png4X field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodListItemCashappPaymentMethodIconsCardLight) SetPng4X(png4X string) {
-	p.Png4X = png4X
-	p.require(paymentMethodListItemCashappPaymentMethodIconsCardLightFieldPng4X)
-}
-
-// SetSvg sets the Svg field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodListItemCashappPaymentMethodIconsCardLight) SetSvg(svg string) {
-	p.Svg = svg
-	p.require(paymentMethodListItemCashappPaymentMethodIconsCardLightFieldSvg)
-}
-
-func (p *PaymentMethodListItemCashappPaymentMethodIconsCardLight) UnmarshalJSON(data []byte) error {
-	type unmarshaler PaymentMethodListItemCashappPaymentMethodIconsCardLight
-	var value unmarshaler
-	if err := json.Unmarshal(data, &value); err != nil {
-		return err
-	}
-	*p = PaymentMethodListItemCashappPaymentMethodIconsCardLight(value)
-	extraProperties, err := internal.ExtractExtraProperties(data, *p)
-	if err != nil {
-		return err
-	}
-	p.extraProperties = extraProperties
-	p.rawJSON = json.RawMessage(data)
-	return nil
-}
-
-func (p *PaymentMethodListItemCashappPaymentMethodIconsCardLight) MarshalJSON() ([]byte, error) {
-	type embed PaymentMethodListItemCashappPaymentMethodIconsCardLight
-	var marshaler = struct {
-		embed
-	}{
-		embed: embed(*p),
-	}
-	explicitMarshaler := internal.HandleExplicitFields(marshaler, p.explicitFields)
-	return json.Marshal(explicitMarshaler)
-}
-
-func (p *PaymentMethodListItemCashappPaymentMethodIconsCardLight) String() string {
-	if p == nil {
-		return "<nil>"
-	}
-	if len(p.rawJSON) > 0 {
-		if value, err := internal.StringifyJSON(p.rawJSON); err == nil {
-			return value
-		}
-	}
-	if value, err := internal.StringifyJSON(p); err == nil {
-		return value
-	}
-	return fmt.Sprintf("%#v", p)
-}
-
-var (
-	paymentMethodListItemCashappPaymentMethodIconsSquareFieldDark  = big.NewInt(1 << 0)
-	paymentMethodListItemCashappPaymentMethodIconsSquareFieldLight = big.NewInt(1 << 1)
-)
-
-// The square tile (32x32).
-type PaymentMethodListItemCashappPaymentMethodIconsSquare struct {
-	// The colorway for dark surfaces.
-	Dark *PaymentMethodListItemCashappPaymentMethodIconsSquareDark `json:"dark" url:"dark"`
-	// The colorway for light surfaces.
-	Light *PaymentMethodListItemCashappPaymentMethodIconsSquareLight `json:"light" url:"light"`
-
-	// Private bitmask of fields set to an explicit value and therefore not to be omitted
-	explicitFields *big.Int `json:"-" url:"-"`
-
-	extraProperties map[string]interface{}
-	rawJSON         json.RawMessage
-}
-
-func (p *PaymentMethodListItemCashappPaymentMethodIconsSquare) GetDark() *PaymentMethodListItemCashappPaymentMethodIconsSquareDark {
-	if p == nil {
-		return nil
-	}
-	return p.Dark
-}
-
-func (p *PaymentMethodListItemCashappPaymentMethodIconsSquare) GetLight() *PaymentMethodListItemCashappPaymentMethodIconsSquareLight {
-	if p == nil {
-		return nil
-	}
-	return p.Light
-}
-
-func (p *PaymentMethodListItemCashappPaymentMethodIconsSquare) GetExtraProperties() map[string]interface{} {
-	if p == nil {
-		return nil
-	}
-	return p.extraProperties
-}
-
-func (p *PaymentMethodListItemCashappPaymentMethodIconsSquare) require(field *big.Int) {
-	next := new(big.Int)
-	if p.explicitFields != nil {
-		next.Set(p.explicitFields)
-	}
-	next.Or(next, field)
-	p.explicitFields = next
-}
-
-// SetDark sets the Dark field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodListItemCashappPaymentMethodIconsSquare) SetDark(dark *PaymentMethodListItemCashappPaymentMethodIconsSquareDark) {
-	p.Dark = dark
-	p.require(paymentMethodListItemCashappPaymentMethodIconsSquareFieldDark)
-}
-
-// SetLight sets the Light field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodListItemCashappPaymentMethodIconsSquare) SetLight(light *PaymentMethodListItemCashappPaymentMethodIconsSquareLight) {
-	p.Light = light
-	p.require(paymentMethodListItemCashappPaymentMethodIconsSquareFieldLight)
-}
-
-func (p *PaymentMethodListItemCashappPaymentMethodIconsSquare) UnmarshalJSON(data []byte) error {
-	type unmarshaler PaymentMethodListItemCashappPaymentMethodIconsSquare
-	var value unmarshaler
-	if err := json.Unmarshal(data, &value); err != nil {
-		return err
-	}
-	*p = PaymentMethodListItemCashappPaymentMethodIconsSquare(value)
-	extraProperties, err := internal.ExtractExtraProperties(data, *p)
-	if err != nil {
-		return err
-	}
-	p.extraProperties = extraProperties
-	p.rawJSON = json.RawMessage(data)
-	return nil
-}
-
-func (p *PaymentMethodListItemCashappPaymentMethodIconsSquare) MarshalJSON() ([]byte, error) {
-	type embed PaymentMethodListItemCashappPaymentMethodIconsSquare
-	var marshaler = struct {
-		embed
-	}{
-		embed: embed(*p),
-	}
-	explicitMarshaler := internal.HandleExplicitFields(marshaler, p.explicitFields)
-	return json.Marshal(explicitMarshaler)
-}
-
-func (p *PaymentMethodListItemCashappPaymentMethodIconsSquare) String() string {
-	if p == nil {
-		return "<nil>"
-	}
-	if len(p.rawJSON) > 0 {
-		if value, err := internal.StringifyJSON(p.rawJSON); err == nil {
-			return value
-		}
-	}
-	if value, err := internal.StringifyJSON(p); err == nil {
-		return value
-	}
-	return fmt.Sprintf("%#v", p)
-}
-
-var (
-	paymentMethodListItemCashappPaymentMethodIconsSquareDarkFieldPng1X = big.NewInt(1 << 0)
-	paymentMethodListItemCashappPaymentMethodIconsSquareDarkFieldPng2X = big.NewInt(1 << 1)
-	paymentMethodListItemCashappPaymentMethodIconsSquareDarkFieldPng4X = big.NewInt(1 << 2)
-	paymentMethodListItemCashappPaymentMethodIconsSquareDarkFieldSvg   = big.NewInt(1 << 3)
-)
-
-// The colorway for dark surfaces.
-type PaymentMethodListItemCashappPaymentMethodIconsSquareDark struct {
-	// Raster fallback at the shape's native size.
-	Png1X string `json:"png_1x" url:"png_1x"`
-	// Raster fallback at double density.
-	Png2X string `json:"png_2x" url:"png_2x"`
-	// Raster fallback at quadruple density.
-	Png4X string `json:"png_4x" url:"png_4x"`
-	// The vector file. Prefer this everywhere SVG renders.
-	Svg string `json:"svg" url:"svg"`
-
-	// Private bitmask of fields set to an explicit value and therefore not to be omitted
-	explicitFields *big.Int `json:"-" url:"-"`
-
-	extraProperties map[string]interface{}
-	rawJSON         json.RawMessage
-}
-
-func (p *PaymentMethodListItemCashappPaymentMethodIconsSquareDark) GetPng1X() string {
-	if p == nil {
-		return ""
-	}
-	return p.Png1X
-}
-
-func (p *PaymentMethodListItemCashappPaymentMethodIconsSquareDark) GetPng2X() string {
-	if p == nil {
-		return ""
-	}
-	return p.Png2X
-}
-
-func (p *PaymentMethodListItemCashappPaymentMethodIconsSquareDark) GetPng4X() string {
-	if p == nil {
-		return ""
-	}
-	return p.Png4X
-}
-
-func (p *PaymentMethodListItemCashappPaymentMethodIconsSquareDark) GetSvg() string {
-	if p == nil {
-		return ""
-	}
-	return p.Svg
-}
-
-func (p *PaymentMethodListItemCashappPaymentMethodIconsSquareDark) GetExtraProperties() map[string]interface{} {
-	if p == nil {
-		return nil
-	}
-	return p.extraProperties
-}
-
-func (p *PaymentMethodListItemCashappPaymentMethodIconsSquareDark) require(field *big.Int) {
-	next := new(big.Int)
-	if p.explicitFields != nil {
-		next.Set(p.explicitFields)
-	}
-	next.Or(next, field)
-	p.explicitFields = next
-}
-
-// SetPng1X sets the Png1X field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodListItemCashappPaymentMethodIconsSquareDark) SetPng1X(png1X string) {
-	p.Png1X = png1X
-	p.require(paymentMethodListItemCashappPaymentMethodIconsSquareDarkFieldPng1X)
-}
-
-// SetPng2X sets the Png2X field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodListItemCashappPaymentMethodIconsSquareDark) SetPng2X(png2X string) {
-	p.Png2X = png2X
-	p.require(paymentMethodListItemCashappPaymentMethodIconsSquareDarkFieldPng2X)
-}
-
-// SetPng4X sets the Png4X field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodListItemCashappPaymentMethodIconsSquareDark) SetPng4X(png4X string) {
-	p.Png4X = png4X
-	p.require(paymentMethodListItemCashappPaymentMethodIconsSquareDarkFieldPng4X)
-}
-
-// SetSvg sets the Svg field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodListItemCashappPaymentMethodIconsSquareDark) SetSvg(svg string) {
-	p.Svg = svg
-	p.require(paymentMethodListItemCashappPaymentMethodIconsSquareDarkFieldSvg)
-}
-
-func (p *PaymentMethodListItemCashappPaymentMethodIconsSquareDark) UnmarshalJSON(data []byte) error {
-	type unmarshaler PaymentMethodListItemCashappPaymentMethodIconsSquareDark
-	var value unmarshaler
-	if err := json.Unmarshal(data, &value); err != nil {
-		return err
-	}
-	*p = PaymentMethodListItemCashappPaymentMethodIconsSquareDark(value)
-	extraProperties, err := internal.ExtractExtraProperties(data, *p)
-	if err != nil {
-		return err
-	}
-	p.extraProperties = extraProperties
-	p.rawJSON = json.RawMessage(data)
-	return nil
-}
-
-func (p *PaymentMethodListItemCashappPaymentMethodIconsSquareDark) MarshalJSON() ([]byte, error) {
-	type embed PaymentMethodListItemCashappPaymentMethodIconsSquareDark
-	var marshaler = struct {
-		embed
-	}{
-		embed: embed(*p),
-	}
-	explicitMarshaler := internal.HandleExplicitFields(marshaler, p.explicitFields)
-	return json.Marshal(explicitMarshaler)
-}
-
-func (p *PaymentMethodListItemCashappPaymentMethodIconsSquareDark) String() string {
-	if p == nil {
-		return "<nil>"
-	}
-	if len(p.rawJSON) > 0 {
-		if value, err := internal.StringifyJSON(p.rawJSON); err == nil {
-			return value
-		}
-	}
-	if value, err := internal.StringifyJSON(p); err == nil {
-		return value
-	}
-	return fmt.Sprintf("%#v", p)
-}
-
-var (
-	paymentMethodListItemCashappPaymentMethodIconsSquareLightFieldPng1X = big.NewInt(1 << 0)
-	paymentMethodListItemCashappPaymentMethodIconsSquareLightFieldPng2X = big.NewInt(1 << 1)
-	paymentMethodListItemCashappPaymentMethodIconsSquareLightFieldPng4X = big.NewInt(1 << 2)
-	paymentMethodListItemCashappPaymentMethodIconsSquareLightFieldSvg   = big.NewInt(1 << 3)
-)
-
-// The colorway for light surfaces.
-type PaymentMethodListItemCashappPaymentMethodIconsSquareLight struct {
-	// Raster fallback at the shape's native size.
-	Png1X string `json:"png_1x" url:"png_1x"`
-	// Raster fallback at double density.
-	Png2X string `json:"png_2x" url:"png_2x"`
-	// Raster fallback at quadruple density.
-	Png4X string `json:"png_4x" url:"png_4x"`
-	// The vector file. Prefer this everywhere SVG renders.
-	Svg string `json:"svg" url:"svg"`
-
-	// Private bitmask of fields set to an explicit value and therefore not to be omitted
-	explicitFields *big.Int `json:"-" url:"-"`
-
-	extraProperties map[string]interface{}
-	rawJSON         json.RawMessage
-}
-
-func (p *PaymentMethodListItemCashappPaymentMethodIconsSquareLight) GetPng1X() string {
-	if p == nil {
-		return ""
-	}
-	return p.Png1X
-}
-
-func (p *PaymentMethodListItemCashappPaymentMethodIconsSquareLight) GetPng2X() string {
-	if p == nil {
-		return ""
-	}
-	return p.Png2X
-}
-
-func (p *PaymentMethodListItemCashappPaymentMethodIconsSquareLight) GetPng4X() string {
-	if p == nil {
-		return ""
-	}
-	return p.Png4X
-}
-
-func (p *PaymentMethodListItemCashappPaymentMethodIconsSquareLight) GetSvg() string {
-	if p == nil {
-		return ""
-	}
-	return p.Svg
-}
-
-func (p *PaymentMethodListItemCashappPaymentMethodIconsSquareLight) GetExtraProperties() map[string]interface{} {
-	if p == nil {
-		return nil
-	}
-	return p.extraProperties
-}
-
-func (p *PaymentMethodListItemCashappPaymentMethodIconsSquareLight) require(field *big.Int) {
-	next := new(big.Int)
-	if p.explicitFields != nil {
-		next.Set(p.explicitFields)
-	}
-	next.Or(next, field)
-	p.explicitFields = next
-}
-
-// SetPng1X sets the Png1X field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodListItemCashappPaymentMethodIconsSquareLight) SetPng1X(png1X string) {
-	p.Png1X = png1X
-	p.require(paymentMethodListItemCashappPaymentMethodIconsSquareLightFieldPng1X)
-}
-
-// SetPng2X sets the Png2X field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodListItemCashappPaymentMethodIconsSquareLight) SetPng2X(png2X string) {
-	p.Png2X = png2X
-	p.require(paymentMethodListItemCashappPaymentMethodIconsSquareLightFieldPng2X)
-}
-
-// SetPng4X sets the Png4X field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodListItemCashappPaymentMethodIconsSquareLight) SetPng4X(png4X string) {
-	p.Png4X = png4X
-	p.require(paymentMethodListItemCashappPaymentMethodIconsSquareLightFieldPng4X)
-}
-
-// SetSvg sets the Svg field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodListItemCashappPaymentMethodIconsSquareLight) SetSvg(svg string) {
-	p.Svg = svg
-	p.require(paymentMethodListItemCashappPaymentMethodIconsSquareLightFieldSvg)
-}
-
-func (p *PaymentMethodListItemCashappPaymentMethodIconsSquareLight) UnmarshalJSON(data []byte) error {
-	type unmarshaler PaymentMethodListItemCashappPaymentMethodIconsSquareLight
-	var value unmarshaler
-	if err := json.Unmarshal(data, &value); err != nil {
-		return err
-	}
-	*p = PaymentMethodListItemCashappPaymentMethodIconsSquareLight(value)
-	extraProperties, err := internal.ExtractExtraProperties(data, *p)
-	if err != nil {
-		return err
-	}
-	p.extraProperties = extraProperties
-	p.rawJSON = json.RawMessage(data)
-	return nil
-}
-
-func (p *PaymentMethodListItemCashappPaymentMethodIconsSquareLight) MarshalJSON() ([]byte, error) {
-	type embed PaymentMethodListItemCashappPaymentMethodIconsSquareLight
-	var marshaler = struct {
-		embed
-	}{
-		embed: embed(*p),
-	}
-	explicitMarshaler := internal.HandleExplicitFields(marshaler, p.explicitFields)
-	return json.Marshal(explicitMarshaler)
-}
-
-func (p *PaymentMethodListItemCashappPaymentMethodIconsSquareLight) String() string {
-	if p == nil {
-		return "<nil>"
-	}
-	if len(p.rawJSON) > 0 {
-		if value, err := internal.StringifyJSON(p.rawJSON); err == nil {
-			return value
-		}
-	}
-	if value, err := internal.StringifyJSON(p); err == nil {
-		return value
-	}
-	return fmt.Sprintf("%#v", p)
-}
-
-var (
-	paymentMethodListItemIdealPaymentMethodFieldCreatedAt         = big.NewInt(1 << 0)
-	paymentMethodListItemIdealPaymentMethodFieldIcons             = big.NewInt(1 << 1)
-	paymentMethodListItemIdealPaymentMethodFieldID                = big.NewInt(1 << 2)
-	paymentMethodListItemIdealPaymentMethodFieldIdeal             = big.NewInt(1 << 3)
-	paymentMethodListItemIdealPaymentMethodFieldPaymentMethodType = big.NewInt(1 << 4)
-)
-
-// A saved iDEAL payment method, including the customer's bank name and BIC code.
-type PaymentMethodListItemIdealPaymentMethod struct {
-	// The time of the event in ISO 8601 UTC format with millisecond precision
-	CreatedAt time.Time `json:"created_at" url:"created_at"`
-	// Every rendition of the icon to display this payment method with. A saved card carries its brand's icon (Visa, Mastercard, ...) rather than the generic card art.
-	Icons *PaymentMethodListItemIdealPaymentMethodIcons `json:"icons" url:"icons"`
-	// Represents a unique identifier that is Base64 obfuscated. It is often used to refetch an object or as key for a cache. The ID type appears in a JSON response as a String; however, it is not intended to be human-readable. When expected as an input type, any string (such as `"VXNlci0xMA=="`) or integer (such as `4`) input value will be accepted as an ID.
-	ID string `json:"id" url:"id"`
-	// The iDEAL-specific details for this payment method, including bank name and BIC.
-	Ideal *PaymentMethodListItemIdealPaymentMethodIdeal `json:"ideal" url:"ideal"`
-	// The type of payment instrument stored on file (e.g., card, us_bank_account, cashapp, ideal, sepa_debit).
-	PaymentMethodType PaymentMethodTypes `json:"payment_method_type" url:"payment_method_type"`
-
-	// Private bitmask of fields set to an explicit value and therefore not to be omitted
-	explicitFields *big.Int `json:"-" url:"-"`
-
-	extraProperties map[string]interface{}
-	rawJSON         json.RawMessage
-}
-
-func (p *PaymentMethodListItemIdealPaymentMethod) GetCreatedAt() time.Time {
-	if p == nil {
-		return time.Time{}
-	}
-	return p.CreatedAt
-}
-
-func (p *PaymentMethodListItemIdealPaymentMethod) GetIcons() *PaymentMethodListItemIdealPaymentMethodIcons {
-	if p == nil {
-		return nil
-	}
-	return p.Icons
-}
-
-func (p *PaymentMethodListItemIdealPaymentMethod) GetID() string {
-	if p == nil {
-		return ""
-	}
-	return p.ID
-}
-
-func (p *PaymentMethodListItemIdealPaymentMethod) GetIdeal() *PaymentMethodListItemIdealPaymentMethodIdeal {
-	if p == nil {
-		return nil
-	}
-	return p.Ideal
-}
-
-func (p *PaymentMethodListItemIdealPaymentMethod) GetPaymentMethodType() PaymentMethodTypes {
-	if p == nil {
-		return ""
-	}
-	return p.PaymentMethodType
-}
-
-func (p *PaymentMethodListItemIdealPaymentMethod) GetExtraProperties() map[string]interface{} {
-	if p == nil {
-		return nil
-	}
-	return p.extraProperties
-}
-
-func (p *PaymentMethodListItemIdealPaymentMethod) require(field *big.Int) {
-	next := new(big.Int)
-	if p.explicitFields != nil {
-		next.Set(p.explicitFields)
-	}
-	next.Or(next, field)
-	p.explicitFields = next
-}
-
-// SetCreatedAt sets the CreatedAt field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodListItemIdealPaymentMethod) SetCreatedAt(createdAt time.Time) {
-	p.CreatedAt = createdAt
-	p.require(paymentMethodListItemIdealPaymentMethodFieldCreatedAt)
-}
-
-// SetIcons sets the Icons field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodListItemIdealPaymentMethod) SetIcons(icons *PaymentMethodListItemIdealPaymentMethodIcons) {
-	p.Icons = icons
-	p.require(paymentMethodListItemIdealPaymentMethodFieldIcons)
-}
-
-// SetID sets the ID field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodListItemIdealPaymentMethod) SetID(id string) {
-	p.ID = id
-	p.require(paymentMethodListItemIdealPaymentMethodFieldID)
-}
-
-// SetIdeal sets the Ideal field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodListItemIdealPaymentMethod) SetIdeal(ideal *PaymentMethodListItemIdealPaymentMethodIdeal) {
-	p.Ideal = ideal
-	p.require(paymentMethodListItemIdealPaymentMethodFieldIdeal)
-}
-
-// SetPaymentMethodType sets the PaymentMethodType field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodListItemIdealPaymentMethod) SetPaymentMethodType(paymentMethodType PaymentMethodTypes) {
-	p.PaymentMethodType = paymentMethodType
-	p.require(paymentMethodListItemIdealPaymentMethodFieldPaymentMethodType)
-}
-
-func (p *PaymentMethodListItemIdealPaymentMethod) UnmarshalJSON(data []byte) error {
-	type embed PaymentMethodListItemIdealPaymentMethod
-	var unmarshaler = struct {
-		embed
-		CreatedAt *internal.DateTime `json:"created_at"`
-	}{
-		embed: embed(*p),
-	}
-	if err := json.Unmarshal(data, &unmarshaler); err != nil {
-		return err
-	}
-	*p = PaymentMethodListItemIdealPaymentMethod(unmarshaler.embed)
-	p.CreatedAt = unmarshaler.CreatedAt.Time()
-	extraProperties, err := internal.ExtractExtraProperties(data, *p)
-	if err != nil {
-		return err
-	}
-	p.extraProperties = extraProperties
-	p.rawJSON = json.RawMessage(data)
-	return nil
-}
-
-func (p *PaymentMethodListItemIdealPaymentMethod) MarshalJSON() ([]byte, error) {
-	type embed PaymentMethodListItemIdealPaymentMethod
-	var marshaler = struct {
-		embed
-		CreatedAt *internal.DateTime `json:"created_at"`
-	}{
-		embed:     embed(*p),
-		CreatedAt: internal.NewDateTime(p.CreatedAt),
-	}
-	explicitMarshaler := internal.HandleExplicitFields(marshaler, p.explicitFields)
-	return json.Marshal(explicitMarshaler)
-}
-
-func (p *PaymentMethodListItemIdealPaymentMethod) String() string {
-	if p == nil {
-		return "<nil>"
-	}
-	if len(p.rawJSON) > 0 {
-		if value, err := internal.StringifyJSON(p.rawJSON); err == nil {
-			return value
-		}
-	}
-	if value, err := internal.StringifyJSON(p); err == nil {
-		return value
-	}
-	return fmt.Sprintf("%#v", p)
-}
-
-var (
-	paymentMethodListItemIdealPaymentMethodIconsFieldCard   = big.NewInt(1 << 0)
-	paymentMethodListItemIdealPaymentMethodIconsFieldSquare = big.NewInt(1 << 1)
-)
-
-// Every rendition of the icon to display this payment method with. A saved card carries its brand's icon (Visa, Mastercard, ...) rather than the generic card art.
-type PaymentMethodListItemIdealPaymentMethodIcons struct {
-	// The credit-card-proportioned tile (48x30).
-	Card *PaymentMethodListItemIdealPaymentMethodIconsCard `json:"card" url:"card"`
-	// The square tile (32x32).
-	Square *PaymentMethodListItemIdealPaymentMethodIconsSquare `json:"square" url:"square"`
-
-	// Private bitmask of fields set to an explicit value and therefore not to be omitted
-	explicitFields *big.Int `json:"-" url:"-"`
-
-	extraProperties map[string]interface{}
-	rawJSON         json.RawMessage
-}
-
-func (p *PaymentMethodListItemIdealPaymentMethodIcons) GetCard() *PaymentMethodListItemIdealPaymentMethodIconsCard {
-	if p == nil {
-		return nil
-	}
-	return p.Card
-}
-
-func (p *PaymentMethodListItemIdealPaymentMethodIcons) GetSquare() *PaymentMethodListItemIdealPaymentMethodIconsSquare {
-	if p == nil {
-		return nil
-	}
-	return p.Square
-}
-
-func (p *PaymentMethodListItemIdealPaymentMethodIcons) GetExtraProperties() map[string]interface{} {
-	if p == nil {
-		return nil
-	}
-	return p.extraProperties
-}
-
-func (p *PaymentMethodListItemIdealPaymentMethodIcons) require(field *big.Int) {
-	next := new(big.Int)
-	if p.explicitFields != nil {
-		next.Set(p.explicitFields)
-	}
-	next.Or(next, field)
-	p.explicitFields = next
-}
-
-// SetCard sets the Card field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodListItemIdealPaymentMethodIcons) SetCard(card *PaymentMethodListItemIdealPaymentMethodIconsCard) {
-	p.Card = card
-	p.require(paymentMethodListItemIdealPaymentMethodIconsFieldCard)
-}
-
-// SetSquare sets the Square field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodListItemIdealPaymentMethodIcons) SetSquare(square *PaymentMethodListItemIdealPaymentMethodIconsSquare) {
-	p.Square = square
-	p.require(paymentMethodListItemIdealPaymentMethodIconsFieldSquare)
-}
-
-func (p *PaymentMethodListItemIdealPaymentMethodIcons) UnmarshalJSON(data []byte) error {
-	type unmarshaler PaymentMethodListItemIdealPaymentMethodIcons
-	var value unmarshaler
-	if err := json.Unmarshal(data, &value); err != nil {
-		return err
-	}
-	*p = PaymentMethodListItemIdealPaymentMethodIcons(value)
-	extraProperties, err := internal.ExtractExtraProperties(data, *p)
-	if err != nil {
-		return err
-	}
-	p.extraProperties = extraProperties
-	p.rawJSON = json.RawMessage(data)
-	return nil
-}
-
-func (p *PaymentMethodListItemIdealPaymentMethodIcons) MarshalJSON() ([]byte, error) {
-	type embed PaymentMethodListItemIdealPaymentMethodIcons
-	var marshaler = struct {
-		embed
-	}{
-		embed: embed(*p),
-	}
-	explicitMarshaler := internal.HandleExplicitFields(marshaler, p.explicitFields)
-	return json.Marshal(explicitMarshaler)
-}
-
-func (p *PaymentMethodListItemIdealPaymentMethodIcons) String() string {
-	if p == nil {
-		return "<nil>"
-	}
-	if len(p.rawJSON) > 0 {
-		if value, err := internal.StringifyJSON(p.rawJSON); err == nil {
-			return value
-		}
-	}
-	if value, err := internal.StringifyJSON(p); err == nil {
-		return value
-	}
-	return fmt.Sprintf("%#v", p)
-}
-
-var (
-	paymentMethodListItemIdealPaymentMethodIconsCardFieldDark  = big.NewInt(1 << 0)
-	paymentMethodListItemIdealPaymentMethodIconsCardFieldLight = big.NewInt(1 << 1)
-)
-
-// The credit-card-proportioned tile (48x30).
-type PaymentMethodListItemIdealPaymentMethodIconsCard struct {
-	// The colorway for dark surfaces.
-	Dark *PaymentMethodListItemIdealPaymentMethodIconsCardDark `json:"dark" url:"dark"`
-	// The colorway for light surfaces.
-	Light *PaymentMethodListItemIdealPaymentMethodIconsCardLight `json:"light" url:"light"`
-
-	// Private bitmask of fields set to an explicit value and therefore not to be omitted
-	explicitFields *big.Int `json:"-" url:"-"`
-
-	extraProperties map[string]interface{}
-	rawJSON         json.RawMessage
-}
-
-func (p *PaymentMethodListItemIdealPaymentMethodIconsCard) GetDark() *PaymentMethodListItemIdealPaymentMethodIconsCardDark {
-	if p == nil {
-		return nil
-	}
-	return p.Dark
-}
-
-func (p *PaymentMethodListItemIdealPaymentMethodIconsCard) GetLight() *PaymentMethodListItemIdealPaymentMethodIconsCardLight {
-	if p == nil {
-		return nil
-	}
-	return p.Light
-}
-
-func (p *PaymentMethodListItemIdealPaymentMethodIconsCard) GetExtraProperties() map[string]interface{} {
-	if p == nil {
-		return nil
-	}
-	return p.extraProperties
-}
-
-func (p *PaymentMethodListItemIdealPaymentMethodIconsCard) require(field *big.Int) {
-	next := new(big.Int)
-	if p.explicitFields != nil {
-		next.Set(p.explicitFields)
-	}
-	next.Or(next, field)
-	p.explicitFields = next
-}
-
-// SetDark sets the Dark field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodListItemIdealPaymentMethodIconsCard) SetDark(dark *PaymentMethodListItemIdealPaymentMethodIconsCardDark) {
-	p.Dark = dark
-	p.require(paymentMethodListItemIdealPaymentMethodIconsCardFieldDark)
-}
-
-// SetLight sets the Light field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodListItemIdealPaymentMethodIconsCard) SetLight(light *PaymentMethodListItemIdealPaymentMethodIconsCardLight) {
-	p.Light = light
-	p.require(paymentMethodListItemIdealPaymentMethodIconsCardFieldLight)
-}
-
-func (p *PaymentMethodListItemIdealPaymentMethodIconsCard) UnmarshalJSON(data []byte) error {
-	type unmarshaler PaymentMethodListItemIdealPaymentMethodIconsCard
-	var value unmarshaler
-	if err := json.Unmarshal(data, &value); err != nil {
-		return err
-	}
-	*p = PaymentMethodListItemIdealPaymentMethodIconsCard(value)
-	extraProperties, err := internal.ExtractExtraProperties(data, *p)
-	if err != nil {
-		return err
-	}
-	p.extraProperties = extraProperties
-	p.rawJSON = json.RawMessage(data)
-	return nil
-}
-
-func (p *PaymentMethodListItemIdealPaymentMethodIconsCard) MarshalJSON() ([]byte, error) {
-	type embed PaymentMethodListItemIdealPaymentMethodIconsCard
-	var marshaler = struct {
-		embed
-	}{
-		embed: embed(*p),
-	}
-	explicitMarshaler := internal.HandleExplicitFields(marshaler, p.explicitFields)
-	return json.Marshal(explicitMarshaler)
-}
-
-func (p *PaymentMethodListItemIdealPaymentMethodIconsCard) String() string {
-	if p == nil {
-		return "<nil>"
-	}
-	if len(p.rawJSON) > 0 {
-		if value, err := internal.StringifyJSON(p.rawJSON); err == nil {
-			return value
-		}
-	}
-	if value, err := internal.StringifyJSON(p); err == nil {
-		return value
-	}
-	return fmt.Sprintf("%#v", p)
-}
-
-var (
-	paymentMethodListItemIdealPaymentMethodIconsCardDarkFieldPng1X = big.NewInt(1 << 0)
-	paymentMethodListItemIdealPaymentMethodIconsCardDarkFieldPng2X = big.NewInt(1 << 1)
-	paymentMethodListItemIdealPaymentMethodIconsCardDarkFieldPng4X = big.NewInt(1 << 2)
-	paymentMethodListItemIdealPaymentMethodIconsCardDarkFieldSvg   = big.NewInt(1 << 3)
-)
-
-// The colorway for dark surfaces.
-type PaymentMethodListItemIdealPaymentMethodIconsCardDark struct {
-	// Raster fallback at the shape's native size.
-	Png1X string `json:"png_1x" url:"png_1x"`
-	// Raster fallback at double density.
-	Png2X string `json:"png_2x" url:"png_2x"`
-	// Raster fallback at quadruple density.
-	Png4X string `json:"png_4x" url:"png_4x"`
-	// The vector file. Prefer this everywhere SVG renders.
-	Svg string `json:"svg" url:"svg"`
-
-	// Private bitmask of fields set to an explicit value and therefore not to be omitted
-	explicitFields *big.Int `json:"-" url:"-"`
-
-	extraProperties map[string]interface{}
-	rawJSON         json.RawMessage
-}
-
-func (p *PaymentMethodListItemIdealPaymentMethodIconsCardDark) GetPng1X() string {
-	if p == nil {
-		return ""
-	}
-	return p.Png1X
-}
-
-func (p *PaymentMethodListItemIdealPaymentMethodIconsCardDark) GetPng2X() string {
-	if p == nil {
-		return ""
-	}
-	return p.Png2X
-}
-
-func (p *PaymentMethodListItemIdealPaymentMethodIconsCardDark) GetPng4X() string {
-	if p == nil {
-		return ""
-	}
-	return p.Png4X
-}
-
-func (p *PaymentMethodListItemIdealPaymentMethodIconsCardDark) GetSvg() string {
-	if p == nil {
-		return ""
-	}
-	return p.Svg
-}
-
-func (p *PaymentMethodListItemIdealPaymentMethodIconsCardDark) GetExtraProperties() map[string]interface{} {
-	if p == nil {
-		return nil
-	}
-	return p.extraProperties
-}
-
-func (p *PaymentMethodListItemIdealPaymentMethodIconsCardDark) require(field *big.Int) {
-	next := new(big.Int)
-	if p.explicitFields != nil {
-		next.Set(p.explicitFields)
-	}
-	next.Or(next, field)
-	p.explicitFields = next
-}
-
-// SetPng1X sets the Png1X field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodListItemIdealPaymentMethodIconsCardDark) SetPng1X(png1X string) {
-	p.Png1X = png1X
-	p.require(paymentMethodListItemIdealPaymentMethodIconsCardDarkFieldPng1X)
-}
-
-// SetPng2X sets the Png2X field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodListItemIdealPaymentMethodIconsCardDark) SetPng2X(png2X string) {
-	p.Png2X = png2X
-	p.require(paymentMethodListItemIdealPaymentMethodIconsCardDarkFieldPng2X)
-}
-
-// SetPng4X sets the Png4X field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodListItemIdealPaymentMethodIconsCardDark) SetPng4X(png4X string) {
-	p.Png4X = png4X
-	p.require(paymentMethodListItemIdealPaymentMethodIconsCardDarkFieldPng4X)
-}
-
-// SetSvg sets the Svg field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodListItemIdealPaymentMethodIconsCardDark) SetSvg(svg string) {
-	p.Svg = svg
-	p.require(paymentMethodListItemIdealPaymentMethodIconsCardDarkFieldSvg)
-}
-
-func (p *PaymentMethodListItemIdealPaymentMethodIconsCardDark) UnmarshalJSON(data []byte) error {
-	type unmarshaler PaymentMethodListItemIdealPaymentMethodIconsCardDark
-	var value unmarshaler
-	if err := json.Unmarshal(data, &value); err != nil {
-		return err
-	}
-	*p = PaymentMethodListItemIdealPaymentMethodIconsCardDark(value)
-	extraProperties, err := internal.ExtractExtraProperties(data, *p)
-	if err != nil {
-		return err
-	}
-	p.extraProperties = extraProperties
-	p.rawJSON = json.RawMessage(data)
-	return nil
-}
-
-func (p *PaymentMethodListItemIdealPaymentMethodIconsCardDark) MarshalJSON() ([]byte, error) {
-	type embed PaymentMethodListItemIdealPaymentMethodIconsCardDark
-	var marshaler = struct {
-		embed
-	}{
-		embed: embed(*p),
-	}
-	explicitMarshaler := internal.HandleExplicitFields(marshaler, p.explicitFields)
-	return json.Marshal(explicitMarshaler)
-}
-
-func (p *PaymentMethodListItemIdealPaymentMethodIconsCardDark) String() string {
-	if p == nil {
-		return "<nil>"
-	}
-	if len(p.rawJSON) > 0 {
-		if value, err := internal.StringifyJSON(p.rawJSON); err == nil {
-			return value
-		}
-	}
-	if value, err := internal.StringifyJSON(p); err == nil {
-		return value
-	}
-	return fmt.Sprintf("%#v", p)
-}
-
-var (
-	paymentMethodListItemIdealPaymentMethodIconsCardLightFieldPng1X = big.NewInt(1 << 0)
-	paymentMethodListItemIdealPaymentMethodIconsCardLightFieldPng2X = big.NewInt(1 << 1)
-	paymentMethodListItemIdealPaymentMethodIconsCardLightFieldPng4X = big.NewInt(1 << 2)
-	paymentMethodListItemIdealPaymentMethodIconsCardLightFieldSvg   = big.NewInt(1 << 3)
-)
-
-// The colorway for light surfaces.
-type PaymentMethodListItemIdealPaymentMethodIconsCardLight struct {
-	// Raster fallback at the shape's native size.
-	Png1X string `json:"png_1x" url:"png_1x"`
-	// Raster fallback at double density.
-	Png2X string `json:"png_2x" url:"png_2x"`
-	// Raster fallback at quadruple density.
-	Png4X string `json:"png_4x" url:"png_4x"`
-	// The vector file. Prefer this everywhere SVG renders.
-	Svg string `json:"svg" url:"svg"`
-
-	// Private bitmask of fields set to an explicit value and therefore not to be omitted
-	explicitFields *big.Int `json:"-" url:"-"`
-
-	extraProperties map[string]interface{}
-	rawJSON         json.RawMessage
-}
-
-func (p *PaymentMethodListItemIdealPaymentMethodIconsCardLight) GetPng1X() string {
-	if p == nil {
-		return ""
-	}
-	return p.Png1X
-}
-
-func (p *PaymentMethodListItemIdealPaymentMethodIconsCardLight) GetPng2X() string {
-	if p == nil {
-		return ""
-	}
-	return p.Png2X
-}
-
-func (p *PaymentMethodListItemIdealPaymentMethodIconsCardLight) GetPng4X() string {
-	if p == nil {
-		return ""
-	}
-	return p.Png4X
-}
-
-func (p *PaymentMethodListItemIdealPaymentMethodIconsCardLight) GetSvg() string {
-	if p == nil {
-		return ""
-	}
-	return p.Svg
-}
-
-func (p *PaymentMethodListItemIdealPaymentMethodIconsCardLight) GetExtraProperties() map[string]interface{} {
-	if p == nil {
-		return nil
-	}
-	return p.extraProperties
-}
-
-func (p *PaymentMethodListItemIdealPaymentMethodIconsCardLight) require(field *big.Int) {
-	next := new(big.Int)
-	if p.explicitFields != nil {
-		next.Set(p.explicitFields)
-	}
-	next.Or(next, field)
-	p.explicitFields = next
-}
-
-// SetPng1X sets the Png1X field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodListItemIdealPaymentMethodIconsCardLight) SetPng1X(png1X string) {
-	p.Png1X = png1X
-	p.require(paymentMethodListItemIdealPaymentMethodIconsCardLightFieldPng1X)
-}
-
-// SetPng2X sets the Png2X field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodListItemIdealPaymentMethodIconsCardLight) SetPng2X(png2X string) {
-	p.Png2X = png2X
-	p.require(paymentMethodListItemIdealPaymentMethodIconsCardLightFieldPng2X)
-}
-
-// SetPng4X sets the Png4X field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodListItemIdealPaymentMethodIconsCardLight) SetPng4X(png4X string) {
-	p.Png4X = png4X
-	p.require(paymentMethodListItemIdealPaymentMethodIconsCardLightFieldPng4X)
-}
-
-// SetSvg sets the Svg field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodListItemIdealPaymentMethodIconsCardLight) SetSvg(svg string) {
-	p.Svg = svg
-	p.require(paymentMethodListItemIdealPaymentMethodIconsCardLightFieldSvg)
-}
-
-func (p *PaymentMethodListItemIdealPaymentMethodIconsCardLight) UnmarshalJSON(data []byte) error {
-	type unmarshaler PaymentMethodListItemIdealPaymentMethodIconsCardLight
-	var value unmarshaler
-	if err := json.Unmarshal(data, &value); err != nil {
-		return err
-	}
-	*p = PaymentMethodListItemIdealPaymentMethodIconsCardLight(value)
-	extraProperties, err := internal.ExtractExtraProperties(data, *p)
-	if err != nil {
-		return err
-	}
-	p.extraProperties = extraProperties
-	p.rawJSON = json.RawMessage(data)
-	return nil
-}
-
-func (p *PaymentMethodListItemIdealPaymentMethodIconsCardLight) MarshalJSON() ([]byte, error) {
-	type embed PaymentMethodListItemIdealPaymentMethodIconsCardLight
-	var marshaler = struct {
-		embed
-	}{
-		embed: embed(*p),
-	}
-	explicitMarshaler := internal.HandleExplicitFields(marshaler, p.explicitFields)
-	return json.Marshal(explicitMarshaler)
-}
-
-func (p *PaymentMethodListItemIdealPaymentMethodIconsCardLight) String() string {
-	if p == nil {
-		return "<nil>"
-	}
-	if len(p.rawJSON) > 0 {
-		if value, err := internal.StringifyJSON(p.rawJSON); err == nil {
-			return value
-		}
-	}
-	if value, err := internal.StringifyJSON(p); err == nil {
-		return value
-	}
-	return fmt.Sprintf("%#v", p)
-}
-
-var (
-	paymentMethodListItemIdealPaymentMethodIconsSquareFieldDark  = big.NewInt(1 << 0)
-	paymentMethodListItemIdealPaymentMethodIconsSquareFieldLight = big.NewInt(1 << 1)
-)
-
-// The square tile (32x32).
-type PaymentMethodListItemIdealPaymentMethodIconsSquare struct {
-	// The colorway for dark surfaces.
-	Dark *PaymentMethodListItemIdealPaymentMethodIconsSquareDark `json:"dark" url:"dark"`
-	// The colorway for light surfaces.
-	Light *PaymentMethodListItemIdealPaymentMethodIconsSquareLight `json:"light" url:"light"`
-
-	// Private bitmask of fields set to an explicit value and therefore not to be omitted
-	explicitFields *big.Int `json:"-" url:"-"`
-
-	extraProperties map[string]interface{}
-	rawJSON         json.RawMessage
-}
-
-func (p *PaymentMethodListItemIdealPaymentMethodIconsSquare) GetDark() *PaymentMethodListItemIdealPaymentMethodIconsSquareDark {
-	if p == nil {
-		return nil
-	}
-	return p.Dark
-}
-
-func (p *PaymentMethodListItemIdealPaymentMethodIconsSquare) GetLight() *PaymentMethodListItemIdealPaymentMethodIconsSquareLight {
-	if p == nil {
-		return nil
-	}
-	return p.Light
-}
-
-func (p *PaymentMethodListItemIdealPaymentMethodIconsSquare) GetExtraProperties() map[string]interface{} {
-	if p == nil {
-		return nil
-	}
-	return p.extraProperties
-}
-
-func (p *PaymentMethodListItemIdealPaymentMethodIconsSquare) require(field *big.Int) {
-	next := new(big.Int)
-	if p.explicitFields != nil {
-		next.Set(p.explicitFields)
-	}
-	next.Or(next, field)
-	p.explicitFields = next
-}
-
-// SetDark sets the Dark field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodListItemIdealPaymentMethodIconsSquare) SetDark(dark *PaymentMethodListItemIdealPaymentMethodIconsSquareDark) {
-	p.Dark = dark
-	p.require(paymentMethodListItemIdealPaymentMethodIconsSquareFieldDark)
-}
-
-// SetLight sets the Light field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodListItemIdealPaymentMethodIconsSquare) SetLight(light *PaymentMethodListItemIdealPaymentMethodIconsSquareLight) {
-	p.Light = light
-	p.require(paymentMethodListItemIdealPaymentMethodIconsSquareFieldLight)
-}
-
-func (p *PaymentMethodListItemIdealPaymentMethodIconsSquare) UnmarshalJSON(data []byte) error {
-	type unmarshaler PaymentMethodListItemIdealPaymentMethodIconsSquare
-	var value unmarshaler
-	if err := json.Unmarshal(data, &value); err != nil {
-		return err
-	}
-	*p = PaymentMethodListItemIdealPaymentMethodIconsSquare(value)
-	extraProperties, err := internal.ExtractExtraProperties(data, *p)
-	if err != nil {
-		return err
-	}
-	p.extraProperties = extraProperties
-	p.rawJSON = json.RawMessage(data)
-	return nil
-}
-
-func (p *PaymentMethodListItemIdealPaymentMethodIconsSquare) MarshalJSON() ([]byte, error) {
-	type embed PaymentMethodListItemIdealPaymentMethodIconsSquare
-	var marshaler = struct {
-		embed
-	}{
-		embed: embed(*p),
-	}
-	explicitMarshaler := internal.HandleExplicitFields(marshaler, p.explicitFields)
-	return json.Marshal(explicitMarshaler)
-}
-
-func (p *PaymentMethodListItemIdealPaymentMethodIconsSquare) String() string {
-	if p == nil {
-		return "<nil>"
-	}
-	if len(p.rawJSON) > 0 {
-		if value, err := internal.StringifyJSON(p.rawJSON); err == nil {
-			return value
-		}
-	}
-	if value, err := internal.StringifyJSON(p); err == nil {
-		return value
-	}
-	return fmt.Sprintf("%#v", p)
-}
-
-var (
-	paymentMethodListItemIdealPaymentMethodIconsSquareDarkFieldPng1X = big.NewInt(1 << 0)
-	paymentMethodListItemIdealPaymentMethodIconsSquareDarkFieldPng2X = big.NewInt(1 << 1)
-	paymentMethodListItemIdealPaymentMethodIconsSquareDarkFieldPng4X = big.NewInt(1 << 2)
-	paymentMethodListItemIdealPaymentMethodIconsSquareDarkFieldSvg   = big.NewInt(1 << 3)
-)
-
-// The colorway for dark surfaces.
-type PaymentMethodListItemIdealPaymentMethodIconsSquareDark struct {
-	// Raster fallback at the shape's native size.
-	Png1X string `json:"png_1x" url:"png_1x"`
-	// Raster fallback at double density.
-	Png2X string `json:"png_2x" url:"png_2x"`
-	// Raster fallback at quadruple density.
-	Png4X string `json:"png_4x" url:"png_4x"`
-	// The vector file. Prefer this everywhere SVG renders.
-	Svg string `json:"svg" url:"svg"`
-
-	// Private bitmask of fields set to an explicit value and therefore not to be omitted
-	explicitFields *big.Int `json:"-" url:"-"`
-
-	extraProperties map[string]interface{}
-	rawJSON         json.RawMessage
-}
-
-func (p *PaymentMethodListItemIdealPaymentMethodIconsSquareDark) GetPng1X() string {
-	if p == nil {
-		return ""
-	}
-	return p.Png1X
-}
-
-func (p *PaymentMethodListItemIdealPaymentMethodIconsSquareDark) GetPng2X() string {
-	if p == nil {
-		return ""
-	}
-	return p.Png2X
-}
-
-func (p *PaymentMethodListItemIdealPaymentMethodIconsSquareDark) GetPng4X() string {
-	if p == nil {
-		return ""
-	}
-	return p.Png4X
-}
-
-func (p *PaymentMethodListItemIdealPaymentMethodIconsSquareDark) GetSvg() string {
-	if p == nil {
-		return ""
-	}
-	return p.Svg
-}
-
-func (p *PaymentMethodListItemIdealPaymentMethodIconsSquareDark) GetExtraProperties() map[string]interface{} {
-	if p == nil {
-		return nil
-	}
-	return p.extraProperties
-}
-
-func (p *PaymentMethodListItemIdealPaymentMethodIconsSquareDark) require(field *big.Int) {
-	next := new(big.Int)
-	if p.explicitFields != nil {
-		next.Set(p.explicitFields)
-	}
-	next.Or(next, field)
-	p.explicitFields = next
-}
-
-// SetPng1X sets the Png1X field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodListItemIdealPaymentMethodIconsSquareDark) SetPng1X(png1X string) {
-	p.Png1X = png1X
-	p.require(paymentMethodListItemIdealPaymentMethodIconsSquareDarkFieldPng1X)
-}
-
-// SetPng2X sets the Png2X field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodListItemIdealPaymentMethodIconsSquareDark) SetPng2X(png2X string) {
-	p.Png2X = png2X
-	p.require(paymentMethodListItemIdealPaymentMethodIconsSquareDarkFieldPng2X)
-}
-
-// SetPng4X sets the Png4X field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodListItemIdealPaymentMethodIconsSquareDark) SetPng4X(png4X string) {
-	p.Png4X = png4X
-	p.require(paymentMethodListItemIdealPaymentMethodIconsSquareDarkFieldPng4X)
-}
-
-// SetSvg sets the Svg field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodListItemIdealPaymentMethodIconsSquareDark) SetSvg(svg string) {
-	p.Svg = svg
-	p.require(paymentMethodListItemIdealPaymentMethodIconsSquareDarkFieldSvg)
-}
-
-func (p *PaymentMethodListItemIdealPaymentMethodIconsSquareDark) UnmarshalJSON(data []byte) error {
-	type unmarshaler PaymentMethodListItemIdealPaymentMethodIconsSquareDark
-	var value unmarshaler
-	if err := json.Unmarshal(data, &value); err != nil {
-		return err
-	}
-	*p = PaymentMethodListItemIdealPaymentMethodIconsSquareDark(value)
-	extraProperties, err := internal.ExtractExtraProperties(data, *p)
-	if err != nil {
-		return err
-	}
-	p.extraProperties = extraProperties
-	p.rawJSON = json.RawMessage(data)
-	return nil
-}
-
-func (p *PaymentMethodListItemIdealPaymentMethodIconsSquareDark) MarshalJSON() ([]byte, error) {
-	type embed PaymentMethodListItemIdealPaymentMethodIconsSquareDark
-	var marshaler = struct {
-		embed
-	}{
-		embed: embed(*p),
-	}
-	explicitMarshaler := internal.HandleExplicitFields(marshaler, p.explicitFields)
-	return json.Marshal(explicitMarshaler)
-}
-
-func (p *PaymentMethodListItemIdealPaymentMethodIconsSquareDark) String() string {
-	if p == nil {
-		return "<nil>"
-	}
-	if len(p.rawJSON) > 0 {
-		if value, err := internal.StringifyJSON(p.rawJSON); err == nil {
-			return value
-		}
-	}
-	if value, err := internal.StringifyJSON(p); err == nil {
-		return value
-	}
-	return fmt.Sprintf("%#v", p)
-}
-
-var (
-	paymentMethodListItemIdealPaymentMethodIconsSquareLightFieldPng1X = big.NewInt(1 << 0)
-	paymentMethodListItemIdealPaymentMethodIconsSquareLightFieldPng2X = big.NewInt(1 << 1)
-	paymentMethodListItemIdealPaymentMethodIconsSquareLightFieldPng4X = big.NewInt(1 << 2)
-	paymentMethodListItemIdealPaymentMethodIconsSquareLightFieldSvg   = big.NewInt(1 << 3)
-)
-
-// The colorway for light surfaces.
-type PaymentMethodListItemIdealPaymentMethodIconsSquareLight struct {
-	// Raster fallback at the shape's native size.
-	Png1X string `json:"png_1x" url:"png_1x"`
-	// Raster fallback at double density.
-	Png2X string `json:"png_2x" url:"png_2x"`
-	// Raster fallback at quadruple density.
-	Png4X string `json:"png_4x" url:"png_4x"`
-	// The vector file. Prefer this everywhere SVG renders.
-	Svg string `json:"svg" url:"svg"`
-
-	// Private bitmask of fields set to an explicit value and therefore not to be omitted
-	explicitFields *big.Int `json:"-" url:"-"`
-
-	extraProperties map[string]interface{}
-	rawJSON         json.RawMessage
-}
-
-func (p *PaymentMethodListItemIdealPaymentMethodIconsSquareLight) GetPng1X() string {
-	if p == nil {
-		return ""
-	}
-	return p.Png1X
-}
-
-func (p *PaymentMethodListItemIdealPaymentMethodIconsSquareLight) GetPng2X() string {
-	if p == nil {
-		return ""
-	}
-	return p.Png2X
-}
-
-func (p *PaymentMethodListItemIdealPaymentMethodIconsSquareLight) GetPng4X() string {
-	if p == nil {
-		return ""
-	}
-	return p.Png4X
-}
-
-func (p *PaymentMethodListItemIdealPaymentMethodIconsSquareLight) GetSvg() string {
-	if p == nil {
-		return ""
-	}
-	return p.Svg
-}
-
-func (p *PaymentMethodListItemIdealPaymentMethodIconsSquareLight) GetExtraProperties() map[string]interface{} {
-	if p == nil {
-		return nil
-	}
-	return p.extraProperties
-}
-
-func (p *PaymentMethodListItemIdealPaymentMethodIconsSquareLight) require(field *big.Int) {
-	next := new(big.Int)
-	if p.explicitFields != nil {
-		next.Set(p.explicitFields)
-	}
-	next.Or(next, field)
-	p.explicitFields = next
-}
-
-// SetPng1X sets the Png1X field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodListItemIdealPaymentMethodIconsSquareLight) SetPng1X(png1X string) {
-	p.Png1X = png1X
-	p.require(paymentMethodListItemIdealPaymentMethodIconsSquareLightFieldPng1X)
-}
-
-// SetPng2X sets the Png2X field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodListItemIdealPaymentMethodIconsSquareLight) SetPng2X(png2X string) {
-	p.Png2X = png2X
-	p.require(paymentMethodListItemIdealPaymentMethodIconsSquareLightFieldPng2X)
-}
-
-// SetPng4X sets the Png4X field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodListItemIdealPaymentMethodIconsSquareLight) SetPng4X(png4X string) {
-	p.Png4X = png4X
-	p.require(paymentMethodListItemIdealPaymentMethodIconsSquareLightFieldPng4X)
-}
-
-// SetSvg sets the Svg field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodListItemIdealPaymentMethodIconsSquareLight) SetSvg(svg string) {
-	p.Svg = svg
-	p.require(paymentMethodListItemIdealPaymentMethodIconsSquareLightFieldSvg)
-}
-
-func (p *PaymentMethodListItemIdealPaymentMethodIconsSquareLight) UnmarshalJSON(data []byte) error {
-	type unmarshaler PaymentMethodListItemIdealPaymentMethodIconsSquareLight
-	var value unmarshaler
-	if err := json.Unmarshal(data, &value); err != nil {
-		return err
-	}
-	*p = PaymentMethodListItemIdealPaymentMethodIconsSquareLight(value)
-	extraProperties, err := internal.ExtractExtraProperties(data, *p)
-	if err != nil {
-		return err
-	}
-	p.extraProperties = extraProperties
-	p.rawJSON = json.RawMessage(data)
-	return nil
-}
-
-func (p *PaymentMethodListItemIdealPaymentMethodIconsSquareLight) MarshalJSON() ([]byte, error) {
-	type embed PaymentMethodListItemIdealPaymentMethodIconsSquareLight
-	var marshaler = struct {
-		embed
-	}{
-		embed: embed(*p),
-	}
-	explicitMarshaler := internal.HandleExplicitFields(marshaler, p.explicitFields)
-	return json.Marshal(explicitMarshaler)
-}
-
-func (p *PaymentMethodListItemIdealPaymentMethodIconsSquareLight) String() string {
-	if p == nil {
-		return "<nil>"
-	}
-	if len(p.rawJSON) > 0 {
-		if value, err := internal.StringifyJSON(p.rawJSON); err == nil {
-			return value
-		}
-	}
-	if value, err := internal.StringifyJSON(p); err == nil {
-		return value
-	}
-	return fmt.Sprintf("%#v", p)
-}
-
-var (
-	paymentMethodListItemIdealPaymentMethodIdealFieldBank = big.NewInt(1 << 0)
-	paymentMethodListItemIdealPaymentMethodIdealFieldBic  = big.NewInt(1 << 1)
-)
-
-// paymentMethodListItemIdealPaymentMethodIdealNullableFields maps the wire names of PaymentMethodListItemIdealPaymentMethodIdeal's nullable fields (required or optional) to their field bits.
-var paymentMethodListItemIdealPaymentMethodIdealNullableFields = map[string]*big.Int{
-	"bank": paymentMethodListItemIdealPaymentMethodIdealFieldBank,
-	"bic":  paymentMethodListItemIdealPaymentMethodIdealFieldBic,
-}
-
-// The iDEAL-specific details for this payment method, including bank name and BIC.
-type PaymentMethodListItemIdealPaymentMethodIdeal struct {
-	// The name of the customer's bank used for the iDEAL transaction. Null if not available.
-	Bank *string `json:"bank,omitempty" url:"bank,omitempty"`
-	// The Bank Identifier Code (BIC/SWIFT) of the customer's bank. Null if not available.
-	Bic *string `json:"bic,omitempty" url:"bic,omitempty"`
-
-	// Private bitmask of fields set to an explicit value and therefore not to be omitted
-	explicitFields *big.Int `json:"-" url:"-"`
-
-	extraProperties map[string]interface{}
-	rawJSON         json.RawMessage
-}
-
-func (p *PaymentMethodListItemIdealPaymentMethodIdeal) GetBank() *string {
-	if p == nil {
-		return nil
-	}
-	return p.Bank
-}
-
-func (p *PaymentMethodListItemIdealPaymentMethodIdeal) GetBic() *string {
-	if p == nil {
-		return nil
-	}
-	return p.Bic
-}
-
-func (p *PaymentMethodListItemIdealPaymentMethodIdeal) GetExtraProperties() map[string]interface{} {
-	if p == nil {
-		return nil
-	}
-	return p.extraProperties
-}
-
-func (p *PaymentMethodListItemIdealPaymentMethodIdeal) require(field *big.Int) {
-	next := new(big.Int)
-	if p.explicitFields != nil {
-		next.Set(p.explicitFields)
-	}
-	next.Or(next, field)
-	p.explicitFields = next
-}
-
-// SetBank sets the Bank field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodListItemIdealPaymentMethodIdeal) SetBank(bank *string) {
-	p.Bank = bank
-	p.require(paymentMethodListItemIdealPaymentMethodIdealFieldBank)
-}
-
-// SetBic sets the Bic field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodListItemIdealPaymentMethodIdeal) SetBic(bic *string) {
-	p.Bic = bic
-	p.require(paymentMethodListItemIdealPaymentMethodIdealFieldBic)
-}
-
-func (p *PaymentMethodListItemIdealPaymentMethodIdeal) UnmarshalJSON(data []byte) error {
-	type unmarshaler PaymentMethodListItemIdealPaymentMethodIdeal
-	var value unmarshaler
-	if err := json.Unmarshal(data, &value); err != nil {
-		return err
-	}
-	*p = PaymentMethodListItemIdealPaymentMethodIdeal(value)
-	extraProperties, err := internal.ExtractExtraProperties(data, *p)
-	if err != nil {
-		return err
-	}
-	p.extraProperties = extraProperties
-	presentFields, err := internal.ExplicitFieldsFromJSON(data, paymentMethodListItemIdealPaymentMethodIdealNullableFields)
-	if err != nil {
-		return err
-	}
-	if presentFields != nil {
-		p.require(presentFields)
-	}
-	p.rawJSON = json.RawMessage(data)
-	return nil
-}
-
-func (p *PaymentMethodListItemIdealPaymentMethodIdeal) MarshalJSON() ([]byte, error) {
-	type embed PaymentMethodListItemIdealPaymentMethodIdeal
-	var marshaler = struct {
-		embed
-	}{
-		embed: embed(*p),
-	}
-	explicitMarshaler := internal.HandleExplicitFields(marshaler, p.explicitFields)
-	return json.Marshal(explicitMarshaler)
-}
-
-func (p *PaymentMethodListItemIdealPaymentMethodIdeal) String() string {
-	if p == nil {
-		return "<nil>"
-	}
-	if len(p.rawJSON) > 0 {
-		if value, err := internal.StringifyJSON(p.rawJSON); err == nil {
-			return value
-		}
-	}
-	if value, err := internal.StringifyJSON(p); err == nil {
-		return value
-	}
-	return fmt.Sprintf("%#v", p)
-}
-
-var (
-	paymentMethodListItemSepaDebitPaymentMethodFieldCreatedAt         = big.NewInt(1 << 0)
-	paymentMethodListItemSepaDebitPaymentMethodFieldIcons             = big.NewInt(1 << 1)
-	paymentMethodListItemSepaDebitPaymentMethodFieldID                = big.NewInt(1 << 2)
-	paymentMethodListItemSepaDebitPaymentMethodFieldPaymentMethodType = big.NewInt(1 << 3)
-	paymentMethodListItemSepaDebitPaymentMethodFieldSepaDebit         = big.NewInt(1 << 4)
-)
-
-// A saved SEPA Direct Debit payment method, including the bank code, country, and last four IBAN digits.
-type PaymentMethodListItemSepaDebitPaymentMethod struct {
-	// The time of the event in ISO 8601 UTC format with millisecond precision
-	CreatedAt time.Time `json:"created_at" url:"created_at"`
-	// Every rendition of the icon to display this payment method with. A saved card carries its brand's icon (Visa, Mastercard, ...) rather than the generic card art.
-	Icons *PaymentMethodListItemSepaDebitPaymentMethodIcons `json:"icons" url:"icons"`
-	// Represents a unique identifier that is Base64 obfuscated. It is often used to refetch an object or as key for a cache. The ID type appears in a JSON response as a String; however, it is not intended to be human-readable. When expected as an input type, any string (such as `"VXNlci0xMA=="`) or integer (such as `4`) input value will be accepted as an ID.
-	ID string `json:"id" url:"id"`
-	// The type of payment instrument stored on file (e.g., card, us_bank_account, cashapp, ideal, sepa_debit).
-	PaymentMethodType PaymentMethodTypes `json:"payment_method_type" url:"payment_method_type"`
-	// The SEPA Direct Debit-specific details for this payment method, including bank code and last four IBAN digits.
-	SepaDebit *PaymentMethodListItemSepaDebitPaymentMethodSepaDebit `json:"sepa_debit" url:"sepa_debit"`
-
-	// Private bitmask of fields set to an explicit value and therefore not to be omitted
-	explicitFields *big.Int `json:"-" url:"-"`
-
-	extraProperties map[string]interface{}
-	rawJSON         json.RawMessage
-}
-
-func (p *PaymentMethodListItemSepaDebitPaymentMethod) GetCreatedAt() time.Time {
-	if p == nil {
-		return time.Time{}
-	}
-	return p.CreatedAt
-}
-
-func (p *PaymentMethodListItemSepaDebitPaymentMethod) GetIcons() *PaymentMethodListItemSepaDebitPaymentMethodIcons {
-	if p == nil {
-		return nil
-	}
-	return p.Icons
-}
-
-func (p *PaymentMethodListItemSepaDebitPaymentMethod) GetID() string {
-	if p == nil {
-		return ""
-	}
-	return p.ID
-}
-
-func (p *PaymentMethodListItemSepaDebitPaymentMethod) GetPaymentMethodType() PaymentMethodTypes {
-	if p == nil {
-		return ""
-	}
-	return p.PaymentMethodType
-}
-
-func (p *PaymentMethodListItemSepaDebitPaymentMethod) GetSepaDebit() *PaymentMethodListItemSepaDebitPaymentMethodSepaDebit {
-	if p == nil {
-		return nil
-	}
-	return p.SepaDebit
-}
-
-func (p *PaymentMethodListItemSepaDebitPaymentMethod) GetExtraProperties() map[string]interface{} {
-	if p == nil {
-		return nil
-	}
-	return p.extraProperties
-}
-
-func (p *PaymentMethodListItemSepaDebitPaymentMethod) require(field *big.Int) {
-	next := new(big.Int)
-	if p.explicitFields != nil {
-		next.Set(p.explicitFields)
-	}
-	next.Or(next, field)
-	p.explicitFields = next
-}
-
-// SetCreatedAt sets the CreatedAt field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodListItemSepaDebitPaymentMethod) SetCreatedAt(createdAt time.Time) {
-	p.CreatedAt = createdAt
-	p.require(paymentMethodListItemSepaDebitPaymentMethodFieldCreatedAt)
-}
-
-// SetIcons sets the Icons field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodListItemSepaDebitPaymentMethod) SetIcons(icons *PaymentMethodListItemSepaDebitPaymentMethodIcons) {
-	p.Icons = icons
-	p.require(paymentMethodListItemSepaDebitPaymentMethodFieldIcons)
-}
-
-// SetID sets the ID field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodListItemSepaDebitPaymentMethod) SetID(id string) {
-	p.ID = id
-	p.require(paymentMethodListItemSepaDebitPaymentMethodFieldID)
-}
-
-// SetPaymentMethodType sets the PaymentMethodType field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodListItemSepaDebitPaymentMethod) SetPaymentMethodType(paymentMethodType PaymentMethodTypes) {
-	p.PaymentMethodType = paymentMethodType
-	p.require(paymentMethodListItemSepaDebitPaymentMethodFieldPaymentMethodType)
-}
-
-// SetSepaDebit sets the SepaDebit field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodListItemSepaDebitPaymentMethod) SetSepaDebit(sepaDebit *PaymentMethodListItemSepaDebitPaymentMethodSepaDebit) {
-	p.SepaDebit = sepaDebit
-	p.require(paymentMethodListItemSepaDebitPaymentMethodFieldSepaDebit)
-}
-
-func (p *PaymentMethodListItemSepaDebitPaymentMethod) UnmarshalJSON(data []byte) error {
-	type embed PaymentMethodListItemSepaDebitPaymentMethod
-	var unmarshaler = struct {
-		embed
-		CreatedAt *internal.DateTime `json:"created_at"`
-	}{
-		embed: embed(*p),
-	}
-	if err := json.Unmarshal(data, &unmarshaler); err != nil {
-		return err
-	}
-	*p = PaymentMethodListItemSepaDebitPaymentMethod(unmarshaler.embed)
-	p.CreatedAt = unmarshaler.CreatedAt.Time()
-	extraProperties, err := internal.ExtractExtraProperties(data, *p)
-	if err != nil {
-		return err
-	}
-	p.extraProperties = extraProperties
-	p.rawJSON = json.RawMessage(data)
-	return nil
-}
-
-func (p *PaymentMethodListItemSepaDebitPaymentMethod) MarshalJSON() ([]byte, error) {
-	type embed PaymentMethodListItemSepaDebitPaymentMethod
-	var marshaler = struct {
-		embed
-		CreatedAt *internal.DateTime `json:"created_at"`
-	}{
-		embed:     embed(*p),
-		CreatedAt: internal.NewDateTime(p.CreatedAt),
-	}
-	explicitMarshaler := internal.HandleExplicitFields(marshaler, p.explicitFields)
-	return json.Marshal(explicitMarshaler)
-}
-
-func (p *PaymentMethodListItemSepaDebitPaymentMethod) String() string {
-	if p == nil {
-		return "<nil>"
-	}
-	if len(p.rawJSON) > 0 {
-		if value, err := internal.StringifyJSON(p.rawJSON); err == nil {
-			return value
-		}
-	}
-	if value, err := internal.StringifyJSON(p); err == nil {
-		return value
-	}
-	return fmt.Sprintf("%#v", p)
-}
-
-var (
-	paymentMethodListItemSepaDebitPaymentMethodIconsFieldCard   = big.NewInt(1 << 0)
-	paymentMethodListItemSepaDebitPaymentMethodIconsFieldSquare = big.NewInt(1 << 1)
-)
-
-// Every rendition of the icon to display this payment method with. A saved card carries its brand's icon (Visa, Mastercard, ...) rather than the generic card art.
-type PaymentMethodListItemSepaDebitPaymentMethodIcons struct {
-	// The credit-card-proportioned tile (48x30).
-	Card *PaymentMethodListItemSepaDebitPaymentMethodIconsCard `json:"card" url:"card"`
-	// The square tile (32x32).
-	Square *PaymentMethodListItemSepaDebitPaymentMethodIconsSquare `json:"square" url:"square"`
-
-	// Private bitmask of fields set to an explicit value and therefore not to be omitted
-	explicitFields *big.Int `json:"-" url:"-"`
-
-	extraProperties map[string]interface{}
-	rawJSON         json.RawMessage
-}
-
-func (p *PaymentMethodListItemSepaDebitPaymentMethodIcons) GetCard() *PaymentMethodListItemSepaDebitPaymentMethodIconsCard {
-	if p == nil {
-		return nil
-	}
-	return p.Card
-}
-
-func (p *PaymentMethodListItemSepaDebitPaymentMethodIcons) GetSquare() *PaymentMethodListItemSepaDebitPaymentMethodIconsSquare {
-	if p == nil {
-		return nil
-	}
-	return p.Square
-}
-
-func (p *PaymentMethodListItemSepaDebitPaymentMethodIcons) GetExtraProperties() map[string]interface{} {
-	if p == nil {
-		return nil
-	}
-	return p.extraProperties
-}
-
-func (p *PaymentMethodListItemSepaDebitPaymentMethodIcons) require(field *big.Int) {
-	next := new(big.Int)
-	if p.explicitFields != nil {
-		next.Set(p.explicitFields)
-	}
-	next.Or(next, field)
-	p.explicitFields = next
-}
-
-// SetCard sets the Card field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodListItemSepaDebitPaymentMethodIcons) SetCard(card *PaymentMethodListItemSepaDebitPaymentMethodIconsCard) {
-	p.Card = card
-	p.require(paymentMethodListItemSepaDebitPaymentMethodIconsFieldCard)
-}
-
-// SetSquare sets the Square field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodListItemSepaDebitPaymentMethodIcons) SetSquare(square *PaymentMethodListItemSepaDebitPaymentMethodIconsSquare) {
-	p.Square = square
-	p.require(paymentMethodListItemSepaDebitPaymentMethodIconsFieldSquare)
-}
-
-func (p *PaymentMethodListItemSepaDebitPaymentMethodIcons) UnmarshalJSON(data []byte) error {
-	type unmarshaler PaymentMethodListItemSepaDebitPaymentMethodIcons
-	var value unmarshaler
-	if err := json.Unmarshal(data, &value); err != nil {
-		return err
-	}
-	*p = PaymentMethodListItemSepaDebitPaymentMethodIcons(value)
-	extraProperties, err := internal.ExtractExtraProperties(data, *p)
-	if err != nil {
-		return err
-	}
-	p.extraProperties = extraProperties
-	p.rawJSON = json.RawMessage(data)
-	return nil
-}
-
-func (p *PaymentMethodListItemSepaDebitPaymentMethodIcons) MarshalJSON() ([]byte, error) {
-	type embed PaymentMethodListItemSepaDebitPaymentMethodIcons
-	var marshaler = struct {
-		embed
-	}{
-		embed: embed(*p),
-	}
-	explicitMarshaler := internal.HandleExplicitFields(marshaler, p.explicitFields)
-	return json.Marshal(explicitMarshaler)
-}
-
-func (p *PaymentMethodListItemSepaDebitPaymentMethodIcons) String() string {
-	if p == nil {
-		return "<nil>"
-	}
-	if len(p.rawJSON) > 0 {
-		if value, err := internal.StringifyJSON(p.rawJSON); err == nil {
-			return value
-		}
-	}
-	if value, err := internal.StringifyJSON(p); err == nil {
-		return value
-	}
-	return fmt.Sprintf("%#v", p)
-}
-
-var (
-	paymentMethodListItemSepaDebitPaymentMethodIconsCardFieldDark  = big.NewInt(1 << 0)
-	paymentMethodListItemSepaDebitPaymentMethodIconsCardFieldLight = big.NewInt(1 << 1)
-)
-
-// The credit-card-proportioned tile (48x30).
-type PaymentMethodListItemSepaDebitPaymentMethodIconsCard struct {
-	// The colorway for dark surfaces.
-	Dark *PaymentMethodListItemSepaDebitPaymentMethodIconsCardDark `json:"dark" url:"dark"`
-	// The colorway for light surfaces.
-	Light *PaymentMethodListItemSepaDebitPaymentMethodIconsCardLight `json:"light" url:"light"`
-
-	// Private bitmask of fields set to an explicit value and therefore not to be omitted
-	explicitFields *big.Int `json:"-" url:"-"`
-
-	extraProperties map[string]interface{}
-	rawJSON         json.RawMessage
-}
-
-func (p *PaymentMethodListItemSepaDebitPaymentMethodIconsCard) GetDark() *PaymentMethodListItemSepaDebitPaymentMethodIconsCardDark {
-	if p == nil {
-		return nil
-	}
-	return p.Dark
-}
-
-func (p *PaymentMethodListItemSepaDebitPaymentMethodIconsCard) GetLight() *PaymentMethodListItemSepaDebitPaymentMethodIconsCardLight {
-	if p == nil {
-		return nil
-	}
-	return p.Light
-}
-
-func (p *PaymentMethodListItemSepaDebitPaymentMethodIconsCard) GetExtraProperties() map[string]interface{} {
-	if p == nil {
-		return nil
-	}
-	return p.extraProperties
-}
-
-func (p *PaymentMethodListItemSepaDebitPaymentMethodIconsCard) require(field *big.Int) {
-	next := new(big.Int)
-	if p.explicitFields != nil {
-		next.Set(p.explicitFields)
-	}
-	next.Or(next, field)
-	p.explicitFields = next
-}
-
-// SetDark sets the Dark field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodListItemSepaDebitPaymentMethodIconsCard) SetDark(dark *PaymentMethodListItemSepaDebitPaymentMethodIconsCardDark) {
-	p.Dark = dark
-	p.require(paymentMethodListItemSepaDebitPaymentMethodIconsCardFieldDark)
-}
-
-// SetLight sets the Light field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodListItemSepaDebitPaymentMethodIconsCard) SetLight(light *PaymentMethodListItemSepaDebitPaymentMethodIconsCardLight) {
-	p.Light = light
-	p.require(paymentMethodListItemSepaDebitPaymentMethodIconsCardFieldLight)
-}
-
-func (p *PaymentMethodListItemSepaDebitPaymentMethodIconsCard) UnmarshalJSON(data []byte) error {
-	type unmarshaler PaymentMethodListItemSepaDebitPaymentMethodIconsCard
-	var value unmarshaler
-	if err := json.Unmarshal(data, &value); err != nil {
-		return err
-	}
-	*p = PaymentMethodListItemSepaDebitPaymentMethodIconsCard(value)
-	extraProperties, err := internal.ExtractExtraProperties(data, *p)
-	if err != nil {
-		return err
-	}
-	p.extraProperties = extraProperties
-	p.rawJSON = json.RawMessage(data)
-	return nil
-}
-
-func (p *PaymentMethodListItemSepaDebitPaymentMethodIconsCard) MarshalJSON() ([]byte, error) {
-	type embed PaymentMethodListItemSepaDebitPaymentMethodIconsCard
-	var marshaler = struct {
-		embed
-	}{
-		embed: embed(*p),
-	}
-	explicitMarshaler := internal.HandleExplicitFields(marshaler, p.explicitFields)
-	return json.Marshal(explicitMarshaler)
-}
-
-func (p *PaymentMethodListItemSepaDebitPaymentMethodIconsCard) String() string {
-	if p == nil {
-		return "<nil>"
-	}
-	if len(p.rawJSON) > 0 {
-		if value, err := internal.StringifyJSON(p.rawJSON); err == nil {
-			return value
-		}
-	}
-	if value, err := internal.StringifyJSON(p); err == nil {
-		return value
-	}
-	return fmt.Sprintf("%#v", p)
-}
-
-var (
-	paymentMethodListItemSepaDebitPaymentMethodIconsCardDarkFieldPng1X = big.NewInt(1 << 0)
-	paymentMethodListItemSepaDebitPaymentMethodIconsCardDarkFieldPng2X = big.NewInt(1 << 1)
-	paymentMethodListItemSepaDebitPaymentMethodIconsCardDarkFieldPng4X = big.NewInt(1 << 2)
-	paymentMethodListItemSepaDebitPaymentMethodIconsCardDarkFieldSvg   = big.NewInt(1 << 3)
-)
-
-// The colorway for dark surfaces.
-type PaymentMethodListItemSepaDebitPaymentMethodIconsCardDark struct {
-	// Raster fallback at the shape's native size.
-	Png1X string `json:"png_1x" url:"png_1x"`
-	// Raster fallback at double density.
-	Png2X string `json:"png_2x" url:"png_2x"`
-	// Raster fallback at quadruple density.
-	Png4X string `json:"png_4x" url:"png_4x"`
-	// The vector file. Prefer this everywhere SVG renders.
-	Svg string `json:"svg" url:"svg"`
-
-	// Private bitmask of fields set to an explicit value and therefore not to be omitted
-	explicitFields *big.Int `json:"-" url:"-"`
-
-	extraProperties map[string]interface{}
-	rawJSON         json.RawMessage
-}
-
-func (p *PaymentMethodListItemSepaDebitPaymentMethodIconsCardDark) GetPng1X() string {
-	if p == nil {
-		return ""
-	}
-	return p.Png1X
-}
-
-func (p *PaymentMethodListItemSepaDebitPaymentMethodIconsCardDark) GetPng2X() string {
-	if p == nil {
-		return ""
-	}
-	return p.Png2X
-}
-
-func (p *PaymentMethodListItemSepaDebitPaymentMethodIconsCardDark) GetPng4X() string {
-	if p == nil {
-		return ""
-	}
-	return p.Png4X
-}
-
-func (p *PaymentMethodListItemSepaDebitPaymentMethodIconsCardDark) GetSvg() string {
-	if p == nil {
-		return ""
-	}
-	return p.Svg
-}
-
-func (p *PaymentMethodListItemSepaDebitPaymentMethodIconsCardDark) GetExtraProperties() map[string]interface{} {
-	if p == nil {
-		return nil
-	}
-	return p.extraProperties
-}
-
-func (p *PaymentMethodListItemSepaDebitPaymentMethodIconsCardDark) require(field *big.Int) {
-	next := new(big.Int)
-	if p.explicitFields != nil {
-		next.Set(p.explicitFields)
-	}
-	next.Or(next, field)
-	p.explicitFields = next
-}
-
-// SetPng1X sets the Png1X field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodListItemSepaDebitPaymentMethodIconsCardDark) SetPng1X(png1X string) {
-	p.Png1X = png1X
-	p.require(paymentMethodListItemSepaDebitPaymentMethodIconsCardDarkFieldPng1X)
-}
-
-// SetPng2X sets the Png2X field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodListItemSepaDebitPaymentMethodIconsCardDark) SetPng2X(png2X string) {
-	p.Png2X = png2X
-	p.require(paymentMethodListItemSepaDebitPaymentMethodIconsCardDarkFieldPng2X)
-}
-
-// SetPng4X sets the Png4X field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodListItemSepaDebitPaymentMethodIconsCardDark) SetPng4X(png4X string) {
-	p.Png4X = png4X
-	p.require(paymentMethodListItemSepaDebitPaymentMethodIconsCardDarkFieldPng4X)
-}
-
-// SetSvg sets the Svg field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodListItemSepaDebitPaymentMethodIconsCardDark) SetSvg(svg string) {
-	p.Svg = svg
-	p.require(paymentMethodListItemSepaDebitPaymentMethodIconsCardDarkFieldSvg)
-}
-
-func (p *PaymentMethodListItemSepaDebitPaymentMethodIconsCardDark) UnmarshalJSON(data []byte) error {
-	type unmarshaler PaymentMethodListItemSepaDebitPaymentMethodIconsCardDark
-	var value unmarshaler
-	if err := json.Unmarshal(data, &value); err != nil {
-		return err
-	}
-	*p = PaymentMethodListItemSepaDebitPaymentMethodIconsCardDark(value)
-	extraProperties, err := internal.ExtractExtraProperties(data, *p)
-	if err != nil {
-		return err
-	}
-	p.extraProperties = extraProperties
-	p.rawJSON = json.RawMessage(data)
-	return nil
-}
-
-func (p *PaymentMethodListItemSepaDebitPaymentMethodIconsCardDark) MarshalJSON() ([]byte, error) {
-	type embed PaymentMethodListItemSepaDebitPaymentMethodIconsCardDark
-	var marshaler = struct {
-		embed
-	}{
-		embed: embed(*p),
-	}
-	explicitMarshaler := internal.HandleExplicitFields(marshaler, p.explicitFields)
-	return json.Marshal(explicitMarshaler)
-}
-
-func (p *PaymentMethodListItemSepaDebitPaymentMethodIconsCardDark) String() string {
-	if p == nil {
-		return "<nil>"
-	}
-	if len(p.rawJSON) > 0 {
-		if value, err := internal.StringifyJSON(p.rawJSON); err == nil {
-			return value
-		}
-	}
-	if value, err := internal.StringifyJSON(p); err == nil {
-		return value
-	}
-	return fmt.Sprintf("%#v", p)
-}
-
-var (
-	paymentMethodListItemSepaDebitPaymentMethodIconsCardLightFieldPng1X = big.NewInt(1 << 0)
-	paymentMethodListItemSepaDebitPaymentMethodIconsCardLightFieldPng2X = big.NewInt(1 << 1)
-	paymentMethodListItemSepaDebitPaymentMethodIconsCardLightFieldPng4X = big.NewInt(1 << 2)
-	paymentMethodListItemSepaDebitPaymentMethodIconsCardLightFieldSvg   = big.NewInt(1 << 3)
-)
-
-// The colorway for light surfaces.
-type PaymentMethodListItemSepaDebitPaymentMethodIconsCardLight struct {
-	// Raster fallback at the shape's native size.
-	Png1X string `json:"png_1x" url:"png_1x"`
-	// Raster fallback at double density.
-	Png2X string `json:"png_2x" url:"png_2x"`
-	// Raster fallback at quadruple density.
-	Png4X string `json:"png_4x" url:"png_4x"`
-	// The vector file. Prefer this everywhere SVG renders.
-	Svg string `json:"svg" url:"svg"`
-
-	// Private bitmask of fields set to an explicit value and therefore not to be omitted
-	explicitFields *big.Int `json:"-" url:"-"`
-
-	extraProperties map[string]interface{}
-	rawJSON         json.RawMessage
-}
-
-func (p *PaymentMethodListItemSepaDebitPaymentMethodIconsCardLight) GetPng1X() string {
-	if p == nil {
-		return ""
-	}
-	return p.Png1X
-}
-
-func (p *PaymentMethodListItemSepaDebitPaymentMethodIconsCardLight) GetPng2X() string {
-	if p == nil {
-		return ""
-	}
-	return p.Png2X
-}
-
-func (p *PaymentMethodListItemSepaDebitPaymentMethodIconsCardLight) GetPng4X() string {
-	if p == nil {
-		return ""
-	}
-	return p.Png4X
-}
-
-func (p *PaymentMethodListItemSepaDebitPaymentMethodIconsCardLight) GetSvg() string {
-	if p == nil {
-		return ""
-	}
-	return p.Svg
-}
-
-func (p *PaymentMethodListItemSepaDebitPaymentMethodIconsCardLight) GetExtraProperties() map[string]interface{} {
-	if p == nil {
-		return nil
-	}
-	return p.extraProperties
-}
-
-func (p *PaymentMethodListItemSepaDebitPaymentMethodIconsCardLight) require(field *big.Int) {
-	next := new(big.Int)
-	if p.explicitFields != nil {
-		next.Set(p.explicitFields)
-	}
-	next.Or(next, field)
-	p.explicitFields = next
-}
-
-// SetPng1X sets the Png1X field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodListItemSepaDebitPaymentMethodIconsCardLight) SetPng1X(png1X string) {
-	p.Png1X = png1X
-	p.require(paymentMethodListItemSepaDebitPaymentMethodIconsCardLightFieldPng1X)
-}
-
-// SetPng2X sets the Png2X field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodListItemSepaDebitPaymentMethodIconsCardLight) SetPng2X(png2X string) {
-	p.Png2X = png2X
-	p.require(paymentMethodListItemSepaDebitPaymentMethodIconsCardLightFieldPng2X)
-}
-
-// SetPng4X sets the Png4X field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodListItemSepaDebitPaymentMethodIconsCardLight) SetPng4X(png4X string) {
-	p.Png4X = png4X
-	p.require(paymentMethodListItemSepaDebitPaymentMethodIconsCardLightFieldPng4X)
-}
-
-// SetSvg sets the Svg field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodListItemSepaDebitPaymentMethodIconsCardLight) SetSvg(svg string) {
-	p.Svg = svg
-	p.require(paymentMethodListItemSepaDebitPaymentMethodIconsCardLightFieldSvg)
-}
-
-func (p *PaymentMethodListItemSepaDebitPaymentMethodIconsCardLight) UnmarshalJSON(data []byte) error {
-	type unmarshaler PaymentMethodListItemSepaDebitPaymentMethodIconsCardLight
-	var value unmarshaler
-	if err := json.Unmarshal(data, &value); err != nil {
-		return err
-	}
-	*p = PaymentMethodListItemSepaDebitPaymentMethodIconsCardLight(value)
-	extraProperties, err := internal.ExtractExtraProperties(data, *p)
-	if err != nil {
-		return err
-	}
-	p.extraProperties = extraProperties
-	p.rawJSON = json.RawMessage(data)
-	return nil
-}
-
-func (p *PaymentMethodListItemSepaDebitPaymentMethodIconsCardLight) MarshalJSON() ([]byte, error) {
-	type embed PaymentMethodListItemSepaDebitPaymentMethodIconsCardLight
-	var marshaler = struct {
-		embed
-	}{
-		embed: embed(*p),
-	}
-	explicitMarshaler := internal.HandleExplicitFields(marshaler, p.explicitFields)
-	return json.Marshal(explicitMarshaler)
-}
-
-func (p *PaymentMethodListItemSepaDebitPaymentMethodIconsCardLight) String() string {
-	if p == nil {
-		return "<nil>"
-	}
-	if len(p.rawJSON) > 0 {
-		if value, err := internal.StringifyJSON(p.rawJSON); err == nil {
-			return value
-		}
-	}
-	if value, err := internal.StringifyJSON(p); err == nil {
-		return value
-	}
-	return fmt.Sprintf("%#v", p)
-}
-
-var (
-	paymentMethodListItemSepaDebitPaymentMethodIconsSquareFieldDark  = big.NewInt(1 << 0)
-	paymentMethodListItemSepaDebitPaymentMethodIconsSquareFieldLight = big.NewInt(1 << 1)
-)
-
-// The square tile (32x32).
-type PaymentMethodListItemSepaDebitPaymentMethodIconsSquare struct {
-	// The colorway for dark surfaces.
-	Dark *PaymentMethodListItemSepaDebitPaymentMethodIconsSquareDark `json:"dark" url:"dark"`
-	// The colorway for light surfaces.
-	Light *PaymentMethodListItemSepaDebitPaymentMethodIconsSquareLight `json:"light" url:"light"`
-
-	// Private bitmask of fields set to an explicit value and therefore not to be omitted
-	explicitFields *big.Int `json:"-" url:"-"`
-
-	extraProperties map[string]interface{}
-	rawJSON         json.RawMessage
-}
-
-func (p *PaymentMethodListItemSepaDebitPaymentMethodIconsSquare) GetDark() *PaymentMethodListItemSepaDebitPaymentMethodIconsSquareDark {
-	if p == nil {
-		return nil
-	}
-	return p.Dark
-}
-
-func (p *PaymentMethodListItemSepaDebitPaymentMethodIconsSquare) GetLight() *PaymentMethodListItemSepaDebitPaymentMethodIconsSquareLight {
-	if p == nil {
-		return nil
-	}
-	return p.Light
-}
-
-func (p *PaymentMethodListItemSepaDebitPaymentMethodIconsSquare) GetExtraProperties() map[string]interface{} {
-	if p == nil {
-		return nil
-	}
-	return p.extraProperties
-}
-
-func (p *PaymentMethodListItemSepaDebitPaymentMethodIconsSquare) require(field *big.Int) {
-	next := new(big.Int)
-	if p.explicitFields != nil {
-		next.Set(p.explicitFields)
-	}
-	next.Or(next, field)
-	p.explicitFields = next
-}
-
-// SetDark sets the Dark field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodListItemSepaDebitPaymentMethodIconsSquare) SetDark(dark *PaymentMethodListItemSepaDebitPaymentMethodIconsSquareDark) {
-	p.Dark = dark
-	p.require(paymentMethodListItemSepaDebitPaymentMethodIconsSquareFieldDark)
-}
-
-// SetLight sets the Light field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodListItemSepaDebitPaymentMethodIconsSquare) SetLight(light *PaymentMethodListItemSepaDebitPaymentMethodIconsSquareLight) {
-	p.Light = light
-	p.require(paymentMethodListItemSepaDebitPaymentMethodIconsSquareFieldLight)
-}
-
-func (p *PaymentMethodListItemSepaDebitPaymentMethodIconsSquare) UnmarshalJSON(data []byte) error {
-	type unmarshaler PaymentMethodListItemSepaDebitPaymentMethodIconsSquare
-	var value unmarshaler
-	if err := json.Unmarshal(data, &value); err != nil {
-		return err
-	}
-	*p = PaymentMethodListItemSepaDebitPaymentMethodIconsSquare(value)
-	extraProperties, err := internal.ExtractExtraProperties(data, *p)
-	if err != nil {
-		return err
-	}
-	p.extraProperties = extraProperties
-	p.rawJSON = json.RawMessage(data)
-	return nil
-}
-
-func (p *PaymentMethodListItemSepaDebitPaymentMethodIconsSquare) MarshalJSON() ([]byte, error) {
-	type embed PaymentMethodListItemSepaDebitPaymentMethodIconsSquare
-	var marshaler = struct {
-		embed
-	}{
-		embed: embed(*p),
-	}
-	explicitMarshaler := internal.HandleExplicitFields(marshaler, p.explicitFields)
-	return json.Marshal(explicitMarshaler)
-}
-
-func (p *PaymentMethodListItemSepaDebitPaymentMethodIconsSquare) String() string {
-	if p == nil {
-		return "<nil>"
-	}
-	if len(p.rawJSON) > 0 {
-		if value, err := internal.StringifyJSON(p.rawJSON); err == nil {
-			return value
-		}
-	}
-	if value, err := internal.StringifyJSON(p); err == nil {
-		return value
-	}
-	return fmt.Sprintf("%#v", p)
-}
-
-var (
-	paymentMethodListItemSepaDebitPaymentMethodIconsSquareDarkFieldPng1X = big.NewInt(1 << 0)
-	paymentMethodListItemSepaDebitPaymentMethodIconsSquareDarkFieldPng2X = big.NewInt(1 << 1)
-	paymentMethodListItemSepaDebitPaymentMethodIconsSquareDarkFieldPng4X = big.NewInt(1 << 2)
-	paymentMethodListItemSepaDebitPaymentMethodIconsSquareDarkFieldSvg   = big.NewInt(1 << 3)
-)
-
-// The colorway for dark surfaces.
-type PaymentMethodListItemSepaDebitPaymentMethodIconsSquareDark struct {
-	// Raster fallback at the shape's native size.
-	Png1X string `json:"png_1x" url:"png_1x"`
-	// Raster fallback at double density.
-	Png2X string `json:"png_2x" url:"png_2x"`
-	// Raster fallback at quadruple density.
-	Png4X string `json:"png_4x" url:"png_4x"`
-	// The vector file. Prefer this everywhere SVG renders.
-	Svg string `json:"svg" url:"svg"`
-
-	// Private bitmask of fields set to an explicit value and therefore not to be omitted
-	explicitFields *big.Int `json:"-" url:"-"`
-
-	extraProperties map[string]interface{}
-	rawJSON         json.RawMessage
-}
-
-func (p *PaymentMethodListItemSepaDebitPaymentMethodIconsSquareDark) GetPng1X() string {
-	if p == nil {
-		return ""
-	}
-	return p.Png1X
-}
-
-func (p *PaymentMethodListItemSepaDebitPaymentMethodIconsSquareDark) GetPng2X() string {
-	if p == nil {
-		return ""
-	}
-	return p.Png2X
-}
-
-func (p *PaymentMethodListItemSepaDebitPaymentMethodIconsSquareDark) GetPng4X() string {
-	if p == nil {
-		return ""
-	}
-	return p.Png4X
-}
-
-func (p *PaymentMethodListItemSepaDebitPaymentMethodIconsSquareDark) GetSvg() string {
-	if p == nil {
-		return ""
-	}
-	return p.Svg
-}
-
-func (p *PaymentMethodListItemSepaDebitPaymentMethodIconsSquareDark) GetExtraProperties() map[string]interface{} {
-	if p == nil {
-		return nil
-	}
-	return p.extraProperties
-}
-
-func (p *PaymentMethodListItemSepaDebitPaymentMethodIconsSquareDark) require(field *big.Int) {
-	next := new(big.Int)
-	if p.explicitFields != nil {
-		next.Set(p.explicitFields)
-	}
-	next.Or(next, field)
-	p.explicitFields = next
-}
-
-// SetPng1X sets the Png1X field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodListItemSepaDebitPaymentMethodIconsSquareDark) SetPng1X(png1X string) {
-	p.Png1X = png1X
-	p.require(paymentMethodListItemSepaDebitPaymentMethodIconsSquareDarkFieldPng1X)
-}
-
-// SetPng2X sets the Png2X field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodListItemSepaDebitPaymentMethodIconsSquareDark) SetPng2X(png2X string) {
-	p.Png2X = png2X
-	p.require(paymentMethodListItemSepaDebitPaymentMethodIconsSquareDarkFieldPng2X)
-}
-
-// SetPng4X sets the Png4X field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodListItemSepaDebitPaymentMethodIconsSquareDark) SetPng4X(png4X string) {
-	p.Png4X = png4X
-	p.require(paymentMethodListItemSepaDebitPaymentMethodIconsSquareDarkFieldPng4X)
-}
-
-// SetSvg sets the Svg field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodListItemSepaDebitPaymentMethodIconsSquareDark) SetSvg(svg string) {
-	p.Svg = svg
-	p.require(paymentMethodListItemSepaDebitPaymentMethodIconsSquareDarkFieldSvg)
-}
-
-func (p *PaymentMethodListItemSepaDebitPaymentMethodIconsSquareDark) UnmarshalJSON(data []byte) error {
-	type unmarshaler PaymentMethodListItemSepaDebitPaymentMethodIconsSquareDark
-	var value unmarshaler
-	if err := json.Unmarshal(data, &value); err != nil {
-		return err
-	}
-	*p = PaymentMethodListItemSepaDebitPaymentMethodIconsSquareDark(value)
-	extraProperties, err := internal.ExtractExtraProperties(data, *p)
-	if err != nil {
-		return err
-	}
-	p.extraProperties = extraProperties
-	p.rawJSON = json.RawMessage(data)
-	return nil
-}
-
-func (p *PaymentMethodListItemSepaDebitPaymentMethodIconsSquareDark) MarshalJSON() ([]byte, error) {
-	type embed PaymentMethodListItemSepaDebitPaymentMethodIconsSquareDark
-	var marshaler = struct {
-		embed
-	}{
-		embed: embed(*p),
-	}
-	explicitMarshaler := internal.HandleExplicitFields(marshaler, p.explicitFields)
-	return json.Marshal(explicitMarshaler)
-}
-
-func (p *PaymentMethodListItemSepaDebitPaymentMethodIconsSquareDark) String() string {
-	if p == nil {
-		return "<nil>"
-	}
-	if len(p.rawJSON) > 0 {
-		if value, err := internal.StringifyJSON(p.rawJSON); err == nil {
-			return value
-		}
-	}
-	if value, err := internal.StringifyJSON(p); err == nil {
-		return value
-	}
-	return fmt.Sprintf("%#v", p)
-}
-
-var (
-	paymentMethodListItemSepaDebitPaymentMethodIconsSquareLightFieldPng1X = big.NewInt(1 << 0)
-	paymentMethodListItemSepaDebitPaymentMethodIconsSquareLightFieldPng2X = big.NewInt(1 << 1)
-	paymentMethodListItemSepaDebitPaymentMethodIconsSquareLightFieldPng4X = big.NewInt(1 << 2)
-	paymentMethodListItemSepaDebitPaymentMethodIconsSquareLightFieldSvg   = big.NewInt(1 << 3)
-)
-
-// The colorway for light surfaces.
-type PaymentMethodListItemSepaDebitPaymentMethodIconsSquareLight struct {
-	// Raster fallback at the shape's native size.
-	Png1X string `json:"png_1x" url:"png_1x"`
-	// Raster fallback at double density.
-	Png2X string `json:"png_2x" url:"png_2x"`
-	// Raster fallback at quadruple density.
-	Png4X string `json:"png_4x" url:"png_4x"`
-	// The vector file. Prefer this everywhere SVG renders.
-	Svg string `json:"svg" url:"svg"`
-
-	// Private bitmask of fields set to an explicit value and therefore not to be omitted
-	explicitFields *big.Int `json:"-" url:"-"`
-
-	extraProperties map[string]interface{}
-	rawJSON         json.RawMessage
-}
-
-func (p *PaymentMethodListItemSepaDebitPaymentMethodIconsSquareLight) GetPng1X() string {
-	if p == nil {
-		return ""
-	}
-	return p.Png1X
-}
-
-func (p *PaymentMethodListItemSepaDebitPaymentMethodIconsSquareLight) GetPng2X() string {
-	if p == nil {
-		return ""
-	}
-	return p.Png2X
-}
-
-func (p *PaymentMethodListItemSepaDebitPaymentMethodIconsSquareLight) GetPng4X() string {
-	if p == nil {
-		return ""
-	}
-	return p.Png4X
-}
-
-func (p *PaymentMethodListItemSepaDebitPaymentMethodIconsSquareLight) GetSvg() string {
-	if p == nil {
-		return ""
-	}
-	return p.Svg
-}
-
-func (p *PaymentMethodListItemSepaDebitPaymentMethodIconsSquareLight) GetExtraProperties() map[string]interface{} {
-	if p == nil {
-		return nil
-	}
-	return p.extraProperties
-}
-
-func (p *PaymentMethodListItemSepaDebitPaymentMethodIconsSquareLight) require(field *big.Int) {
-	next := new(big.Int)
-	if p.explicitFields != nil {
-		next.Set(p.explicitFields)
-	}
-	next.Or(next, field)
-	p.explicitFields = next
-}
-
-// SetPng1X sets the Png1X field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodListItemSepaDebitPaymentMethodIconsSquareLight) SetPng1X(png1X string) {
-	p.Png1X = png1X
-	p.require(paymentMethodListItemSepaDebitPaymentMethodIconsSquareLightFieldPng1X)
-}
-
-// SetPng2X sets the Png2X field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodListItemSepaDebitPaymentMethodIconsSquareLight) SetPng2X(png2X string) {
-	p.Png2X = png2X
-	p.require(paymentMethodListItemSepaDebitPaymentMethodIconsSquareLightFieldPng2X)
-}
-
-// SetPng4X sets the Png4X field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodListItemSepaDebitPaymentMethodIconsSquareLight) SetPng4X(png4X string) {
-	p.Png4X = png4X
-	p.require(paymentMethodListItemSepaDebitPaymentMethodIconsSquareLightFieldPng4X)
-}
-
-// SetSvg sets the Svg field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodListItemSepaDebitPaymentMethodIconsSquareLight) SetSvg(svg string) {
-	p.Svg = svg
-	p.require(paymentMethodListItemSepaDebitPaymentMethodIconsSquareLightFieldSvg)
-}
-
-func (p *PaymentMethodListItemSepaDebitPaymentMethodIconsSquareLight) UnmarshalJSON(data []byte) error {
-	type unmarshaler PaymentMethodListItemSepaDebitPaymentMethodIconsSquareLight
-	var value unmarshaler
-	if err := json.Unmarshal(data, &value); err != nil {
-		return err
-	}
-	*p = PaymentMethodListItemSepaDebitPaymentMethodIconsSquareLight(value)
-	extraProperties, err := internal.ExtractExtraProperties(data, *p)
-	if err != nil {
-		return err
-	}
-	p.extraProperties = extraProperties
-	p.rawJSON = json.RawMessage(data)
-	return nil
-}
-
-func (p *PaymentMethodListItemSepaDebitPaymentMethodIconsSquareLight) MarshalJSON() ([]byte, error) {
-	type embed PaymentMethodListItemSepaDebitPaymentMethodIconsSquareLight
-	var marshaler = struct {
-		embed
-	}{
-		embed: embed(*p),
-	}
-	explicitMarshaler := internal.HandleExplicitFields(marshaler, p.explicitFields)
-	return json.Marshal(explicitMarshaler)
-}
-
-func (p *PaymentMethodListItemSepaDebitPaymentMethodIconsSquareLight) String() string {
-	if p == nil {
-		return "<nil>"
-	}
-	if len(p.rawJSON) > 0 {
-		if value, err := internal.StringifyJSON(p.rawJSON); err == nil {
-			return value
-		}
-	}
-	if value, err := internal.StringifyJSON(p); err == nil {
-		return value
-	}
-	return fmt.Sprintf("%#v", p)
-}
-
-var (
-	paymentMethodListItemSepaDebitPaymentMethodSepaDebitFieldBankCode   = big.NewInt(1 << 0)
-	paymentMethodListItemSepaDebitPaymentMethodSepaDebitFieldBranchCode = big.NewInt(1 << 1)
-	paymentMethodListItemSepaDebitPaymentMethodSepaDebitFieldCountry    = big.NewInt(1 << 2)
-	paymentMethodListItemSepaDebitPaymentMethodSepaDebitFieldLast4      = big.NewInt(1 << 3)
-)
-
-// paymentMethodListItemSepaDebitPaymentMethodSepaDebitNullableFields maps the wire names of PaymentMethodListItemSepaDebitPaymentMethodSepaDebit's nullable fields (required or optional) to their field bits.
-var paymentMethodListItemSepaDebitPaymentMethodSepaDebitNullableFields = map[string]*big.Int{
-	"bank_code":   paymentMethodListItemSepaDebitPaymentMethodSepaDebitFieldBankCode,
-	"branch_code": paymentMethodListItemSepaDebitPaymentMethodSepaDebitFieldBranchCode,
-	"country":     paymentMethodListItemSepaDebitPaymentMethodSepaDebitFieldCountry,
-	"last4":       paymentMethodListItemSepaDebitPaymentMethodSepaDebitFieldLast4,
-}
-
-// The SEPA Direct Debit-specific details for this payment method, including bank code and last four IBAN digits.
-type PaymentMethodListItemSepaDebitPaymentMethodSepaDebit struct {
-	// The bank code of the financial institution associated with this SEPA account. Null if not available.
+// paymentMethodSepaDebitNullableFields maps the wire names of PaymentMethodSepaDebit's nullable fields (required or optional) to their field bits.
+var paymentMethodSepaDebitNullableFields = map[string]*big.Int{
+	"bank_code":   paymentMethodSepaDebitFieldBankCode,
+	"branch_code": paymentMethodSepaDebitFieldBranchCode,
+	"country":     paymentMethodSepaDebitFieldCountry,
+	"last4":       paymentMethodSepaDebitFieldLast4,
+}
+
+type PaymentMethodSepaDebit struct {
+	// The code of the bank that holds the account. Null when not available.
 	BankCode *string `json:"bank_code,omitempty" url:"bank_code,omitempty"`
-	// The branch code of the financial institution associated with this SEPA account. Null if not available.
+	// The code of the bank branch that holds the account. Null when not available.
 	BranchCode *string `json:"branch_code,omitempty" url:"branch_code,omitempty"`
-	// The two-letter ISO country code where the bank account is located. Null if not available.
+	// The country of the bank account, as an ISO 3166-1 alpha-2 code. Null when not available.
 	Country *string `json:"country,omitempty" url:"country,omitempty"`
-	// The last four digits of the IBAN associated with this SEPA account. Null if not available.
+	// The last four digits of the IBAN. Null when not available.
 	Last4 *string `json:"last4,omitempty" url:"last4,omitempty"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
@@ -11222,42 +2032,42 @@ type PaymentMethodListItemSepaDebitPaymentMethodSepaDebit struct {
 	rawJSON         json.RawMessage
 }
 
-func (p *PaymentMethodListItemSepaDebitPaymentMethodSepaDebit) GetBankCode() *string {
+func (p *PaymentMethodSepaDebit) GetBankCode() *string {
 	if p == nil {
 		return nil
 	}
 	return p.BankCode
 }
 
-func (p *PaymentMethodListItemSepaDebitPaymentMethodSepaDebit) GetBranchCode() *string {
+func (p *PaymentMethodSepaDebit) GetBranchCode() *string {
 	if p == nil {
 		return nil
 	}
 	return p.BranchCode
 }
 
-func (p *PaymentMethodListItemSepaDebitPaymentMethodSepaDebit) GetCountry() *string {
+func (p *PaymentMethodSepaDebit) GetCountry() *string {
 	if p == nil {
 		return nil
 	}
 	return p.Country
 }
 
-func (p *PaymentMethodListItemSepaDebitPaymentMethodSepaDebit) GetLast4() *string {
+func (p *PaymentMethodSepaDebit) GetLast4() *string {
 	if p == nil {
 		return nil
 	}
 	return p.Last4
 }
 
-func (p *PaymentMethodListItemSepaDebitPaymentMethodSepaDebit) GetExtraProperties() map[string]interface{} {
+func (p *PaymentMethodSepaDebit) GetExtraProperties() map[string]interface{} {
 	if p == nil {
 		return nil
 	}
 	return p.extraProperties
 }
 
-func (p *PaymentMethodListItemSepaDebitPaymentMethodSepaDebit) require(field *big.Int) {
+func (p *PaymentMethodSepaDebit) require(field *big.Int) {
 	next := new(big.Int)
 	if p.explicitFields != nil {
 		next.Set(p.explicitFields)
@@ -11268,45 +2078,45 @@ func (p *PaymentMethodListItemSepaDebitPaymentMethodSepaDebit) require(field *bi
 
 // SetBankCode sets the BankCode field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodListItemSepaDebitPaymentMethodSepaDebit) SetBankCode(bankCode *string) {
+func (p *PaymentMethodSepaDebit) SetBankCode(bankCode *string) {
 	p.BankCode = bankCode
-	p.require(paymentMethodListItemSepaDebitPaymentMethodSepaDebitFieldBankCode)
+	p.require(paymentMethodSepaDebitFieldBankCode)
 }
 
 // SetBranchCode sets the BranchCode field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodListItemSepaDebitPaymentMethodSepaDebit) SetBranchCode(branchCode *string) {
+func (p *PaymentMethodSepaDebit) SetBranchCode(branchCode *string) {
 	p.BranchCode = branchCode
-	p.require(paymentMethodListItemSepaDebitPaymentMethodSepaDebitFieldBranchCode)
+	p.require(paymentMethodSepaDebitFieldBranchCode)
 }
 
 // SetCountry sets the Country field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodListItemSepaDebitPaymentMethodSepaDebit) SetCountry(country *string) {
+func (p *PaymentMethodSepaDebit) SetCountry(country *string) {
 	p.Country = country
-	p.require(paymentMethodListItemSepaDebitPaymentMethodSepaDebitFieldCountry)
+	p.require(paymentMethodSepaDebitFieldCountry)
 }
 
 // SetLast4 sets the Last4 field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodListItemSepaDebitPaymentMethodSepaDebit) SetLast4(last4 *string) {
+func (p *PaymentMethodSepaDebit) SetLast4(last4 *string) {
 	p.Last4 = last4
-	p.require(paymentMethodListItemSepaDebitPaymentMethodSepaDebitFieldLast4)
+	p.require(paymentMethodSepaDebitFieldLast4)
 }
 
-func (p *PaymentMethodListItemSepaDebitPaymentMethodSepaDebit) UnmarshalJSON(data []byte) error {
-	type unmarshaler PaymentMethodListItemSepaDebitPaymentMethodSepaDebit
+func (p *PaymentMethodSepaDebit) UnmarshalJSON(data []byte) error {
+	type unmarshaler PaymentMethodSepaDebit
 	var value unmarshaler
 	if err := json.Unmarshal(data, &value); err != nil {
 		return err
 	}
-	*p = PaymentMethodListItemSepaDebitPaymentMethodSepaDebit(value)
+	*p = PaymentMethodSepaDebit(value)
 	extraProperties, err := internal.ExtractExtraProperties(data, *p)
 	if err != nil {
 		return err
 	}
 	p.extraProperties = extraProperties
-	presentFields, err := internal.ExplicitFieldsFromJSON(data, paymentMethodListItemSepaDebitPaymentMethodSepaDebitNullableFields)
+	presentFields, err := internal.ExplicitFieldsFromJSON(data, paymentMethodSepaDebitNullableFields)
 	if err != nil {
 		return err
 	}
@@ -11317,8 +2127,8 @@ func (p *PaymentMethodListItemSepaDebitPaymentMethodSepaDebit) UnmarshalJSON(dat
 	return nil
 }
 
-func (p *PaymentMethodListItemSepaDebitPaymentMethodSepaDebit) MarshalJSON() ([]byte, error) {
-	type embed PaymentMethodListItemSepaDebitPaymentMethodSepaDebit
+func (p *PaymentMethodSepaDebit) MarshalJSON() ([]byte, error) {
+	type embed PaymentMethodSepaDebit
 	var marshaler = struct {
 		embed
 	}{
@@ -11328,7 +2138,7 @@ func (p *PaymentMethodListItemSepaDebitPaymentMethodSepaDebit) MarshalJSON() ([]
 	return json.Marshal(explicitMarshaler)
 }
 
-func (p *PaymentMethodListItemSepaDebitPaymentMethodSepaDebit) String() string {
+func (p *PaymentMethodSepaDebit) String() string {
 	if p == nil {
 		return "<nil>"
 	}
@@ -11344,1060 +2154,24 @@ func (p *PaymentMethodListItemSepaDebitPaymentMethodSepaDebit) String() string {
 }
 
 var (
-	paymentMethodListItemUsBankAccountPaymentMethodFieldCreatedAt         = big.NewInt(1 << 0)
-	paymentMethodListItemUsBankAccountPaymentMethodFieldIcons             = big.NewInt(1 << 1)
-	paymentMethodListItemUsBankAccountPaymentMethodFieldID                = big.NewInt(1 << 2)
-	paymentMethodListItemUsBankAccountPaymentMethodFieldPaymentMethodType = big.NewInt(1 << 3)
-	paymentMethodListItemUsBankAccountPaymentMethodFieldUsBankAccount     = big.NewInt(1 << 4)
+	paymentMethodUsBankAccountFieldAccountType = big.NewInt(1 << 0)
+	paymentMethodUsBankAccountFieldBankName    = big.NewInt(1 << 1)
+	paymentMethodUsBankAccountFieldLast4       = big.NewInt(1 << 2)
 )
 
-// A saved US bank account payment method, including bank name, last four digits, and account type.
-type PaymentMethodListItemUsBankAccountPaymentMethod struct {
-	// The time of the event in ISO 8601 UTC format with millisecond precision
-	CreatedAt time.Time `json:"created_at" url:"created_at"`
-	// Every rendition of the icon to display this payment method with. A saved card carries its brand's icon (Visa, Mastercard, ...) rather than the generic card art.
-	Icons *PaymentMethodListItemUsBankAccountPaymentMethodIcons `json:"icons" url:"icons"`
-	// Represents a unique identifier that is Base64 obfuscated. It is often used to refetch an object or as key for a cache. The ID type appears in a JSON response as a String; however, it is not intended to be human-readable. When expected as an input type, any string (such as `"VXNlci0xMA=="`) or integer (such as `4`) input value will be accepted as an ID.
-	ID string `json:"id" url:"id"`
-	// The type of payment instrument stored on file (e.g., card, us_bank_account, cashapp, ideal, sepa_debit).
-	PaymentMethodType PaymentMethodTypes `json:"payment_method_type" url:"payment_method_type"`
-	// The bank account-specific details for this payment method, including bank name and last four digits.
-	UsBankAccount *PaymentMethodListItemUsBankAccountPaymentMethodUsBankAccount `json:"us_bank_account" url:"us_bank_account"`
-
-	// Private bitmask of fields set to an explicit value and therefore not to be omitted
-	explicitFields *big.Int `json:"-" url:"-"`
-
-	extraProperties map[string]interface{}
-	rawJSON         json.RawMessage
-}
-
-func (p *PaymentMethodListItemUsBankAccountPaymentMethod) GetCreatedAt() time.Time {
-	if p == nil {
-		return time.Time{}
-	}
-	return p.CreatedAt
-}
-
-func (p *PaymentMethodListItemUsBankAccountPaymentMethod) GetIcons() *PaymentMethodListItemUsBankAccountPaymentMethodIcons {
-	if p == nil {
-		return nil
-	}
-	return p.Icons
-}
-
-func (p *PaymentMethodListItemUsBankAccountPaymentMethod) GetID() string {
-	if p == nil {
-		return ""
-	}
-	return p.ID
-}
-
-func (p *PaymentMethodListItemUsBankAccountPaymentMethod) GetPaymentMethodType() PaymentMethodTypes {
-	if p == nil {
-		return ""
-	}
-	return p.PaymentMethodType
-}
-
-func (p *PaymentMethodListItemUsBankAccountPaymentMethod) GetUsBankAccount() *PaymentMethodListItemUsBankAccountPaymentMethodUsBankAccount {
-	if p == nil {
-		return nil
-	}
-	return p.UsBankAccount
-}
-
-func (p *PaymentMethodListItemUsBankAccountPaymentMethod) GetExtraProperties() map[string]interface{} {
-	if p == nil {
-		return nil
-	}
-	return p.extraProperties
-}
-
-func (p *PaymentMethodListItemUsBankAccountPaymentMethod) require(field *big.Int) {
-	next := new(big.Int)
-	if p.explicitFields != nil {
-		next.Set(p.explicitFields)
-	}
-	next.Or(next, field)
-	p.explicitFields = next
-}
-
-// SetCreatedAt sets the CreatedAt field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodListItemUsBankAccountPaymentMethod) SetCreatedAt(createdAt time.Time) {
-	p.CreatedAt = createdAt
-	p.require(paymentMethodListItemUsBankAccountPaymentMethodFieldCreatedAt)
-}
-
-// SetIcons sets the Icons field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodListItemUsBankAccountPaymentMethod) SetIcons(icons *PaymentMethodListItemUsBankAccountPaymentMethodIcons) {
-	p.Icons = icons
-	p.require(paymentMethodListItemUsBankAccountPaymentMethodFieldIcons)
-}
-
-// SetID sets the ID field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodListItemUsBankAccountPaymentMethod) SetID(id string) {
-	p.ID = id
-	p.require(paymentMethodListItemUsBankAccountPaymentMethodFieldID)
-}
-
-// SetPaymentMethodType sets the PaymentMethodType field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodListItemUsBankAccountPaymentMethod) SetPaymentMethodType(paymentMethodType PaymentMethodTypes) {
-	p.PaymentMethodType = paymentMethodType
-	p.require(paymentMethodListItemUsBankAccountPaymentMethodFieldPaymentMethodType)
-}
-
-// SetUsBankAccount sets the UsBankAccount field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodListItemUsBankAccountPaymentMethod) SetUsBankAccount(usBankAccount *PaymentMethodListItemUsBankAccountPaymentMethodUsBankAccount) {
-	p.UsBankAccount = usBankAccount
-	p.require(paymentMethodListItemUsBankAccountPaymentMethodFieldUsBankAccount)
-}
-
-func (p *PaymentMethodListItemUsBankAccountPaymentMethod) UnmarshalJSON(data []byte) error {
-	type embed PaymentMethodListItemUsBankAccountPaymentMethod
-	var unmarshaler = struct {
-		embed
-		CreatedAt *internal.DateTime `json:"created_at"`
-	}{
-		embed: embed(*p),
-	}
-	if err := json.Unmarshal(data, &unmarshaler); err != nil {
-		return err
-	}
-	*p = PaymentMethodListItemUsBankAccountPaymentMethod(unmarshaler.embed)
-	p.CreatedAt = unmarshaler.CreatedAt.Time()
-	extraProperties, err := internal.ExtractExtraProperties(data, *p)
-	if err != nil {
-		return err
-	}
-	p.extraProperties = extraProperties
-	p.rawJSON = json.RawMessage(data)
-	return nil
-}
-
-func (p *PaymentMethodListItemUsBankAccountPaymentMethod) MarshalJSON() ([]byte, error) {
-	type embed PaymentMethodListItemUsBankAccountPaymentMethod
-	var marshaler = struct {
-		embed
-		CreatedAt *internal.DateTime `json:"created_at"`
-	}{
-		embed:     embed(*p),
-		CreatedAt: internal.NewDateTime(p.CreatedAt),
-	}
-	explicitMarshaler := internal.HandleExplicitFields(marshaler, p.explicitFields)
-	return json.Marshal(explicitMarshaler)
-}
-
-func (p *PaymentMethodListItemUsBankAccountPaymentMethod) String() string {
-	if p == nil {
-		return "<nil>"
-	}
-	if len(p.rawJSON) > 0 {
-		if value, err := internal.StringifyJSON(p.rawJSON); err == nil {
-			return value
-		}
-	}
-	if value, err := internal.StringifyJSON(p); err == nil {
-		return value
-	}
-	return fmt.Sprintf("%#v", p)
-}
-
-var (
-	paymentMethodListItemUsBankAccountPaymentMethodIconsFieldCard   = big.NewInt(1 << 0)
-	paymentMethodListItemUsBankAccountPaymentMethodIconsFieldSquare = big.NewInt(1 << 1)
-)
-
-// Every rendition of the icon to display this payment method with. A saved card carries its brand's icon (Visa, Mastercard, ...) rather than the generic card art.
-type PaymentMethodListItemUsBankAccountPaymentMethodIcons struct {
-	// The credit-card-proportioned tile (48x30).
-	Card *PaymentMethodListItemUsBankAccountPaymentMethodIconsCard `json:"card" url:"card"`
-	// The square tile (32x32).
-	Square *PaymentMethodListItemUsBankAccountPaymentMethodIconsSquare `json:"square" url:"square"`
-
-	// Private bitmask of fields set to an explicit value and therefore not to be omitted
-	explicitFields *big.Int `json:"-" url:"-"`
-
-	extraProperties map[string]interface{}
-	rawJSON         json.RawMessage
-}
-
-func (p *PaymentMethodListItemUsBankAccountPaymentMethodIcons) GetCard() *PaymentMethodListItemUsBankAccountPaymentMethodIconsCard {
-	if p == nil {
-		return nil
-	}
-	return p.Card
-}
-
-func (p *PaymentMethodListItemUsBankAccountPaymentMethodIcons) GetSquare() *PaymentMethodListItemUsBankAccountPaymentMethodIconsSquare {
-	if p == nil {
-		return nil
-	}
-	return p.Square
-}
-
-func (p *PaymentMethodListItemUsBankAccountPaymentMethodIcons) GetExtraProperties() map[string]interface{} {
-	if p == nil {
-		return nil
-	}
-	return p.extraProperties
-}
-
-func (p *PaymentMethodListItemUsBankAccountPaymentMethodIcons) require(field *big.Int) {
-	next := new(big.Int)
-	if p.explicitFields != nil {
-		next.Set(p.explicitFields)
-	}
-	next.Or(next, field)
-	p.explicitFields = next
-}
-
-// SetCard sets the Card field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodListItemUsBankAccountPaymentMethodIcons) SetCard(card *PaymentMethodListItemUsBankAccountPaymentMethodIconsCard) {
-	p.Card = card
-	p.require(paymentMethodListItemUsBankAccountPaymentMethodIconsFieldCard)
-}
-
-// SetSquare sets the Square field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodListItemUsBankAccountPaymentMethodIcons) SetSquare(square *PaymentMethodListItemUsBankAccountPaymentMethodIconsSquare) {
-	p.Square = square
-	p.require(paymentMethodListItemUsBankAccountPaymentMethodIconsFieldSquare)
-}
-
-func (p *PaymentMethodListItemUsBankAccountPaymentMethodIcons) UnmarshalJSON(data []byte) error {
-	type unmarshaler PaymentMethodListItemUsBankAccountPaymentMethodIcons
-	var value unmarshaler
-	if err := json.Unmarshal(data, &value); err != nil {
-		return err
-	}
-	*p = PaymentMethodListItemUsBankAccountPaymentMethodIcons(value)
-	extraProperties, err := internal.ExtractExtraProperties(data, *p)
-	if err != nil {
-		return err
-	}
-	p.extraProperties = extraProperties
-	p.rawJSON = json.RawMessage(data)
-	return nil
-}
-
-func (p *PaymentMethodListItemUsBankAccountPaymentMethodIcons) MarshalJSON() ([]byte, error) {
-	type embed PaymentMethodListItemUsBankAccountPaymentMethodIcons
-	var marshaler = struct {
-		embed
-	}{
-		embed: embed(*p),
-	}
-	explicitMarshaler := internal.HandleExplicitFields(marshaler, p.explicitFields)
-	return json.Marshal(explicitMarshaler)
-}
-
-func (p *PaymentMethodListItemUsBankAccountPaymentMethodIcons) String() string {
-	if p == nil {
-		return "<nil>"
-	}
-	if len(p.rawJSON) > 0 {
-		if value, err := internal.StringifyJSON(p.rawJSON); err == nil {
-			return value
-		}
-	}
-	if value, err := internal.StringifyJSON(p); err == nil {
-		return value
-	}
-	return fmt.Sprintf("%#v", p)
-}
-
-var (
-	paymentMethodListItemUsBankAccountPaymentMethodIconsCardFieldDark  = big.NewInt(1 << 0)
-	paymentMethodListItemUsBankAccountPaymentMethodIconsCardFieldLight = big.NewInt(1 << 1)
-)
-
-// The credit-card-proportioned tile (48x30).
-type PaymentMethodListItemUsBankAccountPaymentMethodIconsCard struct {
-	// The colorway for dark surfaces.
-	Dark *PaymentMethodListItemUsBankAccountPaymentMethodIconsCardDark `json:"dark" url:"dark"`
-	// The colorway for light surfaces.
-	Light *PaymentMethodListItemUsBankAccountPaymentMethodIconsCardLight `json:"light" url:"light"`
-
-	// Private bitmask of fields set to an explicit value and therefore not to be omitted
-	explicitFields *big.Int `json:"-" url:"-"`
-
-	extraProperties map[string]interface{}
-	rawJSON         json.RawMessage
-}
-
-func (p *PaymentMethodListItemUsBankAccountPaymentMethodIconsCard) GetDark() *PaymentMethodListItemUsBankAccountPaymentMethodIconsCardDark {
-	if p == nil {
-		return nil
-	}
-	return p.Dark
-}
-
-func (p *PaymentMethodListItemUsBankAccountPaymentMethodIconsCard) GetLight() *PaymentMethodListItemUsBankAccountPaymentMethodIconsCardLight {
-	if p == nil {
-		return nil
-	}
-	return p.Light
-}
-
-func (p *PaymentMethodListItemUsBankAccountPaymentMethodIconsCard) GetExtraProperties() map[string]interface{} {
-	if p == nil {
-		return nil
-	}
-	return p.extraProperties
-}
-
-func (p *PaymentMethodListItemUsBankAccountPaymentMethodIconsCard) require(field *big.Int) {
-	next := new(big.Int)
-	if p.explicitFields != nil {
-		next.Set(p.explicitFields)
-	}
-	next.Or(next, field)
-	p.explicitFields = next
-}
-
-// SetDark sets the Dark field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodListItemUsBankAccountPaymentMethodIconsCard) SetDark(dark *PaymentMethodListItemUsBankAccountPaymentMethodIconsCardDark) {
-	p.Dark = dark
-	p.require(paymentMethodListItemUsBankAccountPaymentMethodIconsCardFieldDark)
-}
-
-// SetLight sets the Light field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodListItemUsBankAccountPaymentMethodIconsCard) SetLight(light *PaymentMethodListItemUsBankAccountPaymentMethodIconsCardLight) {
-	p.Light = light
-	p.require(paymentMethodListItemUsBankAccountPaymentMethodIconsCardFieldLight)
-}
-
-func (p *PaymentMethodListItemUsBankAccountPaymentMethodIconsCard) UnmarshalJSON(data []byte) error {
-	type unmarshaler PaymentMethodListItemUsBankAccountPaymentMethodIconsCard
-	var value unmarshaler
-	if err := json.Unmarshal(data, &value); err != nil {
-		return err
-	}
-	*p = PaymentMethodListItemUsBankAccountPaymentMethodIconsCard(value)
-	extraProperties, err := internal.ExtractExtraProperties(data, *p)
-	if err != nil {
-		return err
-	}
-	p.extraProperties = extraProperties
-	p.rawJSON = json.RawMessage(data)
-	return nil
-}
-
-func (p *PaymentMethodListItemUsBankAccountPaymentMethodIconsCard) MarshalJSON() ([]byte, error) {
-	type embed PaymentMethodListItemUsBankAccountPaymentMethodIconsCard
-	var marshaler = struct {
-		embed
-	}{
-		embed: embed(*p),
-	}
-	explicitMarshaler := internal.HandleExplicitFields(marshaler, p.explicitFields)
-	return json.Marshal(explicitMarshaler)
-}
-
-func (p *PaymentMethodListItemUsBankAccountPaymentMethodIconsCard) String() string {
-	if p == nil {
-		return "<nil>"
-	}
-	if len(p.rawJSON) > 0 {
-		if value, err := internal.StringifyJSON(p.rawJSON); err == nil {
-			return value
-		}
-	}
-	if value, err := internal.StringifyJSON(p); err == nil {
-		return value
-	}
-	return fmt.Sprintf("%#v", p)
-}
-
-var (
-	paymentMethodListItemUsBankAccountPaymentMethodIconsCardDarkFieldPng1X = big.NewInt(1 << 0)
-	paymentMethodListItemUsBankAccountPaymentMethodIconsCardDarkFieldPng2X = big.NewInt(1 << 1)
-	paymentMethodListItemUsBankAccountPaymentMethodIconsCardDarkFieldPng4X = big.NewInt(1 << 2)
-	paymentMethodListItemUsBankAccountPaymentMethodIconsCardDarkFieldSvg   = big.NewInt(1 << 3)
-)
-
-// The colorway for dark surfaces.
-type PaymentMethodListItemUsBankAccountPaymentMethodIconsCardDark struct {
-	// Raster fallback at the shape's native size.
-	Png1X string `json:"png_1x" url:"png_1x"`
-	// Raster fallback at double density.
-	Png2X string `json:"png_2x" url:"png_2x"`
-	// Raster fallback at quadruple density.
-	Png4X string `json:"png_4x" url:"png_4x"`
-	// The vector file. Prefer this everywhere SVG renders.
-	Svg string `json:"svg" url:"svg"`
-
-	// Private bitmask of fields set to an explicit value and therefore not to be omitted
-	explicitFields *big.Int `json:"-" url:"-"`
-
-	extraProperties map[string]interface{}
-	rawJSON         json.RawMessage
-}
-
-func (p *PaymentMethodListItemUsBankAccountPaymentMethodIconsCardDark) GetPng1X() string {
-	if p == nil {
-		return ""
-	}
-	return p.Png1X
-}
-
-func (p *PaymentMethodListItemUsBankAccountPaymentMethodIconsCardDark) GetPng2X() string {
-	if p == nil {
-		return ""
-	}
-	return p.Png2X
-}
-
-func (p *PaymentMethodListItemUsBankAccountPaymentMethodIconsCardDark) GetPng4X() string {
-	if p == nil {
-		return ""
-	}
-	return p.Png4X
-}
-
-func (p *PaymentMethodListItemUsBankAccountPaymentMethodIconsCardDark) GetSvg() string {
-	if p == nil {
-		return ""
-	}
-	return p.Svg
-}
-
-func (p *PaymentMethodListItemUsBankAccountPaymentMethodIconsCardDark) GetExtraProperties() map[string]interface{} {
-	if p == nil {
-		return nil
-	}
-	return p.extraProperties
-}
-
-func (p *PaymentMethodListItemUsBankAccountPaymentMethodIconsCardDark) require(field *big.Int) {
-	next := new(big.Int)
-	if p.explicitFields != nil {
-		next.Set(p.explicitFields)
-	}
-	next.Or(next, field)
-	p.explicitFields = next
-}
-
-// SetPng1X sets the Png1X field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodListItemUsBankAccountPaymentMethodIconsCardDark) SetPng1X(png1X string) {
-	p.Png1X = png1X
-	p.require(paymentMethodListItemUsBankAccountPaymentMethodIconsCardDarkFieldPng1X)
-}
-
-// SetPng2X sets the Png2X field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodListItemUsBankAccountPaymentMethodIconsCardDark) SetPng2X(png2X string) {
-	p.Png2X = png2X
-	p.require(paymentMethodListItemUsBankAccountPaymentMethodIconsCardDarkFieldPng2X)
-}
-
-// SetPng4X sets the Png4X field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodListItemUsBankAccountPaymentMethodIconsCardDark) SetPng4X(png4X string) {
-	p.Png4X = png4X
-	p.require(paymentMethodListItemUsBankAccountPaymentMethodIconsCardDarkFieldPng4X)
-}
-
-// SetSvg sets the Svg field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodListItemUsBankAccountPaymentMethodIconsCardDark) SetSvg(svg string) {
-	p.Svg = svg
-	p.require(paymentMethodListItemUsBankAccountPaymentMethodIconsCardDarkFieldSvg)
-}
-
-func (p *PaymentMethodListItemUsBankAccountPaymentMethodIconsCardDark) UnmarshalJSON(data []byte) error {
-	type unmarshaler PaymentMethodListItemUsBankAccountPaymentMethodIconsCardDark
-	var value unmarshaler
-	if err := json.Unmarshal(data, &value); err != nil {
-		return err
-	}
-	*p = PaymentMethodListItemUsBankAccountPaymentMethodIconsCardDark(value)
-	extraProperties, err := internal.ExtractExtraProperties(data, *p)
-	if err != nil {
-		return err
-	}
-	p.extraProperties = extraProperties
-	p.rawJSON = json.RawMessage(data)
-	return nil
-}
-
-func (p *PaymentMethodListItemUsBankAccountPaymentMethodIconsCardDark) MarshalJSON() ([]byte, error) {
-	type embed PaymentMethodListItemUsBankAccountPaymentMethodIconsCardDark
-	var marshaler = struct {
-		embed
-	}{
-		embed: embed(*p),
-	}
-	explicitMarshaler := internal.HandleExplicitFields(marshaler, p.explicitFields)
-	return json.Marshal(explicitMarshaler)
-}
-
-func (p *PaymentMethodListItemUsBankAccountPaymentMethodIconsCardDark) String() string {
-	if p == nil {
-		return "<nil>"
-	}
-	if len(p.rawJSON) > 0 {
-		if value, err := internal.StringifyJSON(p.rawJSON); err == nil {
-			return value
-		}
-	}
-	if value, err := internal.StringifyJSON(p); err == nil {
-		return value
-	}
-	return fmt.Sprintf("%#v", p)
-}
-
-var (
-	paymentMethodListItemUsBankAccountPaymentMethodIconsCardLightFieldPng1X = big.NewInt(1 << 0)
-	paymentMethodListItemUsBankAccountPaymentMethodIconsCardLightFieldPng2X = big.NewInt(1 << 1)
-	paymentMethodListItemUsBankAccountPaymentMethodIconsCardLightFieldPng4X = big.NewInt(1 << 2)
-	paymentMethodListItemUsBankAccountPaymentMethodIconsCardLightFieldSvg   = big.NewInt(1 << 3)
-)
-
-// The colorway for light surfaces.
-type PaymentMethodListItemUsBankAccountPaymentMethodIconsCardLight struct {
-	// Raster fallback at the shape's native size.
-	Png1X string `json:"png_1x" url:"png_1x"`
-	// Raster fallback at double density.
-	Png2X string `json:"png_2x" url:"png_2x"`
-	// Raster fallback at quadruple density.
-	Png4X string `json:"png_4x" url:"png_4x"`
-	// The vector file. Prefer this everywhere SVG renders.
-	Svg string `json:"svg" url:"svg"`
-
-	// Private bitmask of fields set to an explicit value and therefore not to be omitted
-	explicitFields *big.Int `json:"-" url:"-"`
-
-	extraProperties map[string]interface{}
-	rawJSON         json.RawMessage
-}
-
-func (p *PaymentMethodListItemUsBankAccountPaymentMethodIconsCardLight) GetPng1X() string {
-	if p == nil {
-		return ""
-	}
-	return p.Png1X
-}
-
-func (p *PaymentMethodListItemUsBankAccountPaymentMethodIconsCardLight) GetPng2X() string {
-	if p == nil {
-		return ""
-	}
-	return p.Png2X
-}
-
-func (p *PaymentMethodListItemUsBankAccountPaymentMethodIconsCardLight) GetPng4X() string {
-	if p == nil {
-		return ""
-	}
-	return p.Png4X
-}
-
-func (p *PaymentMethodListItemUsBankAccountPaymentMethodIconsCardLight) GetSvg() string {
-	if p == nil {
-		return ""
-	}
-	return p.Svg
-}
-
-func (p *PaymentMethodListItemUsBankAccountPaymentMethodIconsCardLight) GetExtraProperties() map[string]interface{} {
-	if p == nil {
-		return nil
-	}
-	return p.extraProperties
-}
-
-func (p *PaymentMethodListItemUsBankAccountPaymentMethodIconsCardLight) require(field *big.Int) {
-	next := new(big.Int)
-	if p.explicitFields != nil {
-		next.Set(p.explicitFields)
-	}
-	next.Or(next, field)
-	p.explicitFields = next
-}
-
-// SetPng1X sets the Png1X field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodListItemUsBankAccountPaymentMethodIconsCardLight) SetPng1X(png1X string) {
-	p.Png1X = png1X
-	p.require(paymentMethodListItemUsBankAccountPaymentMethodIconsCardLightFieldPng1X)
-}
-
-// SetPng2X sets the Png2X field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodListItemUsBankAccountPaymentMethodIconsCardLight) SetPng2X(png2X string) {
-	p.Png2X = png2X
-	p.require(paymentMethodListItemUsBankAccountPaymentMethodIconsCardLightFieldPng2X)
-}
-
-// SetPng4X sets the Png4X field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodListItemUsBankAccountPaymentMethodIconsCardLight) SetPng4X(png4X string) {
-	p.Png4X = png4X
-	p.require(paymentMethodListItemUsBankAccountPaymentMethodIconsCardLightFieldPng4X)
-}
-
-// SetSvg sets the Svg field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodListItemUsBankAccountPaymentMethodIconsCardLight) SetSvg(svg string) {
-	p.Svg = svg
-	p.require(paymentMethodListItemUsBankAccountPaymentMethodIconsCardLightFieldSvg)
-}
-
-func (p *PaymentMethodListItemUsBankAccountPaymentMethodIconsCardLight) UnmarshalJSON(data []byte) error {
-	type unmarshaler PaymentMethodListItemUsBankAccountPaymentMethodIconsCardLight
-	var value unmarshaler
-	if err := json.Unmarshal(data, &value); err != nil {
-		return err
-	}
-	*p = PaymentMethodListItemUsBankAccountPaymentMethodIconsCardLight(value)
-	extraProperties, err := internal.ExtractExtraProperties(data, *p)
-	if err != nil {
-		return err
-	}
-	p.extraProperties = extraProperties
-	p.rawJSON = json.RawMessage(data)
-	return nil
-}
-
-func (p *PaymentMethodListItemUsBankAccountPaymentMethodIconsCardLight) MarshalJSON() ([]byte, error) {
-	type embed PaymentMethodListItemUsBankAccountPaymentMethodIconsCardLight
-	var marshaler = struct {
-		embed
-	}{
-		embed: embed(*p),
-	}
-	explicitMarshaler := internal.HandleExplicitFields(marshaler, p.explicitFields)
-	return json.Marshal(explicitMarshaler)
-}
-
-func (p *PaymentMethodListItemUsBankAccountPaymentMethodIconsCardLight) String() string {
-	if p == nil {
-		return "<nil>"
-	}
-	if len(p.rawJSON) > 0 {
-		if value, err := internal.StringifyJSON(p.rawJSON); err == nil {
-			return value
-		}
-	}
-	if value, err := internal.StringifyJSON(p); err == nil {
-		return value
-	}
-	return fmt.Sprintf("%#v", p)
-}
-
-var (
-	paymentMethodListItemUsBankAccountPaymentMethodIconsSquareFieldDark  = big.NewInt(1 << 0)
-	paymentMethodListItemUsBankAccountPaymentMethodIconsSquareFieldLight = big.NewInt(1 << 1)
-)
-
-// The square tile (32x32).
-type PaymentMethodListItemUsBankAccountPaymentMethodIconsSquare struct {
-	// The colorway for dark surfaces.
-	Dark *PaymentMethodListItemUsBankAccountPaymentMethodIconsSquareDark `json:"dark" url:"dark"`
-	// The colorway for light surfaces.
-	Light *PaymentMethodListItemUsBankAccountPaymentMethodIconsSquareLight `json:"light" url:"light"`
-
-	// Private bitmask of fields set to an explicit value and therefore not to be omitted
-	explicitFields *big.Int `json:"-" url:"-"`
-
-	extraProperties map[string]interface{}
-	rawJSON         json.RawMessage
-}
-
-func (p *PaymentMethodListItemUsBankAccountPaymentMethodIconsSquare) GetDark() *PaymentMethodListItemUsBankAccountPaymentMethodIconsSquareDark {
-	if p == nil {
-		return nil
-	}
-	return p.Dark
-}
-
-func (p *PaymentMethodListItemUsBankAccountPaymentMethodIconsSquare) GetLight() *PaymentMethodListItemUsBankAccountPaymentMethodIconsSquareLight {
-	if p == nil {
-		return nil
-	}
-	return p.Light
-}
-
-func (p *PaymentMethodListItemUsBankAccountPaymentMethodIconsSquare) GetExtraProperties() map[string]interface{} {
-	if p == nil {
-		return nil
-	}
-	return p.extraProperties
-}
-
-func (p *PaymentMethodListItemUsBankAccountPaymentMethodIconsSquare) require(field *big.Int) {
-	next := new(big.Int)
-	if p.explicitFields != nil {
-		next.Set(p.explicitFields)
-	}
-	next.Or(next, field)
-	p.explicitFields = next
-}
-
-// SetDark sets the Dark field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodListItemUsBankAccountPaymentMethodIconsSquare) SetDark(dark *PaymentMethodListItemUsBankAccountPaymentMethodIconsSquareDark) {
-	p.Dark = dark
-	p.require(paymentMethodListItemUsBankAccountPaymentMethodIconsSquareFieldDark)
-}
-
-// SetLight sets the Light field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodListItemUsBankAccountPaymentMethodIconsSquare) SetLight(light *PaymentMethodListItemUsBankAccountPaymentMethodIconsSquareLight) {
-	p.Light = light
-	p.require(paymentMethodListItemUsBankAccountPaymentMethodIconsSquareFieldLight)
-}
-
-func (p *PaymentMethodListItemUsBankAccountPaymentMethodIconsSquare) UnmarshalJSON(data []byte) error {
-	type unmarshaler PaymentMethodListItemUsBankAccountPaymentMethodIconsSquare
-	var value unmarshaler
-	if err := json.Unmarshal(data, &value); err != nil {
-		return err
-	}
-	*p = PaymentMethodListItemUsBankAccountPaymentMethodIconsSquare(value)
-	extraProperties, err := internal.ExtractExtraProperties(data, *p)
-	if err != nil {
-		return err
-	}
-	p.extraProperties = extraProperties
-	p.rawJSON = json.RawMessage(data)
-	return nil
-}
-
-func (p *PaymentMethodListItemUsBankAccountPaymentMethodIconsSquare) MarshalJSON() ([]byte, error) {
-	type embed PaymentMethodListItemUsBankAccountPaymentMethodIconsSquare
-	var marshaler = struct {
-		embed
-	}{
-		embed: embed(*p),
-	}
-	explicitMarshaler := internal.HandleExplicitFields(marshaler, p.explicitFields)
-	return json.Marshal(explicitMarshaler)
-}
-
-func (p *PaymentMethodListItemUsBankAccountPaymentMethodIconsSquare) String() string {
-	if p == nil {
-		return "<nil>"
-	}
-	if len(p.rawJSON) > 0 {
-		if value, err := internal.StringifyJSON(p.rawJSON); err == nil {
-			return value
-		}
-	}
-	if value, err := internal.StringifyJSON(p); err == nil {
-		return value
-	}
-	return fmt.Sprintf("%#v", p)
-}
-
-var (
-	paymentMethodListItemUsBankAccountPaymentMethodIconsSquareDarkFieldPng1X = big.NewInt(1 << 0)
-	paymentMethodListItemUsBankAccountPaymentMethodIconsSquareDarkFieldPng2X = big.NewInt(1 << 1)
-	paymentMethodListItemUsBankAccountPaymentMethodIconsSquareDarkFieldPng4X = big.NewInt(1 << 2)
-	paymentMethodListItemUsBankAccountPaymentMethodIconsSquareDarkFieldSvg   = big.NewInt(1 << 3)
-)
-
-// The colorway for dark surfaces.
-type PaymentMethodListItemUsBankAccountPaymentMethodIconsSquareDark struct {
-	// Raster fallback at the shape's native size.
-	Png1X string `json:"png_1x" url:"png_1x"`
-	// Raster fallback at double density.
-	Png2X string `json:"png_2x" url:"png_2x"`
-	// Raster fallback at quadruple density.
-	Png4X string `json:"png_4x" url:"png_4x"`
-	// The vector file. Prefer this everywhere SVG renders.
-	Svg string `json:"svg" url:"svg"`
-
-	// Private bitmask of fields set to an explicit value and therefore not to be omitted
-	explicitFields *big.Int `json:"-" url:"-"`
-
-	extraProperties map[string]interface{}
-	rawJSON         json.RawMessage
-}
-
-func (p *PaymentMethodListItemUsBankAccountPaymentMethodIconsSquareDark) GetPng1X() string {
-	if p == nil {
-		return ""
-	}
-	return p.Png1X
-}
-
-func (p *PaymentMethodListItemUsBankAccountPaymentMethodIconsSquareDark) GetPng2X() string {
-	if p == nil {
-		return ""
-	}
-	return p.Png2X
-}
-
-func (p *PaymentMethodListItemUsBankAccountPaymentMethodIconsSquareDark) GetPng4X() string {
-	if p == nil {
-		return ""
-	}
-	return p.Png4X
-}
-
-func (p *PaymentMethodListItemUsBankAccountPaymentMethodIconsSquareDark) GetSvg() string {
-	if p == nil {
-		return ""
-	}
-	return p.Svg
-}
-
-func (p *PaymentMethodListItemUsBankAccountPaymentMethodIconsSquareDark) GetExtraProperties() map[string]interface{} {
-	if p == nil {
-		return nil
-	}
-	return p.extraProperties
-}
-
-func (p *PaymentMethodListItemUsBankAccountPaymentMethodIconsSquareDark) require(field *big.Int) {
-	next := new(big.Int)
-	if p.explicitFields != nil {
-		next.Set(p.explicitFields)
-	}
-	next.Or(next, field)
-	p.explicitFields = next
-}
-
-// SetPng1X sets the Png1X field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodListItemUsBankAccountPaymentMethodIconsSquareDark) SetPng1X(png1X string) {
-	p.Png1X = png1X
-	p.require(paymentMethodListItemUsBankAccountPaymentMethodIconsSquareDarkFieldPng1X)
-}
-
-// SetPng2X sets the Png2X field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodListItemUsBankAccountPaymentMethodIconsSquareDark) SetPng2X(png2X string) {
-	p.Png2X = png2X
-	p.require(paymentMethodListItemUsBankAccountPaymentMethodIconsSquareDarkFieldPng2X)
-}
-
-// SetPng4X sets the Png4X field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodListItemUsBankAccountPaymentMethodIconsSquareDark) SetPng4X(png4X string) {
-	p.Png4X = png4X
-	p.require(paymentMethodListItemUsBankAccountPaymentMethodIconsSquareDarkFieldPng4X)
-}
-
-// SetSvg sets the Svg field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodListItemUsBankAccountPaymentMethodIconsSquareDark) SetSvg(svg string) {
-	p.Svg = svg
-	p.require(paymentMethodListItemUsBankAccountPaymentMethodIconsSquareDarkFieldSvg)
-}
-
-func (p *PaymentMethodListItemUsBankAccountPaymentMethodIconsSquareDark) UnmarshalJSON(data []byte) error {
-	type unmarshaler PaymentMethodListItemUsBankAccountPaymentMethodIconsSquareDark
-	var value unmarshaler
-	if err := json.Unmarshal(data, &value); err != nil {
-		return err
-	}
-	*p = PaymentMethodListItemUsBankAccountPaymentMethodIconsSquareDark(value)
-	extraProperties, err := internal.ExtractExtraProperties(data, *p)
-	if err != nil {
-		return err
-	}
-	p.extraProperties = extraProperties
-	p.rawJSON = json.RawMessage(data)
-	return nil
-}
-
-func (p *PaymentMethodListItemUsBankAccountPaymentMethodIconsSquareDark) MarshalJSON() ([]byte, error) {
-	type embed PaymentMethodListItemUsBankAccountPaymentMethodIconsSquareDark
-	var marshaler = struct {
-		embed
-	}{
-		embed: embed(*p),
-	}
-	explicitMarshaler := internal.HandleExplicitFields(marshaler, p.explicitFields)
-	return json.Marshal(explicitMarshaler)
-}
-
-func (p *PaymentMethodListItemUsBankAccountPaymentMethodIconsSquareDark) String() string {
-	if p == nil {
-		return "<nil>"
-	}
-	if len(p.rawJSON) > 0 {
-		if value, err := internal.StringifyJSON(p.rawJSON); err == nil {
-			return value
-		}
-	}
-	if value, err := internal.StringifyJSON(p); err == nil {
-		return value
-	}
-	return fmt.Sprintf("%#v", p)
-}
-
-var (
-	paymentMethodListItemUsBankAccountPaymentMethodIconsSquareLightFieldPng1X = big.NewInt(1 << 0)
-	paymentMethodListItemUsBankAccountPaymentMethodIconsSquareLightFieldPng2X = big.NewInt(1 << 1)
-	paymentMethodListItemUsBankAccountPaymentMethodIconsSquareLightFieldPng4X = big.NewInt(1 << 2)
-	paymentMethodListItemUsBankAccountPaymentMethodIconsSquareLightFieldSvg   = big.NewInt(1 << 3)
-)
-
-// The colorway for light surfaces.
-type PaymentMethodListItemUsBankAccountPaymentMethodIconsSquareLight struct {
-	// Raster fallback at the shape's native size.
-	Png1X string `json:"png_1x" url:"png_1x"`
-	// Raster fallback at double density.
-	Png2X string `json:"png_2x" url:"png_2x"`
-	// Raster fallback at quadruple density.
-	Png4X string `json:"png_4x" url:"png_4x"`
-	// The vector file. Prefer this everywhere SVG renders.
-	Svg string `json:"svg" url:"svg"`
-
-	// Private bitmask of fields set to an explicit value and therefore not to be omitted
-	explicitFields *big.Int `json:"-" url:"-"`
-
-	extraProperties map[string]interface{}
-	rawJSON         json.RawMessage
-}
-
-func (p *PaymentMethodListItemUsBankAccountPaymentMethodIconsSquareLight) GetPng1X() string {
-	if p == nil {
-		return ""
-	}
-	return p.Png1X
-}
-
-func (p *PaymentMethodListItemUsBankAccountPaymentMethodIconsSquareLight) GetPng2X() string {
-	if p == nil {
-		return ""
-	}
-	return p.Png2X
-}
-
-func (p *PaymentMethodListItemUsBankAccountPaymentMethodIconsSquareLight) GetPng4X() string {
-	if p == nil {
-		return ""
-	}
-	return p.Png4X
-}
-
-func (p *PaymentMethodListItemUsBankAccountPaymentMethodIconsSquareLight) GetSvg() string {
-	if p == nil {
-		return ""
-	}
-	return p.Svg
-}
-
-func (p *PaymentMethodListItemUsBankAccountPaymentMethodIconsSquareLight) GetExtraProperties() map[string]interface{} {
-	if p == nil {
-		return nil
-	}
-	return p.extraProperties
-}
-
-func (p *PaymentMethodListItemUsBankAccountPaymentMethodIconsSquareLight) require(field *big.Int) {
-	next := new(big.Int)
-	if p.explicitFields != nil {
-		next.Set(p.explicitFields)
-	}
-	next.Or(next, field)
-	p.explicitFields = next
-}
-
-// SetPng1X sets the Png1X field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodListItemUsBankAccountPaymentMethodIconsSquareLight) SetPng1X(png1X string) {
-	p.Png1X = png1X
-	p.require(paymentMethodListItemUsBankAccountPaymentMethodIconsSquareLightFieldPng1X)
-}
-
-// SetPng2X sets the Png2X field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodListItemUsBankAccountPaymentMethodIconsSquareLight) SetPng2X(png2X string) {
-	p.Png2X = png2X
-	p.require(paymentMethodListItemUsBankAccountPaymentMethodIconsSquareLightFieldPng2X)
-}
-
-// SetPng4X sets the Png4X field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodListItemUsBankAccountPaymentMethodIconsSquareLight) SetPng4X(png4X string) {
-	p.Png4X = png4X
-	p.require(paymentMethodListItemUsBankAccountPaymentMethodIconsSquareLightFieldPng4X)
-}
-
-// SetSvg sets the Svg field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodListItemUsBankAccountPaymentMethodIconsSquareLight) SetSvg(svg string) {
-	p.Svg = svg
-	p.require(paymentMethodListItemUsBankAccountPaymentMethodIconsSquareLightFieldSvg)
-}
-
-func (p *PaymentMethodListItemUsBankAccountPaymentMethodIconsSquareLight) UnmarshalJSON(data []byte) error {
-	type unmarshaler PaymentMethodListItemUsBankAccountPaymentMethodIconsSquareLight
-	var value unmarshaler
-	if err := json.Unmarshal(data, &value); err != nil {
-		return err
-	}
-	*p = PaymentMethodListItemUsBankAccountPaymentMethodIconsSquareLight(value)
-	extraProperties, err := internal.ExtractExtraProperties(data, *p)
-	if err != nil {
-		return err
-	}
-	p.extraProperties = extraProperties
-	p.rawJSON = json.RawMessage(data)
-	return nil
-}
-
-func (p *PaymentMethodListItemUsBankAccountPaymentMethodIconsSquareLight) MarshalJSON() ([]byte, error) {
-	type embed PaymentMethodListItemUsBankAccountPaymentMethodIconsSquareLight
-	var marshaler = struct {
-		embed
-	}{
-		embed: embed(*p),
-	}
-	explicitMarshaler := internal.HandleExplicitFields(marshaler, p.explicitFields)
-	return json.Marshal(explicitMarshaler)
-}
-
-func (p *PaymentMethodListItemUsBankAccountPaymentMethodIconsSquareLight) String() string {
-	if p == nil {
-		return "<nil>"
-	}
-	if len(p.rawJSON) > 0 {
-		if value, err := internal.StringifyJSON(p.rawJSON); err == nil {
-			return value
-		}
-	}
-	if value, err := internal.StringifyJSON(p); err == nil {
-		return value
-	}
-	return fmt.Sprintf("%#v", p)
-}
-
-var (
-	paymentMethodListItemUsBankAccountPaymentMethodUsBankAccountFieldAccountType = big.NewInt(1 << 0)
-	paymentMethodListItemUsBankAccountPaymentMethodUsBankAccountFieldBankName    = big.NewInt(1 << 1)
-	paymentMethodListItemUsBankAccountPaymentMethodUsBankAccountFieldLast4       = big.NewInt(1 << 2)
-)
-
-// paymentMethodListItemUsBankAccountPaymentMethodUsBankAccountNullableFields maps the wire names of PaymentMethodListItemUsBankAccountPaymentMethodUsBankAccount's nullable fields (required or optional) to their field bits.
-var paymentMethodListItemUsBankAccountPaymentMethodUsBankAccountNullableFields = map[string]*big.Int{
-	"account_type": paymentMethodListItemUsBankAccountPaymentMethodUsBankAccountFieldAccountType,
-	"bank_name":    paymentMethodListItemUsBankAccountPaymentMethodUsBankAccountFieldBankName,
-	"last4":        paymentMethodListItemUsBankAccountPaymentMethodUsBankAccountFieldLast4,
-}
-
-// The bank account-specific details for this payment method, including bank name and last four digits.
-type PaymentMethodListItemUsBankAccountPaymentMethodUsBankAccount struct {
-	// The type of bank account (e.g., checking, savings).
+// paymentMethodUsBankAccountNullableFields maps the wire names of PaymentMethodUsBankAccount's nullable fields (required or optional) to their field bits.
+var paymentMethodUsBankAccountNullableFields = map[string]*big.Int{
+	"account_type": paymentMethodUsBankAccountFieldAccountType,
+	"bank_name":    paymentMethodUsBankAccountFieldBankName,
+	"last4":        paymentMethodUsBankAccountFieldLast4,
+}
+
+type PaymentMethodUsBankAccount struct {
+	// The type of bank account, such as `checking` or `savings`. Null when not available.
 	AccountType *string `json:"account_type,omitempty" url:"account_type,omitempty"`
-	// The name of the financial institution holding the account.
+	// The name of the bank that holds the account. Null when not available.
 	BankName *string `json:"bank_name,omitempty" url:"bank_name,omitempty"`
-	// The last four digits of the bank account number.
+	// The last four digits of the bank account number. Null when not available.
 	Last4 *string `json:"last4,omitempty" url:"last4,omitempty"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
@@ -12407,35 +2181,35 @@ type PaymentMethodListItemUsBankAccountPaymentMethodUsBankAccount struct {
 	rawJSON         json.RawMessage
 }
 
-func (p *PaymentMethodListItemUsBankAccountPaymentMethodUsBankAccount) GetAccountType() *string {
+func (p *PaymentMethodUsBankAccount) GetAccountType() *string {
 	if p == nil {
 		return nil
 	}
 	return p.AccountType
 }
 
-func (p *PaymentMethodListItemUsBankAccountPaymentMethodUsBankAccount) GetBankName() *string {
+func (p *PaymentMethodUsBankAccount) GetBankName() *string {
 	if p == nil {
 		return nil
 	}
 	return p.BankName
 }
 
-func (p *PaymentMethodListItemUsBankAccountPaymentMethodUsBankAccount) GetLast4() *string {
+func (p *PaymentMethodUsBankAccount) GetLast4() *string {
 	if p == nil {
 		return nil
 	}
 	return p.Last4
 }
 
-func (p *PaymentMethodListItemUsBankAccountPaymentMethodUsBankAccount) GetExtraProperties() map[string]interface{} {
+func (p *PaymentMethodUsBankAccount) GetExtraProperties() map[string]interface{} {
 	if p == nil {
 		return nil
 	}
 	return p.extraProperties
 }
 
-func (p *PaymentMethodListItemUsBankAccountPaymentMethodUsBankAccount) require(field *big.Int) {
+func (p *PaymentMethodUsBankAccount) require(field *big.Int) {
 	next := new(big.Int)
 	if p.explicitFields != nil {
 		next.Set(p.explicitFields)
@@ -12446,38 +2220,38 @@ func (p *PaymentMethodListItemUsBankAccountPaymentMethodUsBankAccount) require(f
 
 // SetAccountType sets the AccountType field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodListItemUsBankAccountPaymentMethodUsBankAccount) SetAccountType(accountType *string) {
+func (p *PaymentMethodUsBankAccount) SetAccountType(accountType *string) {
 	p.AccountType = accountType
-	p.require(paymentMethodListItemUsBankAccountPaymentMethodUsBankAccountFieldAccountType)
+	p.require(paymentMethodUsBankAccountFieldAccountType)
 }
 
 // SetBankName sets the BankName field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodListItemUsBankAccountPaymentMethodUsBankAccount) SetBankName(bankName *string) {
+func (p *PaymentMethodUsBankAccount) SetBankName(bankName *string) {
 	p.BankName = bankName
-	p.require(paymentMethodListItemUsBankAccountPaymentMethodUsBankAccountFieldBankName)
+	p.require(paymentMethodUsBankAccountFieldBankName)
 }
 
 // SetLast4 sets the Last4 field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodListItemUsBankAccountPaymentMethodUsBankAccount) SetLast4(last4 *string) {
+func (p *PaymentMethodUsBankAccount) SetLast4(last4 *string) {
 	p.Last4 = last4
-	p.require(paymentMethodListItemUsBankAccountPaymentMethodUsBankAccountFieldLast4)
+	p.require(paymentMethodUsBankAccountFieldLast4)
 }
 
-func (p *PaymentMethodListItemUsBankAccountPaymentMethodUsBankAccount) UnmarshalJSON(data []byte) error {
-	type unmarshaler PaymentMethodListItemUsBankAccountPaymentMethodUsBankAccount
+func (p *PaymentMethodUsBankAccount) UnmarshalJSON(data []byte) error {
+	type unmarshaler PaymentMethodUsBankAccount
 	var value unmarshaler
 	if err := json.Unmarshal(data, &value); err != nil {
 		return err
 	}
-	*p = PaymentMethodListItemUsBankAccountPaymentMethodUsBankAccount(value)
+	*p = PaymentMethodUsBankAccount(value)
 	extraProperties, err := internal.ExtractExtraProperties(data, *p)
 	if err != nil {
 		return err
 	}
 	p.extraProperties = extraProperties
-	presentFields, err := internal.ExplicitFieldsFromJSON(data, paymentMethodListItemUsBankAccountPaymentMethodUsBankAccountNullableFields)
+	presentFields, err := internal.ExplicitFieldsFromJSON(data, paymentMethodUsBankAccountNullableFields)
 	if err != nil {
 		return err
 	}
@@ -12488,8 +2262,8 @@ func (p *PaymentMethodListItemUsBankAccountPaymentMethodUsBankAccount) Unmarshal
 	return nil
 }
 
-func (p *PaymentMethodListItemUsBankAccountPaymentMethodUsBankAccount) MarshalJSON() ([]byte, error) {
-	type embed PaymentMethodListItemUsBankAccountPaymentMethodUsBankAccount
+func (p *PaymentMethodUsBankAccount) MarshalJSON() ([]byte, error) {
+	type embed PaymentMethodUsBankAccount
 	var marshaler = struct {
 		embed
 	}{
@@ -12499,7 +2273,7 @@ func (p *PaymentMethodListItemUsBankAccountPaymentMethodUsBankAccount) MarshalJS
 	return json.Marshal(explicitMarshaler)
 }
 
-func (p *PaymentMethodListItemUsBankAccountPaymentMethodUsBankAccount) String() string {
+func (p *PaymentMethodUsBankAccount) String() string {
 	if p == nil {
 		return "<nil>"
 	}
@@ -12515,25 +2289,24 @@ func (p *PaymentMethodListItemUsBankAccountPaymentMethodUsBankAccount) String() 
 }
 
 var (
-	paymentMethodSepaDebitPaymentMethodFieldCreatedAt         = big.NewInt(1 << 0)
-	paymentMethodSepaDebitPaymentMethodFieldIcons             = big.NewInt(1 << 1)
-	paymentMethodSepaDebitPaymentMethodFieldID                = big.NewInt(1 << 2)
-	paymentMethodSepaDebitPaymentMethodFieldPaymentMethodType = big.NewInt(1 << 3)
-	paymentMethodSepaDebitPaymentMethodFieldSepaDebit         = big.NewInt(1 << 4)
+	sepaDebitPaymentMethodFieldCreatedAt         = big.NewInt(1 << 0)
+	sepaDebitPaymentMethodFieldIcons             = big.NewInt(1 << 1)
+	sepaDebitPaymentMethodFieldID                = big.NewInt(1 << 2)
+	sepaDebitPaymentMethodFieldPaymentMethodType = big.NewInt(1 << 3)
+	sepaDebitPaymentMethodFieldSepaDebit         = big.NewInt(1 << 4)
 )
 
-// A saved SEPA Direct Debit payment method, including the bank code, country, and last four IBAN digits.
-type PaymentMethodSepaDebitPaymentMethod struct {
-	// The time of the event in ISO 8601 UTC format with millisecond precision
-	CreatedAt time.Time `json:"created_at" url:"created_at"`
-	// Every rendition of the icon to display this payment method with. A saved card carries its brand's icon (Visa, Mastercard, ...) rather than the generic card art.
-	Icons *PaymentMethodSepaDebitPaymentMethodIcons `json:"icons" url:"icons"`
-	// Represents a unique identifier that is Base64 obfuscated. It is often used to refetch an object or as key for a cache. The ID type appears in a JSON response as a String; however, it is not intended to be human-readable. When expected as an input type, any string (such as `"VXNlci0xMA=="`) or integer (such as `4`) input value will be accepted as an ID.
+type SepaDebitPaymentMethod struct {
+	// When the payment method was saved, as an ISO 8601 timestamp.
+	CreatedAt string `json:"created_at" url:"created_at"`
+	// Every rendition of the icon for this payment method. A saved card has the icon of its brand, such as Visa, and not the generic card icon.
+	Icons *PaymentMethodIcons `json:"icons" url:"icons"`
+	// The ID of the saved payment method, prefixed `payt_`.
 	ID string `json:"id" url:"id"`
-	// The type of payment instrument stored on file (e.g., card, us_bank_account, cashapp, ideal, sepa_debit).
+	// The type of payment method saved, such as `card` or `us_bank_account`.
 	PaymentMethodType PaymentMethodTypes `json:"payment_method_type" url:"payment_method_type"`
-	// The SEPA Direct Debit-specific details for this payment method, including bank code and last four IBAN digits.
-	SepaDebit *PaymentMethodSepaDebitPaymentMethodSepaDebit `json:"sepa_debit" url:"sepa_debit"`
+	// The bank codes, country, and last four IBAN digits of the account.
+	SepaDebit *PaymentMethodSepaDebit `json:"sepa_debit" url:"sepa_debit"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -12542,1187 +2315,153 @@ type PaymentMethodSepaDebitPaymentMethod struct {
 	rawJSON         json.RawMessage
 }
 
-func (p *PaymentMethodSepaDebitPaymentMethod) GetCreatedAt() time.Time {
-	if p == nil {
-		return time.Time{}
-	}
-	return p.CreatedAt
-}
-
-func (p *PaymentMethodSepaDebitPaymentMethod) GetIcons() *PaymentMethodSepaDebitPaymentMethodIcons {
-	if p == nil {
-		return nil
-	}
-	return p.Icons
-}
-
-func (p *PaymentMethodSepaDebitPaymentMethod) GetID() string {
-	if p == nil {
+func (s *SepaDebitPaymentMethod) GetCreatedAt() string {
+	if s == nil {
 		return ""
 	}
-	return p.ID
+	return s.CreatedAt
 }
 
-func (p *PaymentMethodSepaDebitPaymentMethod) GetPaymentMethodType() PaymentMethodTypes {
-	if p == nil {
+func (s *SepaDebitPaymentMethod) GetIcons() *PaymentMethodIcons {
+	if s == nil {
+		return nil
+	}
+	return s.Icons
+}
+
+func (s *SepaDebitPaymentMethod) GetID() string {
+	if s == nil {
 		return ""
 	}
-	return p.PaymentMethodType
+	return s.ID
 }
 
-func (p *PaymentMethodSepaDebitPaymentMethod) GetSepaDebit() *PaymentMethodSepaDebitPaymentMethodSepaDebit {
-	if p == nil {
+func (s *SepaDebitPaymentMethod) GetPaymentMethodType() PaymentMethodTypes {
+	if s == nil {
+		return ""
+	}
+	return s.PaymentMethodType
+}
+
+func (s *SepaDebitPaymentMethod) GetSepaDebit() *PaymentMethodSepaDebit {
+	if s == nil {
 		return nil
 	}
-	return p.SepaDebit
+	return s.SepaDebit
 }
 
-func (p *PaymentMethodSepaDebitPaymentMethod) GetExtraProperties() map[string]interface{} {
-	if p == nil {
+func (s *SepaDebitPaymentMethod) GetExtraProperties() map[string]interface{} {
+	if s == nil {
 		return nil
 	}
-	return p.extraProperties
+	return s.extraProperties
 }
 
-func (p *PaymentMethodSepaDebitPaymentMethod) require(field *big.Int) {
+func (s *SepaDebitPaymentMethod) require(field *big.Int) {
 	next := new(big.Int)
-	if p.explicitFields != nil {
-		next.Set(p.explicitFields)
+	if s.explicitFields != nil {
+		next.Set(s.explicitFields)
 	}
 	next.Or(next, field)
-	p.explicitFields = next
+	s.explicitFields = next
 }
 
 // SetCreatedAt sets the CreatedAt field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodSepaDebitPaymentMethod) SetCreatedAt(createdAt time.Time) {
-	p.CreatedAt = createdAt
-	p.require(paymentMethodSepaDebitPaymentMethodFieldCreatedAt)
+func (s *SepaDebitPaymentMethod) SetCreatedAt(createdAt string) {
+	s.CreatedAt = createdAt
+	s.require(sepaDebitPaymentMethodFieldCreatedAt)
 }
 
 // SetIcons sets the Icons field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodSepaDebitPaymentMethod) SetIcons(icons *PaymentMethodSepaDebitPaymentMethodIcons) {
-	p.Icons = icons
-	p.require(paymentMethodSepaDebitPaymentMethodFieldIcons)
+func (s *SepaDebitPaymentMethod) SetIcons(icons *PaymentMethodIcons) {
+	s.Icons = icons
+	s.require(sepaDebitPaymentMethodFieldIcons)
 }
 
 // SetID sets the ID field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodSepaDebitPaymentMethod) SetID(id string) {
-	p.ID = id
-	p.require(paymentMethodSepaDebitPaymentMethodFieldID)
+func (s *SepaDebitPaymentMethod) SetID(id string) {
+	s.ID = id
+	s.require(sepaDebitPaymentMethodFieldID)
 }
 
 // SetPaymentMethodType sets the PaymentMethodType field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodSepaDebitPaymentMethod) SetPaymentMethodType(paymentMethodType PaymentMethodTypes) {
-	p.PaymentMethodType = paymentMethodType
-	p.require(paymentMethodSepaDebitPaymentMethodFieldPaymentMethodType)
+func (s *SepaDebitPaymentMethod) SetPaymentMethodType(paymentMethodType PaymentMethodTypes) {
+	s.PaymentMethodType = paymentMethodType
+	s.require(sepaDebitPaymentMethodFieldPaymentMethodType)
 }
 
 // SetSepaDebit sets the SepaDebit field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodSepaDebitPaymentMethod) SetSepaDebit(sepaDebit *PaymentMethodSepaDebitPaymentMethodSepaDebit) {
-	p.SepaDebit = sepaDebit
-	p.require(paymentMethodSepaDebitPaymentMethodFieldSepaDebit)
+func (s *SepaDebitPaymentMethod) SetSepaDebit(sepaDebit *PaymentMethodSepaDebit) {
+	s.SepaDebit = sepaDebit
+	s.require(sepaDebitPaymentMethodFieldSepaDebit)
 }
 
-func (p *PaymentMethodSepaDebitPaymentMethod) UnmarshalJSON(data []byte) error {
-	type embed PaymentMethodSepaDebitPaymentMethod
-	var unmarshaler = struct {
-		embed
-		CreatedAt *internal.DateTime `json:"created_at"`
-	}{
-		embed: embed(*p),
-	}
-	if err := json.Unmarshal(data, &unmarshaler); err != nil {
-		return err
-	}
-	*p = PaymentMethodSepaDebitPaymentMethod(unmarshaler.embed)
-	p.CreatedAt = unmarshaler.CreatedAt.Time()
-	extraProperties, err := internal.ExtractExtraProperties(data, *p)
-	if err != nil {
-		return err
-	}
-	p.extraProperties = extraProperties
-	p.rawJSON = json.RawMessage(data)
-	return nil
-}
-
-func (p *PaymentMethodSepaDebitPaymentMethod) MarshalJSON() ([]byte, error) {
-	type embed PaymentMethodSepaDebitPaymentMethod
-	var marshaler = struct {
-		embed
-		CreatedAt *internal.DateTime `json:"created_at"`
-	}{
-		embed:     embed(*p),
-		CreatedAt: internal.NewDateTime(p.CreatedAt),
-	}
-	explicitMarshaler := internal.HandleExplicitFields(marshaler, p.explicitFields)
-	return json.Marshal(explicitMarshaler)
-}
-
-func (p *PaymentMethodSepaDebitPaymentMethod) String() string {
-	if p == nil {
-		return "<nil>"
-	}
-	if len(p.rawJSON) > 0 {
-		if value, err := internal.StringifyJSON(p.rawJSON); err == nil {
-			return value
-		}
-	}
-	if value, err := internal.StringifyJSON(p); err == nil {
-		return value
-	}
-	return fmt.Sprintf("%#v", p)
-}
-
-var (
-	paymentMethodSepaDebitPaymentMethodIconsFieldCard   = big.NewInt(1 << 0)
-	paymentMethodSepaDebitPaymentMethodIconsFieldSquare = big.NewInt(1 << 1)
-)
-
-// Every rendition of the icon to display this payment method with. A saved card carries its brand's icon (Visa, Mastercard, ...) rather than the generic card art.
-type PaymentMethodSepaDebitPaymentMethodIcons struct {
-	// The credit-card-proportioned tile (48x30).
-	Card *PaymentMethodSepaDebitPaymentMethodIconsCard `json:"card" url:"card"`
-	// The square tile (32x32).
-	Square *PaymentMethodSepaDebitPaymentMethodIconsSquare `json:"square" url:"square"`
-
-	// Private bitmask of fields set to an explicit value and therefore not to be omitted
-	explicitFields *big.Int `json:"-" url:"-"`
-
-	extraProperties map[string]interface{}
-	rawJSON         json.RawMessage
-}
-
-func (p *PaymentMethodSepaDebitPaymentMethodIcons) GetCard() *PaymentMethodSepaDebitPaymentMethodIconsCard {
-	if p == nil {
-		return nil
-	}
-	return p.Card
-}
-
-func (p *PaymentMethodSepaDebitPaymentMethodIcons) GetSquare() *PaymentMethodSepaDebitPaymentMethodIconsSquare {
-	if p == nil {
-		return nil
-	}
-	return p.Square
-}
-
-func (p *PaymentMethodSepaDebitPaymentMethodIcons) GetExtraProperties() map[string]interface{} {
-	if p == nil {
-		return nil
-	}
-	return p.extraProperties
-}
-
-func (p *PaymentMethodSepaDebitPaymentMethodIcons) require(field *big.Int) {
-	next := new(big.Int)
-	if p.explicitFields != nil {
-		next.Set(p.explicitFields)
-	}
-	next.Or(next, field)
-	p.explicitFields = next
-}
-
-// SetCard sets the Card field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodSepaDebitPaymentMethodIcons) SetCard(card *PaymentMethodSepaDebitPaymentMethodIconsCard) {
-	p.Card = card
-	p.require(paymentMethodSepaDebitPaymentMethodIconsFieldCard)
-}
-
-// SetSquare sets the Square field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodSepaDebitPaymentMethodIcons) SetSquare(square *PaymentMethodSepaDebitPaymentMethodIconsSquare) {
-	p.Square = square
-	p.require(paymentMethodSepaDebitPaymentMethodIconsFieldSquare)
-}
-
-func (p *PaymentMethodSepaDebitPaymentMethodIcons) UnmarshalJSON(data []byte) error {
-	type unmarshaler PaymentMethodSepaDebitPaymentMethodIcons
+func (s *SepaDebitPaymentMethod) UnmarshalJSON(data []byte) error {
+	type unmarshaler SepaDebitPaymentMethod
 	var value unmarshaler
 	if err := json.Unmarshal(data, &value); err != nil {
 		return err
 	}
-	*p = PaymentMethodSepaDebitPaymentMethodIcons(value)
-	extraProperties, err := internal.ExtractExtraProperties(data, *p)
+	*s = SepaDebitPaymentMethod(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *s)
 	if err != nil {
 		return err
 	}
-	p.extraProperties = extraProperties
-	p.rawJSON = json.RawMessage(data)
+	s.extraProperties = extraProperties
+	s.rawJSON = json.RawMessage(data)
 	return nil
 }
 
-func (p *PaymentMethodSepaDebitPaymentMethodIcons) MarshalJSON() ([]byte, error) {
-	type embed PaymentMethodSepaDebitPaymentMethodIcons
+func (s *SepaDebitPaymentMethod) MarshalJSON() ([]byte, error) {
+	type embed SepaDebitPaymentMethod
 	var marshaler = struct {
 		embed
 	}{
-		embed: embed(*p),
+		embed: embed(*s),
 	}
-	explicitMarshaler := internal.HandleExplicitFields(marshaler, p.explicitFields)
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, s.explicitFields)
 	return json.Marshal(explicitMarshaler)
 }
 
-func (p *PaymentMethodSepaDebitPaymentMethodIcons) String() string {
-	if p == nil {
+func (s *SepaDebitPaymentMethod) String() string {
+	if s == nil {
 		return "<nil>"
 	}
-	if len(p.rawJSON) > 0 {
-		if value, err := internal.StringifyJSON(p.rawJSON); err == nil {
+	if len(s.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(s.rawJSON); err == nil {
 			return value
 		}
 	}
-	if value, err := internal.StringifyJSON(p); err == nil {
+	if value, err := internal.StringifyJSON(s); err == nil {
 		return value
 	}
-	return fmt.Sprintf("%#v", p)
+	return fmt.Sprintf("%#v", s)
 }
 
 var (
-	paymentMethodSepaDebitPaymentMethodIconsCardFieldDark  = big.NewInt(1 << 0)
-	paymentMethodSepaDebitPaymentMethodIconsCardFieldLight = big.NewInt(1 << 1)
+	usBankAccountPaymentMethodFieldCreatedAt         = big.NewInt(1 << 0)
+	usBankAccountPaymentMethodFieldIcons             = big.NewInt(1 << 1)
+	usBankAccountPaymentMethodFieldID                = big.NewInt(1 << 2)
+	usBankAccountPaymentMethodFieldPaymentMethodType = big.NewInt(1 << 3)
+	usBankAccountPaymentMethodFieldUsBankAccount     = big.NewInt(1 << 4)
 )
 
-// The credit-card-proportioned tile (48x30).
-type PaymentMethodSepaDebitPaymentMethodIconsCard struct {
-	// The colorway for dark surfaces.
-	Dark *PaymentMethodSepaDebitPaymentMethodIconsCardDark `json:"dark" url:"dark"`
-	// The colorway for light surfaces.
-	Light *PaymentMethodSepaDebitPaymentMethodIconsCardLight `json:"light" url:"light"`
-
-	// Private bitmask of fields set to an explicit value and therefore not to be omitted
-	explicitFields *big.Int `json:"-" url:"-"`
-
-	extraProperties map[string]interface{}
-	rawJSON         json.RawMessage
-}
-
-func (p *PaymentMethodSepaDebitPaymentMethodIconsCard) GetDark() *PaymentMethodSepaDebitPaymentMethodIconsCardDark {
-	if p == nil {
-		return nil
-	}
-	return p.Dark
-}
-
-func (p *PaymentMethodSepaDebitPaymentMethodIconsCard) GetLight() *PaymentMethodSepaDebitPaymentMethodIconsCardLight {
-	if p == nil {
-		return nil
-	}
-	return p.Light
-}
-
-func (p *PaymentMethodSepaDebitPaymentMethodIconsCard) GetExtraProperties() map[string]interface{} {
-	if p == nil {
-		return nil
-	}
-	return p.extraProperties
-}
-
-func (p *PaymentMethodSepaDebitPaymentMethodIconsCard) require(field *big.Int) {
-	next := new(big.Int)
-	if p.explicitFields != nil {
-		next.Set(p.explicitFields)
-	}
-	next.Or(next, field)
-	p.explicitFields = next
-}
-
-// SetDark sets the Dark field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodSepaDebitPaymentMethodIconsCard) SetDark(dark *PaymentMethodSepaDebitPaymentMethodIconsCardDark) {
-	p.Dark = dark
-	p.require(paymentMethodSepaDebitPaymentMethodIconsCardFieldDark)
-}
-
-// SetLight sets the Light field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodSepaDebitPaymentMethodIconsCard) SetLight(light *PaymentMethodSepaDebitPaymentMethodIconsCardLight) {
-	p.Light = light
-	p.require(paymentMethodSepaDebitPaymentMethodIconsCardFieldLight)
-}
-
-func (p *PaymentMethodSepaDebitPaymentMethodIconsCard) UnmarshalJSON(data []byte) error {
-	type unmarshaler PaymentMethodSepaDebitPaymentMethodIconsCard
-	var value unmarshaler
-	if err := json.Unmarshal(data, &value); err != nil {
-		return err
-	}
-	*p = PaymentMethodSepaDebitPaymentMethodIconsCard(value)
-	extraProperties, err := internal.ExtractExtraProperties(data, *p)
-	if err != nil {
-		return err
-	}
-	p.extraProperties = extraProperties
-	p.rawJSON = json.RawMessage(data)
-	return nil
-}
-
-func (p *PaymentMethodSepaDebitPaymentMethodIconsCard) MarshalJSON() ([]byte, error) {
-	type embed PaymentMethodSepaDebitPaymentMethodIconsCard
-	var marshaler = struct {
-		embed
-	}{
-		embed: embed(*p),
-	}
-	explicitMarshaler := internal.HandleExplicitFields(marshaler, p.explicitFields)
-	return json.Marshal(explicitMarshaler)
-}
-
-func (p *PaymentMethodSepaDebitPaymentMethodIconsCard) String() string {
-	if p == nil {
-		return "<nil>"
-	}
-	if len(p.rawJSON) > 0 {
-		if value, err := internal.StringifyJSON(p.rawJSON); err == nil {
-			return value
-		}
-	}
-	if value, err := internal.StringifyJSON(p); err == nil {
-		return value
-	}
-	return fmt.Sprintf("%#v", p)
-}
-
-var (
-	paymentMethodSepaDebitPaymentMethodIconsCardDarkFieldPng1X = big.NewInt(1 << 0)
-	paymentMethodSepaDebitPaymentMethodIconsCardDarkFieldPng2X = big.NewInt(1 << 1)
-	paymentMethodSepaDebitPaymentMethodIconsCardDarkFieldPng4X = big.NewInt(1 << 2)
-	paymentMethodSepaDebitPaymentMethodIconsCardDarkFieldSvg   = big.NewInt(1 << 3)
-)
-
-// The colorway for dark surfaces.
-type PaymentMethodSepaDebitPaymentMethodIconsCardDark struct {
-	// Raster fallback at the shape's native size.
-	Png1X string `json:"png_1x" url:"png_1x"`
-	// Raster fallback at double density.
-	Png2X string `json:"png_2x" url:"png_2x"`
-	// Raster fallback at quadruple density.
-	Png4X string `json:"png_4x" url:"png_4x"`
-	// The vector file. Prefer this everywhere SVG renders.
-	Svg string `json:"svg" url:"svg"`
-
-	// Private bitmask of fields set to an explicit value and therefore not to be omitted
-	explicitFields *big.Int `json:"-" url:"-"`
-
-	extraProperties map[string]interface{}
-	rawJSON         json.RawMessage
-}
-
-func (p *PaymentMethodSepaDebitPaymentMethodIconsCardDark) GetPng1X() string {
-	if p == nil {
-		return ""
-	}
-	return p.Png1X
-}
-
-func (p *PaymentMethodSepaDebitPaymentMethodIconsCardDark) GetPng2X() string {
-	if p == nil {
-		return ""
-	}
-	return p.Png2X
-}
-
-func (p *PaymentMethodSepaDebitPaymentMethodIconsCardDark) GetPng4X() string {
-	if p == nil {
-		return ""
-	}
-	return p.Png4X
-}
-
-func (p *PaymentMethodSepaDebitPaymentMethodIconsCardDark) GetSvg() string {
-	if p == nil {
-		return ""
-	}
-	return p.Svg
-}
-
-func (p *PaymentMethodSepaDebitPaymentMethodIconsCardDark) GetExtraProperties() map[string]interface{} {
-	if p == nil {
-		return nil
-	}
-	return p.extraProperties
-}
-
-func (p *PaymentMethodSepaDebitPaymentMethodIconsCardDark) require(field *big.Int) {
-	next := new(big.Int)
-	if p.explicitFields != nil {
-		next.Set(p.explicitFields)
-	}
-	next.Or(next, field)
-	p.explicitFields = next
-}
-
-// SetPng1X sets the Png1X field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodSepaDebitPaymentMethodIconsCardDark) SetPng1X(png1X string) {
-	p.Png1X = png1X
-	p.require(paymentMethodSepaDebitPaymentMethodIconsCardDarkFieldPng1X)
-}
-
-// SetPng2X sets the Png2X field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodSepaDebitPaymentMethodIconsCardDark) SetPng2X(png2X string) {
-	p.Png2X = png2X
-	p.require(paymentMethodSepaDebitPaymentMethodIconsCardDarkFieldPng2X)
-}
-
-// SetPng4X sets the Png4X field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodSepaDebitPaymentMethodIconsCardDark) SetPng4X(png4X string) {
-	p.Png4X = png4X
-	p.require(paymentMethodSepaDebitPaymentMethodIconsCardDarkFieldPng4X)
-}
-
-// SetSvg sets the Svg field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodSepaDebitPaymentMethodIconsCardDark) SetSvg(svg string) {
-	p.Svg = svg
-	p.require(paymentMethodSepaDebitPaymentMethodIconsCardDarkFieldSvg)
-}
-
-func (p *PaymentMethodSepaDebitPaymentMethodIconsCardDark) UnmarshalJSON(data []byte) error {
-	type unmarshaler PaymentMethodSepaDebitPaymentMethodIconsCardDark
-	var value unmarshaler
-	if err := json.Unmarshal(data, &value); err != nil {
-		return err
-	}
-	*p = PaymentMethodSepaDebitPaymentMethodIconsCardDark(value)
-	extraProperties, err := internal.ExtractExtraProperties(data, *p)
-	if err != nil {
-		return err
-	}
-	p.extraProperties = extraProperties
-	p.rawJSON = json.RawMessage(data)
-	return nil
-}
-
-func (p *PaymentMethodSepaDebitPaymentMethodIconsCardDark) MarshalJSON() ([]byte, error) {
-	type embed PaymentMethodSepaDebitPaymentMethodIconsCardDark
-	var marshaler = struct {
-		embed
-	}{
-		embed: embed(*p),
-	}
-	explicitMarshaler := internal.HandleExplicitFields(marshaler, p.explicitFields)
-	return json.Marshal(explicitMarshaler)
-}
-
-func (p *PaymentMethodSepaDebitPaymentMethodIconsCardDark) String() string {
-	if p == nil {
-		return "<nil>"
-	}
-	if len(p.rawJSON) > 0 {
-		if value, err := internal.StringifyJSON(p.rawJSON); err == nil {
-			return value
-		}
-	}
-	if value, err := internal.StringifyJSON(p); err == nil {
-		return value
-	}
-	return fmt.Sprintf("%#v", p)
-}
-
-var (
-	paymentMethodSepaDebitPaymentMethodIconsCardLightFieldPng1X = big.NewInt(1 << 0)
-	paymentMethodSepaDebitPaymentMethodIconsCardLightFieldPng2X = big.NewInt(1 << 1)
-	paymentMethodSepaDebitPaymentMethodIconsCardLightFieldPng4X = big.NewInt(1 << 2)
-	paymentMethodSepaDebitPaymentMethodIconsCardLightFieldSvg   = big.NewInt(1 << 3)
-)
-
-// The colorway for light surfaces.
-type PaymentMethodSepaDebitPaymentMethodIconsCardLight struct {
-	// Raster fallback at the shape's native size.
-	Png1X string `json:"png_1x" url:"png_1x"`
-	// Raster fallback at double density.
-	Png2X string `json:"png_2x" url:"png_2x"`
-	// Raster fallback at quadruple density.
-	Png4X string `json:"png_4x" url:"png_4x"`
-	// The vector file. Prefer this everywhere SVG renders.
-	Svg string `json:"svg" url:"svg"`
-
-	// Private bitmask of fields set to an explicit value and therefore not to be omitted
-	explicitFields *big.Int `json:"-" url:"-"`
-
-	extraProperties map[string]interface{}
-	rawJSON         json.RawMessage
-}
-
-func (p *PaymentMethodSepaDebitPaymentMethodIconsCardLight) GetPng1X() string {
-	if p == nil {
-		return ""
-	}
-	return p.Png1X
-}
-
-func (p *PaymentMethodSepaDebitPaymentMethodIconsCardLight) GetPng2X() string {
-	if p == nil {
-		return ""
-	}
-	return p.Png2X
-}
-
-func (p *PaymentMethodSepaDebitPaymentMethodIconsCardLight) GetPng4X() string {
-	if p == nil {
-		return ""
-	}
-	return p.Png4X
-}
-
-func (p *PaymentMethodSepaDebitPaymentMethodIconsCardLight) GetSvg() string {
-	if p == nil {
-		return ""
-	}
-	return p.Svg
-}
-
-func (p *PaymentMethodSepaDebitPaymentMethodIconsCardLight) GetExtraProperties() map[string]interface{} {
-	if p == nil {
-		return nil
-	}
-	return p.extraProperties
-}
-
-func (p *PaymentMethodSepaDebitPaymentMethodIconsCardLight) require(field *big.Int) {
-	next := new(big.Int)
-	if p.explicitFields != nil {
-		next.Set(p.explicitFields)
-	}
-	next.Or(next, field)
-	p.explicitFields = next
-}
-
-// SetPng1X sets the Png1X field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodSepaDebitPaymentMethodIconsCardLight) SetPng1X(png1X string) {
-	p.Png1X = png1X
-	p.require(paymentMethodSepaDebitPaymentMethodIconsCardLightFieldPng1X)
-}
-
-// SetPng2X sets the Png2X field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodSepaDebitPaymentMethodIconsCardLight) SetPng2X(png2X string) {
-	p.Png2X = png2X
-	p.require(paymentMethodSepaDebitPaymentMethodIconsCardLightFieldPng2X)
-}
-
-// SetPng4X sets the Png4X field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodSepaDebitPaymentMethodIconsCardLight) SetPng4X(png4X string) {
-	p.Png4X = png4X
-	p.require(paymentMethodSepaDebitPaymentMethodIconsCardLightFieldPng4X)
-}
-
-// SetSvg sets the Svg field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodSepaDebitPaymentMethodIconsCardLight) SetSvg(svg string) {
-	p.Svg = svg
-	p.require(paymentMethodSepaDebitPaymentMethodIconsCardLightFieldSvg)
-}
-
-func (p *PaymentMethodSepaDebitPaymentMethodIconsCardLight) UnmarshalJSON(data []byte) error {
-	type unmarshaler PaymentMethodSepaDebitPaymentMethodIconsCardLight
-	var value unmarshaler
-	if err := json.Unmarshal(data, &value); err != nil {
-		return err
-	}
-	*p = PaymentMethodSepaDebitPaymentMethodIconsCardLight(value)
-	extraProperties, err := internal.ExtractExtraProperties(data, *p)
-	if err != nil {
-		return err
-	}
-	p.extraProperties = extraProperties
-	p.rawJSON = json.RawMessage(data)
-	return nil
-}
-
-func (p *PaymentMethodSepaDebitPaymentMethodIconsCardLight) MarshalJSON() ([]byte, error) {
-	type embed PaymentMethodSepaDebitPaymentMethodIconsCardLight
-	var marshaler = struct {
-		embed
-	}{
-		embed: embed(*p),
-	}
-	explicitMarshaler := internal.HandleExplicitFields(marshaler, p.explicitFields)
-	return json.Marshal(explicitMarshaler)
-}
-
-func (p *PaymentMethodSepaDebitPaymentMethodIconsCardLight) String() string {
-	if p == nil {
-		return "<nil>"
-	}
-	if len(p.rawJSON) > 0 {
-		if value, err := internal.StringifyJSON(p.rawJSON); err == nil {
-			return value
-		}
-	}
-	if value, err := internal.StringifyJSON(p); err == nil {
-		return value
-	}
-	return fmt.Sprintf("%#v", p)
-}
-
-var (
-	paymentMethodSepaDebitPaymentMethodIconsSquareFieldDark  = big.NewInt(1 << 0)
-	paymentMethodSepaDebitPaymentMethodIconsSquareFieldLight = big.NewInt(1 << 1)
-)
-
-// The square tile (32x32).
-type PaymentMethodSepaDebitPaymentMethodIconsSquare struct {
-	// The colorway for dark surfaces.
-	Dark *PaymentMethodSepaDebitPaymentMethodIconsSquareDark `json:"dark" url:"dark"`
-	// The colorway for light surfaces.
-	Light *PaymentMethodSepaDebitPaymentMethodIconsSquareLight `json:"light" url:"light"`
-
-	// Private bitmask of fields set to an explicit value and therefore not to be omitted
-	explicitFields *big.Int `json:"-" url:"-"`
-
-	extraProperties map[string]interface{}
-	rawJSON         json.RawMessage
-}
-
-func (p *PaymentMethodSepaDebitPaymentMethodIconsSquare) GetDark() *PaymentMethodSepaDebitPaymentMethodIconsSquareDark {
-	if p == nil {
-		return nil
-	}
-	return p.Dark
-}
-
-func (p *PaymentMethodSepaDebitPaymentMethodIconsSquare) GetLight() *PaymentMethodSepaDebitPaymentMethodIconsSquareLight {
-	if p == nil {
-		return nil
-	}
-	return p.Light
-}
-
-func (p *PaymentMethodSepaDebitPaymentMethodIconsSquare) GetExtraProperties() map[string]interface{} {
-	if p == nil {
-		return nil
-	}
-	return p.extraProperties
-}
-
-func (p *PaymentMethodSepaDebitPaymentMethodIconsSquare) require(field *big.Int) {
-	next := new(big.Int)
-	if p.explicitFields != nil {
-		next.Set(p.explicitFields)
-	}
-	next.Or(next, field)
-	p.explicitFields = next
-}
-
-// SetDark sets the Dark field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodSepaDebitPaymentMethodIconsSquare) SetDark(dark *PaymentMethodSepaDebitPaymentMethodIconsSquareDark) {
-	p.Dark = dark
-	p.require(paymentMethodSepaDebitPaymentMethodIconsSquareFieldDark)
-}
-
-// SetLight sets the Light field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodSepaDebitPaymentMethodIconsSquare) SetLight(light *PaymentMethodSepaDebitPaymentMethodIconsSquareLight) {
-	p.Light = light
-	p.require(paymentMethodSepaDebitPaymentMethodIconsSquareFieldLight)
-}
-
-func (p *PaymentMethodSepaDebitPaymentMethodIconsSquare) UnmarshalJSON(data []byte) error {
-	type unmarshaler PaymentMethodSepaDebitPaymentMethodIconsSquare
-	var value unmarshaler
-	if err := json.Unmarshal(data, &value); err != nil {
-		return err
-	}
-	*p = PaymentMethodSepaDebitPaymentMethodIconsSquare(value)
-	extraProperties, err := internal.ExtractExtraProperties(data, *p)
-	if err != nil {
-		return err
-	}
-	p.extraProperties = extraProperties
-	p.rawJSON = json.RawMessage(data)
-	return nil
-}
-
-func (p *PaymentMethodSepaDebitPaymentMethodIconsSquare) MarshalJSON() ([]byte, error) {
-	type embed PaymentMethodSepaDebitPaymentMethodIconsSquare
-	var marshaler = struct {
-		embed
-	}{
-		embed: embed(*p),
-	}
-	explicitMarshaler := internal.HandleExplicitFields(marshaler, p.explicitFields)
-	return json.Marshal(explicitMarshaler)
-}
-
-func (p *PaymentMethodSepaDebitPaymentMethodIconsSquare) String() string {
-	if p == nil {
-		return "<nil>"
-	}
-	if len(p.rawJSON) > 0 {
-		if value, err := internal.StringifyJSON(p.rawJSON); err == nil {
-			return value
-		}
-	}
-	if value, err := internal.StringifyJSON(p); err == nil {
-		return value
-	}
-	return fmt.Sprintf("%#v", p)
-}
-
-var (
-	paymentMethodSepaDebitPaymentMethodIconsSquareDarkFieldPng1X = big.NewInt(1 << 0)
-	paymentMethodSepaDebitPaymentMethodIconsSquareDarkFieldPng2X = big.NewInt(1 << 1)
-	paymentMethodSepaDebitPaymentMethodIconsSquareDarkFieldPng4X = big.NewInt(1 << 2)
-	paymentMethodSepaDebitPaymentMethodIconsSquareDarkFieldSvg   = big.NewInt(1 << 3)
-)
-
-// The colorway for dark surfaces.
-type PaymentMethodSepaDebitPaymentMethodIconsSquareDark struct {
-	// Raster fallback at the shape's native size.
-	Png1X string `json:"png_1x" url:"png_1x"`
-	// Raster fallback at double density.
-	Png2X string `json:"png_2x" url:"png_2x"`
-	// Raster fallback at quadruple density.
-	Png4X string `json:"png_4x" url:"png_4x"`
-	// The vector file. Prefer this everywhere SVG renders.
-	Svg string `json:"svg" url:"svg"`
-
-	// Private bitmask of fields set to an explicit value and therefore not to be omitted
-	explicitFields *big.Int `json:"-" url:"-"`
-
-	extraProperties map[string]interface{}
-	rawJSON         json.RawMessage
-}
-
-func (p *PaymentMethodSepaDebitPaymentMethodIconsSquareDark) GetPng1X() string {
-	if p == nil {
-		return ""
-	}
-	return p.Png1X
-}
-
-func (p *PaymentMethodSepaDebitPaymentMethodIconsSquareDark) GetPng2X() string {
-	if p == nil {
-		return ""
-	}
-	return p.Png2X
-}
-
-func (p *PaymentMethodSepaDebitPaymentMethodIconsSquareDark) GetPng4X() string {
-	if p == nil {
-		return ""
-	}
-	return p.Png4X
-}
-
-func (p *PaymentMethodSepaDebitPaymentMethodIconsSquareDark) GetSvg() string {
-	if p == nil {
-		return ""
-	}
-	return p.Svg
-}
-
-func (p *PaymentMethodSepaDebitPaymentMethodIconsSquareDark) GetExtraProperties() map[string]interface{} {
-	if p == nil {
-		return nil
-	}
-	return p.extraProperties
-}
-
-func (p *PaymentMethodSepaDebitPaymentMethodIconsSquareDark) require(field *big.Int) {
-	next := new(big.Int)
-	if p.explicitFields != nil {
-		next.Set(p.explicitFields)
-	}
-	next.Or(next, field)
-	p.explicitFields = next
-}
-
-// SetPng1X sets the Png1X field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodSepaDebitPaymentMethodIconsSquareDark) SetPng1X(png1X string) {
-	p.Png1X = png1X
-	p.require(paymentMethodSepaDebitPaymentMethodIconsSquareDarkFieldPng1X)
-}
-
-// SetPng2X sets the Png2X field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodSepaDebitPaymentMethodIconsSquareDark) SetPng2X(png2X string) {
-	p.Png2X = png2X
-	p.require(paymentMethodSepaDebitPaymentMethodIconsSquareDarkFieldPng2X)
-}
-
-// SetPng4X sets the Png4X field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodSepaDebitPaymentMethodIconsSquareDark) SetPng4X(png4X string) {
-	p.Png4X = png4X
-	p.require(paymentMethodSepaDebitPaymentMethodIconsSquareDarkFieldPng4X)
-}
-
-// SetSvg sets the Svg field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodSepaDebitPaymentMethodIconsSquareDark) SetSvg(svg string) {
-	p.Svg = svg
-	p.require(paymentMethodSepaDebitPaymentMethodIconsSquareDarkFieldSvg)
-}
-
-func (p *PaymentMethodSepaDebitPaymentMethodIconsSquareDark) UnmarshalJSON(data []byte) error {
-	type unmarshaler PaymentMethodSepaDebitPaymentMethodIconsSquareDark
-	var value unmarshaler
-	if err := json.Unmarshal(data, &value); err != nil {
-		return err
-	}
-	*p = PaymentMethodSepaDebitPaymentMethodIconsSquareDark(value)
-	extraProperties, err := internal.ExtractExtraProperties(data, *p)
-	if err != nil {
-		return err
-	}
-	p.extraProperties = extraProperties
-	p.rawJSON = json.RawMessage(data)
-	return nil
-}
-
-func (p *PaymentMethodSepaDebitPaymentMethodIconsSquareDark) MarshalJSON() ([]byte, error) {
-	type embed PaymentMethodSepaDebitPaymentMethodIconsSquareDark
-	var marshaler = struct {
-		embed
-	}{
-		embed: embed(*p),
-	}
-	explicitMarshaler := internal.HandleExplicitFields(marshaler, p.explicitFields)
-	return json.Marshal(explicitMarshaler)
-}
-
-func (p *PaymentMethodSepaDebitPaymentMethodIconsSquareDark) String() string {
-	if p == nil {
-		return "<nil>"
-	}
-	if len(p.rawJSON) > 0 {
-		if value, err := internal.StringifyJSON(p.rawJSON); err == nil {
-			return value
-		}
-	}
-	if value, err := internal.StringifyJSON(p); err == nil {
-		return value
-	}
-	return fmt.Sprintf("%#v", p)
-}
-
-var (
-	paymentMethodSepaDebitPaymentMethodIconsSquareLightFieldPng1X = big.NewInt(1 << 0)
-	paymentMethodSepaDebitPaymentMethodIconsSquareLightFieldPng2X = big.NewInt(1 << 1)
-	paymentMethodSepaDebitPaymentMethodIconsSquareLightFieldPng4X = big.NewInt(1 << 2)
-	paymentMethodSepaDebitPaymentMethodIconsSquareLightFieldSvg   = big.NewInt(1 << 3)
-)
-
-// The colorway for light surfaces.
-type PaymentMethodSepaDebitPaymentMethodIconsSquareLight struct {
-	// Raster fallback at the shape's native size.
-	Png1X string `json:"png_1x" url:"png_1x"`
-	// Raster fallback at double density.
-	Png2X string `json:"png_2x" url:"png_2x"`
-	// Raster fallback at quadruple density.
-	Png4X string `json:"png_4x" url:"png_4x"`
-	// The vector file. Prefer this everywhere SVG renders.
-	Svg string `json:"svg" url:"svg"`
-
-	// Private bitmask of fields set to an explicit value and therefore not to be omitted
-	explicitFields *big.Int `json:"-" url:"-"`
-
-	extraProperties map[string]interface{}
-	rawJSON         json.RawMessage
-}
-
-func (p *PaymentMethodSepaDebitPaymentMethodIconsSquareLight) GetPng1X() string {
-	if p == nil {
-		return ""
-	}
-	return p.Png1X
-}
-
-func (p *PaymentMethodSepaDebitPaymentMethodIconsSquareLight) GetPng2X() string {
-	if p == nil {
-		return ""
-	}
-	return p.Png2X
-}
-
-func (p *PaymentMethodSepaDebitPaymentMethodIconsSquareLight) GetPng4X() string {
-	if p == nil {
-		return ""
-	}
-	return p.Png4X
-}
-
-func (p *PaymentMethodSepaDebitPaymentMethodIconsSquareLight) GetSvg() string {
-	if p == nil {
-		return ""
-	}
-	return p.Svg
-}
-
-func (p *PaymentMethodSepaDebitPaymentMethodIconsSquareLight) GetExtraProperties() map[string]interface{} {
-	if p == nil {
-		return nil
-	}
-	return p.extraProperties
-}
-
-func (p *PaymentMethodSepaDebitPaymentMethodIconsSquareLight) require(field *big.Int) {
-	next := new(big.Int)
-	if p.explicitFields != nil {
-		next.Set(p.explicitFields)
-	}
-	next.Or(next, field)
-	p.explicitFields = next
-}
-
-// SetPng1X sets the Png1X field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodSepaDebitPaymentMethodIconsSquareLight) SetPng1X(png1X string) {
-	p.Png1X = png1X
-	p.require(paymentMethodSepaDebitPaymentMethodIconsSquareLightFieldPng1X)
-}
-
-// SetPng2X sets the Png2X field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodSepaDebitPaymentMethodIconsSquareLight) SetPng2X(png2X string) {
-	p.Png2X = png2X
-	p.require(paymentMethodSepaDebitPaymentMethodIconsSquareLightFieldPng2X)
-}
-
-// SetPng4X sets the Png4X field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodSepaDebitPaymentMethodIconsSquareLight) SetPng4X(png4X string) {
-	p.Png4X = png4X
-	p.require(paymentMethodSepaDebitPaymentMethodIconsSquareLightFieldPng4X)
-}
-
-// SetSvg sets the Svg field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodSepaDebitPaymentMethodIconsSquareLight) SetSvg(svg string) {
-	p.Svg = svg
-	p.require(paymentMethodSepaDebitPaymentMethodIconsSquareLightFieldSvg)
-}
-
-func (p *PaymentMethodSepaDebitPaymentMethodIconsSquareLight) UnmarshalJSON(data []byte) error {
-	type unmarshaler PaymentMethodSepaDebitPaymentMethodIconsSquareLight
-	var value unmarshaler
-	if err := json.Unmarshal(data, &value); err != nil {
-		return err
-	}
-	*p = PaymentMethodSepaDebitPaymentMethodIconsSquareLight(value)
-	extraProperties, err := internal.ExtractExtraProperties(data, *p)
-	if err != nil {
-		return err
-	}
-	p.extraProperties = extraProperties
-	p.rawJSON = json.RawMessage(data)
-	return nil
-}
-
-func (p *PaymentMethodSepaDebitPaymentMethodIconsSquareLight) MarshalJSON() ([]byte, error) {
-	type embed PaymentMethodSepaDebitPaymentMethodIconsSquareLight
-	var marshaler = struct {
-		embed
-	}{
-		embed: embed(*p),
-	}
-	explicitMarshaler := internal.HandleExplicitFields(marshaler, p.explicitFields)
-	return json.Marshal(explicitMarshaler)
-}
-
-func (p *PaymentMethodSepaDebitPaymentMethodIconsSquareLight) String() string {
-	if p == nil {
-		return "<nil>"
-	}
-	if len(p.rawJSON) > 0 {
-		if value, err := internal.StringifyJSON(p.rawJSON); err == nil {
-			return value
-		}
-	}
-	if value, err := internal.StringifyJSON(p); err == nil {
-		return value
-	}
-	return fmt.Sprintf("%#v", p)
-}
-
-var (
-	paymentMethodSepaDebitPaymentMethodSepaDebitFieldBankCode   = big.NewInt(1 << 0)
-	paymentMethodSepaDebitPaymentMethodSepaDebitFieldBranchCode = big.NewInt(1 << 1)
-	paymentMethodSepaDebitPaymentMethodSepaDebitFieldCountry    = big.NewInt(1 << 2)
-	paymentMethodSepaDebitPaymentMethodSepaDebitFieldLast4      = big.NewInt(1 << 3)
-)
-
-// paymentMethodSepaDebitPaymentMethodSepaDebitNullableFields maps the wire names of PaymentMethodSepaDebitPaymentMethodSepaDebit's nullable fields (required or optional) to their field bits.
-var paymentMethodSepaDebitPaymentMethodSepaDebitNullableFields = map[string]*big.Int{
-	"bank_code":   paymentMethodSepaDebitPaymentMethodSepaDebitFieldBankCode,
-	"branch_code": paymentMethodSepaDebitPaymentMethodSepaDebitFieldBranchCode,
-	"country":     paymentMethodSepaDebitPaymentMethodSepaDebitFieldCountry,
-	"last4":       paymentMethodSepaDebitPaymentMethodSepaDebitFieldLast4,
-}
-
-// The SEPA Direct Debit-specific details for this payment method, including bank code and last four IBAN digits.
-type PaymentMethodSepaDebitPaymentMethodSepaDebit struct {
-	// The bank code of the financial institution associated with this SEPA account. Null if not available.
-	BankCode *string `json:"bank_code,omitempty" url:"bank_code,omitempty"`
-	// The branch code of the financial institution associated with this SEPA account. Null if not available.
-	BranchCode *string `json:"branch_code,omitempty" url:"branch_code,omitempty"`
-	// The two-letter ISO country code where the bank account is located. Null if not available.
-	Country *string `json:"country,omitempty" url:"country,omitempty"`
-	// The last four digits of the IBAN associated with this SEPA account. Null if not available.
-	Last4 *string `json:"last4,omitempty" url:"last4,omitempty"`
-
-	// Private bitmask of fields set to an explicit value and therefore not to be omitted
-	explicitFields *big.Int `json:"-" url:"-"`
-
-	extraProperties map[string]interface{}
-	rawJSON         json.RawMessage
-}
-
-func (p *PaymentMethodSepaDebitPaymentMethodSepaDebit) GetBankCode() *string {
-	if p == nil {
-		return nil
-	}
-	return p.BankCode
-}
-
-func (p *PaymentMethodSepaDebitPaymentMethodSepaDebit) GetBranchCode() *string {
-	if p == nil {
-		return nil
-	}
-	return p.BranchCode
-}
-
-func (p *PaymentMethodSepaDebitPaymentMethodSepaDebit) GetCountry() *string {
-	if p == nil {
-		return nil
-	}
-	return p.Country
-}
-
-func (p *PaymentMethodSepaDebitPaymentMethodSepaDebit) GetLast4() *string {
-	if p == nil {
-		return nil
-	}
-	return p.Last4
-}
-
-func (p *PaymentMethodSepaDebitPaymentMethodSepaDebit) GetExtraProperties() map[string]interface{} {
-	if p == nil {
-		return nil
-	}
-	return p.extraProperties
-}
-
-func (p *PaymentMethodSepaDebitPaymentMethodSepaDebit) require(field *big.Int) {
-	next := new(big.Int)
-	if p.explicitFields != nil {
-		next.Set(p.explicitFields)
-	}
-	next.Or(next, field)
-	p.explicitFields = next
-}
-
-// SetBankCode sets the BankCode field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodSepaDebitPaymentMethodSepaDebit) SetBankCode(bankCode *string) {
-	p.BankCode = bankCode
-	p.require(paymentMethodSepaDebitPaymentMethodSepaDebitFieldBankCode)
-}
-
-// SetBranchCode sets the BranchCode field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodSepaDebitPaymentMethodSepaDebit) SetBranchCode(branchCode *string) {
-	p.BranchCode = branchCode
-	p.require(paymentMethodSepaDebitPaymentMethodSepaDebitFieldBranchCode)
-}
-
-// SetCountry sets the Country field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodSepaDebitPaymentMethodSepaDebit) SetCountry(country *string) {
-	p.Country = country
-	p.require(paymentMethodSepaDebitPaymentMethodSepaDebitFieldCountry)
-}
-
-// SetLast4 sets the Last4 field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodSepaDebitPaymentMethodSepaDebit) SetLast4(last4 *string) {
-	p.Last4 = last4
-	p.require(paymentMethodSepaDebitPaymentMethodSepaDebitFieldLast4)
-}
-
-func (p *PaymentMethodSepaDebitPaymentMethodSepaDebit) UnmarshalJSON(data []byte) error {
-	type unmarshaler PaymentMethodSepaDebitPaymentMethodSepaDebit
-	var value unmarshaler
-	if err := json.Unmarshal(data, &value); err != nil {
-		return err
-	}
-	*p = PaymentMethodSepaDebitPaymentMethodSepaDebit(value)
-	extraProperties, err := internal.ExtractExtraProperties(data, *p)
-	if err != nil {
-		return err
-	}
-	p.extraProperties = extraProperties
-	presentFields, err := internal.ExplicitFieldsFromJSON(data, paymentMethodSepaDebitPaymentMethodSepaDebitNullableFields)
-	if err != nil {
-		return err
-	}
-	if presentFields != nil {
-		p.require(presentFields)
-	}
-	p.rawJSON = json.RawMessage(data)
-	return nil
-}
-
-func (p *PaymentMethodSepaDebitPaymentMethodSepaDebit) MarshalJSON() ([]byte, error) {
-	type embed PaymentMethodSepaDebitPaymentMethodSepaDebit
-	var marshaler = struct {
-		embed
-	}{
-		embed: embed(*p),
-	}
-	explicitMarshaler := internal.HandleExplicitFields(marshaler, p.explicitFields)
-	return json.Marshal(explicitMarshaler)
-}
-
-func (p *PaymentMethodSepaDebitPaymentMethodSepaDebit) String() string {
-	if p == nil {
-		return "<nil>"
-	}
-	if len(p.rawJSON) > 0 {
-		if value, err := internal.StringifyJSON(p.rawJSON); err == nil {
-			return value
-		}
-	}
-	if value, err := internal.StringifyJSON(p); err == nil {
-		return value
-	}
-	return fmt.Sprintf("%#v", p)
-}
-
-var (
-	paymentMethodUsBankAccountPaymentMethodFieldCreatedAt         = big.NewInt(1 << 0)
-	paymentMethodUsBankAccountPaymentMethodFieldIcons             = big.NewInt(1 << 1)
-	paymentMethodUsBankAccountPaymentMethodFieldID                = big.NewInt(1 << 2)
-	paymentMethodUsBankAccountPaymentMethodFieldPaymentMethodType = big.NewInt(1 << 3)
-	paymentMethodUsBankAccountPaymentMethodFieldUsBankAccount     = big.NewInt(1 << 4)
-)
-
-// A saved US bank account payment method, including bank name, last four digits, and account type.
-type PaymentMethodUsBankAccountPaymentMethod struct {
-	// The time of the event in ISO 8601 UTC format with millisecond precision
-	CreatedAt time.Time `json:"created_at" url:"created_at"`
-	// Every rendition of the icon to display this payment method with. A saved card carries its brand's icon (Visa, Mastercard, ...) rather than the generic card art.
-	Icons *PaymentMethodUsBankAccountPaymentMethodIcons `json:"icons" url:"icons"`
-	// Represents a unique identifier that is Base64 obfuscated. It is often used to refetch an object or as key for a cache. The ID type appears in a JSON response as a String; however, it is not intended to be human-readable. When expected as an input type, any string (such as `"VXNlci0xMA=="`) or integer (such as `4`) input value will be accepted as an ID.
+type UsBankAccountPaymentMethod struct {
+	// When the payment method was saved, as an ISO 8601 timestamp.
+	CreatedAt string `json:"created_at" url:"created_at"`
+	// Every rendition of the icon for this payment method. A saved card has the icon of its brand, such as Visa, and not the generic card icon.
+	Icons *PaymentMethodIcons `json:"icons" url:"icons"`
+	// The ID of the saved payment method, prefixed `payt_`.
 	ID string `json:"id" url:"id"`
-	// The type of payment instrument stored on file (e.g., card, us_bank_account, cashapp, ideal, sepa_debit).
+	// The type of payment method saved, such as `card` or `us_bank_account`.
 	PaymentMethodType PaymentMethodTypes `json:"payment_method_type" url:"payment_method_type"`
-	// The bank account-specific details for this payment method, including bank name and last four digits.
-	UsBankAccount *PaymentMethodUsBankAccountPaymentMethodUsBankAccount `json:"us_bank_account" url:"us_bank_account"`
+	// The bank name, last four digits, and type of the bank account.
+	UsBankAccount *PaymentMethodUsBankAccount `json:"us_bank_account" url:"us_bank_account"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -13731,153 +2470,144 @@ type PaymentMethodUsBankAccountPaymentMethod struct {
 	rawJSON         json.RawMessage
 }
 
-func (p *PaymentMethodUsBankAccountPaymentMethod) GetCreatedAt() time.Time {
-	if p == nil {
-		return time.Time{}
-	}
-	return p.CreatedAt
-}
-
-func (p *PaymentMethodUsBankAccountPaymentMethod) GetIcons() *PaymentMethodUsBankAccountPaymentMethodIcons {
-	if p == nil {
-		return nil
-	}
-	return p.Icons
-}
-
-func (p *PaymentMethodUsBankAccountPaymentMethod) GetID() string {
-	if p == nil {
+func (u *UsBankAccountPaymentMethod) GetCreatedAt() string {
+	if u == nil {
 		return ""
 	}
-	return p.ID
+	return u.CreatedAt
 }
 
-func (p *PaymentMethodUsBankAccountPaymentMethod) GetPaymentMethodType() PaymentMethodTypes {
-	if p == nil {
+func (u *UsBankAccountPaymentMethod) GetIcons() *PaymentMethodIcons {
+	if u == nil {
+		return nil
+	}
+	return u.Icons
+}
+
+func (u *UsBankAccountPaymentMethod) GetID() string {
+	if u == nil {
 		return ""
 	}
-	return p.PaymentMethodType
+	return u.ID
 }
 
-func (p *PaymentMethodUsBankAccountPaymentMethod) GetUsBankAccount() *PaymentMethodUsBankAccountPaymentMethodUsBankAccount {
-	if p == nil {
+func (u *UsBankAccountPaymentMethod) GetPaymentMethodType() PaymentMethodTypes {
+	if u == nil {
+		return ""
+	}
+	return u.PaymentMethodType
+}
+
+func (u *UsBankAccountPaymentMethod) GetUsBankAccount() *PaymentMethodUsBankAccount {
+	if u == nil {
 		return nil
 	}
-	return p.UsBankAccount
+	return u.UsBankAccount
 }
 
-func (p *PaymentMethodUsBankAccountPaymentMethod) GetExtraProperties() map[string]interface{} {
-	if p == nil {
+func (u *UsBankAccountPaymentMethod) GetExtraProperties() map[string]interface{} {
+	if u == nil {
 		return nil
 	}
-	return p.extraProperties
+	return u.extraProperties
 }
 
-func (p *PaymentMethodUsBankAccountPaymentMethod) require(field *big.Int) {
+func (u *UsBankAccountPaymentMethod) require(field *big.Int) {
 	next := new(big.Int)
-	if p.explicitFields != nil {
-		next.Set(p.explicitFields)
+	if u.explicitFields != nil {
+		next.Set(u.explicitFields)
 	}
 	next.Or(next, field)
-	p.explicitFields = next
+	u.explicitFields = next
 }
 
 // SetCreatedAt sets the CreatedAt field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodUsBankAccountPaymentMethod) SetCreatedAt(createdAt time.Time) {
-	p.CreatedAt = createdAt
-	p.require(paymentMethodUsBankAccountPaymentMethodFieldCreatedAt)
+func (u *UsBankAccountPaymentMethod) SetCreatedAt(createdAt string) {
+	u.CreatedAt = createdAt
+	u.require(usBankAccountPaymentMethodFieldCreatedAt)
 }
 
 // SetIcons sets the Icons field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodUsBankAccountPaymentMethod) SetIcons(icons *PaymentMethodUsBankAccountPaymentMethodIcons) {
-	p.Icons = icons
-	p.require(paymentMethodUsBankAccountPaymentMethodFieldIcons)
+func (u *UsBankAccountPaymentMethod) SetIcons(icons *PaymentMethodIcons) {
+	u.Icons = icons
+	u.require(usBankAccountPaymentMethodFieldIcons)
 }
 
 // SetID sets the ID field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodUsBankAccountPaymentMethod) SetID(id string) {
-	p.ID = id
-	p.require(paymentMethodUsBankAccountPaymentMethodFieldID)
+func (u *UsBankAccountPaymentMethod) SetID(id string) {
+	u.ID = id
+	u.require(usBankAccountPaymentMethodFieldID)
 }
 
 // SetPaymentMethodType sets the PaymentMethodType field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodUsBankAccountPaymentMethod) SetPaymentMethodType(paymentMethodType PaymentMethodTypes) {
-	p.PaymentMethodType = paymentMethodType
-	p.require(paymentMethodUsBankAccountPaymentMethodFieldPaymentMethodType)
+func (u *UsBankAccountPaymentMethod) SetPaymentMethodType(paymentMethodType PaymentMethodTypes) {
+	u.PaymentMethodType = paymentMethodType
+	u.require(usBankAccountPaymentMethodFieldPaymentMethodType)
 }
 
 // SetUsBankAccount sets the UsBankAccount field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodUsBankAccountPaymentMethod) SetUsBankAccount(usBankAccount *PaymentMethodUsBankAccountPaymentMethodUsBankAccount) {
-	p.UsBankAccount = usBankAccount
-	p.require(paymentMethodUsBankAccountPaymentMethodFieldUsBankAccount)
+func (u *UsBankAccountPaymentMethod) SetUsBankAccount(usBankAccount *PaymentMethodUsBankAccount) {
+	u.UsBankAccount = usBankAccount
+	u.require(usBankAccountPaymentMethodFieldUsBankAccount)
 }
 
-func (p *PaymentMethodUsBankAccountPaymentMethod) UnmarshalJSON(data []byte) error {
-	type embed PaymentMethodUsBankAccountPaymentMethod
-	var unmarshaler = struct {
-		embed
-		CreatedAt *internal.DateTime `json:"created_at"`
-	}{
-		embed: embed(*p),
-	}
-	if err := json.Unmarshal(data, &unmarshaler); err != nil {
+func (u *UsBankAccountPaymentMethod) UnmarshalJSON(data []byte) error {
+	type unmarshaler UsBankAccountPaymentMethod
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
 		return err
 	}
-	*p = PaymentMethodUsBankAccountPaymentMethod(unmarshaler.embed)
-	p.CreatedAt = unmarshaler.CreatedAt.Time()
-	extraProperties, err := internal.ExtractExtraProperties(data, *p)
+	*u = UsBankAccountPaymentMethod(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *u)
 	if err != nil {
 		return err
 	}
-	p.extraProperties = extraProperties
-	p.rawJSON = json.RawMessage(data)
+	u.extraProperties = extraProperties
+	u.rawJSON = json.RawMessage(data)
 	return nil
 }
 
-func (p *PaymentMethodUsBankAccountPaymentMethod) MarshalJSON() ([]byte, error) {
-	type embed PaymentMethodUsBankAccountPaymentMethod
+func (u *UsBankAccountPaymentMethod) MarshalJSON() ([]byte, error) {
+	type embed UsBankAccountPaymentMethod
 	var marshaler = struct {
 		embed
-		CreatedAt *internal.DateTime `json:"created_at"`
 	}{
-		embed:     embed(*p),
-		CreatedAt: internal.NewDateTime(p.CreatedAt),
+		embed: embed(*u),
 	}
-	explicitMarshaler := internal.HandleExplicitFields(marshaler, p.explicitFields)
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, u.explicitFields)
 	return json.Marshal(explicitMarshaler)
 }
 
-func (p *PaymentMethodUsBankAccountPaymentMethod) String() string {
-	if p == nil {
+func (u *UsBankAccountPaymentMethod) String() string {
+	if u == nil {
 		return "<nil>"
 	}
-	if len(p.rawJSON) > 0 {
-		if value, err := internal.StringifyJSON(p.rawJSON); err == nil {
+	if len(u.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(u.rawJSON); err == nil {
 			return value
 		}
 	}
-	if value, err := internal.StringifyJSON(p); err == nil {
+	if value, err := internal.StringifyJSON(u); err == nil {
 		return value
 	}
-	return fmt.Sprintf("%#v", p)
+	return fmt.Sprintf("%#v", u)
 }
 
 var (
-	paymentMethodUsBankAccountPaymentMethodIconsFieldCard   = big.NewInt(1 << 0)
-	paymentMethodUsBankAccountPaymentMethodIconsFieldSquare = big.NewInt(1 << 1)
+	deletePaymentMethodResponseFieldDeleted = big.NewInt(1 << 0)
+	deletePaymentMethodResponseFieldID      = big.NewInt(1 << 1)
 )
 
-// Every rendition of the icon to display this payment method with. A saved card carries its brand's icon (Visa, Mastercard, ...) rather than the generic card art.
-type PaymentMethodUsBankAccountPaymentMethodIcons struct {
-	// The credit-card-proportioned tile (48x30).
-	Card *PaymentMethodUsBankAccountPaymentMethodIconsCard `json:"card" url:"card"`
-	// The square tile (32x32).
-	Square *PaymentMethodUsBankAccountPaymentMethodIconsSquare `json:"square" url:"square"`
+type DeletePaymentMethodResponse struct {
+	// Always true.
+	Deleted bool `json:"deleted" url:"deleted"`
+	// The ID of the deleted payment method.
+	ID string `json:"id" url:"id"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -13886,992 +2616,153 @@ type PaymentMethodUsBankAccountPaymentMethodIcons struct {
 	rawJSON         json.RawMessage
 }
 
-func (p *PaymentMethodUsBankAccountPaymentMethodIcons) GetCard() *PaymentMethodUsBankAccountPaymentMethodIconsCard {
-	if p == nil {
-		return nil
+func (d *DeletePaymentMethodResponse) GetDeleted() bool {
+	if d == nil {
+		return false
 	}
-	return p.Card
+	return d.Deleted
 }
 
-func (p *PaymentMethodUsBankAccountPaymentMethodIcons) GetSquare() *PaymentMethodUsBankAccountPaymentMethodIconsSquare {
-	if p == nil {
-		return nil
+func (d *DeletePaymentMethodResponse) GetID() string {
+	if d == nil {
+		return ""
 	}
-	return p.Square
+	return d.ID
 }
 
-func (p *PaymentMethodUsBankAccountPaymentMethodIcons) GetExtraProperties() map[string]interface{} {
-	if p == nil {
+func (d *DeletePaymentMethodResponse) GetExtraProperties() map[string]interface{} {
+	if d == nil {
 		return nil
 	}
-	return p.extraProperties
+	return d.extraProperties
 }
 
-func (p *PaymentMethodUsBankAccountPaymentMethodIcons) require(field *big.Int) {
+func (d *DeletePaymentMethodResponse) require(field *big.Int) {
 	next := new(big.Int)
-	if p.explicitFields != nil {
-		next.Set(p.explicitFields)
+	if d.explicitFields != nil {
+		next.Set(d.explicitFields)
 	}
 	next.Or(next, field)
-	p.explicitFields = next
+	d.explicitFields = next
 }
 
-// SetCard sets the Card field and marks it as non-optional;
+// SetDeleted sets the Deleted field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodUsBankAccountPaymentMethodIcons) SetCard(card *PaymentMethodUsBankAccountPaymentMethodIconsCard) {
-	p.Card = card
-	p.require(paymentMethodUsBankAccountPaymentMethodIconsFieldCard)
+func (d *DeletePaymentMethodResponse) SetDeleted(deleted bool) {
+	d.Deleted = deleted
+	d.require(deletePaymentMethodResponseFieldDeleted)
 }
 
-// SetSquare sets the Square field and marks it as non-optional;
+// SetID sets the ID field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodUsBankAccountPaymentMethodIcons) SetSquare(square *PaymentMethodUsBankAccountPaymentMethodIconsSquare) {
-	p.Square = square
-	p.require(paymentMethodUsBankAccountPaymentMethodIconsFieldSquare)
+func (d *DeletePaymentMethodResponse) SetID(id string) {
+	d.ID = id
+	d.require(deletePaymentMethodResponseFieldID)
 }
 
-func (p *PaymentMethodUsBankAccountPaymentMethodIcons) UnmarshalJSON(data []byte) error {
-	type unmarshaler PaymentMethodUsBankAccountPaymentMethodIcons
+func (d *DeletePaymentMethodResponse) UnmarshalJSON(data []byte) error {
+	type unmarshaler DeletePaymentMethodResponse
 	var value unmarshaler
 	if err := json.Unmarshal(data, &value); err != nil {
 		return err
 	}
-	*p = PaymentMethodUsBankAccountPaymentMethodIcons(value)
-	extraProperties, err := internal.ExtractExtraProperties(data, *p)
+	*d = DeletePaymentMethodResponse(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *d)
 	if err != nil {
 		return err
 	}
-	p.extraProperties = extraProperties
-	p.rawJSON = json.RawMessage(data)
+	d.extraProperties = extraProperties
+	d.rawJSON = json.RawMessage(data)
 	return nil
 }
 
-func (p *PaymentMethodUsBankAccountPaymentMethodIcons) MarshalJSON() ([]byte, error) {
-	type embed PaymentMethodUsBankAccountPaymentMethodIcons
+func (d *DeletePaymentMethodResponse) MarshalJSON() ([]byte, error) {
+	type embed DeletePaymentMethodResponse
 	var marshaler = struct {
 		embed
 	}{
-		embed: embed(*p),
+		embed: embed(*d),
 	}
-	explicitMarshaler := internal.HandleExplicitFields(marshaler, p.explicitFields)
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, d.explicitFields)
 	return json.Marshal(explicitMarshaler)
 }
 
-func (p *PaymentMethodUsBankAccountPaymentMethodIcons) String() string {
-	if p == nil {
+func (d *DeletePaymentMethodResponse) String() string {
+	if d == nil {
 		return "<nil>"
 	}
-	if len(p.rawJSON) > 0 {
-		if value, err := internal.StringifyJSON(p.rawJSON); err == nil {
+	if len(d.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(d.rawJSON); err == nil {
 			return value
 		}
 	}
-	if value, err := internal.StringifyJSON(p); err == nil {
+	if value, err := internal.StringifyJSON(d); err == nil {
 		return value
 	}
-	return fmt.Sprintf("%#v", p)
+	return fmt.Sprintf("%#v", d)
 }
 
-var (
-	paymentMethodUsBankAccountPaymentMethodIconsCardFieldDark  = big.NewInt(1 << 0)
-	paymentMethodUsBankAccountPaymentMethodIconsCardFieldLight = big.NewInt(1 << 1)
+type ListPaymentMethodsRequestDirection string
+
+const (
+	ListPaymentMethodsRequestDirectionAsc  ListPaymentMethodsRequestDirection = "asc"
+	ListPaymentMethodsRequestDirectionDesc ListPaymentMethodsRequestDirection = "desc"
 )
 
-// The credit-card-proportioned tile (48x30).
-type PaymentMethodUsBankAccountPaymentMethodIconsCard struct {
-	// The colorway for dark surfaces.
-	Dark *PaymentMethodUsBankAccountPaymentMethodIconsCardDark `json:"dark" url:"dark"`
-	// The colorway for light surfaces.
-	Light *PaymentMethodUsBankAccountPaymentMethodIconsCardLight `json:"light" url:"light"`
-
-	// Private bitmask of fields set to an explicit value and therefore not to be omitted
-	explicitFields *big.Int `json:"-" url:"-"`
-
-	extraProperties map[string]interface{}
-	rawJSON         json.RawMessage
+func NewListPaymentMethodsRequestDirectionFromString(s string) (ListPaymentMethodsRequestDirection, error) {
+	switch s {
+	case "asc":
+		return ListPaymentMethodsRequestDirectionAsc, nil
+	case "desc":
+		return ListPaymentMethodsRequestDirectionDesc, nil
+	}
+	var t ListPaymentMethodsRequestDirection
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
 }
 
-func (p *PaymentMethodUsBankAccountPaymentMethodIconsCard) GetDark() *PaymentMethodUsBankAccountPaymentMethodIconsCardDark {
-	if p == nil {
-		return nil
-	}
-	return p.Dark
+func (l ListPaymentMethodsRequestDirection) Ptr() *ListPaymentMethodsRequestDirection {
+	return &l
 }
 
-func (p *PaymentMethodUsBankAccountPaymentMethodIconsCard) GetLight() *PaymentMethodUsBankAccountPaymentMethodIconsCardLight {
-	if p == nil {
-		return nil
-	}
-	return p.Light
-}
+type ListPaymentMethodsRequestFutureUsage string
 
-func (p *PaymentMethodUsBankAccountPaymentMethodIconsCard) GetExtraProperties() map[string]interface{} {
-	if p == nil {
-		return nil
-	}
-	return p.extraProperties
-}
-
-func (p *PaymentMethodUsBankAccountPaymentMethodIconsCard) require(field *big.Int) {
-	next := new(big.Int)
-	if p.explicitFields != nil {
-		next.Set(p.explicitFields)
-	}
-	next.Or(next, field)
-	p.explicitFields = next
-}
-
-// SetDark sets the Dark field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodUsBankAccountPaymentMethodIconsCard) SetDark(dark *PaymentMethodUsBankAccountPaymentMethodIconsCardDark) {
-	p.Dark = dark
-	p.require(paymentMethodUsBankAccountPaymentMethodIconsCardFieldDark)
-}
-
-// SetLight sets the Light field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodUsBankAccountPaymentMethodIconsCard) SetLight(light *PaymentMethodUsBankAccountPaymentMethodIconsCardLight) {
-	p.Light = light
-	p.require(paymentMethodUsBankAccountPaymentMethodIconsCardFieldLight)
-}
-
-func (p *PaymentMethodUsBankAccountPaymentMethodIconsCard) UnmarshalJSON(data []byte) error {
-	type unmarshaler PaymentMethodUsBankAccountPaymentMethodIconsCard
-	var value unmarshaler
-	if err := json.Unmarshal(data, &value); err != nil {
-		return err
-	}
-	*p = PaymentMethodUsBankAccountPaymentMethodIconsCard(value)
-	extraProperties, err := internal.ExtractExtraProperties(data, *p)
-	if err != nil {
-		return err
-	}
-	p.extraProperties = extraProperties
-	p.rawJSON = json.RawMessage(data)
-	return nil
-}
-
-func (p *PaymentMethodUsBankAccountPaymentMethodIconsCard) MarshalJSON() ([]byte, error) {
-	type embed PaymentMethodUsBankAccountPaymentMethodIconsCard
-	var marshaler = struct {
-		embed
-	}{
-		embed: embed(*p),
-	}
-	explicitMarshaler := internal.HandleExplicitFields(marshaler, p.explicitFields)
-	return json.Marshal(explicitMarshaler)
-}
-
-func (p *PaymentMethodUsBankAccountPaymentMethodIconsCard) String() string {
-	if p == nil {
-		return "<nil>"
-	}
-	if len(p.rawJSON) > 0 {
-		if value, err := internal.StringifyJSON(p.rawJSON); err == nil {
-			return value
-		}
-	}
-	if value, err := internal.StringifyJSON(p); err == nil {
-		return value
-	}
-	return fmt.Sprintf("%#v", p)
-}
-
-var (
-	paymentMethodUsBankAccountPaymentMethodIconsCardDarkFieldPng1X = big.NewInt(1 << 0)
-	paymentMethodUsBankAccountPaymentMethodIconsCardDarkFieldPng2X = big.NewInt(1 << 1)
-	paymentMethodUsBankAccountPaymentMethodIconsCardDarkFieldPng4X = big.NewInt(1 << 2)
-	paymentMethodUsBankAccountPaymentMethodIconsCardDarkFieldSvg   = big.NewInt(1 << 3)
+const (
+	ListPaymentMethodsRequestFutureUsageOffSession ListPaymentMethodsRequestFutureUsage = "off_session"
+	ListPaymentMethodsRequestFutureUsageOnSession  ListPaymentMethodsRequestFutureUsage = "on_session"
 )
 
-// The colorway for dark surfaces.
-type PaymentMethodUsBankAccountPaymentMethodIconsCardDark struct {
-	// Raster fallback at the shape's native size.
-	Png1X string `json:"png_1x" url:"png_1x"`
-	// Raster fallback at double density.
-	Png2X string `json:"png_2x" url:"png_2x"`
-	// Raster fallback at quadruple density.
-	Png4X string `json:"png_4x" url:"png_4x"`
-	// The vector file. Prefer this everywhere SVG renders.
-	Svg string `json:"svg" url:"svg"`
-
-	// Private bitmask of fields set to an explicit value and therefore not to be omitted
-	explicitFields *big.Int `json:"-" url:"-"`
-
-	extraProperties map[string]interface{}
-	rawJSON         json.RawMessage
-}
-
-func (p *PaymentMethodUsBankAccountPaymentMethodIconsCardDark) GetPng1X() string {
-	if p == nil {
-		return ""
+func NewListPaymentMethodsRequestFutureUsageFromString(s string) (ListPaymentMethodsRequestFutureUsage, error) {
+	switch s {
+	case "off_session":
+		return ListPaymentMethodsRequestFutureUsageOffSession, nil
+	case "on_session":
+		return ListPaymentMethodsRequestFutureUsageOnSession, nil
 	}
-	return p.Png1X
+	var t ListPaymentMethodsRequestFutureUsage
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
 }
 
-func (p *PaymentMethodUsBankAccountPaymentMethodIconsCardDark) GetPng2X() string {
-	if p == nil {
-		return ""
-	}
-	return p.Png2X
+func (l ListPaymentMethodsRequestFutureUsage) Ptr() *ListPaymentMethodsRequestFutureUsage {
+	return &l
 }
 
-func (p *PaymentMethodUsBankAccountPaymentMethodIconsCardDark) GetPng4X() string {
-	if p == nil {
-		return ""
-	}
-	return p.Png4X
-}
+type ListPaymentMethodsRequestOrder string
 
-func (p *PaymentMethodUsBankAccountPaymentMethodIconsCardDark) GetSvg() string {
-	if p == nil {
-		return ""
-	}
-	return p.Svg
-}
-
-func (p *PaymentMethodUsBankAccountPaymentMethodIconsCardDark) GetExtraProperties() map[string]interface{} {
-	if p == nil {
-		return nil
-	}
-	return p.extraProperties
-}
-
-func (p *PaymentMethodUsBankAccountPaymentMethodIconsCardDark) require(field *big.Int) {
-	next := new(big.Int)
-	if p.explicitFields != nil {
-		next.Set(p.explicitFields)
-	}
-	next.Or(next, field)
-	p.explicitFields = next
-}
-
-// SetPng1X sets the Png1X field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodUsBankAccountPaymentMethodIconsCardDark) SetPng1X(png1X string) {
-	p.Png1X = png1X
-	p.require(paymentMethodUsBankAccountPaymentMethodIconsCardDarkFieldPng1X)
-}
-
-// SetPng2X sets the Png2X field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodUsBankAccountPaymentMethodIconsCardDark) SetPng2X(png2X string) {
-	p.Png2X = png2X
-	p.require(paymentMethodUsBankAccountPaymentMethodIconsCardDarkFieldPng2X)
-}
-
-// SetPng4X sets the Png4X field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodUsBankAccountPaymentMethodIconsCardDark) SetPng4X(png4X string) {
-	p.Png4X = png4X
-	p.require(paymentMethodUsBankAccountPaymentMethodIconsCardDarkFieldPng4X)
-}
-
-// SetSvg sets the Svg field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodUsBankAccountPaymentMethodIconsCardDark) SetSvg(svg string) {
-	p.Svg = svg
-	p.require(paymentMethodUsBankAccountPaymentMethodIconsCardDarkFieldSvg)
-}
-
-func (p *PaymentMethodUsBankAccountPaymentMethodIconsCardDark) UnmarshalJSON(data []byte) error {
-	type unmarshaler PaymentMethodUsBankAccountPaymentMethodIconsCardDark
-	var value unmarshaler
-	if err := json.Unmarshal(data, &value); err != nil {
-		return err
-	}
-	*p = PaymentMethodUsBankAccountPaymentMethodIconsCardDark(value)
-	extraProperties, err := internal.ExtractExtraProperties(data, *p)
-	if err != nil {
-		return err
-	}
-	p.extraProperties = extraProperties
-	p.rawJSON = json.RawMessage(data)
-	return nil
-}
-
-func (p *PaymentMethodUsBankAccountPaymentMethodIconsCardDark) MarshalJSON() ([]byte, error) {
-	type embed PaymentMethodUsBankAccountPaymentMethodIconsCardDark
-	var marshaler = struct {
-		embed
-	}{
-		embed: embed(*p),
-	}
-	explicitMarshaler := internal.HandleExplicitFields(marshaler, p.explicitFields)
-	return json.Marshal(explicitMarshaler)
-}
-
-func (p *PaymentMethodUsBankAccountPaymentMethodIconsCardDark) String() string {
-	if p == nil {
-		return "<nil>"
-	}
-	if len(p.rawJSON) > 0 {
-		if value, err := internal.StringifyJSON(p.rawJSON); err == nil {
-			return value
-		}
-	}
-	if value, err := internal.StringifyJSON(p); err == nil {
-		return value
-	}
-	return fmt.Sprintf("%#v", p)
-}
-
-var (
-	paymentMethodUsBankAccountPaymentMethodIconsCardLightFieldPng1X = big.NewInt(1 << 0)
-	paymentMethodUsBankAccountPaymentMethodIconsCardLightFieldPng2X = big.NewInt(1 << 1)
-	paymentMethodUsBankAccountPaymentMethodIconsCardLightFieldPng4X = big.NewInt(1 << 2)
-	paymentMethodUsBankAccountPaymentMethodIconsCardLightFieldSvg   = big.NewInt(1 << 3)
+const (
+	ListPaymentMethodsRequestOrderCreatedAt ListPaymentMethodsRequestOrder = "created_at"
 )
 
-// The colorway for light surfaces.
-type PaymentMethodUsBankAccountPaymentMethodIconsCardLight struct {
-	// Raster fallback at the shape's native size.
-	Png1X string `json:"png_1x" url:"png_1x"`
-	// Raster fallback at double density.
-	Png2X string `json:"png_2x" url:"png_2x"`
-	// Raster fallback at quadruple density.
-	Png4X string `json:"png_4x" url:"png_4x"`
-	// The vector file. Prefer this everywhere SVG renders.
-	Svg string `json:"svg" url:"svg"`
-
-	// Private bitmask of fields set to an explicit value and therefore not to be omitted
-	explicitFields *big.Int `json:"-" url:"-"`
-
-	extraProperties map[string]interface{}
-	rawJSON         json.RawMessage
-}
-
-func (p *PaymentMethodUsBankAccountPaymentMethodIconsCardLight) GetPng1X() string {
-	if p == nil {
-		return ""
+func NewListPaymentMethodsRequestOrderFromString(s string) (ListPaymentMethodsRequestOrder, error) {
+	switch s {
+	case "created_at":
+		return ListPaymentMethodsRequestOrderCreatedAt, nil
 	}
-	return p.Png1X
+	var t ListPaymentMethodsRequestOrder
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
 }
 
-func (p *PaymentMethodUsBankAccountPaymentMethodIconsCardLight) GetPng2X() string {
-	if p == nil {
-		return ""
-	}
-	return p.Png2X
-}
-
-func (p *PaymentMethodUsBankAccountPaymentMethodIconsCardLight) GetPng4X() string {
-	if p == nil {
-		return ""
-	}
-	return p.Png4X
-}
-
-func (p *PaymentMethodUsBankAccountPaymentMethodIconsCardLight) GetSvg() string {
-	if p == nil {
-		return ""
-	}
-	return p.Svg
-}
-
-func (p *PaymentMethodUsBankAccountPaymentMethodIconsCardLight) GetExtraProperties() map[string]interface{} {
-	if p == nil {
-		return nil
-	}
-	return p.extraProperties
-}
-
-func (p *PaymentMethodUsBankAccountPaymentMethodIconsCardLight) require(field *big.Int) {
-	next := new(big.Int)
-	if p.explicitFields != nil {
-		next.Set(p.explicitFields)
-	}
-	next.Or(next, field)
-	p.explicitFields = next
-}
-
-// SetPng1X sets the Png1X field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodUsBankAccountPaymentMethodIconsCardLight) SetPng1X(png1X string) {
-	p.Png1X = png1X
-	p.require(paymentMethodUsBankAccountPaymentMethodIconsCardLightFieldPng1X)
-}
-
-// SetPng2X sets the Png2X field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodUsBankAccountPaymentMethodIconsCardLight) SetPng2X(png2X string) {
-	p.Png2X = png2X
-	p.require(paymentMethodUsBankAccountPaymentMethodIconsCardLightFieldPng2X)
-}
-
-// SetPng4X sets the Png4X field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodUsBankAccountPaymentMethodIconsCardLight) SetPng4X(png4X string) {
-	p.Png4X = png4X
-	p.require(paymentMethodUsBankAccountPaymentMethodIconsCardLightFieldPng4X)
-}
-
-// SetSvg sets the Svg field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodUsBankAccountPaymentMethodIconsCardLight) SetSvg(svg string) {
-	p.Svg = svg
-	p.require(paymentMethodUsBankAccountPaymentMethodIconsCardLightFieldSvg)
-}
-
-func (p *PaymentMethodUsBankAccountPaymentMethodIconsCardLight) UnmarshalJSON(data []byte) error {
-	type unmarshaler PaymentMethodUsBankAccountPaymentMethodIconsCardLight
-	var value unmarshaler
-	if err := json.Unmarshal(data, &value); err != nil {
-		return err
-	}
-	*p = PaymentMethodUsBankAccountPaymentMethodIconsCardLight(value)
-	extraProperties, err := internal.ExtractExtraProperties(data, *p)
-	if err != nil {
-		return err
-	}
-	p.extraProperties = extraProperties
-	p.rawJSON = json.RawMessage(data)
-	return nil
-}
-
-func (p *PaymentMethodUsBankAccountPaymentMethodIconsCardLight) MarshalJSON() ([]byte, error) {
-	type embed PaymentMethodUsBankAccountPaymentMethodIconsCardLight
-	var marshaler = struct {
-		embed
-	}{
-		embed: embed(*p),
-	}
-	explicitMarshaler := internal.HandleExplicitFields(marshaler, p.explicitFields)
-	return json.Marshal(explicitMarshaler)
-}
-
-func (p *PaymentMethodUsBankAccountPaymentMethodIconsCardLight) String() string {
-	if p == nil {
-		return "<nil>"
-	}
-	if len(p.rawJSON) > 0 {
-		if value, err := internal.StringifyJSON(p.rawJSON); err == nil {
-			return value
-		}
-	}
-	if value, err := internal.StringifyJSON(p); err == nil {
-		return value
-	}
-	return fmt.Sprintf("%#v", p)
-}
-
-var (
-	paymentMethodUsBankAccountPaymentMethodIconsSquareFieldDark  = big.NewInt(1 << 0)
-	paymentMethodUsBankAccountPaymentMethodIconsSquareFieldLight = big.NewInt(1 << 1)
-)
-
-// The square tile (32x32).
-type PaymentMethodUsBankAccountPaymentMethodIconsSquare struct {
-	// The colorway for dark surfaces.
-	Dark *PaymentMethodUsBankAccountPaymentMethodIconsSquareDark `json:"dark" url:"dark"`
-	// The colorway for light surfaces.
-	Light *PaymentMethodUsBankAccountPaymentMethodIconsSquareLight `json:"light" url:"light"`
-
-	// Private bitmask of fields set to an explicit value and therefore not to be omitted
-	explicitFields *big.Int `json:"-" url:"-"`
-
-	extraProperties map[string]interface{}
-	rawJSON         json.RawMessage
-}
-
-func (p *PaymentMethodUsBankAccountPaymentMethodIconsSquare) GetDark() *PaymentMethodUsBankAccountPaymentMethodIconsSquareDark {
-	if p == nil {
-		return nil
-	}
-	return p.Dark
-}
-
-func (p *PaymentMethodUsBankAccountPaymentMethodIconsSquare) GetLight() *PaymentMethodUsBankAccountPaymentMethodIconsSquareLight {
-	if p == nil {
-		return nil
-	}
-	return p.Light
-}
-
-func (p *PaymentMethodUsBankAccountPaymentMethodIconsSquare) GetExtraProperties() map[string]interface{} {
-	if p == nil {
-		return nil
-	}
-	return p.extraProperties
-}
-
-func (p *PaymentMethodUsBankAccountPaymentMethodIconsSquare) require(field *big.Int) {
-	next := new(big.Int)
-	if p.explicitFields != nil {
-		next.Set(p.explicitFields)
-	}
-	next.Or(next, field)
-	p.explicitFields = next
-}
-
-// SetDark sets the Dark field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodUsBankAccountPaymentMethodIconsSquare) SetDark(dark *PaymentMethodUsBankAccountPaymentMethodIconsSquareDark) {
-	p.Dark = dark
-	p.require(paymentMethodUsBankAccountPaymentMethodIconsSquareFieldDark)
-}
-
-// SetLight sets the Light field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodUsBankAccountPaymentMethodIconsSquare) SetLight(light *PaymentMethodUsBankAccountPaymentMethodIconsSquareLight) {
-	p.Light = light
-	p.require(paymentMethodUsBankAccountPaymentMethodIconsSquareFieldLight)
-}
-
-func (p *PaymentMethodUsBankAccountPaymentMethodIconsSquare) UnmarshalJSON(data []byte) error {
-	type unmarshaler PaymentMethodUsBankAccountPaymentMethodIconsSquare
-	var value unmarshaler
-	if err := json.Unmarshal(data, &value); err != nil {
-		return err
-	}
-	*p = PaymentMethodUsBankAccountPaymentMethodIconsSquare(value)
-	extraProperties, err := internal.ExtractExtraProperties(data, *p)
-	if err != nil {
-		return err
-	}
-	p.extraProperties = extraProperties
-	p.rawJSON = json.RawMessage(data)
-	return nil
-}
-
-func (p *PaymentMethodUsBankAccountPaymentMethodIconsSquare) MarshalJSON() ([]byte, error) {
-	type embed PaymentMethodUsBankAccountPaymentMethodIconsSquare
-	var marshaler = struct {
-		embed
-	}{
-		embed: embed(*p),
-	}
-	explicitMarshaler := internal.HandleExplicitFields(marshaler, p.explicitFields)
-	return json.Marshal(explicitMarshaler)
-}
-
-func (p *PaymentMethodUsBankAccountPaymentMethodIconsSquare) String() string {
-	if p == nil {
-		return "<nil>"
-	}
-	if len(p.rawJSON) > 0 {
-		if value, err := internal.StringifyJSON(p.rawJSON); err == nil {
-			return value
-		}
-	}
-	if value, err := internal.StringifyJSON(p); err == nil {
-		return value
-	}
-	return fmt.Sprintf("%#v", p)
-}
-
-var (
-	paymentMethodUsBankAccountPaymentMethodIconsSquareDarkFieldPng1X = big.NewInt(1 << 0)
-	paymentMethodUsBankAccountPaymentMethodIconsSquareDarkFieldPng2X = big.NewInt(1 << 1)
-	paymentMethodUsBankAccountPaymentMethodIconsSquareDarkFieldPng4X = big.NewInt(1 << 2)
-	paymentMethodUsBankAccountPaymentMethodIconsSquareDarkFieldSvg   = big.NewInt(1 << 3)
-)
-
-// The colorway for dark surfaces.
-type PaymentMethodUsBankAccountPaymentMethodIconsSquareDark struct {
-	// Raster fallback at the shape's native size.
-	Png1X string `json:"png_1x" url:"png_1x"`
-	// Raster fallback at double density.
-	Png2X string `json:"png_2x" url:"png_2x"`
-	// Raster fallback at quadruple density.
-	Png4X string `json:"png_4x" url:"png_4x"`
-	// The vector file. Prefer this everywhere SVG renders.
-	Svg string `json:"svg" url:"svg"`
-
-	// Private bitmask of fields set to an explicit value and therefore not to be omitted
-	explicitFields *big.Int `json:"-" url:"-"`
-
-	extraProperties map[string]interface{}
-	rawJSON         json.RawMessage
-}
-
-func (p *PaymentMethodUsBankAccountPaymentMethodIconsSquareDark) GetPng1X() string {
-	if p == nil {
-		return ""
-	}
-	return p.Png1X
-}
-
-func (p *PaymentMethodUsBankAccountPaymentMethodIconsSquareDark) GetPng2X() string {
-	if p == nil {
-		return ""
-	}
-	return p.Png2X
-}
-
-func (p *PaymentMethodUsBankAccountPaymentMethodIconsSquareDark) GetPng4X() string {
-	if p == nil {
-		return ""
-	}
-	return p.Png4X
-}
-
-func (p *PaymentMethodUsBankAccountPaymentMethodIconsSquareDark) GetSvg() string {
-	if p == nil {
-		return ""
-	}
-	return p.Svg
-}
-
-func (p *PaymentMethodUsBankAccountPaymentMethodIconsSquareDark) GetExtraProperties() map[string]interface{} {
-	if p == nil {
-		return nil
-	}
-	return p.extraProperties
-}
-
-func (p *PaymentMethodUsBankAccountPaymentMethodIconsSquareDark) require(field *big.Int) {
-	next := new(big.Int)
-	if p.explicitFields != nil {
-		next.Set(p.explicitFields)
-	}
-	next.Or(next, field)
-	p.explicitFields = next
-}
-
-// SetPng1X sets the Png1X field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodUsBankAccountPaymentMethodIconsSquareDark) SetPng1X(png1X string) {
-	p.Png1X = png1X
-	p.require(paymentMethodUsBankAccountPaymentMethodIconsSquareDarkFieldPng1X)
-}
-
-// SetPng2X sets the Png2X field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodUsBankAccountPaymentMethodIconsSquareDark) SetPng2X(png2X string) {
-	p.Png2X = png2X
-	p.require(paymentMethodUsBankAccountPaymentMethodIconsSquareDarkFieldPng2X)
-}
-
-// SetPng4X sets the Png4X field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodUsBankAccountPaymentMethodIconsSquareDark) SetPng4X(png4X string) {
-	p.Png4X = png4X
-	p.require(paymentMethodUsBankAccountPaymentMethodIconsSquareDarkFieldPng4X)
-}
-
-// SetSvg sets the Svg field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodUsBankAccountPaymentMethodIconsSquareDark) SetSvg(svg string) {
-	p.Svg = svg
-	p.require(paymentMethodUsBankAccountPaymentMethodIconsSquareDarkFieldSvg)
-}
-
-func (p *PaymentMethodUsBankAccountPaymentMethodIconsSquareDark) UnmarshalJSON(data []byte) error {
-	type unmarshaler PaymentMethodUsBankAccountPaymentMethodIconsSquareDark
-	var value unmarshaler
-	if err := json.Unmarshal(data, &value); err != nil {
-		return err
-	}
-	*p = PaymentMethodUsBankAccountPaymentMethodIconsSquareDark(value)
-	extraProperties, err := internal.ExtractExtraProperties(data, *p)
-	if err != nil {
-		return err
-	}
-	p.extraProperties = extraProperties
-	p.rawJSON = json.RawMessage(data)
-	return nil
-}
-
-func (p *PaymentMethodUsBankAccountPaymentMethodIconsSquareDark) MarshalJSON() ([]byte, error) {
-	type embed PaymentMethodUsBankAccountPaymentMethodIconsSquareDark
-	var marshaler = struct {
-		embed
-	}{
-		embed: embed(*p),
-	}
-	explicitMarshaler := internal.HandleExplicitFields(marshaler, p.explicitFields)
-	return json.Marshal(explicitMarshaler)
-}
-
-func (p *PaymentMethodUsBankAccountPaymentMethodIconsSquareDark) String() string {
-	if p == nil {
-		return "<nil>"
-	}
-	if len(p.rawJSON) > 0 {
-		if value, err := internal.StringifyJSON(p.rawJSON); err == nil {
-			return value
-		}
-	}
-	if value, err := internal.StringifyJSON(p); err == nil {
-		return value
-	}
-	return fmt.Sprintf("%#v", p)
-}
-
-var (
-	paymentMethodUsBankAccountPaymentMethodIconsSquareLightFieldPng1X = big.NewInt(1 << 0)
-	paymentMethodUsBankAccountPaymentMethodIconsSquareLightFieldPng2X = big.NewInt(1 << 1)
-	paymentMethodUsBankAccountPaymentMethodIconsSquareLightFieldPng4X = big.NewInt(1 << 2)
-	paymentMethodUsBankAccountPaymentMethodIconsSquareLightFieldSvg   = big.NewInt(1 << 3)
-)
-
-// The colorway for light surfaces.
-type PaymentMethodUsBankAccountPaymentMethodIconsSquareLight struct {
-	// Raster fallback at the shape's native size.
-	Png1X string `json:"png_1x" url:"png_1x"`
-	// Raster fallback at double density.
-	Png2X string `json:"png_2x" url:"png_2x"`
-	// Raster fallback at quadruple density.
-	Png4X string `json:"png_4x" url:"png_4x"`
-	// The vector file. Prefer this everywhere SVG renders.
-	Svg string `json:"svg" url:"svg"`
-
-	// Private bitmask of fields set to an explicit value and therefore not to be omitted
-	explicitFields *big.Int `json:"-" url:"-"`
-
-	extraProperties map[string]interface{}
-	rawJSON         json.RawMessage
-}
-
-func (p *PaymentMethodUsBankAccountPaymentMethodIconsSquareLight) GetPng1X() string {
-	if p == nil {
-		return ""
-	}
-	return p.Png1X
-}
-
-func (p *PaymentMethodUsBankAccountPaymentMethodIconsSquareLight) GetPng2X() string {
-	if p == nil {
-		return ""
-	}
-	return p.Png2X
-}
-
-func (p *PaymentMethodUsBankAccountPaymentMethodIconsSquareLight) GetPng4X() string {
-	if p == nil {
-		return ""
-	}
-	return p.Png4X
-}
-
-func (p *PaymentMethodUsBankAccountPaymentMethodIconsSquareLight) GetSvg() string {
-	if p == nil {
-		return ""
-	}
-	return p.Svg
-}
-
-func (p *PaymentMethodUsBankAccountPaymentMethodIconsSquareLight) GetExtraProperties() map[string]interface{} {
-	if p == nil {
-		return nil
-	}
-	return p.extraProperties
-}
-
-func (p *PaymentMethodUsBankAccountPaymentMethodIconsSquareLight) require(field *big.Int) {
-	next := new(big.Int)
-	if p.explicitFields != nil {
-		next.Set(p.explicitFields)
-	}
-	next.Or(next, field)
-	p.explicitFields = next
-}
-
-// SetPng1X sets the Png1X field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodUsBankAccountPaymentMethodIconsSquareLight) SetPng1X(png1X string) {
-	p.Png1X = png1X
-	p.require(paymentMethodUsBankAccountPaymentMethodIconsSquareLightFieldPng1X)
-}
-
-// SetPng2X sets the Png2X field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodUsBankAccountPaymentMethodIconsSquareLight) SetPng2X(png2X string) {
-	p.Png2X = png2X
-	p.require(paymentMethodUsBankAccountPaymentMethodIconsSquareLightFieldPng2X)
-}
-
-// SetPng4X sets the Png4X field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodUsBankAccountPaymentMethodIconsSquareLight) SetPng4X(png4X string) {
-	p.Png4X = png4X
-	p.require(paymentMethodUsBankAccountPaymentMethodIconsSquareLightFieldPng4X)
-}
-
-// SetSvg sets the Svg field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodUsBankAccountPaymentMethodIconsSquareLight) SetSvg(svg string) {
-	p.Svg = svg
-	p.require(paymentMethodUsBankAccountPaymentMethodIconsSquareLightFieldSvg)
-}
-
-func (p *PaymentMethodUsBankAccountPaymentMethodIconsSquareLight) UnmarshalJSON(data []byte) error {
-	type unmarshaler PaymentMethodUsBankAccountPaymentMethodIconsSquareLight
-	var value unmarshaler
-	if err := json.Unmarshal(data, &value); err != nil {
-		return err
-	}
-	*p = PaymentMethodUsBankAccountPaymentMethodIconsSquareLight(value)
-	extraProperties, err := internal.ExtractExtraProperties(data, *p)
-	if err != nil {
-		return err
-	}
-	p.extraProperties = extraProperties
-	p.rawJSON = json.RawMessage(data)
-	return nil
-}
-
-func (p *PaymentMethodUsBankAccountPaymentMethodIconsSquareLight) MarshalJSON() ([]byte, error) {
-	type embed PaymentMethodUsBankAccountPaymentMethodIconsSquareLight
-	var marshaler = struct {
-		embed
-	}{
-		embed: embed(*p),
-	}
-	explicitMarshaler := internal.HandleExplicitFields(marshaler, p.explicitFields)
-	return json.Marshal(explicitMarshaler)
-}
-
-func (p *PaymentMethodUsBankAccountPaymentMethodIconsSquareLight) String() string {
-	if p == nil {
-		return "<nil>"
-	}
-	if len(p.rawJSON) > 0 {
-		if value, err := internal.StringifyJSON(p.rawJSON); err == nil {
-			return value
-		}
-	}
-	if value, err := internal.StringifyJSON(p); err == nil {
-		return value
-	}
-	return fmt.Sprintf("%#v", p)
-}
-
-var (
-	paymentMethodUsBankAccountPaymentMethodUsBankAccountFieldAccountType = big.NewInt(1 << 0)
-	paymentMethodUsBankAccountPaymentMethodUsBankAccountFieldBankName    = big.NewInt(1 << 1)
-	paymentMethodUsBankAccountPaymentMethodUsBankAccountFieldLast4       = big.NewInt(1 << 2)
-)
-
-// paymentMethodUsBankAccountPaymentMethodUsBankAccountNullableFields maps the wire names of PaymentMethodUsBankAccountPaymentMethodUsBankAccount's nullable fields (required or optional) to their field bits.
-var paymentMethodUsBankAccountPaymentMethodUsBankAccountNullableFields = map[string]*big.Int{
-	"account_type": paymentMethodUsBankAccountPaymentMethodUsBankAccountFieldAccountType,
-	"bank_name":    paymentMethodUsBankAccountPaymentMethodUsBankAccountFieldBankName,
-	"last4":        paymentMethodUsBankAccountPaymentMethodUsBankAccountFieldLast4,
-}
-
-// The bank account-specific details for this payment method, including bank name and last four digits.
-type PaymentMethodUsBankAccountPaymentMethodUsBankAccount struct {
-	// The type of bank account (e.g., checking, savings).
-	AccountType *string `json:"account_type,omitempty" url:"account_type,omitempty"`
-	// The name of the financial institution holding the account.
-	BankName *string `json:"bank_name,omitempty" url:"bank_name,omitempty"`
-	// The last four digits of the bank account number.
-	Last4 *string `json:"last4,omitempty" url:"last4,omitempty"`
-
-	// Private bitmask of fields set to an explicit value and therefore not to be omitted
-	explicitFields *big.Int `json:"-" url:"-"`
-
-	extraProperties map[string]interface{}
-	rawJSON         json.RawMessage
-}
-
-func (p *PaymentMethodUsBankAccountPaymentMethodUsBankAccount) GetAccountType() *string {
-	if p == nil {
-		return nil
-	}
-	return p.AccountType
-}
-
-func (p *PaymentMethodUsBankAccountPaymentMethodUsBankAccount) GetBankName() *string {
-	if p == nil {
-		return nil
-	}
-	return p.BankName
-}
-
-func (p *PaymentMethodUsBankAccountPaymentMethodUsBankAccount) GetLast4() *string {
-	if p == nil {
-		return nil
-	}
-	return p.Last4
-}
-
-func (p *PaymentMethodUsBankAccountPaymentMethodUsBankAccount) GetExtraProperties() map[string]interface{} {
-	if p == nil {
-		return nil
-	}
-	return p.extraProperties
-}
-
-func (p *PaymentMethodUsBankAccountPaymentMethodUsBankAccount) require(field *big.Int) {
-	next := new(big.Int)
-	if p.explicitFields != nil {
-		next.Set(p.explicitFields)
-	}
-	next.Or(next, field)
-	p.explicitFields = next
-}
-
-// SetAccountType sets the AccountType field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodUsBankAccountPaymentMethodUsBankAccount) SetAccountType(accountType *string) {
-	p.AccountType = accountType
-	p.require(paymentMethodUsBankAccountPaymentMethodUsBankAccountFieldAccountType)
-}
-
-// SetBankName sets the BankName field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodUsBankAccountPaymentMethodUsBankAccount) SetBankName(bankName *string) {
-	p.BankName = bankName
-	p.require(paymentMethodUsBankAccountPaymentMethodUsBankAccountFieldBankName)
-}
-
-// SetLast4 sets the Last4 field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentMethodUsBankAccountPaymentMethodUsBankAccount) SetLast4(last4 *string) {
-	p.Last4 = last4
-	p.require(paymentMethodUsBankAccountPaymentMethodUsBankAccountFieldLast4)
-}
-
-func (p *PaymentMethodUsBankAccountPaymentMethodUsBankAccount) UnmarshalJSON(data []byte) error {
-	type unmarshaler PaymentMethodUsBankAccountPaymentMethodUsBankAccount
-	var value unmarshaler
-	if err := json.Unmarshal(data, &value); err != nil {
-		return err
-	}
-	*p = PaymentMethodUsBankAccountPaymentMethodUsBankAccount(value)
-	extraProperties, err := internal.ExtractExtraProperties(data, *p)
-	if err != nil {
-		return err
-	}
-	p.extraProperties = extraProperties
-	presentFields, err := internal.ExplicitFieldsFromJSON(data, paymentMethodUsBankAccountPaymentMethodUsBankAccountNullableFields)
-	if err != nil {
-		return err
-	}
-	if presentFields != nil {
-		p.require(presentFields)
-	}
-	p.rawJSON = json.RawMessage(data)
-	return nil
-}
-
-func (p *PaymentMethodUsBankAccountPaymentMethodUsBankAccount) MarshalJSON() ([]byte, error) {
-	type embed PaymentMethodUsBankAccountPaymentMethodUsBankAccount
-	var marshaler = struct {
-		embed
-	}{
-		embed: embed(*p),
-	}
-	explicitMarshaler := internal.HandleExplicitFields(marshaler, p.explicitFields)
-	return json.Marshal(explicitMarshaler)
-}
-
-func (p *PaymentMethodUsBankAccountPaymentMethodUsBankAccount) String() string {
-	if p == nil {
-		return "<nil>"
-	}
-	if len(p.rawJSON) > 0 {
-		if value, err := internal.StringifyJSON(p.rawJSON); err == nil {
-			return value
-		}
-	}
-	if value, err := internal.StringifyJSON(p); err == nil {
-		return value
-	}
-	return fmt.Sprintf("%#v", p)
+func (l ListPaymentMethodsRequestOrder) Ptr() *ListPaymentMethodsRequestOrder {
+	return &l
 }
 
 var (
@@ -14879,12 +2770,9 @@ var (
 	listPaymentMethodsResponseFieldPageInfo = big.NewInt(1 << 1)
 )
 
-// The connection type for PaymentMethodInterface.
 type ListPaymentMethodsResponse struct {
-	// A list of nodes.
-	Data []*PaymentMethodListItem `json:"data" url:"data"`
-	// Information to aid in pagination.
-	PageInfo *PageInfo `json:"page_info" url:"page_info"`
+	Data     []*PaymentMethodListItem            `json:"data" url:"data"`
+	PageInfo *ListPaymentMethodsResponsePageInfo `json:"page_info" url:"page_info"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -14900,7 +2788,7 @@ func (l *ListPaymentMethodsResponse) GetData() []*PaymentMethodListItem {
 	return l.Data
 }
 
-func (l *ListPaymentMethodsResponse) GetPageInfo() *PageInfo {
+func (l *ListPaymentMethodsResponse) GetPageInfo() *ListPaymentMethodsResponsePageInfo {
 	if l == nil {
 		return nil
 	}
@@ -14932,7 +2820,7 @@ func (l *ListPaymentMethodsResponse) SetData(data []*PaymentMethodListItem) {
 
 // SetPageInfo sets the PageInfo field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (l *ListPaymentMethodsResponse) SetPageInfo(pageInfo *PageInfo) {
+func (l *ListPaymentMethodsResponse) SetPageInfo(pageInfo *ListPaymentMethodsResponsePageInfo) {
 	l.PageInfo = pageInfo
 	l.require(listPaymentMethodsResponseFieldPageInfo)
 }
@@ -14965,6 +2853,153 @@ func (l *ListPaymentMethodsResponse) MarshalJSON() ([]byte, error) {
 }
 
 func (l *ListPaymentMethodsResponse) String() string {
+	if l == nil {
+		return "<nil>"
+	}
+	if len(l.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(l.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(l); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", l)
+}
+
+var (
+	listPaymentMethodsResponsePageInfoFieldEndCursor       = big.NewInt(1 << 0)
+	listPaymentMethodsResponsePageInfoFieldHasNextPage     = big.NewInt(1 << 1)
+	listPaymentMethodsResponsePageInfoFieldHasPreviousPage = big.NewInt(1 << 2)
+	listPaymentMethodsResponsePageInfoFieldStartCursor     = big.NewInt(1 << 3)
+)
+
+// listPaymentMethodsResponsePageInfoNullableFields maps the wire names of ListPaymentMethodsResponsePageInfo's nullable fields (required or optional) to their field bits.
+var listPaymentMethodsResponsePageInfoNullableFields = map[string]*big.Int{
+	"end_cursor":   listPaymentMethodsResponsePageInfoFieldEndCursor,
+	"start_cursor": listPaymentMethodsResponsePageInfoFieldStartCursor,
+}
+
+type ListPaymentMethodsResponsePageInfo struct {
+	EndCursor       *string `json:"end_cursor,omitempty" url:"end_cursor,omitempty"`
+	HasNextPage     bool    `json:"has_next_page" url:"has_next_page"`
+	HasPreviousPage bool    `json:"has_previous_page" url:"has_previous_page"`
+	StartCursor     *string `json:"start_cursor,omitempty" url:"start_cursor,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (l *ListPaymentMethodsResponsePageInfo) GetEndCursor() *string {
+	if l == nil {
+		return nil
+	}
+	return l.EndCursor
+}
+
+func (l *ListPaymentMethodsResponsePageInfo) GetHasNextPage() bool {
+	if l == nil {
+		return false
+	}
+	return l.HasNextPage
+}
+
+func (l *ListPaymentMethodsResponsePageInfo) GetHasPreviousPage() bool {
+	if l == nil {
+		return false
+	}
+	return l.HasPreviousPage
+}
+
+func (l *ListPaymentMethodsResponsePageInfo) GetStartCursor() *string {
+	if l == nil {
+		return nil
+	}
+	return l.StartCursor
+}
+
+func (l *ListPaymentMethodsResponsePageInfo) GetExtraProperties() map[string]interface{} {
+	if l == nil {
+		return nil
+	}
+	return l.extraProperties
+}
+
+func (l *ListPaymentMethodsResponsePageInfo) require(field *big.Int) {
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
+	}
+	next.Or(next, field)
+	l.explicitFields = next
+}
+
+// SetEndCursor sets the EndCursor field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *ListPaymentMethodsResponsePageInfo) SetEndCursor(endCursor *string) {
+	l.EndCursor = endCursor
+	l.require(listPaymentMethodsResponsePageInfoFieldEndCursor)
+}
+
+// SetHasNextPage sets the HasNextPage field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *ListPaymentMethodsResponsePageInfo) SetHasNextPage(hasNextPage bool) {
+	l.HasNextPage = hasNextPage
+	l.require(listPaymentMethodsResponsePageInfoFieldHasNextPage)
+}
+
+// SetHasPreviousPage sets the HasPreviousPage field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *ListPaymentMethodsResponsePageInfo) SetHasPreviousPage(hasPreviousPage bool) {
+	l.HasPreviousPage = hasPreviousPage
+	l.require(listPaymentMethodsResponsePageInfoFieldHasPreviousPage)
+}
+
+// SetStartCursor sets the StartCursor field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *ListPaymentMethodsResponsePageInfo) SetStartCursor(startCursor *string) {
+	l.StartCursor = startCursor
+	l.require(listPaymentMethodsResponsePageInfoFieldStartCursor)
+}
+
+func (l *ListPaymentMethodsResponsePageInfo) UnmarshalJSON(data []byte) error {
+	type unmarshaler ListPaymentMethodsResponsePageInfo
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*l = ListPaymentMethodsResponsePageInfo(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *l)
+	if err != nil {
+		return err
+	}
+	l.extraProperties = extraProperties
+	presentFields, err := internal.ExplicitFieldsFromJSON(data, listPaymentMethodsResponsePageInfoNullableFields)
+	if err != nil {
+		return err
+	}
+	if presentFields != nil {
+		l.require(presentFields)
+	}
+	l.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (l *ListPaymentMethodsResponsePageInfo) MarshalJSON() ([]byte, error) {
+	type embed ListPaymentMethodsResponsePageInfo
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*l),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, l.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (l *ListPaymentMethodsResponsePageInfo) String() string {
 	if l == nil {
 		return "<nil>"
 	}

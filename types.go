@@ -14729,29 +14729,6 @@ func (c *CustomerTrackingPreferences) String() string {
 	return fmt.Sprintf("%#v", c)
 }
 
-// The direction of the sort.
-type Direction string
-
-const (
-	DirectionAsc  Direction = "asc"
-	DirectionDesc Direction = "desc"
-)
-
-func NewDirectionFromString(s string) (Direction, error) {
-	switch s {
-	case "asc":
-		return DirectionAsc, nil
-	case "desc":
-		return DirectionDesc, nil
-	}
-	var t Direction
-	return "", fmt.Errorf("%s is not a valid %T", s, t)
-}
-
-func (d Direction) Ptr() *Direction {
-	return &d
-}
-
 var (
 	disputeAlertLegacyFieldAlertType       = big.NewInt(1 << 0)
 	disputeAlertLegacyFieldAmount          = big.NewInt(1 << 1)
@@ -25644,6 +25621,29 @@ func (f *FunnelStepResult) String() string {
 		return value
 	}
 	return fmt.Sprintf("%#v", f)
+}
+
+// How a payment method will be charged after the buyer leaves — the same vocabulary as a confirmation token's setup_future_usage.
+type FutureUsageTypes string
+
+const (
+	FutureUsageTypesOffSession FutureUsageTypes = "off_session"
+	FutureUsageTypesOnSession  FutureUsageTypes = "on_session"
+)
+
+func NewFutureUsageTypesFromString(s string) (FutureUsageTypes, error) {
+	switch s {
+	case "off_session":
+		return FutureUsageTypesOffSession, nil
+	case "on_session":
+		return FutureUsageTypesOnSession, nil
+	}
+	var t FutureUsageTypes
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (f FutureUsageTypes) Ptr() *FutureUsageTypes {
+	return &f
 }
 
 var (

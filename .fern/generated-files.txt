@@ -526,6 +526,7 @@ paymentmethoddomains/doc.go
 paymentmethoddomains/payment_method_domains_test/payment_method_domains_test.go
 paymentmethoddomains/raw_client.go
 paymentmethods/client.go
+paymentmethods/doc.go
 paymentmethods/payment_methods_test/payment_methods_test.go
 paymentmethods/raw_client.go
 paymentmethodtypes/client.go

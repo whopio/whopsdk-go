@@ -31942,7 +31942,7 @@ client.PaymentMethodTypes.CreateCardPresentSession(
 </dl>
 </details>
 
-## PaymentMethods
+## Payment Methods
 <details><summary><code>client.PaymentMethods.List() -> *whopsdk.ListPaymentMethodsResponse</code></summary>
 <dl>
 <dd>
@@ -31955,10 +31955,7 @@ client.PaymentMethodTypes.CreateCardPresentSession(
 <dl>
 <dd>
 
-Returns a paginated list of saved payment methods for a member or account, or for the authenticated user when you pass neither.
-
-Required permissions:
- - `member:payment_methods:read`
+Lists saved payment methods, newest first. Pass `member_id` for a member's wallet, or `account_id` for the account's own wallet. Pass neither to list your own saved payment methods.
 </dd>
 </dl>
 </dd>
@@ -31973,30 +31970,7 @@ Required permissions:
 <dd>
 
 ```go
-request := &whopsdk.ListPaymentMethodsRequest{
-    First: whopsdk.Int(
-        42,
-    ),
-    Last: whopsdk.Int(
-        42,
-    ),
-    MemberID: whopsdk.String(
-        "mber_xxxxxxxxxxxxx",
-    ),
-    CreatedBefore: whopsdk.Time(
-        whopsdk.MustParseDateTime(
-            "2023-12-01T05:00:00Z",
-        ),
-    ),
-    CreatedAfter: whopsdk.Time(
-        whopsdk.MustParseDateTime(
-            "2023-12-01T05:00:00Z",
-        ),
-    ),
-    AccountID: whopsdk.String(
-        "biz_xxxxxxxxxxxxxx",
-    ),
-}
+request := &whopsdk.ListPaymentMethodsRequest{}
 client.PaymentMethods.List(
     context.TODO(),
     request,
@@ -32015,7 +31989,7 @@ client.PaymentMethods.List(
 <dl>
 <dd>
 
-**after:** `*string` — Returns the elements in the list that come after the specified cursor.
+**memberID:** `*string` — The member whose wallet to list, prefixed `mber_`. Provide this or `account_id`, not both.
     
 </dd>
 </dl>
@@ -32023,7 +31997,7 @@ client.PaymentMethods.List(
 <dl>
 <dd>
 
-**before:** `*string` — Returns the elements in the list that come before the specified cursor.
+**accountID:** `*string` — The account whose own wallet to list, prefixed `biz_`. Provide this or `member_id`, not both.
     
 </dd>
 </dl>
@@ -32031,7 +32005,7 @@ client.PaymentMethods.List(
 <dl>
 <dd>
 
-**first:** `*int` — Returns the first _n_ elements from the list.
+**createdBefore:** `*time.Time` — Only payment methods saved before this ISO 8601 timestamp.
     
 </dd>
 </dl>
@@ -32039,7 +32013,7 @@ client.PaymentMethods.List(
 <dl>
 <dd>
 
-**last:** `*int` — Returns the last _n_ elements from the list.
+**createdAfter:** `*time.Time` — Only payment methods saved after this ISO 8601 timestamp.
     
 </dd>
 </dl>
@@ -32047,7 +32021,7 @@ client.PaymentMethods.List(
 <dl>
 <dd>
 
-**memberID:** `*string` — The unique identifier of the member to list payment methods for. Omit this and account_id to list your own saved payment methods.
+**futureUsage:** `*whopsdk.ListPaymentMethodsRequestFutureUsage` — Only payment methods that can be charged this way. `on_session` leaves out saved Apple Pay and Google Pay cards. They cannot be charged again while the buyer is present. `off_session` keeps every saved payment method.
     
 </dd>
 </dl>
@@ -32055,7 +32029,7 @@ client.PaymentMethods.List(
 <dl>
 <dd>
 
-**direction:** `*whopsdk.Direction` 
+**paymentMethodTypes:** `*whopsdk.PaymentMethodTypes` — Only payment methods of these types. Pass the eligible `type` values from the payment method types catalogue, so the list holds only methods the purchase can take.
     
 </dd>
 </dl>
@@ -32063,7 +32037,7 @@ client.PaymentMethods.List(
 <dl>
 <dd>
 
-**createdBefore:** `*time.Time` — Only return payment methods created before this timestamp.
+**cardBrands:** `*whopsdk.CardBrands` — Only cards on these networks, such as the networks the seller accepts. Payment methods that are not cards are not filtered.
     
 </dd>
 </dl>
@@ -32071,7 +32045,7 @@ client.PaymentMethods.List(
 <dl>
 <dd>
 
-**createdAfter:** `*time.Time` — Only return payment methods created after this timestamp.
+**cardFundingTypes:** `*whopsdk.CardFundingTypes` — Only cards funded this way. A card with an unknown funding type is left out. Payment methods that are not cards are not filtered.
     
 </dd>
 </dl>
@@ -32079,7 +32053,7 @@ client.PaymentMethods.List(
 <dl>
 <dd>
 
-**futureUsage:** `*whopsdk.FutureUsageTypes` 
+**hasPayerDocument:** `*bool` — Filter cards by whether they have the payer identity document that their payment provider requires. Payment methods that are not cards are not filtered.
     
 </dd>
 </dl>
@@ -32087,7 +32061,7 @@ client.PaymentMethods.List(
 <dl>
 <dd>
 
-**paymentMethodTypes:** `*whopsdk.PaymentMethodTypes` — Only return payment methods of these types. Pass the eligible `type` values from the payment method types catalogue so the list holds nothing the purchase cannot take. An empty list returns no payment methods.
+**expired:** `*bool` — Filter by expiry. Only a card can expire. `false` keeps every payment method that is not past its expiration month, and `true` returns only expired cards.
     
 </dd>
 </dl>
@@ -32095,7 +32069,7 @@ client.PaymentMethods.List(
 <dl>
 <dd>
 
-**cardBrands:** `*whopsdk.CardBrands` — Only return cards on these networks, such as the networks the seller accepts. Payment methods that are not cards are unaffected.
+**broken:** `*bool` — Filter by whether the saved payment method can no longer be charged, such as a vault entry that its provider closed.
     
 </dd>
 </dl>
@@ -32103,7 +32077,7 @@ client.PaymentMethods.List(
 <dl>
 <dd>
 
-**cardFundingTypes:** `*whopsdk.CardFundingTypes` — Only return cards funded this way. A card whose funding could not be determined is excluded, and payment methods that are not cards are unaffected.
+**order:** `*whopsdk.ListPaymentMethodsRequestOrder` — The field to sort by.
     
 </dd>
 </dl>
@@ -32111,7 +32085,7 @@ client.PaymentMethods.List(
 <dl>
 <dd>
 
-**hasPayerDocument:** `*bool` — Filter cards by whether they carry the payer identity document their payment provider requires. Payment methods that are not cards are unaffected.
+**direction:** `*whopsdk.ListPaymentMethodsRequestDirection` — The sort direction.
     
 </dd>
 </dl>
@@ -32119,7 +32093,7 @@ client.PaymentMethods.List(
 <dl>
 <dd>
 
-**expired:** `*bool` — Filter by expiry. Only a card can expire, so `false` keeps every payment method that is not past its expiration month and `true` returns expired cards alone.
+**first:** `*int` — Number of results to return from the start of the range.
     
 </dd>
 </dl>
@@ -32127,7 +32101,7 @@ client.PaymentMethods.List(
 <dl>
 <dd>
 
-**broken:** `*bool` — Filter by whether the stored credential has permanently stopped charging, such as a vault entry its provider closed.
+**after:** `*string` — Return results after this cursor. Use `page_info.end_cursor` from the previous response to fetch the next page.
     
 </dd>
 </dl>
@@ -32135,7 +32109,15 @@ client.PaymentMethods.List(
 <dl>
 <dd>
 
-**accountID:** `*string` — The unique identifier of the company. Provide either this or member_id, not both. Omit both to address your own saved payment methods.
+**last:** `*int` — Number of results to return from the end of the range.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**before:** `*string` — Return results before this cursor. Use `page_info.start_cursor` from the previous response to fetch the previous page.
     
 </dd>
 </dl>
@@ -32159,10 +32141,7 @@ client.PaymentMethods.List(
 <dl>
 <dd>
 
-Retrieves a saved payment method from a member's wallet when you pass `member_id` or `account_id`, or from your own otherwise.
-
-Required permissions:
- - `member:payment_methods:read`
+Retrieves a saved payment method. Pass `member_id` or `account_id` to look in that wallet. Pass neither to look in your own saved payment methods.
 </dd>
 </dl>
 </dd>
@@ -32178,13 +32157,7 @@ Required permissions:
 
 ```go
 request := &whopsdk.RetrievePaymentMethodsRequest{
-    ID: "payt_xxxxxxxxxxxxx",
-    MemberID: whopsdk.String(
-        "mber_xxxxxxxxxxxxx",
-    ),
-    AccountID: whopsdk.String(
-        "biz_xxxxxxxxxxxxxx",
-    ),
+    ID: "id",
 }
 client.PaymentMethods.Retrieve(
     context.TODO(),
@@ -32204,7 +32177,7 @@ client.PaymentMethods.Retrieve(
 <dl>
 <dd>
 
-**id:** `string` — The unique identifier of the payment method.
+**id:** `string` — The ID of the payment method, prefixed `payt_`.
     
 </dd>
 </dl>
@@ -32212,7 +32185,7 @@ client.PaymentMethods.Retrieve(
 <dl>
 <dd>
 
-**memberID:** `*string` — The unique identifier of the member. Provide either this or account_id, not both. Omit both to address your own saved payment methods.
+**memberID:** `*string` — The member whose wallet holds the payment method, prefixed `mber_`. Provide this or `account_id`, not both.
     
 </dd>
 </dl>
@@ -32220,7 +32193,7 @@ client.PaymentMethods.Retrieve(
 <dl>
 <dd>
 
-**accountID:** `*string` — The unique identifier of the company. Provide either this or member_id, not both. Omit both to address your own saved payment methods.
+**accountID:** `*string` — The account whose own wallet holds the payment method, prefixed `biz_`. Provide this or `member_id`, not both.
     
 </dd>
 </dl>
@@ -32232,7 +32205,7 @@ client.PaymentMethods.Retrieve(
 </dl>
 </details>
 
-<details><summary><code>client.PaymentMethods.DeletePaymentMethod(ID) -> bool</code></summary>
+<details><summary><code>client.PaymentMethods.DeletePaymentMethod(ID) -> *whopsdk.DeletePaymentMethodResponse</code></summary>
 <dl>
 <dd>
 
@@ -32244,10 +32217,7 @@ client.PaymentMethods.Retrieve(
 <dl>
 <dd>
 
-Delete a saved payment method. Cannot delete a payment method attached to an active subscription.
-
-Required permissions:
- - `member:payment_methods:manage`
+Deletes a saved payment method. Pass `member_id` to remove it from that member's wallet. Pass nothing to delete one of your own. A payment method on an active subscription cannot be deleted.
 </dd>
 </dl>
 </dd>
@@ -32263,13 +32233,7 @@ Required permissions:
 
 ```go
 request := &whopsdk.DeletePaymentMethodRequest{
-    ID: "payt_xxxxxxxxxxxxx",
-    MemberID: whopsdk.String(
-        "mber_xxxxxxxxxxxxx",
-    ),
-    AccountID: whopsdk.String(
-        "biz_xxxxxxxxxxxxxx",
-    ),
+    ID: "id",
 }
 client.PaymentMethods.DeletePaymentMethod(
     context.TODO(),
@@ -32289,7 +32253,7 @@ client.PaymentMethods.DeletePaymentMethod(
 <dl>
 <dd>
 
-**id:** `string` — The unique identifier of the payment method to delete.
+**id:** `string` — The ID of the payment method, prefixed `payt_`.
     
 </dd>
 </dl>
@@ -32297,15 +32261,7 @@ client.PaymentMethods.DeletePaymentMethod(
 <dl>
 <dd>
 
-**memberID:** `*string` — The unique identifier of the member. Provide either this or account_id, not both. Omit both to address your own saved payment methods.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**accountID:** `*string` — The unique identifier of the company. Provide either this or member_id, not both. Omit both to address your own saved payment methods.
+**memberID:** `*string` — The member whose wallet to remove the payment method from, prefixed `mber_`.
     
 </dd>
 </dl>

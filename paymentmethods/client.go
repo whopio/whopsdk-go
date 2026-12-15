@@ -22,7 +22,7 @@ type Client struct {
 
 func NewClient(options *core.RequestOptions) *Client {
 	if options.APIVersionDate == nil {
-		apiVersionDateDefault := "2026-12-14"
+		apiVersionDateDefault := "2026-12-15"
 		options.APIVersionDate = &apiVersionDateDefault
 	}
 	return &Client{
@@ -39,37 +39,11 @@ func NewClient(options *core.RequestOptions) *Client {
 	}
 }
 
-// Returns a paginated list of saved payment methods for a member or account, or for the authenticated user when you pass neither.
-//
-// Required permissions:
-//   - `member:payment_methods:read`
+// Lists saved payment methods, newest first. Pass `member_id` for a member's wallet, or `account_id` for the account's own wallet. Pass neither to list your own saved payment methods.
 //
 // Example:
 //
-//	request := &whopsdk.ListPaymentMethodsRequest{
-//	    First: whopsdk.Int(
-//	        42,
-//	    ),
-//	    Last: whopsdk.Int(
-//	        42,
-//	    ),
-//	    MemberID: whopsdk.String(
-//	        "mber_xxxxxxxxxxxxx",
-//	    ),
-//	    CreatedBefore: whopsdk.Time(
-//	        whopsdk.MustParseDateTime(
-//	            "2023-12-01T05:00:00Z",
-//	        ),
-//	    ),
-//	    CreatedAfter: whopsdk.Time(
-//	        whopsdk.MustParseDateTime(
-//	            "2023-12-01T05:00:00Z",
-//	        ),
-//	    ),
-//	    AccountID: whopsdk.String(
-//	        "biz_xxxxxxxxxxxxxx",
-//	    ),
-//	}
+//	request := &whopsdk.ListPaymentMethodsRequest{}
 //	client.PaymentMethods.List(
 //	    context.TODO(),
 //	    request,
@@ -145,21 +119,12 @@ func (c *Client) List(
 	return pager.GetPage(ctx, request.After)
 }
 
-// Retrieves a saved payment method from a member's wallet when you pass `member_id` or `account_id`, or from your own otherwise.
-//
-// Required permissions:
-//   - `member:payment_methods:read`
+// Retrieves a saved payment method. Pass `member_id` or `account_id` to look in that wallet. Pass neither to look in your own saved payment methods.
 //
 // Example:
 //
 //	request := &whopsdk.RetrievePaymentMethodsRequest{
-//	    ID: "payt_xxxxxxxxxxxxx",
-//	    MemberID: whopsdk.String(
-//	        "mber_xxxxxxxxxxxxx",
-//	    ),
-//	    AccountID: whopsdk.String(
-//	        "biz_xxxxxxxxxxxxxx",
-//	    ),
+//	    ID: "id",
 //	}
 //	client.PaymentMethods.Retrieve(
 //	    context.TODO(),
@@ -181,21 +146,12 @@ func (c *Client) Retrieve(
 	return response.Body, nil
 }
 
-// Delete a saved payment method. Cannot delete a payment method attached to an active subscription.
-//
-// Required permissions:
-//   - `member:payment_methods:manage`
+// Deletes a saved payment method. Pass `member_id` to remove it from that member's wallet. Pass nothing to delete one of your own. A payment method on an active subscription cannot be deleted.
 //
 // Example:
 //
 //	request := &whopsdk.DeletePaymentMethodRequest{
-//	    ID: "payt_xxxxxxxxxxxxx",
-//	    MemberID: whopsdk.String(
-//	        "mber_xxxxxxxxxxxxx",
-//	    ),
-//	    AccountID: whopsdk.String(
-//	        "biz_xxxxxxxxxxxxxx",
-//	    ),
+//	    ID: "id",
 //	}
 //	client.PaymentMethods.DeletePaymentMethod(
 //	    context.TODO(),
@@ -205,14 +161,14 @@ func (c *Client) DeletePaymentMethod(
 	ctx context.Context,
 	request *whopsdk.DeletePaymentMethodRequest,
 	opts ...option.RequestOption,
-) (bool, error) {
+) (*whopsdk.DeletePaymentMethodResponse, error) {
 	response, err := c.WithRawResponse.DeletePaymentMethod(
 		ctx,
 		request,
 		opts...,
 	)
 	if err != nil {
-		return false, err
+		return nil, err
 	}
 	return response.Body, nil
 }

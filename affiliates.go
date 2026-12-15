@@ -1405,6 +1405,29 @@ func (a AffiliatesSortableColumns) Ptr() *AffiliatesSortableColumns {
 	return &a
 }
 
+// The direction of the sort.
+type Direction string
+
+const (
+	DirectionAsc  Direction = "asc"
+	DirectionDesc Direction = "desc"
+)
+
+func NewDirectionFromString(s string) (Direction, error) {
+	switch s {
+	case "asc":
+		return DirectionAsc, nil
+	case "desc":
+		return DirectionDesc, nil
+	}
+	var t Direction
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (d Direction) Ptr() *Direction {
+	return &d
+}
+
 // Statuses for resources
 type Status string
 

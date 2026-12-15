@@ -209218,35 +209218,6 @@ func TestEnumCustomFieldTypes(t *testing.T) {
 	})
 }
 
-func TestEnumDirection(t *testing.T) {
-	t.Run("NewFromString_asc", func(t *testing.T) {
-		t.Parallel()
-		val, err := NewDirectionFromString("asc")
-		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, Direction("asc"), val, "enum value should match expected wire value")
-	})
-
-	t.Run("NewFromString_desc", func(t *testing.T) {
-		t.Parallel()
-		val, err := NewDirectionFromString("desc")
-		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, Direction("desc"), val, "enum value should match expected wire value")
-	})
-
-	t.Run("NewFromString_Invalid", func(t *testing.T) {
-		_, err := NewDirectionFromString("invalid_value_that_does_not_exist")
-		assert.Error(t, err)
-	})
-
-	t.Run("Ptr", func(t *testing.T) {
-		val, err := NewDirectionFromString("asc")
-		assert.NoError(t, err)
-		ptr := val.Ptr()
-		assert.NotNil(t, ptr)
-		assert.Equal(t, val, *ptr)
-	})
-}
-
 func TestEnumDisputeAlertTypes(t *testing.T) {
 	t.Run("NewFromString_dispute", func(t *testing.T) {
 		t.Parallel()
@@ -211363,6 +211334,35 @@ func TestEnumFriendlyReceiptStatus(t *testing.T) {
 
 	t.Run("Ptr", func(t *testing.T) {
 		val, err := NewFriendlyReceiptStatusFromString("succeeded")
+		assert.NoError(t, err)
+		ptr := val.Ptr()
+		assert.NotNil(t, ptr)
+		assert.Equal(t, val, *ptr)
+	})
+}
+
+func TestEnumFutureUsageTypes(t *testing.T) {
+	t.Run("NewFromString_off_session", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewFutureUsageTypesFromString("off_session")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, FutureUsageTypes("off_session"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_on_session", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewFutureUsageTypesFromString("on_session")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, FutureUsageTypes("on_session"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_Invalid", func(t *testing.T) {
+		_, err := NewFutureUsageTypesFromString("invalid_value_that_does_not_exist")
+		assert.Error(t, err)
+	})
+
+	t.Run("Ptr", func(t *testing.T) {
+		val, err := NewFutureUsageTypesFromString("off_session")
 		assert.NoError(t, err)
 		ptr := val.Ptr()
 		assert.NotNil(t, ptr)
