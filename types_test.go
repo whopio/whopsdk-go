@@ -92474,6 +92474,14 @@ func TestSettersPayment(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetCheckoutSessionID", func(t *testing.T) {
+		obj := &Payment{}
+		var fernTestValueCheckoutSessionID *string
+		obj.SetCheckoutSessionID(fernTestValueCheckoutSessionID)
+		assert.Equal(t, fernTestValueCheckoutSessionID, obj.CheckoutSessionID)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 	t.Run("SetCheckoutSurface", func(t *testing.T) {
 		obj := &Payment{}
 		var fernTestValueCheckoutSurface *PaymentCheckoutSurface
@@ -93299,6 +93307,39 @@ func TestGettersPayment(t *testing.T) {
 			}
 		}()
 		_ = obj.GetCheckoutOrigin() // Should return zero value
+	})
+
+	t.Run("GetCheckoutSessionID", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &Payment{}
+		var expected *string
+		obj.CheckoutSessionID = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetCheckoutSessionID(), "getter should return the property value")
+	})
+
+	t.Run("GetCheckoutSessionID_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &Payment{}
+		obj.CheckoutSessionID = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetCheckoutSessionID(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetCheckoutSessionID_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *Payment
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetCheckoutSessionID() // Should return zero value
 	})
 
 	t.Run("GetCheckoutSurface", func(t *testing.T) {
@@ -95560,6 +95601,37 @@ func TestSettersMarkExplicitPayment(t *testing.T) {
 
 		// Act
 		obj.SetCheckoutOrigin(fernTestValueCheckoutOrigin)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetCheckoutSessionID_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &Payment{}
+		var fernTestValueCheckoutSessionID *string
+
+		// Act
+		obj.SetCheckoutSessionID(fernTestValueCheckoutSessionID)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -191844,6 +191916,7 @@ func TestRequiredNullableRoundTripPayment(t *testing.T) {
 		"capture_expires_at",
 		"checkout_configuration_id",
 		"checkout_origin",
+		"checkout_session_id",
 		"checkout_surface",
 		"client_secret",
 		"customer_email",
@@ -191904,7 +191977,7 @@ func TestRequiredNullableRoundTripPayment(t *testing.T) {
 	t.Run("NullPreserved", func(t *testing.T) {
 		t.Parallel()
 		var obj Payment
-		require.NoError(t, json.Unmarshal([]byte(`{"account_id":null,"amount_after_fees":null,"auto_capture_at":null,"billing_address":null,"billing_reason":null,"capture_expires_at":null,"checkout_configuration_id":null,"checkout_origin":null,"checkout_surface":null,"client_secret":null,"customer_email":null,"customer_phone":null,"decline_code":null,"dispute_alerted_at":null,"dispute_created_at":null,"failure_message":null,"financing_installments_count":null,"financing_max_qualified_amount":null,"insured":null,"ip_address":null,"last_payment_attempt_at":null,"member_id":null,"membership_id":null,"metadata":null,"missing_tracking":null,"needs_tracking":null,"next_payment_attempt_at":null,"paid_at":null,"payment_instrument":null,"payment_method_id":null,"payment_method_type":null,"presentment_refunded_amount":null,"presentment_total":null,"product_id":null,"promo_code_id":null,"quote_id":null,"recovery_url":null,"refunded_amount":null,"refunded_at":null,"resolution_center_ineligible_reason":null,"response_due_at":null,"risk_score":null,"risk_signals":null,"settlement_time_at":null,"shipment_id":null,"shipping_address":null,"statement_descriptor":null,"subtotal":null,"surcharge":null,"total":null,"usd_total":null,"user":null,"user_agent":null,"variant_id":null,"verification_checks":null,"wuid":null}`), &obj))
+		require.NoError(t, json.Unmarshal([]byte(`{"account_id":null,"amount_after_fees":null,"auto_capture_at":null,"billing_address":null,"billing_reason":null,"capture_expires_at":null,"checkout_configuration_id":null,"checkout_origin":null,"checkout_session_id":null,"checkout_surface":null,"client_secret":null,"customer_email":null,"customer_phone":null,"decline_code":null,"dispute_alerted_at":null,"dispute_created_at":null,"failure_message":null,"financing_installments_count":null,"financing_max_qualified_amount":null,"insured":null,"ip_address":null,"last_payment_attempt_at":null,"member_id":null,"membership_id":null,"metadata":null,"missing_tracking":null,"needs_tracking":null,"next_payment_attempt_at":null,"paid_at":null,"payment_instrument":null,"payment_method_id":null,"payment_method_type":null,"presentment_refunded_amount":null,"presentment_total":null,"product_id":null,"promo_code_id":null,"quote_id":null,"recovery_url":null,"refunded_amount":null,"refunded_at":null,"resolution_center_ineligible_reason":null,"response_due_at":null,"risk_score":null,"risk_signals":null,"settlement_time_at":null,"shipment_id":null,"shipping_address":null,"statement_descriptor":null,"subtotal":null,"surcharge":null,"total":null,"usd_total":null,"user":null,"user_agent":null,"variant_id":null,"verification_checks":null,"wuid":null}`), &obj))
 		result := marshalToMap(t, &obj)
 		for _, key := range requiredNullableKeys {
 			value, ok := result[key]

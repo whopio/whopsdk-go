@@ -48232,69 +48232,70 @@ var (
 	paymentFieldCaptureExpiresAt                 = big.NewInt(1 << 7)
 	paymentFieldCheckoutConfigurationID          = big.NewInt(1 << 8)
 	paymentFieldCheckoutOrigin                   = big.NewInt(1 << 9)
-	paymentFieldCheckoutSurface                  = big.NewInt(1 << 10)
-	paymentFieldClientSecret                     = big.NewInt(1 << 11)
-	paymentFieldCreatedAt                        = big.NewInt(1 << 12)
-	paymentFieldCurrency                         = big.NewInt(1 << 13)
-	paymentFieldCustomerEmail                    = big.NewInt(1 << 14)
-	paymentFieldCustomerPhone                    = big.NewInt(1 << 15)
-	paymentFieldDeclineCode                      = big.NewInt(1 << 16)
-	paymentFieldDisputeAlertedAt                 = big.NewInt(1 << 17)
-	paymentFieldDisputeCreatedAt                 = big.NewInt(1 << 18)
-	paymentFieldFailureMessage                   = big.NewInt(1 << 19)
-	paymentFieldFinancingInstallmentsCount       = big.NewInt(1 << 20)
-	paymentFieldFinancingMaxQualifiedAmount      = big.NewInt(1 << 21)
-	paymentFieldHolds                            = big.NewInt(1 << 22)
-	paymentFieldID                               = big.NewInt(1 << 23)
-	paymentFieldInsured                          = big.NewInt(1 << 24)
-	paymentFieldIPAddress                        = big.NewInt(1 << 25)
-	paymentFieldLastPaymentAttemptAt             = big.NewInt(1 << 26)
-	paymentFieldLineItems                        = big.NewInt(1 << 27)
-	paymentFieldMemberID                         = big.NewInt(1 << 28)
-	paymentFieldMembershipID                     = big.NewInt(1 << 29)
-	paymentFieldMetadata                         = big.NewInt(1 << 30)
-	paymentFieldMissingTracking                  = big.NewInt(1 << 31)
-	paymentFieldNeedsTracking                    = big.NewInt(1 << 32)
-	paymentFieldNextPaymentAttemptAt             = big.NewInt(1 << 33)
-	paymentFieldPaidAt                           = big.NewInt(1 << 34)
-	paymentFieldPaymentInstrument                = big.NewInt(1 << 35)
-	paymentFieldPaymentMethodID                  = big.NewInt(1 << 36)
-	paymentFieldPaymentMethodType                = big.NewInt(1 << 37)
-	paymentFieldPaymentRuleMatches               = big.NewInt(1 << 38)
-	paymentFieldPaymentsFailed                   = big.NewInt(1 << 39)
-	paymentFieldPresentmentRefundedAmount        = big.NewInt(1 << 40)
-	paymentFieldPresentmentTotal                 = big.NewInt(1 << 41)
-	paymentFieldProductID                        = big.NewInt(1 << 42)
-	paymentFieldPromoCodeID                      = big.NewInt(1 << 43)
-	paymentFieldQuoteID                          = big.NewInt(1 << 44)
-	paymentFieldRecoveryURL                      = big.NewInt(1 << 45)
-	paymentFieldRefundable                       = big.NewInt(1 << 46)
-	paymentFieldRefundedAmount                   = big.NewInt(1 << 47)
-	paymentFieldRefundedAt                       = big.NewInt(1 << 48)
-	paymentFieldResolutionCenterIneligibleReason = big.NewInt(1 << 49)
-	paymentFieldResponseDueAt                    = big.NewInt(1 << 50)
-	paymentFieldRetryable                        = big.NewInt(1 << 51)
-	paymentFieldRiskScore                        = big.NewInt(1 << 52)
-	paymentFieldRiskSignals                      = big.NewInt(1 << 53)
-	paymentFieldSettlementTimeAt                 = big.NewInt(1 << 54)
-	paymentFieldShipmentID                       = big.NewInt(1 << 55)
-	paymentFieldShippingAddress                  = big.NewInt(1 << 56)
-	paymentFieldStatementDescriptor              = big.NewInt(1 << 57)
-	paymentFieldStatus                           = big.NewInt(1 << 58)
-	paymentFieldSubstatus                        = big.NewInt(1 << 59)
-	paymentFieldSubtotal                         = big.NewInt(1 << 60)
-	paymentFieldSurcharge                        = big.NewInt(1 << 61)
-	paymentFieldTax                              = big.NewInt(1 << 62)
-	paymentFieldThreeDsVerified                  = big.NewInt(0).Lsh(big.NewInt(1), 63)
-	paymentFieldTotal                            = big.NewInt(0).Lsh(big.NewInt(1), 64)
-	paymentFieldUpdatedAt                        = big.NewInt(0).Lsh(big.NewInt(1), 65)
-	paymentFieldUsdTotal                         = big.NewInt(0).Lsh(big.NewInt(1), 66)
-	paymentFieldUser                             = big.NewInt(0).Lsh(big.NewInt(1), 67)
-	paymentFieldUserAgent                        = big.NewInt(0).Lsh(big.NewInt(1), 68)
-	paymentFieldVariantID                        = big.NewInt(0).Lsh(big.NewInt(1), 69)
-	paymentFieldVerificationChecks               = big.NewInt(0).Lsh(big.NewInt(1), 70)
-	paymentFieldVoidable                         = big.NewInt(0).Lsh(big.NewInt(1), 71)
-	paymentFieldWuid                             = big.NewInt(0).Lsh(big.NewInt(1), 72)
+	paymentFieldCheckoutSessionID                = big.NewInt(1 << 10)
+	paymentFieldCheckoutSurface                  = big.NewInt(1 << 11)
+	paymentFieldClientSecret                     = big.NewInt(1 << 12)
+	paymentFieldCreatedAt                        = big.NewInt(1 << 13)
+	paymentFieldCurrency                         = big.NewInt(1 << 14)
+	paymentFieldCustomerEmail                    = big.NewInt(1 << 15)
+	paymentFieldCustomerPhone                    = big.NewInt(1 << 16)
+	paymentFieldDeclineCode                      = big.NewInt(1 << 17)
+	paymentFieldDisputeAlertedAt                 = big.NewInt(1 << 18)
+	paymentFieldDisputeCreatedAt                 = big.NewInt(1 << 19)
+	paymentFieldFailureMessage                   = big.NewInt(1 << 20)
+	paymentFieldFinancingInstallmentsCount       = big.NewInt(1 << 21)
+	paymentFieldFinancingMaxQualifiedAmount      = big.NewInt(1 << 22)
+	paymentFieldHolds                            = big.NewInt(1 << 23)
+	paymentFieldID                               = big.NewInt(1 << 24)
+	paymentFieldInsured                          = big.NewInt(1 << 25)
+	paymentFieldIPAddress                        = big.NewInt(1 << 26)
+	paymentFieldLastPaymentAttemptAt             = big.NewInt(1 << 27)
+	paymentFieldLineItems                        = big.NewInt(1 << 28)
+	paymentFieldMemberID                         = big.NewInt(1 << 29)
+	paymentFieldMembershipID                     = big.NewInt(1 << 30)
+	paymentFieldMetadata                         = big.NewInt(1 << 31)
+	paymentFieldMissingTracking                  = big.NewInt(1 << 32)
+	paymentFieldNeedsTracking                    = big.NewInt(1 << 33)
+	paymentFieldNextPaymentAttemptAt             = big.NewInt(1 << 34)
+	paymentFieldPaidAt                           = big.NewInt(1 << 35)
+	paymentFieldPaymentInstrument                = big.NewInt(1 << 36)
+	paymentFieldPaymentMethodID                  = big.NewInt(1 << 37)
+	paymentFieldPaymentMethodType                = big.NewInt(1 << 38)
+	paymentFieldPaymentRuleMatches               = big.NewInt(1 << 39)
+	paymentFieldPaymentsFailed                   = big.NewInt(1 << 40)
+	paymentFieldPresentmentRefundedAmount        = big.NewInt(1 << 41)
+	paymentFieldPresentmentTotal                 = big.NewInt(1 << 42)
+	paymentFieldProductID                        = big.NewInt(1 << 43)
+	paymentFieldPromoCodeID                      = big.NewInt(1 << 44)
+	paymentFieldQuoteID                          = big.NewInt(1 << 45)
+	paymentFieldRecoveryURL                      = big.NewInt(1 << 46)
+	paymentFieldRefundable                       = big.NewInt(1 << 47)
+	paymentFieldRefundedAmount                   = big.NewInt(1 << 48)
+	paymentFieldRefundedAt                       = big.NewInt(1 << 49)
+	paymentFieldResolutionCenterIneligibleReason = big.NewInt(1 << 50)
+	paymentFieldResponseDueAt                    = big.NewInt(1 << 51)
+	paymentFieldRetryable                        = big.NewInt(1 << 52)
+	paymentFieldRiskScore                        = big.NewInt(1 << 53)
+	paymentFieldRiskSignals                      = big.NewInt(1 << 54)
+	paymentFieldSettlementTimeAt                 = big.NewInt(1 << 55)
+	paymentFieldShipmentID                       = big.NewInt(1 << 56)
+	paymentFieldShippingAddress                  = big.NewInt(1 << 57)
+	paymentFieldStatementDescriptor              = big.NewInt(1 << 58)
+	paymentFieldStatus                           = big.NewInt(1 << 59)
+	paymentFieldSubstatus                        = big.NewInt(1 << 60)
+	paymentFieldSubtotal                         = big.NewInt(1 << 61)
+	paymentFieldSurcharge                        = big.NewInt(1 << 62)
+	paymentFieldTax                              = big.NewInt(0).Lsh(big.NewInt(1), 63)
+	paymentFieldThreeDsVerified                  = big.NewInt(0).Lsh(big.NewInt(1), 64)
+	paymentFieldTotal                            = big.NewInt(0).Lsh(big.NewInt(1), 65)
+	paymentFieldUpdatedAt                        = big.NewInt(0).Lsh(big.NewInt(1), 66)
+	paymentFieldUsdTotal                         = big.NewInt(0).Lsh(big.NewInt(1), 67)
+	paymentFieldUser                             = big.NewInt(0).Lsh(big.NewInt(1), 68)
+	paymentFieldUserAgent                        = big.NewInt(0).Lsh(big.NewInt(1), 69)
+	paymentFieldVariantID                        = big.NewInt(0).Lsh(big.NewInt(1), 70)
+	paymentFieldVerificationChecks               = big.NewInt(0).Lsh(big.NewInt(1), 71)
+	paymentFieldVoidable                         = big.NewInt(0).Lsh(big.NewInt(1), 72)
+	paymentFieldWuid                             = big.NewInt(0).Lsh(big.NewInt(1), 73)
 )
 
 // paymentNullableFields maps the wire names of Payment's nullable fields (required or optional) to their field bits.
@@ -48307,6 +48308,7 @@ var paymentNullableFields = map[string]*big.Int{
 	"capture_expires_at":                  paymentFieldCaptureExpiresAt,
 	"checkout_configuration_id":           paymentFieldCheckoutConfigurationID,
 	"checkout_origin":                     paymentFieldCheckoutOrigin,
+	"checkout_session_id":                 paymentFieldCheckoutSessionID,
 	"checkout_surface":                    paymentFieldCheckoutSurface,
 	"client_secret":                       paymentFieldClientSecret,
 	"customer_email":                      paymentFieldCustomerEmail,
@@ -48378,6 +48380,8 @@ type Payment struct {
 	CheckoutConfigurationID *string `json:"checkout_configuration_id,omitempty" url:"checkout_configuration_id,omitempty"`
 	// The scheme and host of the website where the buyer opened the checkout, such as `https://store.example.com`. Use it to tell apart payments from different websites on one account. Null when the website was not recorded, including for payments made without the buyer present.
 	CheckoutOrigin *string `json:"checkout_origin,omitempty" url:"checkout_origin,omitempty"`
+	// The checkout session the buyer paid through, prefixed `chs_`. The `checkout_started` event for that session ends its `id` with this ID. Null when the payment did not come from a checkout session, such as a renewal.
+	CheckoutSessionID *string `json:"checkout_session_id,omitempty" url:"checkout_session_id,omitempty"`
 	// The checkout experience that produced this payment, such as `embedded_checkout` for a checkout on the account's own website or `off_session` for a subscription renewal. Null when the checkout was not recorded.
 	CheckoutSurface *PaymentCheckoutSurface `json:"checkout_surface,omitempty" url:"checkout_surface,omitempty"`
 	// The credential a buyer's surface presents to poll this payment, set its return URL and resume it when the bank asked the customer to authenticate. Only on payments created from a confirmation token or waiting on that authentication, null when you read the payment as its buyer, and always null in list responses — retrieve the payment for it.
@@ -48578,6 +48582,13 @@ func (p *Payment) GetCheckoutOrigin() *string {
 		return nil
 	}
 	return p.CheckoutOrigin
+}
+
+func (p *Payment) GetCheckoutSessionID() *string {
+	if p == nil {
+		return nil
+	}
+	return p.CheckoutSessionID
 }
 
 func (p *Payment) GetCheckoutSurface() *PaymentCheckoutSurface {
@@ -49105,6 +49116,13 @@ func (p *Payment) SetCheckoutConfigurationID(checkoutConfigurationID *string) {
 func (p *Payment) SetCheckoutOrigin(checkoutOrigin *string) {
 	p.CheckoutOrigin = checkoutOrigin
 	p.require(paymentFieldCheckoutOrigin)
+}
+
+// SetCheckoutSessionID sets the CheckoutSessionID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *Payment) SetCheckoutSessionID(checkoutSessionID *string) {
+	p.CheckoutSessionID = checkoutSessionID
+	p.require(paymentFieldCheckoutSessionID)
 }
 
 // SetCheckoutSurface sets the CheckoutSurface field and marks it as non-optional;
