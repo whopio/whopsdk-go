@@ -11,19 +11,20 @@ import (
 )
 
 var (
-	createAccountsRequestFieldAffiliateCode         = big.NewInt(1 << 0)
-	createAccountsRequestFieldBlueprintID           = big.NewInt(1 << 1)
-	createAccountsRequestFieldCountry               = big.NewInt(1 << 2)
-	createAccountsRequestFieldDisputeFighterEnabled = big.NewInt(1 << 3)
-	createAccountsRequestFieldEmail                 = big.NewInt(1 << 4)
-	createAccountsRequestFieldExternalID            = big.NewInt(1 << 5)
-	createAccountsRequestFieldMetadata              = big.NewInt(1 << 6)
-	createAccountsRequestFieldOrchestrationEnabled  = big.NewInt(1 << 7)
-	createAccountsRequestFieldReassignExternalID    = big.NewInt(1 << 8)
-	createAccountsRequestFieldSendCustomerEmails    = big.NewInt(1 << 9)
-	createAccountsRequestFieldTitle                 = big.NewInt(1 << 10)
-	createAccountsRequestFieldVerificationIDs       = big.NewInt(1 << 11)
-	createAccountsRequestFieldWebsite               = big.NewInt(1 << 12)
+	createAccountsRequestFieldAffiliateCode            = big.NewInt(1 << 0)
+	createAccountsRequestFieldBlueprintID              = big.NewInt(1 << 1)
+	createAccountsRequestFieldCountry                  = big.NewInt(1 << 2)
+	createAccountsRequestFieldDisputeFighterEnabled    = big.NewInt(1 << 3)
+	createAccountsRequestFieldEmail                    = big.NewInt(1 << 4)
+	createAccountsRequestFieldExternalID               = big.NewInt(1 << 5)
+	createAccountsRequestFieldMetadata                 = big.NewInt(1 << 6)
+	createAccountsRequestFieldNegativeBalanceLiability = big.NewInt(1 << 7)
+	createAccountsRequestFieldOrchestrationEnabled     = big.NewInt(1 << 8)
+	createAccountsRequestFieldReassignExternalID       = big.NewInt(1 << 9)
+	createAccountsRequestFieldSendCustomerEmails       = big.NewInt(1 << 10)
+	createAccountsRequestFieldTitle                    = big.NewInt(1 << 11)
+	createAccountsRequestFieldVerificationIDs          = big.NewInt(1 << 12)
+	createAccountsRequestFieldWebsite                  = big.NewInt(1 << 13)
 )
 
 type CreateAccountsRequest struct {
@@ -41,6 +42,8 @@ type CreateAccountsRequest struct {
 	ExternalID *string `json:"external_id,omitempty" url:"-"`
 	// Arbitrary key/value metadata to store on the account. When `external_id` is not sent, an `external_id` key here sets `external_id` and follows its rules. It must be unique among your subaccounts unless `reassign_external_id` is `true`. It stays in `metadata` as sent. Changing it later does not change `external_id`.
 	Metadata map[string]any `json:"metadata,omitempty" url:"-"`
+	// Who is liable when this subaccount can't pay back a negative balance: `platform` or `whop`. Defaults to your platform's `covers_subaccount_negative_balances`.
+	NegativeBalanceLiability *CreateAccountsRequestNegativeBalanceLiability `json:"negative_balance_liability,omitempty" url:"-"`
 	// Whether payment orchestration is enabled for this account. Requires payout:account:update. Omit to preserve the existing setting or creation default.
 	OrchestrationEnabled *bool `json:"orchestration_enabled,omitempty" url:"-"`
 	// Pass `true` to move `external_id` to the new subaccount when another of your subaccounts already has it. Without it, that request returns a 409. The subaccount that had it is not deleted. It stays active with `external_id` set to `null`, and its `metadata` is unchanged. Requires `external_id`. Also requires the `company:update` permission on your platform account, in addition to `company:create_child`. Ignored when the same `email` already has the `external_id`, which returns that account.
@@ -114,6 +117,13 @@ func (c *CreateAccountsRequest) SetExternalID(externalID *string) {
 func (c *CreateAccountsRequest) SetMetadata(metadata map[string]any) {
 	c.Metadata = metadata
 	c.require(createAccountsRequestFieldMetadata)
+}
+
+// SetNegativeBalanceLiability sets the NegativeBalanceLiability field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateAccountsRequest) SetNegativeBalanceLiability(negativeBalanceLiability *CreateAccountsRequestNegativeBalanceLiability) {
+	c.NegativeBalanceLiability = negativeBalanceLiability
+	c.require(createAccountsRequestFieldNegativeBalanceLiability)
 }
 
 // SetOrchestrationEnabled sets the OrchestrationEnabled field and marks it as non-optional;
@@ -879,56 +889,57 @@ var (
 	accountFieldLogoURL                             = big.NewInt(1 << 32)
 	accountFieldMerchantOfRecord                    = big.NewInt(1 << 33)
 	accountFieldMetadata                            = big.NewInt(1 << 34)
-	accountFieldOnboardingType                      = big.NewInt(1 << 35)
-	accountFieldOpengraphImageURL                   = big.NewInt(1 << 36)
-	accountFieldOpengraphImageVariant               = big.NewInt(1 << 37)
-	accountFieldOrchestrationEnabled                = big.NewInt(1 << 38)
-	accountFieldOtherBusinessDescription            = big.NewInt(1 << 39)
-	accountFieldOtherIndustryDescription            = big.NewInt(1 << 40)
-	accountFieldOwner                               = big.NewInt(1 << 41)
-	accountFieldParentAccount                       = big.NewInt(1 << 42)
-	accountFieldPartner                             = big.NewInt(1 << 43)
-	accountFieldPaymentControls                     = big.NewInt(1 << 44)
-	accountFieldPaymentMethodConfiguration          = big.NewInt(1 << 45)
-	accountFieldPlatformCredits                     = big.NewInt(1 << 46)
-	accountFieldPrivacyPolicy                       = big.NewInt(1 << 47)
-	accountFieldProductTaxCode                      = big.NewInt(1 << 48)
-	accountFieldPublishedReviewsCount               = big.NewInt(1 << 49)
-	accountFieldRecommendedActions                  = big.NewInt(1 << 50)
-	accountFieldReports                             = big.NewInt(1 << 51)
-	accountFieldRequire2Fa                          = big.NewInt(1 << 52)
-	accountFieldRequiredActions                     = big.NewInt(1 << 53)
-	accountFieldReturnPolicy                        = big.NewInt(1 << 54)
-	accountFieldRewards                             = big.NewInt(1 << 55)
-	accountFieldRoute                               = big.NewInt(1 << 56)
-	accountFieldSendCustomerEmails                  = big.NewInt(1 << 57)
-	accountFieldShippingPolicy                      = big.NewInt(1 << 58)
-	accountFieldShowJoinedWhops                     = big.NewInt(1 << 59)
-	accountFieldShowReviewsDtc                      = big.NewInt(1 << 60)
-	accountFieldShowUserDirectory                   = big.NewInt(1 << 61)
-	accountFieldSocialLinks                         = big.NewInt(1 << 62)
-	accountFieldStatementDescriptor                 = big.NewInt(0).Lsh(big.NewInt(1), 63)
-	accountFieldStatus                              = big.NewInt(0).Lsh(big.NewInt(1), 64)
-	accountFieldStatusReason                        = big.NewInt(0).Lsh(big.NewInt(1), 65)
-	accountFieldStorePageConfig                     = big.NewInt(0).Lsh(big.NewInt(1), 66)
-	accountFieldTargetAudience                      = big.NewInt(0).Lsh(big.NewInt(1), 67)
-	accountFieldTaxCollectionEnabledStates          = big.NewInt(0).Lsh(big.NewInt(1), 68)
-	accountFieldTaxIdentifiers                      = big.NewInt(0).Lsh(big.NewInt(1), 69)
-	accountFieldTaxRemittedBy                       = big.NewInt(0).Lsh(big.NewInt(1), 70)
-	accountFieldTaxType                             = big.NewInt(0).Lsh(big.NewInt(1), 71)
-	accountFieldTermsOfService                      = big.NewInt(0).Lsh(big.NewInt(1), 72)
-	accountFieldThreeDsLevel                        = big.NewInt(0).Lsh(big.NewInt(1), 73)
-	accountFieldTitle                               = big.NewInt(0).Lsh(big.NewInt(1), 74)
-	accountFieldTotalEarnedUsd                      = big.NewInt(0).Lsh(big.NewInt(1), 75)
-	accountFieldTotalUsd                            = big.NewInt(0).Lsh(big.NewInt(1), 76)
-	accountFieldTrading                             = big.NewInt(0).Lsh(big.NewInt(1), 77)
-	accountFieldUseLogoAsOpengraphImageFallback     = big.NewInt(0).Lsh(big.NewInt(1), 78)
-	accountFieldVerification                        = big.NewInt(0).Lsh(big.NewInt(1), 79)
-	accountFieldVolumeL30DUsd                       = big.NewInt(0).Lsh(big.NewInt(1), 80)
-	accountFieldVolumeUsd                           = big.NewInt(0).Lsh(big.NewInt(1), 81)
-	accountFieldWallet                              = big.NewInt(0).Lsh(big.NewInt(1), 82)
-	accountFieldWebsite                             = big.NewInt(0).Lsh(big.NewInt(1), 83)
-	accountFieldWhopPartnerEnabledAt                = big.NewInt(0).Lsh(big.NewInt(1), 84)
+	accountFieldNegativeBalanceLiability            = big.NewInt(1 << 35)
+	accountFieldOnboardingType                      = big.NewInt(1 << 36)
+	accountFieldOpengraphImageURL                   = big.NewInt(1 << 37)
+	accountFieldOpengraphImageVariant               = big.NewInt(1 << 38)
+	accountFieldOrchestrationEnabled                = big.NewInt(1 << 39)
+	accountFieldOtherBusinessDescription            = big.NewInt(1 << 40)
+	accountFieldOtherIndustryDescription            = big.NewInt(1 << 41)
+	accountFieldOwner                               = big.NewInt(1 << 42)
+	accountFieldParentAccount                       = big.NewInt(1 << 43)
+	accountFieldPartner                             = big.NewInt(1 << 44)
+	accountFieldPaymentControls                     = big.NewInt(1 << 45)
+	accountFieldPaymentMethodConfiguration          = big.NewInt(1 << 46)
+	accountFieldPlatformCredits                     = big.NewInt(1 << 47)
+	accountFieldPrivacyPolicy                       = big.NewInt(1 << 48)
+	accountFieldProductTaxCode                      = big.NewInt(1 << 49)
+	accountFieldPublishedReviewsCount               = big.NewInt(1 << 50)
+	accountFieldRecommendedActions                  = big.NewInt(1 << 51)
+	accountFieldReports                             = big.NewInt(1 << 52)
+	accountFieldRequire2Fa                          = big.NewInt(1 << 53)
+	accountFieldRequiredActions                     = big.NewInt(1 << 54)
+	accountFieldReturnPolicy                        = big.NewInt(1 << 55)
+	accountFieldRewards                             = big.NewInt(1 << 56)
+	accountFieldRoute                               = big.NewInt(1 << 57)
+	accountFieldSendCustomerEmails                  = big.NewInt(1 << 58)
+	accountFieldShippingPolicy                      = big.NewInt(1 << 59)
+	accountFieldShowJoinedWhops                     = big.NewInt(1 << 60)
+	accountFieldShowReviewsDtc                      = big.NewInt(1 << 61)
+	accountFieldShowUserDirectory                   = big.NewInt(1 << 62)
+	accountFieldSocialLinks                         = big.NewInt(0).Lsh(big.NewInt(1), 63)
+	accountFieldStatementDescriptor                 = big.NewInt(0).Lsh(big.NewInt(1), 64)
+	accountFieldStatus                              = big.NewInt(0).Lsh(big.NewInt(1), 65)
+	accountFieldStatusReason                        = big.NewInt(0).Lsh(big.NewInt(1), 66)
+	accountFieldStorePageConfig                     = big.NewInt(0).Lsh(big.NewInt(1), 67)
+	accountFieldTargetAudience                      = big.NewInt(0).Lsh(big.NewInt(1), 68)
+	accountFieldTaxCollectionEnabledStates          = big.NewInt(0).Lsh(big.NewInt(1), 69)
+	accountFieldTaxIdentifiers                      = big.NewInt(0).Lsh(big.NewInt(1), 70)
+	accountFieldTaxRemittedBy                       = big.NewInt(0).Lsh(big.NewInt(1), 71)
+	accountFieldTaxType                             = big.NewInt(0).Lsh(big.NewInt(1), 72)
+	accountFieldTermsOfService                      = big.NewInt(0).Lsh(big.NewInt(1), 73)
+	accountFieldThreeDsLevel                        = big.NewInt(0).Lsh(big.NewInt(1), 74)
+	accountFieldTitle                               = big.NewInt(0).Lsh(big.NewInt(1), 75)
+	accountFieldTotalEarnedUsd                      = big.NewInt(0).Lsh(big.NewInt(1), 76)
+	accountFieldTotalUsd                            = big.NewInt(0).Lsh(big.NewInt(1), 77)
+	accountFieldTrading                             = big.NewInt(0).Lsh(big.NewInt(1), 78)
+	accountFieldUseLogoAsOpengraphImageFallback     = big.NewInt(0).Lsh(big.NewInt(1), 79)
+	accountFieldVerification                        = big.NewInt(0).Lsh(big.NewInt(1), 80)
+	accountFieldVolumeL30DUsd                       = big.NewInt(0).Lsh(big.NewInt(1), 81)
+	accountFieldVolumeUsd                           = big.NewInt(0).Lsh(big.NewInt(1), 82)
+	accountFieldWallet                              = big.NewInt(0).Lsh(big.NewInt(1), 83)
+	accountFieldWebsite                             = big.NewInt(0).Lsh(big.NewInt(1), 84)
+	accountFieldWhopPartnerEnabledAt                = big.NewInt(0).Lsh(big.NewInt(1), 85)
 )
 
 // accountNullableFields maps the wire names of Account's nullable fields (required or optional) to their field bits.
@@ -957,6 +968,7 @@ var accountNullableFields = map[string]*big.Int{
 	"level":                        accountFieldLevel,
 	"logo_url":                     accountFieldLogoURL,
 	"merchant_of_record":           accountFieldMerchantOfRecord,
+	"negative_balance_liability":   accountFieldNegativeBalanceLiability,
 	"onboarding_type":              accountFieldOnboardingType,
 	"opengraph_image_url":          accountFieldOpengraphImageURL,
 	"opengraph_image_variant":      accountFieldOpengraphImageVariant,
@@ -1058,6 +1070,8 @@ type Account struct {
 	MerchantOfRecord *AccountMerchantOfRecord `json:"merchant_of_record,omitempty" url:"merchant_of_record,omitempty"`
 	// Arbitrary key/value metadata supplied at account creation.
 	Metadata map[string]any `json:"metadata" url:"metadata"`
+	// Who is responsible for payment-related negative balances on this subaccount. `platform`: the platform is liable when this subaccount can't pay back negative balances resulting from payments, and holds them as a reserve. `whop`: Whop is liable when this subaccount can't pay back negative balances resulting from payments. The platform sets it when it creates the subaccount, and after that only Whop can change it. Null for an account that isn't a subaccount.
+	NegativeBalanceLiability *AccountNegativeBalanceLiability `json:"negative_balance_liability,omitempty" url:"negative_balance_liability,omitempty"`
 	// Type of onboarding the account has completed.
 	OnboardingType *AccountOnboardingType `json:"onboarding_type,omitempty" url:"onboarding_type,omitempty"`
 	// Account Open Graph image URL.
@@ -1403,6 +1417,13 @@ func (a *Account) GetMetadata() map[string]any {
 		return nil
 	}
 	return a.Metadata
+}
+
+func (a *Account) GetNegativeBalanceLiability() *AccountNegativeBalanceLiability {
+	if a == nil {
+		return nil
+	}
+	return a.NegativeBalanceLiability
 }
 
 func (a *Account) GetOnboardingType() *AccountOnboardingType {
@@ -2014,6 +2035,13 @@ func (a *Account) SetMerchantOfRecord(merchantOfRecord *AccountMerchantOfRecord)
 func (a *Account) SetMetadata(metadata map[string]any) {
 	a.Metadata = metadata
 	a.require(accountFieldMetadata)
+}
+
+// SetNegativeBalanceLiability sets the NegativeBalanceLiability field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *Account) SetNegativeBalanceLiability(negativeBalanceLiability *AccountNegativeBalanceLiability) {
+	a.NegativeBalanceLiability = negativeBalanceLiability
+	a.require(accountFieldNegativeBalanceLiability)
 }
 
 // SetOnboardingType sets the OnboardingType field and marks it as non-optional;
@@ -3652,6 +3680,29 @@ func NewAccountMerchantOfRecordFromString(s string) (AccountMerchantOfRecord, er
 }
 
 func (a AccountMerchantOfRecord) Ptr() *AccountMerchantOfRecord {
+	return &a
+}
+
+// Who is responsible for payment-related negative balances on this subaccount. `platform`: the platform is liable when this subaccount can't pay back negative balances resulting from payments, and holds them as a reserve. `whop`: Whop is liable when this subaccount can't pay back negative balances resulting from payments. The platform sets it when it creates the subaccount, and after that only Whop can change it. Null for an account that isn't a subaccount.
+type AccountNegativeBalanceLiability string
+
+const (
+	AccountNegativeBalanceLiabilityWhop     AccountNegativeBalanceLiability = "whop"
+	AccountNegativeBalanceLiabilityPlatform AccountNegativeBalanceLiability = "platform"
+)
+
+func NewAccountNegativeBalanceLiabilityFromString(s string) (AccountNegativeBalanceLiability, error) {
+	switch s {
+	case "whop":
+		return AccountNegativeBalanceLiabilityWhop, nil
+	case "platform":
+		return AccountNegativeBalanceLiabilityPlatform, nil
+	}
+	var t AccountNegativeBalanceLiability
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (a AccountNegativeBalanceLiability) Ptr() *AccountNegativeBalanceLiability {
 	return &a
 }
 
@@ -6691,6 +6742,29 @@ func NewAccountWithdrawalScheduleControlFrequencyFromString(s string) (AccountWi
 
 func (a AccountWithdrawalScheduleControlFrequency) Ptr() *AccountWithdrawalScheduleControlFrequency {
 	return &a
+}
+
+// Who is liable when this subaccount can't pay back a negative balance: `platform` or `whop`. Defaults to your platform's `covers_subaccount_negative_balances`.
+type CreateAccountsRequestNegativeBalanceLiability string
+
+const (
+	CreateAccountsRequestNegativeBalanceLiabilityWhop     CreateAccountsRequestNegativeBalanceLiability = "whop"
+	CreateAccountsRequestNegativeBalanceLiabilityPlatform CreateAccountsRequestNegativeBalanceLiability = "platform"
+)
+
+func NewCreateAccountsRequestNegativeBalanceLiabilityFromString(s string) (CreateAccountsRequestNegativeBalanceLiability, error) {
+	switch s {
+	case "whop":
+		return CreateAccountsRequestNegativeBalanceLiabilityWhop, nil
+	case "platform":
+		return CreateAccountsRequestNegativeBalanceLiabilityPlatform, nil
+	}
+	var t CreateAccountsRequestNegativeBalanceLiability
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (c CreateAccountsRequestNegativeBalanceLiability) Ptr() *CreateAccountsRequestNegativeBalanceLiability {
+	return &c
 }
 
 var (

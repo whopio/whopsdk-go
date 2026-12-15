@@ -67,6 +67,14 @@ func TestSettersCreateAccountsRequest(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetNegativeBalanceLiability", func(t *testing.T) {
+		obj := &CreateAccountsRequest{}
+		var fernTestValueNegativeBalanceLiability *CreateAccountsRequestNegativeBalanceLiability
+		obj.SetNegativeBalanceLiability(fernTestValueNegativeBalanceLiability)
+		assert.Equal(t, fernTestValueNegativeBalanceLiability, obj.NegativeBalanceLiability)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 	t.Run("SetOrchestrationEnabled", func(t *testing.T) {
 		obj := &CreateAccountsRequest{}
 		var fernTestValueOrchestrationEnabled *bool
@@ -312,6 +320,37 @@ func TestSettersMarkExplicitCreateAccountsRequest(t *testing.T) {
 
 		// Act
 		obj.SetMetadata(fernTestValueMetadata)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetNegativeBalanceLiability_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAccountsRequest{}
+		var fernTestValueNegativeBalanceLiability *CreateAccountsRequestNegativeBalanceLiability
+
+		// Act
+		obj.SetNegativeBalanceLiability(fernTestValueNegativeBalanceLiability)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -2652,6 +2691,14 @@ func TestSettersAccount(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetNegativeBalanceLiability", func(t *testing.T) {
+		obj := &Account{}
+		var fernTestValueNegativeBalanceLiability *AccountNegativeBalanceLiability
+		obj.SetNegativeBalanceLiability(fernTestValueNegativeBalanceLiability)
+		assert.Equal(t, fernTestValueNegativeBalanceLiability, obj.NegativeBalanceLiability)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 	t.Run("SetOnboardingType", func(t *testing.T) {
 		obj := &Account{}
 		var fernTestValueOnboardingType *AccountOnboardingType
@@ -4138,6 +4185,39 @@ func TestGettersAccount(t *testing.T) {
 			}
 		}()
 		_ = obj.GetMetadata() // Should return zero value
+	})
+
+	t.Run("GetNegativeBalanceLiability", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &Account{}
+		var expected *AccountNegativeBalanceLiability
+		obj.NegativeBalanceLiability = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetNegativeBalanceLiability(), "getter should return the property value")
+	})
+
+	t.Run("GetNegativeBalanceLiability_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &Account{}
+		obj.NegativeBalanceLiability = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetNegativeBalanceLiability(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetNegativeBalanceLiability_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *Account
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetNegativeBalanceLiability() // Should return zero value
 	})
 
 	t.Run("GetOnboardingType", func(t *testing.T) {
@@ -6755,6 +6835,37 @@ func TestSettersMarkExplicitAccount(t *testing.T) {
 
 		// Act
 		obj.SetMetadata(fernTestValueMetadata)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetNegativeBalanceLiability_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &Account{}
+		var fernTestValueNegativeBalanceLiability *AccountNegativeBalanceLiability
+
+		// Act
+		obj.SetNegativeBalanceLiability(fernTestValueNegativeBalanceLiability)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -24794,6 +24905,7 @@ func TestRequiredNullableRoundTripAccount(t *testing.T) {
 		"level",
 		"logo_url",
 		"merchant_of_record",
+		"negative_balance_liability",
 		"onboarding_type",
 		"opengraph_image_url",
 		"opengraph_image_variant",
@@ -24835,7 +24947,7 @@ func TestRequiredNullableRoundTripAccount(t *testing.T) {
 	t.Run("NullPreserved", func(t *testing.T) {
 		t.Parallel()
 		var obj Account
-		require.NoError(t, json.Unmarshal([]byte(`{"ads_spend_usd":null,"banner_image_url":null,"business_address":null,"business_name":null,"business_type":null,"cancellation_policy":null,"capabilities":null,"card_present_readiness":null,"cards":null,"country":null,"customers_l30d":null,"deleted_at":null,"description":null,"dispute_rate":null,"email":null,"eula":null,"external_id":null,"financing":null,"funds_release_at":null,"industry_type":null,"invoice_prefix":null,"level":null,"logo_url":null,"merchant_of_record":null,"onboarding_type":null,"opengraph_image_url":null,"opengraph_image_variant":null,"other_business_description":null,"other_industry_description":null,"parent_account":null,"payment_controls":null,"payment_method_configuration":null,"privacy_policy":null,"product_tax_code":null,"recommended_actions":null,"required_actions":null,"return_policy":null,"shipping_policy":null,"statement_descriptor":null,"status":null,"status_reason":null,"target_audience":null,"tax_remitted_by":null,"tax_type":null,"terms_of_service":null,"three_ds_level":null,"total_earned_usd":null,"total_usd":null,"trading":null,"volume_l30d_usd":null,"volume_usd":null,"wallet":null,"website":null}`), &obj))
+		require.NoError(t, json.Unmarshal([]byte(`{"ads_spend_usd":null,"banner_image_url":null,"business_address":null,"business_name":null,"business_type":null,"cancellation_policy":null,"capabilities":null,"card_present_readiness":null,"cards":null,"country":null,"customers_l30d":null,"deleted_at":null,"description":null,"dispute_rate":null,"email":null,"eula":null,"external_id":null,"financing":null,"funds_release_at":null,"industry_type":null,"invoice_prefix":null,"level":null,"logo_url":null,"merchant_of_record":null,"negative_balance_liability":null,"onboarding_type":null,"opengraph_image_url":null,"opengraph_image_variant":null,"other_business_description":null,"other_industry_description":null,"parent_account":null,"payment_controls":null,"payment_method_configuration":null,"privacy_policy":null,"product_tax_code":null,"recommended_actions":null,"required_actions":null,"return_policy":null,"shipping_policy":null,"statement_descriptor":null,"status":null,"status_reason":null,"target_audience":null,"tax_remitted_by":null,"tax_type":null,"terms_of_service":null,"three_ds_level":null,"total_earned_usd":null,"total_usd":null,"trading":null,"volume_l30d_usd":null,"volume_usd":null,"wallet":null,"website":null}`), &obj))
 		result := marshalToMap(t, &obj)
 		for _, key := range requiredNullableKeys {
 			value, ok := result[key]
@@ -26881,6 +26993,35 @@ func TestEnumAccountMerchantOfRecord(t *testing.T) {
 	})
 }
 
+func TestEnumAccountNegativeBalanceLiability(t *testing.T) {
+	t.Run("NewFromString_whop", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountNegativeBalanceLiabilityFromString("whop")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountNegativeBalanceLiability("whop"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_platform", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountNegativeBalanceLiabilityFromString("platform")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountNegativeBalanceLiability("platform"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_Invalid", func(t *testing.T) {
+		_, err := NewAccountNegativeBalanceLiabilityFromString("invalid_value_that_does_not_exist")
+		assert.Error(t, err)
+	})
+
+	t.Run("Ptr", func(t *testing.T) {
+		val, err := NewAccountNegativeBalanceLiabilityFromString("whop")
+		assert.NoError(t, err)
+		ptr := val.Ptr()
+		assert.NotNil(t, ptr)
+		assert.Equal(t, val, *ptr)
+	})
+}
+
 func TestEnumAccountOnboardingType(t *testing.T) {
 	t.Run("NewFromString_platform", func(t *testing.T) {
 		t.Parallel()
@@ -28839,6 +28980,35 @@ func TestEnumAccountWithdrawalScheduleControlFrequency(t *testing.T) {
 
 	t.Run("Ptr", func(t *testing.T) {
 		val, err := NewAccountWithdrawalScheduleControlFrequencyFromString("manual")
+		assert.NoError(t, err)
+		ptr := val.Ptr()
+		assert.NotNil(t, ptr)
+		assert.Equal(t, val, *ptr)
+	})
+}
+
+func TestEnumCreateAccountsRequestNegativeBalanceLiability(t *testing.T) {
+	t.Run("NewFromString_whop", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewCreateAccountsRequestNegativeBalanceLiabilityFromString("whop")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, CreateAccountsRequestNegativeBalanceLiability("whop"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_platform", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewCreateAccountsRequestNegativeBalanceLiabilityFromString("platform")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, CreateAccountsRequestNegativeBalanceLiability("platform"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_Invalid", func(t *testing.T) {
+		_, err := NewCreateAccountsRequestNegativeBalanceLiabilityFromString("invalid_value_that_does_not_exist")
+		assert.Error(t, err)
+	})
+
+	t.Run("Ptr", func(t *testing.T) {
+		val, err := NewCreateAccountsRequestNegativeBalanceLiabilityFromString("whop")
 		assert.NoError(t, err)
 		ptr := val.Ptr()
 		assert.NotNil(t, ptr)

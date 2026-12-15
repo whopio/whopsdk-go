@@ -519,6 +519,14 @@ client.Accounts.Create(
 <dl>
 <dd>
 
+**negativeBalanceLiability:** `*whopsdk.CreateAccountsRequestNegativeBalanceLiability` — Who is liable when this subaccount can't pay back a negative balance: `platform` or `whop`. Defaults to your platform's `covers_subaccount_negative_balances`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
 **orchestrationEnabled:** `*bool` — Whether payment orchestration is enabled for this account. Requires payout:account:update. Omit to preserve the existing setting or creation default.
     
 </dd>
