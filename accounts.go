@@ -4680,17 +4680,21 @@ func (a AccountPaymentControlsUndatedPendingReason) Ptr() *AccountPaymentControl
 }
 
 var (
-	accountReserveControlFieldHoldPeriodDays = big.NewInt(1 << 0)
-	accountReserveControlFieldPercentage     = big.NewInt(1 << 1)
-	accountReserveControlFieldSetBy          = big.NewInt(1 << 2)
+	accountReserveControlFieldAmount         = big.NewInt(1 << 0)
+	accountReserveControlFieldHoldPeriodDays = big.NewInt(1 << 1)
+	accountReserveControlFieldPercentage     = big.NewInt(1 << 2)
+	accountReserveControlFieldSetBy          = big.NewInt(1 << 3)
 )
 
 // accountReserveControlNullableFields maps the wire names of AccountReserveControl's nullable fields (required or optional) to their field bits.
 var accountReserveControlNullableFields = map[string]*big.Int{
+	"amount":     accountReserveControlFieldAmount,
 	"percentage": accountReserveControlFieldPercentage,
 }
 
 type AccountReserveControl struct {
+	// The total the platform asked this subaccount to hold in reserve, in USD. `null` unless `set_by` is `platform` and the platform set an amount. The amount held now is on `GET /accounts/{id}/reserves`.
+	Amount *Money `json:"amount,omitempty" url:"amount,omitempty"`
 	// Number of days reserved funds are held before release.
 	HoldPeriodDays int `json:"hold_period_days" url:"hold_period_days"`
 	// Percentage of incoming payment volume held in reserve. `null` when no reserve is applied.
@@ -4703,6 +4707,13 @@ type AccountReserveControl struct {
 
 	extraProperties map[string]interface{}
 	rawJSON         json.RawMessage
+}
+
+func (a *AccountReserveControl) GetAmount() *Money {
+	if a == nil {
+		return nil
+	}
+	return a.Amount
 }
 
 func (a *AccountReserveControl) GetHoldPeriodDays() int {
@@ -4740,6 +4751,13 @@ func (a *AccountReserveControl) require(field *big.Int) {
 	}
 	next.Or(next, field)
 	a.explicitFields = next
+}
+
+// SetAmount sets the Amount field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AccountReserveControl) SetAmount(amount *Money) {
+	a.Amount = amount
+	a.require(accountReserveControlFieldAmount)
 }
 
 // SetHoldPeriodDays sets the HoldPeriodDays field and marks it as non-optional;
@@ -10040,19 +10058,23 @@ func (u *UpdateAccountsRequestPaymentControls) String() string {
 }
 
 var (
-	updateAccountsRequestPaymentControlsReserveFieldHoldPeriodDays = big.NewInt(1 << 0)
-	updateAccountsRequestPaymentControlsReserveFieldPercentage     = big.NewInt(1 << 1)
-	updateAccountsRequestPaymentControlsReserveFieldSetBy          = big.NewInt(1 << 2)
+	updateAccountsRequestPaymentControlsReserveFieldAmount         = big.NewInt(1 << 0)
+	updateAccountsRequestPaymentControlsReserveFieldHoldPeriodDays = big.NewInt(1 << 1)
+	updateAccountsRequestPaymentControlsReserveFieldPercentage     = big.NewInt(1 << 2)
+	updateAccountsRequestPaymentControlsReserveFieldSetBy          = big.NewInt(1 << 3)
 )
 
 // updateAccountsRequestPaymentControlsReserveNullableFields maps the wire names of UpdateAccountsRequestPaymentControlsReserve's nullable fields (required or optional) to their field bits.
 var updateAccountsRequestPaymentControlsReserveNullableFields = map[string]*big.Int{
+	"amount":           updateAccountsRequestPaymentControlsReserveFieldAmount,
 	"hold_period_days": updateAccountsRequestPaymentControlsReserveFieldHoldPeriodDays,
 	"percentage":       updateAccountsRequestPaymentControlsReserveFieldPercentage,
 }
 
 // Who sets the subaccount's reserve, and the reserve itself. Send `set_by` `platform` with `percentage` to take the reserve, or `set_by` `whop` to hand it back to Whop. Only the platform that covers this subaccount's negative balances can change it, with its API key. Sending back the object from `GET` unchanged, or without `set_by`, changes nothing. A reserve applies to payments from now on and doesn't release funds already in reserve.
 type UpdateAccountsRequestPaymentControlsReserve struct {
+	// The total to hold in reserve now, in USD. Whop reserves or releases funds to reach it when it differs from the amount you set before. It doesn't change later: new payments still add the `percentage`. Takes the money object `GET` returns, and Whop ignores `decimals` and `display_decimals`.
+	Amount *UpdateAccountsRequestPaymentControlsReserveAmount `json:"amount,omitempty" url:"amount,omitempty"`
 	// How many days each reserved amount is held before it is released, from `1` to `365`. Required when `percentage` is above `0`. Left out, the current hold period stays.
 	HoldPeriodDays *int `json:"hold_period_days,omitempty" url:"hold_period_days,omitempty"`
 	// The percentage of each payment held in reserve, from `0` to `100`, with at most one decimal place. `0` or `null` holds no reserve. Left out, the current percentage stays.
@@ -10065,6 +10087,13 @@ type UpdateAccountsRequestPaymentControlsReserve struct {
 
 	extraProperties map[string]interface{}
 	rawJSON         json.RawMessage
+}
+
+func (u *UpdateAccountsRequestPaymentControlsReserve) GetAmount() *UpdateAccountsRequestPaymentControlsReserveAmount {
+	if u == nil {
+		return nil
+	}
+	return u.Amount
 }
 
 func (u *UpdateAccountsRequestPaymentControlsReserve) GetHoldPeriodDays() *int {
@@ -10102,6 +10131,13 @@ func (u *UpdateAccountsRequestPaymentControlsReserve) require(field *big.Int) {
 	}
 	next.Or(next, field)
 	u.explicitFields = next
+}
+
+// SetAmount sets the Amount field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateAccountsRequestPaymentControlsReserve) SetAmount(amount *UpdateAccountsRequestPaymentControlsReserveAmount) {
+	u.Amount = amount
+	u.require(updateAccountsRequestPaymentControlsReserveFieldAmount)
 }
 
 // SetHoldPeriodDays sets the HoldPeriodDays field and marks it as non-optional;
@@ -10172,6 +10208,131 @@ func (u *UpdateAccountsRequestPaymentControlsReserve) String() string {
 		return value
 	}
 	return fmt.Sprintf("%#v", u)
+}
+
+var (
+	updateAccountsRequestPaymentControlsReserveAmountFieldAmount   = big.NewInt(1 << 0)
+	updateAccountsRequestPaymentControlsReserveAmountFieldCurrency = big.NewInt(1 << 1)
+)
+
+// The total to hold in reserve now, in USD. Whop reserves or releases funds to reach it when it differs from the amount you set before. It doesn't change later: new payments still add the `percentage`. Takes the money object `GET` returns, and Whop ignores `decimals` and `display_decimals`.
+type UpdateAccountsRequestPaymentControlsReserveAmount struct {
+	// The amount as a decimal string, such as `300.00`.
+	Amount string `json:"amount" url:"amount"`
+	// Only `usd`.
+	Currency UpdateAccountsRequestPaymentControlsReserveAmountCurrency `json:"currency" url:"currency"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (u *UpdateAccountsRequestPaymentControlsReserveAmount) GetAmount() string {
+	if u == nil {
+		return ""
+	}
+	return u.Amount
+}
+
+func (u *UpdateAccountsRequestPaymentControlsReserveAmount) GetCurrency() UpdateAccountsRequestPaymentControlsReserveAmountCurrency {
+	if u == nil {
+		return ""
+	}
+	return u.Currency
+}
+
+func (u *UpdateAccountsRequestPaymentControlsReserveAmount) GetExtraProperties() map[string]interface{} {
+	if u == nil {
+		return nil
+	}
+	return u.extraProperties
+}
+
+func (u *UpdateAccountsRequestPaymentControlsReserveAmount) require(field *big.Int) {
+	next := new(big.Int)
+	if u.explicitFields != nil {
+		next.Set(u.explicitFields)
+	}
+	next.Or(next, field)
+	u.explicitFields = next
+}
+
+// SetAmount sets the Amount field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateAccountsRequestPaymentControlsReserveAmount) SetAmount(amount string) {
+	u.Amount = amount
+	u.require(updateAccountsRequestPaymentControlsReserveAmountFieldAmount)
+}
+
+// SetCurrency sets the Currency field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateAccountsRequestPaymentControlsReserveAmount) SetCurrency(currency UpdateAccountsRequestPaymentControlsReserveAmountCurrency) {
+	u.Currency = currency
+	u.require(updateAccountsRequestPaymentControlsReserveAmountFieldCurrency)
+}
+
+func (u *UpdateAccountsRequestPaymentControlsReserveAmount) UnmarshalJSON(data []byte) error {
+	type unmarshaler UpdateAccountsRequestPaymentControlsReserveAmount
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*u = UpdateAccountsRequestPaymentControlsReserveAmount(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *u)
+	if err != nil {
+		return err
+	}
+	u.extraProperties = extraProperties
+	u.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (u *UpdateAccountsRequestPaymentControlsReserveAmount) MarshalJSON() ([]byte, error) {
+	type embed UpdateAccountsRequestPaymentControlsReserveAmount
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*u),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, u.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (u *UpdateAccountsRequestPaymentControlsReserveAmount) String() string {
+	if u == nil {
+		return "<nil>"
+	}
+	if len(u.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(u.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(u); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", u)
+}
+
+// Only `usd`.
+type UpdateAccountsRequestPaymentControlsReserveAmountCurrency string
+
+const (
+	UpdateAccountsRequestPaymentControlsReserveAmountCurrencyUsd UpdateAccountsRequestPaymentControlsReserveAmountCurrency = "usd"
+)
+
+func NewUpdateAccountsRequestPaymentControlsReserveAmountCurrencyFromString(s string) (UpdateAccountsRequestPaymentControlsReserveAmountCurrency, error) {
+	switch s {
+	case "usd":
+		return UpdateAccountsRequestPaymentControlsReserveAmountCurrencyUsd, nil
+	}
+	var t UpdateAccountsRequestPaymentControlsReserveAmountCurrency
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (u UpdateAccountsRequestPaymentControlsReserveAmountCurrency) Ptr() *UpdateAccountsRequestPaymentControlsReserveAmountCurrency {
+	return &u
 }
 
 // `platform` to set the reserve yourself. `whop` to let Whop set it again. With `whop`, Whop ignores `percentage` and `hold_period_days`.
