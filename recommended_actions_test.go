@@ -4359,6 +4359,14 @@ func TestSettersRecommendedActionWebsitePreview(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetArm", func(t *testing.T) {
+		obj := &RecommendedActionWebsitePreview{}
+		var fernTestValueArm *string
+		obj.SetArm(fernTestValueArm)
+		assert.Equal(t, fernTestValueArm, obj.Arm)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 	t.Run("SetBaseBuildID", func(t *testing.T) {
 		obj := &RecommendedActionWebsitePreview{}
 		var fernTestValueBaseBuildID *string
@@ -4380,6 +4388,14 @@ func TestSettersRecommendedActionWebsitePreview(t *testing.T) {
 		var fernTestValueDraftBuildID string
 		obj.SetDraftBuildID(fernTestValueDraftBuildID)
 		assert.Equal(t, fernTestValueDraftBuildID, obj.DraftBuildID)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetFlagKey", func(t *testing.T) {
+		obj := &RecommendedActionWebsitePreview{}
+		var fernTestValueFlagKey *string
+		obj.SetFlagKey(fernTestValueFlagKey)
+		assert.Equal(t, fernTestValueFlagKey, obj.FlagKey)
 		assert.NotNil(t, obj.explicitFields)
 	})
 
@@ -4423,6 +4439,39 @@ func TestGettersRecommendedActionWebsitePreview(t *testing.T) {
 			}
 		}()
 		_ = obj.GetAppID() // Should return zero value
+	})
+
+	t.Run("GetArm", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &RecommendedActionWebsitePreview{}
+		var expected *string
+		obj.Arm = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetArm(), "getter should return the property value")
+	})
+
+	t.Run("GetArm_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &RecommendedActionWebsitePreview{}
+		obj.Arm = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetArm(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetArm_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *RecommendedActionWebsitePreview
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetArm() // Should return zero value
 	})
 
 	t.Run("GetBaseBuildID", func(t *testing.T) {
@@ -4512,6 +4561,39 @@ func TestGettersRecommendedActionWebsitePreview(t *testing.T) {
 			}
 		}()
 		_ = obj.GetDraftBuildID() // Should return zero value
+	})
+
+	t.Run("GetFlagKey", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &RecommendedActionWebsitePreview{}
+		var expected *string
+		obj.FlagKey = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetFlagKey(), "getter should return the property value")
+	})
+
+	t.Run("GetFlagKey_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &RecommendedActionWebsitePreview{}
+		obj.FlagKey = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetFlagKey(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetFlagKey_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *RecommendedActionWebsitePreview
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetFlagKey() // Should return zero value
 	})
 
 	t.Run("GetPagePaths", func(t *testing.T) {
@@ -4614,6 +4696,37 @@ func TestSettersMarkExplicitRecommendedActionWebsitePreview(t *testing.T) {
 		// It verifies that setting a field via setter allows successful JSON round-trip
 	})
 
+	t.Run("SetArm_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &RecommendedActionWebsitePreview{}
+		var fernTestValueArm *string
+
+		// Act
+		obj.SetArm(fernTestValueArm)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
 	t.Run("SetBaseBuildID_MarksExplicit", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
@@ -4684,6 +4797,37 @@ func TestSettersMarkExplicitRecommendedActionWebsitePreview(t *testing.T) {
 
 		// Act
 		obj.SetDraftBuildID(fernTestValueDraftBuildID)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetFlagKey_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &RecommendedActionWebsitePreview{}
+		var fernTestValueFlagKey *string
+
+		// Act
+		obj.SetFlagKey(fernTestValueFlagKey)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -7174,7 +7318,9 @@ func TestRequiredNullableRoundTripRecommendedActionStat(t *testing.T) {
 
 func TestRequiredNullableRoundTripRecommendedActionWebsitePreview(t *testing.T) {
 	requiredNullableKeys := []string{
+		"arm",
 		"base_build_id",
+		"flag_key",
 		"traffic_percent",
 	}
 	marshalToMap := func(t *testing.T, obj *RecommendedActionWebsitePreview) map[string]json.RawMessage {
@@ -7188,7 +7334,7 @@ func TestRequiredNullableRoundTripRecommendedActionWebsitePreview(t *testing.T) 
 	t.Run("NullPreserved", func(t *testing.T) {
 		t.Parallel()
 		var obj RecommendedActionWebsitePreview
-		require.NoError(t, json.Unmarshal([]byte(`{"base_build_id":null,"traffic_percent":null}`), &obj))
+		require.NoError(t, json.Unmarshal([]byte(`{"arm":null,"base_build_id":null,"flag_key":null,"traffic_percent":null}`), &obj))
 		result := marshalToMap(t, &obj)
 		for _, key := range requiredNullableKeys {
 			value, ok := result[key]

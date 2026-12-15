@@ -2083,7 +2083,7 @@ func (r *RecommendedActionPreview) GetRecommendedActionAutomationPreview() *Reco
 }
 
 func (r *RecommendedActionPreview) UnmarshalJSON(data []byte) error {
-	if internal.MatchesObjectKeys(data, []string{"app_id", "base_build_id", "changed_resources", "draft_build_id", "page_paths", "traffic_percent"}, []string{"app_id", "changed_resources", "draft_build_id", "page_paths"}) {
+	if internal.MatchesObjectKeys(data, []string{"app_id", "arm", "base_build_id", "changed_resources", "draft_build_id", "flag_key", "page_paths", "traffic_percent"}, []string{"app_id", "changed_resources", "draft_build_id", "page_paths"}) {
 		valueRecommendedActionWebsitePreview := new(RecommendedActionWebsitePreview)
 		if err := json.Unmarshal(data, &valueRecommendedActionWebsitePreview); err == nil {
 			r.typ = "RecommendedActionWebsitePreview"
@@ -2588,28 +2588,36 @@ func (r RecommendedActionType) Ptr() *RecommendedActionType {
 
 var (
 	recommendedActionWebsitePreviewFieldAppID            = big.NewInt(1 << 0)
-	recommendedActionWebsitePreviewFieldBaseBuildID      = big.NewInt(1 << 1)
-	recommendedActionWebsitePreviewFieldChangedResources = big.NewInt(1 << 2)
-	recommendedActionWebsitePreviewFieldDraftBuildID     = big.NewInt(1 << 3)
-	recommendedActionWebsitePreviewFieldPagePaths        = big.NewInt(1 << 4)
-	recommendedActionWebsitePreviewFieldTrafficPercent   = big.NewInt(1 << 5)
+	recommendedActionWebsitePreviewFieldArm              = big.NewInt(1 << 1)
+	recommendedActionWebsitePreviewFieldBaseBuildID      = big.NewInt(1 << 2)
+	recommendedActionWebsitePreviewFieldChangedResources = big.NewInt(1 << 3)
+	recommendedActionWebsitePreviewFieldDraftBuildID     = big.NewInt(1 << 4)
+	recommendedActionWebsitePreviewFieldFlagKey          = big.NewInt(1 << 5)
+	recommendedActionWebsitePreviewFieldPagePaths        = big.NewInt(1 << 6)
+	recommendedActionWebsitePreviewFieldTrafficPercent   = big.NewInt(1 << 7)
 )
 
 // recommendedActionWebsitePreviewNullableFields maps the wire names of RecommendedActionWebsitePreview's nullable fields (required or optional) to their field bits.
 var recommendedActionWebsitePreviewNullableFields = map[string]*big.Int{
+	"arm":             recommendedActionWebsitePreviewFieldArm,
 	"base_build_id":   recommendedActionWebsitePreviewFieldBaseBuildID,
+	"flag_key":        recommendedActionWebsitePreviewFieldFlagKey,
 	"traffic_percent": recommendedActionWebsitePreviewFieldTrafficPercent,
 }
 
 type RecommendedActionWebsitePreview struct {
 	// App ID of the website, prefixed `app_`.
 	AppID string `json:"app_id" url:"app_id"`
+	// Name of the arm the drafted build shows its change under. `null` when the change shows to every visitor.
+	Arm *string `json:"arm,omitempty" url:"arm,omitempty"`
 	// App build ID of the live build the draft was made from, prefixed `apbu_`. `null` when the website has no live build.
 	BaseBuildID      *string                             `json:"base_build_id,omitempty" url:"base_build_id,omitempty"`
 	ChangedResources []*RecommendedActionChangedResource `json:"changed_resources" url:"changed_resources"`
 	// App build ID of the drafted build, prefixed `apbu_`.
-	DraftBuildID string   `json:"draft_build_id" url:"draft_build_id"`
-	PagePaths    []string `json:"page_paths" url:"page_paths"`
+	DraftBuildID string `json:"draft_build_id" url:"draft_build_id"`
+	// Flag key of the experiment the drafted build gates its change on. `null` when the change shows to every visitor.
+	FlagKey   *string  `json:"flag_key,omitempty" url:"flag_key,omitempty"`
+	PagePaths []string `json:"page_paths" url:"page_paths"`
 	// Percentage of visitors who see the drafted build during the test, such as `50`. `null` when running the action publishes the drafted build to every visitor.
 	TrafficPercent *int `json:"traffic_percent,omitempty" url:"traffic_percent,omitempty"`
 
@@ -2625,6 +2633,13 @@ func (r *RecommendedActionWebsitePreview) GetAppID() string {
 		return ""
 	}
 	return r.AppID
+}
+
+func (r *RecommendedActionWebsitePreview) GetArm() *string {
+	if r == nil {
+		return nil
+	}
+	return r.Arm
 }
 
 func (r *RecommendedActionWebsitePreview) GetBaseBuildID() *string {
@@ -2646,6 +2661,13 @@ func (r *RecommendedActionWebsitePreview) GetDraftBuildID() string {
 		return ""
 	}
 	return r.DraftBuildID
+}
+
+func (r *RecommendedActionWebsitePreview) GetFlagKey() *string {
+	if r == nil {
+		return nil
+	}
+	return r.FlagKey
 }
 
 func (r *RecommendedActionWebsitePreview) GetPagePaths() []string {
@@ -2685,6 +2707,13 @@ func (r *RecommendedActionWebsitePreview) SetAppID(appID string) {
 	r.require(recommendedActionWebsitePreviewFieldAppID)
 }
 
+// SetArm sets the Arm field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (r *RecommendedActionWebsitePreview) SetArm(arm *string) {
+	r.Arm = arm
+	r.require(recommendedActionWebsitePreviewFieldArm)
+}
+
 // SetBaseBuildID sets the BaseBuildID field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
 func (r *RecommendedActionWebsitePreview) SetBaseBuildID(baseBuildID *string) {
@@ -2704,6 +2733,13 @@ func (r *RecommendedActionWebsitePreview) SetChangedResources(changedResources [
 func (r *RecommendedActionWebsitePreview) SetDraftBuildID(draftBuildID string) {
 	r.DraftBuildID = draftBuildID
 	r.require(recommendedActionWebsitePreviewFieldDraftBuildID)
+}
+
+// SetFlagKey sets the FlagKey field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (r *RecommendedActionWebsitePreview) SetFlagKey(flagKey *string) {
+	r.FlagKey = flagKey
+	r.require(recommendedActionWebsitePreviewFieldFlagKey)
 }
 
 // SetPagePaths sets the PagePaths field and marks it as non-optional;
