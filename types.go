@@ -6411,6 +6411,7 @@ const (
 	AccountRequiredActionActionEnableTwoFactorAuthentication   AccountRequiredActionAction = "enable_two_factor_authentication"
 	AccountRequiredActionActionRespondToAbuseReport            AccountRequiredActionAction = "respond_to_abuse_report"
 	AccountRequiredActionActionUpdateExternalAccount           AccountRequiredActionAction = "update_external_account"
+	AccountRequiredActionActionNegativeBalanceRepayment        AccountRequiredActionAction = "negative_balance_repayment"
 )
 
 func NewAccountRequiredActionActionFromString(s string) (AccountRequiredActionAction, error) {
@@ -6451,6 +6452,8 @@ func NewAccountRequiredActionActionFromString(s string) (AccountRequiredActionAc
 		return AccountRequiredActionActionRespondToAbuseReport, nil
 	case "update_external_account":
 		return AccountRequiredActionActionUpdateExternalAccount, nil
+	case "negative_balance_repayment":
+		return AccountRequiredActionActionNegativeBalanceRepayment, nil
 	}
 	var t AccountRequiredActionAction
 	return "", fmt.Errorf("%s is not a valid %T", s, t)
