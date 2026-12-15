@@ -204310,20 +204310,6 @@ func TestEnumAPIVersion(t *testing.T) {
 		assert.Equal(t, APIVersion("v1"), val, "enum value should match expected wire value")
 	})
 
-	t.Run("NewFromString_v2", func(t *testing.T) {
-		t.Parallel()
-		val, err := NewAPIVersionFromString("v2")
-		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, APIVersion("v2"), val, "enum value should match expected wire value")
-	})
-
-	t.Run("NewFromString_v5", func(t *testing.T) {
-		t.Parallel()
-		val, err := NewAPIVersionFromString("v5")
-		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, APIVersion("v5"), val, "enum value should match expected wire value")
-	})
-
 	t.Run("NewFromString_Invalid", func(t *testing.T) {
 		_, err := NewAPIVersionFromString("invalid_value_that_does_not_exist")
 		assert.Error(t, err)

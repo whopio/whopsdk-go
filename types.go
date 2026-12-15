@@ -8118,18 +8118,12 @@ type APIVersion string
 
 const (
 	APIVersionV1 APIVersion = "v1"
-	APIVersionV2 APIVersion = "v2"
-	APIVersionV5 APIVersion = "v5"
 )
 
 func NewAPIVersionFromString(s string) (APIVersion, error) {
 	switch s {
 	case "v1":
 		return APIVersionV1, nil
-	case "v2":
-		return APIVersionV2, nil
-	case "v5":
-		return APIVersionV5, nil
 	}
 	var t APIVersion
 	return "", fmt.Errorf("%s is not a valid %T", s, t)
