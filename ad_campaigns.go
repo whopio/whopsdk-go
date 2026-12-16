@@ -66,7 +66,7 @@ type CreateAdCampaignsRequest struct {
 	BudgetAmountLocal *float64 `json:"budget_amount_local,omitempty" url:"-"`
 	// Which level owns the budget: the whole campaign (`ad_campaign`) or each ad group individually (`ad_group`). Defaults to `ad_group`.
 	BudgetOptimization *CreateAdCampaignsRequestBudgetOptimization `json:"budget_optimization,omitempty" url:"-"`
-	// Deprecated: lifetime budgets have ended. Every new campaign has a daily budget. `lifetime` returns a `400`.
+	// Whether the budget is spent per day (`daily`) or over the campaign's full run (`lifetime`). Defaults to `daily`. A lifetime budget needs an `ends_at` before the campaign launches.
 	BudgetType *CreateAdCampaignsRequestBudgetType `json:"budget_type,omitempty" url:"-"`
 	// The type of campaign. Defaults to `standard`. It can't change after the campaign is created.
 	CampaignType *CreateAdCampaignsRequestCampaignType `json:"campaign_type,omitempty" url:"-"`
@@ -2386,7 +2386,7 @@ func (c CreateAdCampaignsRequestBudgetOptimization) Ptr() *CreateAdCampaignsRequ
 	return &c
 }
 
-// Deprecated: lifetime budgets have ended. Every new campaign has a daily budget. `lifetime` returns a `400`.
+// Whether the budget is spent per day (`daily`) or over the campaign's full run (`lifetime`). Defaults to `daily`. A lifetime budget needs an `ends_at` before the campaign launches.
 type CreateAdCampaignsRequestBudgetType string
 
 const (
@@ -6064,7 +6064,7 @@ func (u UpdateAdCampaignsRequestBudgetOptimization) Ptr() *UpdateAdCampaignsRequ
 	return &u
 }
 
-// Deprecated: lifetime budgets have ended. A draft campaign with a lifetime budget can switch to `daily`. Send `budget_amount` in the same request. A switch to `lifetime` returns a `400`.
+// Whether `budget_amount` is spent per day (`daily`) or over the campaign's full run (`lifetime`). You can change it only while the campaign is a draft. Send `budget_amount` in the same request, or the switch clears the budget.
 type UpdateAdCampaignsRequestBudgetType string
 
 const (
@@ -7135,7 +7135,7 @@ type UpdateAdCampaignsRequest struct {
 	BudgetAmountLocal *float64 `json:"budget_amount_local,omitempty" url:"-"`
 	// Which level owns the budget: the whole campaign (`ad_campaign`) or each ad group individually (`ad_group`). Only changeable before the campaign launches; switching to `ad_campaign` requires budget_amount in the same request, and switching to `ad_group` clears the campaign budget.
 	BudgetOptimization *UpdateAdCampaignsRequestBudgetOptimization `json:"budget_optimization,omitempty" url:"-"`
-	// Deprecated: lifetime budgets have ended. A draft campaign with a lifetime budget can switch to `daily`. Send `budget_amount` in the same request. A switch to `lifetime` returns a `400`.
+	// Whether `budget_amount` is spent per day (`daily`) or over the campaign's full run (`lifetime`). You can change it only while the campaign is a draft. Send `budget_amount` in the same request, or the switch clears the budget.
 	BudgetType *UpdateAdCampaignsRequestBudgetType `json:"budget_type,omitempty" url:"-"`
 	// Accepted only when it matches the campaign's current type, so a read can be sent back unchanged. The type is fixed at creation.
 	CampaignType *UpdateAdCampaignsRequestCampaignType `json:"campaign_type,omitempty" url:"-"`

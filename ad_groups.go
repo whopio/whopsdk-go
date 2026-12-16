@@ -43,7 +43,7 @@ type CreateAdGroupsRequest struct {
 	BudgetAmount *float64 `json:"budget_amount,omitempty" url:"-"`
 	// This ad group's budget stated in the account's ads reporting currency (`budget_currency` on the response) instead of USD. Converted to USD at the current exchange rate and stored as budget_amount; on an update, an amount equal to the current budget_amount_local keeps the stored USD budget as is. Provide this or budget_amount, not both.
 	BudgetAmountLocal *float64 `json:"budget_amount_local,omitempty" url:"-"`
-	// Deprecated: lifetime budgets have ended. Leave this out, or send `daily`. `lifetime` returns a `400` unless the ad group already has a lifetime budget.
+	// Whether `budget_amount` is spent per day (`daily`) or over the ad group's full run (`lifetime`). Defaults to `daily`. A lifetime budget needs an `ends_at` before the ad group runs. After launch, an ad group with a daily budget can't switch to `lifetime`.
 	BudgetType      *CreateAdGroupsRequestBudgetType `json:"budget_type,omitempty" url:"-"`
 	ConversionEvent *ConversionEvent                 `json:"conversion_event,omitempty" url:"-"`
 	// Hours the ad group runs in each week, keyed by day, in the account's scheduling time zone. Each window runs from `start` to `end` on the hour, with `24:00` for midnight. A day's windows can't overlap or touch. A day that's empty or left out doesn't run. The schedule is replaced as a whole. `null` runs at every hour. Can't be set while the ad group's campaign runs on its own schedule.
@@ -4961,7 +4961,7 @@ func (c CreateAdGroupsRequestBidType) Ptr() *CreateAdGroupsRequestBidType {
 	return &c
 }
 
-// Deprecated: lifetime budgets have ended. Leave this out, or send `daily`. `lifetime` returns a `400` unless the ad group already has a lifetime budget.
+// Whether `budget_amount` is spent per day (`daily`) or over the ad group's full run (`lifetime`). Defaults to `daily`. A lifetime budget needs an `ends_at` before the ad group runs. After launch, an ad group with a daily budget can't switch to `lifetime`.
 type CreateAdGroupsRequestBudgetType string
 
 const (
@@ -7740,7 +7740,7 @@ func (u UpdateAdGroupsRequestBidType) Ptr() *UpdateAdGroupsRequestBidType {
 	return &u
 }
 
-// Deprecated: lifetime budgets have ended. Leave this out, or send `daily`. `lifetime` returns a `400` unless the ad group already has a lifetime budget.
+// Whether `budget_amount` is spent per day (`daily`) or over the ad group's full run (`lifetime`). Defaults to `daily`. A lifetime budget needs an `ends_at` before the ad group runs. After launch, an ad group with a daily budget can't switch to `lifetime`.
 type UpdateAdGroupsRequestBudgetType string
 
 const (
@@ -8944,7 +8944,7 @@ type UpdateAdGroupsRequest struct {
 	BudgetAmount *float64 `json:"budget_amount,omitempty" url:"-"`
 	// This ad group's budget stated in the account's ads reporting currency (`budget_currency` on the response) instead of USD. Converted to USD at the current exchange rate and stored as budget_amount; on an update, an amount equal to the current budget_amount_local keeps the stored USD budget as is. Provide this or budget_amount, not both.
 	BudgetAmountLocal *float64 `json:"budget_amount_local,omitempty" url:"-"`
-	// Deprecated: lifetime budgets have ended. Leave this out, or send `daily`. `lifetime` returns a `400` unless the ad group already has a lifetime budget.
+	// Whether `budget_amount` is spent per day (`daily`) or over the ad group's full run (`lifetime`). Defaults to `daily`. A lifetime budget needs an `ends_at` before the ad group runs. After launch, an ad group with a daily budget can't switch to `lifetime`.
 	BudgetType      *UpdateAdGroupsRequestBudgetType `json:"budget_type,omitempty" url:"-"`
 	ConversionEvent *ConversionEvent                 `json:"conversion_event,omitempty" url:"-"`
 	// Hours the ad group runs in each week, keyed by day, in the account's scheduling time zone. Each window runs from `start` to `end` on the hour, with `24:00` for midnight. A day's windows can't overlap or touch. A day that's empty or left out doesn't run. The schedule is replaced as a whole. `null` runs at every hour. Can't be set while the ad group's campaign runs on its own schedule.
