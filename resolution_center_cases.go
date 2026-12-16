@@ -3691,6 +3691,7 @@ const (
 	ListResolutionCenterCasesRequestPaymentMethodsItemVipps                  ListResolutionCenterCasesRequestPaymentMethodsItem = "vipps"
 	ListResolutionCenterCasesRequestPaymentMethodsItemWebpay                 ListResolutionCenterCasesRequestPaymentMethodsItem = "webpay"
 	ListResolutionCenterCasesRequestPaymentMethodsItemWechatPay              ListResolutionCenterCasesRequestPaymentMethodsItem = "wechat_pay"
+	ListResolutionCenterCasesRequestPaymentMethodsItemWero                   ListResolutionCenterCasesRequestPaymentMethodsItem = "wero"
 	ListResolutionCenterCasesRequestPaymentMethodsItemWhopPay                ListResolutionCenterCasesRequestPaymentMethodsItem = "whop_pay"
 	ListResolutionCenterCasesRequestPaymentMethodsItemYape                   ListResolutionCenterCasesRequestPaymentMethodsItem = "yape"
 	ListResolutionCenterCasesRequestPaymentMethodsItemZip                    ListResolutionCenterCasesRequestPaymentMethodsItem = "zip"
@@ -4072,6 +4073,8 @@ func NewListResolutionCenterCasesRequestPaymentMethodsItemFromString(s string) (
 		return ListResolutionCenterCasesRequestPaymentMethodsItemWebpay, nil
 	case "wechat_pay":
 		return ListResolutionCenterCasesRequestPaymentMethodsItemWechatPay, nil
+	case "wero":
+		return ListResolutionCenterCasesRequestPaymentMethodsItemWero, nil
 	case "whop_pay":
 		return ListResolutionCenterCasesRequestPaymentMethodsItemWhopPay, nil
 	case "yape":
@@ -5643,6 +5646,7 @@ const (
 	SummaryResolutionCenterCasesRequestPaymentMethodsItemVipps                  SummaryResolutionCenterCasesRequestPaymentMethodsItem = "vipps"
 	SummaryResolutionCenterCasesRequestPaymentMethodsItemWebpay                 SummaryResolutionCenterCasesRequestPaymentMethodsItem = "webpay"
 	SummaryResolutionCenterCasesRequestPaymentMethodsItemWechatPay              SummaryResolutionCenterCasesRequestPaymentMethodsItem = "wechat_pay"
+	SummaryResolutionCenterCasesRequestPaymentMethodsItemWero                   SummaryResolutionCenterCasesRequestPaymentMethodsItem = "wero"
 	SummaryResolutionCenterCasesRequestPaymentMethodsItemWhopPay                SummaryResolutionCenterCasesRequestPaymentMethodsItem = "whop_pay"
 	SummaryResolutionCenterCasesRequestPaymentMethodsItemYape                   SummaryResolutionCenterCasesRequestPaymentMethodsItem = "yape"
 	SummaryResolutionCenterCasesRequestPaymentMethodsItemZip                    SummaryResolutionCenterCasesRequestPaymentMethodsItem = "zip"
@@ -6024,6 +6028,8 @@ func NewSummaryResolutionCenterCasesRequestPaymentMethodsItemFromString(s string
 		return SummaryResolutionCenterCasesRequestPaymentMethodsItemWebpay, nil
 	case "wechat_pay":
 		return SummaryResolutionCenterCasesRequestPaymentMethodsItemWechatPay, nil
+	case "wero":
+		return SummaryResolutionCenterCasesRequestPaymentMethodsItemWero, nil
 	case "whop_pay":
 		return SummaryResolutionCenterCasesRequestPaymentMethodsItemWhopPay, nil
 	case "yape":

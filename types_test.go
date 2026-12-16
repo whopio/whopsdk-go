@@ -218104,6 +218104,13 @@ func TestEnumPaymentMethodTypes(t *testing.T) {
 		assert.Equal(t, PaymentMethodTypes("wechat_pay"), val, "enum value should match expected wire value")
 	})
 
+	t.Run("NewFromString_wero", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewPaymentMethodTypesFromString("wero")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, PaymentMethodTypes("wero"), val, "enum value should match expected wire value")
+	})
+
 	t.Run("NewFromString_whop_pay", func(t *testing.T) {
 		t.Parallel()
 		val, err := NewPaymentMethodTypesFromString("whop_pay")

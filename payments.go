@@ -5343,6 +5343,7 @@ const (
 	ListPaymentsRequestPaymentMethodsItemVipps                  ListPaymentsRequestPaymentMethodsItem = "vipps"
 	ListPaymentsRequestPaymentMethodsItemWebpay                 ListPaymentsRequestPaymentMethodsItem = "webpay"
 	ListPaymentsRequestPaymentMethodsItemWechatPay              ListPaymentsRequestPaymentMethodsItem = "wechat_pay"
+	ListPaymentsRequestPaymentMethodsItemWero                   ListPaymentsRequestPaymentMethodsItem = "wero"
 	ListPaymentsRequestPaymentMethodsItemWhopPay                ListPaymentsRequestPaymentMethodsItem = "whop_pay"
 	ListPaymentsRequestPaymentMethodsItemYape                   ListPaymentsRequestPaymentMethodsItem = "yape"
 	ListPaymentsRequestPaymentMethodsItemZip                    ListPaymentsRequestPaymentMethodsItem = "zip"
@@ -5724,6 +5725,8 @@ func NewListPaymentsRequestPaymentMethodsItemFromString(s string) (ListPaymentsR
 		return ListPaymentsRequestPaymentMethodsItemWebpay, nil
 	case "wechat_pay":
 		return ListPaymentsRequestPaymentMethodsItemWechatPay, nil
+	case "wero":
+		return ListPaymentsRequestPaymentMethodsItemWero, nil
 	case "whop_pay":
 		return ListPaymentsRequestPaymentMethodsItemWhopPay, nil
 	case "yape":
@@ -8865,6 +8868,7 @@ const (
 	SummaryPaymentsRequestPaymentMethodsItemVipps                  SummaryPaymentsRequestPaymentMethodsItem = "vipps"
 	SummaryPaymentsRequestPaymentMethodsItemWebpay                 SummaryPaymentsRequestPaymentMethodsItem = "webpay"
 	SummaryPaymentsRequestPaymentMethodsItemWechatPay              SummaryPaymentsRequestPaymentMethodsItem = "wechat_pay"
+	SummaryPaymentsRequestPaymentMethodsItemWero                   SummaryPaymentsRequestPaymentMethodsItem = "wero"
 	SummaryPaymentsRequestPaymentMethodsItemWhopPay                SummaryPaymentsRequestPaymentMethodsItem = "whop_pay"
 	SummaryPaymentsRequestPaymentMethodsItemYape                   SummaryPaymentsRequestPaymentMethodsItem = "yape"
 	SummaryPaymentsRequestPaymentMethodsItemZip                    SummaryPaymentsRequestPaymentMethodsItem = "zip"
@@ -9246,6 +9250,8 @@ func NewSummaryPaymentsRequestPaymentMethodsItemFromString(s string) (SummaryPay
 		return SummaryPaymentsRequestPaymentMethodsItemWebpay, nil
 	case "wechat_pay":
 		return SummaryPaymentsRequestPaymentMethodsItemWechatPay, nil
+	case "wero":
+		return SummaryPaymentsRequestPaymentMethodsItemWero, nil
 	case "whop_pay":
 		return SummaryPaymentsRequestPaymentMethodsItemWhopPay, nil
 	case "yape":

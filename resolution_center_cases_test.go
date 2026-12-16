@@ -14021,6 +14021,13 @@ func TestEnumListResolutionCenterCasesRequestPaymentMethodsItem(t *testing.T) {
 		assert.Equal(t, ListResolutionCenterCasesRequestPaymentMethodsItem("wechat_pay"), val, "enum value should match expected wire value")
 	})
 
+	t.Run("NewFromString_wero", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewListResolutionCenterCasesRequestPaymentMethodsItemFromString("wero")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ListResolutionCenterCasesRequestPaymentMethodsItem("wero"), val, "enum value should match expected wire value")
+	})
+
 	t.Run("NewFromString_whop_pay", func(t *testing.T) {
 		t.Parallel()
 		val, err := NewListResolutionCenterCasesRequestPaymentMethodsItemFromString("whop_pay")
@@ -16145,6 +16152,13 @@ func TestEnumSummaryResolutionCenterCasesRequestPaymentMethodsItem(t *testing.T)
 		val, err := NewSummaryResolutionCenterCasesRequestPaymentMethodsItemFromString("wechat_pay")
 		assert.NoError(t, err, "valid enum value should not return error")
 		assert.Equal(t, SummaryResolutionCenterCasesRequestPaymentMethodsItem("wechat_pay"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_wero", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewSummaryResolutionCenterCasesRequestPaymentMethodsItemFromString("wero")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, SummaryResolutionCenterCasesRequestPaymentMethodsItem("wero"), val, "enum value should match expected wire value")
 	})
 
 	t.Run("NewFromString_whop_pay", func(t *testing.T) {

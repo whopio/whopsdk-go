@@ -63838,6 +63838,7 @@ const (
 	PaymentMethodTypesVipps                  PaymentMethodTypes = "vipps"
 	PaymentMethodTypesWebpay                 PaymentMethodTypes = "webpay"
 	PaymentMethodTypesWechatPay              PaymentMethodTypes = "wechat_pay"
+	PaymentMethodTypesWero                   PaymentMethodTypes = "wero"
 	PaymentMethodTypesWhopPay                PaymentMethodTypes = "whop_pay"
 	PaymentMethodTypesYape                   PaymentMethodTypes = "yape"
 	PaymentMethodTypesZip                    PaymentMethodTypes = "zip"
@@ -64123,6 +64124,8 @@ func NewPaymentMethodTypesFromString(s string) (PaymentMethodTypes, error) {
 		return PaymentMethodTypesWebpay, nil
 	case "wechat_pay":
 		return PaymentMethodTypesWechatPay, nil
+	case "wero":
+		return PaymentMethodTypesWero, nil
 	case "whop_pay":
 		return PaymentMethodTypesWhopPay, nil
 	case "yape":
