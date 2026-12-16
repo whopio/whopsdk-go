@@ -224,7 +224,7 @@ type Whop struct {
 func NewWhop(opts ...option.RequestOption) *Whop {
 	options := core.NewRequestOptions(opts...)
 	if options.APIVersionDate == nil {
-		apiVersionDateDefault := "2026-12-15"
+		apiVersionDateDefault := "2026-12-16-1"
 		options.APIVersionDate = &apiVersionDateDefault
 	}
 	return &Whop{
