@@ -13,9 +13,10 @@ import (
 var (
 	createPaypalLinkSessionsRequestFieldAccountID               = big.NewInt(1 << 0)
 	createPaypalLinkSessionsRequestFieldDestinationCurrency     = big.NewInt(1 << 1)
-	createPaypalLinkSessionsRequestFieldReturnURL               = big.NewInt(1 << 2)
-	createPaypalLinkSessionsRequestFieldSupportedPayoutMethodID = big.NewInt(1 << 3)
-	createPaypalLinkSessionsRequestFieldUserID                  = big.NewInt(1 << 4)
+	createPaypalLinkSessionsRequestFieldNameMatch               = big.NewInt(1 << 2)
+	createPaypalLinkSessionsRequestFieldReturnURL               = big.NewInt(1 << 3)
+	createPaypalLinkSessionsRequestFieldSupportedPayoutMethodID = big.NewInt(1 << 4)
+	createPaypalLinkSessionsRequestFieldUserID                  = big.NewInt(1 << 5)
 )
 
 type CreatePaypalLinkSessionsRequest struct {
@@ -23,6 +24,8 @@ type CreatePaypalLinkSessionsRequest struct {
 	AccountID *string `json:"account_id,omitempty" url:"-"`
 	// Currency the PayPal payout method will deliver payouts in.
 	DestinationCurrency *string `json:"destination_currency,omitempty" url:"-"`
+	// Name matching for this PayPal login session on a business account.
+	NameMatch *CreatePaypalLinkSessionsRequestNameMatch `json:"name_match,omitempty" url:"-"`
 	// Where to send the holder once the PayPal login finishes. Must be an `https` URL whose host is a domain added to the account, or to its platform, with `POST /domains` and `verification: {}`; the domain doesn't need to finish verifying. Whop's own pages and `https://localhost` are also accepted; they're the only options for a `user_id` session. It receives `paypal_link_token` on success or `error` on failure.
 	ReturnURL string `json:"return_url" url:"-"`
 	// The PayPal supported payout method to connect (a `podst_` identifier whose `supports_paypal_login` is true).
@@ -55,6 +58,13 @@ func (c *CreatePaypalLinkSessionsRequest) SetAccountID(accountID *string) {
 func (c *CreatePaypalLinkSessionsRequest) SetDestinationCurrency(destinationCurrency *string) {
 	c.DestinationCurrency = destinationCurrency
 	c.require(createPaypalLinkSessionsRequestFieldDestinationCurrency)
+}
+
+// SetNameMatch sets the NameMatch field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreatePaypalLinkSessionsRequest) SetNameMatch(nameMatch *CreatePaypalLinkSessionsRequestNameMatch) {
+	c.NameMatch = nameMatch
+	c.require(createPaypalLinkSessionsRequestFieldNameMatch)
 }
 
 // SetReturnURL sets the ReturnURL field and marks it as non-optional;
@@ -97,6 +107,134 @@ func (c *CreatePaypalLinkSessionsRequest) MarshalJSON() ([]byte, error) {
 	}
 	explicitMarshaler := internal.HandleExplicitFields(marshaler, c.explicitFields)
 	return json.Marshal(explicitMarshaler)
+}
+
+var (
+	createPaypalLinkSessionsRequestNameMatchFieldMinimumSimilarity = big.NewInt(1 << 0)
+	createPaypalLinkSessionsRequestNameMatchFieldOnMismatch        = big.NewInt(1 << 1)
+)
+
+// Name matching for this PayPal login session on a business account.
+type CreatePaypalLinkSessionsRequestNameMatch struct {
+	// Minimum name match score on a scale from 0 to 1. Use a higher value for a stricter match. Only applies when `on_mismatch` is `reject`.
+	MinimumSimilarity *float64 `json:"minimum_similarity,omitempty" url:"minimum_similarity,omitempty"`
+	// Use `reject` to require a name match or `accept` to skip matching for this session.
+	OnMismatch CreatePaypalLinkSessionsRequestNameMatchOnMismatch `json:"on_mismatch" url:"on_mismatch"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (c *CreatePaypalLinkSessionsRequestNameMatch) GetMinimumSimilarity() *float64 {
+	if c == nil {
+		return nil
+	}
+	return c.MinimumSimilarity
+}
+
+func (c *CreatePaypalLinkSessionsRequestNameMatch) GetOnMismatch() CreatePaypalLinkSessionsRequestNameMatchOnMismatch {
+	if c == nil {
+		return ""
+	}
+	return c.OnMismatch
+}
+
+func (c *CreatePaypalLinkSessionsRequestNameMatch) GetExtraProperties() map[string]interface{} {
+	if c == nil {
+		return nil
+	}
+	return c.extraProperties
+}
+
+func (c *CreatePaypalLinkSessionsRequestNameMatch) require(field *big.Int) {
+	next := new(big.Int)
+	if c.explicitFields != nil {
+		next.Set(c.explicitFields)
+	}
+	next.Or(next, field)
+	c.explicitFields = next
+}
+
+// SetMinimumSimilarity sets the MinimumSimilarity field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreatePaypalLinkSessionsRequestNameMatch) SetMinimumSimilarity(minimumSimilarity *float64) {
+	c.MinimumSimilarity = minimumSimilarity
+	c.require(createPaypalLinkSessionsRequestNameMatchFieldMinimumSimilarity)
+}
+
+// SetOnMismatch sets the OnMismatch field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreatePaypalLinkSessionsRequestNameMatch) SetOnMismatch(onMismatch CreatePaypalLinkSessionsRequestNameMatchOnMismatch) {
+	c.OnMismatch = onMismatch
+	c.require(createPaypalLinkSessionsRequestNameMatchFieldOnMismatch)
+}
+
+func (c *CreatePaypalLinkSessionsRequestNameMatch) UnmarshalJSON(data []byte) error {
+	type unmarshaler CreatePaypalLinkSessionsRequestNameMatch
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*c = CreatePaypalLinkSessionsRequestNameMatch(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *c)
+	if err != nil {
+		return err
+	}
+	c.extraProperties = extraProperties
+	c.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (c *CreatePaypalLinkSessionsRequestNameMatch) MarshalJSON() ([]byte, error) {
+	type embed CreatePaypalLinkSessionsRequestNameMatch
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*c),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, c.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (c *CreatePaypalLinkSessionsRequestNameMatch) String() string {
+	if c == nil {
+		return "<nil>"
+	}
+	if len(c.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(c.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(c); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", c)
+}
+
+// Use `reject` to require a name match or `accept` to skip matching for this session.
+type CreatePaypalLinkSessionsRequestNameMatchOnMismatch string
+
+const (
+	CreatePaypalLinkSessionsRequestNameMatchOnMismatchReject CreatePaypalLinkSessionsRequestNameMatchOnMismatch = "reject"
+	CreatePaypalLinkSessionsRequestNameMatchOnMismatchAccept CreatePaypalLinkSessionsRequestNameMatchOnMismatch = "accept"
+)
+
+func NewCreatePaypalLinkSessionsRequestNameMatchOnMismatchFromString(s string) (CreatePaypalLinkSessionsRequestNameMatchOnMismatch, error) {
+	switch s {
+	case "reject":
+		return CreatePaypalLinkSessionsRequestNameMatchOnMismatchReject, nil
+	case "accept":
+		return CreatePaypalLinkSessionsRequestNameMatchOnMismatchAccept, nil
+	}
+	var t CreatePaypalLinkSessionsRequestNameMatchOnMismatch
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (c CreatePaypalLinkSessionsRequestNameMatchOnMismatch) Ptr() *CreatePaypalLinkSessionsRequestNameMatchOnMismatch {
+	return &c
 }
 
 var (

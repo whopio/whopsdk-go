@@ -4980,11 +4980,10 @@ var (
 	accountPreferencesFieldPreferredSettlementCurrency             = big.NewInt(1 << 33)
 	accountPreferencesFieldPreferredSettlementCurrencyChangeableAt = big.NewInt(1 << 34)
 	accountPreferencesFieldRenewalReminderEmails                   = big.NewInt(1 << 35)
-	accountPreferencesFieldRequirePaypalPayoutNameMatch            = big.NewInt(1 << 36)
-	accountPreferencesFieldReviewRequestEmails                     = big.NewInt(1 << 37)
-	accountPreferencesFieldSubaccountNotifications                 = big.NewInt(1 << 38)
-	accountPreferencesFieldSubaccountTeamViewOnly                  = big.NewInt(1 << 39)
-	accountPreferencesFieldSubscriptionFailureBehavior             = big.NewInt(1 << 40)
+	accountPreferencesFieldReviewRequestEmails                     = big.NewInt(1 << 36)
+	accountPreferencesFieldSubaccountNotifications                 = big.NewInt(1 << 37)
+	accountPreferencesFieldSubaccountTeamViewOnly                  = big.NewInt(1 << 38)
+	accountPreferencesFieldSubscriptionFailureBehavior             = big.NewInt(1 << 39)
 )
 
 // accountPreferencesNullableFields maps the wire names of AccountPreferences's nullable fields (required or optional) to their field bits.
@@ -5074,8 +5073,6 @@ type AccountPreferences struct {
 	PreferredSettlementCurrencyChangeableAt *string `json:"preferred_settlement_currency_changeable_at,omitempty" url:"preferred_settlement_currency_changeable_at,omitempty"`
 	// Whether Whop emails members the day before their membership renews or their free trial converts. `true` by default. Set it to `false` to stop that reminder. Members still get the reminders card networks require. They go out 7 days before a trial over 7 days converts, and 30 days before a 6-month or longer plan renews. All stop while `send_customer_emails` is `false`.
 	RenewalReminderEmails bool `json:"renewal_reminder_emails" url:"renewal_reminder_emails"`
-	// Whether a name match is required when connecting a payout method with PayPal login. The default is `false`. Subaccounts inherit this preference from their platform.
-	RequirePaypalPayoutNameMatch bool `json:"require_paypal_payout_name_match" url:"require_paypal_payout_name_match"`
 	// Whether Whop emails customers after a purchase asking them to leave a review. `true` by default. Set it to `false` to stop these emails, including ones already scheduled. They also stop while the account's `send_customer_emails` is `false`.
 	ReviewRequestEmails bool `json:"review_request_emails" url:"review_request_emails"`
 	// Whether Whop emails and notifies the teams of this account's subaccounts. `true` by default. Set it to `false` to stop Whop's emails, push, and in-app notifications to them. These include payout, verification, dispute, and card alerts about their accounts. `null` when the account has no subaccounts.
@@ -5342,13 +5339,6 @@ func (a *AccountPreferences) GetRenewalReminderEmails() bool {
 		return false
 	}
 	return a.RenewalReminderEmails
-}
-
-func (a *AccountPreferences) GetRequirePaypalPayoutNameMatch() bool {
-	if a == nil {
-		return false
-	}
-	return a.RequirePaypalPayoutNameMatch
 }
 
 func (a *AccountPreferences) GetReviewRequestEmails() bool {
@@ -5645,13 +5635,6 @@ func (a *AccountPreferences) SetPreferredSettlementCurrencyChangeableAt(preferre
 func (a *AccountPreferences) SetRenewalReminderEmails(renewalReminderEmails bool) {
 	a.RenewalReminderEmails = renewalReminderEmails
 	a.require(accountPreferencesFieldRenewalReminderEmails)
-}
-
-// SetRequirePaypalPayoutNameMatch sets the RequirePaypalPayoutNameMatch field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (a *AccountPreferences) SetRequirePaypalPayoutNameMatch(requirePaypalPayoutNameMatch bool) {
-	a.RequirePaypalPayoutNameMatch = requirePaypalPayoutNameMatch
-	a.require(accountPreferencesFieldRequirePaypalPayoutNameMatch)
 }
 
 // SetReviewRequestEmails sets the ReviewRequestEmails field and marks it as non-optional;

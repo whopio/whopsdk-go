@@ -27,6 +27,14 @@ func TestSettersCreatePaypalLinkSessionsRequest(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetNameMatch", func(t *testing.T) {
+		obj := &CreatePaypalLinkSessionsRequest{}
+		var fernTestValueNameMatch *CreatePaypalLinkSessionsRequestNameMatch
+		obj.SetNameMatch(fernTestValueNameMatch)
+		assert.Equal(t, fernTestValueNameMatch, obj.NameMatch)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 	t.Run("SetReturnURL", func(t *testing.T) {
 		obj := &CreatePaypalLinkSessionsRequest{}
 		var fernTestValueReturnURL string
@@ -93,6 +101,37 @@ func TestSettersMarkExplicitCreatePaypalLinkSessionsRequest(t *testing.T) {
 
 		// Act
 		obj.SetDestinationCurrency(fernTestValueDestinationCurrency)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetNameMatch_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreatePaypalLinkSessionsRequest{}
+		var fernTestValueNameMatch *CreatePaypalLinkSessionsRequestNameMatch
+
+		// Act
+		obj.SetNameMatch(fernTestValueNameMatch)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -186,6 +225,149 @@ func TestSettersMarkExplicitCreatePaypalLinkSessionsRequest(t *testing.T) {
 
 		// Act
 		obj.SetUserID(fernTestValueUserID)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+}
+
+func TestSettersCreatePaypalLinkSessionsRequestNameMatch(t *testing.T) {
+	t.Run("SetMinimumSimilarity", func(t *testing.T) {
+		obj := &CreatePaypalLinkSessionsRequestNameMatch{}
+		var fernTestValueMinimumSimilarity *float64
+		obj.SetMinimumSimilarity(fernTestValueMinimumSimilarity)
+		assert.Equal(t, fernTestValueMinimumSimilarity, obj.MinimumSimilarity)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetOnMismatch", func(t *testing.T) {
+		obj := &CreatePaypalLinkSessionsRequestNameMatch{}
+		var fernTestValueOnMismatch CreatePaypalLinkSessionsRequestNameMatchOnMismatch
+		obj.SetOnMismatch(fernTestValueOnMismatch)
+		assert.Equal(t, fernTestValueOnMismatch, obj.OnMismatch)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+}
+
+func TestGettersCreatePaypalLinkSessionsRequestNameMatch(t *testing.T) {
+	t.Run("GetMinimumSimilarity", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreatePaypalLinkSessionsRequestNameMatch{}
+		var expected *float64
+		obj.MinimumSimilarity = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetMinimumSimilarity(), "getter should return the property value")
+	})
+
+	t.Run("GetMinimumSimilarity_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreatePaypalLinkSessionsRequestNameMatch{}
+		obj.MinimumSimilarity = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetMinimumSimilarity(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetMinimumSimilarity_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CreatePaypalLinkSessionsRequestNameMatch
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetMinimumSimilarity() // Should return zero value
+	})
+
+	t.Run("GetOnMismatch", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreatePaypalLinkSessionsRequestNameMatch{}
+		var expected CreatePaypalLinkSessionsRequestNameMatchOnMismatch
+		obj.OnMismatch = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetOnMismatch(), "getter should return the property value")
+	})
+
+	t.Run("GetOnMismatch_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CreatePaypalLinkSessionsRequestNameMatch
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetOnMismatch() // Should return zero value
+	})
+
+}
+
+func TestSettersMarkExplicitCreatePaypalLinkSessionsRequestNameMatch(t *testing.T) {
+	t.Run("SetMinimumSimilarity_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreatePaypalLinkSessionsRequestNameMatch{}
+		var fernTestValueMinimumSimilarity *float64
+
+		// Act
+		obj.SetMinimumSimilarity(fernTestValueMinimumSimilarity)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetOnMismatch_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreatePaypalLinkSessionsRequestNameMatch{}
+		var fernTestValueOnMismatch CreatePaypalLinkSessionsRequestNameMatchOnMismatch
+
+		// Act
+		obj.SetOnMismatch(fernTestValueOnMismatch)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -344,6 +526,39 @@ func TestSettersMarkExplicitCreatePaypalLinkSessionsResponse(t *testing.T) {
 
 }
 
+func TestJSONMarshalingCreatePaypalLinkSessionsRequestNameMatch(t *testing.T) {
+	t.Run("MarshalUnmarshal", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreatePaypalLinkSessionsRequestNameMatch{}
+
+		// Act - Marshal to JSON
+		data, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed")
+		assert.NotNil(t, data, "marshaled data should not be nil")
+		assert.NotEmpty(t, data, "marshaled data should not be empty")
+
+		// Unmarshal back and verify round-trip
+		var unmarshaled CreatePaypalLinkSessionsRequestNameMatch
+		err = json.Unmarshal(data, &unmarshaled)
+		assert.NoError(t, err, "round-trip unmarshal should succeed")
+	})
+
+	t.Run("UnmarshalInvalidJSON", func(t *testing.T) {
+		t.Parallel()
+		var obj CreatePaypalLinkSessionsRequestNameMatch
+		err := json.Unmarshal([]byte(`{invalid json}`), &obj)
+		assert.Error(t, err, "unmarshaling invalid JSON should return an error")
+	})
+
+	t.Run("UnmarshalEmptyObject", func(t *testing.T) {
+		t.Parallel()
+		var obj CreatePaypalLinkSessionsRequestNameMatch
+		err := json.Unmarshal([]byte(`{}`), &obj)
+		assert.NoError(t, err, "unmarshaling empty object should succeed")
+	})
+}
+
 func TestJSONMarshalingCreatePaypalLinkSessionsResponse(t *testing.T) {
 	t.Run("MarshalUnmarshal", func(t *testing.T) {
 		t.Parallel()
@@ -377,6 +592,22 @@ func TestJSONMarshalingCreatePaypalLinkSessionsResponse(t *testing.T) {
 	})
 }
 
+func TestStringCreatePaypalLinkSessionsRequestNameMatch(t *testing.T) {
+	t.Run("StringMethod", func(t *testing.T) {
+		t.Parallel()
+		obj := &CreatePaypalLinkSessionsRequestNameMatch{}
+		result := obj.String()
+		assert.NotEmpty(t, result, "String() should return a non-empty representation")
+	})
+
+	t.Run("StringMethod_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CreatePaypalLinkSessionsRequestNameMatch
+		result := obj.String()
+		assert.Equal(t, "<nil>", result, "String() should return <nil> for nil receiver")
+	})
+}
+
 func TestStringCreatePaypalLinkSessionsResponse(t *testing.T) {
 	t.Run("StringMethod", func(t *testing.T) {
 		t.Parallel()
@@ -390,6 +621,58 @@ func TestStringCreatePaypalLinkSessionsResponse(t *testing.T) {
 		var obj *CreatePaypalLinkSessionsResponse
 		result := obj.String()
 		assert.Equal(t, "<nil>", result, "String() should return <nil> for nil receiver")
+	})
+}
+
+func TestEnumCreatePaypalLinkSessionsRequestNameMatchOnMismatch(t *testing.T) {
+	t.Run("NewFromString_reject", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewCreatePaypalLinkSessionsRequestNameMatchOnMismatchFromString("reject")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, CreatePaypalLinkSessionsRequestNameMatchOnMismatch("reject"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_accept", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewCreatePaypalLinkSessionsRequestNameMatchOnMismatchFromString("accept")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, CreatePaypalLinkSessionsRequestNameMatchOnMismatch("accept"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_Invalid", func(t *testing.T) {
+		_, err := NewCreatePaypalLinkSessionsRequestNameMatchOnMismatchFromString("invalid_value_that_does_not_exist")
+		assert.Error(t, err)
+	})
+
+	t.Run("Ptr", func(t *testing.T) {
+		val, err := NewCreatePaypalLinkSessionsRequestNameMatchOnMismatchFromString("reject")
+		assert.NoError(t, err)
+		ptr := val.Ptr()
+		assert.NotNil(t, ptr)
+		assert.Equal(t, val, *ptr)
+	})
+}
+
+func TestExtraPropertiesCreatePaypalLinkSessionsRequestNameMatch(t *testing.T) {
+	t.Run("GetExtraProperties", func(t *testing.T) {
+		t.Parallel()
+		obj := &CreatePaypalLinkSessionsRequestNameMatch{}
+		// Should not panic when calling GetExtraProperties()
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("GetExtraProperties() panicked: %v", r)
+			}
+		}()
+		extraProps := obj.GetExtraProperties()
+		// Result can be nil or an empty/non-empty map
+		_ = extraProps
+	})
+
+	t.Run("GetExtraProperties_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CreatePaypalLinkSessionsRequestNameMatch
+		extraProps := obj.GetExtraProperties()
+		assert.Nil(t, extraProps, "nil receiver should return nil without panicking")
 	})
 }
 
