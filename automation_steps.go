@@ -1310,14 +1310,15 @@ func (a *AutomationStepMessageConfig) String() string {
 }
 
 var (
-	automationStepPreviewFieldActionType = big.NewInt(1 << 0)
-	automationStepPreviewFieldBranch     = big.NewInt(1 << 1)
-	automationStepPreviewFieldHTML       = big.NewInt(1 << 2)
-	automationStepPreviewFieldOutcome    = big.NewInt(1 << 3)
-	automationStepPreviewFieldPreheader  = big.NewInt(1 << 4)
-	automationStepPreviewFieldReason     = big.NewInt(1 << 5)
-	automationStepPreviewFieldSubject    = big.NewInt(1 << 6)
-	automationStepPreviewFieldText       = big.NewInt(1 << 7)
+	automationStepPreviewFieldActionType  = big.NewInt(1 << 0)
+	automationStepPreviewFieldAttachments = big.NewInt(1 << 1)
+	automationStepPreviewFieldBranch      = big.NewInt(1 << 2)
+	automationStepPreviewFieldHTML        = big.NewInt(1 << 3)
+	automationStepPreviewFieldOutcome     = big.NewInt(1 << 4)
+	automationStepPreviewFieldPreheader   = big.NewInt(1 << 5)
+	automationStepPreviewFieldReason      = big.NewInt(1 << 6)
+	automationStepPreviewFieldSubject     = big.NewInt(1 << 7)
+	automationStepPreviewFieldText        = big.NewInt(1 << 8)
 )
 
 // automationStepPreviewNullableFields maps the wire names of AutomationStepPreview's nullable fields (required or optional) to their field bits.
@@ -1332,7 +1333,8 @@ var automationStepPreviewNullableFields = map[string]*big.Int{
 
 type AutomationStepPreview struct {
 	// The step's action type: `email`, `message` or `logic_branch`.
-	ActionType AutomationStepPreviewActionType `json:"action_type" url:"action_type"`
+	ActionType  AutomationStepPreviewActionType `json:"action_type" url:"action_type"`
+	Attachments []*File                         `json:"attachments" url:"attachments"`
 	// The branch the member takes. `null` unless a `logic_branch` step branched.
 	Branch *string `json:"branch,omitempty" url:"branch,omitempty"`
 	// The email's HTML, with Whop's footer. Its unsubscribe link is a placeholder until the email is sent. `null` unless an `email` step sends.
@@ -1360,6 +1362,13 @@ func (a *AutomationStepPreview) GetActionType() AutomationStepPreviewActionType 
 		return ""
 	}
 	return a.ActionType
+}
+
+func (a *AutomationStepPreview) GetAttachments() []*File {
+	if a == nil {
+		return nil
+	}
+	return a.Attachments
 }
 
 func (a *AutomationStepPreview) GetBranch() *string {
@@ -1432,6 +1441,13 @@ func (a *AutomationStepPreview) require(field *big.Int) {
 func (a *AutomationStepPreview) SetActionType(actionType AutomationStepPreviewActionType) {
 	a.ActionType = actionType
 	a.require(automationStepPreviewFieldActionType)
+}
+
+// SetAttachments sets the Attachments field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AutomationStepPreview) SetAttachments(attachments []*File) {
+	a.Attachments = attachments
+	a.require(automationStepPreviewFieldAttachments)
 }
 
 // SetBranch sets the Branch field and marks it as non-optional;
