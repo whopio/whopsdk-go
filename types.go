@@ -4953,42 +4953,46 @@ var (
 	accountPreferencesFieldAffiliateProgram                        = big.NewInt(1 << 6)
 	accountPreferencesFieldAppleIapFeePayer                        = big.NewInt(1 << 7)
 	accountPreferencesFieldCancellationEmails                      = big.NewInt(1 << 8)
-	accountPreferencesFieldCardPresentEnabled                      = big.NewInt(1 << 9)
-	accountPreferencesFieldCardSurcharge                           = big.NewInt(1 << 10)
-	accountPreferencesFieldCardsAutoTopUp                          = big.NewInt(1 << 11)
-	accountPreferencesFieldCardsNotifications                      = big.NewInt(1 << 12)
-	accountPreferencesFieldCoversSubaccountNegativeBalances        = big.NewInt(1 << 13)
-	accountPreferencesFieldCustomerTracking                        = big.NewInt(1 << 14)
-	accountPreferencesFieldDisputeAlertAutoRefundLocked            = big.NewInt(1 << 15)
-	accountPreferencesFieldDisputeAlertAutoRefundMinimumUsd        = big.NewInt(1 << 16)
-	accountPreferencesFieldDisputeAlertAutoRefundThresholdUsd      = big.NewInt(1 << 17)
-	accountPreferencesFieldDisputeFighterEnabled                   = big.NewInt(1 << 18)
-	accountPreferencesFieldDisputeInsurance                        = big.NewInt(1 << 19)
-	accountPreferencesFieldEconomicIntelligence                    = big.NewInt(1 << 20)
-	accountPreferencesFieldEconomicIntelligenceAutoRenew           = big.NewInt(1 << 21)
-	accountPreferencesFieldEconomicIntelligenceEndsAt              = big.NewInt(1 << 22)
-	accountPreferencesFieldEconomicIntelligenceFeePercentage       = big.NewInt(1 << 23)
-	accountPreferencesFieldEconomicIntelligenceFirstRenewalAt      = big.NewInt(1 << 24)
-	accountPreferencesFieldEconomicIntelligenceOffers              = big.NewInt(1 << 25)
-	accountPreferencesFieldEconomicIntelligencePreviousPeriod      = big.NewInt(1 << 26)
-	accountPreferencesFieldFailedPaymentEmails                     = big.NewInt(1 << 27)
-	accountPreferencesFieldFeedbackOptions                         = big.NewInt(1 << 28)
-	accountPreferencesFieldInvoiceReminderEmails                   = big.NewInt(1 << 29)
-	accountPreferencesFieldMerchantOfRecord                        = big.NewInt(1 << 30)
-	accountPreferencesFieldOffSessionPaymentRules                  = big.NewInt(1 << 31)
-	accountPreferencesFieldPosReceipt                              = big.NewInt(1 << 32)
-	accountPreferencesFieldPreferredSettlementCurrency             = big.NewInt(1 << 33)
-	accountPreferencesFieldPreferredSettlementCurrencyChangeableAt = big.NewInt(1 << 34)
-	accountPreferencesFieldRenewalReminderEmails                   = big.NewInt(1 << 35)
-	accountPreferencesFieldReviewRequestEmails                     = big.NewInt(1 << 36)
-	accountPreferencesFieldSubaccountNotifications                 = big.NewInt(1 << 37)
-	accountPreferencesFieldSubaccountTeamViewOnly                  = big.NewInt(1 << 38)
-	accountPreferencesFieldSubscriptionFailureBehavior             = big.NewInt(1 << 39)
+	accountPreferencesFieldCardApplicationImageAccountID           = big.NewInt(1 << 9)
+	accountPreferencesFieldCardApplicationImageURL                 = big.NewInt(1 << 10)
+	accountPreferencesFieldCardPresentEnabled                      = big.NewInt(1 << 11)
+	accountPreferencesFieldCardSurcharge                           = big.NewInt(1 << 12)
+	accountPreferencesFieldCardsAutoTopUp                          = big.NewInt(1 << 13)
+	accountPreferencesFieldCardsNotifications                      = big.NewInt(1 << 14)
+	accountPreferencesFieldCoversSubaccountNegativeBalances        = big.NewInt(1 << 15)
+	accountPreferencesFieldCustomerTracking                        = big.NewInt(1 << 16)
+	accountPreferencesFieldDisputeAlertAutoRefundLocked            = big.NewInt(1 << 17)
+	accountPreferencesFieldDisputeAlertAutoRefundMinimumUsd        = big.NewInt(1 << 18)
+	accountPreferencesFieldDisputeAlertAutoRefundThresholdUsd      = big.NewInt(1 << 19)
+	accountPreferencesFieldDisputeFighterEnabled                   = big.NewInt(1 << 20)
+	accountPreferencesFieldDisputeInsurance                        = big.NewInt(1 << 21)
+	accountPreferencesFieldEconomicIntelligence                    = big.NewInt(1 << 22)
+	accountPreferencesFieldEconomicIntelligenceAutoRenew           = big.NewInt(1 << 23)
+	accountPreferencesFieldEconomicIntelligenceEndsAt              = big.NewInt(1 << 24)
+	accountPreferencesFieldEconomicIntelligenceFeePercentage       = big.NewInt(1 << 25)
+	accountPreferencesFieldEconomicIntelligenceFirstRenewalAt      = big.NewInt(1 << 26)
+	accountPreferencesFieldEconomicIntelligenceOffers              = big.NewInt(1 << 27)
+	accountPreferencesFieldEconomicIntelligencePreviousPeriod      = big.NewInt(1 << 28)
+	accountPreferencesFieldFailedPaymentEmails                     = big.NewInt(1 << 29)
+	accountPreferencesFieldFeedbackOptions                         = big.NewInt(1 << 30)
+	accountPreferencesFieldInvoiceReminderEmails                   = big.NewInt(1 << 31)
+	accountPreferencesFieldMerchantOfRecord                        = big.NewInt(1 << 32)
+	accountPreferencesFieldOffSessionPaymentRules                  = big.NewInt(1 << 33)
+	accountPreferencesFieldPosReceipt                              = big.NewInt(1 << 34)
+	accountPreferencesFieldPreferredSettlementCurrency             = big.NewInt(1 << 35)
+	accountPreferencesFieldPreferredSettlementCurrencyChangeableAt = big.NewInt(1 << 36)
+	accountPreferencesFieldRenewalReminderEmails                   = big.NewInt(1 << 37)
+	accountPreferencesFieldReviewRequestEmails                     = big.NewInt(1 << 38)
+	accountPreferencesFieldSubaccountNotifications                 = big.NewInt(1 << 39)
+	accountPreferencesFieldSubaccountTeamViewOnly                  = big.NewInt(1 << 40)
+	accountPreferencesFieldSubscriptionFailureBehavior             = big.NewInt(1 << 41)
 )
 
 // accountPreferencesNullableFields maps the wire names of AccountPreferences's nullable fields (required or optional) to their field bits.
 var accountPreferencesNullableFields = map[string]*big.Int{
 	"ads_payment_methods":                         accountPreferencesFieldAdsPaymentMethods,
+	"card_application_image_account_id":           accountPreferencesFieldCardApplicationImageAccountID,
+	"card_application_image_url":                  accountPreferencesFieldCardApplicationImageURL,
 	"covers_subaccount_negative_balances":         accountPreferencesFieldCoversSubaccountNegativeBalances,
 	"customer_tracking":                           accountPreferencesFieldCustomerTracking,
 	"dispute_insurance":                           accountPreferencesFieldDisputeInsurance,
@@ -5021,6 +5025,10 @@ type AccountPreferences struct {
 	AppleIapFeePayer AccountPreferencesAppleIapFeePayer `json:"apple_iap_fee_payer" url:"apple_iap_fee_payer"`
 	// Whether Whop emails members when their membership is canceled or terminated. `true` by default. Set it to `false` to stop these emails while keeping the account's other customer emails. They also stop while the account's `send_customer_emails` is `false`.
 	CancellationEmails bool `json:"cancellation_emails" url:"cancellation_emails"`
+	// ID of the account whose card image `card_application_image_url` shows: this account, or its parent when it has no image of its own. Show that account's name and logo beside the image. `null` when the application shows the Whop Card.
+	CardApplicationImageAccountID *string `json:"card_application_image_account_id,omitempty" url:"card_application_image_account_id,omitempty"`
+	// URL of the card image on this account's hosted card application, in place of the Whop Card. Set it with `card_application_image`. An account without its own image shows its parent's, so a platform's image reaches its subaccounts. `null` when the application shows the Whop Card.
+	CardApplicationImageURL *string `json:"card_application_image_url,omitempty" url:"card_application_image_url,omitempty"`
 	// Whether Tap to Pay is on for the account. Set it to `true` to turn it on. Whop first checks the payment account that the account collects on, and returns an error when the account cannot take in-person payments. It can stay `false` when Whop does not offer Tap to Pay to the account. Setting it to `false` is not supported and returns a `400`. Read `card_present_readiness` on the account for the status on each platform.
 	CardPresentEnabled bool `json:"card_present_enabled" url:"card_present_enabled"`
 	// The card surcharge a point of sale adds to credit card payments. Debit and prepaid cards never pay it.
@@ -5150,6 +5158,20 @@ func (a *AccountPreferences) GetCancellationEmails() bool {
 		return false
 	}
 	return a.CancellationEmails
+}
+
+func (a *AccountPreferences) GetCardApplicationImageAccountID() *string {
+	if a == nil {
+		return nil
+	}
+	return a.CardApplicationImageAccountID
+}
+
+func (a *AccountPreferences) GetCardApplicationImageURL() *string {
+	if a == nil {
+		return nil
+	}
+	return a.CardApplicationImageURL
 }
 
 func (a *AccountPreferences) GetCardPresentEnabled() bool {
@@ -5446,6 +5468,20 @@ func (a *AccountPreferences) SetAppleIapFeePayer(appleIapFeePayer AccountPrefere
 func (a *AccountPreferences) SetCancellationEmails(cancellationEmails bool) {
 	a.CancellationEmails = cancellationEmails
 	a.require(accountPreferencesFieldCancellationEmails)
+}
+
+// SetCardApplicationImageAccountID sets the CardApplicationImageAccountID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AccountPreferences) SetCardApplicationImageAccountID(cardApplicationImageAccountID *string) {
+	a.CardApplicationImageAccountID = cardApplicationImageAccountID
+	a.require(accountPreferencesFieldCardApplicationImageAccountID)
+}
+
+// SetCardApplicationImageURL sets the CardApplicationImageURL field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AccountPreferences) SetCardApplicationImageURL(cardApplicationImageURL *string) {
+	a.CardApplicationImageURL = cardApplicationImageURL
+	a.require(accountPreferencesFieldCardApplicationImageURL)
 }
 
 // SetCardPresentEnabled sets the CardPresentEnabled field and marks it as non-optional;

@@ -10165,6 +10165,22 @@ func TestSettersAccountPreferences(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetCardApplicationImageAccountID", func(t *testing.T) {
+		obj := &AccountPreferences{}
+		var fernTestValueCardApplicationImageAccountID *string
+		obj.SetCardApplicationImageAccountID(fernTestValueCardApplicationImageAccountID)
+		assert.Equal(t, fernTestValueCardApplicationImageAccountID, obj.CardApplicationImageAccountID)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetCardApplicationImageURL", func(t *testing.T) {
+		obj := &AccountPreferences{}
+		var fernTestValueCardApplicationImageURL *string
+		obj.SetCardApplicationImageURL(fernTestValueCardApplicationImageURL)
+		assert.Equal(t, fernTestValueCardApplicationImageURL, obj.CardApplicationImageURL)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 	t.Run("SetCardPresentEnabled", func(t *testing.T) {
 		obj := &AccountPreferences{}
 		var fernTestValueCardPresentEnabled bool
@@ -10671,6 +10687,72 @@ func TestGettersAccountPreferences(t *testing.T) {
 			}
 		}()
 		_ = obj.GetCancellationEmails() // Should return zero value
+	})
+
+	t.Run("GetCardApplicationImageAccountID", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AccountPreferences{}
+		var expected *string
+		obj.CardApplicationImageAccountID = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetCardApplicationImageAccountID(), "getter should return the property value")
+	})
+
+	t.Run("GetCardApplicationImageAccountID_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AccountPreferences{}
+		obj.CardApplicationImageAccountID = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetCardApplicationImageAccountID(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetCardApplicationImageAccountID_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AccountPreferences
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetCardApplicationImageAccountID() // Should return zero value
+	})
+
+	t.Run("GetCardApplicationImageURL", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AccountPreferences{}
+		var expected *string
+		obj.CardApplicationImageURL = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetCardApplicationImageURL(), "getter should return the property value")
+	})
+
+	t.Run("GetCardApplicationImageURL_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AccountPreferences{}
+		obj.CardApplicationImageURL = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetCardApplicationImageURL(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetCardApplicationImageURL_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AccountPreferences
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetCardApplicationImageURL() // Should return zero value
 	})
 
 	t.Run("GetCardPresentEnabled", func(t *testing.T) {
@@ -11805,6 +11887,68 @@ func TestSettersMarkExplicitAccountPreferences(t *testing.T) {
 
 		// Act
 		obj.SetCancellationEmails(fernTestValueCancellationEmails)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetCardApplicationImageAccountID_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AccountPreferences{}
+		var fernTestValueCardApplicationImageAccountID *string
+
+		// Act
+		obj.SetCardApplicationImageAccountID(fernTestValueCardApplicationImageAccountID)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetCardApplicationImageURL_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AccountPreferences{}
+		var fernTestValueCardApplicationImageURL *string
+
+		// Act
+		obj.SetCardApplicationImageURL(fernTestValueCardApplicationImageURL)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -186538,6 +186682,8 @@ func TestRequiredNullableRoundTripAccountParent(t *testing.T) {
 func TestRequiredNullableRoundTripAccountPreferences(t *testing.T) {
 	requiredNullableKeys := []string{
 		"ads_payment_methods",
+		"card_application_image_account_id",
+		"card_application_image_url",
 		"covers_subaccount_negative_balances",
 		"customer_tracking",
 		"dispute_insurance",
@@ -186562,7 +186708,7 @@ func TestRequiredNullableRoundTripAccountPreferences(t *testing.T) {
 	t.Run("NullPreserved", func(t *testing.T) {
 		t.Parallel()
 		var obj AccountPreferences
-		require.NoError(t, json.Unmarshal([]byte(`{"ads_payment_methods":null,"covers_subaccount_negative_balances":null,"customer_tracking":null,"dispute_insurance":null,"economic_intelligence_ends_at":null,"economic_intelligence_fee_percentage":null,"economic_intelligence_first_renewal_at":null,"economic_intelligence_previous_period":null,"merchant_of_record":null,"preferred_settlement_currency":null,"preferred_settlement_currency_changeable_at":null,"subaccount_notifications":null,"subaccount_team_view_only":null}`), &obj))
+		require.NoError(t, json.Unmarshal([]byte(`{"ads_payment_methods":null,"card_application_image_account_id":null,"card_application_image_url":null,"covers_subaccount_negative_balances":null,"customer_tracking":null,"dispute_insurance":null,"economic_intelligence_ends_at":null,"economic_intelligence_fee_percentage":null,"economic_intelligence_first_renewal_at":null,"economic_intelligence_previous_period":null,"merchant_of_record":null,"preferred_settlement_currency":null,"preferred_settlement_currency_changeable_at":null,"subaccount_notifications":null,"subaccount_team_view_only":null}`), &obj))
 		result := marshalToMap(t, &obj)
 		for _, key := range requiredNullableKeys {
 			value, ok := result[key]

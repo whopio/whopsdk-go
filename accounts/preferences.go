@@ -48,42 +48,46 @@ var (
 	retrievePreferencesResponseFieldAffiliateProgram                        = big.NewInt(1 << 6)
 	retrievePreferencesResponseFieldAppleIapFeePayer                        = big.NewInt(1 << 7)
 	retrievePreferencesResponseFieldCancellationEmails                      = big.NewInt(1 << 8)
-	retrievePreferencesResponseFieldCardPresentEnabled                      = big.NewInt(1 << 9)
-	retrievePreferencesResponseFieldCardSurcharge                           = big.NewInt(1 << 10)
-	retrievePreferencesResponseFieldCardsAutoTopUp                          = big.NewInt(1 << 11)
-	retrievePreferencesResponseFieldCardsNotifications                      = big.NewInt(1 << 12)
-	retrievePreferencesResponseFieldCoversSubaccountNegativeBalances        = big.NewInt(1 << 13)
-	retrievePreferencesResponseFieldCustomerTracking                        = big.NewInt(1 << 14)
-	retrievePreferencesResponseFieldDisputeAlertAutoRefundLocked            = big.NewInt(1 << 15)
-	retrievePreferencesResponseFieldDisputeAlertAutoRefundMinimumUsd        = big.NewInt(1 << 16)
-	retrievePreferencesResponseFieldDisputeAlertAutoRefundThresholdUsd      = big.NewInt(1 << 17)
-	retrievePreferencesResponseFieldDisputeFighterEnabled                   = big.NewInt(1 << 18)
-	retrievePreferencesResponseFieldDisputeInsurance                        = big.NewInt(1 << 19)
-	retrievePreferencesResponseFieldEconomicIntelligence                    = big.NewInt(1 << 20)
-	retrievePreferencesResponseFieldEconomicIntelligenceAutoRenew           = big.NewInt(1 << 21)
-	retrievePreferencesResponseFieldEconomicIntelligenceEndsAt              = big.NewInt(1 << 22)
-	retrievePreferencesResponseFieldEconomicIntelligenceFeePercentage       = big.NewInt(1 << 23)
-	retrievePreferencesResponseFieldEconomicIntelligenceFirstRenewalAt      = big.NewInt(1 << 24)
-	retrievePreferencesResponseFieldEconomicIntelligenceOffers              = big.NewInt(1 << 25)
-	retrievePreferencesResponseFieldEconomicIntelligencePreviousPeriod      = big.NewInt(1 << 26)
-	retrievePreferencesResponseFieldFailedPaymentEmails                     = big.NewInt(1 << 27)
-	retrievePreferencesResponseFieldFeedbackOptions                         = big.NewInt(1 << 28)
-	retrievePreferencesResponseFieldInvoiceReminderEmails                   = big.NewInt(1 << 29)
-	retrievePreferencesResponseFieldMerchantOfRecord                        = big.NewInt(1 << 30)
-	retrievePreferencesResponseFieldOffSessionPaymentRules                  = big.NewInt(1 << 31)
-	retrievePreferencesResponseFieldPosReceipt                              = big.NewInt(1 << 32)
-	retrievePreferencesResponseFieldPreferredSettlementCurrency             = big.NewInt(1 << 33)
-	retrievePreferencesResponseFieldPreferredSettlementCurrencyChangeableAt = big.NewInt(1 << 34)
-	retrievePreferencesResponseFieldRenewalReminderEmails                   = big.NewInt(1 << 35)
-	retrievePreferencesResponseFieldReviewRequestEmails                     = big.NewInt(1 << 36)
-	retrievePreferencesResponseFieldSubaccountNotifications                 = big.NewInt(1 << 37)
-	retrievePreferencesResponseFieldSubaccountTeamViewOnly                  = big.NewInt(1 << 38)
-	retrievePreferencesResponseFieldSubscriptionFailureBehavior             = big.NewInt(1 << 39)
+	retrievePreferencesResponseFieldCardApplicationImageAccountID           = big.NewInt(1 << 9)
+	retrievePreferencesResponseFieldCardApplicationImageURL                 = big.NewInt(1 << 10)
+	retrievePreferencesResponseFieldCardPresentEnabled                      = big.NewInt(1 << 11)
+	retrievePreferencesResponseFieldCardSurcharge                           = big.NewInt(1 << 12)
+	retrievePreferencesResponseFieldCardsAutoTopUp                          = big.NewInt(1 << 13)
+	retrievePreferencesResponseFieldCardsNotifications                      = big.NewInt(1 << 14)
+	retrievePreferencesResponseFieldCoversSubaccountNegativeBalances        = big.NewInt(1 << 15)
+	retrievePreferencesResponseFieldCustomerTracking                        = big.NewInt(1 << 16)
+	retrievePreferencesResponseFieldDisputeAlertAutoRefundLocked            = big.NewInt(1 << 17)
+	retrievePreferencesResponseFieldDisputeAlertAutoRefundMinimumUsd        = big.NewInt(1 << 18)
+	retrievePreferencesResponseFieldDisputeAlertAutoRefundThresholdUsd      = big.NewInt(1 << 19)
+	retrievePreferencesResponseFieldDisputeFighterEnabled                   = big.NewInt(1 << 20)
+	retrievePreferencesResponseFieldDisputeInsurance                        = big.NewInt(1 << 21)
+	retrievePreferencesResponseFieldEconomicIntelligence                    = big.NewInt(1 << 22)
+	retrievePreferencesResponseFieldEconomicIntelligenceAutoRenew           = big.NewInt(1 << 23)
+	retrievePreferencesResponseFieldEconomicIntelligenceEndsAt              = big.NewInt(1 << 24)
+	retrievePreferencesResponseFieldEconomicIntelligenceFeePercentage       = big.NewInt(1 << 25)
+	retrievePreferencesResponseFieldEconomicIntelligenceFirstRenewalAt      = big.NewInt(1 << 26)
+	retrievePreferencesResponseFieldEconomicIntelligenceOffers              = big.NewInt(1 << 27)
+	retrievePreferencesResponseFieldEconomicIntelligencePreviousPeriod      = big.NewInt(1 << 28)
+	retrievePreferencesResponseFieldFailedPaymentEmails                     = big.NewInt(1 << 29)
+	retrievePreferencesResponseFieldFeedbackOptions                         = big.NewInt(1 << 30)
+	retrievePreferencesResponseFieldInvoiceReminderEmails                   = big.NewInt(1 << 31)
+	retrievePreferencesResponseFieldMerchantOfRecord                        = big.NewInt(1 << 32)
+	retrievePreferencesResponseFieldOffSessionPaymentRules                  = big.NewInt(1 << 33)
+	retrievePreferencesResponseFieldPosReceipt                              = big.NewInt(1 << 34)
+	retrievePreferencesResponseFieldPreferredSettlementCurrency             = big.NewInt(1 << 35)
+	retrievePreferencesResponseFieldPreferredSettlementCurrencyChangeableAt = big.NewInt(1 << 36)
+	retrievePreferencesResponseFieldRenewalReminderEmails                   = big.NewInt(1 << 37)
+	retrievePreferencesResponseFieldReviewRequestEmails                     = big.NewInt(1 << 38)
+	retrievePreferencesResponseFieldSubaccountNotifications                 = big.NewInt(1 << 39)
+	retrievePreferencesResponseFieldSubaccountTeamViewOnly                  = big.NewInt(1 << 40)
+	retrievePreferencesResponseFieldSubscriptionFailureBehavior             = big.NewInt(1 << 41)
 )
 
 // retrievePreferencesResponseNullableFields maps the wire names of RetrievePreferencesResponse's nullable fields (required or optional) to their field bits.
 var retrievePreferencesResponseNullableFields = map[string]*big.Int{
 	"ads_payment_methods":                         retrievePreferencesResponseFieldAdsPaymentMethods,
+	"card_application_image_account_id":           retrievePreferencesResponseFieldCardApplicationImageAccountID,
+	"card_application_image_url":                  retrievePreferencesResponseFieldCardApplicationImageURL,
 	"covers_subaccount_negative_balances":         retrievePreferencesResponseFieldCoversSubaccountNegativeBalances,
 	"customer_tracking":                           retrievePreferencesResponseFieldCustomerTracking,
 	"dispute_insurance":                           retrievePreferencesResponseFieldDisputeInsurance,
@@ -117,6 +121,10 @@ type RetrievePreferencesResponse struct {
 	AppleIapFeePayer RetrievePreferencesResponseAppleIapFeePayer `json:"apple_iap_fee_payer" url:"apple_iap_fee_payer"`
 	// Whether Whop emails members when their membership is canceled or terminated. `true` by default. Set it to `false` to stop these emails while keeping the account's other customer emails. They also stop while the account's `send_customer_emails` is `false`.
 	CancellationEmails bool `json:"cancellation_emails" url:"cancellation_emails"`
+	// ID of the account whose card image `card_application_image_url` shows: this account, or its parent when it has no image of its own. Show that account's name and logo beside the image. `null` when the application shows the Whop Card.
+	CardApplicationImageAccountID *string `json:"card_application_image_account_id,omitempty" url:"card_application_image_account_id,omitempty"`
+	// URL of the card image on this account's hosted card application, in place of the Whop Card. Set it with `card_application_image`. An account without its own image shows its parent's, so a platform's image reaches its subaccounts. `null` when the application shows the Whop Card.
+	CardApplicationImageURL *string `json:"card_application_image_url,omitempty" url:"card_application_image_url,omitempty"`
 	// Whether Tap to Pay is on for the account. Set it to `true` to turn it on. Whop first checks the payment account that the account collects on, and returns an error when the account cannot take in-person payments. It can stay `false` when Whop does not offer Tap to Pay to the account. Setting it to `false` is not supported and returns a `400`. Read `card_present_readiness` on the account for the status on each platform.
 	CardPresentEnabled bool `json:"card_present_enabled" url:"card_present_enabled"`
 	// The card surcharge a point of sale adds to credit card payments. Debit and prepaid cards never pay it.
@@ -248,6 +256,20 @@ func (r *RetrievePreferencesResponse) GetCancellationEmails() bool {
 		return false
 	}
 	return r.CancellationEmails
+}
+
+func (r *RetrievePreferencesResponse) GetCardApplicationImageAccountID() *string {
+	if r == nil {
+		return nil
+	}
+	return r.CardApplicationImageAccountID
+}
+
+func (r *RetrievePreferencesResponse) GetCardApplicationImageURL() *string {
+	if r == nil {
+		return nil
+	}
+	return r.CardApplicationImageURL
 }
 
 func (r *RetrievePreferencesResponse) GetCardPresentEnabled() bool {
@@ -544,6 +566,20 @@ func (r *RetrievePreferencesResponse) SetAppleIapFeePayer(appleIapFeePayer Retri
 func (r *RetrievePreferencesResponse) SetCancellationEmails(cancellationEmails bool) {
 	r.CancellationEmails = cancellationEmails
 	r.require(retrievePreferencesResponseFieldCancellationEmails)
+}
+
+// SetCardApplicationImageAccountID sets the CardApplicationImageAccountID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (r *RetrievePreferencesResponse) SetCardApplicationImageAccountID(cardApplicationImageAccountID *string) {
+	r.CardApplicationImageAccountID = cardApplicationImageAccountID
+	r.require(retrievePreferencesResponseFieldCardApplicationImageAccountID)
+}
+
+// SetCardApplicationImageURL sets the CardApplicationImageURL field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (r *RetrievePreferencesResponse) SetCardApplicationImageURL(cardApplicationImageURL *string) {
+	r.CardApplicationImageURL = cardApplicationImageURL
+	r.require(retrievePreferencesResponseFieldCardApplicationImageURL)
 }
 
 // SetCardPresentEnabled sets the CardPresentEnabled field and marks it as non-optional;
@@ -3603,6 +3639,94 @@ func (u UpdatePreferencesRequestAppleIapFeePayer) Ptr() *UpdatePreferencesReques
 }
 
 var (
+	updatePreferencesRequestCardApplicationImageFieldID = big.NewInt(1 << 0)
+)
+
+// The card image on the hosted card application of this account and its subaccounts, in place of the Whop Card, replaced as a whole. Pass a JSON object containing an `id` from [Create File](/api-reference/files/create-file). Use a PNG, JPEG or WebP of at most 5 MB. It is cropped to the card's 330:208 shape, so 1320 × 832 pixels fits best. Pass `null` to remove it, so the account shows its parent's image or the Whop Card. The account needs custom cards turned on by Whop first. Until then, setting an image is refused. Requires the `payout:account:update` scope on your API key.
+type UpdatePreferencesRequestCardApplicationImage struct {
+	// The ID of an uploaded file, prefixed `file_`.
+	ID string `json:"id" url:"id"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (u *UpdatePreferencesRequestCardApplicationImage) GetID() string {
+	if u == nil {
+		return ""
+	}
+	return u.ID
+}
+
+func (u *UpdatePreferencesRequestCardApplicationImage) GetExtraProperties() map[string]interface{} {
+	if u == nil {
+		return nil
+	}
+	return u.extraProperties
+}
+
+func (u *UpdatePreferencesRequestCardApplicationImage) require(field *big.Int) {
+	next := new(big.Int)
+	if u.explicitFields != nil {
+		next.Set(u.explicitFields)
+	}
+	next.Or(next, field)
+	u.explicitFields = next
+}
+
+// SetID sets the ID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdatePreferencesRequestCardApplicationImage) SetID(id string) {
+	u.ID = id
+	u.require(updatePreferencesRequestCardApplicationImageFieldID)
+}
+
+func (u *UpdatePreferencesRequestCardApplicationImage) UnmarshalJSON(data []byte) error {
+	type unmarshaler UpdatePreferencesRequestCardApplicationImage
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*u = UpdatePreferencesRequestCardApplicationImage(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *u)
+	if err != nil {
+		return err
+	}
+	u.extraProperties = extraProperties
+	u.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (u *UpdatePreferencesRequestCardApplicationImage) MarshalJSON() ([]byte, error) {
+	type embed UpdatePreferencesRequestCardApplicationImage
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*u),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, u.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (u *UpdatePreferencesRequestCardApplicationImage) String() string {
+	if u == nil {
+		return "<nil>"
+	}
+	if len(u.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(u.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(u); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", u)
+}
+
+var (
 	updatePreferencesRequestCardSurchargeFieldEnabled    = big.NewInt(1 << 0)
 	updatePreferencesRequestCardSurchargeFieldPercentage = big.NewInt(1 << 1)
 )
@@ -4872,42 +4996,46 @@ var (
 	updatePreferencesResponseFieldAffiliateProgram                        = big.NewInt(1 << 6)
 	updatePreferencesResponseFieldAppleIapFeePayer                        = big.NewInt(1 << 7)
 	updatePreferencesResponseFieldCancellationEmails                      = big.NewInt(1 << 8)
-	updatePreferencesResponseFieldCardPresentEnabled                      = big.NewInt(1 << 9)
-	updatePreferencesResponseFieldCardSurcharge                           = big.NewInt(1 << 10)
-	updatePreferencesResponseFieldCardsAutoTopUp                          = big.NewInt(1 << 11)
-	updatePreferencesResponseFieldCardsNotifications                      = big.NewInt(1 << 12)
-	updatePreferencesResponseFieldCoversSubaccountNegativeBalances        = big.NewInt(1 << 13)
-	updatePreferencesResponseFieldCustomerTracking                        = big.NewInt(1 << 14)
-	updatePreferencesResponseFieldDisputeAlertAutoRefundLocked            = big.NewInt(1 << 15)
-	updatePreferencesResponseFieldDisputeAlertAutoRefundMinimumUsd        = big.NewInt(1 << 16)
-	updatePreferencesResponseFieldDisputeAlertAutoRefundThresholdUsd      = big.NewInt(1 << 17)
-	updatePreferencesResponseFieldDisputeFighterEnabled                   = big.NewInt(1 << 18)
-	updatePreferencesResponseFieldDisputeInsurance                        = big.NewInt(1 << 19)
-	updatePreferencesResponseFieldEconomicIntelligence                    = big.NewInt(1 << 20)
-	updatePreferencesResponseFieldEconomicIntelligenceAutoRenew           = big.NewInt(1 << 21)
-	updatePreferencesResponseFieldEconomicIntelligenceEndsAt              = big.NewInt(1 << 22)
-	updatePreferencesResponseFieldEconomicIntelligenceFeePercentage       = big.NewInt(1 << 23)
-	updatePreferencesResponseFieldEconomicIntelligenceFirstRenewalAt      = big.NewInt(1 << 24)
-	updatePreferencesResponseFieldEconomicIntelligenceOffers              = big.NewInt(1 << 25)
-	updatePreferencesResponseFieldEconomicIntelligencePreviousPeriod      = big.NewInt(1 << 26)
-	updatePreferencesResponseFieldFailedPaymentEmails                     = big.NewInt(1 << 27)
-	updatePreferencesResponseFieldFeedbackOptions                         = big.NewInt(1 << 28)
-	updatePreferencesResponseFieldInvoiceReminderEmails                   = big.NewInt(1 << 29)
-	updatePreferencesResponseFieldMerchantOfRecord                        = big.NewInt(1 << 30)
-	updatePreferencesResponseFieldOffSessionPaymentRules                  = big.NewInt(1 << 31)
-	updatePreferencesResponseFieldPosReceipt                              = big.NewInt(1 << 32)
-	updatePreferencesResponseFieldPreferredSettlementCurrency             = big.NewInt(1 << 33)
-	updatePreferencesResponseFieldPreferredSettlementCurrencyChangeableAt = big.NewInt(1 << 34)
-	updatePreferencesResponseFieldRenewalReminderEmails                   = big.NewInt(1 << 35)
-	updatePreferencesResponseFieldReviewRequestEmails                     = big.NewInt(1 << 36)
-	updatePreferencesResponseFieldSubaccountNotifications                 = big.NewInt(1 << 37)
-	updatePreferencesResponseFieldSubaccountTeamViewOnly                  = big.NewInt(1 << 38)
-	updatePreferencesResponseFieldSubscriptionFailureBehavior             = big.NewInt(1 << 39)
+	updatePreferencesResponseFieldCardApplicationImageAccountID           = big.NewInt(1 << 9)
+	updatePreferencesResponseFieldCardApplicationImageURL                 = big.NewInt(1 << 10)
+	updatePreferencesResponseFieldCardPresentEnabled                      = big.NewInt(1 << 11)
+	updatePreferencesResponseFieldCardSurcharge                           = big.NewInt(1 << 12)
+	updatePreferencesResponseFieldCardsAutoTopUp                          = big.NewInt(1 << 13)
+	updatePreferencesResponseFieldCardsNotifications                      = big.NewInt(1 << 14)
+	updatePreferencesResponseFieldCoversSubaccountNegativeBalances        = big.NewInt(1 << 15)
+	updatePreferencesResponseFieldCustomerTracking                        = big.NewInt(1 << 16)
+	updatePreferencesResponseFieldDisputeAlertAutoRefundLocked            = big.NewInt(1 << 17)
+	updatePreferencesResponseFieldDisputeAlertAutoRefundMinimumUsd        = big.NewInt(1 << 18)
+	updatePreferencesResponseFieldDisputeAlertAutoRefundThresholdUsd      = big.NewInt(1 << 19)
+	updatePreferencesResponseFieldDisputeFighterEnabled                   = big.NewInt(1 << 20)
+	updatePreferencesResponseFieldDisputeInsurance                        = big.NewInt(1 << 21)
+	updatePreferencesResponseFieldEconomicIntelligence                    = big.NewInt(1 << 22)
+	updatePreferencesResponseFieldEconomicIntelligenceAutoRenew           = big.NewInt(1 << 23)
+	updatePreferencesResponseFieldEconomicIntelligenceEndsAt              = big.NewInt(1 << 24)
+	updatePreferencesResponseFieldEconomicIntelligenceFeePercentage       = big.NewInt(1 << 25)
+	updatePreferencesResponseFieldEconomicIntelligenceFirstRenewalAt      = big.NewInt(1 << 26)
+	updatePreferencesResponseFieldEconomicIntelligenceOffers              = big.NewInt(1 << 27)
+	updatePreferencesResponseFieldEconomicIntelligencePreviousPeriod      = big.NewInt(1 << 28)
+	updatePreferencesResponseFieldFailedPaymentEmails                     = big.NewInt(1 << 29)
+	updatePreferencesResponseFieldFeedbackOptions                         = big.NewInt(1 << 30)
+	updatePreferencesResponseFieldInvoiceReminderEmails                   = big.NewInt(1 << 31)
+	updatePreferencesResponseFieldMerchantOfRecord                        = big.NewInt(1 << 32)
+	updatePreferencesResponseFieldOffSessionPaymentRules                  = big.NewInt(1 << 33)
+	updatePreferencesResponseFieldPosReceipt                              = big.NewInt(1 << 34)
+	updatePreferencesResponseFieldPreferredSettlementCurrency             = big.NewInt(1 << 35)
+	updatePreferencesResponseFieldPreferredSettlementCurrencyChangeableAt = big.NewInt(1 << 36)
+	updatePreferencesResponseFieldRenewalReminderEmails                   = big.NewInt(1 << 37)
+	updatePreferencesResponseFieldReviewRequestEmails                     = big.NewInt(1 << 38)
+	updatePreferencesResponseFieldSubaccountNotifications                 = big.NewInt(1 << 39)
+	updatePreferencesResponseFieldSubaccountTeamViewOnly                  = big.NewInt(1 << 40)
+	updatePreferencesResponseFieldSubscriptionFailureBehavior             = big.NewInt(1 << 41)
 )
 
 // updatePreferencesResponseNullableFields maps the wire names of UpdatePreferencesResponse's nullable fields (required or optional) to their field bits.
 var updatePreferencesResponseNullableFields = map[string]*big.Int{
 	"ads_payment_methods":                         updatePreferencesResponseFieldAdsPaymentMethods,
+	"card_application_image_account_id":           updatePreferencesResponseFieldCardApplicationImageAccountID,
+	"card_application_image_url":                  updatePreferencesResponseFieldCardApplicationImageURL,
 	"covers_subaccount_negative_balances":         updatePreferencesResponseFieldCoversSubaccountNegativeBalances,
 	"customer_tracking":                           updatePreferencesResponseFieldCustomerTracking,
 	"dispute_insurance":                           updatePreferencesResponseFieldDisputeInsurance,
@@ -4941,6 +5069,10 @@ type UpdatePreferencesResponse struct {
 	AppleIapFeePayer UpdatePreferencesResponseAppleIapFeePayer `json:"apple_iap_fee_payer" url:"apple_iap_fee_payer"`
 	// Whether Whop emails members when their membership is canceled or terminated. `true` by default. Set it to `false` to stop these emails while keeping the account's other customer emails. They also stop while the account's `send_customer_emails` is `false`.
 	CancellationEmails bool `json:"cancellation_emails" url:"cancellation_emails"`
+	// ID of the account whose card image `card_application_image_url` shows: this account, or its parent when it has no image of its own. Show that account's name and logo beside the image. `null` when the application shows the Whop Card.
+	CardApplicationImageAccountID *string `json:"card_application_image_account_id,omitempty" url:"card_application_image_account_id,omitempty"`
+	// URL of the card image on this account's hosted card application, in place of the Whop Card. Set it with `card_application_image`. An account without its own image shows its parent's, so a platform's image reaches its subaccounts. `null` when the application shows the Whop Card.
+	CardApplicationImageURL *string `json:"card_application_image_url,omitempty" url:"card_application_image_url,omitempty"`
 	// Whether Tap to Pay is on for the account. Set it to `true` to turn it on. Whop first checks the payment account that the account collects on, and returns an error when the account cannot take in-person payments. It can stay `false` when Whop does not offer Tap to Pay to the account. Setting it to `false` is not supported and returns a `400`. Read `card_present_readiness` on the account for the status on each platform.
 	CardPresentEnabled bool `json:"card_present_enabled" url:"card_present_enabled"`
 	// The card surcharge a point of sale adds to credit card payments. Debit and prepaid cards never pay it.
@@ -5072,6 +5204,20 @@ func (u *UpdatePreferencesResponse) GetCancellationEmails() bool {
 		return false
 	}
 	return u.CancellationEmails
+}
+
+func (u *UpdatePreferencesResponse) GetCardApplicationImageAccountID() *string {
+	if u == nil {
+		return nil
+	}
+	return u.CardApplicationImageAccountID
+}
+
+func (u *UpdatePreferencesResponse) GetCardApplicationImageURL() *string {
+	if u == nil {
+		return nil
+	}
+	return u.CardApplicationImageURL
 }
 
 func (u *UpdatePreferencesResponse) GetCardPresentEnabled() bool {
@@ -5368,6 +5514,20 @@ func (u *UpdatePreferencesResponse) SetAppleIapFeePayer(appleIapFeePayer UpdateP
 func (u *UpdatePreferencesResponse) SetCancellationEmails(cancellationEmails bool) {
 	u.CancellationEmails = cancellationEmails
 	u.require(updatePreferencesResponseFieldCancellationEmails)
+}
+
+// SetCardApplicationImageAccountID sets the CardApplicationImageAccountID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdatePreferencesResponse) SetCardApplicationImageAccountID(cardApplicationImageAccountID *string) {
+	u.CardApplicationImageAccountID = cardApplicationImageAccountID
+	u.require(updatePreferencesResponseFieldCardApplicationImageAccountID)
+}
+
+// SetCardApplicationImageURL sets the CardApplicationImageURL field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdatePreferencesResponse) SetCardApplicationImageURL(cardApplicationImageURL *string) {
+	u.CardApplicationImageURL = cardApplicationImageURL
+	u.require(updatePreferencesResponseFieldCardApplicationImageURL)
 }
 
 // SetCardPresentEnabled sets the CardPresentEnabled field and marks it as non-optional;
@@ -7489,29 +7649,30 @@ var (
 	updatePreferencesRequestFieldAffiliateProgram                   = big.NewInt(1 << 6)
 	updatePreferencesRequestFieldAppleIapFeePayer                   = big.NewInt(1 << 7)
 	updatePreferencesRequestFieldCancellationEmails                 = big.NewInt(1 << 8)
-	updatePreferencesRequestFieldCardPresentEnabled                 = big.NewInt(1 << 9)
-	updatePreferencesRequestFieldCardSurcharge                      = big.NewInt(1 << 10)
-	updatePreferencesRequestFieldCardsAutoTopUp                     = big.NewInt(1 << 11)
-	updatePreferencesRequestFieldCardsNotifications                 = big.NewInt(1 << 12)
-	updatePreferencesRequestFieldCoversSubaccountNegativeBalances   = big.NewInt(1 << 13)
-	updatePreferencesRequestFieldCustomerTracking                   = big.NewInt(1 << 14)
-	updatePreferencesRequestFieldDisputeAlertAutoRefundThresholdUsd = big.NewInt(1 << 15)
-	updatePreferencesRequestFieldDisputeFighterEnabled              = big.NewInt(1 << 16)
-	updatePreferencesRequestFieldDisputeInsurance                   = big.NewInt(1 << 17)
-	updatePreferencesRequestFieldEconomicIntelligenceAutoRenew      = big.NewInt(1 << 18)
-	updatePreferencesRequestFieldEconomicIntelligenceDurationKey    = big.NewInt(1 << 19)
-	updatePreferencesRequestFieldFailedPaymentEmails                = big.NewInt(1 << 20)
-	updatePreferencesRequestFieldFeedbackOptions                    = big.NewInt(1 << 21)
-	updatePreferencesRequestFieldInvoiceReminderEmails              = big.NewInt(1 << 22)
-	updatePreferencesRequestFieldMerchantOfRecord                   = big.NewInt(1 << 23)
-	updatePreferencesRequestFieldOffSessionPaymentRules             = big.NewInt(1 << 24)
-	updatePreferencesRequestFieldPosReceipt                         = big.NewInt(1 << 25)
-	updatePreferencesRequestFieldPreferredSettlementCurrency        = big.NewInt(1 << 26)
-	updatePreferencesRequestFieldRenewalReminderEmails              = big.NewInt(1 << 27)
-	updatePreferencesRequestFieldReviewRequestEmails                = big.NewInt(1 << 28)
-	updatePreferencesRequestFieldSubaccountNotifications            = big.NewInt(1 << 29)
-	updatePreferencesRequestFieldSubaccountTeamViewOnly             = big.NewInt(1 << 30)
-	updatePreferencesRequestFieldSubscriptionFailureBehavior        = big.NewInt(1 << 31)
+	updatePreferencesRequestFieldCardApplicationImage               = big.NewInt(1 << 9)
+	updatePreferencesRequestFieldCardPresentEnabled                 = big.NewInt(1 << 10)
+	updatePreferencesRequestFieldCardSurcharge                      = big.NewInt(1 << 11)
+	updatePreferencesRequestFieldCardsAutoTopUp                     = big.NewInt(1 << 12)
+	updatePreferencesRequestFieldCardsNotifications                 = big.NewInt(1 << 13)
+	updatePreferencesRequestFieldCoversSubaccountNegativeBalances   = big.NewInt(1 << 14)
+	updatePreferencesRequestFieldCustomerTracking                   = big.NewInt(1 << 15)
+	updatePreferencesRequestFieldDisputeAlertAutoRefundThresholdUsd = big.NewInt(1 << 16)
+	updatePreferencesRequestFieldDisputeFighterEnabled              = big.NewInt(1 << 17)
+	updatePreferencesRequestFieldDisputeInsurance                   = big.NewInt(1 << 18)
+	updatePreferencesRequestFieldEconomicIntelligenceAutoRenew      = big.NewInt(1 << 19)
+	updatePreferencesRequestFieldEconomicIntelligenceDurationKey    = big.NewInt(1 << 20)
+	updatePreferencesRequestFieldFailedPaymentEmails                = big.NewInt(1 << 21)
+	updatePreferencesRequestFieldFeedbackOptions                    = big.NewInt(1 << 22)
+	updatePreferencesRequestFieldInvoiceReminderEmails              = big.NewInt(1 << 23)
+	updatePreferencesRequestFieldMerchantOfRecord                   = big.NewInt(1 << 24)
+	updatePreferencesRequestFieldOffSessionPaymentRules             = big.NewInt(1 << 25)
+	updatePreferencesRequestFieldPosReceipt                         = big.NewInt(1 << 26)
+	updatePreferencesRequestFieldPreferredSettlementCurrency        = big.NewInt(1 << 27)
+	updatePreferencesRequestFieldRenewalReminderEmails              = big.NewInt(1 << 28)
+	updatePreferencesRequestFieldReviewRequestEmails                = big.NewInt(1 << 29)
+	updatePreferencesRequestFieldSubaccountNotifications            = big.NewInt(1 << 30)
+	updatePreferencesRequestFieldSubaccountTeamViewOnly             = big.NewInt(1 << 31)
+	updatePreferencesRequestFieldSubscriptionFailureBehavior        = big.NewInt(1 << 32)
 )
 
 type UpdatePreferencesRequest struct {
@@ -7533,6 +7694,8 @@ type UpdatePreferencesRequest struct {
 	AppleIapFeePayer *UpdatePreferencesRequestAppleIapFeePayer `json:"apple_iap_fee_payer,omitempty" url:"-"`
 	// Whether Whop emails members when their membership is canceled or terminated. Set it to `false` to stop these emails while keeping the account's other customer emails. Requires the `company:update` scope on your API key.
 	CancellationEmails *bool `json:"cancellation_emails,omitempty" url:"-"`
+	// The card image on the hosted card application of this account and its subaccounts, in place of the Whop Card, replaced as a whole. Pass a JSON object containing an `id` from [Create File](/api-reference/files/create-file). Use a PNG, JPEG or WebP of at most 5 MB. It is cropped to the card's 330:208 shape, so 1320 × 832 pixels fits best. Pass `null` to remove it, so the account shows its parent's image or the Whop Card. The account needs custom cards turned on by Whop first. Until then, setting an image is refused. Requires the `payout:account:update` scope on your API key.
+	CardApplicationImage *UpdatePreferencesRequestCardApplicationImage `json:"card_application_image,omitempty" url:"-"`
 	// Set it to `true` to turn on Tap to Pay for the account. Whop first checks the payment account that the account collects on, and returns an error when the account cannot take in-person payments. Sending `true` again refreshes a `pending` account. Setting it to `false` is not supported and returns a `400`. Requires the `payout:account:update` scope on your API key.
 	CardPresentEnabled *bool `json:"card_present_enabled,omitempty" url:"-"`
 	// The card surcharge a point of sale adds to credit card payments, replaced as a whole. You can always turn it off. You can turn it on only when `card_surcharge.maximum_percentage` is not null. Requires the `company:update` scope on your API key.
@@ -7654,6 +7817,13 @@ func (u *UpdatePreferencesRequest) SetAppleIapFeePayer(appleIapFeePayer *UpdateP
 func (u *UpdatePreferencesRequest) SetCancellationEmails(cancellationEmails *bool) {
 	u.CancellationEmails = cancellationEmails
 	u.require(updatePreferencesRequestFieldCancellationEmails)
+}
+
+// SetCardApplicationImage sets the CardApplicationImage field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdatePreferencesRequest) SetCardApplicationImage(cardApplicationImage *UpdatePreferencesRequestCardApplicationImage) {
+	u.CardApplicationImage = cardApplicationImage
+	u.require(updatePreferencesRequestFieldCardApplicationImage)
 }
 
 // SetCardPresentEnabled sets the CardPresentEnabled field and marks it as non-optional;
