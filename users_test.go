@@ -1215,6 +1215,22 @@ func TestSettersUser(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetSuspended", func(t *testing.T) {
+		obj := &User{}
+		var fernTestValueSuspended *bool
+		obj.SetSuspended(fernTestValueSuspended)
+		assert.Equal(t, fernTestValueSuspended, obj.Suspended)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetSuspensionCode", func(t *testing.T) {
+		obj := &User{}
+		var fernTestValueSuspensionCode *UserSuspensionCode
+		obj.SetSuspensionCode(fernTestValueSuspensionCode)
+		assert.Equal(t, fernTestValueSuspensionCode, obj.SuspensionCode)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 	t.Run("SetTotalUsd", func(t *testing.T) {
 		obj := &User{}
 		var fernTestValueTotalUsd *string
@@ -1910,6 +1926,72 @@ func TestGettersUser(t *testing.T) {
 			}
 		}()
 		_ = obj.GetState() // Should return zero value
+	})
+
+	t.Run("GetSuspended", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &User{}
+		var expected *bool
+		obj.Suspended = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetSuspended(), "getter should return the property value")
+	})
+
+	t.Run("GetSuspended_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &User{}
+		obj.Suspended = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetSuspended(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetSuspended_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *User
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetSuspended() // Should return zero value
+	})
+
+	t.Run("GetSuspensionCode", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &User{}
+		var expected *UserSuspensionCode
+		obj.SuspensionCode = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetSuspensionCode(), "getter should return the property value")
+	})
+
+	t.Run("GetSuspensionCode_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &User{}
+		obj.SuspensionCode = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetSuspensionCode(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetSuspensionCode_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *User
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetSuspensionCode() // Should return zero value
 	})
 
 	t.Run("GetTotalUsd", func(t *testing.T) {
@@ -2766,6 +2848,68 @@ func TestSettersMarkExplicitUser(t *testing.T) {
 
 		// Act
 		obj.SetState(fernTestValueState)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetSuspended_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &User{}
+		var fernTestValueSuspended *bool
+
+		// Act
+		obj.SetSuspended(fernTestValueSuspended)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetSuspensionCode_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &User{}
+		var fernTestValueSuspensionCode *UserSuspensionCode
+
+		// Act
+		obj.SetSuspensionCode(fernTestValueSuspensionCode)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -9690,6 +9834,8 @@ func TestRequiredNullableRoundTripUser(t *testing.T) {
 		"level",
 		"name",
 		"state",
+		"suspended",
+		"suspension_code",
 		"total_usd",
 		"trading",
 		"verified_at",
@@ -9708,7 +9854,7 @@ func TestRequiredNullableRoundTripUser(t *testing.T) {
 	t.Run("NullPreserved", func(t *testing.T) {
 		t.Parallel()
 		var obj User
-		require.NoError(t, json.Unmarshal([]byte(`{"balance":null,"balance_history":null,"banner":null,"bio":null,"cards":null,"city":null,"country":null,"date_of_birth":null,"earnings_usd":null,"email":null,"level":null,"name":null,"state":null,"total_usd":null,"trading":null,"verified_at":null,"whop_partner_enabled_at":null,"whop_partner_onboarded_accounts_count":null,"whop_partner_verified_at":null}`), &obj))
+		require.NoError(t, json.Unmarshal([]byte(`{"balance":null,"balance_history":null,"banner":null,"bio":null,"cards":null,"city":null,"country":null,"date_of_birth":null,"earnings_usd":null,"email":null,"level":null,"name":null,"state":null,"suspended":null,"suspension_code":null,"total_usd":null,"trading":null,"verified_at":null,"whop_partner_enabled_at":null,"whop_partner_onboarded_accounts_count":null,"whop_partner_verified_at":null}`), &obj))
 		result := marshalToMap(t, &obj)
 		for _, key := range requiredNullableKeys {
 			value, ok := result[key]
@@ -10750,6 +10896,126 @@ func TestEnumUserSocialLinkWebsite(t *testing.T) {
 
 	t.Run("Ptr", func(t *testing.T) {
 		val, err := NewUserSocialLinkWebsiteFromString("x")
+		assert.NoError(t, err)
+		ptr := val.Ptr()
+		assert.NotNil(t, ptr)
+		assert.Equal(t, val, *ptr)
+	})
+}
+
+func TestEnumUserSuspensionCode(t *testing.T) {
+	t.Run("NewFromString_fraudulent_activity", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewUserSuspensionCodeFromString("fraudulent_activity")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, UserSuspensionCode("fraudulent_activity"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_unauthorized_payments", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewUserSuspensionCodeFromString("unauthorized_payments")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, UserSuspensionCode("unauthorized_payments"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_previous_fraud_suspension", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewUserSuspensionCodeFromString("previous_fraud_suspension")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, UserSuspensionCode("previous_fraud_suspension"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_prohibited_business_category", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewUserSuspensionCodeFromString("prohibited_business_category")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, UserSuspensionCode("prohibited_business_category"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_unverifiable_business", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewUserSuspensionCodeFromString("unverifiable_business")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, UserSuspensionCode("unverifiable_business"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_unverifiable_fulfillment", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewUserSuspensionCodeFromString("unverifiable_fulfillment")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, UserSuspensionCode("unverifiable_fulfillment"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_sanctions", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewUserSuspensionCodeFromString("sanctions")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, UserSuspensionCode("sanctions"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_unsupported_jurisdiction", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewUserSuspensionCodeFromString("unsupported_jurisdiction")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, UserSuspensionCode("unsupported_jurisdiction"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_prohibited_content", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewUserSuspensionCodeFromString("prohibited_content")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, UserSuspensionCode("prohibited_content"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_intellectual_property_infringement", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewUserSuspensionCodeFromString("intellectual_property_infringement")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, UserSuspensionCode("intellectual_property_infringement"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_scamming_or_deceptive_practices", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewUserSuspensionCodeFromString("scamming_or_deceptive_practices")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, UserSuspensionCode("scamming_or_deceptive_practices"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_excessive_dispute_rate", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewUserSuspensionCodeFromString("excessive_dispute_rate")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, UserSuspensionCode("excessive_dispute_rate"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_tax_authority_order", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewUserSuspensionCodeFromString("tax_authority_order")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, UserSuspensionCode("tax_authority_order"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_platform_request", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewUserSuspensionCodeFromString("platform_request")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, UserSuspensionCode("platform_request"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_former_employee", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewUserSuspensionCodeFromString("former_employee")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, UserSuspensionCode("former_employee"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_Invalid", func(t *testing.T) {
+		_, err := NewUserSuspensionCodeFromString("invalid_value_that_does_not_exist")
+		assert.Error(t, err)
+	})
+
+	t.Run("Ptr", func(t *testing.T) {
+		val, err := NewUserSuspensionCodeFromString("fraudulent_activity")
 		assert.NoError(t, err)
 		ptr := val.Ptr()
 		assert.NotNil(t, ptr)

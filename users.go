@@ -381,14 +381,16 @@ var (
 	userFieldProfilePicture                    = big.NewInt(1 << 17)
 	userFieldSocialLinks                       = big.NewInt(1 << 18)
 	userFieldState                             = big.NewInt(1 << 19)
-	userFieldTotalUsd                          = big.NewInt(1 << 20)
-	userFieldTrading                           = big.NewInt(1 << 21)
-	userFieldUsername                          = big.NewInt(1 << 22)
-	userFieldVerification                      = big.NewInt(1 << 23)
-	userFieldVerifiedAt                        = big.NewInt(1 << 24)
-	userFieldWhopPartnerEnabledAt              = big.NewInt(1 << 25)
-	userFieldWhopPartnerOnboardedAccountsCount = big.NewInt(1 << 26)
-	userFieldWhopPartnerVerifiedAt             = big.NewInt(1 << 27)
+	userFieldSuspended                         = big.NewInt(1 << 20)
+	userFieldSuspensionCode                    = big.NewInt(1 << 21)
+	userFieldTotalUsd                          = big.NewInt(1 << 22)
+	userFieldTrading                           = big.NewInt(1 << 23)
+	userFieldUsername                          = big.NewInt(1 << 24)
+	userFieldVerification                      = big.NewInt(1 << 25)
+	userFieldVerifiedAt                        = big.NewInt(1 << 26)
+	userFieldWhopPartnerEnabledAt              = big.NewInt(1 << 27)
+	userFieldWhopPartnerOnboardedAccountsCount = big.NewInt(1 << 28)
+	userFieldWhopPartnerVerifiedAt             = big.NewInt(1 << 29)
 )
 
 // userNullableFields maps the wire names of User's nullable fields (required or optional) to their field bits.
@@ -406,6 +408,8 @@ var userNullableFields = map[string]*big.Int{
 	"level":                                 userFieldLevel,
 	"name":                                  userFieldName,
 	"state":                                 userFieldState,
+	"suspended":                             userFieldSuspended,
+	"suspension_code":                       userFieldSuspensionCode,
 	"total_usd":                             userFieldTotalUsd,
 	"trading":                               userFieldTrading,
 	"verified_at":                           userFieldVerifiedAt,
@@ -452,6 +456,10 @@ type User struct {
 	SocialLinks    []*UserSocialLink   `json:"social_links" url:"social_links"`
 	// The user's state or region, derived from their IP address. `null` when unknown or the user turned off location sharing.
 	State *string `json:"state,omitempty" url:"state,omitempty"`
+	// Whether Whop suspended the user's account. The API refuses most writes from a suspended user. Populated only on the self view (retrieved with the reserved id `me`) for callers with the `user:email:read` scope. `null` otherwise.
+	Suspended *bool `json:"suspended,omitempty" url:"suspended,omitempty"`
+	// Why Whop suspended the user's account. Populated only on the self view (retrieved with the reserved id `me`) for callers with the `user:email:read` scope. `null` otherwise, when the account is not suspended, or when the suspension has no current code.
+	SuspensionCode *UserSuspensionCode `json:"suspension_code,omitempty" url:"suspension_code,omitempty"`
 	// Total USD value of the user's personal holdings in `balances`, across those with known exchange rates. Computed only on the self view (retrieved with the reserved id `me`) for callers with balance-read scope; `null` otherwise, when `include_balance=false`, or when the balance source is unavailable.
 	TotalUsd *string `json:"total_usd,omitempty" url:"total_usd,omitempty"`
 	// The trading account address, a snapshot of its margin and open positions, and its WebSocket subscriptions. Opt in with `include_trading=true` when retrieving `me`. `null` otherwise, without trading permission, or without an Ethereum wallet.
@@ -614,6 +622,20 @@ func (u *User) GetState() *string {
 		return nil
 	}
 	return u.State
+}
+
+func (u *User) GetSuspended() *bool {
+	if u == nil {
+		return nil
+	}
+	return u.Suspended
+}
+
+func (u *User) GetSuspensionCode() *UserSuspensionCode {
+	if u == nil {
+		return nil
+	}
+	return u.SuspensionCode
 }
 
 func (u *User) GetTotalUsd() *string {
@@ -826,6 +848,20 @@ func (u *User) SetSocialLinks(socialLinks []*UserSocialLink) {
 func (u *User) SetState(state *string) {
 	u.State = state
 	u.require(userFieldState)
+}
+
+// SetSuspended sets the Suspended field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *User) SetSuspended(suspended *bool) {
+	u.Suspended = suspended
+	u.require(userFieldSuspended)
+}
+
+// SetSuspensionCode sets the SuspensionCode field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *User) SetSuspensionCode(suspensionCode *UserSuspensionCode) {
+	u.SuspensionCode = suspensionCode
+	u.require(userFieldSuspensionCode)
 }
 
 // SetTotalUsd sets the TotalUsd field and marks it as non-optional;
@@ -2955,6 +2991,68 @@ func NewUserSocialLinkWebsiteFromString(s string) (UserSocialLinkWebsite, error)
 }
 
 func (u UserSocialLinkWebsite) Ptr() *UserSocialLinkWebsite {
+	return &u
+}
+
+// Why Whop suspended the user's account. Populated only on the self view (retrieved with the reserved id `me`) for callers with the `user:email:read` scope. `null` otherwise, when the account is not suspended, or when the suspension has no current code.
+type UserSuspensionCode string
+
+const (
+	UserSuspensionCodeFraudulentActivity               UserSuspensionCode = "fraudulent_activity"
+	UserSuspensionCodeUnauthorizedPayments             UserSuspensionCode = "unauthorized_payments"
+	UserSuspensionCodePreviousFraudSuspension          UserSuspensionCode = "previous_fraud_suspension"
+	UserSuspensionCodeProhibitedBusinessCategory       UserSuspensionCode = "prohibited_business_category"
+	UserSuspensionCodeUnverifiableBusiness             UserSuspensionCode = "unverifiable_business"
+	UserSuspensionCodeUnverifiableFulfillment          UserSuspensionCode = "unverifiable_fulfillment"
+	UserSuspensionCodeSanctions                        UserSuspensionCode = "sanctions"
+	UserSuspensionCodeUnsupportedJurisdiction          UserSuspensionCode = "unsupported_jurisdiction"
+	UserSuspensionCodeProhibitedContent                UserSuspensionCode = "prohibited_content"
+	UserSuspensionCodeIntellectualPropertyInfringement UserSuspensionCode = "intellectual_property_infringement"
+	UserSuspensionCodeScammingOrDeceptivePractices     UserSuspensionCode = "scamming_or_deceptive_practices"
+	UserSuspensionCodeExcessiveDisputeRate             UserSuspensionCode = "excessive_dispute_rate"
+	UserSuspensionCodeTaxAuthorityOrder                UserSuspensionCode = "tax_authority_order"
+	UserSuspensionCodePlatformRequest                  UserSuspensionCode = "platform_request"
+	UserSuspensionCodeFormerEmployee                   UserSuspensionCode = "former_employee"
+)
+
+func NewUserSuspensionCodeFromString(s string) (UserSuspensionCode, error) {
+	switch s {
+	case "fraudulent_activity":
+		return UserSuspensionCodeFraudulentActivity, nil
+	case "unauthorized_payments":
+		return UserSuspensionCodeUnauthorizedPayments, nil
+	case "previous_fraud_suspension":
+		return UserSuspensionCodePreviousFraudSuspension, nil
+	case "prohibited_business_category":
+		return UserSuspensionCodeProhibitedBusinessCategory, nil
+	case "unverifiable_business":
+		return UserSuspensionCodeUnverifiableBusiness, nil
+	case "unverifiable_fulfillment":
+		return UserSuspensionCodeUnverifiableFulfillment, nil
+	case "sanctions":
+		return UserSuspensionCodeSanctions, nil
+	case "unsupported_jurisdiction":
+		return UserSuspensionCodeUnsupportedJurisdiction, nil
+	case "prohibited_content":
+		return UserSuspensionCodeProhibitedContent, nil
+	case "intellectual_property_infringement":
+		return UserSuspensionCodeIntellectualPropertyInfringement, nil
+	case "scamming_or_deceptive_practices":
+		return UserSuspensionCodeScammingOrDeceptivePractices, nil
+	case "excessive_dispute_rate":
+		return UserSuspensionCodeExcessiveDisputeRate, nil
+	case "tax_authority_order":
+		return UserSuspensionCodeTaxAuthorityOrder, nil
+	case "platform_request":
+		return UserSuspensionCodePlatformRequest, nil
+	case "former_employee":
+		return UserSuspensionCodeFormerEmployee, nil
+	}
+	var t UserSuspensionCode
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (u UserSuspensionCode) Ptr() *UserSuspensionCode {
 	return &u
 }
 
