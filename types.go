@@ -33520,25 +33520,27 @@ var (
 	ledgerActivitySourceFieldFeeType             = big.NewInt(1 << 11)
 	ledgerActivitySourceFieldFromAmount          = big.NewInt(1 << 12)
 	ledgerActivitySourceFieldFromCurrency        = big.NewInt(1 << 13)
-	ledgerActivitySourceFieldID                  = big.NewInt(1 << 14)
-	ledgerActivitySourceFieldNotes               = big.NewInt(1 << 15)
-	ledgerActivitySourceFieldObject              = big.NewInt(1 << 16)
-	ledgerActivitySourceFieldPayerName           = big.NewInt(1 << 17)
-	ledgerActivitySourceFieldPaymentAmount       = big.NewInt(1 << 18)
-	ledgerActivitySourceFieldPaymentMethodType   = big.NewInt(1 << 19)
-	ledgerActivitySourceFieldPaymentProcessor    = big.NewInt(1 << 20)
-	ledgerActivitySourceFieldPayoutAmount        = big.NewInt(1 << 21)
-	ledgerActivitySourceFieldPayoutDestination   = big.NewInt(1 << 22)
-	ledgerActivitySourceFieldPayoutTokenNickname = big.NewInt(1 << 23)
-	ledgerActivitySourceFieldReason              = big.NewInt(1 << 24)
-	ledgerActivitySourceFieldRiskReviewHold      = big.NewInt(1 << 25)
-	ledgerActivitySourceFieldSenderAddress       = big.NewInt(1 << 26)
-	ledgerActivitySourceFieldStatus              = big.NewInt(1 << 27)
-	ledgerActivitySourceFieldTitle               = big.NewInt(1 << 28)
-	ledgerActivitySourceFieldToAmount            = big.NewInt(1 << 29)
-	ledgerActivitySourceFieldToCurrency          = big.NewInt(1 << 30)
-	ledgerActivitySourceFieldTraceCode           = big.NewInt(1 << 31)
-	ledgerActivitySourceFieldTxHash              = big.NewInt(1 << 32)
+	ledgerActivitySourceFieldHasMorePaymentIDs   = big.NewInt(1 << 14)
+	ledgerActivitySourceFieldID                  = big.NewInt(1 << 15)
+	ledgerActivitySourceFieldNotes               = big.NewInt(1 << 16)
+	ledgerActivitySourceFieldObject              = big.NewInt(1 << 17)
+	ledgerActivitySourceFieldPayerName           = big.NewInt(1 << 18)
+	ledgerActivitySourceFieldPaymentAmount       = big.NewInt(1 << 19)
+	ledgerActivitySourceFieldPaymentIDs          = big.NewInt(1 << 20)
+	ledgerActivitySourceFieldPaymentMethodType   = big.NewInt(1 << 21)
+	ledgerActivitySourceFieldPaymentProcessor    = big.NewInt(1 << 22)
+	ledgerActivitySourceFieldPayoutAmount        = big.NewInt(1 << 23)
+	ledgerActivitySourceFieldPayoutDestination   = big.NewInt(1 << 24)
+	ledgerActivitySourceFieldPayoutTokenNickname = big.NewInt(1 << 25)
+	ledgerActivitySourceFieldReason              = big.NewInt(1 << 26)
+	ledgerActivitySourceFieldRiskReviewHold      = big.NewInt(1 << 27)
+	ledgerActivitySourceFieldSenderAddress       = big.NewInt(1 << 28)
+	ledgerActivitySourceFieldStatus              = big.NewInt(1 << 29)
+	ledgerActivitySourceFieldTitle               = big.NewInt(1 << 30)
+	ledgerActivitySourceFieldToAmount            = big.NewInt(1 << 31)
+	ledgerActivitySourceFieldToCurrency          = big.NewInt(1 << 32)
+	ledgerActivitySourceFieldTraceCode           = big.NewInt(1 << 33)
+	ledgerActivitySourceFieldTxHash              = big.NewInt(1 << 34)
 )
 
 // ledgerActivitySourceNullableFields maps the wire names of LedgerActivitySource's nullable fields (required or optional) to their field bits.
@@ -33605,7 +33607,9 @@ type LedgerActivitySource struct {
 	FromAmount *string `json:"from_amount,omitempty" url:"from_amount,omitempty"`
 	// Lowercase currency code converted from (swap sources only).
 	FromCurrency *string `json:"from_currency,omitempty" url:"from_currency,omitempty"`
-	ID           string  `json:"id" url:"id"`
+	// Whether the settlement moved more payments than `payment_ids` lists. Present only on settlement sources in `financial_activity.funds_available`.
+	HasMorePaymentIDs *bool  `json:"has_more_payment_ids,omitempty" url:"has_more_payment_ids,omitempty"`
+	ID                string `json:"id" url:"id"`
 	// Memo attached to the transfer, payout, or bank_deposit source, or null when none was provided (on payout sources requires payout:withdrawal:read).
 	Notes  *string `json:"notes,omitempty" url:"notes,omitempty"`
 	Object string  `json:"object" url:"object"`
@@ -33613,6 +33617,8 @@ type LedgerActivitySource struct {
 	PayerName *string `json:"payer_name,omitempty" url:"payer_name,omitempty"`
 	// Total charged by the payment source.
 	PaymentAmount *Money `json:"payment_amount,omitempty" url:"payment_amount,omitempty"`
+	// IDs of the payments whose funds this settlement moved to the available balance, prefixed `pay_`, up to 1,000. Present only on settlement sources in `financial_activity.funds_available`.
+	PaymentIDs []string `json:"payment_ids,omitempty" url:"payment_ids,omitempty"`
 	// Payment method used by the payment source. On bank_deposit sources, the transfer rail: `wire`, `ach`, or `rtp`.
 	PaymentMethodType *string `json:"payment_method_type,omitempty" url:"payment_method_type,omitempty"`
 	// Processor used by the payment source.
@@ -33748,6 +33754,13 @@ func (l *LedgerActivitySource) GetFromCurrency() *string {
 	return l.FromCurrency
 }
 
+func (l *LedgerActivitySource) GetHasMorePaymentIDs() *bool {
+	if l == nil {
+		return nil
+	}
+	return l.HasMorePaymentIDs
+}
+
 func (l *LedgerActivitySource) GetID() string {
 	if l == nil {
 		return ""
@@ -33781,6 +33794,13 @@ func (l *LedgerActivitySource) GetPaymentAmount() *Money {
 		return nil
 	}
 	return l.PaymentAmount
+}
+
+func (l *LedgerActivitySource) GetPaymentIDs() []string {
+	if l == nil {
+		return nil
+	}
+	return l.PaymentIDs
 }
 
 func (l *LedgerActivitySource) GetPaymentMethodType() *string {
@@ -33995,6 +34015,13 @@ func (l *LedgerActivitySource) SetFromCurrency(fromCurrency *string) {
 	l.require(ledgerActivitySourceFieldFromCurrency)
 }
 
+// SetHasMorePaymentIDs sets the HasMorePaymentIDs field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *LedgerActivitySource) SetHasMorePaymentIDs(hasMorePaymentIDs *bool) {
+	l.HasMorePaymentIDs = hasMorePaymentIDs
+	l.require(ledgerActivitySourceFieldHasMorePaymentIDs)
+}
+
 // SetID sets the ID field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
 func (l *LedgerActivitySource) SetID(id string) {
@@ -34028,6 +34055,13 @@ func (l *LedgerActivitySource) SetPayerName(payerName *string) {
 func (l *LedgerActivitySource) SetPaymentAmount(paymentAmount *Money) {
 	l.PaymentAmount = paymentAmount
 	l.require(ledgerActivitySourceFieldPaymentAmount)
+}
+
+// SetPaymentIDs sets the PaymentIDs field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *LedgerActivitySource) SetPaymentIDs(paymentIDs []string) {
+	l.PaymentIDs = paymentIDs
+	l.require(ledgerActivitySourceFieldPaymentIDs)
 }
 
 // SetPaymentMethodType sets the PaymentMethodType field and marks it as non-optional;

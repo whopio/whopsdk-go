@@ -62463,6 +62463,14 @@ func TestSettersLedgerActivitySource(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetHasMorePaymentIDs", func(t *testing.T) {
+		obj := &LedgerActivitySource{}
+		var fernTestValueHasMorePaymentIDs *bool
+		obj.SetHasMorePaymentIDs(fernTestValueHasMorePaymentIDs)
+		assert.Equal(t, fernTestValueHasMorePaymentIDs, obj.HasMorePaymentIDs)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 	t.Run("SetID", func(t *testing.T) {
 		obj := &LedgerActivitySource{}
 		var fernTestValueID string
@@ -62500,6 +62508,14 @@ func TestSettersLedgerActivitySource(t *testing.T) {
 		var fernTestValuePaymentAmount *Money
 		obj.SetPaymentAmount(fernTestValuePaymentAmount)
 		assert.Equal(t, fernTestValuePaymentAmount, obj.PaymentAmount)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetPaymentIDs", func(t *testing.T) {
+		obj := &LedgerActivitySource{}
+		var fernTestValuePaymentIDs []string
+		obj.SetPaymentIDs(fernTestValuePaymentIDs)
+		assert.Equal(t, fernTestValuePaymentIDs, obj.PaymentIDs)
 		assert.NotNil(t, obj.explicitFields)
 	})
 
@@ -63080,6 +63096,39 @@ func TestGettersLedgerActivitySource(t *testing.T) {
 		_ = obj.GetFromCurrency() // Should return zero value
 	})
 
+	t.Run("GetHasMorePaymentIDs", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &LedgerActivitySource{}
+		var expected *bool
+		obj.HasMorePaymentIDs = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetHasMorePaymentIDs(), "getter should return the property value")
+	})
+
+	t.Run("GetHasMorePaymentIDs_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &LedgerActivitySource{}
+		obj.HasMorePaymentIDs = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetHasMorePaymentIDs(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetHasMorePaymentIDs_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *LedgerActivitySource
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetHasMorePaymentIDs() // Should return zero value
+	})
+
 	t.Run("GetID", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
@@ -63223,6 +63272,39 @@ func TestGettersLedgerActivitySource(t *testing.T) {
 			}
 		}()
 		_ = obj.GetPaymentAmount() // Should return zero value
+	})
+
+	t.Run("GetPaymentIDs", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &LedgerActivitySource{}
+		var expected []string
+		obj.PaymentIDs = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetPaymentIDs(), "getter should return the property value")
+	})
+
+	t.Run("GetPaymentIDs_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &LedgerActivitySource{}
+		obj.PaymentIDs = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetPaymentIDs(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetPaymentIDs_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *LedgerActivitySource
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetPaymentIDs() // Should return zero value
 	})
 
 	t.Run("GetPaymentMethodType", func(t *testing.T) {
@@ -64124,6 +64206,37 @@ func TestSettersMarkExplicitLedgerActivitySource(t *testing.T) {
 		// It verifies that setting a field via setter allows successful JSON round-trip
 	})
 
+	t.Run("SetHasMorePaymentIDs_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &LedgerActivitySource{}
+		var fernTestValueHasMorePaymentIDs *bool
+
+		// Act
+		obj.SetHasMorePaymentIDs(fernTestValueHasMorePaymentIDs)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
 	t.Run("SetID_MarksExplicit", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
@@ -64256,6 +64369,37 @@ func TestSettersMarkExplicitLedgerActivitySource(t *testing.T) {
 
 		// Act
 		obj.SetPaymentAmount(fernTestValuePaymentAmount)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetPaymentIDs_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &LedgerActivitySource{}
+		var fernTestValuePaymentIDs []string
+
+		// Act
+		obj.SetPaymentIDs(fernTestValuePaymentIDs)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
