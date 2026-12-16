@@ -49,23 +49,24 @@ func (d *DeletePaymentMethodRequest) SetMemberID(memberID *string) {
 }
 
 var (
-	listPaymentMethodsRequestFieldMemberID           = big.NewInt(1 << 0)
-	listPaymentMethodsRequestFieldAccountID          = big.NewInt(1 << 1)
-	listPaymentMethodsRequestFieldCreatedBefore      = big.NewInt(1 << 2)
-	listPaymentMethodsRequestFieldCreatedAfter       = big.NewInt(1 << 3)
-	listPaymentMethodsRequestFieldFutureUsage        = big.NewInt(1 << 4)
-	listPaymentMethodsRequestFieldPaymentMethodTypes = big.NewInt(1 << 5)
-	listPaymentMethodsRequestFieldCardBrands         = big.NewInt(1 << 6)
-	listPaymentMethodsRequestFieldCardFundingTypes   = big.NewInt(1 << 7)
-	listPaymentMethodsRequestFieldHasPayerDocument   = big.NewInt(1 << 8)
-	listPaymentMethodsRequestFieldExpired            = big.NewInt(1 << 9)
-	listPaymentMethodsRequestFieldBroken             = big.NewInt(1 << 10)
-	listPaymentMethodsRequestFieldOrder              = big.NewInt(1 << 11)
-	listPaymentMethodsRequestFieldDirection          = big.NewInt(1 << 12)
-	listPaymentMethodsRequestFieldFirst              = big.NewInt(1 << 13)
-	listPaymentMethodsRequestFieldAfter              = big.NewInt(1 << 14)
-	listPaymentMethodsRequestFieldLast               = big.NewInt(1 << 15)
-	listPaymentMethodsRequestFieldBefore             = big.NewInt(1 << 16)
+	listPaymentMethodsRequestFieldMemberID            = big.NewInt(1 << 0)
+	listPaymentMethodsRequestFieldAccountID           = big.NewInt(1 << 1)
+	listPaymentMethodsRequestFieldCreatedBefore       = big.NewInt(1 << 2)
+	listPaymentMethodsRequestFieldCreatedAfter        = big.NewInt(1 << 3)
+	listPaymentMethodsRequestFieldFutureUsage         = big.NewInt(1 << 4)
+	listPaymentMethodsRequestFieldPaymentMethodTypes  = big.NewInt(1 << 5)
+	listPaymentMethodsRequestFieldCardBrands          = big.NewInt(1 << 6)
+	listPaymentMethodsRequestFieldCardFundingTypes    = big.NewInt(1 << 7)
+	listPaymentMethodsRequestFieldHasPayerDocument    = big.NewInt(1 << 8)
+	listPaymentMethodsRequestFieldBillingAddressLevel = big.NewInt(1 << 9)
+	listPaymentMethodsRequestFieldExpired             = big.NewInt(1 << 10)
+	listPaymentMethodsRequestFieldBroken              = big.NewInt(1 << 11)
+	listPaymentMethodsRequestFieldOrder               = big.NewInt(1 << 12)
+	listPaymentMethodsRequestFieldDirection           = big.NewInt(1 << 13)
+	listPaymentMethodsRequestFieldFirst               = big.NewInt(1 << 14)
+	listPaymentMethodsRequestFieldAfter               = big.NewInt(1 << 15)
+	listPaymentMethodsRequestFieldLast                = big.NewInt(1 << 16)
+	listPaymentMethodsRequestFieldBefore              = big.NewInt(1 << 17)
 )
 
 type ListPaymentMethodsRequest struct {
@@ -87,6 +88,8 @@ type ListPaymentMethodsRequest struct {
 	CardFundingTypes []*CardFundingTypes `json:"-" url:"card_funding_types,omitempty"`
 	// Filter cards by whether they have the payer identity document that their payment provider requires. Payment methods that are not cards are not filtered.
 	HasPayerDocument *bool `json:"-" url:"has_payer_document,omitempty"`
+	// Only cards whose saved billing address meets this level. Pass the `billing_address_collection` of the checkout session. `minimal` needs a country, and a postal code if the country uses postal codes. `full` also needs the complete address for that country. In a country where cards need no full billing address, `full` is the same as `minimal`. `none` keeps every card. Payment methods that are not cards are not filtered.
+	BillingAddressLevel *ListPaymentMethodsRequestBillingAddressLevel `json:"-" url:"billing_address_level,omitempty"`
 	// Filter by expiry. Only a card can expire. `false` keeps every payment method that is not past its expiration month, and `true` returns only expired cards.
 	Expired *bool `json:"-" url:"expired,omitempty"`
 	// Filter by whether the saved payment method can no longer be charged, such as a vault entry that its provider closed.
@@ -178,6 +181,13 @@ func (l *ListPaymentMethodsRequest) SetCardFundingTypes(cardFundingTypes []*Card
 func (l *ListPaymentMethodsRequest) SetHasPayerDocument(hasPayerDocument *bool) {
 	l.HasPayerDocument = hasPayerDocument
 	l.require(listPaymentMethodsRequestFieldHasPayerDocument)
+}
+
+// SetBillingAddressLevel sets the BillingAddressLevel field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *ListPaymentMethodsRequest) SetBillingAddressLevel(billingAddressLevel *ListPaymentMethodsRequestBillingAddressLevel) {
+	l.BillingAddressLevel = billingAddressLevel
+	l.require(listPaymentMethodsRequestFieldBillingAddressLevel)
 }
 
 // SetExpired sets the Expired field and marks it as non-optional;
@@ -2700,6 +2710,31 @@ func (d *DeletePaymentMethodResponse) String() string {
 		return value
 	}
 	return fmt.Sprintf("%#v", d)
+}
+
+type ListPaymentMethodsRequestBillingAddressLevel string
+
+const (
+	ListPaymentMethodsRequestBillingAddressLevelFull    ListPaymentMethodsRequestBillingAddressLevel = "full"
+	ListPaymentMethodsRequestBillingAddressLevelMinimal ListPaymentMethodsRequestBillingAddressLevel = "minimal"
+	ListPaymentMethodsRequestBillingAddressLevelNone    ListPaymentMethodsRequestBillingAddressLevel = "none"
+)
+
+func NewListPaymentMethodsRequestBillingAddressLevelFromString(s string) (ListPaymentMethodsRequestBillingAddressLevel, error) {
+	switch s {
+	case "full":
+		return ListPaymentMethodsRequestBillingAddressLevelFull, nil
+	case "minimal":
+		return ListPaymentMethodsRequestBillingAddressLevelMinimal, nil
+	case "none":
+		return ListPaymentMethodsRequestBillingAddressLevelNone, nil
+	}
+	var t ListPaymentMethodsRequestBillingAddressLevel
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (l ListPaymentMethodsRequestBillingAddressLevel) Ptr() *ListPaymentMethodsRequestBillingAddressLevel {
+	return &l
 }
 
 type ListPaymentMethodsRequestDirection string

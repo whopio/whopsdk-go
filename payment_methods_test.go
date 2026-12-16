@@ -167,6 +167,14 @@ func TestSettersListPaymentMethodsRequest(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetBillingAddressLevel", func(t *testing.T) {
+		obj := &ListPaymentMethodsRequest{}
+		var fernTestValueBillingAddressLevel *ListPaymentMethodsRequestBillingAddressLevel
+		obj.SetBillingAddressLevel(fernTestValueBillingAddressLevel)
+		assert.Equal(t, fernTestValueBillingAddressLevel, obj.BillingAddressLevel)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 	t.Run("SetExpired", func(t *testing.T) {
 		obj := &ListPaymentMethodsRequest{}
 		var fernTestValueExpired *bool
@@ -490,6 +498,37 @@ func TestSettersMarkExplicitListPaymentMethodsRequest(t *testing.T) {
 
 		// Act
 		obj.SetHasPayerDocument(fernTestValueHasPayerDocument)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetBillingAddressLevel_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ListPaymentMethodsRequest{}
+		var fernTestValueBillingAddressLevel *ListPaymentMethodsRequestBillingAddressLevel
+
+		// Act
+		obj.SetBillingAddressLevel(fernTestValueBillingAddressLevel)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -6665,6 +6704,42 @@ func TestEnumCardFundingTypes(t *testing.T) {
 
 	t.Run("Ptr", func(t *testing.T) {
 		val, err := NewCardFundingTypesFromString("credit")
+		assert.NoError(t, err)
+		ptr := val.Ptr()
+		assert.NotNil(t, ptr)
+		assert.Equal(t, val, *ptr)
+	})
+}
+
+func TestEnumListPaymentMethodsRequestBillingAddressLevel(t *testing.T) {
+	t.Run("NewFromString_full", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewListPaymentMethodsRequestBillingAddressLevelFromString("full")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ListPaymentMethodsRequestBillingAddressLevel("full"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_minimal", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewListPaymentMethodsRequestBillingAddressLevelFromString("minimal")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ListPaymentMethodsRequestBillingAddressLevel("minimal"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_none", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewListPaymentMethodsRequestBillingAddressLevelFromString("none")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ListPaymentMethodsRequestBillingAddressLevel("none"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_Invalid", func(t *testing.T) {
+		_, err := NewListPaymentMethodsRequestBillingAddressLevelFromString("invalid_value_that_does_not_exist")
+		assert.Error(t, err)
+	})
+
+	t.Run("Ptr", func(t *testing.T) {
+		val, err := NewListPaymentMethodsRequestBillingAddressLevelFromString("full")
 		assert.NoError(t, err)
 		ptr := val.Ptr()
 		assert.NotNil(t, ptr)

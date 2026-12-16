@@ -32061,6 +32061,14 @@ client.PaymentMethods.List(
 <dl>
 <dd>
 
+**billingAddressLevel:** `*whopsdk.ListPaymentMethodsRequestBillingAddressLevel` — Only cards whose saved billing address meets this level. Pass the `billing_address_collection` of the checkout session. `minimal` needs a country, and a postal code if the country uses postal codes. `full` also needs the complete address for that country. In a country where cards need no full billing address, `full` is the same as `minimal`. `none` keeps every card. Payment methods that are not cards are not filtered.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
 **expired:** `*bool` — Filter by expiry. Only a card can expire. `false` keeps every payment method that is not past its expiration month, and `true` returns only expired cards.
     
 </dd>
