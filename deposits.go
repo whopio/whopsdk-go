@@ -22,7 +22,7 @@ var (
 type CreateDepositsRequest struct {
 	// Amount to prefill on hosted deposit page. Crypto deposits require a $10 minimum. With `payment_method_id`, the amount in USD to charge, and required.
 	Amount *float64 `json:"amount,omitempty" url:"-"`
-	// Bank account currency to set up for the destination. A USD account is always set up. Pass `cad` once to also set up a CAD account. After that, every request returns the details of all set-up currencies.
+	// Bank account currency to set up for the destination. A USD account is always set up. Pass `cad` or `mxn` once to also set up an account in that currency. After that, every request returns the details of all set-up currencies.
 	Currency *CreateDepositsRequestCurrency `json:"currency,omitempty" url:"-"`
 	// Account ID to fund, `biz_` or `user_`. Any business resolves without authentication; a user account resolves only for that same authenticated user.
 	Destination string `json:"destination" url:"-"`
@@ -188,12 +188,13 @@ func (r *ReverseDepositsRequest) MarshalJSON() ([]byte, error) {
 	return json.Marshal(explicitMarshaler)
 }
 
-// Bank account currency to set up for the destination. A USD account is always set up. Pass `cad` once to also set up a CAD account. After that, every request returns the details of all set-up currencies.
+// Bank account currency to set up for the destination. A USD account is always set up. Pass `cad` or `mxn` once to also set up an account in that currency. After that, every request returns the details of all set-up currencies.
 type CreateDepositsRequestCurrency string
 
 const (
 	CreateDepositsRequestCurrencyUsd CreateDepositsRequestCurrency = "usd"
 	CreateDepositsRequestCurrencyCad CreateDepositsRequestCurrency = "cad"
+	CreateDepositsRequestCurrencyMxn CreateDepositsRequestCurrency = "mxn"
 )
 
 func NewCreateDepositsRequestCurrencyFromString(s string) (CreateDepositsRequestCurrency, error) {
@@ -202,6 +203,8 @@ func NewCreateDepositsRequestCurrencyFromString(s string) (CreateDepositsRequest
 		return CreateDepositsRequestCurrencyUsd, nil
 	case "cad":
 		return CreateDepositsRequestCurrencyCad, nil
+	case "mxn":
+		return CreateDepositsRequestCurrencyMxn, nil
 	}
 	var t CreateDepositsRequestCurrency
 	return "", fmt.Errorf("%s is not a valid %T", s, t)
@@ -934,6 +937,7 @@ const (
 	CreateDepositsResponseMethodsBankCurrenciesItemRailsItemFps   CreateDepositsResponseMethodsBankCurrenciesItemRailsItem = "fps"
 	CreateDepositsResponseMethodsBankCurrenciesItemRailsItemChaps CreateDepositsResponseMethodsBankCurrenciesItemRailsItem = "chaps"
 	CreateDepositsResponseMethodsBankCurrenciesItemRailsItemSwift CreateDepositsResponseMethodsBankCurrenciesItemRailsItem = "swift"
+	CreateDepositsResponseMethodsBankCurrenciesItemRailsItemSpei  CreateDepositsResponseMethodsBankCurrenciesItemRailsItem = "spei"
 )
 
 func NewCreateDepositsResponseMethodsBankCurrenciesItemRailsItemFromString(s string) (CreateDepositsResponseMethodsBankCurrenciesItemRailsItem, error) {
@@ -950,6 +954,8 @@ func NewCreateDepositsResponseMethodsBankCurrenciesItemRailsItemFromString(s str
 		return CreateDepositsResponseMethodsBankCurrenciesItemRailsItemChaps, nil
 	case "swift":
 		return CreateDepositsResponseMethodsBankCurrenciesItemRailsItemSwift, nil
+	case "spei":
+		return CreateDepositsResponseMethodsBankCurrenciesItemRailsItemSpei, nil
 	}
 	var t CreateDepositsResponseMethodsBankCurrenciesItemRailsItem
 	return "", fmt.Errorf("%s is not a valid %T", s, t)

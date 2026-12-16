@@ -3808,6 +3808,13 @@ func TestEnumCreateDepositsRequestCurrency(t *testing.T) {
 		assert.Equal(t, CreateDepositsRequestCurrency("cad"), val, "enum value should match expected wire value")
 	})
 
+	t.Run("NewFromString_mxn", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewCreateDepositsRequestCurrencyFromString("mxn")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, CreateDepositsRequestCurrency("mxn"), val, "enum value should match expected wire value")
+	})
+
 	t.Run("NewFromString_Invalid", func(t *testing.T) {
 		_, err := NewCreateDepositsRequestCurrencyFromString("invalid_value_that_does_not_exist")
 		assert.Error(t, err)
@@ -3863,6 +3870,13 @@ func TestEnumCreateDepositsResponseMethodsBankCurrenciesItemRailsItem(t *testing
 		val, err := NewCreateDepositsResponseMethodsBankCurrenciesItemRailsItemFromString("swift")
 		assert.NoError(t, err, "valid enum value should not return error")
 		assert.Equal(t, CreateDepositsResponseMethodsBankCurrenciesItemRailsItem("swift"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_spei", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewCreateDepositsResponseMethodsBankCurrenciesItemRailsItemFromString("spei")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, CreateDepositsResponseMethodsBankCurrenciesItemRailsItem("spei"), val, "enum value should match expected wire value")
 	})
 
 	t.Run("NewFromString_Invalid", func(t *testing.T) {
