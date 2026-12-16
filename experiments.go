@@ -1198,7 +1198,7 @@ type ExperimentArmResults struct {
 	Params map[string]*string `json:"params,omitempty" url:"params,omitempty"`
 	// How many entered the measure on this arm, such as the visitors shown this version for a funnel. `null` when the measure has no such count.
 	SampleSize *int `json:"sample_size,omitempty" url:"sample_size,omitempty"`
-	// Whether `lift_confidence_interval` excludes zero, so the lift is unlikely to be noise. `false` while the interval is unknown. `null` on the control.
+	// Whether the change is statistically significant. If the control has no conversions, this tests the absolute change in conversion rate. Otherwise, `lift_confidence_interval` must exclude zero. `false` for insufficient data. `null` on the control.
 	StatisticallySignificant *bool `json:"statistically_significant,omitempty" url:"statistically_significant,omitempty"`
 	// The measure on this arm, in the reading's unit. `null` when unknown.
 	Value *float64 `json:"value,omitempty" url:"value,omitempty"`
