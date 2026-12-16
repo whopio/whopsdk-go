@@ -856,15 +856,16 @@ var (
 	invoiceFieldScheduledChargeAt          = big.NewInt(1 << 31)
 	invoiceFieldScheduledCollectionMethod  = big.NewInt(1 << 32)
 	invoiceFieldScheduledSendAt            = big.NewInt(1 << 33)
-	invoiceFieldSendsOnDueDate             = big.NewInt(1 << 34)
-	invoiceFieldStatus                     = big.NewInt(1 << 35)
-	invoiceFieldSubscriptionStartsAt       = big.NewInt(1 << 36)
-	invoiceFieldSubtotal                   = big.NewInt(1 << 37)
-	invoiceFieldTaxAmount                  = big.NewInt(1 << 38)
-	invoiceFieldTimeZone                   = big.NewInt(1 << 39)
-	invoiceFieldTotal                      = big.NewInt(1 << 40)
-	invoiceFieldTotalsStatus               = big.NewInt(1 << 41)
-	invoiceFieldUpdatedAt                  = big.NewInt(1 << 42)
+	invoiceFieldScheduledSendError         = big.NewInt(1 << 34)
+	invoiceFieldSendsOnDueDate             = big.NewInt(1 << 35)
+	invoiceFieldStatus                     = big.NewInt(1 << 36)
+	invoiceFieldSubscriptionStartsAt       = big.NewInt(1 << 37)
+	invoiceFieldSubtotal                   = big.NewInt(1 << 38)
+	invoiceFieldTaxAmount                  = big.NewInt(1 << 39)
+	invoiceFieldTimeZone                   = big.NewInt(1 << 40)
+	invoiceFieldTotal                      = big.NewInt(1 << 41)
+	invoiceFieldTotalsStatus               = big.NewInt(1 << 42)
+	invoiceFieldUpdatedAt                  = big.NewInt(1 << 43)
 )
 
 // invoiceNullableFields maps the wire names of Invoice's nullable fields (required or optional) to their field bits.
@@ -888,6 +889,7 @@ var invoiceNullableFields = map[string]*big.Int{
 	"scheduled_charge_at":          invoiceFieldScheduledChargeAt,
 	"scheduled_collection_method":  invoiceFieldScheduledCollectionMethod,
 	"scheduled_send_at":            invoiceFieldScheduledSendAt,
+	"scheduled_send_error":         invoiceFieldScheduledSendError,
 	"subscription_starts_at":       invoiceFieldSubscriptionStartsAt,
 	"tax_amount":                   invoiceFieldTaxAmount,
 }
@@ -940,7 +942,9 @@ type Invoice struct {
 	// The `collection_method` a draft's scheduled send applies when it fires. `null` when the draft has no scheduled send or it was scheduled without one, and once the invoice is issued.
 	ScheduledCollectionMethod *InvoiceScheduledCollectionMethod `json:"scheduled_collection_method,omitempty" url:"scheduled_collection_method,omitempty"`
 	ScheduledSendAt           *string                           `json:"scheduled_send_at,omitempty" url:"scheduled_send_at,omitempty"`
-	// Whether this draft is issued automatically when its `due_at` arrives. Issuing it charges its `payment_method_id`, or emails its payment link to its `recipient_emails`. `false` for an invoice that is not a draft, for a draft with a scheduled send, and for a draft sent as a quote. `false` while sending the draft would fail for missing recipients or an unavailable payment link. `false` for a draft that had no future `due_at` when it was last saved. `false` for a draft created before 2026-11-12T22:00:00Z.
+	// Why a scheduled draft could not be sent. Null without invoice read permission, before failure, after issuance, or after scheduling it again.
+	ScheduledSendError *InvoiceScheduledSendError `json:"scheduled_send_error,omitempty" url:"scheduled_send_error,omitempty"`
+	// Whether this draft is issued automatically when its `due_at` arrives. Issuing it charges its `payment_method_id`, or emails its payment link to its `recipient_emails`. `false` for an invoice that is not a draft, for a draft with a scheduled send, and for a draft sent as a quote. `false` while sending the draft would fail for missing recipients or an unavailable payment link. `false` after a scheduled send fails, until you send the draft or schedule it again. `false` for a draft that had no future `due_at` when it was last saved. `false` for a draft created before 2026-11-12T22:00:00Z.
 	SendsOnDueDate bool          `json:"sends_on_due_date" url:"sends_on_due_date"`
 	Status         InvoiceStatus `json:"status" url:"status"`
 	// When the first billing period of the invoice's recurring items starts, as an ISO 8601 timestamp. Renewals count from this moment. `null` starts the period when the invoice is paid, and so does a time that has passed by then. An invoice with a start date skips its variants' free trial. With `charge_at_subscription_start`, the subscription and its access begin at this moment instead.
@@ -1198,6 +1202,13 @@ func (i *Invoice) GetScheduledSendAt() *string {
 		return nil
 	}
 	return i.ScheduledSendAt
+}
+
+func (i *Invoice) GetScheduledSendError() *InvoiceScheduledSendError {
+	if i == nil {
+		return nil
+	}
+	return i.ScheduledSendError
 }
 
 func (i *Invoice) GetSendsOnDueDate() bool {
@@ -1515,6 +1526,13 @@ func (i *Invoice) SetScheduledCollectionMethod(scheduledCollectionMethod *Invoic
 func (i *Invoice) SetScheduledSendAt(scheduledSendAt *string) {
 	i.ScheduledSendAt = scheduledSendAt
 	i.require(invoiceFieldScheduledSendAt)
+}
+
+// SetScheduledSendError sets the ScheduledSendError field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *Invoice) SetScheduledSendError(scheduledSendError *InvoiceScheduledSendError) {
+	i.ScheduledSendError = scheduledSendError
+	i.require(invoiceFieldScheduledSendError)
 }
 
 // SetSendsOnDueDate sets the SendsOnDueDate field and marks it as non-optional;
@@ -2343,6 +2361,110 @@ func NewInvoiceScheduledCollectionMethodFromString(s string) (InvoiceScheduledCo
 
 func (i InvoiceScheduledCollectionMethod) Ptr() *InvoiceScheduledCollectionMethod {
 	return &i
+}
+
+var (
+	invoiceScheduledSendErrorFieldCode    = big.NewInt(1 << 0)
+	invoiceScheduledSendErrorFieldMessage = big.NewInt(1 << 1)
+)
+
+type InvoiceScheduledSendError struct {
+	// Code for the failed send.
+	Code string `json:"code" url:"code"`
+	// Why the send failed, in the language of the request.
+	Message string `json:"message" url:"message"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (i *InvoiceScheduledSendError) GetCode() string {
+	if i == nil {
+		return ""
+	}
+	return i.Code
+}
+
+func (i *InvoiceScheduledSendError) GetMessage() string {
+	if i == nil {
+		return ""
+	}
+	return i.Message
+}
+
+func (i *InvoiceScheduledSendError) GetExtraProperties() map[string]interface{} {
+	if i == nil {
+		return nil
+	}
+	return i.extraProperties
+}
+
+func (i *InvoiceScheduledSendError) require(field *big.Int) {
+	next := new(big.Int)
+	if i.explicitFields != nil {
+		next.Set(i.explicitFields)
+	}
+	next.Or(next, field)
+	i.explicitFields = next
+}
+
+// SetCode sets the Code field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *InvoiceScheduledSendError) SetCode(code string) {
+	i.Code = code
+	i.require(invoiceScheduledSendErrorFieldCode)
+}
+
+// SetMessage sets the Message field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *InvoiceScheduledSendError) SetMessage(message string) {
+	i.Message = message
+	i.require(invoiceScheduledSendErrorFieldMessage)
+}
+
+func (i *InvoiceScheduledSendError) UnmarshalJSON(data []byte) error {
+	type unmarshaler InvoiceScheduledSendError
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*i = InvoiceScheduledSendError(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *i)
+	if err != nil {
+		return err
+	}
+	i.extraProperties = extraProperties
+	i.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (i *InvoiceScheduledSendError) MarshalJSON() ([]byte, error) {
+	type embed InvoiceScheduledSendError
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*i),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, i.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (i *InvoiceScheduledSendError) String() string {
+	if i == nil {
+		return "<nil>"
+	}
+	if len(i.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(i.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(i); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", i)
 }
 
 type InvoiceStatus string
