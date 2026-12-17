@@ -85,8 +85,9 @@ var (
 	createInvoicesRequestFieldPaymentMethodConfiguration = big.NewInt(1 << 12)
 	createInvoicesRequestFieldPaymentMethodID            = big.NewInt(1 << 13)
 	createInvoicesRequestFieldRecipientEmails            = big.NewInt(1 << 14)
-	createInvoicesRequestFieldSubscriptionStartsAt       = big.NewInt(1 << 15)
-	createInvoicesRequestFieldTimeZone                   = big.NewInt(1 << 16)
+	createInvoicesRequestFieldRemindersEnabled           = big.NewInt(1 << 15)
+	createInvoicesRequestFieldSubscriptionStartsAt       = big.NewInt(1 << 16)
+	createInvoicesRequestFieldTimeZone                   = big.NewInt(1 << 17)
 )
 
 type CreateInvoicesRequest struct {
@@ -120,6 +121,8 @@ type CreateInvoicesRequest struct {
 	PaymentMethodID *string `json:"payment_method_id,omitempty" url:"-"`
 	// Email addresses saved for invoice delivery, independent of the billed customer. Saving them sends no email. Defaults to the customer email when omitted on create. Can be updated on draft, open, or uncollectible invoices.
 	RecipientEmails []string `json:"recipient_emails,omitempty" url:"-"`
+	// Whether past due reminders are on for this invoice. Defaults to `true`. Set it to `false` to stop them, including ones already scheduled. Reminders go out only while this and the account's `invoice_reminder_emails` preference are both `true`. The invoice itself is still sent. Can be updated on draft, open, or uncollectible invoices.
+	RemindersEnabled *bool `json:"reminders_enabled,omitempty" url:"-"`
 	// When the first billing period of the invoice's recurring items starts, as an ISO 8601 timestamp in the future. Renewals count from this moment. `null` starts the period when the invoice is paid. Needs a recurring item. Can be updated on drafts. A start date replaces a variant's free trial, and the invoice bills the full price. With `charge_at_subscription_start`, the subscription, its first renewal charge and its access begin at this moment instead.
 	SubscriptionStartsAt *time.Time `json:"subscription_starts_at,omitempty" url:"-"`
 	// The IANA time zone for the dates on the invoice's email and PDF. Set it so the due date reads as the day you picked. When omitted, a new invoice uses the time zone Whop has for the user creating it, else UTC. Can be updated on drafts.
@@ -241,6 +244,13 @@ func (c *CreateInvoicesRequest) SetPaymentMethodID(paymentMethodID *string) {
 func (c *CreateInvoicesRequest) SetRecipientEmails(recipientEmails []string) {
 	c.RecipientEmails = recipientEmails
 	c.require(createInvoicesRequestFieldRecipientEmails)
+}
+
+// SetRemindersEnabled sets the RemindersEnabled field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateInvoicesRequest) SetRemindersEnabled(remindersEnabled *bool) {
+	c.RemindersEnabled = remindersEnabled
+	c.require(createInvoicesRequestFieldRemindersEnabled)
 }
 
 // SetSubscriptionStartsAt sets the SubscriptionStartsAt field and marks it as non-optional;
@@ -853,19 +863,20 @@ var (
 	invoiceFieldPdfDownloadURL             = big.NewInt(1 << 28)
 	invoiceFieldQuote                      = big.NewInt(1 << 29)
 	invoiceFieldRecipientEmails            = big.NewInt(1 << 30)
-	invoiceFieldScheduledChargeAt          = big.NewInt(1 << 31)
-	invoiceFieldScheduledCollectionMethod  = big.NewInt(1 << 32)
-	invoiceFieldScheduledSendAt            = big.NewInt(1 << 33)
-	invoiceFieldScheduledSendError         = big.NewInt(1 << 34)
-	invoiceFieldSendsOnDueDate             = big.NewInt(1 << 35)
-	invoiceFieldStatus                     = big.NewInt(1 << 36)
-	invoiceFieldSubscriptionStartsAt       = big.NewInt(1 << 37)
-	invoiceFieldSubtotal                   = big.NewInt(1 << 38)
-	invoiceFieldTaxAmount                  = big.NewInt(1 << 39)
-	invoiceFieldTimeZone                   = big.NewInt(1 << 40)
-	invoiceFieldTotal                      = big.NewInt(1 << 41)
-	invoiceFieldTotalsStatus               = big.NewInt(1 << 42)
-	invoiceFieldUpdatedAt                  = big.NewInt(1 << 43)
+	invoiceFieldRemindersEnabled           = big.NewInt(1 << 31)
+	invoiceFieldScheduledChargeAt          = big.NewInt(1 << 32)
+	invoiceFieldScheduledCollectionMethod  = big.NewInt(1 << 33)
+	invoiceFieldScheduledSendAt            = big.NewInt(1 << 34)
+	invoiceFieldScheduledSendError         = big.NewInt(1 << 35)
+	invoiceFieldSendsOnDueDate             = big.NewInt(1 << 36)
+	invoiceFieldStatus                     = big.NewInt(1 << 37)
+	invoiceFieldSubscriptionStartsAt       = big.NewInt(1 << 38)
+	invoiceFieldSubtotal                   = big.NewInt(1 << 39)
+	invoiceFieldTaxAmount                  = big.NewInt(1 << 40)
+	invoiceFieldTimeZone                   = big.NewInt(1 << 41)
+	invoiceFieldTotal                      = big.NewInt(1 << 42)
+	invoiceFieldTotalsStatus               = big.NewInt(1 << 43)
+	invoiceFieldUpdatedAt                  = big.NewInt(1 << 44)
 )
 
 // invoiceNullableFields maps the wire names of Invoice's nullable fields (required or optional) to their field bits.
@@ -937,6 +948,8 @@ type Invoice struct {
 	// The quote this draft was emailed as: when it was sent and signed, its deposit, and the invoices that bill it. `null` until the draft is first sent with `send_as` set to `quote`. That send also sets the deposit, so an invoice without a quote has no deposit.
 	Quote           *InvoiceQuote `json:"quote,omitempty" url:"quote,omitempty"`
 	RecipientEmails []string      `json:"recipient_emails" url:"recipient_emails"`
+	// Whether past due reminders are on for this invoice. Whop sends them to the customer from the day after the due date up to 60 days after it. `true` by default. `false` stops them, including ones already scheduled. Reminders go out only while this and the account's `invoice_reminder_emails` preference are both `true`. The invoice itself is still sent.
+	RemindersEnabled bool `json:"reminders_enabled" url:"reminders_enabled"`
 	// When the invoice's saved payment method will be charged, as an ISO 8601 timestamp. It is the `charge_at` the invoice was sent or issued with. Without one, it is `due_at` when an invoice with a `payment_method_id` is sent or issued before it is due. On a draft, it is the `charge_at` of its scheduled send. `null` otherwise, once the charge starts, and once the invoice is paid, void, or uncollectible.
 	ScheduledChargeAt *string `json:"scheduled_charge_at,omitempty" url:"scheduled_charge_at,omitempty"`
 	// The `collection_method` a draft's scheduled send applies when it fires. `null` when the draft has no scheduled send or it was scheduled without one, and once the invoice is issued.
@@ -1181,6 +1194,13 @@ func (i *Invoice) GetRecipientEmails() []string {
 		return nil
 	}
 	return i.RecipientEmails
+}
+
+func (i *Invoice) GetRemindersEnabled() bool {
+	if i == nil {
+		return false
+	}
+	return i.RemindersEnabled
 }
 
 func (i *Invoice) GetScheduledChargeAt() *string {
@@ -1505,6 +1525,13 @@ func (i *Invoice) SetQuote(quote *InvoiceQuote) {
 func (i *Invoice) SetRecipientEmails(recipientEmails []string) {
 	i.RecipientEmails = recipientEmails
 	i.require(invoiceFieldRecipientEmails)
+}
+
+// SetRemindersEnabled sets the RemindersEnabled field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *Invoice) SetRemindersEnabled(remindersEnabled bool) {
+	i.RemindersEnabled = remindersEnabled
+	i.require(invoiceFieldRemindersEnabled)
 }
 
 // SetScheduledChargeAt sets the ScheduledChargeAt field and marks it as non-optional;
@@ -7854,8 +7881,9 @@ var (
 	updateInvoicesRequestFieldPaymentMethodConfiguration = big.NewInt(1 << 10)
 	updateInvoicesRequestFieldPaymentMethodID            = big.NewInt(1 << 11)
 	updateInvoicesRequestFieldRecipientEmails            = big.NewInt(1 << 12)
-	updateInvoicesRequestFieldSubscriptionStartsAt       = big.NewInt(1 << 13)
-	updateInvoicesRequestFieldTimeZone                   = big.NewInt(1 << 14)
+	updateInvoicesRequestFieldRemindersEnabled           = big.NewInt(1 << 13)
+	updateInvoicesRequestFieldSubscriptionStartsAt       = big.NewInt(1 << 14)
+	updateInvoicesRequestFieldTimeZone                   = big.NewInt(1 << 15)
 )
 
 type UpdateInvoicesRequest struct {
@@ -7885,6 +7913,8 @@ type UpdateInvoicesRequest struct {
 	PaymentMethodID *string `json:"payment_method_id,omitempty" url:"-"`
 	// Email addresses saved for invoice delivery, independent of the billed customer. Saving them sends no email. Defaults to the customer email when omitted on create. Can be updated on draft, open, or uncollectible invoices.
 	RecipientEmails []string `json:"recipient_emails,omitempty" url:"-"`
+	// Whether past due reminders are on for this invoice. Defaults to `true`. Set it to `false` to stop them, including ones already scheduled. Reminders go out only while this and the account's `invoice_reminder_emails` preference are both `true`. The invoice itself is still sent. Can be updated on draft, open, or uncollectible invoices.
+	RemindersEnabled *bool `json:"reminders_enabled,omitempty" url:"-"`
 	// When the first billing period of the invoice's recurring items starts, as an ISO 8601 timestamp in the future. Renewals count from this moment. `null` starts the period when the invoice is paid. Needs a recurring item. Can be updated on drafts. A start date replaces a variant's free trial, and the invoice bills the full price. With `charge_at_subscription_start`, the subscription, its first renewal charge and its access begin at this moment instead.
 	SubscriptionStartsAt *time.Time `json:"subscription_starts_at,omitempty" url:"-"`
 	// The IANA time zone for the dates on the invoice's email and PDF. Set it so the due date reads as the day you picked. When omitted, a new invoice uses the time zone Whop has for the user creating it, else UTC. Can be updated on drafts.
@@ -7992,6 +8022,13 @@ func (u *UpdateInvoicesRequest) SetPaymentMethodID(paymentMethodID *string) {
 func (u *UpdateInvoicesRequest) SetRecipientEmails(recipientEmails []string) {
 	u.RecipientEmails = recipientEmails
 	u.require(updateInvoicesRequestFieldRecipientEmails)
+}
+
+// SetRemindersEnabled sets the RemindersEnabled field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateInvoicesRequest) SetRemindersEnabled(remindersEnabled *bool) {
+	u.RemindersEnabled = remindersEnabled
+	u.require(updateInvoicesRequestFieldRemindersEnabled)
 }
 
 // SetSubscriptionStartsAt sets the SubscriptionStartsAt field and marks it as non-optional;
