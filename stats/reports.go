@@ -2418,11 +2418,14 @@ func (p PlatformTrendsReportsResponseDataColumnsItemType) Ptr() *PlatformTrendsR
 type PlatformTrendsReportsResponseDataColumnsItemUnit string
 
 const (
-	PlatformTrendsReportsResponseDataColumnsItemUnitMoney  PlatformTrendsReportsResponseDataColumnsItemUnit = "money"
-	PlatformTrendsReportsResponseDataColumnsItemUnitCount  PlatformTrendsReportsResponseDataColumnsItemUnit = "count"
-	PlatformTrendsReportsResponseDataColumnsItemUnitRate   PlatformTrendsReportsResponseDataColumnsItemUnit = "rate"
-	PlatformTrendsReportsResponseDataColumnsItemUnitMonths PlatformTrendsReportsResponseDataColumnsItemUnit = "months"
-	PlatformTrendsReportsResponseDataColumnsItemUnitYears  PlatformTrendsReportsResponseDataColumnsItemUnit = "years"
+	PlatformTrendsReportsResponseDataColumnsItemUnitMoney   PlatformTrendsReportsResponseDataColumnsItemUnit = "money"
+	PlatformTrendsReportsResponseDataColumnsItemUnitCount   PlatformTrendsReportsResponseDataColumnsItemUnit = "count"
+	PlatformTrendsReportsResponseDataColumnsItemUnitRate    PlatformTrendsReportsResponseDataColumnsItemUnit = "rate"
+	PlatformTrendsReportsResponseDataColumnsItemUnitSeconds PlatformTrendsReportsResponseDataColumnsItemUnit = "seconds"
+	PlatformTrendsReportsResponseDataColumnsItemUnitDays    PlatformTrendsReportsResponseDataColumnsItemUnit = "days"
+	PlatformTrendsReportsResponseDataColumnsItemUnitWeeks   PlatformTrendsReportsResponseDataColumnsItemUnit = "weeks"
+	PlatformTrendsReportsResponseDataColumnsItemUnitMonths  PlatformTrendsReportsResponseDataColumnsItemUnit = "months"
+	PlatformTrendsReportsResponseDataColumnsItemUnitYears   PlatformTrendsReportsResponseDataColumnsItemUnit = "years"
 )
 
 func NewPlatformTrendsReportsResponseDataColumnsItemUnitFromString(s string) (PlatformTrendsReportsResponseDataColumnsItemUnit, error) {
@@ -2433,6 +2436,12 @@ func NewPlatformTrendsReportsResponseDataColumnsItemUnitFromString(s string) (Pl
 		return PlatformTrendsReportsResponseDataColumnsItemUnitCount, nil
 	case "rate":
 		return PlatformTrendsReportsResponseDataColumnsItemUnitRate, nil
+	case "seconds":
+		return PlatformTrendsReportsResponseDataColumnsItemUnitSeconds, nil
+	case "days":
+		return PlatformTrendsReportsResponseDataColumnsItemUnitDays, nil
+	case "weeks":
+		return PlatformTrendsReportsResponseDataColumnsItemUnitWeeks, nil
 	case "months":
 		return PlatformTrendsReportsResponseDataColumnsItemUnitMonths, nil
 	case "years":

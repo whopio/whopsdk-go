@@ -11700,6 +11700,27 @@ func TestEnumPlatformTrendsReportsResponseDataColumnsItemUnit(t *testing.T) {
 		assert.Equal(t, PlatformTrendsReportsResponseDataColumnsItemUnit("rate"), val, "enum value should match expected wire value")
 	})
 
+	t.Run("NewFromString_seconds", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewPlatformTrendsReportsResponseDataColumnsItemUnitFromString("seconds")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, PlatformTrendsReportsResponseDataColumnsItemUnit("seconds"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_days", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewPlatformTrendsReportsResponseDataColumnsItemUnitFromString("days")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, PlatformTrendsReportsResponseDataColumnsItemUnit("days"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_weeks", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewPlatformTrendsReportsResponseDataColumnsItemUnitFromString("weeks")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, PlatformTrendsReportsResponseDataColumnsItemUnit("weeks"), val, "enum value should match expected wire value")
+	})
+
 	t.Run("NewFromString_months", func(t *testing.T) {
 		t.Parallel()
 		val, err := NewPlatformTrendsReportsResponseDataColumnsItemUnitFromString("months")
