@@ -208331,6 +208331,13 @@ func TestEnumAccountRequiredActionAction(t *testing.T) {
 		assert.Equal(t, AccountRequiredActionAction("negative_balance_repayment"), val, "enum value should match expected wire value")
 	})
 
+	t.Run("NewFromString_review_sales_tax_thresholds", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountRequiredActionActionFromString("review_sales_tax_thresholds")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountRequiredActionAction("review_sales_tax_thresholds"), val, "enum value should match expected wire value")
+	})
+
 	t.Run("NewFromString_Invalid", func(t *testing.T) {
 		_, err := NewAccountRequiredActionActionFromString("invalid_value_that_does_not_exist")
 		assert.Error(t, err)
