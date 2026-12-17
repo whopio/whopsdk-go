@@ -8398,6 +8398,27 @@ func TestEnumRecommendedActionType(t *testing.T) {
 		assert.Equal(t, RecommendedActionType("fix_broken_website"), val, "enum value should match expected wire value")
 	})
 
+	t.Run("NewFromString_fix_conversion_tracking", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewRecommendedActionTypeFromString("fix_conversion_tracking")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, RecommendedActionType("fix_conversion_tracking"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_track_buyer_intent", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewRecommendedActionTypeFromString("track_buyer_intent")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, RecommendedActionType("track_buyer_intent"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_preserve_ad_attribution", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewRecommendedActionTypeFromString("preserve_ad_attribution")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, RecommendedActionType("preserve_ad_attribution"), val, "enum value should match expected wire value")
+	})
+
 	t.Run("NewFromString_improve_seo", func(t *testing.T) {
 		t.Parallel()
 		val, err := NewRecommendedActionTypeFromString("improve_seo")

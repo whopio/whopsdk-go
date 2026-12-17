@@ -2508,6 +2508,9 @@ const (
 	RecommendedActionTypeThankInvoicePayers          RecommendedActionType = "thank_invoice_payers"
 	RecommendedActionTypeImproveLandingPage          RecommendedActionType = "improve_landing_page"
 	RecommendedActionTypeFixBrokenWebsite            RecommendedActionType = "fix_broken_website"
+	RecommendedActionTypeFixConversionTracking       RecommendedActionType = "fix_conversion_tracking"
+	RecommendedActionTypeTrackBuyerIntent            RecommendedActionType = "track_buyer_intent"
+	RecommendedActionTypePreserveAdAttribution       RecommendedActionType = "preserve_ad_attribution"
 	RecommendedActionTypeImproveSeo                  RecommendedActionType = "improve_seo"
 	RecommendedActionTypeImproveSiteSpeed            RecommendedActionType = "improve_site_speed"
 	RecommendedActionTypeGenerateBlogPosts           RecommendedActionType = "generate_blog_posts"
@@ -2573,6 +2576,12 @@ func NewRecommendedActionTypeFromString(s string) (RecommendedActionType, error)
 		return RecommendedActionTypeImproveLandingPage, nil
 	case "fix_broken_website":
 		return RecommendedActionTypeFixBrokenWebsite, nil
+	case "fix_conversion_tracking":
+		return RecommendedActionTypeFixConversionTracking, nil
+	case "track_buyer_intent":
+		return RecommendedActionTypeTrackBuyerIntent, nil
+	case "preserve_ad_attribution":
+		return RecommendedActionTypePreserveAdAttribution, nil
 	case "improve_seo":
 		return RecommendedActionTypeImproveSeo, nil
 	case "improve_site_speed":
