@@ -48335,43 +48335,45 @@ var (
 	paymentFieldNextPaymentAttemptAt             = big.NewInt(1 << 34)
 	paymentFieldPaidAt                           = big.NewInt(1 << 35)
 	paymentFieldPaymentInstrument                = big.NewInt(1 << 36)
-	paymentFieldPaymentMethodID                  = big.NewInt(1 << 37)
-	paymentFieldPaymentMethodType                = big.NewInt(1 << 38)
-	paymentFieldPaymentRuleMatches               = big.NewInt(1 << 39)
-	paymentFieldPaymentsFailed                   = big.NewInt(1 << 40)
-	paymentFieldPresentmentRefundedAmount        = big.NewInt(1 << 41)
-	paymentFieldPresentmentTotal                 = big.NewInt(1 << 42)
-	paymentFieldProductID                        = big.NewInt(1 << 43)
-	paymentFieldPromoCodeID                      = big.NewInt(1 << 44)
-	paymentFieldQuoteID                          = big.NewInt(1 << 45)
-	paymentFieldRecoveryURL                      = big.NewInt(1 << 46)
-	paymentFieldRefundable                       = big.NewInt(1 << 47)
-	paymentFieldRefundedAmount                   = big.NewInt(1 << 48)
-	paymentFieldRefundedAt                       = big.NewInt(1 << 49)
-	paymentFieldResolutionCenterIneligibleReason = big.NewInt(1 << 50)
-	paymentFieldResponseDueAt                    = big.NewInt(1 << 51)
-	paymentFieldRetryable                        = big.NewInt(1 << 52)
-	paymentFieldRiskScore                        = big.NewInt(1 << 53)
-	paymentFieldRiskSignals                      = big.NewInt(1 << 54)
-	paymentFieldSettlementTimeAt                 = big.NewInt(1 << 55)
-	paymentFieldShipmentID                       = big.NewInt(1 << 56)
-	paymentFieldShippingAddress                  = big.NewInt(1 << 57)
-	paymentFieldStatementDescriptor              = big.NewInt(1 << 58)
-	paymentFieldStatus                           = big.NewInt(1 << 59)
-	paymentFieldSubstatus                        = big.NewInt(1 << 60)
-	paymentFieldSubtotal                         = big.NewInt(1 << 61)
-	paymentFieldSurcharge                        = big.NewInt(1 << 62)
-	paymentFieldTax                              = big.NewInt(0).Lsh(big.NewInt(1), 63)
-	paymentFieldThreeDsVerified                  = big.NewInt(0).Lsh(big.NewInt(1), 64)
-	paymentFieldTotal                            = big.NewInt(0).Lsh(big.NewInt(1), 65)
-	paymentFieldUpdatedAt                        = big.NewInt(0).Lsh(big.NewInt(1), 66)
-	paymentFieldUsdTotal                         = big.NewInt(0).Lsh(big.NewInt(1), 67)
-	paymentFieldUser                             = big.NewInt(0).Lsh(big.NewInt(1), 68)
-	paymentFieldUserAgent                        = big.NewInt(0).Lsh(big.NewInt(1), 69)
-	paymentFieldVariantID                        = big.NewInt(0).Lsh(big.NewInt(1), 70)
-	paymentFieldVerificationChecks               = big.NewInt(0).Lsh(big.NewInt(1), 71)
-	paymentFieldVoidable                         = big.NewInt(0).Lsh(big.NewInt(1), 72)
-	paymentFieldWuid                             = big.NewInt(0).Lsh(big.NewInt(1), 73)
+	paymentFieldPaymentMethodDetails             = big.NewInt(1 << 37)
+	paymentFieldPaymentMethodID                  = big.NewInt(1 << 38)
+	paymentFieldPaymentMethodType                = big.NewInt(1 << 39)
+	paymentFieldPaymentRuleMatches               = big.NewInt(1 << 40)
+	paymentFieldPaymentsFailed                   = big.NewInt(1 << 41)
+	paymentFieldPresentmentRefundedAmount        = big.NewInt(1 << 42)
+	paymentFieldPresentmentTotal                 = big.NewInt(1 << 43)
+	paymentFieldProductID                        = big.NewInt(1 << 44)
+	paymentFieldPromoCodeID                      = big.NewInt(1 << 45)
+	paymentFieldQuoteID                          = big.NewInt(1 << 46)
+	paymentFieldRecoveryURL                      = big.NewInt(1 << 47)
+	paymentFieldRefundable                       = big.NewInt(1 << 48)
+	paymentFieldRefundedAmount                   = big.NewInt(1 << 49)
+	paymentFieldRefundedAt                       = big.NewInt(1 << 50)
+	paymentFieldResolutionCenterIneligibleReason = big.NewInt(1 << 51)
+	paymentFieldResponseDueAt                    = big.NewInt(1 << 52)
+	paymentFieldRetryable                        = big.NewInt(1 << 53)
+	paymentFieldRiskAnalysis                     = big.NewInt(1 << 54)
+	paymentFieldRiskScore                        = big.NewInt(1 << 55)
+	paymentFieldRiskSignals                      = big.NewInt(1 << 56)
+	paymentFieldSettlementTimeAt                 = big.NewInt(1 << 57)
+	paymentFieldShipmentID                       = big.NewInt(1 << 58)
+	paymentFieldShippingAddress                  = big.NewInt(1 << 59)
+	paymentFieldStatementDescriptor              = big.NewInt(1 << 60)
+	paymentFieldStatus                           = big.NewInt(1 << 61)
+	paymentFieldSubstatus                        = big.NewInt(1 << 62)
+	paymentFieldSubtotal                         = big.NewInt(0).Lsh(big.NewInt(1), 63)
+	paymentFieldSurcharge                        = big.NewInt(0).Lsh(big.NewInt(1), 64)
+	paymentFieldTax                              = big.NewInt(0).Lsh(big.NewInt(1), 65)
+	paymentFieldThreeDsVerified                  = big.NewInt(0).Lsh(big.NewInt(1), 66)
+	paymentFieldTotal                            = big.NewInt(0).Lsh(big.NewInt(1), 67)
+	paymentFieldUpdatedAt                        = big.NewInt(0).Lsh(big.NewInt(1), 68)
+	paymentFieldUsdTotal                         = big.NewInt(0).Lsh(big.NewInt(1), 69)
+	paymentFieldUser                             = big.NewInt(0).Lsh(big.NewInt(1), 70)
+	paymentFieldUserAgent                        = big.NewInt(0).Lsh(big.NewInt(1), 71)
+	paymentFieldVariantID                        = big.NewInt(0).Lsh(big.NewInt(1), 72)
+	paymentFieldVerificationChecks               = big.NewInt(0).Lsh(big.NewInt(1), 73)
+	paymentFieldVoidable                         = big.NewInt(0).Lsh(big.NewInt(1), 74)
+	paymentFieldWuid                             = big.NewInt(0).Lsh(big.NewInt(1), 75)
 )
 
 // paymentNullableFields maps the wire names of Payment's nullable fields (required or optional) to their field bits.
@@ -48508,6 +48510,8 @@ type Payment struct {
 	PaidAt *string `json:"paid_at,omitempty" url:"paid_at,omitempty"`
 	// The instrument shaped for display: a buyer-facing name, the standard icon set, and when it was a card, the card's brand, last four, issuer identification number, and the network transaction id the account uses for the card. The network transaction id is null when you read the payment as its buyer.
 	PaymentInstrument *PaymentInstrument `json:"payment_instrument,omitempty" url:"payment_instrument,omitempty"`
+	// Card facts for the payment method and the charge's 3D Secure result. Included when you retrieve the payment. Omitted when you read the payment as its buyer. Omitted from list responses.
+	PaymentMethodDetails *PaymentPaymentMethodDetails `json:"payment_method_details,omitempty" url:"payment_method_details,omitempty"`
 	// The stored payment method that was charged, prefixed `payt_`. Null when the method was not saved.
 	PaymentMethodID *string `json:"payment_method_id,omitempty" url:"payment_method_id,omitempty"`
 	// The kind of instrument used, for example `card`, `apple_pay`, `klarna`, or `us_bank_account`.
@@ -48539,6 +48543,8 @@ type Payment struct {
 	ResponseDueAt *string `json:"response_due_at,omitempty" url:"response_due_at,omitempty"`
 	// True when the payment can be retried by hand with `POST /payments/{id}/retry`. The payment must be `open` and not paid through an invoice payment link. Its membership must be `active`, `trialing`, or `past_due`, or the payment must be a failed first payment on a `drafted` membership. Its one manual retry must not be used up. A retry can still be refused when the account cannot currently accept payments.
 	Retryable bool `json:"retryable" url:"retryable"`
+	// This payment's customer and location risk facts for the account. Included when you retrieve the payment. Omitted when you read the payment as its buyer. Omitted from list responses.
+	RiskAnalysis *PaymentRiskAnalysis `json:"risk_analysis,omitempty" url:"risk_analysis,omitempty"`
 	// Whop's published risk index from 0 (lowest) to 100 (highest), including enforced decision floors. This is not a fraud probability. Null when no score is available or you read the payment as its buyer.
 	RiskScore *float64 `json:"risk_score,omitempty" url:"risk_score,omitempty"`
 	// Deprecated. Risk score explanations are no longer provided; always null.
@@ -48849,6 +48855,13 @@ func (p *Payment) GetPaymentInstrument() *PaymentInstrument {
 	return p.PaymentInstrument
 }
 
+func (p *Payment) GetPaymentMethodDetails() *PaymentPaymentMethodDetails {
+	if p == nil {
+		return nil
+	}
+	return p.PaymentMethodDetails
+}
+
 func (p *Payment) GetPaymentMethodID() *string {
 	if p == nil {
 		return nil
@@ -48959,6 +48972,13 @@ func (p *Payment) GetRetryable() bool {
 		return false
 	}
 	return p.Retryable
+}
+
+func (p *Payment) GetRiskAnalysis() *PaymentRiskAnalysis {
+	if p == nil {
+		return nil
+	}
+	return p.RiskAnalysis
 }
 
 func (p *Payment) GetRiskScore() *float64 {
@@ -49383,6 +49403,13 @@ func (p *Payment) SetPaymentInstrument(paymentInstrument *PaymentInstrument) {
 	p.require(paymentFieldPaymentInstrument)
 }
 
+// SetPaymentMethodDetails sets the PaymentMethodDetails field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *Payment) SetPaymentMethodDetails(paymentMethodDetails *PaymentPaymentMethodDetails) {
+	p.PaymentMethodDetails = paymentMethodDetails
+	p.require(paymentFieldPaymentMethodDetails)
+}
+
 // SetPaymentMethodID sets the PaymentMethodID field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
 func (p *Payment) SetPaymentMethodID(paymentMethodID *string) {
@@ -49493,6 +49520,13 @@ func (p *Payment) SetResponseDueAt(responseDueAt *string) {
 func (p *Payment) SetRetryable(retryable bool) {
 	p.Retryable = retryable
 	p.require(paymentFieldRetryable)
+}
+
+// SetRiskAnalysis sets the RiskAnalysis field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *Payment) SetRiskAnalysis(riskAnalysis *PaymentRiskAnalysis) {
+	p.RiskAnalysis = riskAnalysis
+	p.require(paymentFieldRiskAnalysis)
 }
 
 // SetRiskScore sets the RiskScore field and marks it as non-optional;
@@ -65145,6 +65179,249 @@ func (p PaymentNextActionRedirectRenderItem) Ptr() *PaymentNextActionRedirectRen
 	return &p
 }
 
+var (
+	paymentPaymentMethodDetailsFieldCardIssuerCurrency                 = big.NewInt(1 << 0)
+	paymentPaymentMethodDetailsFieldCardPrepaid                        = big.NewInt(1 << 1)
+	paymentPaymentMethodDetailsFieldCardRegulated                      = big.NewInt(1 << 2)
+	paymentPaymentMethodDetailsFieldCardScaRequired                    = big.NewInt(1 << 3)
+	paymentPaymentMethodDetailsFieldCardSegment                        = big.NewInt(1 << 4)
+	paymentPaymentMethodDetailsFieldLiabilityShifted                   = big.NewInt(1 << 5)
+	paymentPaymentMethodDetailsFieldThreeDsElectronicCommerceIndicator = big.NewInt(1 << 6)
+	paymentPaymentMethodDetailsFieldThreeDsParesStatus                 = big.NewInt(1 << 7)
+	paymentPaymentMethodDetailsFieldThreeDsVersion                     = big.NewInt(1 << 8)
+)
+
+// paymentPaymentMethodDetailsNullableFields maps the wire names of PaymentPaymentMethodDetails's nullable fields (required or optional) to their field bits.
+var paymentPaymentMethodDetailsNullableFields = map[string]*big.Int{
+	"card_issuer_currency":                   paymentPaymentMethodDetailsFieldCardIssuerCurrency,
+	"card_prepaid":                           paymentPaymentMethodDetailsFieldCardPrepaid,
+	"card_regulated":                         paymentPaymentMethodDetailsFieldCardRegulated,
+	"card_sca_required":                      paymentPaymentMethodDetailsFieldCardScaRequired,
+	"card_segment":                           paymentPaymentMethodDetailsFieldCardSegment,
+	"liability_shifted":                      paymentPaymentMethodDetailsFieldLiabilityShifted,
+	"three_ds_electronic_commerce_indicator": paymentPaymentMethodDetailsFieldThreeDsElectronicCommerceIndicator,
+	"three_ds_pares_status":                  paymentPaymentMethodDetailsFieldThreeDsParesStatus,
+	"three_ds_version":                       paymentPaymentMethodDetailsFieldThreeDsVersion,
+}
+
+type PaymentPaymentMethodDetails struct {
+	// The issuing bank's currency, as an ISO 4217 code. Null when it is not known.
+	CardIssuerCurrency *string `json:"card_issuer_currency,omitempty" url:"card_issuer_currency,omitempty"`
+	// Whether the card is prepaid. Null when it is not known.
+	CardPrepaid *bool `json:"card_prepaid,omitempty" url:"card_prepaid,omitempty"`
+	// Whether the card's interchange fees are regulated. Null when it is not known.
+	CardRegulated *bool `json:"card_regulated,omitempty" url:"card_regulated,omitempty"`
+	// Whether the issuer requires Strong Customer Authentication. Null when it is not known.
+	CardScaRequired *bool `json:"card_sca_required,omitempty" url:"card_sca_required,omitempty"`
+	// The card product segment, such as consumer or commercial. Null when it is not known.
+	CardSegment *string `json:"card_segment,omitempty" url:"card_segment,omitempty"`
+	// Whether 3D Secure shifted fraud liability to the issuer, based on the PARes status and then the electronic commerce indicator for the card network. Null when the result is unknown, such as an unfinished challenge (PARes `C`).
+	LiabilityShifted *bool `json:"liability_shifted,omitempty" url:"liability_shifted,omitempty"`
+	// The 3D Secure electronic commerce indicator, such as `05` or `06`. Null when the processor did not return one.
+	ThreeDsElectronicCommerceIndicator *string `json:"three_ds_electronic_commerce_indicator,omitempty" url:"three_ds_electronic_commerce_indicator,omitempty"`
+	// The 3D Secure PARes status of the charge, such as `Y` or `N`. Null when the processor did not return one.
+	ThreeDsParesStatus *string `json:"three_ds_pares_status,omitempty" url:"three_ds_pares_status,omitempty"`
+	// The 3D Secure version of the charge. Null when the processor did not return one.
+	ThreeDsVersion *string `json:"three_ds_version,omitempty" url:"three_ds_version,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (p *PaymentPaymentMethodDetails) GetCardIssuerCurrency() *string {
+	if p == nil {
+		return nil
+	}
+	return p.CardIssuerCurrency
+}
+
+func (p *PaymentPaymentMethodDetails) GetCardPrepaid() *bool {
+	if p == nil {
+		return nil
+	}
+	return p.CardPrepaid
+}
+
+func (p *PaymentPaymentMethodDetails) GetCardRegulated() *bool {
+	if p == nil {
+		return nil
+	}
+	return p.CardRegulated
+}
+
+func (p *PaymentPaymentMethodDetails) GetCardScaRequired() *bool {
+	if p == nil {
+		return nil
+	}
+	return p.CardScaRequired
+}
+
+func (p *PaymentPaymentMethodDetails) GetCardSegment() *string {
+	if p == nil {
+		return nil
+	}
+	return p.CardSegment
+}
+
+func (p *PaymentPaymentMethodDetails) GetLiabilityShifted() *bool {
+	if p == nil {
+		return nil
+	}
+	return p.LiabilityShifted
+}
+
+func (p *PaymentPaymentMethodDetails) GetThreeDsElectronicCommerceIndicator() *string {
+	if p == nil {
+		return nil
+	}
+	return p.ThreeDsElectronicCommerceIndicator
+}
+
+func (p *PaymentPaymentMethodDetails) GetThreeDsParesStatus() *string {
+	if p == nil {
+		return nil
+	}
+	return p.ThreeDsParesStatus
+}
+
+func (p *PaymentPaymentMethodDetails) GetThreeDsVersion() *string {
+	if p == nil {
+		return nil
+	}
+	return p.ThreeDsVersion
+}
+
+func (p *PaymentPaymentMethodDetails) GetExtraProperties() map[string]interface{} {
+	if p == nil {
+		return nil
+	}
+	return p.extraProperties
+}
+
+func (p *PaymentPaymentMethodDetails) require(field *big.Int) {
+	next := new(big.Int)
+	if p.explicitFields != nil {
+		next.Set(p.explicitFields)
+	}
+	next.Or(next, field)
+	p.explicitFields = next
+}
+
+// SetCardIssuerCurrency sets the CardIssuerCurrency field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PaymentPaymentMethodDetails) SetCardIssuerCurrency(cardIssuerCurrency *string) {
+	p.CardIssuerCurrency = cardIssuerCurrency
+	p.require(paymentPaymentMethodDetailsFieldCardIssuerCurrency)
+}
+
+// SetCardPrepaid sets the CardPrepaid field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PaymentPaymentMethodDetails) SetCardPrepaid(cardPrepaid *bool) {
+	p.CardPrepaid = cardPrepaid
+	p.require(paymentPaymentMethodDetailsFieldCardPrepaid)
+}
+
+// SetCardRegulated sets the CardRegulated field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PaymentPaymentMethodDetails) SetCardRegulated(cardRegulated *bool) {
+	p.CardRegulated = cardRegulated
+	p.require(paymentPaymentMethodDetailsFieldCardRegulated)
+}
+
+// SetCardScaRequired sets the CardScaRequired field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PaymentPaymentMethodDetails) SetCardScaRequired(cardScaRequired *bool) {
+	p.CardScaRequired = cardScaRequired
+	p.require(paymentPaymentMethodDetailsFieldCardScaRequired)
+}
+
+// SetCardSegment sets the CardSegment field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PaymentPaymentMethodDetails) SetCardSegment(cardSegment *string) {
+	p.CardSegment = cardSegment
+	p.require(paymentPaymentMethodDetailsFieldCardSegment)
+}
+
+// SetLiabilityShifted sets the LiabilityShifted field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PaymentPaymentMethodDetails) SetLiabilityShifted(liabilityShifted *bool) {
+	p.LiabilityShifted = liabilityShifted
+	p.require(paymentPaymentMethodDetailsFieldLiabilityShifted)
+}
+
+// SetThreeDsElectronicCommerceIndicator sets the ThreeDsElectronicCommerceIndicator field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PaymentPaymentMethodDetails) SetThreeDsElectronicCommerceIndicator(threeDsElectronicCommerceIndicator *string) {
+	p.ThreeDsElectronicCommerceIndicator = threeDsElectronicCommerceIndicator
+	p.require(paymentPaymentMethodDetailsFieldThreeDsElectronicCommerceIndicator)
+}
+
+// SetThreeDsParesStatus sets the ThreeDsParesStatus field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PaymentPaymentMethodDetails) SetThreeDsParesStatus(threeDsParesStatus *string) {
+	p.ThreeDsParesStatus = threeDsParesStatus
+	p.require(paymentPaymentMethodDetailsFieldThreeDsParesStatus)
+}
+
+// SetThreeDsVersion sets the ThreeDsVersion field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PaymentPaymentMethodDetails) SetThreeDsVersion(threeDsVersion *string) {
+	p.ThreeDsVersion = threeDsVersion
+	p.require(paymentPaymentMethodDetailsFieldThreeDsVersion)
+}
+
+func (p *PaymentPaymentMethodDetails) UnmarshalJSON(data []byte) error {
+	type unmarshaler PaymentPaymentMethodDetails
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*p = PaymentPaymentMethodDetails(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *p)
+	if err != nil {
+		return err
+	}
+	p.extraProperties = extraProperties
+	presentFields, err := internal.ExplicitFieldsFromJSON(data, paymentPaymentMethodDetailsNullableFields)
+	if err != nil {
+		return err
+	}
+	if presentFields != nil {
+		p.require(presentFields)
+	}
+	p.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (p *PaymentPaymentMethodDetails) MarshalJSON() ([]byte, error) {
+	type embed PaymentPaymentMethodDetails
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*p),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, p.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (p *PaymentPaymentMethodDetails) String() string {
+	if p == nil {
+		return "<nil>"
+	}
+	if len(p.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(p.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(p); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", p)
+}
+
 // The different payment providers.
 type PaymentProviders string
 
@@ -66219,6 +66496,303 @@ func NewPaymentResolutionCenterIneligibleReasonFromString(s string) (PaymentReso
 
 func (p PaymentResolutionCenterIneligibleReason) Ptr() *PaymentResolutionCenterIneligibleReason {
 	return &p
+}
+
+var (
+	paymentRiskAnalysisFieldAuthorizationRate        = big.NewInt(1 << 0)
+	paymentRiskAnalysisFieldBillingCountryMatchesIP  = big.NewInt(1 << 1)
+	paymentRiskAnalysisFieldIPAddress                = big.NewInt(1 << 2)
+	paymentRiskAnalysisFieldIPCity                   = big.NewInt(1 << 3)
+	paymentRiskAnalysisFieldIPCountry                = big.NewInt(1 << 4)
+	paymentRiskAnalysisFieldIPLatitude               = big.NewInt(1 << 5)
+	paymentRiskAnalysisFieldIPLongitude              = big.NewInt(1 << 6)
+	paymentRiskAnalysisFieldIPRegion                 = big.NewInt(1 << 7)
+	paymentRiskAnalysisFieldNameEmailSimilarity      = big.NewInt(1 << 8)
+	paymentRiskAnalysisFieldRelatedCustomersCount    = big.NewInt(1 << 9)
+	paymentRiskAnalysisFieldRelatedPaymentsCount     = big.NewInt(1 << 10)
+	paymentRiskAnalysisFieldShippingCountryMatchesIP = big.NewInt(1 << 11)
+)
+
+// paymentRiskAnalysisNullableFields maps the wire names of PaymentRiskAnalysis's nullable fields (required or optional) to their field bits.
+var paymentRiskAnalysisNullableFields = map[string]*big.Int{
+	"authorization_rate":          paymentRiskAnalysisFieldAuthorizationRate,
+	"billing_country_matches_ip":  paymentRiskAnalysisFieldBillingCountryMatchesIP,
+	"ip_address":                  paymentRiskAnalysisFieldIPAddress,
+	"ip_city":                     paymentRiskAnalysisFieldIPCity,
+	"ip_country":                  paymentRiskAnalysisFieldIPCountry,
+	"ip_latitude":                 paymentRiskAnalysisFieldIPLatitude,
+	"ip_longitude":                paymentRiskAnalysisFieldIPLongitude,
+	"ip_region":                   paymentRiskAnalysisFieldIPRegion,
+	"name_email_similarity":       paymentRiskAnalysisFieldNameEmailSimilarity,
+	"related_customers_count":     paymentRiskAnalysisFieldRelatedCustomersCount,
+	"related_payments_count":      paymentRiskAnalysisFieldRelatedPaymentsCount,
+	"shipping_country_matches_ip": paymentRiskAnalysisFieldShippingCountryMatchesIP,
+}
+
+type PaymentRiskAnalysis struct {
+	// Share of this buyer's charge attempts at this account that succeeded, from 0 to 100. An attempt is a payment at this account whose status is succeeded or failed. Null when this buyer has no such attempt here. Payments at other accounts are not included.
+	AuthorizationRate *float64 `json:"authorization_rate,omitempty" url:"authorization_rate,omitempty"`
+	// True when the billing address country and the checkout IP country are the same. Null when either country is unknown.
+	BillingCountryMatchesIP *bool `json:"billing_country_matches_ip,omitempty" url:"billing_country_matches_ip,omitempty"`
+	// IP address Whop captured from the buyer's browser at checkout. Null when the buyer was not present, or when the merchant's server supplied the address.
+	IPAddress *string `json:"ip_address,omitempty" url:"ip_address,omitempty"`
+	// City derived from the checkout IP. Null when it was not resolved.
+	IPCity *string `json:"ip_city,omitempty" url:"ip_city,omitempty"`
+	// Country derived from the checkout IP, as an ISO 3166-1 alpha-2 code. Null when it was not resolved.
+	IPCountry *string `json:"ip_country,omitempty" url:"ip_country,omitempty"`
+	// Latitude of the checkout IP. Taken from the edge capture when it has one, otherwise from the local IP geolocation file for this browser IP. Null when neither has coordinates.
+	IPLatitude *float64 `json:"ip_latitude,omitempty" url:"ip_latitude,omitempty"`
+	// Longitude of the checkout IP. Taken from the edge capture when it has one, otherwise from the local IP geolocation file for this browser IP. Null when neither has coordinates.
+	IPLongitude *float64 `json:"ip_longitude,omitempty" url:"ip_longitude,omitempty"`
+	// Region or state derived from the checkout IP. Null when it was not resolved.
+	IPRegion *string `json:"ip_region,omitempty" url:"ip_region,omitempty"`
+	// How closely this buyer's name matches the local part of their email, from 0 to 1. 1 means the letters and digits are the same string, using edit distance. Computed only from this payment. Null when the payment has no name or no email.
+	NameEmailSimilarity *float64 `json:"name_email_similarity,omitempty" url:"name_email_similarity,omitempty"`
+	// How many other buyers at this account paid with the same card as this payment. Capped at 100, which means 100 or more. Buyers at other accounts are not included.
+	RelatedCustomersCount *int `json:"related_customers_count,omitempty" url:"related_customers_count,omitempty"`
+	// How many other payments at this account share this customer account or card. Capped at 100, which means 100 or more. Payments at other accounts are not included.
+	RelatedPaymentsCount *int `json:"related_payments_count,omitempty" url:"related_payments_count,omitempty"`
+	// True when the shipping address country and the checkout IP country are the same. Null when the payment has no shipping address, or when either country is unknown.
+	ShippingCountryMatchesIP *bool `json:"shipping_country_matches_ip,omitempty" url:"shipping_country_matches_ip,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (p *PaymentRiskAnalysis) GetAuthorizationRate() *float64 {
+	if p == nil {
+		return nil
+	}
+	return p.AuthorizationRate
+}
+
+func (p *PaymentRiskAnalysis) GetBillingCountryMatchesIP() *bool {
+	if p == nil {
+		return nil
+	}
+	return p.BillingCountryMatchesIP
+}
+
+func (p *PaymentRiskAnalysis) GetIPAddress() *string {
+	if p == nil {
+		return nil
+	}
+	return p.IPAddress
+}
+
+func (p *PaymentRiskAnalysis) GetIPCity() *string {
+	if p == nil {
+		return nil
+	}
+	return p.IPCity
+}
+
+func (p *PaymentRiskAnalysis) GetIPCountry() *string {
+	if p == nil {
+		return nil
+	}
+	return p.IPCountry
+}
+
+func (p *PaymentRiskAnalysis) GetIPLatitude() *float64 {
+	if p == nil {
+		return nil
+	}
+	return p.IPLatitude
+}
+
+func (p *PaymentRiskAnalysis) GetIPLongitude() *float64 {
+	if p == nil {
+		return nil
+	}
+	return p.IPLongitude
+}
+
+func (p *PaymentRiskAnalysis) GetIPRegion() *string {
+	if p == nil {
+		return nil
+	}
+	return p.IPRegion
+}
+
+func (p *PaymentRiskAnalysis) GetNameEmailSimilarity() *float64 {
+	if p == nil {
+		return nil
+	}
+	return p.NameEmailSimilarity
+}
+
+func (p *PaymentRiskAnalysis) GetRelatedCustomersCount() *int {
+	if p == nil {
+		return nil
+	}
+	return p.RelatedCustomersCount
+}
+
+func (p *PaymentRiskAnalysis) GetRelatedPaymentsCount() *int {
+	if p == nil {
+		return nil
+	}
+	return p.RelatedPaymentsCount
+}
+
+func (p *PaymentRiskAnalysis) GetShippingCountryMatchesIP() *bool {
+	if p == nil {
+		return nil
+	}
+	return p.ShippingCountryMatchesIP
+}
+
+func (p *PaymentRiskAnalysis) GetExtraProperties() map[string]interface{} {
+	if p == nil {
+		return nil
+	}
+	return p.extraProperties
+}
+
+func (p *PaymentRiskAnalysis) require(field *big.Int) {
+	next := new(big.Int)
+	if p.explicitFields != nil {
+		next.Set(p.explicitFields)
+	}
+	next.Or(next, field)
+	p.explicitFields = next
+}
+
+// SetAuthorizationRate sets the AuthorizationRate field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PaymentRiskAnalysis) SetAuthorizationRate(authorizationRate *float64) {
+	p.AuthorizationRate = authorizationRate
+	p.require(paymentRiskAnalysisFieldAuthorizationRate)
+}
+
+// SetBillingCountryMatchesIP sets the BillingCountryMatchesIP field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PaymentRiskAnalysis) SetBillingCountryMatchesIP(billingCountryMatchesIP *bool) {
+	p.BillingCountryMatchesIP = billingCountryMatchesIP
+	p.require(paymentRiskAnalysisFieldBillingCountryMatchesIP)
+}
+
+// SetIPAddress sets the IPAddress field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PaymentRiskAnalysis) SetIPAddress(ipAddress *string) {
+	p.IPAddress = ipAddress
+	p.require(paymentRiskAnalysisFieldIPAddress)
+}
+
+// SetIPCity sets the IPCity field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PaymentRiskAnalysis) SetIPCity(ipCity *string) {
+	p.IPCity = ipCity
+	p.require(paymentRiskAnalysisFieldIPCity)
+}
+
+// SetIPCountry sets the IPCountry field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PaymentRiskAnalysis) SetIPCountry(ipCountry *string) {
+	p.IPCountry = ipCountry
+	p.require(paymentRiskAnalysisFieldIPCountry)
+}
+
+// SetIPLatitude sets the IPLatitude field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PaymentRiskAnalysis) SetIPLatitude(ipLatitude *float64) {
+	p.IPLatitude = ipLatitude
+	p.require(paymentRiskAnalysisFieldIPLatitude)
+}
+
+// SetIPLongitude sets the IPLongitude field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PaymentRiskAnalysis) SetIPLongitude(ipLongitude *float64) {
+	p.IPLongitude = ipLongitude
+	p.require(paymentRiskAnalysisFieldIPLongitude)
+}
+
+// SetIPRegion sets the IPRegion field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PaymentRiskAnalysis) SetIPRegion(ipRegion *string) {
+	p.IPRegion = ipRegion
+	p.require(paymentRiskAnalysisFieldIPRegion)
+}
+
+// SetNameEmailSimilarity sets the NameEmailSimilarity field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PaymentRiskAnalysis) SetNameEmailSimilarity(nameEmailSimilarity *float64) {
+	p.NameEmailSimilarity = nameEmailSimilarity
+	p.require(paymentRiskAnalysisFieldNameEmailSimilarity)
+}
+
+// SetRelatedCustomersCount sets the RelatedCustomersCount field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PaymentRiskAnalysis) SetRelatedCustomersCount(relatedCustomersCount *int) {
+	p.RelatedCustomersCount = relatedCustomersCount
+	p.require(paymentRiskAnalysisFieldRelatedCustomersCount)
+}
+
+// SetRelatedPaymentsCount sets the RelatedPaymentsCount field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PaymentRiskAnalysis) SetRelatedPaymentsCount(relatedPaymentsCount *int) {
+	p.RelatedPaymentsCount = relatedPaymentsCount
+	p.require(paymentRiskAnalysisFieldRelatedPaymentsCount)
+}
+
+// SetShippingCountryMatchesIP sets the ShippingCountryMatchesIP field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PaymentRiskAnalysis) SetShippingCountryMatchesIP(shippingCountryMatchesIP *bool) {
+	p.ShippingCountryMatchesIP = shippingCountryMatchesIP
+	p.require(paymentRiskAnalysisFieldShippingCountryMatchesIP)
+}
+
+func (p *PaymentRiskAnalysis) UnmarshalJSON(data []byte) error {
+	type unmarshaler PaymentRiskAnalysis
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*p = PaymentRiskAnalysis(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *p)
+	if err != nil {
+		return err
+	}
+	p.extraProperties = extraProperties
+	presentFields, err := internal.ExplicitFieldsFromJSON(data, paymentRiskAnalysisNullableFields)
+	if err != nil {
+		return err
+	}
+	if presentFields != nil {
+		p.require(presentFields)
+	}
+	p.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (p *PaymentRiskAnalysis) MarshalJSON() ([]byte, error) {
+	type embed PaymentRiskAnalysis
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*p),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, p.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (p *PaymentRiskAnalysis) String() string {
+	if p == nil {
+		return "<nil>"
+	}
+	if len(p.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(p.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(p); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", p)
 }
 
 var (
