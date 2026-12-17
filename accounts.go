@@ -12104,7 +12104,7 @@ type UpdateAccountsRequest struct {
 	StorePageConfig *UpdateAccountsRequestStorePageConfig `json:"store_page_config,omitempty" url:"-"`
 	// The target audience for this account.
 	TargetAudience *string `json:"target_audience,omitempty" url:"-"`
-	// US state codes (50 states plus `DC`) where the account collects tax. Replaces the full set on update. Only settable when `tax_remitted_by` is `self`.
+	// US state codes (50 states plus `DC`) where the account collects tax. Replaces the full set on update. Only settable when `tax_remitted_by` is `self`. Send it with `tax_remitted_by` `self` to choose the states.
 	TaxCollectionEnabledStates []UpdateAccountsRequestTaxCollectionEnabledStatesItem `json:"tax_collection_enabled_states,omitempty" url:"-"`
 	// Tax IDs to add to the account, or to replace when the account already has one of that type. When `tax_remitted_by` is `self`, tax outside the US is calculated and collected only in the countries where the account has a tax ID. US collection follows `tax_collection_enabled_states`.
 	TaxIdentifiers []*UpdateAccountsRequestTaxIdentifiersItem `json:"tax_identifiers,omitempty" url:"-"`
