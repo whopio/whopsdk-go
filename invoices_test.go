@@ -135,6 +135,14 @@ func TestSettersCreateInvoicesRequest(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetDiscountAmount", func(t *testing.T) {
+		obj := &CreateInvoicesRequest{}
+		var fernTestValueDiscountAmount *float64
+		obj.SetDiscountAmount(fernTestValueDiscountAmount)
+		assert.Equal(t, fernTestValueDiscountAmount, obj.DiscountAmount)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 	t.Run("SetDueAt", func(t *testing.T) {
 		obj := &CreateInvoicesRequest{}
 		var fernTestValueDueAt *time.Time
@@ -374,6 +382,37 @@ func TestSettersMarkExplicitCreateInvoicesRequest(t *testing.T) {
 
 		// Act
 		obj.SetCustomerName(fernTestValueCustomerName)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetDiscountAmount_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateInvoicesRequest{}
+		var fernTestValueDiscountAmount *float64
+
+		// Act
+		obj.SetDiscountAmount(fernTestValueDiscountAmount)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -2220,6 +2259,14 @@ func TestSettersInvoice(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetDiscountAmount", func(t *testing.T) {
+		obj := &Invoice{}
+		var fernTestValueDiscountAmount *Money
+		obj.SetDiscountAmount(fernTestValueDiscountAmount)
+		assert.Equal(t, fernTestValueDiscountAmount, obj.DiscountAmount)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 	t.Run("SetDueAt", func(t *testing.T) {
 		obj := &Invoice{}
 		var fernTestValueDueAt *string
@@ -2806,6 +2853,39 @@ func TestGettersInvoice(t *testing.T) {
 			}
 		}()
 		_ = obj.GetDeletable() // Should return zero value
+	})
+
+	t.Run("GetDiscountAmount", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &Invoice{}
+		var expected *Money
+		obj.DiscountAmount = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetDiscountAmount(), "getter should return the property value")
+	})
+
+	t.Run("GetDiscountAmount_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &Invoice{}
+		obj.DiscountAmount = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetDiscountAmount(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetDiscountAmount_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *Invoice
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetDiscountAmount() // Should return zero value
 	})
 
 	t.Run("GetDueAt", func(t *testing.T) {
@@ -4174,6 +4254,37 @@ func TestSettersMarkExplicitInvoice(t *testing.T) {
 		// It verifies that setting a field via setter allows successful JSON round-trip
 	})
 
+	t.Run("SetDiscountAmount_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &Invoice{}
+		var fernTestValueDiscountAmount *Money
+
+		// Act
+		obj.SetDiscountAmount(fernTestValueDiscountAmount)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
 	t.Run("SetDueAt_MarksExplicit", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
@@ -5263,6 +5374,14 @@ func TestSettersInvoiceLineItem(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetItemDiscountAmount", func(t *testing.T) {
+		obj := &InvoiceLineItem{}
+		var fernTestValueItemDiscountAmount *Money
+		obj.SetItemDiscountAmount(fernTestValueItemDiscountAmount)
+		assert.Equal(t, fernTestValueItemDiscountAmount, obj.ItemDiscountAmount)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 	t.Run("SetLabel", func(t *testing.T) {
 		obj := &InvoiceLineItem{}
 		var fernTestValueLabel *string
@@ -5460,6 +5579,39 @@ func TestGettersInvoiceLineItem(t *testing.T) {
 			}
 		}()
 		_ = obj.GetInitialPrice() // Should return zero value
+	})
+
+	t.Run("GetItemDiscountAmount", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &InvoiceLineItem{}
+		var expected *Money
+		obj.ItemDiscountAmount = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetItemDiscountAmount(), "getter should return the property value")
+	})
+
+	t.Run("GetItemDiscountAmount_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &InvoiceLineItem{}
+		obj.ItemDiscountAmount = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetItemDiscountAmount(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetItemDiscountAmount_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *InvoiceLineItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetItemDiscountAmount() // Should return zero value
 	})
 
 	t.Run("GetLabel", func(t *testing.T) {
@@ -5820,6 +5972,37 @@ func TestSettersMarkExplicitInvoiceLineItem(t *testing.T) {
 
 		// Act
 		obj.SetInitialPrice(fernTestValueInitialPrice)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetItemDiscountAmount_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &InvoiceLineItem{}
+		var fernTestValueItemDiscountAmount *Money
+
+		// Act
+		obj.SetItemDiscountAmount(fernTestValueItemDiscountAmount)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -7704,6 +7887,14 @@ func TestSettersCreateInvoicesRequestItemsItem(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetDiscountAmount", func(t *testing.T) {
+		obj := &CreateInvoicesRequestItemsItem{}
+		var fernTestValueDiscountAmount *float64
+		obj.SetDiscountAmount(fernTestValueDiscountAmount)
+		assert.Equal(t, fernTestValueDiscountAmount, obj.DiscountAmount)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 	t.Run("SetQuantity", func(t *testing.T) {
 		obj := &CreateInvoicesRequestItemsItem{}
 		var fernTestValueQuantity *int
@@ -7762,6 +7953,39 @@ func TestGettersCreateInvoicesRequestItemsItem(t *testing.T) {
 			}
 		}()
 		_ = obj.GetDescription() // Should return zero value
+	})
+
+	t.Run("GetDiscountAmount", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateInvoicesRequestItemsItem{}
+		var expected *float64
+		obj.DiscountAmount = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetDiscountAmount(), "getter should return the property value")
+	})
+
+	t.Run("GetDiscountAmount_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateInvoicesRequestItemsItem{}
+		obj.DiscountAmount = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetDiscountAmount(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetDiscountAmount_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CreateInvoicesRequestItemsItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetDiscountAmount() // Should return zero value
 	})
 
 	t.Run("GetQuantity", func(t *testing.T) {
@@ -7874,6 +8098,37 @@ func TestSettersMarkExplicitCreateInvoicesRequestItemsItem(t *testing.T) {
 
 		// Act
 		obj.SetDescription(fernTestValueDescription)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetDiscountAmount_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateInvoicesRequestItemsItem{}
+		var fernTestValueDiscountAmount *float64
+
+		// Act
+		obj.SetDiscountAmount(fernTestValueDiscountAmount)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -14566,6 +14821,14 @@ func TestSettersUpdateInvoicesRequestItemsItem(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetDiscountAmount", func(t *testing.T) {
+		obj := &UpdateInvoicesRequestItemsItem{}
+		var fernTestValueDiscountAmount *float64
+		obj.SetDiscountAmount(fernTestValueDiscountAmount)
+		assert.Equal(t, fernTestValueDiscountAmount, obj.DiscountAmount)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 	t.Run("SetQuantity", func(t *testing.T) {
 		obj := &UpdateInvoicesRequestItemsItem{}
 		var fernTestValueQuantity *int
@@ -14624,6 +14887,39 @@ func TestGettersUpdateInvoicesRequestItemsItem(t *testing.T) {
 			}
 		}()
 		_ = obj.GetDescription() // Should return zero value
+	})
+
+	t.Run("GetDiscountAmount", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &UpdateInvoicesRequestItemsItem{}
+		var expected *float64
+		obj.DiscountAmount = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetDiscountAmount(), "getter should return the property value")
+	})
+
+	t.Run("GetDiscountAmount_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &UpdateInvoicesRequestItemsItem{}
+		obj.DiscountAmount = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetDiscountAmount(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetDiscountAmount_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *UpdateInvoicesRequestItemsItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetDiscountAmount() // Should return zero value
 	})
 
 	t.Run("GetQuantity", func(t *testing.T) {
@@ -14736,6 +15032,37 @@ func TestSettersMarkExplicitUpdateInvoicesRequestItemsItem(t *testing.T) {
 
 		// Act
 		obj.SetDescription(fernTestValueDescription)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetDiscountAmount_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &UpdateInvoicesRequestItemsItem{}
+		var fernTestValueDiscountAmount *float64
+
+		// Act
+		obj.SetDiscountAmount(fernTestValueDiscountAmount)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -17377,6 +17704,14 @@ func TestSettersUpdateInvoicesRequest(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetDiscountAmount", func(t *testing.T) {
+		obj := &UpdateInvoicesRequest{}
+		var fernTestValueDiscountAmount *float64
+		obj.SetDiscountAmount(fernTestValueDiscountAmount)
+		assert.Equal(t, fernTestValueDiscountAmount, obj.DiscountAmount)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 	t.Run("SetDueAt", func(t *testing.T) {
 		obj := &UpdateInvoicesRequest{}
 		var fernTestValueDueAt *time.Time
@@ -17577,6 +17912,37 @@ func TestSettersMarkExplicitUpdateInvoicesRequest(t *testing.T) {
 
 		// Act
 		obj.SetChargeAtSubscriptionStart(fernTestValueChargeAtSubscriptionStart)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetDiscountAmount_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &UpdateInvoicesRequest{}
+		var fernTestValueDiscountAmount *float64
+
+		// Act
+		obj.SetDiscountAmount(fernTestValueDiscountAmount)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -19286,6 +19652,7 @@ func TestOptionalNullableRoundTripCreateInvoicesRequestBillingAddress(t *testing
 func TestOptionalNullableRoundTripCreateInvoicesRequestItemsItem(t *testing.T) {
 	optionalNullableKeys := []string{
 		"description",
+		"discount_amount",
 	}
 	marshalToMap := func(t *testing.T, obj *CreateInvoicesRequestItemsItem) map[string]json.RawMessage {
 		data, err := json.Marshal(obj)
@@ -19298,7 +19665,7 @@ func TestOptionalNullableRoundTripCreateInvoicesRequestItemsItem(t *testing.T) {
 	t.Run("NullPreserved", func(t *testing.T) {
 		t.Parallel()
 		var obj CreateInvoicesRequestItemsItem
-		require.NoError(t, json.Unmarshal([]byte(`{"description":null}`), &obj))
+		require.NoError(t, json.Unmarshal([]byte(`{"description":null,"discount_amount":null}`), &obj))
 		result := marshalToMap(t, &obj)
 		for _, key := range optionalNullableKeys {
 			value, ok := result[key]
@@ -19745,6 +20112,7 @@ func TestOptionalNullableRoundTripUpdateInvoicesRequestBillingAddress(t *testing
 func TestOptionalNullableRoundTripUpdateInvoicesRequestItemsItem(t *testing.T) {
 	optionalNullableKeys := []string{
 		"description",
+		"discount_amount",
 	}
 	marshalToMap := func(t *testing.T, obj *UpdateInvoicesRequestItemsItem) map[string]json.RawMessage {
 		data, err := json.Marshal(obj)
@@ -19757,7 +20125,7 @@ func TestOptionalNullableRoundTripUpdateInvoicesRequestItemsItem(t *testing.T) {
 	t.Run("NullPreserved", func(t *testing.T) {
 		t.Parallel()
 		var obj UpdateInvoicesRequestItemsItem
-		require.NoError(t, json.Unmarshal([]byte(`{"description":null}`), &obj))
+		require.NoError(t, json.Unmarshal([]byte(`{"description":null,"discount_amount":null}`), &obj))
 		result := marshalToMap(t, &obj)
 		for _, key := range optionalNullableKeys {
 			value, ok := result[key]

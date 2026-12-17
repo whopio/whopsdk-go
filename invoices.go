@@ -75,19 +75,20 @@ var (
 	createInvoicesRequestFieldBuyerFeePercentage         = big.NewInt(1 << 2)
 	createInvoicesRequestFieldChargeAtSubscriptionStart  = big.NewInt(1 << 3)
 	createInvoicesRequestFieldCustomerName               = big.NewInt(1 << 4)
-	createInvoicesRequestFieldDueAt                      = big.NewInt(1 << 5)
-	createInvoicesRequestFieldEmailAddress               = big.NewInt(1 << 6)
-	createInvoicesRequestFieldItems                      = big.NewInt(1 << 7)
-	createInvoicesRequestFieldMailingAddressID           = big.NewInt(1 << 8)
-	createInvoicesRequestFieldMemberID                   = big.NewInt(1 << 9)
-	createInvoicesRequestFieldMemo                       = big.NewInt(1 << 10)
-	createInvoicesRequestFieldMetadata                   = big.NewInt(1 << 11)
-	createInvoicesRequestFieldPaymentMethodConfiguration = big.NewInt(1 << 12)
-	createInvoicesRequestFieldPaymentMethodID            = big.NewInt(1 << 13)
-	createInvoicesRequestFieldRecipientEmails            = big.NewInt(1 << 14)
-	createInvoicesRequestFieldRemindersEnabled           = big.NewInt(1 << 15)
-	createInvoicesRequestFieldSubscriptionStartsAt       = big.NewInt(1 << 16)
-	createInvoicesRequestFieldTimeZone                   = big.NewInt(1 << 17)
+	createInvoicesRequestFieldDiscountAmount             = big.NewInt(1 << 5)
+	createInvoicesRequestFieldDueAt                      = big.NewInt(1 << 6)
+	createInvoicesRequestFieldEmailAddress               = big.NewInt(1 << 7)
+	createInvoicesRequestFieldItems                      = big.NewInt(1 << 8)
+	createInvoicesRequestFieldMailingAddressID           = big.NewInt(1 << 9)
+	createInvoicesRequestFieldMemberID                   = big.NewInt(1 << 10)
+	createInvoicesRequestFieldMemo                       = big.NewInt(1 << 11)
+	createInvoicesRequestFieldMetadata                   = big.NewInt(1 << 12)
+	createInvoicesRequestFieldPaymentMethodConfiguration = big.NewInt(1 << 13)
+	createInvoicesRequestFieldPaymentMethodID            = big.NewInt(1 << 14)
+	createInvoicesRequestFieldRecipientEmails            = big.NewInt(1 << 15)
+	createInvoicesRequestFieldRemindersEnabled           = big.NewInt(1 << 16)
+	createInvoicesRequestFieldSubscriptionStartsAt       = big.NewInt(1 << 17)
+	createInvoicesRequestFieldTimeZone                   = big.NewInt(1 << 18)
 )
 
 type CreateInvoicesRequest struct {
@@ -101,6 +102,8 @@ type CreateInvoicesRequest struct {
 	ChargeAtSubscriptionStart *bool `json:"charge_at_subscription_start,omitempty" url:"-"`
 	// The contact name when creating an email-only member.
 	CustomerName *string `json:"customer_name,omitempty" url:"-"`
+	// An amount taken off the invoice's items, in their currency. The items share it by what each has left after its own `discount_amount`, and the buyer fee is charged on what is left. It can't be more than the items come to after their own discounts. What is left must be 0, or at least $1.00 in the invoice's currency. It applies to this invoice only, never to renewals. `null` or `0` removes it. Can be updated on drafts. Above 0, requires plan:create. So does keeping it while items are added, removed or come to less, or while the first charge moves, unless the request removes it.
+	DiscountAmount *float64 `json:"discount_amount,omitempty" url:"-"`
 	// When payment is due, as an ISO 8601 timestamp.
 	DueAt *time.Time `json:"due_at,omitempty" url:"-"`
 	// Resolve or create the member for this email, creating a Whop user when none exists. Mutually exclusive with member_id.
@@ -174,6 +177,13 @@ func (c *CreateInvoicesRequest) SetChargeAtSubscriptionStart(chargeAtSubscriptio
 func (c *CreateInvoicesRequest) SetCustomerName(customerName *string) {
 	c.CustomerName = customerName
 	c.require(createInvoicesRequestFieldCustomerName)
+}
+
+// SetDiscountAmount sets the DiscountAmount field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateInvoicesRequest) SetDiscountAmount(discountAmount *float64) {
+	c.DiscountAmount = discountAmount
+	c.require(createInvoicesRequestFieldDiscountAmount)
 }
 
 // SetDueAt sets the DueAt field and marks it as non-optional;
@@ -843,40 +853,41 @@ var (
 	invoiceFieldCreatedAt                  = big.NewInt(1 << 8)
 	invoiceFieldCustomerName               = big.NewInt(1 << 9)
 	invoiceFieldDeletable                  = big.NewInt(1 << 10)
-	invoiceFieldDueAt                      = big.NewInt(1 << 11)
-	invoiceFieldEmailAddress               = big.NewInt(1 << 12)
-	invoiceFieldID                         = big.NewInt(1 << 13)
-	invoiceFieldInvoicePrefix              = big.NewInt(1 << 14)
-	invoiceFieldIssuedAt                   = big.NewInt(1 << 15)
-	invoiceFieldLineItems                  = big.NewInt(1 << 16)
-	invoiceFieldMailingAddressID           = big.NewInt(1 << 17)
-	invoiceFieldMemberID                   = big.NewInt(1 << 18)
-	invoiceFieldMembershipID               = big.NewInt(1 << 19)
-	invoiceFieldMemo                       = big.NewInt(1 << 20)
-	invoiceFieldMetadata                   = big.NewInt(1 << 21)
-	invoiceFieldNumber                     = big.NewInt(1 << 22)
-	invoiceFieldObject                     = big.NewInt(1 << 23)
-	invoiceFieldOverdue                    = big.NewInt(1 << 24)
-	invoiceFieldPaidAt                     = big.NewInt(1 << 25)
-	invoiceFieldPaymentMethodConfiguration = big.NewInt(1 << 26)
-	invoiceFieldPaymentMethodID            = big.NewInt(1 << 27)
-	invoiceFieldPdfDownloadURL             = big.NewInt(1 << 28)
-	invoiceFieldQuote                      = big.NewInt(1 << 29)
-	invoiceFieldRecipientEmails            = big.NewInt(1 << 30)
-	invoiceFieldRemindersEnabled           = big.NewInt(1 << 31)
-	invoiceFieldScheduledChargeAt          = big.NewInt(1 << 32)
-	invoiceFieldScheduledCollectionMethod  = big.NewInt(1 << 33)
-	invoiceFieldScheduledSendAt            = big.NewInt(1 << 34)
-	invoiceFieldScheduledSendError         = big.NewInt(1 << 35)
-	invoiceFieldSendsOnDueDate             = big.NewInt(1 << 36)
-	invoiceFieldStatus                     = big.NewInt(1 << 37)
-	invoiceFieldSubscriptionStartsAt       = big.NewInt(1 << 38)
-	invoiceFieldSubtotal                   = big.NewInt(1 << 39)
-	invoiceFieldTaxAmount                  = big.NewInt(1 << 40)
-	invoiceFieldTimeZone                   = big.NewInt(1 << 41)
-	invoiceFieldTotal                      = big.NewInt(1 << 42)
-	invoiceFieldTotalsStatus               = big.NewInt(1 << 43)
-	invoiceFieldUpdatedAt                  = big.NewInt(1 << 44)
+	invoiceFieldDiscountAmount             = big.NewInt(1 << 11)
+	invoiceFieldDueAt                      = big.NewInt(1 << 12)
+	invoiceFieldEmailAddress               = big.NewInt(1 << 13)
+	invoiceFieldID                         = big.NewInt(1 << 14)
+	invoiceFieldInvoicePrefix              = big.NewInt(1 << 15)
+	invoiceFieldIssuedAt                   = big.NewInt(1 << 16)
+	invoiceFieldLineItems                  = big.NewInt(1 << 17)
+	invoiceFieldMailingAddressID           = big.NewInt(1 << 18)
+	invoiceFieldMemberID                   = big.NewInt(1 << 19)
+	invoiceFieldMembershipID               = big.NewInt(1 << 20)
+	invoiceFieldMemo                       = big.NewInt(1 << 21)
+	invoiceFieldMetadata                   = big.NewInt(1 << 22)
+	invoiceFieldNumber                     = big.NewInt(1 << 23)
+	invoiceFieldObject                     = big.NewInt(1 << 24)
+	invoiceFieldOverdue                    = big.NewInt(1 << 25)
+	invoiceFieldPaidAt                     = big.NewInt(1 << 26)
+	invoiceFieldPaymentMethodConfiguration = big.NewInt(1 << 27)
+	invoiceFieldPaymentMethodID            = big.NewInt(1 << 28)
+	invoiceFieldPdfDownloadURL             = big.NewInt(1 << 29)
+	invoiceFieldQuote                      = big.NewInt(1 << 30)
+	invoiceFieldRecipientEmails            = big.NewInt(1 << 31)
+	invoiceFieldRemindersEnabled           = big.NewInt(1 << 32)
+	invoiceFieldScheduledChargeAt          = big.NewInt(1 << 33)
+	invoiceFieldScheduledCollectionMethod  = big.NewInt(1 << 34)
+	invoiceFieldScheduledSendAt            = big.NewInt(1 << 35)
+	invoiceFieldScheduledSendError         = big.NewInt(1 << 36)
+	invoiceFieldSendsOnDueDate             = big.NewInt(1 << 37)
+	invoiceFieldStatus                     = big.NewInt(1 << 38)
+	invoiceFieldSubscriptionStartsAt       = big.NewInt(1 << 39)
+	invoiceFieldSubtotal                   = big.NewInt(1 << 40)
+	invoiceFieldTaxAmount                  = big.NewInt(1 << 41)
+	invoiceFieldTimeZone                   = big.NewInt(1 << 42)
+	invoiceFieldTotal                      = big.NewInt(1 << 43)
+	invoiceFieldTotalsStatus               = big.NewInt(1 << 44)
+	invoiceFieldUpdatedAt                  = big.NewInt(1 << 45)
 )
 
 // invoiceNullableFields maps the wire names of Invoice's nullable fields (required or optional) to their field bits.
@@ -920,11 +931,13 @@ type Invoice struct {
 	CreatedAt    string  `json:"created_at" url:"created_at"`
 	CustomerName *string `json:"customer_name,omitempty" url:"customer_name,omitempty"`
 	// True when `DELETE /invoices/{id}` can delete this invoice. A draft qualifies unless it is scheduled or bills a subscription. A void invoice qualifies unless it collected money or still awaits a bank wire.
-	Deletable     bool    `json:"deletable" url:"deletable"`
-	DueAt         *string `json:"due_at,omitempty" url:"due_at,omitempty"`
-	EmailAddress  *string `json:"email_address,omitempty" url:"email_address,omitempty"`
-	ID            string  `json:"id" url:"id"`
-	InvoicePrefix *string `json:"invoice_prefix,omitempty" url:"invoice_prefix,omitempty"`
+	Deletable bool `json:"deletable" url:"deletable"`
+	// The invoice's own discount, as written with `discount_amount`, before it is shared across the line items. Each line item's `item_discount_amount` is taken off on top of it. On a renewal invoice, what the subscription's promo code takes off. `0` when there is none.
+	DiscountAmount *Money  `json:"discount_amount" url:"discount_amount"`
+	DueAt          *string `json:"due_at,omitempty" url:"due_at,omitempty"`
+	EmailAddress   *string `json:"email_address,omitempty" url:"email_address,omitempty"`
+	ID             string  `json:"id" url:"id"`
+	InvoicePrefix  *string `json:"invoice_prefix,omitempty" url:"invoice_prefix,omitempty"`
 	// When the invoice was issued, as an ISO 8601 timestamp. This is when it left draft, which can be after `created_at` for an invoice drafted or scheduled ahead. `null` while the invoice is a draft, and for invoices issued before this field was introduced.
 	IssuedAt         *string            `json:"issued_at,omitempty" url:"issued_at,omitempty"`
 	LineItems        []*InvoiceLineItem `json:"line_items" url:"line_items"`
@@ -1054,6 +1067,13 @@ func (i *Invoice) GetDeletable() bool {
 		return false
 	}
 	return i.Deletable
+}
+
+func (i *Invoice) GetDiscountAmount() *Money {
+	if i == nil {
+		return nil
+	}
+	return i.DiscountAmount
 }
 
 func (i *Invoice) GetDueAt() *string {
@@ -1387,6 +1407,13 @@ func (i *Invoice) SetDeletable(deletable bool) {
 	i.require(invoiceFieldDeletable)
 }
 
+// SetDiscountAmount sets the DiscountAmount field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *Invoice) SetDiscountAmount(discountAmount *Money) {
+	i.DiscountAmount = discountAmount
+	i.require(invoiceFieldDiscountAmount)
+}
+
 // SetDueAt sets the DueAt field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
 func (i *Invoice) SetDueAt(dueAt *string) {
@@ -1675,18 +1702,19 @@ func (i *Invoice) String() string {
 }
 
 var (
-	invoiceLineItemFieldDescription     = big.NewInt(1 << 0)
-	invoiceLineItemFieldDiscountAmount  = big.NewInt(1 << 1)
-	invoiceLineItemFieldID              = big.NewInt(1 << 2)
-	invoiceLineItemFieldInitialPrice    = big.NewInt(1 << 3)
-	invoiceLineItemFieldLabel           = big.NewInt(1 << 4)
-	invoiceLineItemFieldProductID       = big.NewInt(1 << 5)
-	invoiceLineItemFieldQuantity        = big.NewInt(1 << 6)
-	invoiceLineItemFieldSubtotal        = big.NewInt(1 << 7)
-	invoiceLineItemFieldTaxAmount       = big.NewInt(1 << 8)
-	invoiceLineItemFieldTrialPeriodDays = big.NewInt(1 << 9)
-	invoiceLineItemFieldUnitAmount      = big.NewInt(1 << 10)
-	invoiceLineItemFieldVariantID       = big.NewInt(1 << 11)
+	invoiceLineItemFieldDescription        = big.NewInt(1 << 0)
+	invoiceLineItemFieldDiscountAmount     = big.NewInt(1 << 1)
+	invoiceLineItemFieldID                 = big.NewInt(1 << 2)
+	invoiceLineItemFieldInitialPrice       = big.NewInt(1 << 3)
+	invoiceLineItemFieldItemDiscountAmount = big.NewInt(1 << 4)
+	invoiceLineItemFieldLabel              = big.NewInt(1 << 5)
+	invoiceLineItemFieldProductID          = big.NewInt(1 << 6)
+	invoiceLineItemFieldQuantity           = big.NewInt(1 << 7)
+	invoiceLineItemFieldSubtotal           = big.NewInt(1 << 8)
+	invoiceLineItemFieldTaxAmount          = big.NewInt(1 << 9)
+	invoiceLineItemFieldTrialPeriodDays    = big.NewInt(1 << 10)
+	invoiceLineItemFieldUnitAmount         = big.NewInt(1 << 11)
+	invoiceLineItemFieldVariantID          = big.NewInt(1 << 12)
 )
 
 // invoiceLineItemNullableFields maps the wire names of InvoiceLineItem's nullable fields (required or optional) to their field bits.
@@ -1707,12 +1735,14 @@ var invoiceLineItemNullableFields = map[string]*big.Int{
 type InvoiceLineItem struct {
 	// Text shown under the item on the invoice, its email, and its PDF, read from the variant's `description`. A custom charge sets it with the item's `description`. A product variant keeps its own. Null when the variant has none or has since been deleted.
 	Description *string `json:"description,omitempty" url:"description,omitempty"`
-	// The promo discount applied to this item, in the payment's `currency`. Null when no discount was recorded.
+	// Everything taken off this item, in the payment's `currency`: its `item_discount_amount` plus its share of the invoice's own discount. Null when no discount was recorded.
 	DiscountAmount *Money `json:"discount_amount,omitempty" url:"discount_amount,omitempty"`
 	// Line item ID, prefixed `li_`. Null when the payment predates item snapshots and the item is read from the payment's variant.
 	ID *string `json:"id,omitempty" url:"id,omitempty"`
 	// The part of `unit_amount` that is a recurring variant's one-time upfront fee, the variant's `initial_price`, charged on this invoice only. The rest of `unit_amount` is the first billing period. A trial has no first-period charge. Null for one-time items, renewal invoices, items with no upfront fee, and items whose variant prices changed after the invoice was priced.
 	InitialPrice *Money `json:"initial_price,omitempty" url:"initial_price,omitempty"`
+	// The amount taken off this item by itself, set with the item's `discount_amount` when the invoice was written, in the payment's `currency`. `0` when the item has none.
+	ItemDiscountAmount *Money `json:"item_discount_amount" url:"item_discount_amount"`
 	// The item's name as shown at checkout (the product title, else the variant title).
 	Label *string `json:"label,omitempty" url:"label,omitempty"`
 	// The product the variant belongs to, prefixed `prod_`. Null for a variant with no product.
@@ -1763,6 +1793,13 @@ func (i *InvoiceLineItem) GetInitialPrice() *Money {
 		return nil
 	}
 	return i.InitialPrice
+}
+
+func (i *InvoiceLineItem) GetItemDiscountAmount() *Money {
+	if i == nil {
+		return nil
+	}
+	return i.ItemDiscountAmount
 }
 
 func (i *InvoiceLineItem) GetLabel() *string {
@@ -1863,6 +1900,13 @@ func (i *InvoiceLineItem) SetID(id *string) {
 func (i *InvoiceLineItem) SetInitialPrice(initialPrice *Money) {
 	i.InitialPrice = initialPrice
 	i.require(invoiceLineItemFieldInitialPrice)
+}
+
+// SetItemDiscountAmount sets the ItemDiscountAmount field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *InvoiceLineItem) SetItemDiscountAmount(itemDiscountAmount *Money) {
+	i.ItemDiscountAmount = itemDiscountAmount
+	i.require(invoiceLineItemFieldItemDiscountAmount)
 }
 
 // SetLabel sets the Label field and marks it as non-optional;
@@ -2772,21 +2816,25 @@ func (c *CreateInvoicesRequestBillingAddress) String() string {
 }
 
 var (
-	createInvoicesRequestItemsItemFieldDescription = big.NewInt(1 << 0)
-	createInvoicesRequestItemsItemFieldQuantity    = big.NewInt(1 << 1)
-	createInvoicesRequestItemsItemFieldVariant     = big.NewInt(1 << 2)
-	createInvoicesRequestItemsItemFieldVariantID   = big.NewInt(1 << 3)
+	createInvoicesRequestItemsItemFieldDescription    = big.NewInt(1 << 0)
+	createInvoicesRequestItemsItemFieldDiscountAmount = big.NewInt(1 << 1)
+	createInvoicesRequestItemsItemFieldQuantity       = big.NewInt(1 << 2)
+	createInvoicesRequestItemsItemFieldVariant        = big.NewInt(1 << 3)
+	createInvoicesRequestItemsItemFieldVariantID      = big.NewInt(1 << 4)
 )
 
 // createInvoicesRequestItemsItemNullableFields maps the wire names of CreateInvoicesRequestItemsItem's nullable fields (required or optional) to their field bits.
 var createInvoicesRequestItemsItemNullableFields = map[string]*big.Int{
-	"description": createInvoicesRequestItemsItemFieldDescription,
+	"description":     createInvoicesRequestItemsItemFieldDescription,
+	"discount_amount": createInvoicesRequestItemsItemFieldDiscountAmount,
 }
 
 type CreateInvoicesRequestItemsItem struct {
 	// Text shown under a custom charge on the invoice, its email, and its PDF, up to 1,000 characters. Line breaks are kept. Only for an item with `variant`, where it is saved as that variant's `description` and overrides `variant.description`. An item with `variant_id` shows its variant's own description and rejects this field.
 	Description *string `json:"description,omitempty" url:"description,omitempty"`
-	Quantity    *int    `json:"quantity,omitempty" url:"quantity,omitempty"`
+	// An amount taken off this item, in its currency. It can't be more than the item comes to. The invoice's own `discount_amount` is then shared over what the items have left. It applies to this invoice only, never to renewals. Omitted, `null` or `0` means none. Sending `items` again replaces every item's discount. Setting or raising one requires plan:create. So does keeping one while items are added or removed, on an item that now comes to less, or while the first charge moves.
+	DiscountAmount *float64 `json:"discount_amount,omitempty" url:"discount_amount,omitempty"`
+	Quantity       *int     `json:"quantity,omitempty" url:"quantity,omitempty"`
 	// Find or create a variant inline by its attributes, using the payment API properties. Requires plan:create.
 	Variant *CreateInvoicesRequestItemsItemVariant `json:"variant,omitempty" url:"variant,omitempty"`
 	// An existing variant belonging to the account, identified by its plan_ ID.
@@ -2804,6 +2852,13 @@ func (c *CreateInvoicesRequestItemsItem) GetDescription() *string {
 		return nil
 	}
 	return c.Description
+}
+
+func (c *CreateInvoicesRequestItemsItem) GetDiscountAmount() *float64 {
+	if c == nil {
+		return nil
+	}
+	return c.DiscountAmount
 }
 
 func (c *CreateInvoicesRequestItemsItem) GetQuantity() *int {
@@ -2848,6 +2903,13 @@ func (c *CreateInvoicesRequestItemsItem) require(field *big.Int) {
 func (c *CreateInvoicesRequestItemsItem) SetDescription(description *string) {
 	c.Description = description
 	c.require(createInvoicesRequestItemsItemFieldDescription)
+}
+
+// SetDiscountAmount sets the DiscountAmount field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateInvoicesRequestItemsItem) SetDiscountAmount(discountAmount *float64) {
+	c.DiscountAmount = discountAmount
+	c.require(createInvoicesRequestItemsItemFieldDiscountAmount)
 }
 
 // SetQuantity sets the Quantity field and marks it as non-optional;
@@ -6431,21 +6493,25 @@ func (u *UpdateInvoicesRequestBillingAddress) String() string {
 }
 
 var (
-	updateInvoicesRequestItemsItemFieldDescription = big.NewInt(1 << 0)
-	updateInvoicesRequestItemsItemFieldQuantity    = big.NewInt(1 << 1)
-	updateInvoicesRequestItemsItemFieldVariant     = big.NewInt(1 << 2)
-	updateInvoicesRequestItemsItemFieldVariantID   = big.NewInt(1 << 3)
+	updateInvoicesRequestItemsItemFieldDescription    = big.NewInt(1 << 0)
+	updateInvoicesRequestItemsItemFieldDiscountAmount = big.NewInt(1 << 1)
+	updateInvoicesRequestItemsItemFieldQuantity       = big.NewInt(1 << 2)
+	updateInvoicesRequestItemsItemFieldVariant        = big.NewInt(1 << 3)
+	updateInvoicesRequestItemsItemFieldVariantID      = big.NewInt(1 << 4)
 )
 
 // updateInvoicesRequestItemsItemNullableFields maps the wire names of UpdateInvoicesRequestItemsItem's nullable fields (required or optional) to their field bits.
 var updateInvoicesRequestItemsItemNullableFields = map[string]*big.Int{
-	"description": updateInvoicesRequestItemsItemFieldDescription,
+	"description":     updateInvoicesRequestItemsItemFieldDescription,
+	"discount_amount": updateInvoicesRequestItemsItemFieldDiscountAmount,
 }
 
 type UpdateInvoicesRequestItemsItem struct {
 	// Text shown under a custom charge on the invoice, its email, and its PDF, up to 1,000 characters. Line breaks are kept. Only for an item with `variant`, where it is saved as that variant's `description` and overrides `variant.description`. An item with `variant_id` shows its variant's own description and rejects this field.
 	Description *string `json:"description,omitempty" url:"description,omitempty"`
-	Quantity    *int    `json:"quantity,omitempty" url:"quantity,omitempty"`
+	// An amount taken off this item, in its currency. It can't be more than the item comes to. The invoice's own `discount_amount` is then shared over what the items have left. It applies to this invoice only, never to renewals. Omitted, `null` or `0` means none. Sending `items` again replaces every item's discount. Setting or raising one requires plan:create. So does keeping one while items are added or removed, on an item that now comes to less, or while the first charge moves.
+	DiscountAmount *float64 `json:"discount_amount,omitempty" url:"discount_amount,omitempty"`
+	Quantity       *int     `json:"quantity,omitempty" url:"quantity,omitempty"`
 	// Find or create a variant inline by its attributes, using the payment API properties. Requires plan:create.
 	Variant *UpdateInvoicesRequestItemsItemVariant `json:"variant,omitempty" url:"variant,omitempty"`
 	// An existing variant belonging to the account, identified by its plan_ ID.
@@ -6463,6 +6529,13 @@ func (u *UpdateInvoicesRequestItemsItem) GetDescription() *string {
 		return nil
 	}
 	return u.Description
+}
+
+func (u *UpdateInvoicesRequestItemsItem) GetDiscountAmount() *float64 {
+	if u == nil {
+		return nil
+	}
+	return u.DiscountAmount
 }
 
 func (u *UpdateInvoicesRequestItemsItem) GetQuantity() *int {
@@ -6507,6 +6580,13 @@ func (u *UpdateInvoicesRequestItemsItem) require(field *big.Int) {
 func (u *UpdateInvoicesRequestItemsItem) SetDescription(description *string) {
 	u.Description = description
 	u.require(updateInvoicesRequestItemsItemFieldDescription)
+}
+
+// SetDiscountAmount sets the DiscountAmount field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateInvoicesRequestItemsItem) SetDiscountAmount(discountAmount *float64) {
+	u.DiscountAmount = discountAmount
+	u.require(updateInvoicesRequestItemsItemFieldDiscountAmount)
 }
 
 // SetQuantity sets the Quantity field and marks it as non-optional;
@@ -7872,18 +7952,19 @@ var (
 	updateInvoicesRequestFieldBillingAddress             = big.NewInt(1 << 1)
 	updateInvoicesRequestFieldBuyerFeePercentage         = big.NewInt(1 << 2)
 	updateInvoicesRequestFieldChargeAtSubscriptionStart  = big.NewInt(1 << 3)
-	updateInvoicesRequestFieldDueAt                      = big.NewInt(1 << 4)
-	updateInvoicesRequestFieldItems                      = big.NewInt(1 << 5)
-	updateInvoicesRequestFieldMailingAddressID           = big.NewInt(1 << 6)
-	updateInvoicesRequestFieldMemberID                   = big.NewInt(1 << 7)
-	updateInvoicesRequestFieldMemo                       = big.NewInt(1 << 8)
-	updateInvoicesRequestFieldMetadata                   = big.NewInt(1 << 9)
-	updateInvoicesRequestFieldPaymentMethodConfiguration = big.NewInt(1 << 10)
-	updateInvoicesRequestFieldPaymentMethodID            = big.NewInt(1 << 11)
-	updateInvoicesRequestFieldRecipientEmails            = big.NewInt(1 << 12)
-	updateInvoicesRequestFieldRemindersEnabled           = big.NewInt(1 << 13)
-	updateInvoicesRequestFieldSubscriptionStartsAt       = big.NewInt(1 << 14)
-	updateInvoicesRequestFieldTimeZone                   = big.NewInt(1 << 15)
+	updateInvoicesRequestFieldDiscountAmount             = big.NewInt(1 << 4)
+	updateInvoicesRequestFieldDueAt                      = big.NewInt(1 << 5)
+	updateInvoicesRequestFieldItems                      = big.NewInt(1 << 6)
+	updateInvoicesRequestFieldMailingAddressID           = big.NewInt(1 << 7)
+	updateInvoicesRequestFieldMemberID                   = big.NewInt(1 << 8)
+	updateInvoicesRequestFieldMemo                       = big.NewInt(1 << 9)
+	updateInvoicesRequestFieldMetadata                   = big.NewInt(1 << 10)
+	updateInvoicesRequestFieldPaymentMethodConfiguration = big.NewInt(1 << 11)
+	updateInvoicesRequestFieldPaymentMethodID            = big.NewInt(1 << 12)
+	updateInvoicesRequestFieldRecipientEmails            = big.NewInt(1 << 13)
+	updateInvoicesRequestFieldRemindersEnabled           = big.NewInt(1 << 14)
+	updateInvoicesRequestFieldSubscriptionStartsAt       = big.NewInt(1 << 15)
+	updateInvoicesRequestFieldTimeZone                   = big.NewInt(1 << 16)
 )
 
 type UpdateInvoicesRequest struct {
@@ -7895,6 +7976,8 @@ type UpdateInvoicesRequest struct {
 	BuyerFeePercentage *float64 `json:"buyer_fee_percentage,omitempty" url:"-"`
 	// When true, the customer pays only each item's initial fee now, and their payment method is first charged the renewal price at `subscription_starts_at`. The membership is `scheduled` and has no access until then. Needs `subscription_starts_at`, items that all renew, no split pay, and renewals that charge the payment method. With nothing due now, it also needs `payment_method_id`. Defaults to `false`. Can be updated on drafts.
 	ChargeAtSubscriptionStart *bool `json:"charge_at_subscription_start,omitempty" url:"-"`
+	// An amount taken off the invoice's items, in their currency. The items share it by what each has left after its own `discount_amount`, and the buyer fee is charged on what is left. It can't be more than the items come to after their own discounts. What is left must be 0, or at least $1.00 in the invoice's currency. It applies to this invoice only, never to renewals. `null` or `0` removes it. Can be updated on drafts. Above 0, requires plan:create. So does keeping it while items are added, removed or come to less, or while the first charge moves, unless the request removes it.
+	DiscountAmount *float64 `json:"discount_amount,omitempty" url:"-"`
 	// When payment is due, as an ISO 8601 timestamp.
 	DueAt *time.Time `json:"due_at,omitempty" url:"-"`
 	// The variants being invoiced, all in the same currency. Each variant may appear once. Use quantity for multiple units. A recurring variant must belong to a product. Its first invoice charges `initial_price` plus `renewal_price`. Later invoices charge only `renewal_price`. When the variant has `trial_period_days`, the first invoice charges only `initial_price`. Paying it starts the trial, and the first renewal is billed when the trial ends. A customer who already had a subscription to the variant gets no trial, so paying starts a paid billing period immediately. Renewal invoices never start a trial. When the trial leaves nothing due, issuing or sending needs a `payment_method_id` or the `send_invoice` collection method. The subscription uses the `collection_method` the invoice was sent or issued with. A finite payment count includes the first paid invoice. With several items, every item that has a product must be a regular product, and all items need compatible payment, tax, access, and trial settings.
@@ -7959,6 +8042,13 @@ func (u *UpdateInvoicesRequest) SetBuyerFeePercentage(buyerFeePercentage *float6
 func (u *UpdateInvoicesRequest) SetChargeAtSubscriptionStart(chargeAtSubscriptionStart *bool) {
 	u.ChargeAtSubscriptionStart = chargeAtSubscriptionStart
 	u.require(updateInvoicesRequestFieldChargeAtSubscriptionStart)
+}
+
+// SetDiscountAmount sets the DiscountAmount field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateInvoicesRequest) SetDiscountAmount(discountAmount *float64) {
+	u.DiscountAmount = discountAmount
+	u.require(updateInvoicesRequestFieldDiscountAmount)
 }
 
 // SetDueAt sets the DueAt field and marks it as non-optional;
