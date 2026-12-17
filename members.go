@@ -11,6 +11,95 @@ import (
 )
 
 var (
+	banMembersRequestFieldID           = big.NewInt(1 << 0)
+	banMembersRequestFieldCustomReason = big.NewInt(1 << 1)
+	banMembersRequestFieldDeletePosts  = big.NewInt(1 << 2)
+	banMembersRequestFieldProductID    = big.NewInt(1 << 3)
+	banMembersRequestFieldReason       = big.NewInt(1 << 4)
+)
+
+type BanMembersRequest struct {
+	// Member ID, prefixed `mber_`.
+	ID string `json:"-" url:"-"`
+	// A note about the ban, in your own words.
+	CustomReason *string `json:"custom_reason,omitempty" url:"-"`
+	// Whether to delete the member's posts on the account.
+	DeletePosts *bool `json:"delete_posts,omitempty" url:"-"`
+	// Ban the member from this product only, prefixed `prod_`. The member keeps their other memberships. Leave it out to ban the member from the whole account.
+	ProductID *string `json:"product_id,omitempty" url:"-"`
+	// Why the member is banned.
+	Reason *BanMembersRequestReason `json:"reason,omitempty" url:"-"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+}
+
+func (b *BanMembersRequest) require(field *big.Int) {
+	next := new(big.Int)
+	if b.explicitFields != nil {
+		next.Set(b.explicitFields)
+	}
+	next.Or(next, field)
+	b.explicitFields = next
+}
+
+// SetID sets the ID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (b *BanMembersRequest) SetID(id string) {
+	b.ID = id
+	b.require(banMembersRequestFieldID)
+}
+
+// SetCustomReason sets the CustomReason field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (b *BanMembersRequest) SetCustomReason(customReason *string) {
+	b.CustomReason = customReason
+	b.require(banMembersRequestFieldCustomReason)
+}
+
+// SetDeletePosts sets the DeletePosts field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (b *BanMembersRequest) SetDeletePosts(deletePosts *bool) {
+	b.DeletePosts = deletePosts
+	b.require(banMembersRequestFieldDeletePosts)
+}
+
+// SetProductID sets the ProductID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (b *BanMembersRequest) SetProductID(productID *string) {
+	b.ProductID = productID
+	b.require(banMembersRequestFieldProductID)
+}
+
+// SetReason sets the Reason field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (b *BanMembersRequest) SetReason(reason *BanMembersRequestReason) {
+	b.Reason = reason
+	b.require(banMembersRequestFieldReason)
+}
+
+func (b *BanMembersRequest) UnmarshalJSON(data []byte) error {
+	type unmarshaler BanMembersRequest
+	var body unmarshaler
+	if err := json.Unmarshal(data, &body); err != nil {
+		return err
+	}
+	*b = BanMembersRequest(body)
+	return nil
+}
+
+func (b *BanMembersRequest) MarshalJSON() ([]byte, error) {
+	type embed BanMembersRequest
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*b),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, b.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+var (
 	createMembersRequestFieldAccountID = big.NewInt(1 << 0)
 	createMembersRequestFieldEmail     = big.NewInt(1 << 1)
 	createMembersRequestFieldName      = big.NewInt(1 << 2)
@@ -93,16 +182,17 @@ var (
 	listMembersRequestFieldBuyerAccountIDs   = big.NewInt(1 << 10)
 	listMembersRequestFieldMetadata          = big.NewInt(1 << 11)
 	listMembersRequestFieldSupportStatus     = big.NewInt(1 << 12)
-	listMembersRequestFieldQuery             = big.NewInt(1 << 13)
-	listMembersRequestFieldCreatedAfter      = big.NewInt(1 << 14)
-	listMembersRequestFieldCreatedBefore     = big.NewInt(1 << 15)
-	listMembersRequestFieldOrder             = big.NewInt(1 << 16)
-	listMembersRequestFieldDirection         = big.NewInt(1 << 17)
-	listMembersRequestFieldFirst             = big.NewInt(1 << 18)
-	listMembersRequestFieldAfter             = big.NewInt(1 << 19)
-	listMembersRequestFieldLast              = big.NewInt(1 << 20)
-	listMembersRequestFieldBefore            = big.NewInt(1 << 21)
-	listMembersRequestFieldIncludeTotalCount = big.NewInt(1 << 22)
+	listMembersRequestFieldBanned            = big.NewInt(1 << 13)
+	listMembersRequestFieldQuery             = big.NewInt(1 << 14)
+	listMembersRequestFieldCreatedAfter      = big.NewInt(1 << 15)
+	listMembersRequestFieldCreatedBefore     = big.NewInt(1 << 16)
+	listMembersRequestFieldOrder             = big.NewInt(1 << 17)
+	listMembersRequestFieldDirection         = big.NewInt(1 << 18)
+	listMembersRequestFieldFirst             = big.NewInt(1 << 19)
+	listMembersRequestFieldAfter             = big.NewInt(1 << 20)
+	listMembersRequestFieldLast              = big.NewInt(1 << 21)
+	listMembersRequestFieldBefore            = big.NewInt(1 << 22)
+	listMembersRequestFieldIncludeTotalCount = big.NewInt(1 << 23)
 )
 
 type ListMembersRequest struct {
@@ -132,6 +222,8 @@ type ListMembersRequest struct {
 	Metadata *string `json:"-" url:"metadata,omitempty"`
 	// Only return customers whose support chat with the account is in this state. `needs_reply` means the customer wrote last and the chat is unresolved. `responded` means the team wrote last and the chat is unresolved. `resolved` means the chat was resolved. Combines with the other filters. Requires `support_chat:read`.
 	SupportStatus *ListMembersRequestSupportStatus `json:"-" url:"support_status,omitempty"`
+	// `true` returns only members banned from the whole account. `false` returns only members without such a ban. A ban from one product does not count.
+	Banned *bool `json:"-" url:"banned,omitempty"`
 	// Search members by name or username. An exact email address also matches when the credential holds the member:email:read scope.
 	Query *string `json:"-" url:"query,omitempty"`
 	// Only members who joined after this ISO 8601 timestamp.
@@ -257,6 +349,13 @@ func (l *ListMembersRequest) SetSupportStatus(supportStatus *ListMembersRequestS
 	l.require(listMembersRequestFieldSupportStatus)
 }
 
+// SetBanned sets the Banned field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *ListMembersRequest) SetBanned(banned *bool) {
+	l.Banned = banned
+	l.require(listMembersRequestFieldBanned)
+}
+
 // SetQuery sets the Query field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
 func (l *ListMembersRequest) SetQuery(query *string) {
@@ -358,31 +457,36 @@ func (r *RetrieveMembersRequest) SetID(id string) {
 var (
 	memberFieldAccessLevel        = big.NewInt(1 << 0)
 	memberFieldAccountID          = big.NewInt(1 << 1)
-	memberFieldBuyerAccountID     = big.NewInt(1 << 2)
-	memberFieldCreatedAt          = big.NewInt(1 << 3)
-	memberFieldDisplayName        = big.NewInt(1 << 4)
-	memberFieldEarningsUsd        = big.NewInt(1 << 5)
-	memberFieldEmail              = big.NewInt(1 << 6)
-	memberFieldExternalResources  = big.NewInt(1 << 7)
-	memberFieldID                 = big.NewInt(1 << 8)
-	memberFieldJoinedAt           = big.NewInt(1 << 9)
-	memberFieldLastAccessedAt     = big.NewInt(1 << 10)
-	memberFieldLastActivity       = big.NewInt(1 << 11)
-	memberFieldLastActivityAt     = big.NewInt(1 << 12)
-	memberFieldMetadata           = big.NewInt(1 << 13)
-	memberFieldMostRecentAction   = big.NewInt(1 << 14)
-	memberFieldMostRecentActionAt = big.NewInt(1 << 15)
-	memberFieldName               = big.NewInt(1 << 16)
-	memberFieldPhoneNumber        = big.NewInt(1 << 17)
-	memberFieldStatus             = big.NewInt(1 << 18)
-	memberFieldTokenBalance       = big.NewInt(1 << 19)
-	memberFieldUnsubscribeStatus  = big.NewInt(1 << 20)
-	memberFieldUsdTotalSpent      = big.NewInt(1 << 21)
-	memberFieldUser               = big.NewInt(1 << 22)
+	memberFieldBanReason          = big.NewInt(1 << 2)
+	memberFieldBannedAt           = big.NewInt(1 << 3)
+	memberFieldBannedProductIDs   = big.NewInt(1 << 4)
+	memberFieldBuyerAccountID     = big.NewInt(1 << 5)
+	memberFieldCreatedAt          = big.NewInt(1 << 6)
+	memberFieldDisplayName        = big.NewInt(1 << 7)
+	memberFieldEarningsUsd        = big.NewInt(1 << 8)
+	memberFieldEmail              = big.NewInt(1 << 9)
+	memberFieldExternalResources  = big.NewInt(1 << 10)
+	memberFieldID                 = big.NewInt(1 << 11)
+	memberFieldJoinedAt           = big.NewInt(1 << 12)
+	memberFieldLastAccessedAt     = big.NewInt(1 << 13)
+	memberFieldLastActivity       = big.NewInt(1 << 14)
+	memberFieldLastActivityAt     = big.NewInt(1 << 15)
+	memberFieldMetadata           = big.NewInt(1 << 16)
+	memberFieldMostRecentAction   = big.NewInt(1 << 17)
+	memberFieldMostRecentActionAt = big.NewInt(1 << 18)
+	memberFieldName               = big.NewInt(1 << 19)
+	memberFieldPhoneNumber        = big.NewInt(1 << 20)
+	memberFieldStatus             = big.NewInt(1 << 21)
+	memberFieldTokenBalance       = big.NewInt(1 << 22)
+	memberFieldUnsubscribeStatus  = big.NewInt(1 << 23)
+	memberFieldUsdTotalSpent      = big.NewInt(1 << 24)
+	memberFieldUser               = big.NewInt(1 << 25)
 )
 
 // memberNullableFields maps the wire names of Member's nullable fields (required or optional) to their field bits.
 var memberNullableFields = map[string]*big.Int{
+	"ban_reason":            memberFieldBanReason,
+	"banned_at":             memberFieldBannedAt,
 	"buyer_account_id":      memberFieldBuyerAccountID,
 	"earnings_usd":          memberFieldEarningsUsd,
 	"email":                 memberFieldEmail,
@@ -404,6 +508,11 @@ type Member struct {
 	AccessLevel MemberAccessLevel `json:"access_level" url:"access_level"`
 	// The account this member belongs to, prefixed `biz_`.
 	AccountID string `json:"account_id" url:"account_id"`
+	// Why the account banned this member. `null` when `banned_at` is `null`.
+	BanReason *MemberBanReason `json:"ban_reason,omitempty" url:"ban_reason,omitempty"`
+	// When the account banned this member, as an ISO 8601 timestamp. `null` when the member is not banned from the whole account. A ban from one product does not set it.
+	BannedAt         *string  `json:"banned_at,omitempty" url:"banned_at,omitempty"`
+	BannedProductIDs []string `json:"banned_product_ids" url:"banned_product_ids"`
 	// The business that bought, prefixed `biz_`. `null` when the buyer is a person.
 	BuyerAccountID *string `json:"buyer_account_id,omitempty" url:"buyer_account_id,omitempty"`
 	// When the member record was created, as an ISO 8601 timestamp.
@@ -465,6 +574,27 @@ func (m *Member) GetAccountID() string {
 		return ""
 	}
 	return m.AccountID
+}
+
+func (m *Member) GetBanReason() *MemberBanReason {
+	if m == nil {
+		return nil
+	}
+	return m.BanReason
+}
+
+func (m *Member) GetBannedAt() *string {
+	if m == nil {
+		return nil
+	}
+	return m.BannedAt
+}
+
+func (m *Member) GetBannedProductIDs() []string {
+	if m == nil {
+		return nil
+	}
+	return m.BannedProductIDs
 }
 
 func (m *Member) GetBuyerAccountID() *string {
@@ -642,6 +772,27 @@ func (m *Member) SetAccessLevel(accessLevel MemberAccessLevel) {
 func (m *Member) SetAccountID(accountID string) {
 	m.AccountID = accountID
 	m.require(memberFieldAccountID)
+}
+
+// SetBanReason sets the BanReason field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (m *Member) SetBanReason(banReason *MemberBanReason) {
+	m.BanReason = banReason
+	m.require(memberFieldBanReason)
+}
+
+// SetBannedAt sets the BannedAt field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (m *Member) SetBannedAt(bannedAt *string) {
+	m.BannedAt = bannedAt
+	m.require(memberFieldBannedAt)
+}
+
+// SetBannedProductIDs sets the BannedProductIDs field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (m *Member) SetBannedProductIDs(bannedProductIDs []string) {
+	m.BannedProductIDs = bannedProductIDs
+	m.require(memberFieldBannedProductIDs)
 }
 
 // SetBuyerAccountID sets the BuyerAccountID field and marks it as non-optional;
@@ -863,6 +1014,41 @@ func NewMemberAccessLevelFromString(s string) (MemberAccessLevel, error) {
 }
 
 func (m MemberAccessLevel) Ptr() *MemberAccessLevel {
+	return &m
+}
+
+// Why the account banned this member. `null` when `banned_at` is `null`.
+type MemberBanReason string
+
+const (
+	MemberBanReasonSpamming                    MemberBanReason = "spamming"
+	MemberBanReasonHarassment                  MemberBanReason = "harassment"
+	MemberBanReasonBottingContentRewards       MemberBanReason = "botting_content_rewards"
+	MemberBanReasonBottingNegativeReviews      MemberBanReason = "botting_negative_reviews"
+	MemberBanReasonOther                       MemberBanReason = "other"
+	MemberBanReasonControlCenterBlockedCountry MemberBanReason = "control_center_blocked_country"
+)
+
+func NewMemberBanReasonFromString(s string) (MemberBanReason, error) {
+	switch s {
+	case "spamming":
+		return MemberBanReasonSpamming, nil
+	case "harassment":
+		return MemberBanReasonHarassment, nil
+	case "botting_content_rewards":
+		return MemberBanReasonBottingContentRewards, nil
+	case "botting_negative_reviews":
+		return MemberBanReasonBottingNegativeReviews, nil
+	case "other":
+		return MemberBanReasonOther, nil
+	case "control_center_blocked_country":
+		return MemberBanReasonControlCenterBlockedCountry, nil
+	}
+	var t MemberBanReason
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (m MemberBanReason) Ptr() *MemberBanReason {
 	return &m
 }
 
@@ -1802,6 +1988,38 @@ func (m *MemberUser) String() string {
 		return value
 	}
 	return fmt.Sprintf("%#v", m)
+}
+
+// Why the member is banned.
+type BanMembersRequestReason string
+
+const (
+	BanMembersRequestReasonSpamming               BanMembersRequestReason = "spamming"
+	BanMembersRequestReasonHarassment             BanMembersRequestReason = "harassment"
+	BanMembersRequestReasonBottingContentRewards  BanMembersRequestReason = "botting_content_rewards"
+	BanMembersRequestReasonBottingNegativeReviews BanMembersRequestReason = "botting_negative_reviews"
+	BanMembersRequestReasonOther                  BanMembersRequestReason = "other"
+)
+
+func NewBanMembersRequestReasonFromString(s string) (BanMembersRequestReason, error) {
+	switch s {
+	case "spamming":
+		return BanMembersRequestReasonSpamming, nil
+	case "harassment":
+		return BanMembersRequestReasonHarassment, nil
+	case "botting_content_rewards":
+		return BanMembersRequestReasonBottingContentRewards, nil
+	case "botting_negative_reviews":
+		return BanMembersRequestReasonBottingNegativeReviews, nil
+	case "other":
+		return BanMembersRequestReasonOther, nil
+	}
+	var t BanMembersRequestReason
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (b BanMembersRequestReason) Ptr() *BanMembersRequestReason {
+	return &b
 }
 
 type ListMembersRequestAccessLevel string
@@ -3070,6 +3288,65 @@ func NewUpdateMembersRequestUnsubscribeStatusFromString(s string) (UpdateMembers
 
 func (u UpdateMembersRequestUnsubscribeStatus) Ptr() *UpdateMembersRequestUnsubscribeStatus {
 	return &u
+}
+
+var (
+	unbanMembersRequestFieldID        = big.NewInt(1 << 0)
+	unbanMembersRequestFieldProductID = big.NewInt(1 << 1)
+)
+
+type UnbanMembersRequest struct {
+	// Member ID, prefixed `mber_`.
+	ID string `json:"-" url:"-"`
+	// Remove only the ban from this product, prefixed `prod_`. Leave it out to remove every ban the member has on the account.
+	ProductID *string `json:"product_id,omitempty" url:"-"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+}
+
+func (u *UnbanMembersRequest) require(field *big.Int) {
+	next := new(big.Int)
+	if u.explicitFields != nil {
+		next.Set(u.explicitFields)
+	}
+	next.Or(next, field)
+	u.explicitFields = next
+}
+
+// SetID sets the ID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UnbanMembersRequest) SetID(id string) {
+	u.ID = id
+	u.require(unbanMembersRequestFieldID)
+}
+
+// SetProductID sets the ProductID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UnbanMembersRequest) SetProductID(productID *string) {
+	u.ProductID = productID
+	u.require(unbanMembersRequestFieldProductID)
+}
+
+func (u *UnbanMembersRequest) UnmarshalJSON(data []byte) error {
+	type unmarshaler UnbanMembersRequest
+	var body unmarshaler
+	if err := json.Unmarshal(data, &body); err != nil {
+		return err
+	}
+	*u = UnbanMembersRequest(body)
+	return nil
+}
+
+func (u *UnbanMembersRequest) MarshalJSON() ([]byte, error) {
+	type embed UnbanMembersRequest
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*u),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, u.explicitFields)
+	return json.Marshal(explicitMarshaler)
 }
 
 var (

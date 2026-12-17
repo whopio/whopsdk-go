@@ -208,6 +208,62 @@ func TestMembersUpdateWithWireMock(
 	VerifyRequestCount(t, "TestMembersUpdateWithWireMock", "PATCH", "/members/id", nil, 1)
 }
 
+func TestMembersBanWithWireMock(
+	t *testing.T,
+) {
+	WireMockBaseURL := os.Getenv("WIREMOCK_URL")
+	if WireMockBaseURL == "" {
+		WireMockBaseURL = "http://localhost:8080"
+	}
+	client := client.NewWhop(
+		option.WithBaseURL(WireMockBaseURL),
+		option.WithToken("test-token"),
+	)
+	request := &whopsdk.BanMembersRequest{
+		ID: "id",
+		CustomReason: whopsdk.String(
+			"Posted the same link in every channel.",
+		),
+		Reason: whopsdk.BanMembersRequestReasonSpamming.Ptr(),
+	}
+	_, invocationErr := client.Members.Ban(
+		context.TODO(),
+		request,
+		option.WithHTTPHeader(
+			http.Header{"X-Test-Id": []string{"TestMembersBanWithWireMock"}},
+		),
+	)
+
+	require.NoError(t, invocationErr, "Client method call should succeed")
+	VerifyRequestCount(t, "TestMembersBanWithWireMock", "POST", "/members/id/ban", nil, 1)
+}
+
+func TestMembersUnbanWithWireMock(
+	t *testing.T,
+) {
+	WireMockBaseURL := os.Getenv("WIREMOCK_URL")
+	if WireMockBaseURL == "" {
+		WireMockBaseURL = "http://localhost:8080"
+	}
+	client := client.NewWhop(
+		option.WithBaseURL(WireMockBaseURL),
+		option.WithToken("test-token"),
+	)
+	request := &whopsdk.UnbanMembersRequest{
+		ID: "id",
+	}
+	_, invocationErr := client.Members.Unban(
+		context.TODO(),
+		request,
+		option.WithHTTPHeader(
+			http.Header{"X-Test-Id": []string{"TestMembersUnbanWithWireMock"}},
+		),
+	)
+
+	require.NoError(t, invocationErr, "Client method call should succeed")
+	VerifyRequestCount(t, "TestMembersUnbanWithWireMock", "POST", "/members/id/unban", nil, 1)
+}
+
 func TestMembersUnsubscribeWithWireMock(
 	t *testing.T,
 ) {

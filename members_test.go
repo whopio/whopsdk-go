@@ -10,6 +10,207 @@ import (
 	time "time"
 )
 
+func TestSettersBanMembersRequest(t *testing.T) {
+	t.Run("SetID", func(t *testing.T) {
+		obj := &BanMembersRequest{}
+		var fernTestValueID string
+		obj.SetID(fernTestValueID)
+		assert.Equal(t, fernTestValueID, obj.ID)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetCustomReason", func(t *testing.T) {
+		obj := &BanMembersRequest{}
+		var fernTestValueCustomReason *string
+		obj.SetCustomReason(fernTestValueCustomReason)
+		assert.Equal(t, fernTestValueCustomReason, obj.CustomReason)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetDeletePosts", func(t *testing.T) {
+		obj := &BanMembersRequest{}
+		var fernTestValueDeletePosts *bool
+		obj.SetDeletePosts(fernTestValueDeletePosts)
+		assert.Equal(t, fernTestValueDeletePosts, obj.DeletePosts)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetProductID", func(t *testing.T) {
+		obj := &BanMembersRequest{}
+		var fernTestValueProductID *string
+		obj.SetProductID(fernTestValueProductID)
+		assert.Equal(t, fernTestValueProductID, obj.ProductID)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetReason", func(t *testing.T) {
+		obj := &BanMembersRequest{}
+		var fernTestValueReason *BanMembersRequestReason
+		obj.SetReason(fernTestValueReason)
+		assert.Equal(t, fernTestValueReason, obj.Reason)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+}
+
+func TestSettersMarkExplicitBanMembersRequest(t *testing.T) {
+	t.Run("SetID_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &BanMembersRequest{}
+		var fernTestValueID string
+
+		// Act
+		obj.SetID(fernTestValueID)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetCustomReason_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &BanMembersRequest{}
+		var fernTestValueCustomReason *string
+
+		// Act
+		obj.SetCustomReason(fernTestValueCustomReason)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetDeletePosts_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &BanMembersRequest{}
+		var fernTestValueDeletePosts *bool
+
+		// Act
+		obj.SetDeletePosts(fernTestValueDeletePosts)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetProductID_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &BanMembersRequest{}
+		var fernTestValueProductID *string
+
+		// Act
+		obj.SetProductID(fernTestValueProductID)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetReason_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &BanMembersRequest{}
+		var fernTestValueReason *BanMembersRequestReason
+
+		// Act
+		obj.SetReason(fernTestValueReason)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+}
+
 func TestSettersCreateMembersRequest(t *testing.T) {
 	t.Run("SetAccountID", func(t *testing.T) {
 		obj := &CreateMembersRequest{}
@@ -235,6 +436,14 @@ func TestSettersListMembersRequest(t *testing.T) {
 		var fernTestValueSupportStatus *ListMembersRequestSupportStatus
 		obj.SetSupportStatus(fernTestValueSupportStatus)
 		assert.Equal(t, fernTestValueSupportStatus, obj.SupportStatus)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetBanned", func(t *testing.T) {
+		obj := &ListMembersRequest{}
+		var fernTestValueBanned *bool
+		obj.SetBanned(fernTestValueBanned)
+		assert.Equal(t, fernTestValueBanned, obj.Banned)
 		assert.NotNil(t, obj.explicitFields)
 	})
 
@@ -724,6 +933,37 @@ func TestSettersMarkExplicitListMembersRequest(t *testing.T) {
 		// It verifies that setting a field via setter allows successful JSON round-trip
 	})
 
+	t.Run("SetBanned_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ListMembersRequest{}
+		var fernTestValueBanned *bool
+
+		// Act
+		obj.SetBanned(fernTestValueBanned)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
 	t.Run("SetQuery_MarksExplicit", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
@@ -1098,6 +1338,30 @@ func TestSettersMember(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetBanReason", func(t *testing.T) {
+		obj := &Member{}
+		var fernTestValueBanReason *MemberBanReason
+		obj.SetBanReason(fernTestValueBanReason)
+		assert.Equal(t, fernTestValueBanReason, obj.BanReason)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetBannedAt", func(t *testing.T) {
+		obj := &Member{}
+		var fernTestValueBannedAt *string
+		obj.SetBannedAt(fernTestValueBannedAt)
+		assert.Equal(t, fernTestValueBannedAt, obj.BannedAt)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetBannedProductIDs", func(t *testing.T) {
+		obj := &Member{}
+		var fernTestValueBannedProductIDs []string
+		obj.SetBannedProductIDs(fernTestValueBannedProductIDs)
+		assert.Equal(t, fernTestValueBannedProductIDs, obj.BannedProductIDs)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 	t.Run("SetBuyerAccountID", func(t *testing.T) {
 		obj := &Member{}
 		var fernTestValueBuyerAccountID *string
@@ -1313,6 +1577,105 @@ func TestGettersMember(t *testing.T) {
 			}
 		}()
 		_ = obj.GetAccountID() // Should return zero value
+	})
+
+	t.Run("GetBanReason", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &Member{}
+		var expected *MemberBanReason
+		obj.BanReason = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetBanReason(), "getter should return the property value")
+	})
+
+	t.Run("GetBanReason_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &Member{}
+		obj.BanReason = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetBanReason(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetBanReason_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *Member
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetBanReason() // Should return zero value
+	})
+
+	t.Run("GetBannedAt", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &Member{}
+		var expected *string
+		obj.BannedAt = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetBannedAt(), "getter should return the property value")
+	})
+
+	t.Run("GetBannedAt_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &Member{}
+		obj.BannedAt = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetBannedAt(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetBannedAt_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *Member
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetBannedAt() // Should return zero value
+	})
+
+	t.Run("GetBannedProductIDs", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &Member{}
+		var expected []string
+		obj.BannedProductIDs = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetBannedProductIDs(), "getter should return the property value")
+	})
+
+	t.Run("GetBannedProductIDs_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &Member{}
+		obj.BannedProductIDs = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetBannedProductIDs(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetBannedProductIDs_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *Member
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetBannedProductIDs() // Should return zero value
 	})
 
 	t.Run("GetBuyerAccountID", func(t *testing.T) {
@@ -1990,6 +2353,99 @@ func TestSettersMarkExplicitMember(t *testing.T) {
 
 		// Act
 		obj.SetAccountID(fernTestValueAccountID)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetBanReason_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &Member{}
+		var fernTestValueBanReason *MemberBanReason
+
+		// Act
+		obj.SetBanReason(fernTestValueBanReason)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetBannedAt_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &Member{}
+		var fernTestValueBannedAt *string
+
+		// Act
+		obj.SetBannedAt(fernTestValueBannedAt)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetBannedProductIDs_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &Member{}
+		var fernTestValueBannedProductIDs []string
+
+		// Act
+		obj.SetBannedProductIDs(fernTestValueBannedProductIDs)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -6055,6 +6511,90 @@ func TestGettersUpdateMembersRequestMetadataValue(t *testing.T) {
 
 }
 
+func TestSettersUnbanMembersRequest(t *testing.T) {
+	t.Run("SetID", func(t *testing.T) {
+		obj := &UnbanMembersRequest{}
+		var fernTestValueID string
+		obj.SetID(fernTestValueID)
+		assert.Equal(t, fernTestValueID, obj.ID)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetProductID", func(t *testing.T) {
+		obj := &UnbanMembersRequest{}
+		var fernTestValueProductID *string
+		obj.SetProductID(fernTestValueProductID)
+		assert.Equal(t, fernTestValueProductID, obj.ProductID)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+}
+
+func TestSettersMarkExplicitUnbanMembersRequest(t *testing.T) {
+	t.Run("SetID_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &UnbanMembersRequest{}
+		var fernTestValueID string
+
+		// Act
+		obj.SetID(fernTestValueID)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetProductID_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &UnbanMembersRequest{}
+		var fernTestValueProductID *string
+
+		// Act
+		obj.SetProductID(fernTestValueProductID)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+}
+
 func TestSettersUnsubscribeMembersRequest(t *testing.T) {
 	t.Run("SetID", func(t *testing.T) {
 		obj := &UnsubscribeMembersRequest{}
@@ -6717,6 +7257,8 @@ func TestRequiredNullableRoundTripListMembersResponsePageInfo(t *testing.T) {
 
 func TestRequiredNullableRoundTripMember(t *testing.T) {
 	requiredNullableKeys := []string{
+		"ban_reason",
+		"banned_at",
 		"buyer_account_id",
 		"earnings_usd",
 		"email",
@@ -6743,7 +7285,7 @@ func TestRequiredNullableRoundTripMember(t *testing.T) {
 	t.Run("NullPreserved", func(t *testing.T) {
 		t.Parallel()
 		var obj Member
-		require.NoError(t, json.Unmarshal([]byte(`{"buyer_account_id":null,"earnings_usd":null,"email":null,"external_resources":null,"last_accessed_at":null,"last_activity":null,"last_activity_at":null,"metadata":null,"most_recent_action":null,"most_recent_action_at":null,"name":null,"phone_number":null,"unsubscribe_status":null,"user":null}`), &obj))
+		require.NoError(t, json.Unmarshal([]byte(`{"ban_reason":null,"banned_at":null,"buyer_account_id":null,"earnings_usd":null,"email":null,"external_resources":null,"last_accessed_at":null,"last_activity":null,"last_activity_at":null,"metadata":null,"most_recent_action":null,"most_recent_action_at":null,"name":null,"phone_number":null,"unsubscribe_status":null,"user":null}`), &obj))
 		result := marshalToMap(t, &obj)
 		for _, key := range requiredNullableKeys {
 			value, ok := result[key]
@@ -7237,6 +7779,56 @@ func TestStringUpdateMembersRequestExternalResourcesItem(t *testing.T) {
 	})
 }
 
+func TestEnumBanMembersRequestReason(t *testing.T) {
+	t.Run("NewFromString_spamming", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewBanMembersRequestReasonFromString("spamming")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, BanMembersRequestReason("spamming"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_harassment", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewBanMembersRequestReasonFromString("harassment")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, BanMembersRequestReason("harassment"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_botting_content_rewards", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewBanMembersRequestReasonFromString("botting_content_rewards")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, BanMembersRequestReason("botting_content_rewards"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_botting_negative_reviews", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewBanMembersRequestReasonFromString("botting_negative_reviews")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, BanMembersRequestReason("botting_negative_reviews"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_other", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewBanMembersRequestReasonFromString("other")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, BanMembersRequestReason("other"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_Invalid", func(t *testing.T) {
+		_, err := NewBanMembersRequestReasonFromString("invalid_value_that_does_not_exist")
+		assert.Error(t, err)
+	})
+
+	t.Run("Ptr", func(t *testing.T) {
+		val, err := NewBanMembersRequestReasonFromString("spamming")
+		assert.NoError(t, err)
+		ptr := val.Ptr()
+		assert.NotNil(t, ptr)
+		assert.Equal(t, val, *ptr)
+	})
+}
+
 func TestEnumListMembersRequestAccessLevel(t *testing.T) {
 	t.Run("NewFromString_no_access", func(t *testing.T) {
 		t.Parallel()
@@ -7595,6 +8187,63 @@ func TestEnumMemberAccessLevel(t *testing.T) {
 
 	t.Run("Ptr", func(t *testing.T) {
 		val, err := NewMemberAccessLevelFromString("no_access")
+		assert.NoError(t, err)
+		ptr := val.Ptr()
+		assert.NotNil(t, ptr)
+		assert.Equal(t, val, *ptr)
+	})
+}
+
+func TestEnumMemberBanReason(t *testing.T) {
+	t.Run("NewFromString_spamming", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewMemberBanReasonFromString("spamming")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, MemberBanReason("spamming"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_harassment", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewMemberBanReasonFromString("harassment")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, MemberBanReason("harassment"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_botting_content_rewards", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewMemberBanReasonFromString("botting_content_rewards")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, MemberBanReason("botting_content_rewards"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_botting_negative_reviews", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewMemberBanReasonFromString("botting_negative_reviews")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, MemberBanReason("botting_negative_reviews"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_other", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewMemberBanReasonFromString("other")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, MemberBanReason("other"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_control_center_blocked_country", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewMemberBanReasonFromString("control_center_blocked_country")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, MemberBanReason("control_center_blocked_country"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_Invalid", func(t *testing.T) {
+		_, err := NewMemberBanReasonFromString("invalid_value_that_does_not_exist")
+		assert.Error(t, err)
+	})
+
+	t.Run("Ptr", func(t *testing.T) {
+		val, err := NewMemberBanReasonFromString("spamming")
 		assert.NoError(t, err)
 		ptr := val.Ptr()
 		assert.NotNil(t, ptr)

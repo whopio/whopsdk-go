@@ -27520,6 +27520,14 @@ client.Members.List(
 <dl>
 <dd>
 
+**banned:** `*bool` — `true` returns only members banned from the whole account. `false` returns only members without such a ban. A ban from one product does not count.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
 **query:** `*string` — Search members by name or username. An exact email address also matches when the credential holds the member:email:read scope.
     
 </dd>
@@ -27821,6 +27829,170 @@ client.Members.Update(
 <dd>
 
 **unsubscribeStatus:** `*whopsdk.UpdateMembersRequestUnsubscribeStatus` — `unsubscribed` to opt out of the account's marketing, `null` to opt back in. Only the member can set it, with `user:notifications:update`.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.Members.Ban(ID, request) -> *whopsdk.Member</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Bans a member from the account or from one product. A ban from the account stops the member from buying again and ends their memberships. Their memberships end in the background, so the response can still show `status: joined`. Retrieve the member to see `status` change to `left` once every membership has ended. A ban from one product stops them from buying that product. Team members cannot be banned. Banning a member who is already banned from the account, or from the product named, changes nothing.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```go
+request := &whopsdk.BanMembersRequest{
+    ID: "id",
+    CustomReason: whopsdk.String(
+        "Posted the same link in every channel.",
+    ),
+    Reason: whopsdk.BanMembersRequestReasonSpamming.Ptr(),
+}
+client.Members.Ban(
+    context.TODO(),
+    request,
+)
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**id:** `string` — Member ID, prefixed `mber_`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**customReason:** `*string` — A note about the ban, in your own words.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**deletePosts:** `*bool` — Whether to delete the member's posts on the account.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**productID:** `*string` — Ban the member from this product only, prefixed `prod_`. The member keeps their other memberships. Leave it out to ban the member from the whole account.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**reason:** `*whopsdk.BanMembersRequestReason` — Why the member is banned.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.Members.Unban(ID, request) -> *whopsdk.Member</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Removes a member's bans on the account. The member can buy again. Memberships that the ban ended stay ended.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```go
+request := &whopsdk.UnbanMembersRequest{
+    ID: "id",
+}
+client.Members.Unban(
+    context.TODO(),
+    request,
+)
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**id:** `string` — Member ID, prefixed `mber_`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**productID:** `*string` — Remove only the ban from this product, prefixed `prod_`. Leave it out to remove every ban the member has on the account.
     
 </dd>
 </dl>

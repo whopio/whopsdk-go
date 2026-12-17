@@ -235,6 +235,64 @@ func (c *Client) Update(
 	return response.Body, nil
 }
 
+// Bans a member from the account or from one product. A ban from the account stops the member from buying again and ends their memberships. Their memberships end in the background, so the response can still show `status: joined`. Retrieve the member to see `status` change to `left` once every membership has ended. A ban from one product stops them from buying that product. Team members cannot be banned. Banning a member who is already banned from the account, or from the product named, changes nothing.
+//
+// Example:
+//
+//	request := &whopsdk.BanMembersRequest{
+//	    ID: "id",
+//	    CustomReason: whopsdk.String(
+//	        "Posted the same link in every channel.",
+//	    ),
+//	    Reason: whopsdk.BanMembersRequestReasonSpamming.Ptr(),
+//	}
+//	client.Members.Ban(
+//	    context.TODO(),
+//	    request,
+//	)
+func (c *Client) Ban(
+	ctx context.Context,
+	request *whopsdk.BanMembersRequest,
+	opts ...option.RequestOption,
+) (*whopsdk.Member, error) {
+	response, err := c.WithRawResponse.Ban(
+		ctx,
+		request,
+		opts...,
+	)
+	if err != nil {
+		return nil, err
+	}
+	return response.Body, nil
+}
+
+// Removes a member's bans on the account. The member can buy again. Memberships that the ban ended stay ended.
+//
+// Example:
+//
+//	request := &whopsdk.UnbanMembersRequest{
+//	    ID: "id",
+//	}
+//	client.Members.Unban(
+//	    context.TODO(),
+//	    request,
+//	)
+func (c *Client) Unban(
+	ctx context.Context,
+	request *whopsdk.UnbanMembersRequest,
+	opts ...option.RequestOption,
+) (*whopsdk.Member, error) {
+	response, err := c.WithRawResponse.Unban(
+		ctx,
+		request,
+		opts...,
+	)
+	if err != nil {
+		return nil, err
+	}
+	return response.Body, nil
+}
+
 // Unsubscribes a member from the account's marketing communications with the token from their unsubscribe link. Inboxes post here directly for one-click unsubscribe (RFC 8058).
 //
 // Example:
