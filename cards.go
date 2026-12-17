@@ -13137,11 +13137,12 @@ var (
 	updateCardsRequestFieldFrozen              = big.NewInt(1 << 5)
 	updateCardsRequestFieldName                = big.NewInt(1 << 6)
 	updateCardsRequestFieldPin                 = big.NewInt(1 << 7)
-	updateCardsRequestFieldRemoveLimit         = big.NewInt(1 << 8)
-	updateCardsRequestFieldSpendLimit          = big.NewInt(1 << 9)
-	updateCardsRequestFieldSpendLimitFrequency = big.NewInt(1 << 10)
-	updateCardsRequestFieldTransactionLimit    = big.NewInt(1 << 11)
-	updateCardsRequestFieldUserID              = big.NewInt(1 << 12)
+	updateCardsRequestFieldPinToken            = big.NewInt(1 << 8)
+	updateCardsRequestFieldRemoveLimit         = big.NewInt(1 << 9)
+	updateCardsRequestFieldSpendLimit          = big.NewInt(1 << 10)
+	updateCardsRequestFieldSpendLimitFrequency = big.NewInt(1 << 11)
+	updateCardsRequestFieldTransactionLimit    = big.NewInt(1 << 12)
+	updateCardsRequestFieldUserID              = big.NewInt(1 << 13)
 )
 
 type UpdateCardsRequest struct {
@@ -13161,6 +13162,8 @@ type UpdateCardsRequest struct {
 	Name *string `json:"name,omitempty" url:"-"`
 	// New 4-digit PIN. Can only be set on a card assigned to the acting user, who may set it without the payout:account:update scope.
 	Pin *string `json:"pin,omitempty" url:"-"`
+	// The ID of a Basis Theory token that holds the new 4-digit PIN. The PIN goes from Basis Theory to the card issuer, so it never passes through your servers. The token's data holds the PIN as `pin` and the second entry of the PIN as `confirmation`. Create the token in a container under `/card-pin/`, with an expiry of 10 minutes or less. Whop deletes the token after it reads it. The same cardholder rule as `pin` applies. Cannot be combined with `pin`.
+	PinToken *string `json:"pin_token,omitempty" url:"-"`
 	// Pass `true` to remove the spending limit (make the card unlimited).
 	RemoveLimit *bool `json:"remove_limit,omitempty" url:"-"`
 	// Spending limit amount, in dollars.
@@ -13239,6 +13242,13 @@ func (u *UpdateCardsRequest) SetName(name *string) {
 func (u *UpdateCardsRequest) SetPin(pin *string) {
 	u.Pin = pin
 	u.require(updateCardsRequestFieldPin)
+}
+
+// SetPinToken sets the PinToken field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateCardsRequest) SetPinToken(pinToken *string) {
+	u.PinToken = pinToken
+	u.require(updateCardsRequestFieldPinToken)
 }
 
 // SetRemoveLimit sets the RemoveLimit field and marks it as non-optional;
