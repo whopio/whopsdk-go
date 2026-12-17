@@ -524,15 +524,16 @@ var (
 	partnerReferralRequestFieldLead             = big.NewInt(1 << 6)
 	partnerReferralRequestFieldMaxRedemptions   = big.NewInt(1 << 7)
 	partnerReferralRequestFieldMemberID         = big.NewInt(1 << 8)
-	partnerReferralRequestFieldName             = big.NewInt(1 << 9)
-	partnerReferralRequestFieldPartner          = big.NewInt(1 << 10)
-	partnerReferralRequestFieldReferringAccount = big.NewInt(1 << 11)
-	partnerReferralRequestFieldRequestType      = big.NewInt(1 << 12)
-	partnerReferralRequestFieldRewards          = big.NewInt(1 << 13)
-	partnerReferralRequestFieldStatus           = big.NewInt(1 << 14)
-	partnerReferralRequestFieldStatusReason     = big.NewInt(1 << 15)
-	partnerReferralRequestFieldUpdatedAt        = big.NewInt(1 << 16)
-	partnerReferralRequestFieldUser             = big.NewInt(1 << 17)
+	partnerReferralRequestFieldMessage          = big.NewInt(1 << 9)
+	partnerReferralRequestFieldName             = big.NewInt(1 << 10)
+	partnerReferralRequestFieldPartner          = big.NewInt(1 << 11)
+	partnerReferralRequestFieldReferringAccount = big.NewInt(1 << 12)
+	partnerReferralRequestFieldRequestType      = big.NewInt(1 << 13)
+	partnerReferralRequestFieldRewards          = big.NewInt(1 << 14)
+	partnerReferralRequestFieldStatus           = big.NewInt(1 << 15)
+	partnerReferralRequestFieldStatusReason     = big.NewInt(1 << 16)
+	partnerReferralRequestFieldUpdatedAt        = big.NewInt(1 << 17)
+	partnerReferralRequestFieldUser             = big.NewInt(1 << 18)
 )
 
 // partnerReferralRequestNullableFields maps the wire names of PartnerReferralRequest's nullable fields (required or optional) to their field bits.
@@ -544,6 +545,7 @@ var partnerReferralRequestNullableFields = map[string]*big.Int{
 	"lead":               partnerReferralRequestFieldLead,
 	"max_redemptions":    partnerReferralRequestFieldMaxRedemptions,
 	"member_id":          partnerReferralRequestFieldMemberID,
+	"message":            partnerReferralRequestFieldMessage,
 	"name":               partnerReferralRequestFieldName,
 	"referring_account":  partnerReferralRequestFieldReferringAccount,
 	"status":             partnerReferralRequestFieldStatus,
@@ -570,6 +572,8 @@ type PartnerReferralRequest struct {
 	MaxRedemptions *int `json:"max_redemptions,omitempty" url:"max_redemptions,omitempty"`
 	// The partner's member record this referral was created for, prefixed `mber_`, when their role on that business is held on their member record. `null` otherwise.
 	MemberID *string `json:"member_id,omitempty" url:"member_id,omitempty"`
+	// Message from the partner to the business owner, sent with an attribution request. `null` when the partner sent no message.
+	Message *string `json:"message,omitempty" url:"message,omitempty"`
 	// Name of the referral link, up to 255 characters. `null` when the link has no name or the request is not a link.
 	Name *string `json:"name,omitempty" url:"name,omitempty"`
 	// Public profile of the partner associated with this referral request.
@@ -657,6 +661,13 @@ func (p *PartnerReferralRequest) GetMemberID() *string {
 		return nil
 	}
 	return p.MemberID
+}
+
+func (p *PartnerReferralRequest) GetMessage() *string {
+	if p == nil {
+		return nil
+	}
+	return p.Message
 }
 
 func (p *PartnerReferralRequest) GetName() *string {
@@ -799,6 +810,13 @@ func (p *PartnerReferralRequest) SetMaxRedemptions(maxRedemptions *int) {
 func (p *PartnerReferralRequest) SetMemberID(memberID *string) {
 	p.MemberID = memberID
 	p.require(partnerReferralRequestFieldMemberID)
+}
+
+// SetMessage sets the Message field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PartnerReferralRequest) SetMessage(message *string) {
+	p.Message = message
+	p.require(partnerReferralRequestFieldMessage)
 }
 
 // SetName sets the Name field and marks it as non-optional;
@@ -1543,7 +1561,7 @@ func (c *CreatePartnerReferralRequestsRequestBody) GetCreatePartnerReferralReque
 }
 
 func (c *CreatePartnerReferralRequestsRequestBody) UnmarshalJSON(data []byte) error {
-	if internal.MatchesObjectKeys(data, []string{"account_id", "authorized_user_id", "member_id"}, []string{"account_id"}) {
+	if internal.MatchesObjectKeys(data, []string{"account_id", "authorized_user_id", "member_id", "message"}, []string{"account_id"}) {
 		valueCreatePartnerReferralRequestsRequestBodyAccountID := new(CreatePartnerReferralRequestsRequestBodyAccountID)
 		if err := json.Unmarshal(data, &valueCreatePartnerReferralRequestsRequestBodyAccountID); err == nil {
 			c.typ = "CreatePartnerReferralRequestsRequestBodyAccountID"
@@ -1551,7 +1569,7 @@ func (c *CreatePartnerReferralRequestsRequestBody) UnmarshalJSON(data []byte) er
 			return nil
 		}
 	}
-	if internal.MatchesObjectKeys(data, []string{"account_url", "authorized_user_id", "member_id"}, []string{"account_url"}) {
+	if internal.MatchesObjectKeys(data, []string{"account_url", "authorized_user_id", "member_id", "message"}, []string{"account_url"}) {
 		valueCreatePartnerReferralRequestsRequestBodyAccountURL := new(CreatePartnerReferralRequestsRequestBodyAccountURL)
 		if err := json.Unmarshal(data, &valueCreatePartnerReferralRequestsRequestBodyAccountURL); err == nil {
 			c.typ = "CreatePartnerReferralRequestsRequestBodyAccountURL"
@@ -1735,6 +1753,7 @@ var (
 	createPartnerReferralRequestsRequestBodyAccountIDFieldAccountID        = big.NewInt(1 << 0)
 	createPartnerReferralRequestsRequestBodyAccountIDFieldAuthorizedUserID = big.NewInt(1 << 1)
 	createPartnerReferralRequestsRequestBodyAccountIDFieldMemberID         = big.NewInt(1 << 2)
+	createPartnerReferralRequestsRequestBodyAccountIDFieldMessage          = big.NewInt(1 << 3)
 )
 
 type CreatePartnerReferralRequestsRequestBodyAccountID struct {
@@ -1744,6 +1763,8 @@ type CreatePartnerReferralRequestsRequestBodyAccountID struct {
 	AuthorizedUserID *string `json:"authorized_user_id,omitempty" url:"authorized_user_id,omitempty"`
 	// Your member record on the business this referral is made for, prefixed `mber_`, when your role there is held on your member record. Send this or `authorized_user_id`, not both.
 	MemberID *string `json:"member_id,omitempty" url:"member_id,omitempty"`
+	// Message to the business owner, up to 500 characters. The API removes surrounding spaces and saves a blank message as `null`.
+	Message *string `json:"message,omitempty" url:"message,omitempty"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -1771,6 +1792,13 @@ func (c *CreatePartnerReferralRequestsRequestBodyAccountID) GetMemberID() *strin
 		return nil
 	}
 	return c.MemberID
+}
+
+func (c *CreatePartnerReferralRequestsRequestBodyAccountID) GetMessage() *string {
+	if c == nil {
+		return nil
+	}
+	return c.Message
 }
 
 func (c *CreatePartnerReferralRequestsRequestBodyAccountID) GetExtraProperties() map[string]interface{} {
@@ -1808,6 +1836,13 @@ func (c *CreatePartnerReferralRequestsRequestBodyAccountID) SetAuthorizedUserID(
 func (c *CreatePartnerReferralRequestsRequestBodyAccountID) SetMemberID(memberID *string) {
 	c.MemberID = memberID
 	c.require(createPartnerReferralRequestsRequestBodyAccountIDFieldMemberID)
+}
+
+// SetMessage sets the Message field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreatePartnerReferralRequestsRequestBodyAccountID) SetMessage(message *string) {
+	c.Message = message
+	c.require(createPartnerReferralRequestsRequestBodyAccountIDFieldMessage)
 }
 
 func (c *CreatePartnerReferralRequestsRequestBodyAccountID) UnmarshalJSON(data []byte) error {
@@ -1856,6 +1891,7 @@ var (
 	createPartnerReferralRequestsRequestBodyAccountURLFieldAccountURL       = big.NewInt(1 << 0)
 	createPartnerReferralRequestsRequestBodyAccountURLFieldAuthorizedUserID = big.NewInt(1 << 1)
 	createPartnerReferralRequestsRequestBodyAccountURLFieldMemberID         = big.NewInt(1 << 2)
+	createPartnerReferralRequestsRequestBodyAccountURLFieldMessage          = big.NewInt(1 << 3)
 )
 
 type CreatePartnerReferralRequestsRequestBodyAccountURL struct {
@@ -1865,6 +1901,8 @@ type CreatePartnerReferralRequestsRequestBodyAccountURL struct {
 	AuthorizedUserID *string `json:"authorized_user_id,omitempty" url:"authorized_user_id,omitempty"`
 	// Your member record on the business this referral is made for, prefixed `mber_`, when your role there is held on your member record. Send this or `authorized_user_id`, not both.
 	MemberID *string `json:"member_id,omitempty" url:"member_id,omitempty"`
+	// Message to the business owner, up to 500 characters. The API removes surrounding spaces and saves a blank message as `null`.
+	Message *string `json:"message,omitempty" url:"message,omitempty"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -1892,6 +1930,13 @@ func (c *CreatePartnerReferralRequestsRequestBodyAccountURL) GetMemberID() *stri
 		return nil
 	}
 	return c.MemberID
+}
+
+func (c *CreatePartnerReferralRequestsRequestBodyAccountURL) GetMessage() *string {
+	if c == nil {
+		return nil
+	}
+	return c.Message
 }
 
 func (c *CreatePartnerReferralRequestsRequestBodyAccountURL) GetExtraProperties() map[string]interface{} {
@@ -1929,6 +1974,13 @@ func (c *CreatePartnerReferralRequestsRequestBodyAccountURL) SetAuthorizedUserID
 func (c *CreatePartnerReferralRequestsRequestBodyAccountURL) SetMemberID(memberID *string) {
 	c.MemberID = memberID
 	c.require(createPartnerReferralRequestsRequestBodyAccountURLFieldMemberID)
+}
+
+// SetMessage sets the Message field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreatePartnerReferralRequestsRequestBodyAccountURL) SetMessage(message *string) {
+	c.Message = message
+	c.require(createPartnerReferralRequestsRequestBodyAccountURLFieldMessage)
 }
 
 func (c *CreatePartnerReferralRequestsRequestBodyAccountURL) UnmarshalJSON(data []byte) error {
