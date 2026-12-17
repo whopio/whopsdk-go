@@ -28099,6 +28099,75 @@ client.Memberships.List(
 </dl>
 </details>
 
+<details><summary><code>client.Memberships.Create(request) -> *whopsdk.Membership</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Adds a member of the account to a free variant without checkout, and returns the new membership. The user must already be a member of the variant's account. Users banned from the account or the product cannot be added.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```go
+request := &whopsdk.CreateMembershipsRequest{
+    UserID: "user_xxxxxxxxxxxxxx",
+    VariantID: "plan_xxxxxxxxxxxxxx",
+}
+client.Memberships.Create(
+    context.TODO(),
+    request,
+)
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**userID:** `string` — The ID of the user to add, prefixed `user_`. The user must already be a member of the variant's account.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**variantID:** `string` — The ID of the free variant to grant, prefixed `plan_`. Its initial and renewal prices must both be zero.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 <details><summary><code>client.Memberships.Invite(request) -> *whopsdk.InviteMembershipsResponse</code></summary>
 <dl>
 <dd>
@@ -28609,6 +28678,14 @@ client.Memberships.Cancel(
 <dd>
 
 **reason:** `*string` — Free-form note recording why the membership was canceled.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**sendEmail:** `*bool` — Whether to email the customer about the cancellation. Defaults to `true`. `false` skips the email only for a free membership and a caller with `member:manage`. In other cases the customer gets the email.
     
 </dd>
 </dl>

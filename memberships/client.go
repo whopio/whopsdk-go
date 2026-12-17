@@ -138,6 +138,34 @@ func (c *Client) List(
 	return pager.GetPage(ctx, request.After)
 }
 
+// Adds a member of the account to a free variant without checkout, and returns the new membership. The user must already be a member of the variant's account. Users banned from the account or the product cannot be added.
+//
+// Example:
+//
+//	request := &whopsdk.CreateMembershipsRequest{
+//	    UserID: "user_xxxxxxxxxxxxxx",
+//	    VariantID: "plan_xxxxxxxxxxxxxx",
+//	}
+//	client.Memberships.Create(
+//	    context.TODO(),
+//	    request,
+//	)
+func (c *Client) Create(
+	ctx context.Context,
+	request *whopsdk.CreateMembershipsRequest,
+	opts ...option.RequestOption,
+) (*whopsdk.Membership, error) {
+	response, err := c.WithRawResponse.Create(
+		ctx,
+		request,
+		opts...,
+	)
+	if err != nil {
+		return nil, err
+	}
+	return response.Body, nil
+}
+
 // Emails one recipient an invitation to a free variant's membership. The invitation is bound to that recipient; after signing in, accepting it immediately grants the membership without checkout. This Experimental endpoint is available only to accounts enabled for membership invitations.
 //
 // Example:

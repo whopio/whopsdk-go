@@ -120,6 +120,33 @@ func TestMembershipsListWithWireMock(
 	VerifyRequestCount(t, "TestMembershipsListWithWireMock", "GET", "/memberships", map[string]interface{}{"external_account": "discord_123456789012345678", "product_ids": "prod_xxxxxxxxxxxxx", "variant_ids": "plan_xxxxxxxxxxxxx", "promo_code_ids": "promo_xxxxxxxxxxxxxx"}, 1)
 }
 
+func TestMembershipsCreateWithWireMock(
+	t *testing.T,
+) {
+	WireMockBaseURL := os.Getenv("WIREMOCK_URL")
+	if WireMockBaseURL == "" {
+		WireMockBaseURL = "http://localhost:8080"
+	}
+	client := client.NewWhop(
+		option.WithBaseURL(WireMockBaseURL),
+		option.WithToken("test-token"),
+	)
+	request := &whopsdk.CreateMembershipsRequest{
+		UserID:    "user_xxxxxxxxxxxxxx",
+		VariantID: "plan_xxxxxxxxxxxxxx",
+	}
+	_, invocationErr := client.Memberships.Create(
+		context.TODO(),
+		request,
+		option.WithHTTPHeader(
+			http.Header{"X-Test-Id": []string{"TestMembershipsCreateWithWireMock"}},
+		),
+	)
+
+	require.NoError(t, invocationErr, "Client method call should succeed")
+	VerifyRequestCount(t, "TestMembershipsCreateWithWireMock", "POST", "/memberships", nil, 1)
+}
+
 func TestMembershipsInviteWithWireMock(
 	t *testing.T,
 ) {

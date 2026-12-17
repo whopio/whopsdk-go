@@ -173,6 +173,7 @@ var (
 	cancelMembershipsRequestFieldCancelAtPeriodEnd = big.NewInt(1 << 1)
 	cancelMembershipsRequestFieldFeedbackOptionID  = big.NewInt(1 << 2)
 	cancelMembershipsRequestFieldReason            = big.NewInt(1 << 3)
+	cancelMembershipsRequestFieldSendEmail         = big.NewInt(1 << 4)
 )
 
 type CancelMembershipsRequest struct {
@@ -184,6 +185,8 @@ type CancelMembershipsRequest struct {
 	FeedbackOptionID *string `json:"feedback_option_id,omitempty" url:"-"`
 	// Free-form note recording why the membership was canceled.
 	Reason *string `json:"reason,omitempty" url:"-"`
+	// Whether to email the customer about the cancellation. Defaults to `true`. `false` skips the email only for a free membership and a caller with `member:manage`. In other cases the customer gets the email.
+	SendEmail *bool `json:"send_email,omitempty" url:"-"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -224,6 +227,13 @@ func (c *CancelMembershipsRequest) SetFeedbackOptionID(feedbackOptionID *string)
 func (c *CancelMembershipsRequest) SetReason(reason *string) {
 	c.Reason = reason
 	c.require(cancelMembershipsRequestFieldReason)
+}
+
+// SetSendEmail sets the SendEmail field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CancelMembershipsRequest) SetSendEmail(sendEmail *bool) {
+	c.SendEmail = sendEmail
+	c.require(cancelMembershipsRequestFieldSendEmail)
 }
 
 func (c *CancelMembershipsRequest) UnmarshalJSON(data []byte) error {
@@ -307,6 +317,65 @@ func (c *ChangeVariantMembershipsRequest) UnmarshalJSON(data []byte) error {
 
 func (c *ChangeVariantMembershipsRequest) MarshalJSON() ([]byte, error) {
 	type embed ChangeVariantMembershipsRequest
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*c),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, c.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+var (
+	createMembershipsRequestFieldUserID    = big.NewInt(1 << 0)
+	createMembershipsRequestFieldVariantID = big.NewInt(1 << 1)
+)
+
+type CreateMembershipsRequest struct {
+	// The ID of the user to add, prefixed `user_`. The user must already be a member of the variant's account.
+	UserID string `json:"user_id" url:"-"`
+	// The ID of the free variant to grant, prefixed `plan_`. Its initial and renewal prices must both be zero.
+	VariantID string `json:"variant_id" url:"-"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+}
+
+func (c *CreateMembershipsRequest) require(field *big.Int) {
+	next := new(big.Int)
+	if c.explicitFields != nil {
+		next.Set(c.explicitFields)
+	}
+	next.Or(next, field)
+	c.explicitFields = next
+}
+
+// SetUserID sets the UserID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateMembershipsRequest) SetUserID(userID string) {
+	c.UserID = userID
+	c.require(createMembershipsRequestFieldUserID)
+}
+
+// SetVariantID sets the VariantID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateMembershipsRequest) SetVariantID(variantID string) {
+	c.VariantID = variantID
+	c.require(createMembershipsRequestFieldVariantID)
+}
+
+func (c *CreateMembershipsRequest) UnmarshalJSON(data []byte) error {
+	type unmarshaler CreateMembershipsRequest
+	var body unmarshaler
+	if err := json.Unmarshal(data, &body); err != nil {
+		return err
+	}
+	*c = CreateMembershipsRequest(body)
+	return nil
+}
+
+func (c *CreateMembershipsRequest) MarshalJSON() ([]byte, error) {
+	type embed CreateMembershipsRequest
 	var marshaler = struct {
 		embed
 	}{
