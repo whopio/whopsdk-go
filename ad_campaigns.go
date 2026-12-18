@@ -41,18 +41,19 @@ func (c *ClaimAdCampaignsRequest) SetID(id string) {
 var (
 	createAdCampaignsRequestFieldAccountID            = big.NewInt(1 << 0)
 	createAdCampaignsRequestFieldAllowsOptimizations  = big.NewInt(1 << 1)
-	createAdCampaignsRequestFieldBudgetAmount         = big.NewInt(1 << 2)
-	createAdCampaignsRequestFieldBudgetAmountLocal    = big.NewInt(1 << 3)
-	createAdCampaignsRequestFieldBudgetOptimization   = big.NewInt(1 << 4)
-	createAdCampaignsRequestFieldBudgetType           = big.NewInt(1 << 5)
-	createAdCampaignsRequestFieldCampaignType         = big.NewInt(1 << 6)
-	createAdCampaignsRequestFieldDeliverySchedule     = big.NewInt(1 << 7)
-	createAdCampaignsRequestFieldDesiredCostPerResult = big.NewInt(1 << 8)
-	createAdCampaignsRequestFieldEndsAt               = big.NewInt(1 << 9)
-	createAdCampaignsRequestFieldObjective            = big.NewInt(1 << 10)
-	createAdCampaignsRequestFieldSpecialAdCategories  = big.NewInt(1 << 11)
-	createAdCampaignsRequestFieldStartsAt             = big.NewInt(1 << 12)
-	createAdCampaignsRequestFieldTitle                = big.NewInt(1 << 13)
+	createAdCampaignsRequestFieldBidType              = big.NewInt(1 << 2)
+	createAdCampaignsRequestFieldBudgetAmount         = big.NewInt(1 << 3)
+	createAdCampaignsRequestFieldBudgetAmountLocal    = big.NewInt(1 << 4)
+	createAdCampaignsRequestFieldBudgetOptimization   = big.NewInt(1 << 5)
+	createAdCampaignsRequestFieldBudgetType           = big.NewInt(1 << 6)
+	createAdCampaignsRequestFieldCampaignType         = big.NewInt(1 << 7)
+	createAdCampaignsRequestFieldDeliverySchedule     = big.NewInt(1 << 8)
+	createAdCampaignsRequestFieldDesiredCostPerResult = big.NewInt(1 << 9)
+	createAdCampaignsRequestFieldEndsAt               = big.NewInt(1 << 10)
+	createAdCampaignsRequestFieldObjective            = big.NewInt(1 << 11)
+	createAdCampaignsRequestFieldSpecialAdCategories  = big.NewInt(1 << 12)
+	createAdCampaignsRequestFieldStartsAt             = big.NewInt(1 << 13)
+	createAdCampaignsRequestFieldTitle                = big.NewInt(1 << 14)
 )
 
 type CreateAdCampaignsRequest struct {
@@ -60,6 +61,8 @@ type CreateAdCampaignsRequest struct {
 	AccountID *string `json:"account_id,omitempty" url:"-"`
 	// Deprecated: has no effect. An ad that another user adds to this campaign waits for your approval.
 	AllowsOptimizations *bool `json:"allows_optimizations,omitempty" url:"-"`
+	// How a campaign with its own budget bids. `minimum_cost` gets the most results for the budget. `average_target` is a cost cap: it holds the average cost per result to `desired_cost_per_result`. `maximum_target` is a bid cap: it never bids more than `desired_cost_per_result`. Defaults to `minimum_cost`. Ignored when `budget_optimization` is `ad_group`, where each ad group sets its own `bid_type`. An `awareness` campaign takes only `minimum_cost`.
+	BidType *CreateAdCampaignsRequestBidType `json:"bid_type,omitempty" url:"-"`
 	// The campaign's budget in USD, which is what it is stored and billed in. Required when budget_optimization is `ad_campaign` (or send budget_amount_local instead); omit when each ad group sets its own budget.
 	BudgetAmount *float64 `json:"budget_amount,omitempty" url:"-"`
 	// The campaign's budget stated in the account's ads reporting currency (`budget_currency` on the response) instead of USD. Converted to USD at the current exchange rate and stored as budget_amount. Provide this or budget_amount, not both.
@@ -72,7 +75,7 @@ type CreateAdCampaignsRequest struct {
 	CampaignType *CreateAdCampaignsRequestCampaignType `json:"campaign_type,omitempty" url:"-"`
 	// Hours the campaign runs in each week, keyed by day, in the account's scheduling time zone. Each window runs from `start` to `end` on the hour, with `24:00` for midnight. A day's windows can't overlap or touch. A day that's empty or left out doesn't run. The schedule is replaced as a whole. `null` runs at every hour. Only for campaigns that own the budget. Setting one removes the schedules its ad groups set for themselves.
 	DeliverySchedule *CreateAdCampaignsRequestDeliverySchedule `json:"delivery_schedule,omitempty" url:"-"`
-	// The cost per result, in USD, you want this campaign to achieve. A target only: it is not a bid, cost cap, or bid cap, and doesn't change how the campaign's ads bid. An ad group's own `desired_cost_per_result` overrides it. For an `awareness` campaign, it's the cost per 1,000 impressions. Omit or send `null` for no target.
+	// The cost per result, in USD, you want this campaign to achieve. A target only, unless `bid_type` makes it a cost cap or a bid cap. An ad group's own `desired_cost_per_result` overrides it. For an `awareness` campaign, it's the cost per 1,000 impressions. Omit or send `null` for no target.
 	DesiredCostPerResult *float64 `json:"desired_cost_per_result,omitempty" url:"-"`
 	// When the campaign stops delivering, as an ISO 8601 timestamp. Only for campaigns that own the budget.
 	EndsAt *string `json:"ends_at,omitempty" url:"-"`
@@ -110,6 +113,13 @@ func (c *CreateAdCampaignsRequest) SetAccountID(accountID *string) {
 func (c *CreateAdCampaignsRequest) SetAllowsOptimizations(allowsOptimizations *bool) {
 	c.AllowsOptimizations = allowsOptimizations
 	c.require(createAdCampaignsRequestFieldAllowsOptimizations)
+}
+
+// SetBidType sets the BidType field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateAdCampaignsRequest) SetBidType(bidType *CreateAdCampaignsRequestBidType) {
+	c.BidType = bidType
+	c.require(createAdCampaignsRequestFieldBidType)
 }
 
 // SetBudgetAmount sets the BudgetAmount field and marks it as non-optional;
@@ -584,76 +594,78 @@ var (
 	adCampaignFieldAddedToCartValue             = big.NewInt(1 << 2)
 	adCampaignFieldAddedToCarts                 = big.NewInt(1 << 3)
 	adCampaignFieldAllowsOptimizations          = big.NewInt(1 << 4)
-	adCampaignFieldBudgetAmount                 = big.NewInt(1 << 5)
-	adCampaignFieldBudgetAmountLocal            = big.NewInt(1 << 6)
-	adCampaignFieldBudgetCurrency               = big.NewInt(1 << 7)
-	adCampaignFieldBudgetOptimization           = big.NewInt(1 << 8)
-	adCampaignFieldBudgetType                   = big.NewInt(1 << 9)
-	adCampaignFieldCampaignType                 = big.NewInt(1 << 10)
-	adCampaignFieldClickThroughRate             = big.NewInt(1 << 11)
-	adCampaignFieldClicks                       = big.NewInt(1 << 12)
-	adCampaignFieldCompletedRegistrationValue   = big.NewInt(1 << 13)
-	adCampaignFieldCompletedRegistrations       = big.NewInt(1 << 14)
-	adCampaignFieldContactValue                 = big.NewInt(1 << 15)
-	adCampaignFieldContacts                     = big.NewInt(1 << 16)
-	adCampaignFieldCostPerAddedToCart           = big.NewInt(1 << 17)
-	adCampaignFieldCostPerClick                 = big.NewInt(1 << 18)
-	adCampaignFieldCostPerCompletedRegistration = big.NewInt(1 << 19)
-	adCampaignFieldCostPerContact               = big.NewInt(1 << 20)
-	adCampaignFieldCostPerLead                  = big.NewInt(1 << 21)
-	adCampaignFieldCostPerMille                 = big.NewInt(1 << 22)
-	adCampaignFieldCostPerPurchase              = big.NewInt(1 << 23)
-	adCampaignFieldCostPerResult                = big.NewInt(1 << 24)
-	adCampaignFieldCostPerSchedule              = big.NewInt(1 << 25)
-	adCampaignFieldCostPerSubmittedApplication  = big.NewInt(1 << 26)
-	adCampaignFieldCostPerUniqueClick           = big.NewInt(1 << 27)
-	adCampaignFieldCostPerViewedContent         = big.NewInt(1 << 28)
-	adCampaignFieldCreatedAt                    = big.NewInt(1 << 29)
-	adCampaignFieldCustomConversions            = big.NewInt(1 << 30)
-	adCampaignFieldCustomEventCounts            = big.NewInt(1 << 31)
-	adCampaignFieldCustomEventValues            = big.NewInt(1 << 32)
-	adCampaignFieldDeliverySchedule             = big.NewInt(1 << 33)
-	adCampaignFieldDeliveryStatus               = big.NewInt(1 << 34)
-	adCampaignFieldDesiredCostPerResult         = big.NewInt(1 << 35)
-	adCampaignFieldEndsAt                       = big.NewInt(1 << 36)
-	adCampaignFieldFrequency                    = big.NewInt(1 << 37)
-	adCampaignFieldID                           = big.NewInt(1 << 38)
-	adCampaignFieldImpressions                  = big.NewInt(1 << 39)
-	adCampaignFieldIssues                       = big.NewInt(1 << 40)
-	adCampaignFieldLeadValue                    = big.NewInt(1 << 41)
-	adCampaignFieldLeads                        = big.NewInt(1 << 42)
-	adCampaignFieldLinkClicks                   = big.NewInt(1 << 43)
-	adCampaignFieldNextScheduleChangeAt         = big.NewInt(1 << 44)
-	adCampaignFieldObjective                    = big.NewInt(1 << 45)
-	adCampaignFieldPurchaseValue                = big.NewInt(1 << 46)
-	adCampaignFieldPurchases                    = big.NewInt(1 << 47)
-	adCampaignFieldReach                        = big.NewInt(1 << 48)
-	adCampaignFieldResultEvent                  = big.NewInt(1 << 49)
-	adCampaignFieldResultEventName              = big.NewInt(1 << 50)
-	adCampaignFieldResults                      = big.NewInt(1 << 51)
-	adCampaignFieldReturnOnAdSpend              = big.NewInt(1 << 52)
-	adCampaignFieldScheduleValue                = big.NewInt(1 << 53)
-	adCampaignFieldSchedules                    = big.NewInt(1 << 54)
-	adCampaignFieldSpecialAdCategories          = big.NewInt(1 << 55)
-	adCampaignFieldSpend                        = big.NewInt(1 << 56)
-	adCampaignFieldSpendCurrency                = big.NewInt(1 << 57)
-	adCampaignFieldStartsAt                     = big.NewInt(1 << 58)
-	adCampaignFieldStatus                       = big.NewInt(1 << 59)
-	adCampaignFieldSubmittedApplicationValue    = big.NewInt(1 << 60)
-	adCampaignFieldSubmittedApplications        = big.NewInt(1 << 61)
-	adCampaignFieldTargetCostPerResult          = big.NewInt(1 << 62)
-	adCampaignFieldTargetResultEvent            = big.NewInt(0).Lsh(big.NewInt(1), 63)
-	adCampaignFieldTitle                        = big.NewInt(0).Lsh(big.NewInt(1), 64)
-	adCampaignFieldUniqueClickThroughRate       = big.NewInt(0).Lsh(big.NewInt(1), 65)
-	adCampaignFieldUniqueClicks                 = big.NewInt(0).Lsh(big.NewInt(1), 66)
-	adCampaignFieldUpdatedAt                    = big.NewInt(0).Lsh(big.NewInt(1), 67)
-	adCampaignFieldViewedContentValue           = big.NewInt(0).Lsh(big.NewInt(1), 68)
-	adCampaignFieldViewedContents               = big.NewInt(0).Lsh(big.NewInt(1), 69)
+	adCampaignFieldBidType                      = big.NewInt(1 << 5)
+	adCampaignFieldBudgetAmount                 = big.NewInt(1 << 6)
+	adCampaignFieldBudgetAmountLocal            = big.NewInt(1 << 7)
+	adCampaignFieldBudgetCurrency               = big.NewInt(1 << 8)
+	adCampaignFieldBudgetOptimization           = big.NewInt(1 << 9)
+	adCampaignFieldBudgetType                   = big.NewInt(1 << 10)
+	adCampaignFieldCampaignType                 = big.NewInt(1 << 11)
+	adCampaignFieldClickThroughRate             = big.NewInt(1 << 12)
+	adCampaignFieldClicks                       = big.NewInt(1 << 13)
+	adCampaignFieldCompletedRegistrationValue   = big.NewInt(1 << 14)
+	adCampaignFieldCompletedRegistrations       = big.NewInt(1 << 15)
+	adCampaignFieldContactValue                 = big.NewInt(1 << 16)
+	adCampaignFieldContacts                     = big.NewInt(1 << 17)
+	adCampaignFieldCostPerAddedToCart           = big.NewInt(1 << 18)
+	adCampaignFieldCostPerClick                 = big.NewInt(1 << 19)
+	adCampaignFieldCostPerCompletedRegistration = big.NewInt(1 << 20)
+	adCampaignFieldCostPerContact               = big.NewInt(1 << 21)
+	adCampaignFieldCostPerLead                  = big.NewInt(1 << 22)
+	adCampaignFieldCostPerMille                 = big.NewInt(1 << 23)
+	adCampaignFieldCostPerPurchase              = big.NewInt(1 << 24)
+	adCampaignFieldCostPerResult                = big.NewInt(1 << 25)
+	adCampaignFieldCostPerSchedule              = big.NewInt(1 << 26)
+	adCampaignFieldCostPerSubmittedApplication  = big.NewInt(1 << 27)
+	adCampaignFieldCostPerUniqueClick           = big.NewInt(1 << 28)
+	adCampaignFieldCostPerViewedContent         = big.NewInt(1 << 29)
+	adCampaignFieldCreatedAt                    = big.NewInt(1 << 30)
+	adCampaignFieldCustomConversions            = big.NewInt(1 << 31)
+	adCampaignFieldCustomEventCounts            = big.NewInt(1 << 32)
+	adCampaignFieldCustomEventValues            = big.NewInt(1 << 33)
+	adCampaignFieldDeliverySchedule             = big.NewInt(1 << 34)
+	adCampaignFieldDeliveryStatus               = big.NewInt(1 << 35)
+	adCampaignFieldDesiredCostPerResult         = big.NewInt(1 << 36)
+	adCampaignFieldEndsAt                       = big.NewInt(1 << 37)
+	adCampaignFieldFrequency                    = big.NewInt(1 << 38)
+	adCampaignFieldID                           = big.NewInt(1 << 39)
+	adCampaignFieldImpressions                  = big.NewInt(1 << 40)
+	adCampaignFieldIssues                       = big.NewInt(1 << 41)
+	adCampaignFieldLeadValue                    = big.NewInt(1 << 42)
+	adCampaignFieldLeads                        = big.NewInt(1 << 43)
+	adCampaignFieldLinkClicks                   = big.NewInt(1 << 44)
+	adCampaignFieldNextScheduleChangeAt         = big.NewInt(1 << 45)
+	adCampaignFieldObjective                    = big.NewInt(1 << 46)
+	adCampaignFieldPurchaseValue                = big.NewInt(1 << 47)
+	adCampaignFieldPurchases                    = big.NewInt(1 << 48)
+	adCampaignFieldReach                        = big.NewInt(1 << 49)
+	adCampaignFieldResultEvent                  = big.NewInt(1 << 50)
+	adCampaignFieldResultEventName              = big.NewInt(1 << 51)
+	adCampaignFieldResults                      = big.NewInt(1 << 52)
+	adCampaignFieldReturnOnAdSpend              = big.NewInt(1 << 53)
+	adCampaignFieldScheduleValue                = big.NewInt(1 << 54)
+	adCampaignFieldSchedules                    = big.NewInt(1 << 55)
+	adCampaignFieldSpecialAdCategories          = big.NewInt(1 << 56)
+	adCampaignFieldSpend                        = big.NewInt(1 << 57)
+	adCampaignFieldSpendCurrency                = big.NewInt(1 << 58)
+	adCampaignFieldStartsAt                     = big.NewInt(1 << 59)
+	adCampaignFieldStatus                       = big.NewInt(1 << 60)
+	adCampaignFieldSubmittedApplicationValue    = big.NewInt(1 << 61)
+	adCampaignFieldSubmittedApplications        = big.NewInt(1 << 62)
+	adCampaignFieldTargetCostPerResult          = big.NewInt(0).Lsh(big.NewInt(1), 63)
+	adCampaignFieldTargetResultEvent            = big.NewInt(0).Lsh(big.NewInt(1), 64)
+	adCampaignFieldTitle                        = big.NewInt(0).Lsh(big.NewInt(1), 65)
+	adCampaignFieldUniqueClickThroughRate       = big.NewInt(0).Lsh(big.NewInt(1), 66)
+	adCampaignFieldUniqueClicks                 = big.NewInt(0).Lsh(big.NewInt(1), 67)
+	adCampaignFieldUpdatedAt                    = big.NewInt(0).Lsh(big.NewInt(1), 68)
+	adCampaignFieldViewedContentValue           = big.NewInt(0).Lsh(big.NewInt(1), 69)
+	adCampaignFieldViewedContents               = big.NewInt(0).Lsh(big.NewInt(1), 70)
 )
 
 // adCampaignNullableFields maps the wire names of AdCampaign's nullable fields (required or optional) to their field bits.
 var adCampaignNullableFields = map[string]*big.Int{
 	"account":                         adCampaignFieldAccount,
+	"bid_type":                        adCampaignFieldBidType,
 	"budget_amount":                   adCampaignFieldBudgetAmount,
 	"budget_amount_local":             adCampaignFieldBudgetAmountLocal,
 	"budget_optimization":             adCampaignFieldBudgetOptimization,
@@ -694,6 +706,8 @@ type AdCampaign struct {
 	AddedToCarts float64 `json:"added_to_carts" url:"added_to_carts"`
 	// Deprecated: has no effect. An ad that another user adds to this campaign waits for the business's approval.
 	AllowsOptimizations bool `json:"allows_optimizations" url:"allows_optimizations"`
+	// How a campaign with its own budget bids. `minimum_cost` gets the most results for the budget. `average_target` is a cost cap: it holds the average cost per result to `desired_cost_per_result`. `maximum_target` is a bid cap: it never bids more than `desired_cost_per_result`. `null` when `budget_optimization` is `ad_group`, where each ad group bids by its own `bid_type`.
+	BidType *AdCampaignBidType `json:"bid_type,omitempty" url:"bid_type,omitempty"`
 	// The campaign's budget in USD, which is what it is stored and billed in. `null` when each ad group sets its own budget instead.
 	BudgetAmount *float64 `json:"budget_amount,omitempty" url:"budget_amount,omitempty"`
 	// The same budget stated in `budget_currency` at today's exchange rate, for display in the account's ads reporting currency. `null` when `budget_amount` is.
@@ -754,7 +768,7 @@ type AdCampaign struct {
 	DeliverySchedule *AdGroupDeliverySchedule `json:"delivery_schedule,omitempty" url:"delivery_schedule,omitempty"`
 	// Whether the campaign's ads are delivering right now, and if not, why. Content review is in_review; a campaign waiting to start is processing. Account billing failures set payment_failed without changing the configured status. Successful payment retry clears that block and recalculates delivery. When several states apply at once, the highest-precedence one is returned.
 	DeliveryStatus AdCampaignDeliveryStatus `json:"delivery_status" url:"delivery_status"`
-	// The cost per result, in USD, the advertiser wants this campaign to achieve. A target only: it is not a bid, cost cap, or bid cap, and doesn't change how the campaign's ads bid. An ad group's own `desired_cost_per_result` overrides it. For an `awareness` campaign, it's the cost per 1,000 impressions. `null` when no target is set.
+	// The cost per result, in USD, the advertiser wants this campaign to achieve. A target only, unless `bid_type` makes it a cost cap or a bid cap. An ad group's own `desired_cost_per_result` overrides it. For an `awareness` campaign, it's the cost per 1,000 impressions. `null` when no target is set.
 	DesiredCostPerResult *float64 `json:"desired_cost_per_result,omitempty" url:"desired_cost_per_result,omitempty"`
 	// When the campaign stops delivering, as an ISO 8601 timestamp. `null` when it runs until paused, or when its ad groups set their own schedule.
 	EndsAt *string `json:"ends_at,omitempty" url:"ends_at,omitempty"`
@@ -863,6 +877,13 @@ func (a *AdCampaign) GetAllowsOptimizations() bool {
 		return false
 	}
 	return a.AllowsOptimizations
+}
+
+func (a *AdCampaign) GetBidType() *AdCampaignBidType {
+	if a == nil {
+		return nil
+	}
+	return a.BidType
 }
 
 func (a *AdCampaign) GetBudgetAmount() *float64 {
@@ -1371,6 +1392,13 @@ func (a *AdCampaign) SetAllowsOptimizations(allowsOptimizations bool) {
 	a.require(adCampaignFieldAllowsOptimizations)
 }
 
+// SetBidType sets the BidType field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AdCampaign) SetBidType(bidType *AdCampaignBidType) {
+	a.BidType = bidType
+	a.require(adCampaignFieldBidType)
+}
+
 // SetBudgetAmount sets the BudgetAmount field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
 func (a *AdCampaign) SetBudgetAmount(budgetAmount *float64) {
@@ -1875,6 +1903,32 @@ func (a *AdCampaign) String() string {
 	return fmt.Sprintf("%#v", a)
 }
 
+// How a campaign with its own budget bids. `minimum_cost` gets the most results for the budget. `average_target` is a cost cap: it holds the average cost per result to `desired_cost_per_result`. `maximum_target` is a bid cap: it never bids more than `desired_cost_per_result`. `null` when `budget_optimization` is `ad_group`, where each ad group bids by its own `bid_type`.
+type AdCampaignBidType string
+
+const (
+	AdCampaignBidTypeMinimumCost   AdCampaignBidType = "minimum_cost"
+	AdCampaignBidTypeAverageTarget AdCampaignBidType = "average_target"
+	AdCampaignBidTypeMaximumTarget AdCampaignBidType = "maximum_target"
+)
+
+func NewAdCampaignBidTypeFromString(s string) (AdCampaignBidType, error) {
+	switch s {
+	case "minimum_cost":
+		return AdCampaignBidTypeMinimumCost, nil
+	case "average_target":
+		return AdCampaignBidTypeAverageTarget, nil
+	case "maximum_target":
+		return AdCampaignBidTypeMaximumTarget, nil
+	}
+	var t AdCampaignBidType
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (a AdCampaignBidType) Ptr() *AdCampaignBidType {
+	return &a
+}
+
 // Which level owns the budget: the whole campaign (`ad_campaign`) or each ad group individually (`ad_group`).
 type AdCampaignBudgetOptimization string
 
@@ -2361,6 +2415,32 @@ func NewAdsCertificationCertificationTypeFromString(s string) (AdsCertificationC
 
 func (a AdsCertificationCertificationType) Ptr() *AdsCertificationCertificationType {
 	return &a
+}
+
+// How a campaign with its own budget bids. `minimum_cost` gets the most results for the budget. `average_target` is a cost cap: it holds the average cost per result to `desired_cost_per_result`. `maximum_target` is a bid cap: it never bids more than `desired_cost_per_result`. Defaults to `minimum_cost`. Ignored when `budget_optimization` is `ad_group`, where each ad group sets its own `bid_type`. An `awareness` campaign takes only `minimum_cost`.
+type CreateAdCampaignsRequestBidType string
+
+const (
+	CreateAdCampaignsRequestBidTypeMinimumCost   CreateAdCampaignsRequestBidType = "minimum_cost"
+	CreateAdCampaignsRequestBidTypeAverageTarget CreateAdCampaignsRequestBidType = "average_target"
+	CreateAdCampaignsRequestBidTypeMaximumTarget CreateAdCampaignsRequestBidType = "maximum_target"
+)
+
+func NewCreateAdCampaignsRequestBidTypeFromString(s string) (CreateAdCampaignsRequestBidType, error) {
+	switch s {
+	case "minimum_cost":
+		return CreateAdCampaignsRequestBidTypeMinimumCost, nil
+	case "average_target":
+		return CreateAdCampaignsRequestBidTypeAverageTarget, nil
+	case "maximum_target":
+		return CreateAdCampaignsRequestBidTypeMaximumTarget, nil
+	}
+	var t CreateAdCampaignsRequestBidType
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (c CreateAdCampaignsRequestBidType) Ptr() *CreateAdCampaignsRequestBidType {
+	return &c
 }
 
 // Which level owns the budget: the whole campaign (`ad_campaign`) or each ad group individually (`ad_group`). Defaults to `ad_group`.
@@ -4257,33 +4337,35 @@ var (
 	postAdCampaignPaymentFailedPayloadDataFieldAccount                  = big.NewInt(1 << 0)
 	postAdCampaignPaymentFailedPayloadDataFieldAccountAdsCertifications = big.NewInt(1 << 1)
 	postAdCampaignPaymentFailedPayloadDataFieldAllowsOptimizations      = big.NewInt(1 << 2)
-	postAdCampaignPaymentFailedPayloadDataFieldBudgetAmount             = big.NewInt(1 << 3)
-	postAdCampaignPaymentFailedPayloadDataFieldBudgetAmountLocal        = big.NewInt(1 << 4)
-	postAdCampaignPaymentFailedPayloadDataFieldBudgetCurrency           = big.NewInt(1 << 5)
-	postAdCampaignPaymentFailedPayloadDataFieldBudgetOptimization       = big.NewInt(1 << 6)
-	postAdCampaignPaymentFailedPayloadDataFieldBudgetType               = big.NewInt(1 << 7)
-	postAdCampaignPaymentFailedPayloadDataFieldCampaignType             = big.NewInt(1 << 8)
-	postAdCampaignPaymentFailedPayloadDataFieldCreatedAt                = big.NewInt(1 << 9)
-	postAdCampaignPaymentFailedPayloadDataFieldDeliverySchedule         = big.NewInt(1 << 10)
-	postAdCampaignPaymentFailedPayloadDataFieldDeliveryStatus           = big.NewInt(1 << 11)
-	postAdCampaignPaymentFailedPayloadDataFieldDesiredCostPerResult     = big.NewInt(1 << 12)
-	postAdCampaignPaymentFailedPayloadDataFieldEndsAt                   = big.NewInt(1 << 13)
-	postAdCampaignPaymentFailedPayloadDataFieldID                       = big.NewInt(1 << 14)
-	postAdCampaignPaymentFailedPayloadDataFieldIssues                   = big.NewInt(1 << 15)
-	postAdCampaignPaymentFailedPayloadDataFieldNextScheduleChangeAt     = big.NewInt(1 << 16)
-	postAdCampaignPaymentFailedPayloadDataFieldObjective                = big.NewInt(1 << 17)
-	postAdCampaignPaymentFailedPayloadDataFieldSpecialAdCategories      = big.NewInt(1 << 18)
-	postAdCampaignPaymentFailedPayloadDataFieldStartsAt                 = big.NewInt(1 << 19)
-	postAdCampaignPaymentFailedPayloadDataFieldStatus                   = big.NewInt(1 << 20)
-	postAdCampaignPaymentFailedPayloadDataFieldTargetCostPerResult      = big.NewInt(1 << 21)
-	postAdCampaignPaymentFailedPayloadDataFieldTargetResultEvent        = big.NewInt(1 << 22)
-	postAdCampaignPaymentFailedPayloadDataFieldTitle                    = big.NewInt(1 << 23)
-	postAdCampaignPaymentFailedPayloadDataFieldUpdatedAt                = big.NewInt(1 << 24)
+	postAdCampaignPaymentFailedPayloadDataFieldBidType                  = big.NewInt(1 << 3)
+	postAdCampaignPaymentFailedPayloadDataFieldBudgetAmount             = big.NewInt(1 << 4)
+	postAdCampaignPaymentFailedPayloadDataFieldBudgetAmountLocal        = big.NewInt(1 << 5)
+	postAdCampaignPaymentFailedPayloadDataFieldBudgetCurrency           = big.NewInt(1 << 6)
+	postAdCampaignPaymentFailedPayloadDataFieldBudgetOptimization       = big.NewInt(1 << 7)
+	postAdCampaignPaymentFailedPayloadDataFieldBudgetType               = big.NewInt(1 << 8)
+	postAdCampaignPaymentFailedPayloadDataFieldCampaignType             = big.NewInt(1 << 9)
+	postAdCampaignPaymentFailedPayloadDataFieldCreatedAt                = big.NewInt(1 << 10)
+	postAdCampaignPaymentFailedPayloadDataFieldDeliverySchedule         = big.NewInt(1 << 11)
+	postAdCampaignPaymentFailedPayloadDataFieldDeliveryStatus           = big.NewInt(1 << 12)
+	postAdCampaignPaymentFailedPayloadDataFieldDesiredCostPerResult     = big.NewInt(1 << 13)
+	postAdCampaignPaymentFailedPayloadDataFieldEndsAt                   = big.NewInt(1 << 14)
+	postAdCampaignPaymentFailedPayloadDataFieldID                       = big.NewInt(1 << 15)
+	postAdCampaignPaymentFailedPayloadDataFieldIssues                   = big.NewInt(1 << 16)
+	postAdCampaignPaymentFailedPayloadDataFieldNextScheduleChangeAt     = big.NewInt(1 << 17)
+	postAdCampaignPaymentFailedPayloadDataFieldObjective                = big.NewInt(1 << 18)
+	postAdCampaignPaymentFailedPayloadDataFieldSpecialAdCategories      = big.NewInt(1 << 19)
+	postAdCampaignPaymentFailedPayloadDataFieldStartsAt                 = big.NewInt(1 << 20)
+	postAdCampaignPaymentFailedPayloadDataFieldStatus                   = big.NewInt(1 << 21)
+	postAdCampaignPaymentFailedPayloadDataFieldTargetCostPerResult      = big.NewInt(1 << 22)
+	postAdCampaignPaymentFailedPayloadDataFieldTargetResultEvent        = big.NewInt(1 << 23)
+	postAdCampaignPaymentFailedPayloadDataFieldTitle                    = big.NewInt(1 << 24)
+	postAdCampaignPaymentFailedPayloadDataFieldUpdatedAt                = big.NewInt(1 << 25)
 )
 
 // postAdCampaignPaymentFailedPayloadDataNullableFields maps the wire names of PostAdCampaignPaymentFailedPayloadData's nullable fields (required or optional) to their field bits.
 var postAdCampaignPaymentFailedPayloadDataNullableFields = map[string]*big.Int{
 	"account":                 postAdCampaignPaymentFailedPayloadDataFieldAccount,
+	"bid_type":                postAdCampaignPaymentFailedPayloadDataFieldBidType,
 	"budget_amount":           postAdCampaignPaymentFailedPayloadDataFieldBudgetAmount,
 	"budget_amount_local":     postAdCampaignPaymentFailedPayloadDataFieldBudgetAmountLocal,
 	"budget_optimization":     postAdCampaignPaymentFailedPayloadDataFieldBudgetOptimization,
@@ -4304,6 +4386,8 @@ type PostAdCampaignPaymentFailedPayloadData struct {
 	AccountAdsCertifications []*AdsCertification `json:"account_ads_certifications" url:"account_ads_certifications"`
 	// Deprecated: has no effect. An ad that another user adds to this campaign waits for the business's approval.
 	AllowsOptimizations bool `json:"allows_optimizations" url:"allows_optimizations"`
+	// How a campaign with its own budget bids. `minimum_cost` gets the most results for the budget. `average_target` is a cost cap: it holds the average cost per result to `desired_cost_per_result`. `maximum_target` is a bid cap: it never bids more than `desired_cost_per_result`. `null` when `budget_optimization` is `ad_group`, where each ad group bids by its own `bid_type`.
+	BidType *PostAdCampaignPaymentFailedPayloadDataBidType `json:"bid_type,omitempty" url:"bid_type,omitempty"`
 	// The campaign's budget in USD, which is what it is stored and billed in. `null` when each ad group sets its own budget instead.
 	BudgetAmount *float64 `json:"budget_amount,omitempty" url:"budget_amount,omitempty"`
 	// The same budget stated in `budget_currency` at today's exchange rate, for display in the account's ads reporting currency. `null` when `budget_amount` is.
@@ -4322,7 +4406,7 @@ type PostAdCampaignPaymentFailedPayloadData struct {
 	DeliverySchedule *AdGroupDeliverySchedule `json:"delivery_schedule,omitempty" url:"delivery_schedule,omitempty"`
 	// Whether the campaign's ads are delivering right now, and if not, why. Content review is in_review; a campaign waiting to start is processing. Account billing failures set payment_failed without changing the configured status. Successful payment retry clears that block and recalculates delivery. When several states apply at once, the highest-precedence one is returned.
 	DeliveryStatus PostAdCampaignPaymentFailedPayloadDataDeliveryStatus `json:"delivery_status" url:"delivery_status"`
-	// The cost per result, in USD, the advertiser wants this campaign to achieve. A target only: it is not a bid, cost cap, or bid cap, and doesn't change how the campaign's ads bid. An ad group's own `desired_cost_per_result` overrides it. For an `awareness` campaign, it's the cost per 1,000 impressions. `null` when no target is set.
+	// The cost per result, in USD, the advertiser wants this campaign to achieve. A target only, unless `bid_type` makes it a cost cap or a bid cap. An ad group's own `desired_cost_per_result` overrides it. For an `awareness` campaign, it's the cost per 1,000 impressions. `null` when no target is set.
 	DesiredCostPerResult *float64 `json:"desired_cost_per_result,omitempty" url:"desired_cost_per_result,omitempty"`
 	// When the campaign stops delivering, as an ISO 8601 timestamp. `null` when it runs until paused, or when its ad groups set their own schedule.
 	EndsAt *string `json:"ends_at,omitempty" url:"ends_at,omitempty"`
@@ -4373,6 +4457,13 @@ func (p *PostAdCampaignPaymentFailedPayloadData) GetAllowsOptimizations() bool {
 		return false
 	}
 	return p.AllowsOptimizations
+}
+
+func (p *PostAdCampaignPaymentFailedPayloadData) GetBidType() *PostAdCampaignPaymentFailedPayloadDataBidType {
+	if p == nil {
+		return nil
+	}
+	return p.BidType
 }
 
 func (p *PostAdCampaignPaymentFailedPayloadData) GetBudgetAmount() *float64 {
@@ -4564,6 +4655,13 @@ func (p *PostAdCampaignPaymentFailedPayloadData) SetAccountAdsCertifications(acc
 func (p *PostAdCampaignPaymentFailedPayloadData) SetAllowsOptimizations(allowsOptimizations bool) {
 	p.AllowsOptimizations = allowsOptimizations
 	p.require(postAdCampaignPaymentFailedPayloadDataFieldAllowsOptimizations)
+}
+
+// SetBidType sets the BidType field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PostAdCampaignPaymentFailedPayloadData) SetBidType(bidType *PostAdCampaignPaymentFailedPayloadDataBidType) {
+	p.BidType = bidType
+	p.require(postAdCampaignPaymentFailedPayloadDataFieldBidType)
 }
 
 // SetBudgetAmount sets the BudgetAmount field and marks it as non-optional;
@@ -4767,6 +4865,32 @@ func (p *PostAdCampaignPaymentFailedPayloadData) String() string {
 		return value
 	}
 	return fmt.Sprintf("%#v", p)
+}
+
+// How a campaign with its own budget bids. `minimum_cost` gets the most results for the budget. `average_target` is a cost cap: it holds the average cost per result to `desired_cost_per_result`. `maximum_target` is a bid cap: it never bids more than `desired_cost_per_result`. `null` when `budget_optimization` is `ad_group`, where each ad group bids by its own `bid_type`.
+type PostAdCampaignPaymentFailedPayloadDataBidType string
+
+const (
+	PostAdCampaignPaymentFailedPayloadDataBidTypeMinimumCost   PostAdCampaignPaymentFailedPayloadDataBidType = "minimum_cost"
+	PostAdCampaignPaymentFailedPayloadDataBidTypeAverageTarget PostAdCampaignPaymentFailedPayloadDataBidType = "average_target"
+	PostAdCampaignPaymentFailedPayloadDataBidTypeMaximumTarget PostAdCampaignPaymentFailedPayloadDataBidType = "maximum_target"
+)
+
+func NewPostAdCampaignPaymentFailedPayloadDataBidTypeFromString(s string) (PostAdCampaignPaymentFailedPayloadDataBidType, error) {
+	switch s {
+	case "minimum_cost":
+		return PostAdCampaignPaymentFailedPayloadDataBidTypeMinimumCost, nil
+	case "average_target":
+		return PostAdCampaignPaymentFailedPayloadDataBidTypeAverageTarget, nil
+	case "maximum_target":
+		return PostAdCampaignPaymentFailedPayloadDataBidTypeMaximumTarget, nil
+	}
+	var t PostAdCampaignPaymentFailedPayloadDataBidType
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (p PostAdCampaignPaymentFailedPayloadDataBidType) Ptr() *PostAdCampaignPaymentFailedPayloadDataBidType {
+	return &p
 }
 
 // Which level owns the budget: the whole campaign (`ad_campaign`) or each ad group individually (`ad_group`).
@@ -5263,33 +5387,35 @@ var (
 	postAdCampaignUpdatedPayloadDataFieldAccount                  = big.NewInt(1 << 0)
 	postAdCampaignUpdatedPayloadDataFieldAccountAdsCertifications = big.NewInt(1 << 1)
 	postAdCampaignUpdatedPayloadDataFieldAllowsOptimizations      = big.NewInt(1 << 2)
-	postAdCampaignUpdatedPayloadDataFieldBudgetAmount             = big.NewInt(1 << 3)
-	postAdCampaignUpdatedPayloadDataFieldBudgetAmountLocal        = big.NewInt(1 << 4)
-	postAdCampaignUpdatedPayloadDataFieldBudgetCurrency           = big.NewInt(1 << 5)
-	postAdCampaignUpdatedPayloadDataFieldBudgetOptimization       = big.NewInt(1 << 6)
-	postAdCampaignUpdatedPayloadDataFieldBudgetType               = big.NewInt(1 << 7)
-	postAdCampaignUpdatedPayloadDataFieldCampaignType             = big.NewInt(1 << 8)
-	postAdCampaignUpdatedPayloadDataFieldCreatedAt                = big.NewInt(1 << 9)
-	postAdCampaignUpdatedPayloadDataFieldDeliverySchedule         = big.NewInt(1 << 10)
-	postAdCampaignUpdatedPayloadDataFieldDeliveryStatus           = big.NewInt(1 << 11)
-	postAdCampaignUpdatedPayloadDataFieldDesiredCostPerResult     = big.NewInt(1 << 12)
-	postAdCampaignUpdatedPayloadDataFieldEndsAt                   = big.NewInt(1 << 13)
-	postAdCampaignUpdatedPayloadDataFieldID                       = big.NewInt(1 << 14)
-	postAdCampaignUpdatedPayloadDataFieldIssues                   = big.NewInt(1 << 15)
-	postAdCampaignUpdatedPayloadDataFieldNextScheduleChangeAt     = big.NewInt(1 << 16)
-	postAdCampaignUpdatedPayloadDataFieldObjective                = big.NewInt(1 << 17)
-	postAdCampaignUpdatedPayloadDataFieldSpecialAdCategories      = big.NewInt(1 << 18)
-	postAdCampaignUpdatedPayloadDataFieldStartsAt                 = big.NewInt(1 << 19)
-	postAdCampaignUpdatedPayloadDataFieldStatus                   = big.NewInt(1 << 20)
-	postAdCampaignUpdatedPayloadDataFieldTargetCostPerResult      = big.NewInt(1 << 21)
-	postAdCampaignUpdatedPayloadDataFieldTargetResultEvent        = big.NewInt(1 << 22)
-	postAdCampaignUpdatedPayloadDataFieldTitle                    = big.NewInt(1 << 23)
-	postAdCampaignUpdatedPayloadDataFieldUpdatedAt                = big.NewInt(1 << 24)
+	postAdCampaignUpdatedPayloadDataFieldBidType                  = big.NewInt(1 << 3)
+	postAdCampaignUpdatedPayloadDataFieldBudgetAmount             = big.NewInt(1 << 4)
+	postAdCampaignUpdatedPayloadDataFieldBudgetAmountLocal        = big.NewInt(1 << 5)
+	postAdCampaignUpdatedPayloadDataFieldBudgetCurrency           = big.NewInt(1 << 6)
+	postAdCampaignUpdatedPayloadDataFieldBudgetOptimization       = big.NewInt(1 << 7)
+	postAdCampaignUpdatedPayloadDataFieldBudgetType               = big.NewInt(1 << 8)
+	postAdCampaignUpdatedPayloadDataFieldCampaignType             = big.NewInt(1 << 9)
+	postAdCampaignUpdatedPayloadDataFieldCreatedAt                = big.NewInt(1 << 10)
+	postAdCampaignUpdatedPayloadDataFieldDeliverySchedule         = big.NewInt(1 << 11)
+	postAdCampaignUpdatedPayloadDataFieldDeliveryStatus           = big.NewInt(1 << 12)
+	postAdCampaignUpdatedPayloadDataFieldDesiredCostPerResult     = big.NewInt(1 << 13)
+	postAdCampaignUpdatedPayloadDataFieldEndsAt                   = big.NewInt(1 << 14)
+	postAdCampaignUpdatedPayloadDataFieldID                       = big.NewInt(1 << 15)
+	postAdCampaignUpdatedPayloadDataFieldIssues                   = big.NewInt(1 << 16)
+	postAdCampaignUpdatedPayloadDataFieldNextScheduleChangeAt     = big.NewInt(1 << 17)
+	postAdCampaignUpdatedPayloadDataFieldObjective                = big.NewInt(1 << 18)
+	postAdCampaignUpdatedPayloadDataFieldSpecialAdCategories      = big.NewInt(1 << 19)
+	postAdCampaignUpdatedPayloadDataFieldStartsAt                 = big.NewInt(1 << 20)
+	postAdCampaignUpdatedPayloadDataFieldStatus                   = big.NewInt(1 << 21)
+	postAdCampaignUpdatedPayloadDataFieldTargetCostPerResult      = big.NewInt(1 << 22)
+	postAdCampaignUpdatedPayloadDataFieldTargetResultEvent        = big.NewInt(1 << 23)
+	postAdCampaignUpdatedPayloadDataFieldTitle                    = big.NewInt(1 << 24)
+	postAdCampaignUpdatedPayloadDataFieldUpdatedAt                = big.NewInt(1 << 25)
 )
 
 // postAdCampaignUpdatedPayloadDataNullableFields maps the wire names of PostAdCampaignUpdatedPayloadData's nullable fields (required or optional) to their field bits.
 var postAdCampaignUpdatedPayloadDataNullableFields = map[string]*big.Int{
 	"account":                 postAdCampaignUpdatedPayloadDataFieldAccount,
+	"bid_type":                postAdCampaignUpdatedPayloadDataFieldBidType,
 	"budget_amount":           postAdCampaignUpdatedPayloadDataFieldBudgetAmount,
 	"budget_amount_local":     postAdCampaignUpdatedPayloadDataFieldBudgetAmountLocal,
 	"budget_optimization":     postAdCampaignUpdatedPayloadDataFieldBudgetOptimization,
@@ -5310,6 +5436,8 @@ type PostAdCampaignUpdatedPayloadData struct {
 	AccountAdsCertifications []*AdsCertification `json:"account_ads_certifications" url:"account_ads_certifications"`
 	// Deprecated: has no effect. An ad that another user adds to this campaign waits for the business's approval.
 	AllowsOptimizations bool `json:"allows_optimizations" url:"allows_optimizations"`
+	// How a campaign with its own budget bids. `minimum_cost` gets the most results for the budget. `average_target` is a cost cap: it holds the average cost per result to `desired_cost_per_result`. `maximum_target` is a bid cap: it never bids more than `desired_cost_per_result`. `null` when `budget_optimization` is `ad_group`, where each ad group bids by its own `bid_type`.
+	BidType *PostAdCampaignUpdatedPayloadDataBidType `json:"bid_type,omitempty" url:"bid_type,omitempty"`
 	// The campaign's budget in USD, which is what it is stored and billed in. `null` when each ad group sets its own budget instead.
 	BudgetAmount *float64 `json:"budget_amount,omitempty" url:"budget_amount,omitempty"`
 	// The same budget stated in `budget_currency` at today's exchange rate, for display in the account's ads reporting currency. `null` when `budget_amount` is.
@@ -5328,7 +5456,7 @@ type PostAdCampaignUpdatedPayloadData struct {
 	DeliverySchedule *AdGroupDeliverySchedule `json:"delivery_schedule,omitempty" url:"delivery_schedule,omitempty"`
 	// Whether the campaign's ads are delivering right now, and if not, why. Content review is in_review; a campaign waiting to start is processing. Account billing failures set payment_failed without changing the configured status. Successful payment retry clears that block and recalculates delivery. When several states apply at once, the highest-precedence one is returned.
 	DeliveryStatus PostAdCampaignUpdatedPayloadDataDeliveryStatus `json:"delivery_status" url:"delivery_status"`
-	// The cost per result, in USD, the advertiser wants this campaign to achieve. A target only: it is not a bid, cost cap, or bid cap, and doesn't change how the campaign's ads bid. An ad group's own `desired_cost_per_result` overrides it. For an `awareness` campaign, it's the cost per 1,000 impressions. `null` when no target is set.
+	// The cost per result, in USD, the advertiser wants this campaign to achieve. A target only, unless `bid_type` makes it a cost cap or a bid cap. An ad group's own `desired_cost_per_result` overrides it. For an `awareness` campaign, it's the cost per 1,000 impressions. `null` when no target is set.
 	DesiredCostPerResult *float64 `json:"desired_cost_per_result,omitempty" url:"desired_cost_per_result,omitempty"`
 	// When the campaign stops delivering, as an ISO 8601 timestamp. `null` when it runs until paused, or when its ad groups set their own schedule.
 	EndsAt *string `json:"ends_at,omitempty" url:"ends_at,omitempty"`
@@ -5379,6 +5507,13 @@ func (p *PostAdCampaignUpdatedPayloadData) GetAllowsOptimizations() bool {
 		return false
 	}
 	return p.AllowsOptimizations
+}
+
+func (p *PostAdCampaignUpdatedPayloadData) GetBidType() *PostAdCampaignUpdatedPayloadDataBidType {
+	if p == nil {
+		return nil
+	}
+	return p.BidType
 }
 
 func (p *PostAdCampaignUpdatedPayloadData) GetBudgetAmount() *float64 {
@@ -5570,6 +5705,13 @@ func (p *PostAdCampaignUpdatedPayloadData) SetAccountAdsCertifications(accountAd
 func (p *PostAdCampaignUpdatedPayloadData) SetAllowsOptimizations(allowsOptimizations bool) {
 	p.AllowsOptimizations = allowsOptimizations
 	p.require(postAdCampaignUpdatedPayloadDataFieldAllowsOptimizations)
+}
+
+// SetBidType sets the BidType field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PostAdCampaignUpdatedPayloadData) SetBidType(bidType *PostAdCampaignUpdatedPayloadDataBidType) {
+	p.BidType = bidType
+	p.require(postAdCampaignUpdatedPayloadDataFieldBidType)
 }
 
 // SetBudgetAmount sets the BudgetAmount field and marks it as non-optional;
@@ -5773,6 +5915,32 @@ func (p *PostAdCampaignUpdatedPayloadData) String() string {
 		return value
 	}
 	return fmt.Sprintf("%#v", p)
+}
+
+// How a campaign with its own budget bids. `minimum_cost` gets the most results for the budget. `average_target` is a cost cap: it holds the average cost per result to `desired_cost_per_result`. `maximum_target` is a bid cap: it never bids more than `desired_cost_per_result`. `null` when `budget_optimization` is `ad_group`, where each ad group bids by its own `bid_type`.
+type PostAdCampaignUpdatedPayloadDataBidType string
+
+const (
+	PostAdCampaignUpdatedPayloadDataBidTypeMinimumCost   PostAdCampaignUpdatedPayloadDataBidType = "minimum_cost"
+	PostAdCampaignUpdatedPayloadDataBidTypeAverageTarget PostAdCampaignUpdatedPayloadDataBidType = "average_target"
+	PostAdCampaignUpdatedPayloadDataBidTypeMaximumTarget PostAdCampaignUpdatedPayloadDataBidType = "maximum_target"
+)
+
+func NewPostAdCampaignUpdatedPayloadDataBidTypeFromString(s string) (PostAdCampaignUpdatedPayloadDataBidType, error) {
+	switch s {
+	case "minimum_cost":
+		return PostAdCampaignUpdatedPayloadDataBidTypeMinimumCost, nil
+	case "average_target":
+		return PostAdCampaignUpdatedPayloadDataBidTypeAverageTarget, nil
+	case "maximum_target":
+		return PostAdCampaignUpdatedPayloadDataBidTypeMaximumTarget, nil
+	}
+	var t PostAdCampaignUpdatedPayloadDataBidType
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (p PostAdCampaignUpdatedPayloadDataBidType) Ptr() *PostAdCampaignUpdatedPayloadDataBidType {
+	return &p
 }
 
 // Which level owns the budget: the whole campaign (`ad_campaign`) or each ad group individually (`ad_group`).
@@ -6039,6 +6207,32 @@ func NewRetrieveAdCampaignsRequestAttributionModelFromString(s string) (Retrieve
 
 func (r RetrieveAdCampaignsRequestAttributionModel) Ptr() *RetrieveAdCampaignsRequestAttributionModel {
 	return &r
+}
+
+// How a campaign with its own budget bids. `minimum_cost` gets the most results for the budget. `average_target` is a cost cap: it holds the average cost per result to `desired_cost_per_result`. `maximum_target` is a bid cap: it never bids more than `desired_cost_per_result`. Defaults to `minimum_cost`. Ignored when `budget_optimization` is `ad_group`, where each ad group sets its own `bid_type`. An `awareness` campaign takes only `minimum_cost`.
+type UpdateAdCampaignsRequestBidType string
+
+const (
+	UpdateAdCampaignsRequestBidTypeMinimumCost   UpdateAdCampaignsRequestBidType = "minimum_cost"
+	UpdateAdCampaignsRequestBidTypeAverageTarget UpdateAdCampaignsRequestBidType = "average_target"
+	UpdateAdCampaignsRequestBidTypeMaximumTarget UpdateAdCampaignsRequestBidType = "maximum_target"
+)
+
+func NewUpdateAdCampaignsRequestBidTypeFromString(s string) (UpdateAdCampaignsRequestBidType, error) {
+	switch s {
+	case "minimum_cost":
+		return UpdateAdCampaignsRequestBidTypeMinimumCost, nil
+	case "average_target":
+		return UpdateAdCampaignsRequestBidTypeAverageTarget, nil
+	case "maximum_target":
+		return UpdateAdCampaignsRequestBidTypeMaximumTarget, nil
+	}
+	var t UpdateAdCampaignsRequestBidType
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (u UpdateAdCampaignsRequestBidType) Ptr() *UpdateAdCampaignsRequestBidType {
+	return &u
 }
 
 // Which level owns the budget: the whole campaign (`ad_campaign`) or each ad group individually (`ad_group`). Only changeable before the campaign launches; switching to `ad_campaign` requires budget_amount in the same request, and switching to `ad_group` clears the campaign budget.
@@ -7110,18 +7304,19 @@ func (u *UnpauseAdCampaignsRequest) SetID(id string) {
 var (
 	updateAdCampaignsRequestFieldID                   = big.NewInt(1 << 0)
 	updateAdCampaignsRequestFieldAllowsOptimizations  = big.NewInt(1 << 1)
-	updateAdCampaignsRequestFieldBudgetAmount         = big.NewInt(1 << 2)
-	updateAdCampaignsRequestFieldBudgetAmountLocal    = big.NewInt(1 << 3)
-	updateAdCampaignsRequestFieldBudgetOptimization   = big.NewInt(1 << 4)
-	updateAdCampaignsRequestFieldBudgetType           = big.NewInt(1 << 5)
-	updateAdCampaignsRequestFieldCampaignType         = big.NewInt(1 << 6)
-	updateAdCampaignsRequestFieldDeliverySchedule     = big.NewInt(1 << 7)
-	updateAdCampaignsRequestFieldDesiredCostPerResult = big.NewInt(1 << 8)
-	updateAdCampaignsRequestFieldEndsAt               = big.NewInt(1 << 9)
-	updateAdCampaignsRequestFieldSpecialAdCategories  = big.NewInt(1 << 10)
-	updateAdCampaignsRequestFieldStartsAt             = big.NewInt(1 << 11)
-	updateAdCampaignsRequestFieldStatus               = big.NewInt(1 << 12)
-	updateAdCampaignsRequestFieldTitle                = big.NewInt(1 << 13)
+	updateAdCampaignsRequestFieldBidType              = big.NewInt(1 << 2)
+	updateAdCampaignsRequestFieldBudgetAmount         = big.NewInt(1 << 3)
+	updateAdCampaignsRequestFieldBudgetAmountLocal    = big.NewInt(1 << 4)
+	updateAdCampaignsRequestFieldBudgetOptimization   = big.NewInt(1 << 5)
+	updateAdCampaignsRequestFieldBudgetType           = big.NewInt(1 << 6)
+	updateAdCampaignsRequestFieldCampaignType         = big.NewInt(1 << 7)
+	updateAdCampaignsRequestFieldDeliverySchedule     = big.NewInt(1 << 8)
+	updateAdCampaignsRequestFieldDesiredCostPerResult = big.NewInt(1 << 9)
+	updateAdCampaignsRequestFieldEndsAt               = big.NewInt(1 << 10)
+	updateAdCampaignsRequestFieldSpecialAdCategories  = big.NewInt(1 << 11)
+	updateAdCampaignsRequestFieldStartsAt             = big.NewInt(1 << 12)
+	updateAdCampaignsRequestFieldStatus               = big.NewInt(1 << 13)
+	updateAdCampaignsRequestFieldTitle                = big.NewInt(1 << 14)
 )
 
 type UpdateAdCampaignsRequest struct {
@@ -7129,6 +7324,8 @@ type UpdateAdCampaignsRequest struct {
 	ID string `json:"-" url:"-"`
 	// Deprecated: has no effect. An ad that another user adds to this campaign waits for your approval.
 	AllowsOptimizations *bool `json:"allows_optimizations,omitempty" url:"-"`
+	// How a campaign with its own budget bids. `minimum_cost` gets the most results for the budget. `average_target` is a cost cap: it holds the average cost per result to `desired_cost_per_result`. `maximum_target` is a bid cap: it never bids more than `desired_cost_per_result`. Defaults to `minimum_cost`. Ignored when `budget_optimization` is `ad_group`, where each ad group sets its own `bid_type`. An `awareness` campaign takes only `minimum_cost`.
+	BidType *UpdateAdCampaignsRequestBidType `json:"bid_type,omitempty" url:"-"`
 	// The campaign budget in USD, which is what it is stored and billed in. Spent per day, or over the campaign's full run when its `budget_type` is `lifetime`.
 	BudgetAmount *float64 `json:"budget_amount,omitempty" url:"-"`
 	// The campaign budget stated in the account's ads reporting currency (`budget_currency` on the response) instead of USD. Converted to USD at the current exchange rate and stored as budget_amount; an amount equal to the current budget_amount_local keeps the stored USD budget as is. Provide this or budget_amount, not both.
@@ -7141,7 +7338,7 @@ type UpdateAdCampaignsRequest struct {
 	CampaignType *UpdateAdCampaignsRequestCampaignType `json:"campaign_type,omitempty" url:"-"`
 	// Hours the campaign runs in each week, keyed by day, in the account's scheduling time zone. Each window runs from `start` to `end` on the hour, with `24:00` for midnight. A day's windows can't overlap or touch. A day that's empty or left out doesn't run. The schedule is replaced as a whole. `null` runs at every hour. Only for campaigns that own the budget. Setting one removes the schedules its ad groups set for themselves.
 	DeliverySchedule *UpdateAdCampaignsRequestDeliverySchedule `json:"delivery_schedule,omitempty" url:"-"`
-	// The cost per result, in USD, you want this campaign to achieve. A target only: it is not a bid, cost cap, or bid cap, and doesn't change how the campaign's ads bid. An ad group's own `desired_cost_per_result` overrides it. For an `awareness` campaign, it's the cost per 1,000 impressions. `null` clears it.
+	// The cost per result, in USD, you want this campaign to achieve. A target only, unless `bid_type` makes it a cost cap or a bid cap. An ad group's own `desired_cost_per_result` overrides it. For an `awareness` campaign, it's the cost per 1,000 impressions. `null` clears it.
 	DesiredCostPerResult *float64 `json:"desired_cost_per_result,omitempty" url:"-"`
 	// When the campaign stops delivering, as an ISO 8601 timestamp. Only for campaigns that own the budget.
 	EndsAt *string `json:"ends_at,omitempty" url:"-"`
@@ -7179,6 +7376,13 @@ func (u *UpdateAdCampaignsRequest) SetID(id string) {
 func (u *UpdateAdCampaignsRequest) SetAllowsOptimizations(allowsOptimizations *bool) {
 	u.AllowsOptimizations = allowsOptimizations
 	u.require(updateAdCampaignsRequestFieldAllowsOptimizations)
+}
+
+// SetBidType sets the BidType field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateAdCampaignsRequest) SetBidType(bidType *UpdateAdCampaignsRequestBidType) {
+	u.BidType = bidType
+	u.require(updateAdCampaignsRequestFieldBidType)
 }
 
 // SetBudgetAmount sets the BudgetAmount field and marks it as non-optional;

@@ -739,17 +739,23 @@ func (r *ReportIssuesAdsRequest) MarshalJSON() ([]byte, error) {
 
 var (
 	reportStatsAdsRequestFieldAdID          = big.NewInt(1 << 0)
-	reportStatsAdsRequestFieldBreakdowns    = big.NewInt(1 << 1)
-	reportStatsAdsRequestFieldHourStartedAt = big.NewInt(1 << 2)
-	reportStatsAdsRequestFieldImpressions   = big.NewInt(1 << 3)
-	reportStatsAdsRequestFieldSpend         = big.NewInt(1 << 4)
+	reportStatsAdsRequestFieldBidCap        = big.NewInt(1 << 1)
+	reportStatsAdsRequestFieldBreakdowns    = big.NewInt(1 << 2)
+	reportStatsAdsRequestFieldCostCap       = big.NewInt(1 << 3)
+	reportStatsAdsRequestFieldHourStartedAt = big.NewInt(1 << 4)
+	reportStatsAdsRequestFieldImpressions   = big.NewInt(1 << 5)
+	reportStatsAdsRequestFieldSpend         = big.NewInt(1 << 6)
 )
 
 type ReportStatsAdsRequest struct {
 	// The ad's ID, prefixed `ad_`: the campaign's ad or the runner's copy of it.
 	AdID string `json:"ad_id" url:"-"`
+	// The bid cap the ad runs under on your network now, in USD to the cent. It's the most the ad bids for a result. Omit or send `null` when it runs without one.
+	BidCap *ReportStatsAdsRequestBidCap `json:"bid_cap,omitempty" url:"-"`
 	// The ad's hour split by audience or placement, such as by gender or age. Each entry is one value of one dimension, with its spend and impressions so far. A dimension sent replaces what the hour held for it, and a value left out of it drops to zero. A dimension not sent keeps what it held. A dimension's values can add up to less than the hour's totals, but not more.
 	Breakdowns []*ReportStatsAdsRequestBreakdownsItem `json:"breakdowns,omitempty" url:"-"`
+	// The cost cap the ad runs under on your network now, in USD to the cent. It's the average cost per result the network keeps the ad to. Omit or send `null` when it runs without one.
+	CostCap *ReportStatsAdsRequestCostCap `json:"cost_cap,omitempty" url:"-"`
 	// Start of the hour, on the hour, for an hour that has already started.
 	HourStartedAt time.Time `json:"hour_started_at" url:"-"`
 	// The ad's impressions in the hour so far. Zero when left out.
@@ -777,11 +783,25 @@ func (r *ReportStatsAdsRequest) SetAdID(adID string) {
 	r.require(reportStatsAdsRequestFieldAdID)
 }
 
+// SetBidCap sets the BidCap field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (r *ReportStatsAdsRequest) SetBidCap(bidCap *ReportStatsAdsRequestBidCap) {
+	r.BidCap = bidCap
+	r.require(reportStatsAdsRequestFieldBidCap)
+}
+
 // SetBreakdowns sets the Breakdowns field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
 func (r *ReportStatsAdsRequest) SetBreakdowns(breakdowns []*ReportStatsAdsRequestBreakdownsItem) {
 	r.Breakdowns = breakdowns
 	r.require(reportStatsAdsRequestFieldBreakdowns)
+}
+
+// SetCostCap sets the CostCap field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (r *ReportStatsAdsRequest) SetCostCap(costCap *ReportStatsAdsRequestCostCap) {
+	r.CostCap = costCap
+	r.require(reportStatsAdsRequestFieldCostCap)
 }
 
 // SetHourStartedAt sets the HourStartedAt field and marks it as non-optional;
@@ -3388,12 +3408,20 @@ var (
 	adStatFieldAdCampaignID  = big.NewInt(1 << 0)
 	adStatFieldAdGroupID     = big.NewInt(1 << 1)
 	adStatFieldAdID          = big.NewInt(1 << 2)
-	adStatFieldBreakdowns    = big.NewInt(1 << 3)
-	adStatFieldClicks        = big.NewInt(1 << 4)
-	adStatFieldHourStartedAt = big.NewInt(1 << 5)
-	adStatFieldImpressions   = big.NewInt(1 << 6)
-	adStatFieldSpend         = big.NewInt(1 << 7)
+	adStatFieldBidCap        = big.NewInt(1 << 3)
+	adStatFieldBreakdowns    = big.NewInt(1 << 4)
+	adStatFieldClicks        = big.NewInt(1 << 5)
+	adStatFieldCostCap       = big.NewInt(1 << 6)
+	adStatFieldHourStartedAt = big.NewInt(1 << 7)
+	adStatFieldImpressions   = big.NewInt(1 << 8)
+	adStatFieldSpend         = big.NewInt(1 << 9)
 )
+
+// adStatNullableFields maps the wire names of AdStat's nullable fields (required or optional) to their field bits.
+var adStatNullableFields = map[string]*big.Int{
+	"bid_cap":  adStatFieldBidCap,
+	"cost_cap": adStatFieldCostCap,
+}
 
 type AdStat struct {
 	// The ID of the ad's campaign, prefixed `adcamp_`.
@@ -3401,10 +3429,14 @@ type AdStat struct {
 	// The ID of the ad's ad group, prefixed `adgrp_`.
 	AdGroupID string `json:"ad_group_id" url:"ad_group_id"`
 	// The ad's ID, prefixed `ad_`, as sent.
-	AdID       string             `json:"ad_id" url:"ad_id"`
+	AdID string `json:"ad_id" url:"ad_id"`
+	// The bid cap the runner last reported for the ad. `null` when it reported none.
+	BidCap     *Money             `json:"bid_cap,omitempty" url:"bid_cap,omitempty"`
 	Breakdowns []*AdStatBreakdown `json:"breakdowns" url:"breakdowns"`
 	// Always 0. Whop stores no clicks for a runner's hour: an ad's clicks are its Whop pixel page views, counted when its stats are shown.
 	Clicks int `json:"clicks" url:"clicks"`
+	// The cost cap the runner last reported for the ad. `null` when it reported none.
+	CostCap *Money `json:"cost_cap,omitempty" url:"cost_cap,omitempty"`
 	// Start of the hour, as an ISO 8601 timestamp.
 	HourStartedAt string `json:"hour_started_at" url:"hour_started_at"`
 	// The ad's impressions in the hour.
@@ -3440,6 +3472,13 @@ func (a *AdStat) GetAdID() string {
 	return a.AdID
 }
 
+func (a *AdStat) GetBidCap() *Money {
+	if a == nil {
+		return nil
+	}
+	return a.BidCap
+}
+
 func (a *AdStat) GetBreakdowns() []*AdStatBreakdown {
 	if a == nil {
 		return nil
@@ -3452,6 +3491,13 @@ func (a *AdStat) GetClicks() int {
 		return 0
 	}
 	return a.Clicks
+}
+
+func (a *AdStat) GetCostCap() *Money {
+	if a == nil {
+		return nil
+	}
+	return a.CostCap
 }
 
 func (a *AdStat) GetHourStartedAt() string {
@@ -3512,6 +3558,13 @@ func (a *AdStat) SetAdID(adID string) {
 	a.require(adStatFieldAdID)
 }
 
+// SetBidCap sets the BidCap field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AdStat) SetBidCap(bidCap *Money) {
+	a.BidCap = bidCap
+	a.require(adStatFieldBidCap)
+}
+
 // SetBreakdowns sets the Breakdowns field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
 func (a *AdStat) SetBreakdowns(breakdowns []*AdStatBreakdown) {
@@ -3524,6 +3577,13 @@ func (a *AdStat) SetBreakdowns(breakdowns []*AdStatBreakdown) {
 func (a *AdStat) SetClicks(clicks int) {
 	a.Clicks = clicks
 	a.require(adStatFieldClicks)
+}
+
+// SetCostCap sets the CostCap field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AdStat) SetCostCap(costCap *Money) {
+	a.CostCap = costCap
+	a.require(adStatFieldCostCap)
 }
 
 // SetHourStartedAt sets the HourStartedAt field and marks it as non-optional;
@@ -3559,6 +3619,13 @@ func (a *AdStat) UnmarshalJSON(data []byte) error {
 		return err
 	}
 	a.extraProperties = extraProperties
+	presentFields, err := internal.ExplicitFieldsFromJSON(data, adStatNullableFields)
+	if err != nil {
+		return err
+	}
+	if presentFields != nil {
+		a.require(presentFields)
+	}
 	a.rawJSON = json.RawMessage(data)
 	return nil
 }
@@ -6533,6 +6600,69 @@ func (r *ReportIssuesAdsResponse) String() string {
 	return fmt.Sprintf("%#v", r)
 }
 
+// The bid cap the ad runs under on your network now, in USD to the cent. It's the most the ad bids for a result. Omit or send `null` when it runs without one.
+type ReportStatsAdsRequestBidCap struct {
+	Double float64
+	String string
+
+	typ string
+}
+
+func (r *ReportStatsAdsRequestBidCap) GetDouble() float64 {
+	if r == nil {
+		return 0
+	}
+	return r.Double
+}
+
+func (r *ReportStatsAdsRequestBidCap) GetString() string {
+	if r == nil {
+		return ""
+	}
+	return r.String
+}
+
+func (r *ReportStatsAdsRequestBidCap) UnmarshalJSON(data []byte) error {
+	var valueDouble float64
+	if err := json.Unmarshal(data, &valueDouble); err == nil {
+		r.typ = "Double"
+		r.Double = valueDouble
+		return nil
+	}
+	var valueString string
+	if err := json.Unmarshal(data, &valueString); err == nil {
+		r.typ = "String"
+		r.String = valueString
+		return nil
+	}
+	return fmt.Errorf("%s cannot be deserialized as a %T", data, r)
+}
+
+func (r ReportStatsAdsRequestBidCap) MarshalJSON() ([]byte, error) {
+	if r.typ == "Double" || r.Double != 0 {
+		return json.Marshal(r.Double)
+	}
+	if r.typ == "String" || r.String != "" {
+		return json.Marshal(r.String)
+	}
+	return nil, fmt.Errorf("type %T does not include a non-empty union type", r)
+}
+
+type ReportStatsAdsRequestBidCapVisitor interface {
+	VisitDouble(float64) error
+	VisitString(string) error
+}
+
+func (r *ReportStatsAdsRequestBidCap) Accept(visitor ReportStatsAdsRequestBidCapVisitor) error {
+	if r.typ == "Double" || r.Double != 0 {
+		return visitor.VisitDouble(r.Double)
+	}
+	if r.typ == "String" || r.String != "" {
+		return visitor.VisitString(r.String)
+	}
+	return fmt.Errorf("type %T does not include a non-empty union type", r)
+}
+
 var (
 	reportStatsAdsRequestBreakdownsItemFieldDimension   = big.NewInt(1 << 0)
 	reportStatsAdsRequestBreakdownsItemFieldImpressions = big.NewInt(1 << 1)
@@ -6823,6 +6953,69 @@ type ReportStatsAdsRequestBreakdownsItemSpendVisitor interface {
 }
 
 func (r *ReportStatsAdsRequestBreakdownsItemSpend) Accept(visitor ReportStatsAdsRequestBreakdownsItemSpendVisitor) error {
+	if r.typ == "Double" || r.Double != 0 {
+		return visitor.VisitDouble(r.Double)
+	}
+	if r.typ == "String" || r.String != "" {
+		return visitor.VisitString(r.String)
+	}
+	return fmt.Errorf("type %T does not include a non-empty union type", r)
+}
+
+// The cost cap the ad runs under on your network now, in USD to the cent. It's the average cost per result the network keeps the ad to. Omit or send `null` when it runs without one.
+type ReportStatsAdsRequestCostCap struct {
+	Double float64
+	String string
+
+	typ string
+}
+
+func (r *ReportStatsAdsRequestCostCap) GetDouble() float64 {
+	if r == nil {
+		return 0
+	}
+	return r.Double
+}
+
+func (r *ReportStatsAdsRequestCostCap) GetString() string {
+	if r == nil {
+		return ""
+	}
+	return r.String
+}
+
+func (r *ReportStatsAdsRequestCostCap) UnmarshalJSON(data []byte) error {
+	var valueDouble float64
+	if err := json.Unmarshal(data, &valueDouble); err == nil {
+		r.typ = "Double"
+		r.Double = valueDouble
+		return nil
+	}
+	var valueString string
+	if err := json.Unmarshal(data, &valueString); err == nil {
+		r.typ = "String"
+		r.String = valueString
+		return nil
+	}
+	return fmt.Errorf("%s cannot be deserialized as a %T", data, r)
+}
+
+func (r ReportStatsAdsRequestCostCap) MarshalJSON() ([]byte, error) {
+	if r.typ == "Double" || r.Double != 0 {
+		return json.Marshal(r.Double)
+	}
+	if r.typ == "String" || r.String != "" {
+		return json.Marshal(r.String)
+	}
+	return nil, fmt.Errorf("type %T does not include a non-empty union type", r)
+}
+
+type ReportStatsAdsRequestCostCapVisitor interface {
+	VisitDouble(float64) error
+	VisitString(string) error
+}
+
+func (r *ReportStatsAdsRequestCostCap) Accept(visitor ReportStatsAdsRequestCostCapVisitor) error {
 	if r.typ == "Double" || r.Double != 0 {
 		return visitor.VisitDouble(r.Double)
 	}
