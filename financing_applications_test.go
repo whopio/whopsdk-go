@@ -589,6 +589,14 @@ func TestSettersFinancingApplication(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetAlsoAppliedFor", func(t *testing.T) {
+		obj := &FinancingApplication{}
+		var fernTestValueAlsoAppliedFor []FinancingApplicationAlsoAppliedForItem
+		obj.SetAlsoAppliedFor(fernTestValueAlsoAppliedFor)
+		assert.Equal(t, fernTestValueAlsoAppliedFor, obj.AlsoAppliedFor)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 	t.Run("SetCreatedAt", func(t *testing.T) {
 		obj := &FinancingApplication{}
 		var fernTestValueCreatedAt string
@@ -669,6 +677,39 @@ func TestGettersFinancingApplication(t *testing.T) {
 			}
 		}()
 		_ = obj.GetAccountID() // Should return zero value
+	})
+
+	t.Run("GetAlsoAppliedFor", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &FinancingApplication{}
+		var expected []FinancingApplicationAlsoAppliedForItem
+		obj.AlsoAppliedFor = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetAlsoAppliedFor(), "getter should return the property value")
+	})
+
+	t.Run("GetAlsoAppliedFor_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &FinancingApplication{}
+		obj.AlsoAppliedFor = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetAlsoAppliedFor(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetAlsoAppliedFor_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *FinancingApplication
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetAlsoAppliedFor() // Should return zero value
 	})
 
 	t.Run("GetCreatedAt", func(t *testing.T) {
@@ -873,6 +914,37 @@ func TestSettersMarkExplicitFinancingApplication(t *testing.T) {
 
 		// Act
 		obj.SetAccountID(fernTestValueAccountID)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetAlsoAppliedFor_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &FinancingApplication{}
+		var fernTestValueAlsoAppliedFor []FinancingApplicationAlsoAppliedForItem
+
+		// Act
+		obj.SetAlsoAppliedFor(fernTestValueAlsoAppliedFor)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -6051,6 +6123,35 @@ func TestStringUpdateFinancingApplicationsRequestAnswersItemMoney(t *testing.T) 
 		var obj *UpdateFinancingApplicationsRequestAnswersItemMoney
 		result := obj.String()
 		assert.Equal(t, "<nil>", result, "String() should return <nil> for nil receiver")
+	})
+}
+
+func TestEnumFinancingApplicationAlsoAppliedForItem(t *testing.T) {
+	t.Run("NewFromString_paypal", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewFinancingApplicationAlsoAppliedForItemFromString("paypal")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, FinancingApplicationAlsoAppliedForItem("paypal"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_checkout_limit", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewFinancingApplicationAlsoAppliedForItemFromString("checkout_limit")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, FinancingApplicationAlsoAppliedForItem("checkout_limit"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_Invalid", func(t *testing.T) {
+		_, err := NewFinancingApplicationAlsoAppliedForItemFromString("invalid_value_that_does_not_exist")
+		assert.Error(t, err)
+	})
+
+	t.Run("Ptr", func(t *testing.T) {
+		val, err := NewFinancingApplicationAlsoAppliedForItemFromString("paypal")
+		assert.NoError(t, err)
+		ptr := val.Ptr()
+		assert.NotNil(t, ptr)
+		assert.Equal(t, val, *ptr)
 	})
 }
 

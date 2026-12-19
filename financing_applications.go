@@ -264,14 +264,15 @@ func (s *SubmitFinancingApplicationsRequest) MarshalJSON() ([]byte, error) {
 }
 
 var (
-	financingApplicationFieldAccountID    = big.NewInt(1 << 0)
-	financingApplicationFieldCreatedAt    = big.NewInt(1 << 1)
-	financingApplicationFieldFeedback     = big.NewInt(1 << 2)
-	financingApplicationFieldID           = big.NewInt(1 << 3)
-	financingApplicationFieldRequirements = big.NewInt(1 << 4)
-	financingApplicationFieldStatus       = big.NewInt(1 << 5)
-	financingApplicationFieldTerms        = big.NewInt(1 << 6)
-	financingApplicationFieldUpdatedAt    = big.NewInt(1 << 7)
+	financingApplicationFieldAccountID      = big.NewInt(1 << 0)
+	financingApplicationFieldAlsoAppliedFor = big.NewInt(1 << 1)
+	financingApplicationFieldCreatedAt      = big.NewInt(1 << 2)
+	financingApplicationFieldFeedback       = big.NewInt(1 << 3)
+	financingApplicationFieldID             = big.NewInt(1 << 4)
+	financingApplicationFieldRequirements   = big.NewInt(1 << 5)
+	financingApplicationFieldStatus         = big.NewInt(1 << 6)
+	financingApplicationFieldTerms          = big.NewInt(1 << 7)
+	financingApplicationFieldUpdatedAt      = big.NewInt(1 << 8)
 )
 
 // financingApplicationNullableFields maps the wire names of FinancingApplication's nullable fields (required or optional) to their field bits.
@@ -281,7 +282,8 @@ var financingApplicationNullableFields = map[string]*big.Int{
 
 type FinancingApplication struct {
 	// The ID of the merchant account applying for payment financing, starting with biz_.
-	AccountID string `json:"account_id" url:"account_id"`
+	AccountID      string                                   `json:"account_id" url:"account_id"`
+	AlsoAppliedFor []FinancingApplicationAlsoAppliedForItem `json:"also_applied_for,omitempty" url:"also_applied_for,omitempty"`
 	// When the application was created, as an ISO 8601 timestamp.
 	CreatedAt string `json:"created_at" url:"created_at"`
 	// Public review feedback when more information is requested or the application is denied. Internal notes are never included.
@@ -308,6 +310,13 @@ func (f *FinancingApplication) GetAccountID() string {
 		return ""
 	}
 	return f.AccountID
+}
+
+func (f *FinancingApplication) GetAlsoAppliedFor() []FinancingApplicationAlsoAppliedForItem {
+	if f == nil {
+		return nil
+	}
+	return f.AlsoAppliedFor
 }
 
 func (f *FinancingApplication) GetCreatedAt() string {
@@ -380,6 +389,13 @@ func (f *FinancingApplication) require(field *big.Int) {
 func (f *FinancingApplication) SetAccountID(accountID string) {
 	f.AccountID = accountID
 	f.require(financingApplicationFieldAccountID)
+}
+
+// SetAlsoAppliedFor sets the AlsoAppliedFor field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (f *FinancingApplication) SetAlsoAppliedFor(alsoAppliedFor []FinancingApplicationAlsoAppliedForItem) {
+	f.AlsoAppliedFor = alsoAppliedFor
+	f.require(financingApplicationFieldAlsoAppliedFor)
 }
 
 // SetCreatedAt sets the CreatedAt field and marks it as non-optional;
@@ -478,6 +494,29 @@ func (f *FinancingApplication) String() string {
 		return value
 	}
 	return fmt.Sprintf("%#v", f)
+}
+
+// Other features this application also applies for. They are reviewed with it. `paypal` is PayPal payments through Whop. `checkout_limit` is a higher maximum price per checkout. Present on individual application responses.
+type FinancingApplicationAlsoAppliedForItem string
+
+const (
+	FinancingApplicationAlsoAppliedForItemPaypal        FinancingApplicationAlsoAppliedForItem = "paypal"
+	FinancingApplicationAlsoAppliedForItemCheckoutLimit FinancingApplicationAlsoAppliedForItem = "checkout_limit"
+)
+
+func NewFinancingApplicationAlsoAppliedForItemFromString(s string) (FinancingApplicationAlsoAppliedForItem, error) {
+	switch s {
+	case "paypal":
+		return FinancingApplicationAlsoAppliedForItemPaypal, nil
+	case "checkout_limit":
+		return FinancingApplicationAlsoAppliedForItemCheckoutLimit, nil
+	}
+	var t FinancingApplicationAlsoAppliedForItem
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (f FinancingApplicationAlsoAppliedForItem) Ptr() *FinancingApplicationAlsoAppliedForItem {
+	return &f
 }
 
 // The application's review state. Approval does not by itself indicate that financing payment methods are enabled on the account.
@@ -2314,7 +2353,7 @@ var updateFinancingApplicationsRequestAnswersItemNullableFields = map[string]*bi
 type UpdateFinancingApplicationsRequestAnswersItem struct {
 	// Complete replacement set of file IDs for this requirement, prefixed `file_`. Upload documents through the Files API first: new files must belong to the caller, be ready and private, and satisfy the requirement's formats and 20 MB limit. An empty array removes all files.
 	FileIDs []string `json:"file_ids,omitempty" url:"file_ids,omitempty"`
-	// Price answer, such as `max_product_price`. `null` clears the price.
+	// Price answer, such as `max_product_price`. At least 2,500 USD, or the same in another currency. `null` clears the price.
 	Money *UpdateFinancingApplicationsRequestAnswersItemMoney `json:"money,omitempty" url:"money,omitempty"`
 	// ID of a merchant requirement returned on this application.
 	RequirementID string `json:"requirement_id" url:"requirement_id"`
@@ -2454,7 +2493,7 @@ var (
 	updateFinancingApplicationsRequestAnswersItemMoneyFieldCurrency = big.NewInt(1 << 1)
 )
 
-// Price answer, such as `max_product_price`. `null` clears the price.
+// Price answer, such as `max_product_price`. At least 2,500 USD, or the same in another currency. `null` clears the price.
 type UpdateFinancingApplicationsRequestAnswersItemMoney struct {
 	// Positive exact decimal amount in major units, such as 1234.56. At most 12 whole digits and the currency's fractional precision.
 	Amount string `json:"amount" url:"amount"`
