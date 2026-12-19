@@ -3635,6 +3635,23 @@ const (
 	AccountFeeRegionPy  AccountFeeRegion = "py"
 	AccountFeeRegionBo  AccountFeeRegion = "bo"
 	AccountFeeRegionZa  AccountFeeRegion = "za"
+	AccountFeeRegionIn  AccountFeeRegion = "in"
+	AccountFeeRegionID  AccountFeeRegion = "id"
+	AccountFeeRegionPk  AccountFeeRegion = "pk"
+	AccountFeeRegionAe  AccountFeeRegion = "ae"
+	AccountFeeRegionHk  AccountFeeRegion = "hk"
+	AccountFeeRegionNp  AccountFeeRegion = "np"
+	AccountFeeRegionTr  AccountFeeRegion = "tr"
+	AccountFeeRegionBd  AccountFeeRegion = "bd"
+	AccountFeeRegionVn  AccountFeeRegion = "vn"
+	AccountFeeRegionGh  AccountFeeRegion = "gh"
+	AccountFeeRegionUg  AccountFeeRegion = "ug"
+	AccountFeeRegionRw  AccountFeeRegion = "rw"
+	AccountFeeRegionTh  AccountFeeRegion = "th"
+	AccountFeeRegionJp  AccountFeeRegion = "jp"
+	AccountFeeRegionSg  AccountFeeRegion = "sg"
+	AccountFeeRegionIl  AccountFeeRegion = "il"
+	AccountFeeRegionLk  AccountFeeRegion = "lk"
 )
 
 func NewAccountFeeRegionFromString(s string) (AccountFeeRegion, error) {
@@ -3689,6 +3706,40 @@ func NewAccountFeeRegionFromString(s string) (AccountFeeRegion, error) {
 		return AccountFeeRegionBo, nil
 	case "za":
 		return AccountFeeRegionZa, nil
+	case "in":
+		return AccountFeeRegionIn, nil
+	case "id":
+		return AccountFeeRegionID, nil
+	case "pk":
+		return AccountFeeRegionPk, nil
+	case "ae":
+		return AccountFeeRegionAe, nil
+	case "hk":
+		return AccountFeeRegionHk, nil
+	case "np":
+		return AccountFeeRegionNp, nil
+	case "tr":
+		return AccountFeeRegionTr, nil
+	case "bd":
+		return AccountFeeRegionBd, nil
+	case "vn":
+		return AccountFeeRegionVn, nil
+	case "gh":
+		return AccountFeeRegionGh, nil
+	case "ug":
+		return AccountFeeRegionUg, nil
+	case "rw":
+		return AccountFeeRegionRw, nil
+	case "th":
+		return AccountFeeRegionTh, nil
+	case "jp":
+		return AccountFeeRegionJp, nil
+	case "sg":
+		return AccountFeeRegionSg, nil
+	case "il":
+		return AccountFeeRegionIl, nil
+	case "lk":
+		return AccountFeeRegionLk, nil
 	}
 	var t AccountFeeRegion
 	return "", fmt.Errorf("%s is not a valid %T", s, t)

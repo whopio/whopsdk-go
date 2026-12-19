@@ -207761,6 +207761,125 @@ func TestEnumAccountFeeRegion(t *testing.T) {
 		assert.Equal(t, AccountFeeRegion("za"), val, "enum value should match expected wire value")
 	})
 
+	t.Run("NewFromString_in", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountFeeRegionFromString("in")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountFeeRegion("in"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_id", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountFeeRegionFromString("id")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountFeeRegion("id"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_pk", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountFeeRegionFromString("pk")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountFeeRegion("pk"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_ae", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountFeeRegionFromString("ae")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountFeeRegion("ae"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_hk", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountFeeRegionFromString("hk")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountFeeRegion("hk"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_np", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountFeeRegionFromString("np")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountFeeRegion("np"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_tr", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountFeeRegionFromString("tr")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountFeeRegion("tr"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_bd", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountFeeRegionFromString("bd")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountFeeRegion("bd"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_vn", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountFeeRegionFromString("vn")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountFeeRegion("vn"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_gh", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountFeeRegionFromString("gh")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountFeeRegion("gh"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_ug", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountFeeRegionFromString("ug")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountFeeRegion("ug"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_rw", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountFeeRegionFromString("rw")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountFeeRegion("rw"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_th", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountFeeRegionFromString("th")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountFeeRegion("th"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_jp", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountFeeRegionFromString("jp")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountFeeRegion("jp"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_sg", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountFeeRegionFromString("sg")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountFeeRegion("sg"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_il", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountFeeRegionFromString("il")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountFeeRegion("il"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_lk", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountFeeRegionFromString("lk")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountFeeRegion("lk"), val, "enum value should match expected wire value")
+	})
+
 	t.Run("NewFromString_Invalid", func(t *testing.T) {
 		_, err := NewAccountFeeRegionFromString("invalid_value_that_does_not_exist")
 		assert.Error(t, err)
