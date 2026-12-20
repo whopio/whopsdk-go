@@ -45,7 +45,7 @@ func NewClient(options *core.RequestOptions) *Client {
 	}
 }
 
-// Lists the members of an account. A member is one buyer's relationship with the account, regardless of how many memberships they hold.
+// Lists the members of an account, including those who have never made a purchase. Members must match every supplied filter. Within each location filter, any listed value matches. Users with missing profile values do not match filters on those values. Location and time zone filters exclude users who hide their location. Profile and spending filters search only the account's newest 90,000 member records, including drafts, before filtering and sorting. With metadata, the smaller metadata limit applies. These searches return a 400 error if they take over 5 seconds.
 //
 // Example:
 //
@@ -55,6 +55,36 @@ func NewClient(options *core.RequestOptions) *Client {
 //	            "user_xxxxxxxxxxxxxx",
 //	        ),
 //	    },
+//	    Countries: []*string{
+//	        whopsdk.String(
+//	            "CR",
+//	        ),
+//	    },
+//	    States: []*string{
+//	        whopsdk.String(
+//	            "TX",
+//	        ),
+//	    },
+//	    Cities: []*string{
+//	        whopsdk.String(
+//	            "San José",
+//	        ),
+//	    },
+//	    TimeZone: whopsdk.String(
+//	        "America/Costa_Rica",
+//	    ),
+//	    Locale: whopsdk.String(
+//	        "es",
+//	    ),
+//	    UsdTotalSpent: whopsdk.Float64(
+//	        0,
+//	    ),
+//	    UsdTotalSpentMin: whopsdk.Float64(
+//	        10.5,
+//	    ),
+//	    UsdTotalSpentMax: whopsdk.Float64(
+//	        100,
+//	    ),
 //	    ProductIDs: []*string{
 //	        whopsdk.String(
 //	            "prod_xxxxxxxxxxxxx",

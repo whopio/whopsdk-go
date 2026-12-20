@@ -173,26 +173,34 @@ var (
 	listMembersRequestFieldAccessLevel       = big.NewInt(1 << 1)
 	listMembersRequestFieldStatus            = big.NewInt(1 << 2)
 	listMembersRequestFieldUserIDs           = big.NewInt(1 << 3)
-	listMembersRequestFieldMostRecentActions = big.NewInt(1 << 4)
-	listMembersRequestFieldMembershipStatus  = big.NewInt(1 << 5)
-	listMembersRequestFieldProductIDs        = big.NewInt(1 << 6)
-	listMembersRequestFieldVariantIDs        = big.NewInt(1 << 7)
-	listMembersRequestFieldPromoCodeIDs      = big.NewInt(1 << 8)
-	listMembersRequestFieldAffiliateID       = big.NewInt(1 << 9)
-	listMembersRequestFieldBuyerAccountIDs   = big.NewInt(1 << 10)
-	listMembersRequestFieldMetadata          = big.NewInt(1 << 11)
-	listMembersRequestFieldSupportStatus     = big.NewInt(1 << 12)
-	listMembersRequestFieldBanned            = big.NewInt(1 << 13)
-	listMembersRequestFieldQuery             = big.NewInt(1 << 14)
-	listMembersRequestFieldCreatedAfter      = big.NewInt(1 << 15)
-	listMembersRequestFieldCreatedBefore     = big.NewInt(1 << 16)
-	listMembersRequestFieldOrder             = big.NewInt(1 << 17)
-	listMembersRequestFieldDirection         = big.NewInt(1 << 18)
-	listMembersRequestFieldFirst             = big.NewInt(1 << 19)
-	listMembersRequestFieldAfter             = big.NewInt(1 << 20)
-	listMembersRequestFieldLast              = big.NewInt(1 << 21)
-	listMembersRequestFieldBefore            = big.NewInt(1 << 22)
-	listMembersRequestFieldIncludeTotalCount = big.NewInt(1 << 23)
+	listMembersRequestFieldCountries         = big.NewInt(1 << 4)
+	listMembersRequestFieldStates            = big.NewInt(1 << 5)
+	listMembersRequestFieldCities            = big.NewInt(1 << 6)
+	listMembersRequestFieldTimeZone          = big.NewInt(1 << 7)
+	listMembersRequestFieldLocale            = big.NewInt(1 << 8)
+	listMembersRequestFieldUsdTotalSpent     = big.NewInt(1 << 9)
+	listMembersRequestFieldUsdTotalSpentMin  = big.NewInt(1 << 10)
+	listMembersRequestFieldUsdTotalSpentMax  = big.NewInt(1 << 11)
+	listMembersRequestFieldMostRecentActions = big.NewInt(1 << 12)
+	listMembersRequestFieldMembershipStatus  = big.NewInt(1 << 13)
+	listMembersRequestFieldProductIDs        = big.NewInt(1 << 14)
+	listMembersRequestFieldVariantIDs        = big.NewInt(1 << 15)
+	listMembersRequestFieldPromoCodeIDs      = big.NewInt(1 << 16)
+	listMembersRequestFieldAffiliateID       = big.NewInt(1 << 17)
+	listMembersRequestFieldBuyerAccountIDs   = big.NewInt(1 << 18)
+	listMembersRequestFieldMetadata          = big.NewInt(1 << 19)
+	listMembersRequestFieldSupportStatus     = big.NewInt(1 << 20)
+	listMembersRequestFieldBanned            = big.NewInt(1 << 21)
+	listMembersRequestFieldQuery             = big.NewInt(1 << 22)
+	listMembersRequestFieldCreatedAfter      = big.NewInt(1 << 23)
+	listMembersRequestFieldCreatedBefore     = big.NewInt(1 << 24)
+	listMembersRequestFieldOrder             = big.NewInt(1 << 25)
+	listMembersRequestFieldDirection         = big.NewInt(1 << 26)
+	listMembersRequestFieldFirst             = big.NewInt(1 << 27)
+	listMembersRequestFieldAfter             = big.NewInt(1 << 28)
+	listMembersRequestFieldLast              = big.NewInt(1 << 29)
+	listMembersRequestFieldBefore            = big.NewInt(1 << 30)
+	listMembersRequestFieldIncludeTotalCount = big.NewInt(1 << 31)
 )
 
 type ListMembersRequest struct {
@@ -204,6 +212,22 @@ type ListMembersRequest struct {
 	Status *ListMembersRequestStatus `json:"-" url:"status,omitempty"`
 	// Only return members whose users match these `user_` identifiers.
 	UserIDs []*string `json:"-" url:"user_ids,omitempty"`
+	// Match any of these ISO 3166-1 alpha-2 country codes. For example, `countries=CR&countries=MX` matches Costa Rica or Mexico.
+	Countries []*string `json:"-" url:"countries,omitempty"`
+	// Match any of these state or region codes. Use `countries` to narrow the match.
+	States []*string `json:"-" url:"states,omitempty"`
+	// Match any of these full city names. Repeat `cities` for multiple names. Commas are part of the name. Use `countries` and `states` to distinguish cities with the same name.
+	Cities []*string `json:"-" url:"cities,omitempty"`
+	// Match the user's stored IANA time zone, such as `America/Costa_Rica`.
+	TimeZone *string `json:"-" url:"time_zone,omitempty"`
+	// Match the user's saved Whop language code, such as `es` for Spanish.
+	Locale *string `json:"-" url:"locale,omitempty"`
+	// Exact USD total spent on this account, with up to two decimal places. Use `0` for zero spend. Omit both spending bounds.
+	UsdTotalSpent *float64 `json:"-" url:"usd_total_spent,omitempty"`
+	// Minimum USD total spent on this account, inclusive, with up to two decimal places. Omit `usd_total_spent`.
+	UsdTotalSpentMin *float64 `json:"-" url:"usd_total_spent_min,omitempty"`
+	// Maximum USD total spent on this account, inclusive, with up to two decimal places. Omit `usd_total_spent`.
+	UsdTotalSpentMax *float64 `json:"-" url:"usd_total_spent_max,omitempty"`
 	// Only return members whose `most_recent_action` is one of these values.
 	MostRecentActions []*ListMembersRequestMostRecentActionsItem `json:"-" url:"most_recent_actions,omitempty"`
 	// `active` returns members holding at least one membership that currently grants access; `inactive` returns members holding at least one membership that does not. Combined with `product_ids`, `variant_ids`, or `promo_code_ids`, one membership must match all of them.
@@ -284,6 +308,62 @@ func (l *ListMembersRequest) SetStatus(status *ListMembersRequestStatus) {
 func (l *ListMembersRequest) SetUserIDs(userIDs []*string) {
 	l.UserIDs = userIDs
 	l.require(listMembersRequestFieldUserIDs)
+}
+
+// SetCountries sets the Countries field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *ListMembersRequest) SetCountries(countries []*string) {
+	l.Countries = countries
+	l.require(listMembersRequestFieldCountries)
+}
+
+// SetStates sets the States field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *ListMembersRequest) SetStates(states []*string) {
+	l.States = states
+	l.require(listMembersRequestFieldStates)
+}
+
+// SetCities sets the Cities field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *ListMembersRequest) SetCities(cities []*string) {
+	l.Cities = cities
+	l.require(listMembersRequestFieldCities)
+}
+
+// SetTimeZone sets the TimeZone field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *ListMembersRequest) SetTimeZone(timeZone *string) {
+	l.TimeZone = timeZone
+	l.require(listMembersRequestFieldTimeZone)
+}
+
+// SetLocale sets the Locale field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *ListMembersRequest) SetLocale(locale *string) {
+	l.Locale = locale
+	l.require(listMembersRequestFieldLocale)
+}
+
+// SetUsdTotalSpent sets the UsdTotalSpent field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *ListMembersRequest) SetUsdTotalSpent(usdTotalSpent *float64) {
+	l.UsdTotalSpent = usdTotalSpent
+	l.require(listMembersRequestFieldUsdTotalSpent)
+}
+
+// SetUsdTotalSpentMin sets the UsdTotalSpentMin field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *ListMembersRequest) SetUsdTotalSpentMin(usdTotalSpentMin *float64) {
+	l.UsdTotalSpentMin = usdTotalSpentMin
+	l.require(listMembersRequestFieldUsdTotalSpentMin)
+}
+
+// SetUsdTotalSpentMax sets the UsdTotalSpentMax field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *ListMembersRequest) SetUsdTotalSpentMax(usdTotalSpentMax *float64) {
+	l.UsdTotalSpentMax = usdTotalSpentMax
+	l.require(listMembersRequestFieldUsdTotalSpentMax)
 }
 
 // SetMostRecentActions sets the MostRecentActions field and marks it as non-optional;
@@ -1775,18 +1855,22 @@ var (
 	memberUserFieldCity           = big.NewInt(1 << 1)
 	memberUserFieldCountry        = big.NewInt(1 << 2)
 	memberUserFieldID             = big.NewInt(1 << 3)
-	memberUserFieldName           = big.NewInt(1 << 4)
-	memberUserFieldProfilePicture = big.NewInt(1 << 5)
-	memberUserFieldState          = big.NewInt(1 << 6)
-	memberUserFieldUsername       = big.NewInt(1 << 7)
+	memberUserFieldLocale         = big.NewInt(1 << 4)
+	memberUserFieldName           = big.NewInt(1 << 5)
+	memberUserFieldProfilePicture = big.NewInt(1 << 6)
+	memberUserFieldState          = big.NewInt(1 << 7)
+	memberUserFieldTimeZone       = big.NewInt(1 << 8)
+	memberUserFieldUsername       = big.NewInt(1 << 9)
 )
 
 // memberUserNullableFields maps the wire names of MemberUser's nullable fields (required or optional) to their field bits.
 var memberUserNullableFields = map[string]*big.Int{
-	"city":    memberUserFieldCity,
-	"country": memberUserFieldCountry,
-	"name":    memberUserFieldName,
-	"state":   memberUserFieldState,
+	"city":      memberUserFieldCity,
+	"country":   memberUserFieldCountry,
+	"locale":    memberUserFieldLocale,
+	"name":      memberUserFieldName,
+	"state":     memberUserFieldState,
+	"time_zone": memberUserFieldTimeZone,
 }
 
 type MemberUser struct {
@@ -1797,12 +1881,16 @@ type MemberUser struct {
 	Country *string `json:"country,omitempty" url:"country,omitempty"`
 	// User ID, prefixed `user_`.
 	ID string `json:"id" url:"id"`
+	// The user's saved Whop language code, such as `es`. `null` when unset. Omitted in webhooks and without `member:basic:read` on the account.
+	Locale *string `json:"locale,omitempty" url:"locale,omitempty"`
 	// Display name.
 	Name *string `json:"name,omitempty" url:"name,omitempty"`
 	// Avatar wrapper. Its `url` is always present, and is a generated placeholder when the user set no picture.
 	ProfilePicture *UserProfilePicture `json:"profile_picture" url:"profile_picture"`
 	// The user's state or region code, like `CA`, derived from their IP address. `null` when unknown or the user turned off location sharing.
 	State *string `json:"state,omitempty" url:"state,omitempty"`
+	// The user's IP-based IANA time zone, such as `America/Costa_Rica`. `null` when unknown or the user hides their location. Omitted in webhooks and without `member:basic:read` on the account.
+	TimeZone *string `json:"time_zone,omitempty" url:"time_zone,omitempty"`
 	// Public username.
 	Username string `json:"username" url:"username"`
 
@@ -1841,6 +1929,13 @@ func (m *MemberUser) GetID() string {
 	return m.ID
 }
 
+func (m *MemberUser) GetLocale() *string {
+	if m == nil {
+		return nil
+	}
+	return m.Locale
+}
+
 func (m *MemberUser) GetName() *string {
 	if m == nil {
 		return nil
@@ -1860,6 +1955,13 @@ func (m *MemberUser) GetState() *string {
 		return nil
 	}
 	return m.State
+}
+
+func (m *MemberUser) GetTimeZone() *string {
+	if m == nil {
+		return nil
+	}
+	return m.TimeZone
 }
 
 func (m *MemberUser) GetUsername() string {
@@ -1913,6 +2015,13 @@ func (m *MemberUser) SetID(id string) {
 	m.require(memberUserFieldID)
 }
 
+// SetLocale sets the Locale field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (m *MemberUser) SetLocale(locale *string) {
+	m.Locale = locale
+	m.require(memberUserFieldLocale)
+}
+
 // SetName sets the Name field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
 func (m *MemberUser) SetName(name *string) {
@@ -1932,6 +2041,13 @@ func (m *MemberUser) SetProfilePicture(profilePicture *UserProfilePicture) {
 func (m *MemberUser) SetState(state *string) {
 	m.State = state
 	m.require(memberUserFieldState)
+}
+
+// SetTimeZone sets the TimeZone field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (m *MemberUser) SetTimeZone(timeZone *string) {
+	m.TimeZone = timeZone
+	m.require(memberUserFieldTimeZone)
 }
 
 // SetUsername sets the Username field and marks it as non-optional;

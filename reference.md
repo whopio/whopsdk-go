@@ -22020,7 +22020,7 @@ client.Exports.Create(
 <dl>
 <dd>
 
-**filters:** `map[string]any` — Resource-specific filters. For a native REST resource, such as `payouts`, `transfers`, or `products`, these are the query parameters of its list endpoint. For a dashboard table, they are the table's filters. For `tax_reports`, pass `document_type`, `from`, and `to`. Pass no other filters. `document_type` is `jurisdiction_report`, `transaction_report`, or `remittance_letter`. `jurisdiction_report` is a CSV of sales and tax totals for each tax jurisdiction. `transaction_report` is a CSV with one row for each sale, refund, or lost dispute and tax jurisdiction. `remittance_letter` is a PDF of the tax Whop collected and remits for the account. `from` and `to` are ISO 8601 timestamps or dates that cover at most 366 days. A date starts at midnight in `timezone`. A period with nothing to report completes with `download_url` set to `null`.
+**filters:** `map[string]any` — Resource-specific filters. For a native REST resource, such as `payouts`, `transfers`, or `products`, these are the query parameters of its list endpoint. For a dashboard table, they are the table's filters. For `members`, profile and spending filters search only the account's newest 90,000 member records, including drafts, as of the export request. For `tax_reports`, pass `document_type`, `from`, and `to`. Pass no other filters. `document_type` is `jurisdiction_report`, `transaction_report`, or `remittance_letter`. `jurisdiction_report` is a CSV of sales and tax totals for each tax jurisdiction. `transaction_report` is a CSV with one row for each sale, refund, or lost dispute and tax jurisdiction. `remittance_letter` is a PDF of the tax Whop collected and remits for the account. `from` and `to` are ISO 8601 timestamps or dates that cover at most 366 days. A date starts at midnight in `timezone`. A period with nothing to report completes with `download_url` set to `null`.
     
 </dd>
 </dl>
@@ -27393,7 +27393,7 @@ client.Media.Retrieve(
 <dl>
 <dd>
 
-Lists the members of an account. A member is one buyer's relationship with the account, regardless of how many memberships they hold.
+Lists the members of an account, including those who have never made a purchase. Members must match every supplied filter. Within each location filter, any listed value matches. Users with missing profile values do not match filters on those values. Location and time zone filters exclude users who hide their location. Profile and spending filters search only the account's newest 90,000 member records, including drafts, before filtering and sorting. With metadata, the smaller metadata limit applies. These searches return a 400 error if they take over 5 seconds.
 </dd>
 </dl>
 </dd>
@@ -27414,6 +27414,36 @@ request := &whopsdk.ListMembersRequest{
             "user_xxxxxxxxxxxxxx",
         ),
     },
+    Countries: []*string{
+        whopsdk.String(
+            "CR",
+        ),
+    },
+    States: []*string{
+        whopsdk.String(
+            "TX",
+        ),
+    },
+    Cities: []*string{
+        whopsdk.String(
+            "San José",
+        ),
+    },
+    TimeZone: whopsdk.String(
+        "America/Costa_Rica",
+    ),
+    Locale: whopsdk.String(
+        "es",
+    ),
+    UsdTotalSpent: whopsdk.Float64(
+        0,
+    ),
+    UsdTotalSpentMin: whopsdk.Float64(
+        10.5,
+    ),
+    UsdTotalSpentMax: whopsdk.Float64(
+        100,
+    ),
     ProductIDs: []*string{
         whopsdk.String(
             "prod_xxxxxxxxxxxxx",
@@ -27481,6 +27511,70 @@ client.Members.List(
 <dd>
 
 **userIDs:** `*string` — Only return members whose users match these `user_` identifiers.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**countries:** `*string` — Match any of these ISO 3166-1 alpha-2 country codes. For example, `countries=CR&countries=MX` matches Costa Rica or Mexico.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**states:** `*string` — Match any of these state or region codes. Use `countries` to narrow the match.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**cities:** `*string` — Match any of these full city names. Repeat `cities` for multiple names. Commas are part of the name. Use `countries` and `states` to distinguish cities with the same name.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**timeZone:** `*string` — Match the user's stored IANA time zone, such as `America/Costa_Rica`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**locale:** `*string` — Match the user's saved Whop language code, such as `es` for Spanish.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**usdTotalSpent:** `*float64` — Exact USD total spent on this account, with up to two decimal places. Use `0` for zero spend. Omit both spending bounds.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**usdTotalSpentMin:** `*float64` — Minimum USD total spent on this account, inclusive, with up to two decimal places. Omit `usd_total_spent`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**usdTotalSpentMax:** `*float64` — Maximum USD total spent on this account, inclusive, with up to two decimal places. Omit `usd_total_spent`.
     
 </dd>
 </dl>

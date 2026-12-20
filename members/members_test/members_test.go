@@ -94,6 +94,36 @@ func TestMembersListWithWireMock(
 				"user_xxxxxxxxxxxxxx",
 			),
 		},
+		Countries: []*string{
+			whopsdk.String(
+				"CR",
+			),
+		},
+		States: []*string{
+			whopsdk.String(
+				"TX",
+			),
+		},
+		Cities: []*string{
+			whopsdk.String(
+				"San José",
+			),
+		},
+		TimeZone: whopsdk.String(
+			"America/Costa_Rica",
+		),
+		Locale: whopsdk.String(
+			"es",
+		),
+		UsdTotalSpent: whopsdk.Float64(
+			0,
+		),
+		UsdTotalSpentMin: whopsdk.Float64(
+			10.5,
+		),
+		UsdTotalSpentMax: whopsdk.Float64(
+			100,
+		),
 		ProductIDs: []*string{
 			whopsdk.String(
 				"prod_xxxxxxxxxxxxx",
@@ -127,7 +157,7 @@ func TestMembersListWithWireMock(
 	)
 
 	require.NoError(t, invocationErr, "Client method call should succeed")
-	VerifyRequestCount(t, "TestMembersListWithWireMock", "GET", "/members", map[string]interface{}{"user_ids": "user_xxxxxxxxxxxxxx", "product_ids": "prod_xxxxxxxxxxxxx", "variant_ids": "plan_xxxxxxxxxxxxx", "promo_code_ids": "promo_xxxxxxxxxxxx", "affiliate_id": "aff_xxxxxxxxxxxxxx", "buyer_account_ids": "biz_xxxxxxxxxxxxxx"}, 1)
+	VerifyRequestCount(t, "TestMembersListWithWireMock", "GET", "/members", map[string]interface{}{"user_ids": "user_xxxxxxxxxxxxxx", "countries": "CR", "states": "TX", "cities": "San José", "time_zone": "America/Costa_Rica", "locale": "es", "usd_total_spent": "0", "usd_total_spent_min": "10.5", "usd_total_spent_max": "100", "product_ids": "prod_xxxxxxxxxxxxx", "variant_ids": "plan_xxxxxxxxxxxxx", "promo_code_ids": "promo_xxxxxxxxxxxx", "affiliate_id": "aff_xxxxxxxxxxxxxx", "buyer_account_ids": "biz_xxxxxxxxxxxxxx"}, 1)
 }
 
 func TestMembersCreateWithWireMock(
