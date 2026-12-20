@@ -866,80 +866,75 @@ var (
 	accountFieldCapabilities                        = big.NewInt(1 << 9)
 	accountFieldCardPresentReadiness                = big.NewInt(1 << 10)
 	accountFieldCards                               = big.NewInt(1 << 11)
-	accountFieldCollectVatID                        = big.NewInt(1 << 12)
-	accountFieldCompanyFormation                    = big.NewInt(1 << 13)
-	accountFieldCountry                             = big.NewInt(1 << 14)
-	accountFieldCreatedAt                           = big.NewInt(1 << 15)
-	accountFieldCustomersL30D                       = big.NewInt(1 << 16)
-	accountFieldDeletedAt                           = big.NewInt(1 << 17)
-	accountFieldDescription                         = big.NewInt(1 << 18)
-	accountFieldDisputeFighterEnabled               = big.NewInt(1 << 19)
-	accountFieldDisputeRate                         = big.NewInt(1 << 20)
-	accountFieldEconomicIntelligence                = big.NewInt(1 << 21)
-	accountFieldEmail                               = big.NewInt(1 << 22)
-	accountFieldEula                                = big.NewInt(1 << 23)
-	accountFieldExternalID                          = big.NewInt(1 << 24)
-	accountFieldFinancing                           = big.NewInt(1 << 25)
-	accountFieldFundsReleaseAt                      = big.NewInt(1 << 26)
-	accountFieldHomePreferences                     = big.NewInt(1 << 27)
-	accountFieldID                                  = big.NewInt(1 << 28)
-	accountFieldIndustryType                        = big.NewInt(1 << 29)
-	accountFieldInvoicePrefix                       = big.NewInt(1 << 30)
-	accountFieldLevel                               = big.NewInt(1 << 31)
-	accountFieldLogoURL                             = big.NewInt(1 << 32)
-	accountFieldMerchantOfRecord                    = big.NewInt(1 << 33)
-	accountFieldMetadata                            = big.NewInt(1 << 34)
-	accountFieldNegativeBalanceLiability            = big.NewInt(1 << 35)
-	accountFieldOnboardingType                      = big.NewInt(1 << 36)
-	accountFieldOpengraphImageURL                   = big.NewInt(1 << 37)
-	accountFieldOpengraphImageVariant               = big.NewInt(1 << 38)
-	accountFieldOrchestrationEnabled                = big.NewInt(1 << 39)
-	accountFieldOtherBusinessDescription            = big.NewInt(1 << 40)
-	accountFieldOtherIndustryDescription            = big.NewInt(1 << 41)
-	accountFieldOwner                               = big.NewInt(1 << 42)
-	accountFieldParentAccount                       = big.NewInt(1 << 43)
-	accountFieldPartner                             = big.NewInt(1 << 44)
-	accountFieldPaymentControls                     = big.NewInt(1 << 45)
-	accountFieldPaymentMethodConfiguration          = big.NewInt(1 << 46)
-	accountFieldPlatformCredits                     = big.NewInt(1 << 47)
-	accountFieldPrivacyPolicy                       = big.NewInt(1 << 48)
-	accountFieldProductTaxCode                      = big.NewInt(1 << 49)
-	accountFieldPublishedReviewsCount               = big.NewInt(1 << 50)
-	accountFieldRecommendedActions                  = big.NewInt(1 << 51)
-	accountFieldReports                             = big.NewInt(1 << 52)
-	accountFieldRequire2Fa                          = big.NewInt(1 << 53)
-	accountFieldRequiredActions                     = big.NewInt(1 << 54)
-	accountFieldReturnPolicy                        = big.NewInt(1 << 55)
-	accountFieldRewards                             = big.NewInt(1 << 56)
-	accountFieldRoute                               = big.NewInt(1 << 57)
-	accountFieldSendCustomerEmails                  = big.NewInt(1 << 58)
-	accountFieldShippingPolicy                      = big.NewInt(1 << 59)
-	accountFieldShowJoinedWhops                     = big.NewInt(1 << 60)
-	accountFieldShowReviewsDtc                      = big.NewInt(1 << 61)
-	accountFieldShowUserDirectory                   = big.NewInt(1 << 62)
-	accountFieldSocialLinks                         = big.NewInt(0).Lsh(big.NewInt(1), 63)
-	accountFieldStatementDescriptor                 = big.NewInt(0).Lsh(big.NewInt(1), 64)
-	accountFieldStatus                              = big.NewInt(0).Lsh(big.NewInt(1), 65)
-	accountFieldStatusReason                        = big.NewInt(0).Lsh(big.NewInt(1), 66)
-	accountFieldStorePageConfig                     = big.NewInt(0).Lsh(big.NewInt(1), 67)
-	accountFieldTargetAudience                      = big.NewInt(0).Lsh(big.NewInt(1), 68)
-	accountFieldTaxCollectionEnabledStates          = big.NewInt(0).Lsh(big.NewInt(1), 69)
-	accountFieldTaxIdentifiers                      = big.NewInt(0).Lsh(big.NewInt(1), 70)
-	accountFieldTaxRemittedBy                       = big.NewInt(0).Lsh(big.NewInt(1), 71)
-	accountFieldTaxType                             = big.NewInt(0).Lsh(big.NewInt(1), 72)
-	accountFieldTermsOfService                      = big.NewInt(0).Lsh(big.NewInt(1), 73)
-	accountFieldThreeDsLevel                        = big.NewInt(0).Lsh(big.NewInt(1), 74)
-	accountFieldTitle                               = big.NewInt(0).Lsh(big.NewInt(1), 75)
-	accountFieldTotalEarnedUsd                      = big.NewInt(0).Lsh(big.NewInt(1), 76)
-	accountFieldTotalUsd                            = big.NewInt(0).Lsh(big.NewInt(1), 77)
-	accountFieldTrading                             = big.NewInt(0).Lsh(big.NewInt(1), 78)
-	accountFieldUseLogoAsOpengraphImageFallback     = big.NewInt(0).Lsh(big.NewInt(1), 79)
-	accountFieldVerification                        = big.NewInt(0).Lsh(big.NewInt(1), 80)
-	accountFieldVolumeL30DUsd                       = big.NewInt(0).Lsh(big.NewInt(1), 81)
-	accountFieldVolumeUsd                           = big.NewInt(0).Lsh(big.NewInt(1), 82)
-	accountFieldWallet                              = big.NewInt(0).Lsh(big.NewInt(1), 83)
-	accountFieldWebsite                             = big.NewInt(0).Lsh(big.NewInt(1), 84)
-	accountFieldWhopPartnerEnabledAt                = big.NewInt(0).Lsh(big.NewInt(1), 85)
+	accountFieldCompanyFormation                    = big.NewInt(1 << 12)
+	accountFieldCountry                             = big.NewInt(1 << 13)
+	accountFieldCreatedAt                           = big.NewInt(1 << 14)
+	accountFieldCustomersL30D                       = big.NewInt(1 << 15)
+	accountFieldDeletedAt                           = big.NewInt(1 << 16)
+	accountFieldDescription                         = big.NewInt(1 << 17)
+	accountFieldDisputeFighterEnabled               = big.NewInt(1 << 18)
+	accountFieldDisputeRate                         = big.NewInt(1 << 19)
+	accountFieldEconomicIntelligence                = big.NewInt(1 << 20)
+	accountFieldEmail                               = big.NewInt(1 << 21)
+	accountFieldEula                                = big.NewInt(1 << 22)
+	accountFieldExternalID                          = big.NewInt(1 << 23)
+	accountFieldFinancing                           = big.NewInt(1 << 24)
+	accountFieldFundsReleaseAt                      = big.NewInt(1 << 25)
+	accountFieldHomePreferences                     = big.NewInt(1 << 26)
+	accountFieldID                                  = big.NewInt(1 << 27)
+	accountFieldIndustryType                        = big.NewInt(1 << 28)
+	accountFieldInvoicePrefix                       = big.NewInt(1 << 29)
+	accountFieldLevel                               = big.NewInt(1 << 30)
+	accountFieldLogoURL                             = big.NewInt(1 << 31)
+	accountFieldMerchantOfRecord                    = big.NewInt(1 << 32)
+	accountFieldMetadata                            = big.NewInt(1 << 33)
+	accountFieldNegativeBalanceLiability            = big.NewInt(1 << 34)
+	accountFieldOnboardingType                      = big.NewInt(1 << 35)
+	accountFieldOpengraphImageURL                   = big.NewInt(1 << 36)
+	accountFieldOpengraphImageVariant               = big.NewInt(1 << 37)
+	accountFieldOrchestrationEnabled                = big.NewInt(1 << 38)
+	accountFieldOtherBusinessDescription            = big.NewInt(1 << 39)
+	accountFieldOtherIndustryDescription            = big.NewInt(1 << 40)
+	accountFieldOwner                               = big.NewInt(1 << 41)
+	accountFieldParentAccount                       = big.NewInt(1 << 42)
+	accountFieldPartner                             = big.NewInt(1 << 43)
+	accountFieldPaymentControls                     = big.NewInt(1 << 44)
+	accountFieldPaymentMethodConfiguration          = big.NewInt(1 << 45)
+	accountFieldPlatformCredits                     = big.NewInt(1 << 46)
+	accountFieldPrivacyPolicy                       = big.NewInt(1 << 47)
+	accountFieldPublishedReviewsCount               = big.NewInt(1 << 48)
+	accountFieldRecommendedActions                  = big.NewInt(1 << 49)
+	accountFieldReports                             = big.NewInt(1 << 50)
+	accountFieldRequire2Fa                          = big.NewInt(1 << 51)
+	accountFieldRequiredActions                     = big.NewInt(1 << 52)
+	accountFieldReturnPolicy                        = big.NewInt(1 << 53)
+	accountFieldRewards                             = big.NewInt(1 << 54)
+	accountFieldRoute                               = big.NewInt(1 << 55)
+	accountFieldSendCustomerEmails                  = big.NewInt(1 << 56)
+	accountFieldShippingPolicy                      = big.NewInt(1 << 57)
+	accountFieldShowJoinedWhops                     = big.NewInt(1 << 58)
+	accountFieldShowReviewsDtc                      = big.NewInt(1 << 59)
+	accountFieldShowUserDirectory                   = big.NewInt(1 << 60)
+	accountFieldSocialLinks                         = big.NewInt(1 << 61)
+	accountFieldStatementDescriptor                 = big.NewInt(1 << 62)
+	accountFieldStatus                              = big.NewInt(0).Lsh(big.NewInt(1), 63)
+	accountFieldStatusReason                        = big.NewInt(0).Lsh(big.NewInt(1), 64)
+	accountFieldStorePageConfig                     = big.NewInt(0).Lsh(big.NewInt(1), 65)
+	accountFieldTargetAudience                      = big.NewInt(0).Lsh(big.NewInt(1), 66)
+	accountFieldTax                                 = big.NewInt(0).Lsh(big.NewInt(1), 67)
+	accountFieldTermsOfService                      = big.NewInt(0).Lsh(big.NewInt(1), 68)
+	accountFieldThreeDsLevel                        = big.NewInt(0).Lsh(big.NewInt(1), 69)
+	accountFieldTitle                               = big.NewInt(0).Lsh(big.NewInt(1), 70)
+	accountFieldTotalEarnedUsd                      = big.NewInt(0).Lsh(big.NewInt(1), 71)
+	accountFieldTotalUsd                            = big.NewInt(0).Lsh(big.NewInt(1), 72)
+	accountFieldTrading                             = big.NewInt(0).Lsh(big.NewInt(1), 73)
+	accountFieldUseLogoAsOpengraphImageFallback     = big.NewInt(0).Lsh(big.NewInt(1), 74)
+	accountFieldVerification                        = big.NewInt(0).Lsh(big.NewInt(1), 75)
+	accountFieldVolumeL30DUsd                       = big.NewInt(0).Lsh(big.NewInt(1), 76)
+	accountFieldVolumeUsd                           = big.NewInt(0).Lsh(big.NewInt(1), 77)
+	accountFieldWallet                              = big.NewInt(0).Lsh(big.NewInt(1), 78)
+	accountFieldWebsite                             = big.NewInt(0).Lsh(big.NewInt(1), 79)
+	accountFieldWhopPartnerEnabledAt                = big.NewInt(0).Lsh(big.NewInt(1), 80)
 )
 
 // accountNullableFields maps the wire names of Account's nullable fields (required or optional) to their field bits.
@@ -979,7 +974,6 @@ var accountNullableFields = map[string]*big.Int{
 	"payment_controls":             accountFieldPaymentControls,
 	"payment_method_configuration": accountFieldPaymentMethodConfiguration,
 	"privacy_policy":               accountFieldPrivacyPolicy,
-	"product_tax_code":             accountFieldProductTaxCode,
 	"recommended_actions":          accountFieldRecommendedActions,
 	"required_actions":             accountFieldRequiredActions,
 	"return_policy":                accountFieldReturnPolicy,
@@ -988,8 +982,6 @@ var accountNullableFields = map[string]*big.Int{
 	"status":                       accountFieldStatus,
 	"status_reason":                accountFieldStatusReason,
 	"target_audience":              accountFieldTargetAudience,
-	"tax_remitted_by":              accountFieldTaxRemittedBy,
-	"tax_type":                     accountFieldTaxType,
 	"terms_of_service":             accountFieldTermsOfService,
 	"three_ds_level":               accountFieldThreeDsLevel,
 	"total_earned_usd":             accountFieldTotalEarnedUsd,
@@ -1025,8 +1017,6 @@ type Account struct {
 	CardPresentReadiness []*AccountCardPresentReadiness `json:"card_present_readiness,omitempty" url:"card_present_readiness,omitempty"`
 	// Whop Cards application details for the account. Returned on `list`, `retrieve`, and `me` for callers with `company:balance:read` scope; `null` otherwise, or when the account has no card application or blocking application review.
 	Cards *AccountCards `json:"cards,omitempty" url:"cards,omitempty"`
-	// The account's saved preference for offering optional buyer VAT/tax ID entry. Checkouts where Whop collects and remits tax offer entry automatically, regardless of this preference. Does not require a VAT ID to purchase.
-	CollectVatID bool `json:"collect_vat_id" url:"collect_vat_id"`
 	// Company formation state for the account, managed through [Form Company](/api-reference/accounts/form-company). A `draft` `status` until the formation checkout is paid, then filing progress with downloadable documents and signatures awaiting action. Empty when the formation state is temporarily unavailable.
 	CompanyFormation *AccountCompanyFormation `json:"company_formation" url:"company_formation"`
 	// Country where the account is located.
@@ -1097,8 +1087,6 @@ type Account struct {
 	PlatformCredits            []*Money                                   `json:"platform_credits" url:"platform_credits"`
 	// The account's privacy policy document, or `null` if they have not published one.
 	PrivacyPolicy *File `json:"privacy_policy,omitempty" url:"privacy_policy,omitempty"`
-	// Default tax code for the account's products. `null` when the account has no default tax code.
-	ProductTaxCode map[string]any `json:"product_tax_code,omitempty" url:"product_tax_code,omitempty"`
 	// Published customer reviews across this account's products.
 	PublishedReviewsCount int `json:"published_reviews_count" url:"published_reviews_count"`
 	// DEPRECATED: Use the `GET /economic_intelligence?account_id={account_id}` endpoint instead.
@@ -1133,13 +1121,9 @@ type Account struct {
 	// Account store page display configuration.
 	StorePageConfig *AccountStorePageConfig `json:"store_page_config" url:"store_page_config"`
 	// Target audience for this account.
-	TargetAudience             *string                 `json:"target_audience,omitempty" url:"target_audience,omitempty"`
-	TaxCollectionEnabledStates []string                `json:"tax_collection_enabled_states" url:"tax_collection_enabled_states"`
-	TaxIdentifiers             []*AccountTaxIdentifier `json:"tax_identifiers" url:"tax_identifiers"`
-	// Who calculates and remits tax for the account. `whop` means Whop calculates and remits. `self` means Whop calculates, and the account collects and remits. `none` means neither, and the account is responsible. New businesses start on `whop`, and new connected accounts start on `none`. `null` means the account has no setting yet.
-	TaxRemittedBy *AccountTaxRemittedBy `json:"tax_remitted_by,omitempty" url:"tax_remitted_by,omitempty"`
-	// How tax is applied to the account's prices: `inclusive` (tax included in the listed price) or `exclusive` (tax added on top). Defaults to `exclusive` when unset; `null` only when the account has no payment connection.
-	TaxType *AccountTaxType `json:"tax_type,omitempty" url:"tax_type,omitempty"`
+	TargetAudience *string `json:"target_audience,omitempty" url:"target_audience,omitempty"`
+	// Tax settings and registrations for this account.
+	Tax *AccountTax `json:"tax" url:"tax"`
 	// The account's terms of service document, or `null` if they have not published one.
 	TermsOfService *File `json:"terms_of_service,omitempty" url:"terms_of_service,omitempty"`
 	// 3D Secure behavior for supported on-session card payments. `mandate_challenge` requires a 3DS challenge before payment processing. `mandate_if_required` mandates a challenge only when the payment processor requires it. `frictionless_if_required` uses the regular frictionless 3DS flow. Payments of $1,000 or more use `mandate_if_required` unless `mandate_challenge` is selected. Risk and authentication recovery requirements can override the preference. `null` uses the standard checkout flow.
@@ -1256,13 +1240,6 @@ func (a *Account) GetCards() *AccountCards {
 		return nil
 	}
 	return a.Cards
-}
-
-func (a *Account) GetCollectVatID() bool {
-	if a == nil {
-		return false
-	}
-	return a.CollectVatID
 }
 
 func (a *Account) GetCompanyFormation() *AccountCompanyFormation {
@@ -1517,13 +1494,6 @@ func (a *Account) GetPrivacyPolicy() *File {
 	return a.PrivacyPolicy
 }
 
-func (a *Account) GetProductTaxCode() map[string]any {
-	if a == nil {
-		return nil
-	}
-	return a.ProductTaxCode
-}
-
 func (a *Account) GetPublishedReviewsCount() int {
 	if a == nil {
 		return 0
@@ -1657,32 +1627,11 @@ func (a *Account) GetTargetAudience() *string {
 	return a.TargetAudience
 }
 
-func (a *Account) GetTaxCollectionEnabledStates() []string {
+func (a *Account) GetTax() *AccountTax {
 	if a == nil {
 		return nil
 	}
-	return a.TaxCollectionEnabledStates
-}
-
-func (a *Account) GetTaxIdentifiers() []*AccountTaxIdentifier {
-	if a == nil {
-		return nil
-	}
-	return a.TaxIdentifiers
-}
-
-func (a *Account) GetTaxRemittedBy() *AccountTaxRemittedBy {
-	if a == nil {
-		return nil
-	}
-	return a.TaxRemittedBy
-}
-
-func (a *Account) GetTaxType() *AccountTaxType {
-	if a == nil {
-		return nil
-	}
-	return a.TaxType
+	return a.Tax
 }
 
 func (a *Account) GetTermsOfService() *File {
@@ -1874,13 +1823,6 @@ func (a *Account) SetCardPresentReadiness(cardPresentReadiness []*AccountCardPre
 func (a *Account) SetCards(cards *AccountCards) {
 	a.Cards = cards
 	a.require(accountFieldCards)
-}
-
-// SetCollectVatID sets the CollectVatID field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (a *Account) SetCollectVatID(collectVatID bool) {
-	a.CollectVatID = collectVatID
-	a.require(accountFieldCollectVatID)
 }
 
 // SetCompanyFormation sets the CompanyFormation field and marks it as non-optional;
@@ -2135,13 +2077,6 @@ func (a *Account) SetPrivacyPolicy(privacyPolicy *File) {
 	a.require(accountFieldPrivacyPolicy)
 }
 
-// SetProductTaxCode sets the ProductTaxCode field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (a *Account) SetProductTaxCode(productTaxCode map[string]any) {
-	a.ProductTaxCode = productTaxCode
-	a.require(accountFieldProductTaxCode)
-}
-
 // SetPublishedReviewsCount sets the PublishedReviewsCount field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
 func (a *Account) SetPublishedReviewsCount(publishedReviewsCount int) {
@@ -2275,32 +2210,11 @@ func (a *Account) SetTargetAudience(targetAudience *string) {
 	a.require(accountFieldTargetAudience)
 }
 
-// SetTaxCollectionEnabledStates sets the TaxCollectionEnabledStates field and marks it as non-optional;
+// SetTax sets the Tax field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (a *Account) SetTaxCollectionEnabledStates(taxCollectionEnabledStates []string) {
-	a.TaxCollectionEnabledStates = taxCollectionEnabledStates
-	a.require(accountFieldTaxCollectionEnabledStates)
-}
-
-// SetTaxIdentifiers sets the TaxIdentifiers field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (a *Account) SetTaxIdentifiers(taxIdentifiers []*AccountTaxIdentifier) {
-	a.TaxIdentifiers = taxIdentifiers
-	a.require(accountFieldTaxIdentifiers)
-}
-
-// SetTaxRemittedBy sets the TaxRemittedBy field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (a *Account) SetTaxRemittedBy(taxRemittedBy *AccountTaxRemittedBy) {
-	a.TaxRemittedBy = taxRemittedBy
-	a.require(accountFieldTaxRemittedBy)
-}
-
-// SetTaxType sets the TaxType field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (a *Account) SetTaxType(taxType *AccountTaxType) {
-	a.TaxType = taxType
-	a.require(accountFieldTaxType)
+func (a *Account) SetTax(tax *AccountTax) {
+	a.Tax = tax
+	a.require(accountFieldTax)
 }
 
 // SetTermsOfService sets the TermsOfService field and marks it as non-optional;
@@ -3221,6 +3135,153 @@ func NewAccountCompanyFormationStatusFromString(s string) (AccountCompanyFormati
 }
 
 func (a AccountCompanyFormationStatus) Ptr() *AccountCompanyFormationStatus {
+	return &a
+}
+
+var (
+	accountDefaultProductTaxCodeFieldID          = big.NewInt(1 << 0)
+	accountDefaultProductTaxCodeFieldName        = big.NewInt(1 << 1)
+	accountDefaultProductTaxCodeFieldProductType = big.NewInt(1 << 2)
+)
+
+type AccountDefaultProductTaxCode struct {
+	// Product tax code ID, prefixed `ptc_`.
+	ID string `json:"id" url:"id"`
+	// Name of the tax code.
+	Name string `json:"name" url:"name"`
+	// Kind of product the tax code applies to.
+	ProductType AccountDefaultProductTaxCodeProductType `json:"product_type" url:"product_type"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (a *AccountDefaultProductTaxCode) GetID() string {
+	if a == nil {
+		return ""
+	}
+	return a.ID
+}
+
+func (a *AccountDefaultProductTaxCode) GetName() string {
+	if a == nil {
+		return ""
+	}
+	return a.Name
+}
+
+func (a *AccountDefaultProductTaxCode) GetProductType() AccountDefaultProductTaxCodeProductType {
+	if a == nil {
+		return ""
+	}
+	return a.ProductType
+}
+
+func (a *AccountDefaultProductTaxCode) GetExtraProperties() map[string]interface{} {
+	if a == nil {
+		return nil
+	}
+	return a.extraProperties
+}
+
+func (a *AccountDefaultProductTaxCode) require(field *big.Int) {
+	next := new(big.Int)
+	if a.explicitFields != nil {
+		next.Set(a.explicitFields)
+	}
+	next.Or(next, field)
+	a.explicitFields = next
+}
+
+// SetID sets the ID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AccountDefaultProductTaxCode) SetID(id string) {
+	a.ID = id
+	a.require(accountDefaultProductTaxCodeFieldID)
+}
+
+// SetName sets the Name field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AccountDefaultProductTaxCode) SetName(name string) {
+	a.Name = name
+	a.require(accountDefaultProductTaxCodeFieldName)
+}
+
+// SetProductType sets the ProductType field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AccountDefaultProductTaxCode) SetProductType(productType AccountDefaultProductTaxCodeProductType) {
+	a.ProductType = productType
+	a.require(accountDefaultProductTaxCodeFieldProductType)
+}
+
+func (a *AccountDefaultProductTaxCode) UnmarshalJSON(data []byte) error {
+	type unmarshaler AccountDefaultProductTaxCode
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*a = AccountDefaultProductTaxCode(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *a)
+	if err != nil {
+		return err
+	}
+	a.extraProperties = extraProperties
+	a.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (a *AccountDefaultProductTaxCode) MarshalJSON() ([]byte, error) {
+	type embed AccountDefaultProductTaxCode
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*a),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, a.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (a *AccountDefaultProductTaxCode) String() string {
+	if a == nil {
+		return "<nil>"
+	}
+	if len(a.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(a.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(a); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", a)
+}
+
+// Kind of product the tax code applies to.
+type AccountDefaultProductTaxCodeProductType string
+
+const (
+	AccountDefaultProductTaxCodeProductTypePhysical AccountDefaultProductTaxCodeProductType = "physical"
+	AccountDefaultProductTaxCodeProductTypeDigital  AccountDefaultProductTaxCodeProductType = "digital"
+	AccountDefaultProductTaxCodeProductTypeServices AccountDefaultProductTaxCodeProductType = "services"
+)
+
+func NewAccountDefaultProductTaxCodeProductTypeFromString(s string) (AccountDefaultProductTaxCodeProductType, error) {
+	switch s {
+	case "physical":
+		return AccountDefaultProductTaxCodeProductTypePhysical, nil
+	case "digital":
+		return AccountDefaultProductTaxCodeProductTypeDigital, nil
+	case "services":
+		return AccountDefaultProductTaxCodeProductTypeServices, nil
+	}
+	var t AccountDefaultProductTaxCodeProductType
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (a AccountDefaultProductTaxCodeProductType) Ptr() *AccountDefaultProductTaxCodeProductType {
 	return &a
 }
 
@@ -5706,20 +5767,36 @@ func (a AccountStorePageConfigProfileVariant) Ptr() *AccountStorePageConfigProfi
 }
 
 var (
-	accountTaxIdentifierFieldID         = big.NewInt(1 << 0)
-	accountTaxIdentifierFieldTaxIDType  = big.NewInt(1 << 1)
-	accountTaxIdentifierFieldTaxIDValue = big.NewInt(1 << 2)
-	accountTaxIdentifierFieldValidation = big.NewInt(1 << 3)
+	accountTaxFieldCollectBuyerTaxID       = big.NewInt(1 << 0)
+	accountTaxFieldCollectionEnabledStates = big.NewInt(1 << 1)
+	accountTaxFieldDefaultProductTaxCode   = big.NewInt(1 << 2)
+	accountTaxFieldIdentifiers             = big.NewInt(1 << 3)
+	accountTaxFieldPriceBehavior           = big.NewInt(1 << 4)
+	accountTaxFieldRemittedBy              = big.NewInt(1 << 5)
+	accountTaxFieldVatRegistrationStatus   = big.NewInt(1 << 6)
 )
 
-type AccountTaxIdentifier struct {
-	// Tax identifier ID.
-	ID string `json:"id" url:"id"`
-	// Tax ID type.
-	TaxIDType AccountTaxIdentifierTaxIDType `json:"tax_id_type" url:"tax_id_type"`
-	// Tax ID value, for example `DE123456789`. See the [tax IDs guide](/developer/guides/tax-ids).
-	TaxIDValue string                `json:"tax_id_value" url:"tax_id_value"`
-	Validation *AccountTaxValidation `json:"validation" url:"validation"`
+// accountTaxNullableFields maps the wire names of AccountTax's nullable fields (required or optional) to their field bits.
+var accountTaxNullableFields = map[string]*big.Int{
+	"default_product_tax_code": accountTaxFieldDefaultProductTaxCode,
+	"price_behavior":           accountTaxFieldPriceBehavior,
+	"remitted_by":              accountTaxFieldRemittedBy,
+	"vat_registration_status":  accountTaxFieldVatRegistrationStatus,
+}
+
+type AccountTax struct {
+	// The account's saved preference for offering optional buyer VAT/tax ID entry. Checkouts where Whop collects and remits tax offer entry automatically, regardless of this preference. Does not require a VAT ID to purchase. Set it with `collect_vat_id` on update.
+	CollectBuyerTaxID       bool     `json:"collect_buyer_tax_id" url:"collect_buyer_tax_id"`
+	CollectionEnabledStates []string `json:"collection_enabled_states" url:"collection_enabled_states"`
+	// Default tax code for the account's products. Set it with `product_tax_code_id` on update. `null` when the account has no default tax code.
+	DefaultProductTaxCode *AccountDefaultProductTaxCode `json:"default_product_tax_code,omitempty" url:"default_product_tax_code,omitempty"`
+	Identifiers           []*AccountTaxRegistration     `json:"identifiers" url:"identifiers"`
+	// How tax is applied to the account's prices: `inclusive` (tax included in the listed price) or `exclusive` (tax added on top). Defaults to `exclusive` when unset. Set it with `tax_type` on update. `null` when the account has no payment connection that supports a tax setting.
+	PriceBehavior *AccountTaxPriceBehavior `json:"price_behavior,omitempty" url:"price_behavior,omitempty"`
+	// Who calculates and remits tax for the account. `whop` means Whop calculates and remits. `self` means Whop calculates, and the account collects and remits. `none` means neither, and the account is responsible. New businesses start on `whop`, and new connected accounts start on `none`. Set it with `tax_remitted_by` on update. `null` means the account has no setting yet.
+	RemittedBy *AccountTaxRemittedBy `json:"remitted_by,omitempty" url:"remitted_by,omitempty"`
+	// Whether the business confirmed it is registered for VAT, GST or a similar tax. `unanswered` until someone confirms, and again after a tax ID change contradicts the answer. `null` when the account has no payments setup.
+	VatRegistrationStatus *AccountTaxVatRegistrationStatus `json:"vat_registration_status,omitempty" url:"vat_registration_status,omitempty"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -5728,42 +5805,63 @@ type AccountTaxIdentifier struct {
 	rawJSON         json.RawMessage
 }
 
-func (a *AccountTaxIdentifier) GetID() string {
+func (a *AccountTax) GetCollectBuyerTaxID() bool {
 	if a == nil {
-		return ""
+		return false
 	}
-	return a.ID
+	return a.CollectBuyerTaxID
 }
 
-func (a *AccountTaxIdentifier) GetTaxIDType() AccountTaxIdentifierTaxIDType {
-	if a == nil {
-		return ""
-	}
-	return a.TaxIDType
-}
-
-func (a *AccountTaxIdentifier) GetTaxIDValue() string {
-	if a == nil {
-		return ""
-	}
-	return a.TaxIDValue
-}
-
-func (a *AccountTaxIdentifier) GetValidation() *AccountTaxValidation {
+func (a *AccountTax) GetCollectionEnabledStates() []string {
 	if a == nil {
 		return nil
 	}
-	return a.Validation
+	return a.CollectionEnabledStates
 }
 
-func (a *AccountTaxIdentifier) GetExtraProperties() map[string]interface{} {
+func (a *AccountTax) GetDefaultProductTaxCode() *AccountDefaultProductTaxCode {
+	if a == nil {
+		return nil
+	}
+	return a.DefaultProductTaxCode
+}
+
+func (a *AccountTax) GetIdentifiers() []*AccountTaxRegistration {
+	if a == nil {
+		return nil
+	}
+	return a.Identifiers
+}
+
+func (a *AccountTax) GetPriceBehavior() *AccountTaxPriceBehavior {
+	if a == nil {
+		return nil
+	}
+	return a.PriceBehavior
+}
+
+func (a *AccountTax) GetRemittedBy() *AccountTaxRemittedBy {
+	if a == nil {
+		return nil
+	}
+	return a.RemittedBy
+}
+
+func (a *AccountTax) GetVatRegistrationStatus() *AccountTaxVatRegistrationStatus {
+	if a == nil {
+		return nil
+	}
+	return a.VatRegistrationStatus
+}
+
+func (a *AccountTax) GetExtraProperties() map[string]interface{} {
 	if a == nil {
 		return nil
 	}
 	return a.extraProperties
 }
 
-func (a *AccountTaxIdentifier) require(field *big.Int) {
+func (a *AccountTax) require(field *big.Int) {
 	next := new(big.Int)
 	if a.explicitFields != nil {
 		next.Set(a.explicitFields)
@@ -5772,52 +5870,80 @@ func (a *AccountTaxIdentifier) require(field *big.Int) {
 	a.explicitFields = next
 }
 
-// SetID sets the ID field and marks it as non-optional;
+// SetCollectBuyerTaxID sets the CollectBuyerTaxID field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (a *AccountTaxIdentifier) SetID(id string) {
-	a.ID = id
-	a.require(accountTaxIdentifierFieldID)
+func (a *AccountTax) SetCollectBuyerTaxID(collectBuyerTaxID bool) {
+	a.CollectBuyerTaxID = collectBuyerTaxID
+	a.require(accountTaxFieldCollectBuyerTaxID)
 }
 
-// SetTaxIDType sets the TaxIDType field and marks it as non-optional;
+// SetCollectionEnabledStates sets the CollectionEnabledStates field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (a *AccountTaxIdentifier) SetTaxIDType(taxIDType AccountTaxIdentifierTaxIDType) {
-	a.TaxIDType = taxIDType
-	a.require(accountTaxIdentifierFieldTaxIDType)
+func (a *AccountTax) SetCollectionEnabledStates(collectionEnabledStates []string) {
+	a.CollectionEnabledStates = collectionEnabledStates
+	a.require(accountTaxFieldCollectionEnabledStates)
 }
 
-// SetTaxIDValue sets the TaxIDValue field and marks it as non-optional;
+// SetDefaultProductTaxCode sets the DefaultProductTaxCode field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (a *AccountTaxIdentifier) SetTaxIDValue(taxIDValue string) {
-	a.TaxIDValue = taxIDValue
-	a.require(accountTaxIdentifierFieldTaxIDValue)
+func (a *AccountTax) SetDefaultProductTaxCode(defaultProductTaxCode *AccountDefaultProductTaxCode) {
+	a.DefaultProductTaxCode = defaultProductTaxCode
+	a.require(accountTaxFieldDefaultProductTaxCode)
 }
 
-// SetValidation sets the Validation field and marks it as non-optional;
+// SetIdentifiers sets the Identifiers field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (a *AccountTaxIdentifier) SetValidation(validation *AccountTaxValidation) {
-	a.Validation = validation
-	a.require(accountTaxIdentifierFieldValidation)
+func (a *AccountTax) SetIdentifiers(identifiers []*AccountTaxRegistration) {
+	a.Identifiers = identifiers
+	a.require(accountTaxFieldIdentifiers)
 }
 
-func (a *AccountTaxIdentifier) UnmarshalJSON(data []byte) error {
-	type unmarshaler AccountTaxIdentifier
+// SetPriceBehavior sets the PriceBehavior field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AccountTax) SetPriceBehavior(priceBehavior *AccountTaxPriceBehavior) {
+	a.PriceBehavior = priceBehavior
+	a.require(accountTaxFieldPriceBehavior)
+}
+
+// SetRemittedBy sets the RemittedBy field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AccountTax) SetRemittedBy(remittedBy *AccountTaxRemittedBy) {
+	a.RemittedBy = remittedBy
+	a.require(accountTaxFieldRemittedBy)
+}
+
+// SetVatRegistrationStatus sets the VatRegistrationStatus field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AccountTax) SetVatRegistrationStatus(vatRegistrationStatus *AccountTaxVatRegistrationStatus) {
+	a.VatRegistrationStatus = vatRegistrationStatus
+	a.require(accountTaxFieldVatRegistrationStatus)
+}
+
+func (a *AccountTax) UnmarshalJSON(data []byte) error {
+	type unmarshaler AccountTax
 	var value unmarshaler
 	if err := json.Unmarshal(data, &value); err != nil {
 		return err
 	}
-	*a = AccountTaxIdentifier(value)
+	*a = AccountTax(value)
 	extraProperties, err := internal.ExtractExtraProperties(data, *a)
 	if err != nil {
 		return err
 	}
 	a.extraProperties = extraProperties
+	presentFields, err := internal.ExplicitFieldsFromJSON(data, accountTaxNullableFields)
+	if err != nil {
+		return err
+	}
+	if presentFields != nil {
+		a.require(presentFields)
+	}
 	a.rawJSON = json.RawMessage(data)
 	return nil
 }
 
-func (a *AccountTaxIdentifier) MarshalJSON() ([]byte, error) {
-	type embed AccountTaxIdentifier
+func (a *AccountTax) MarshalJSON() ([]byte, error) {
+	type embed AccountTax
 	var marshaler = struct {
 		embed
 	}{
@@ -5827,7 +5953,214 @@ func (a *AccountTaxIdentifier) MarshalJSON() ([]byte, error) {
 	return json.Marshal(explicitMarshaler)
 }
 
-func (a *AccountTaxIdentifier) String() string {
+func (a *AccountTax) String() string {
+	if a == nil {
+		return "<nil>"
+	}
+	if len(a.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(a.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(a); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", a)
+}
+
+// How tax is applied to the account's prices: `inclusive` (tax included in the listed price) or `exclusive` (tax added on top). Defaults to `exclusive` when unset. Set it with `tax_type` on update. `null` when the account has no payment connection that supports a tax setting.
+type AccountTaxPriceBehavior string
+
+const (
+	AccountTaxPriceBehaviorInclusive AccountTaxPriceBehavior = "inclusive"
+	AccountTaxPriceBehaviorExclusive AccountTaxPriceBehavior = "exclusive"
+)
+
+func NewAccountTaxPriceBehaviorFromString(s string) (AccountTaxPriceBehavior, error) {
+	switch s {
+	case "inclusive":
+		return AccountTaxPriceBehaviorInclusive, nil
+	case "exclusive":
+		return AccountTaxPriceBehaviorExclusive, nil
+	}
+	var t AccountTaxPriceBehavior
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (a AccountTaxPriceBehavior) Ptr() *AccountTaxPriceBehavior {
+	return &a
+}
+
+var (
+	accountTaxRegistrationFieldCountry    = big.NewInt(1 << 0)
+	accountTaxRegistrationFieldID         = big.NewInt(1 << 1)
+	accountTaxRegistrationFieldLast4      = big.NewInt(1 << 2)
+	accountTaxRegistrationFieldType       = big.NewInt(1 << 3)
+	accountTaxRegistrationFieldValidation = big.NewInt(1 << 4)
+	accountTaxRegistrationFieldValue      = big.NewInt(1 << 5)
+)
+
+// accountTaxRegistrationNullableFields maps the wire names of AccountTaxRegistration's nullable fields (required or optional) to their field bits.
+var accountTaxRegistrationNullableFields = map[string]*big.Int{
+	"country": accountTaxRegistrationFieldCountry,
+	"value":   accountTaxRegistrationFieldValue,
+}
+
+type AccountTaxRegistration struct {
+	// Code of the country that issued the registration, in ISO 3166-1 alpha-2 format. `XI` for a Northern Ireland registration. `null` for an EU OSS registration, or an EU VAT number without a recognized country prefix.
+	Country *string `json:"country,omitempty" url:"country,omitempty"`
+	// Tax identifier ID, prefixed `txid_`.
+	ID string `json:"id" url:"id"`
+	// Last four letters or digits of the registration number.
+	Last4 string `json:"last4" url:"last4"`
+	// Tax ID type.
+	Type       AccountTaxRegistrationType `json:"type" url:"type"`
+	Validation *AccountTaxValidation      `json:"validation" url:"validation"`
+	// Full registration number for public registration types only, for example `DE123456789`. See the [tax IDs guide](/developer/guides/tax-ids). `null` for other types, which show only `last4`.
+	Value *string `json:"value,omitempty" url:"value,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (a *AccountTaxRegistration) GetCountry() *string {
+	if a == nil {
+		return nil
+	}
+	return a.Country
+}
+
+func (a *AccountTaxRegistration) GetID() string {
+	if a == nil {
+		return ""
+	}
+	return a.ID
+}
+
+func (a *AccountTaxRegistration) GetLast4() string {
+	if a == nil {
+		return ""
+	}
+	return a.Last4
+}
+
+func (a *AccountTaxRegistration) GetType() AccountTaxRegistrationType {
+	if a == nil {
+		return ""
+	}
+	return a.Type
+}
+
+func (a *AccountTaxRegistration) GetValidation() *AccountTaxValidation {
+	if a == nil {
+		return nil
+	}
+	return a.Validation
+}
+
+func (a *AccountTaxRegistration) GetValue() *string {
+	if a == nil {
+		return nil
+	}
+	return a.Value
+}
+
+func (a *AccountTaxRegistration) GetExtraProperties() map[string]interface{} {
+	if a == nil {
+		return nil
+	}
+	return a.extraProperties
+}
+
+func (a *AccountTaxRegistration) require(field *big.Int) {
+	next := new(big.Int)
+	if a.explicitFields != nil {
+		next.Set(a.explicitFields)
+	}
+	next.Or(next, field)
+	a.explicitFields = next
+}
+
+// SetCountry sets the Country field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AccountTaxRegistration) SetCountry(country *string) {
+	a.Country = country
+	a.require(accountTaxRegistrationFieldCountry)
+}
+
+// SetID sets the ID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AccountTaxRegistration) SetID(id string) {
+	a.ID = id
+	a.require(accountTaxRegistrationFieldID)
+}
+
+// SetLast4 sets the Last4 field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AccountTaxRegistration) SetLast4(last4 string) {
+	a.Last4 = last4
+	a.require(accountTaxRegistrationFieldLast4)
+}
+
+// SetType sets the Type field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AccountTaxRegistration) SetType(type_ AccountTaxRegistrationType) {
+	a.Type = type_
+	a.require(accountTaxRegistrationFieldType)
+}
+
+// SetValidation sets the Validation field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AccountTaxRegistration) SetValidation(validation *AccountTaxValidation) {
+	a.Validation = validation
+	a.require(accountTaxRegistrationFieldValidation)
+}
+
+// SetValue sets the Value field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AccountTaxRegistration) SetValue(value *string) {
+	a.Value = value
+	a.require(accountTaxRegistrationFieldValue)
+}
+
+func (a *AccountTaxRegistration) UnmarshalJSON(data []byte) error {
+	type unmarshaler AccountTaxRegistration
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*a = AccountTaxRegistration(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *a)
+	if err != nil {
+		return err
+	}
+	a.extraProperties = extraProperties
+	presentFields, err := internal.ExplicitFieldsFromJSON(data, accountTaxRegistrationNullableFields)
+	if err != nil {
+		return err
+	}
+	if presentFields != nil {
+		a.require(presentFields)
+	}
+	a.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (a *AccountTaxRegistration) MarshalJSON() ([]byte, error) {
+	type embed AccountTaxRegistration
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*a),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, a.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (a *AccountTaxRegistration) String() string {
 	if a == nil {
 		return "<nil>"
 	}
@@ -5843,362 +6176,362 @@ func (a *AccountTaxIdentifier) String() string {
 }
 
 // Tax ID type.
-type AccountTaxIdentifierTaxIDType string
+type AccountTaxRegistrationType string
 
 const (
-	AccountTaxIdentifierTaxIDTypeAdNrt    AccountTaxIdentifierTaxIDType = "ad_nrt"
-	AccountTaxIdentifierTaxIDTypeAoTin    AccountTaxIdentifierTaxIDType = "ao_tin"
-	AccountTaxIdentifierTaxIDTypeArCuit   AccountTaxIdentifierTaxIDType = "ar_cuit"
-	AccountTaxIdentifierTaxIDTypeAlTin    AccountTaxIdentifierTaxIDType = "al_tin"
-	AccountTaxIdentifierTaxIDTypeAmTin    AccountTaxIdentifierTaxIDType = "am_tin"
-	AccountTaxIdentifierTaxIDTypeAwTin    AccountTaxIdentifierTaxIDType = "aw_tin"
-	AccountTaxIdentifierTaxIDTypeAuAbn    AccountTaxIdentifierTaxIDType = "au_abn"
-	AccountTaxIdentifierTaxIDTypeAuArn    AccountTaxIdentifierTaxIDType = "au_arn"
-	AccountTaxIdentifierTaxIDTypeEuVat    AccountTaxIdentifierTaxIDType = "eu_vat"
-	AccountTaxIdentifierTaxIDTypeAzTin    AccountTaxIdentifierTaxIDType = "az_tin"
-	AccountTaxIdentifierTaxIDTypeBsTin    AccountTaxIdentifierTaxIDType = "bs_tin"
-	AccountTaxIdentifierTaxIDTypeBhVat    AccountTaxIdentifierTaxIDType = "bh_vat"
-	AccountTaxIdentifierTaxIDTypeBdBin    AccountTaxIdentifierTaxIDType = "bd_bin"
-	AccountTaxIdentifierTaxIDTypeBbTin    AccountTaxIdentifierTaxIDType = "bb_tin"
-	AccountTaxIdentifierTaxIDTypeByTin    AccountTaxIdentifierTaxIDType = "by_tin"
-	AccountTaxIdentifierTaxIDTypeBjIfu    AccountTaxIdentifierTaxIDType = "bj_ifu"
-	AccountTaxIdentifierTaxIDTypeBoTin    AccountTaxIdentifierTaxIDType = "bo_tin"
-	AccountTaxIdentifierTaxIDTypeBaTin    AccountTaxIdentifierTaxIDType = "ba_tin"
-	AccountTaxIdentifierTaxIDTypeBrCnpj   AccountTaxIdentifierTaxIDType = "br_cnpj"
-	AccountTaxIdentifierTaxIDTypeBrCpf    AccountTaxIdentifierTaxIDType = "br_cpf"
-	AccountTaxIdentifierTaxIDTypeBgUic    AccountTaxIdentifierTaxIDType = "bg_uic"
-	AccountTaxIdentifierTaxIDTypeBfIfu    AccountTaxIdentifierTaxIDType = "bf_ifu"
-	AccountTaxIdentifierTaxIDTypeKhTin    AccountTaxIdentifierTaxIDType = "kh_tin"
-	AccountTaxIdentifierTaxIDTypeCmNiu    AccountTaxIdentifierTaxIDType = "cm_niu"
-	AccountTaxIdentifierTaxIDTypeCaBn     AccountTaxIdentifierTaxIDType = "ca_bn"
-	AccountTaxIdentifierTaxIDTypeCaGstHst AccountTaxIdentifierTaxIDType = "ca_gst_hst"
-	AccountTaxIdentifierTaxIDTypeCaPstBc  AccountTaxIdentifierTaxIDType = "ca_pst_bc"
-	AccountTaxIdentifierTaxIDTypeCaPstMb  AccountTaxIdentifierTaxIDType = "ca_pst_mb"
-	AccountTaxIdentifierTaxIDTypeCaPstSk  AccountTaxIdentifierTaxIDType = "ca_pst_sk"
-	AccountTaxIdentifierTaxIDTypeCaQst    AccountTaxIdentifierTaxIDType = "ca_qst"
-	AccountTaxIdentifierTaxIDTypeCvNif    AccountTaxIdentifierTaxIDType = "cv_nif"
-	AccountTaxIdentifierTaxIDTypeClTin    AccountTaxIdentifierTaxIDType = "cl_tin"
-	AccountTaxIdentifierTaxIDTypeCnTin    AccountTaxIdentifierTaxIDType = "cn_tin"
-	AccountTaxIdentifierTaxIDTypeCoNit    AccountTaxIdentifierTaxIDType = "co_nit"
-	AccountTaxIdentifierTaxIDTypeCdNif    AccountTaxIdentifierTaxIDType = "cd_nif"
-	AccountTaxIdentifierTaxIDTypeCrTin    AccountTaxIdentifierTaxIDType = "cr_tin"
-	AccountTaxIdentifierTaxIDTypeHrOib    AccountTaxIdentifierTaxIDType = "hr_oib"
-	AccountTaxIdentifierTaxIDTypeDoRcn    AccountTaxIdentifierTaxIDType = "do_rcn"
-	AccountTaxIdentifierTaxIDTypeEcRuc    AccountTaxIdentifierTaxIDType = "ec_ruc"
-	AccountTaxIdentifierTaxIDTypeEgTin    AccountTaxIdentifierTaxIDType = "eg_tin"
-	AccountTaxIdentifierTaxIDTypeSvNit    AccountTaxIdentifierTaxIDType = "sv_nit"
-	AccountTaxIdentifierTaxIDTypeEtTin    AccountTaxIdentifierTaxIDType = "et_tin"
-	AccountTaxIdentifierTaxIDTypeEuOssVat AccountTaxIdentifierTaxIDType = "eu_oss_vat"
-	AccountTaxIdentifierTaxIDTypeGeVat    AccountTaxIdentifierTaxIDType = "ge_vat"
-	AccountTaxIdentifierTaxIDTypeGhTin    AccountTaxIdentifierTaxIDType = "gh_tin"
-	AccountTaxIdentifierTaxIDTypeDeStn    AccountTaxIdentifierTaxIDType = "de_stn"
-	AccountTaxIdentifierTaxIDTypeGbVat    AccountTaxIdentifierTaxIDType = "gb_vat"
-	AccountTaxIdentifierTaxIDTypeGnNif    AccountTaxIdentifierTaxIDType = "gn_nif"
-	AccountTaxIdentifierTaxIDTypeHkBr     AccountTaxIdentifierTaxIDType = "hk_br"
-	AccountTaxIdentifierTaxIDTypeHuTin    AccountTaxIdentifierTaxIDType = "hu_tin"
-	AccountTaxIdentifierTaxIDTypeIsVat    AccountTaxIdentifierTaxIDType = "is_vat"
-	AccountTaxIdentifierTaxIDTypeInGst    AccountTaxIdentifierTaxIDType = "in_gst"
-	AccountTaxIdentifierTaxIDTypeIDNpwp   AccountTaxIdentifierTaxIDType = "id_npwp"
-	AccountTaxIdentifierTaxIDTypeIlVat    AccountTaxIdentifierTaxIDType = "il_vat"
-	AccountTaxIdentifierTaxIDTypeJpCn     AccountTaxIdentifierTaxIDType = "jp_cn"
-	AccountTaxIdentifierTaxIDTypeJpRn     AccountTaxIdentifierTaxIDType = "jp_rn"
-	AccountTaxIdentifierTaxIDTypeJpTrn    AccountTaxIdentifierTaxIDType = "jp_trn"
-	AccountTaxIdentifierTaxIDTypeKzBin    AccountTaxIdentifierTaxIDType = "kz_bin"
-	AccountTaxIdentifierTaxIDTypeKePin    AccountTaxIdentifierTaxIDType = "ke_pin"
-	AccountTaxIdentifierTaxIDTypeKgTin    AccountTaxIdentifierTaxIDType = "kg_tin"
-	AccountTaxIdentifierTaxIDTypeLaTin    AccountTaxIdentifierTaxIDType = "la_tin"
-	AccountTaxIdentifierTaxIDTypeLiUID    AccountTaxIdentifierTaxIDType = "li_uid"
-	AccountTaxIdentifierTaxIDTypeLiVat    AccountTaxIdentifierTaxIDType = "li_vat"
-	AccountTaxIdentifierTaxIDTypeMyFrp    AccountTaxIdentifierTaxIDType = "my_frp"
-	AccountTaxIdentifierTaxIDTypeMyItn    AccountTaxIdentifierTaxIDType = "my_itn"
-	AccountTaxIdentifierTaxIDTypeMySst    AccountTaxIdentifierTaxIDType = "my_sst"
-	AccountTaxIdentifierTaxIDTypeMrNif    AccountTaxIdentifierTaxIDType = "mr_nif"
-	AccountTaxIdentifierTaxIDTypeMxRfc    AccountTaxIdentifierTaxIDType = "mx_rfc"
-	AccountTaxIdentifierTaxIDTypeMdVat    AccountTaxIdentifierTaxIDType = "md_vat"
-	AccountTaxIdentifierTaxIDTypeMePib    AccountTaxIdentifierTaxIDType = "me_pib"
-	AccountTaxIdentifierTaxIDTypeMaVat    AccountTaxIdentifierTaxIDType = "ma_vat"
-	AccountTaxIdentifierTaxIDTypeNpPan    AccountTaxIdentifierTaxIDType = "np_pan"
-	AccountTaxIdentifierTaxIDTypeNzGst    AccountTaxIdentifierTaxIDType = "nz_gst"
-	AccountTaxIdentifierTaxIDTypeNgTin    AccountTaxIdentifierTaxIDType = "ng_tin"
-	AccountTaxIdentifierTaxIDTypeMkVat    AccountTaxIdentifierTaxIDType = "mk_vat"
-	AccountTaxIdentifierTaxIDTypeNoVat    AccountTaxIdentifierTaxIDType = "no_vat"
-	AccountTaxIdentifierTaxIDTypeNoVoec   AccountTaxIdentifierTaxIDType = "no_voec"
-	AccountTaxIdentifierTaxIDTypeOmVat    AccountTaxIdentifierTaxIDType = "om_vat"
-	AccountTaxIdentifierTaxIDTypePeRuc    AccountTaxIdentifierTaxIDType = "pe_ruc"
-	AccountTaxIdentifierTaxIDTypePhTin    AccountTaxIdentifierTaxIDType = "ph_tin"
-	AccountTaxIdentifierTaxIDTypePlNip    AccountTaxIdentifierTaxIDType = "pl_nip"
-	AccountTaxIdentifierTaxIDTypeRoTin    AccountTaxIdentifierTaxIDType = "ro_tin"
-	AccountTaxIdentifierTaxIDTypeRuInn    AccountTaxIdentifierTaxIDType = "ru_inn"
-	AccountTaxIdentifierTaxIDTypeRuKpp    AccountTaxIdentifierTaxIDType = "ru_kpp"
-	AccountTaxIdentifierTaxIDTypeSaVat    AccountTaxIdentifierTaxIDType = "sa_vat"
-	AccountTaxIdentifierTaxIDTypeSnNinea  AccountTaxIdentifierTaxIDType = "sn_ninea"
-	AccountTaxIdentifierTaxIDTypeRsPib    AccountTaxIdentifierTaxIDType = "rs_pib"
-	AccountTaxIdentifierTaxIDTypeSgGst    AccountTaxIdentifierTaxIDType = "sg_gst"
-	AccountTaxIdentifierTaxIDTypeSgUen    AccountTaxIdentifierTaxIDType = "sg_uen"
-	AccountTaxIdentifierTaxIDTypeSiTin    AccountTaxIdentifierTaxIDType = "si_tin"
-	AccountTaxIdentifierTaxIDTypeZaVat    AccountTaxIdentifierTaxIDType = "za_vat"
-	AccountTaxIdentifierTaxIDTypeKrBrn    AccountTaxIdentifierTaxIDType = "kr_brn"
-	AccountTaxIdentifierTaxIDTypeEsCif    AccountTaxIdentifierTaxIDType = "es_cif"
-	AccountTaxIdentifierTaxIDTypeChUID    AccountTaxIdentifierTaxIDType = "ch_uid"
-	AccountTaxIdentifierTaxIDTypeChVat    AccountTaxIdentifierTaxIDType = "ch_vat"
-	AccountTaxIdentifierTaxIDTypeTwVat    AccountTaxIdentifierTaxIDType = "tw_vat"
-	AccountTaxIdentifierTaxIDTypeTjTin    AccountTaxIdentifierTaxIDType = "tj_tin"
-	AccountTaxIdentifierTaxIDTypeTzVat    AccountTaxIdentifierTaxIDType = "tz_vat"
-	AccountTaxIdentifierTaxIDTypeThVat    AccountTaxIdentifierTaxIDType = "th_vat"
-	AccountTaxIdentifierTaxIDTypeTrTin    AccountTaxIdentifierTaxIDType = "tr_tin"
-	AccountTaxIdentifierTaxIDTypeUgTin    AccountTaxIdentifierTaxIDType = "ug_tin"
-	AccountTaxIdentifierTaxIDTypeUaVat    AccountTaxIdentifierTaxIDType = "ua_vat"
-	AccountTaxIdentifierTaxIDTypeAeTrn    AccountTaxIdentifierTaxIDType = "ae_trn"
-	AccountTaxIdentifierTaxIDTypeUsEin    AccountTaxIdentifierTaxIDType = "us_ein"
-	AccountTaxIdentifierTaxIDTypeUyRuc    AccountTaxIdentifierTaxIDType = "uy_ruc"
-	AccountTaxIdentifierTaxIDTypeUzTin    AccountTaxIdentifierTaxIDType = "uz_tin"
-	AccountTaxIdentifierTaxIDTypeUzVat    AccountTaxIdentifierTaxIDType = "uz_vat"
-	AccountTaxIdentifierTaxIDTypeVeRif    AccountTaxIdentifierTaxIDType = "ve_rif"
-	AccountTaxIdentifierTaxIDTypeVnTin    AccountTaxIdentifierTaxIDType = "vn_tin"
-	AccountTaxIdentifierTaxIDTypeZmTin    AccountTaxIdentifierTaxIDType = "zm_tin"
-	AccountTaxIdentifierTaxIDTypeZwTin    AccountTaxIdentifierTaxIDType = "zw_tin"
-	AccountTaxIdentifierTaxIDTypeSrFin    AccountTaxIdentifierTaxIDType = "sr_fin"
-	AccountTaxIdentifierTaxIDTypeXiVat    AccountTaxIdentifierTaxIDType = "xi_vat"
+	AccountTaxRegistrationTypeAdNrt    AccountTaxRegistrationType = "ad_nrt"
+	AccountTaxRegistrationTypeAoTin    AccountTaxRegistrationType = "ao_tin"
+	AccountTaxRegistrationTypeArCuit   AccountTaxRegistrationType = "ar_cuit"
+	AccountTaxRegistrationTypeAlTin    AccountTaxRegistrationType = "al_tin"
+	AccountTaxRegistrationTypeAmTin    AccountTaxRegistrationType = "am_tin"
+	AccountTaxRegistrationTypeAwTin    AccountTaxRegistrationType = "aw_tin"
+	AccountTaxRegistrationTypeAuAbn    AccountTaxRegistrationType = "au_abn"
+	AccountTaxRegistrationTypeAuArn    AccountTaxRegistrationType = "au_arn"
+	AccountTaxRegistrationTypeEuVat    AccountTaxRegistrationType = "eu_vat"
+	AccountTaxRegistrationTypeAzTin    AccountTaxRegistrationType = "az_tin"
+	AccountTaxRegistrationTypeBsTin    AccountTaxRegistrationType = "bs_tin"
+	AccountTaxRegistrationTypeBhVat    AccountTaxRegistrationType = "bh_vat"
+	AccountTaxRegistrationTypeBdBin    AccountTaxRegistrationType = "bd_bin"
+	AccountTaxRegistrationTypeBbTin    AccountTaxRegistrationType = "bb_tin"
+	AccountTaxRegistrationTypeByTin    AccountTaxRegistrationType = "by_tin"
+	AccountTaxRegistrationTypeBjIfu    AccountTaxRegistrationType = "bj_ifu"
+	AccountTaxRegistrationTypeBoTin    AccountTaxRegistrationType = "bo_tin"
+	AccountTaxRegistrationTypeBaTin    AccountTaxRegistrationType = "ba_tin"
+	AccountTaxRegistrationTypeBrCnpj   AccountTaxRegistrationType = "br_cnpj"
+	AccountTaxRegistrationTypeBrCpf    AccountTaxRegistrationType = "br_cpf"
+	AccountTaxRegistrationTypeBgUic    AccountTaxRegistrationType = "bg_uic"
+	AccountTaxRegistrationTypeBfIfu    AccountTaxRegistrationType = "bf_ifu"
+	AccountTaxRegistrationTypeKhTin    AccountTaxRegistrationType = "kh_tin"
+	AccountTaxRegistrationTypeCmNiu    AccountTaxRegistrationType = "cm_niu"
+	AccountTaxRegistrationTypeCaBn     AccountTaxRegistrationType = "ca_bn"
+	AccountTaxRegistrationTypeCaGstHst AccountTaxRegistrationType = "ca_gst_hst"
+	AccountTaxRegistrationTypeCaPstBc  AccountTaxRegistrationType = "ca_pst_bc"
+	AccountTaxRegistrationTypeCaPstMb  AccountTaxRegistrationType = "ca_pst_mb"
+	AccountTaxRegistrationTypeCaPstSk  AccountTaxRegistrationType = "ca_pst_sk"
+	AccountTaxRegistrationTypeCaQst    AccountTaxRegistrationType = "ca_qst"
+	AccountTaxRegistrationTypeCvNif    AccountTaxRegistrationType = "cv_nif"
+	AccountTaxRegistrationTypeClTin    AccountTaxRegistrationType = "cl_tin"
+	AccountTaxRegistrationTypeCnTin    AccountTaxRegistrationType = "cn_tin"
+	AccountTaxRegistrationTypeCoNit    AccountTaxRegistrationType = "co_nit"
+	AccountTaxRegistrationTypeCdNif    AccountTaxRegistrationType = "cd_nif"
+	AccountTaxRegistrationTypeCrTin    AccountTaxRegistrationType = "cr_tin"
+	AccountTaxRegistrationTypeHrOib    AccountTaxRegistrationType = "hr_oib"
+	AccountTaxRegistrationTypeDoRcn    AccountTaxRegistrationType = "do_rcn"
+	AccountTaxRegistrationTypeEcRuc    AccountTaxRegistrationType = "ec_ruc"
+	AccountTaxRegistrationTypeEgTin    AccountTaxRegistrationType = "eg_tin"
+	AccountTaxRegistrationTypeSvNit    AccountTaxRegistrationType = "sv_nit"
+	AccountTaxRegistrationTypeEtTin    AccountTaxRegistrationType = "et_tin"
+	AccountTaxRegistrationTypeEuOssVat AccountTaxRegistrationType = "eu_oss_vat"
+	AccountTaxRegistrationTypeGeVat    AccountTaxRegistrationType = "ge_vat"
+	AccountTaxRegistrationTypeGhTin    AccountTaxRegistrationType = "gh_tin"
+	AccountTaxRegistrationTypeDeStn    AccountTaxRegistrationType = "de_stn"
+	AccountTaxRegistrationTypeGbVat    AccountTaxRegistrationType = "gb_vat"
+	AccountTaxRegistrationTypeGnNif    AccountTaxRegistrationType = "gn_nif"
+	AccountTaxRegistrationTypeHkBr     AccountTaxRegistrationType = "hk_br"
+	AccountTaxRegistrationTypeHuTin    AccountTaxRegistrationType = "hu_tin"
+	AccountTaxRegistrationTypeIsVat    AccountTaxRegistrationType = "is_vat"
+	AccountTaxRegistrationTypeInGst    AccountTaxRegistrationType = "in_gst"
+	AccountTaxRegistrationTypeIDNpwp   AccountTaxRegistrationType = "id_npwp"
+	AccountTaxRegistrationTypeIlVat    AccountTaxRegistrationType = "il_vat"
+	AccountTaxRegistrationTypeJpCn     AccountTaxRegistrationType = "jp_cn"
+	AccountTaxRegistrationTypeJpRn     AccountTaxRegistrationType = "jp_rn"
+	AccountTaxRegistrationTypeJpTrn    AccountTaxRegistrationType = "jp_trn"
+	AccountTaxRegistrationTypeKzBin    AccountTaxRegistrationType = "kz_bin"
+	AccountTaxRegistrationTypeKePin    AccountTaxRegistrationType = "ke_pin"
+	AccountTaxRegistrationTypeKgTin    AccountTaxRegistrationType = "kg_tin"
+	AccountTaxRegistrationTypeLaTin    AccountTaxRegistrationType = "la_tin"
+	AccountTaxRegistrationTypeLiUID    AccountTaxRegistrationType = "li_uid"
+	AccountTaxRegistrationTypeLiVat    AccountTaxRegistrationType = "li_vat"
+	AccountTaxRegistrationTypeMyFrp    AccountTaxRegistrationType = "my_frp"
+	AccountTaxRegistrationTypeMyItn    AccountTaxRegistrationType = "my_itn"
+	AccountTaxRegistrationTypeMySst    AccountTaxRegistrationType = "my_sst"
+	AccountTaxRegistrationTypeMrNif    AccountTaxRegistrationType = "mr_nif"
+	AccountTaxRegistrationTypeMxRfc    AccountTaxRegistrationType = "mx_rfc"
+	AccountTaxRegistrationTypeMdVat    AccountTaxRegistrationType = "md_vat"
+	AccountTaxRegistrationTypeMePib    AccountTaxRegistrationType = "me_pib"
+	AccountTaxRegistrationTypeMaVat    AccountTaxRegistrationType = "ma_vat"
+	AccountTaxRegistrationTypeNpPan    AccountTaxRegistrationType = "np_pan"
+	AccountTaxRegistrationTypeNzGst    AccountTaxRegistrationType = "nz_gst"
+	AccountTaxRegistrationTypeNgTin    AccountTaxRegistrationType = "ng_tin"
+	AccountTaxRegistrationTypeMkVat    AccountTaxRegistrationType = "mk_vat"
+	AccountTaxRegistrationTypeNoVat    AccountTaxRegistrationType = "no_vat"
+	AccountTaxRegistrationTypeNoVoec   AccountTaxRegistrationType = "no_voec"
+	AccountTaxRegistrationTypeOmVat    AccountTaxRegistrationType = "om_vat"
+	AccountTaxRegistrationTypePeRuc    AccountTaxRegistrationType = "pe_ruc"
+	AccountTaxRegistrationTypePhTin    AccountTaxRegistrationType = "ph_tin"
+	AccountTaxRegistrationTypePlNip    AccountTaxRegistrationType = "pl_nip"
+	AccountTaxRegistrationTypeRoTin    AccountTaxRegistrationType = "ro_tin"
+	AccountTaxRegistrationTypeRuInn    AccountTaxRegistrationType = "ru_inn"
+	AccountTaxRegistrationTypeRuKpp    AccountTaxRegistrationType = "ru_kpp"
+	AccountTaxRegistrationTypeSaVat    AccountTaxRegistrationType = "sa_vat"
+	AccountTaxRegistrationTypeSnNinea  AccountTaxRegistrationType = "sn_ninea"
+	AccountTaxRegistrationTypeRsPib    AccountTaxRegistrationType = "rs_pib"
+	AccountTaxRegistrationTypeSgGst    AccountTaxRegistrationType = "sg_gst"
+	AccountTaxRegistrationTypeSgUen    AccountTaxRegistrationType = "sg_uen"
+	AccountTaxRegistrationTypeSiTin    AccountTaxRegistrationType = "si_tin"
+	AccountTaxRegistrationTypeZaVat    AccountTaxRegistrationType = "za_vat"
+	AccountTaxRegistrationTypeKrBrn    AccountTaxRegistrationType = "kr_brn"
+	AccountTaxRegistrationTypeEsCif    AccountTaxRegistrationType = "es_cif"
+	AccountTaxRegistrationTypeChUID    AccountTaxRegistrationType = "ch_uid"
+	AccountTaxRegistrationTypeChVat    AccountTaxRegistrationType = "ch_vat"
+	AccountTaxRegistrationTypeTwVat    AccountTaxRegistrationType = "tw_vat"
+	AccountTaxRegistrationTypeTjTin    AccountTaxRegistrationType = "tj_tin"
+	AccountTaxRegistrationTypeTzVat    AccountTaxRegistrationType = "tz_vat"
+	AccountTaxRegistrationTypeThVat    AccountTaxRegistrationType = "th_vat"
+	AccountTaxRegistrationTypeTrTin    AccountTaxRegistrationType = "tr_tin"
+	AccountTaxRegistrationTypeUgTin    AccountTaxRegistrationType = "ug_tin"
+	AccountTaxRegistrationTypeUaVat    AccountTaxRegistrationType = "ua_vat"
+	AccountTaxRegistrationTypeAeTrn    AccountTaxRegistrationType = "ae_trn"
+	AccountTaxRegistrationTypeUsEin    AccountTaxRegistrationType = "us_ein"
+	AccountTaxRegistrationTypeUyRuc    AccountTaxRegistrationType = "uy_ruc"
+	AccountTaxRegistrationTypeUzTin    AccountTaxRegistrationType = "uz_tin"
+	AccountTaxRegistrationTypeUzVat    AccountTaxRegistrationType = "uz_vat"
+	AccountTaxRegistrationTypeVeRif    AccountTaxRegistrationType = "ve_rif"
+	AccountTaxRegistrationTypeVnTin    AccountTaxRegistrationType = "vn_tin"
+	AccountTaxRegistrationTypeZmTin    AccountTaxRegistrationType = "zm_tin"
+	AccountTaxRegistrationTypeZwTin    AccountTaxRegistrationType = "zw_tin"
+	AccountTaxRegistrationTypeSrFin    AccountTaxRegistrationType = "sr_fin"
+	AccountTaxRegistrationTypeXiVat    AccountTaxRegistrationType = "xi_vat"
 )
 
-func NewAccountTaxIdentifierTaxIDTypeFromString(s string) (AccountTaxIdentifierTaxIDType, error) {
+func NewAccountTaxRegistrationTypeFromString(s string) (AccountTaxRegistrationType, error) {
 	switch s {
 	case "ad_nrt":
-		return AccountTaxIdentifierTaxIDTypeAdNrt, nil
+		return AccountTaxRegistrationTypeAdNrt, nil
 	case "ao_tin":
-		return AccountTaxIdentifierTaxIDTypeAoTin, nil
+		return AccountTaxRegistrationTypeAoTin, nil
 	case "ar_cuit":
-		return AccountTaxIdentifierTaxIDTypeArCuit, nil
+		return AccountTaxRegistrationTypeArCuit, nil
 	case "al_tin":
-		return AccountTaxIdentifierTaxIDTypeAlTin, nil
+		return AccountTaxRegistrationTypeAlTin, nil
 	case "am_tin":
-		return AccountTaxIdentifierTaxIDTypeAmTin, nil
+		return AccountTaxRegistrationTypeAmTin, nil
 	case "aw_tin":
-		return AccountTaxIdentifierTaxIDTypeAwTin, nil
+		return AccountTaxRegistrationTypeAwTin, nil
 	case "au_abn":
-		return AccountTaxIdentifierTaxIDTypeAuAbn, nil
+		return AccountTaxRegistrationTypeAuAbn, nil
 	case "au_arn":
-		return AccountTaxIdentifierTaxIDTypeAuArn, nil
+		return AccountTaxRegistrationTypeAuArn, nil
 	case "eu_vat":
-		return AccountTaxIdentifierTaxIDTypeEuVat, nil
+		return AccountTaxRegistrationTypeEuVat, nil
 	case "az_tin":
-		return AccountTaxIdentifierTaxIDTypeAzTin, nil
+		return AccountTaxRegistrationTypeAzTin, nil
 	case "bs_tin":
-		return AccountTaxIdentifierTaxIDTypeBsTin, nil
+		return AccountTaxRegistrationTypeBsTin, nil
 	case "bh_vat":
-		return AccountTaxIdentifierTaxIDTypeBhVat, nil
+		return AccountTaxRegistrationTypeBhVat, nil
 	case "bd_bin":
-		return AccountTaxIdentifierTaxIDTypeBdBin, nil
+		return AccountTaxRegistrationTypeBdBin, nil
 	case "bb_tin":
-		return AccountTaxIdentifierTaxIDTypeBbTin, nil
+		return AccountTaxRegistrationTypeBbTin, nil
 	case "by_tin":
-		return AccountTaxIdentifierTaxIDTypeByTin, nil
+		return AccountTaxRegistrationTypeByTin, nil
 	case "bj_ifu":
-		return AccountTaxIdentifierTaxIDTypeBjIfu, nil
+		return AccountTaxRegistrationTypeBjIfu, nil
 	case "bo_tin":
-		return AccountTaxIdentifierTaxIDTypeBoTin, nil
+		return AccountTaxRegistrationTypeBoTin, nil
 	case "ba_tin":
-		return AccountTaxIdentifierTaxIDTypeBaTin, nil
+		return AccountTaxRegistrationTypeBaTin, nil
 	case "br_cnpj":
-		return AccountTaxIdentifierTaxIDTypeBrCnpj, nil
+		return AccountTaxRegistrationTypeBrCnpj, nil
 	case "br_cpf":
-		return AccountTaxIdentifierTaxIDTypeBrCpf, nil
+		return AccountTaxRegistrationTypeBrCpf, nil
 	case "bg_uic":
-		return AccountTaxIdentifierTaxIDTypeBgUic, nil
+		return AccountTaxRegistrationTypeBgUic, nil
 	case "bf_ifu":
-		return AccountTaxIdentifierTaxIDTypeBfIfu, nil
+		return AccountTaxRegistrationTypeBfIfu, nil
 	case "kh_tin":
-		return AccountTaxIdentifierTaxIDTypeKhTin, nil
+		return AccountTaxRegistrationTypeKhTin, nil
 	case "cm_niu":
-		return AccountTaxIdentifierTaxIDTypeCmNiu, nil
+		return AccountTaxRegistrationTypeCmNiu, nil
 	case "ca_bn":
-		return AccountTaxIdentifierTaxIDTypeCaBn, nil
+		return AccountTaxRegistrationTypeCaBn, nil
 	case "ca_gst_hst":
-		return AccountTaxIdentifierTaxIDTypeCaGstHst, nil
+		return AccountTaxRegistrationTypeCaGstHst, nil
 	case "ca_pst_bc":
-		return AccountTaxIdentifierTaxIDTypeCaPstBc, nil
+		return AccountTaxRegistrationTypeCaPstBc, nil
 	case "ca_pst_mb":
-		return AccountTaxIdentifierTaxIDTypeCaPstMb, nil
+		return AccountTaxRegistrationTypeCaPstMb, nil
 	case "ca_pst_sk":
-		return AccountTaxIdentifierTaxIDTypeCaPstSk, nil
+		return AccountTaxRegistrationTypeCaPstSk, nil
 	case "ca_qst":
-		return AccountTaxIdentifierTaxIDTypeCaQst, nil
+		return AccountTaxRegistrationTypeCaQst, nil
 	case "cv_nif":
-		return AccountTaxIdentifierTaxIDTypeCvNif, nil
+		return AccountTaxRegistrationTypeCvNif, nil
 	case "cl_tin":
-		return AccountTaxIdentifierTaxIDTypeClTin, nil
+		return AccountTaxRegistrationTypeClTin, nil
 	case "cn_tin":
-		return AccountTaxIdentifierTaxIDTypeCnTin, nil
+		return AccountTaxRegistrationTypeCnTin, nil
 	case "co_nit":
-		return AccountTaxIdentifierTaxIDTypeCoNit, nil
+		return AccountTaxRegistrationTypeCoNit, nil
 	case "cd_nif":
-		return AccountTaxIdentifierTaxIDTypeCdNif, nil
+		return AccountTaxRegistrationTypeCdNif, nil
 	case "cr_tin":
-		return AccountTaxIdentifierTaxIDTypeCrTin, nil
+		return AccountTaxRegistrationTypeCrTin, nil
 	case "hr_oib":
-		return AccountTaxIdentifierTaxIDTypeHrOib, nil
+		return AccountTaxRegistrationTypeHrOib, nil
 	case "do_rcn":
-		return AccountTaxIdentifierTaxIDTypeDoRcn, nil
+		return AccountTaxRegistrationTypeDoRcn, nil
 	case "ec_ruc":
-		return AccountTaxIdentifierTaxIDTypeEcRuc, nil
+		return AccountTaxRegistrationTypeEcRuc, nil
 	case "eg_tin":
-		return AccountTaxIdentifierTaxIDTypeEgTin, nil
+		return AccountTaxRegistrationTypeEgTin, nil
 	case "sv_nit":
-		return AccountTaxIdentifierTaxIDTypeSvNit, nil
+		return AccountTaxRegistrationTypeSvNit, nil
 	case "et_tin":
-		return AccountTaxIdentifierTaxIDTypeEtTin, nil
+		return AccountTaxRegistrationTypeEtTin, nil
 	case "eu_oss_vat":
-		return AccountTaxIdentifierTaxIDTypeEuOssVat, nil
+		return AccountTaxRegistrationTypeEuOssVat, nil
 	case "ge_vat":
-		return AccountTaxIdentifierTaxIDTypeGeVat, nil
+		return AccountTaxRegistrationTypeGeVat, nil
 	case "gh_tin":
-		return AccountTaxIdentifierTaxIDTypeGhTin, nil
+		return AccountTaxRegistrationTypeGhTin, nil
 	case "de_stn":
-		return AccountTaxIdentifierTaxIDTypeDeStn, nil
+		return AccountTaxRegistrationTypeDeStn, nil
 	case "gb_vat":
-		return AccountTaxIdentifierTaxIDTypeGbVat, nil
+		return AccountTaxRegistrationTypeGbVat, nil
 	case "gn_nif":
-		return AccountTaxIdentifierTaxIDTypeGnNif, nil
+		return AccountTaxRegistrationTypeGnNif, nil
 	case "hk_br":
-		return AccountTaxIdentifierTaxIDTypeHkBr, nil
+		return AccountTaxRegistrationTypeHkBr, nil
 	case "hu_tin":
-		return AccountTaxIdentifierTaxIDTypeHuTin, nil
+		return AccountTaxRegistrationTypeHuTin, nil
 	case "is_vat":
-		return AccountTaxIdentifierTaxIDTypeIsVat, nil
+		return AccountTaxRegistrationTypeIsVat, nil
 	case "in_gst":
-		return AccountTaxIdentifierTaxIDTypeInGst, nil
+		return AccountTaxRegistrationTypeInGst, nil
 	case "id_npwp":
-		return AccountTaxIdentifierTaxIDTypeIDNpwp, nil
+		return AccountTaxRegistrationTypeIDNpwp, nil
 	case "il_vat":
-		return AccountTaxIdentifierTaxIDTypeIlVat, nil
+		return AccountTaxRegistrationTypeIlVat, nil
 	case "jp_cn":
-		return AccountTaxIdentifierTaxIDTypeJpCn, nil
+		return AccountTaxRegistrationTypeJpCn, nil
 	case "jp_rn":
-		return AccountTaxIdentifierTaxIDTypeJpRn, nil
+		return AccountTaxRegistrationTypeJpRn, nil
 	case "jp_trn":
-		return AccountTaxIdentifierTaxIDTypeJpTrn, nil
+		return AccountTaxRegistrationTypeJpTrn, nil
 	case "kz_bin":
-		return AccountTaxIdentifierTaxIDTypeKzBin, nil
+		return AccountTaxRegistrationTypeKzBin, nil
 	case "ke_pin":
-		return AccountTaxIdentifierTaxIDTypeKePin, nil
+		return AccountTaxRegistrationTypeKePin, nil
 	case "kg_tin":
-		return AccountTaxIdentifierTaxIDTypeKgTin, nil
+		return AccountTaxRegistrationTypeKgTin, nil
 	case "la_tin":
-		return AccountTaxIdentifierTaxIDTypeLaTin, nil
+		return AccountTaxRegistrationTypeLaTin, nil
 	case "li_uid":
-		return AccountTaxIdentifierTaxIDTypeLiUID, nil
+		return AccountTaxRegistrationTypeLiUID, nil
 	case "li_vat":
-		return AccountTaxIdentifierTaxIDTypeLiVat, nil
+		return AccountTaxRegistrationTypeLiVat, nil
 	case "my_frp":
-		return AccountTaxIdentifierTaxIDTypeMyFrp, nil
+		return AccountTaxRegistrationTypeMyFrp, nil
 	case "my_itn":
-		return AccountTaxIdentifierTaxIDTypeMyItn, nil
+		return AccountTaxRegistrationTypeMyItn, nil
 	case "my_sst":
-		return AccountTaxIdentifierTaxIDTypeMySst, nil
+		return AccountTaxRegistrationTypeMySst, nil
 	case "mr_nif":
-		return AccountTaxIdentifierTaxIDTypeMrNif, nil
+		return AccountTaxRegistrationTypeMrNif, nil
 	case "mx_rfc":
-		return AccountTaxIdentifierTaxIDTypeMxRfc, nil
+		return AccountTaxRegistrationTypeMxRfc, nil
 	case "md_vat":
-		return AccountTaxIdentifierTaxIDTypeMdVat, nil
+		return AccountTaxRegistrationTypeMdVat, nil
 	case "me_pib":
-		return AccountTaxIdentifierTaxIDTypeMePib, nil
+		return AccountTaxRegistrationTypeMePib, nil
 	case "ma_vat":
-		return AccountTaxIdentifierTaxIDTypeMaVat, nil
+		return AccountTaxRegistrationTypeMaVat, nil
 	case "np_pan":
-		return AccountTaxIdentifierTaxIDTypeNpPan, nil
+		return AccountTaxRegistrationTypeNpPan, nil
 	case "nz_gst":
-		return AccountTaxIdentifierTaxIDTypeNzGst, nil
+		return AccountTaxRegistrationTypeNzGst, nil
 	case "ng_tin":
-		return AccountTaxIdentifierTaxIDTypeNgTin, nil
+		return AccountTaxRegistrationTypeNgTin, nil
 	case "mk_vat":
-		return AccountTaxIdentifierTaxIDTypeMkVat, nil
+		return AccountTaxRegistrationTypeMkVat, nil
 	case "no_vat":
-		return AccountTaxIdentifierTaxIDTypeNoVat, nil
+		return AccountTaxRegistrationTypeNoVat, nil
 	case "no_voec":
-		return AccountTaxIdentifierTaxIDTypeNoVoec, nil
+		return AccountTaxRegistrationTypeNoVoec, nil
 	case "om_vat":
-		return AccountTaxIdentifierTaxIDTypeOmVat, nil
+		return AccountTaxRegistrationTypeOmVat, nil
 	case "pe_ruc":
-		return AccountTaxIdentifierTaxIDTypePeRuc, nil
+		return AccountTaxRegistrationTypePeRuc, nil
 	case "ph_tin":
-		return AccountTaxIdentifierTaxIDTypePhTin, nil
+		return AccountTaxRegistrationTypePhTin, nil
 	case "pl_nip":
-		return AccountTaxIdentifierTaxIDTypePlNip, nil
+		return AccountTaxRegistrationTypePlNip, nil
 	case "ro_tin":
-		return AccountTaxIdentifierTaxIDTypeRoTin, nil
+		return AccountTaxRegistrationTypeRoTin, nil
 	case "ru_inn":
-		return AccountTaxIdentifierTaxIDTypeRuInn, nil
+		return AccountTaxRegistrationTypeRuInn, nil
 	case "ru_kpp":
-		return AccountTaxIdentifierTaxIDTypeRuKpp, nil
+		return AccountTaxRegistrationTypeRuKpp, nil
 	case "sa_vat":
-		return AccountTaxIdentifierTaxIDTypeSaVat, nil
+		return AccountTaxRegistrationTypeSaVat, nil
 	case "sn_ninea":
-		return AccountTaxIdentifierTaxIDTypeSnNinea, nil
+		return AccountTaxRegistrationTypeSnNinea, nil
 	case "rs_pib":
-		return AccountTaxIdentifierTaxIDTypeRsPib, nil
+		return AccountTaxRegistrationTypeRsPib, nil
 	case "sg_gst":
-		return AccountTaxIdentifierTaxIDTypeSgGst, nil
+		return AccountTaxRegistrationTypeSgGst, nil
 	case "sg_uen":
-		return AccountTaxIdentifierTaxIDTypeSgUen, nil
+		return AccountTaxRegistrationTypeSgUen, nil
 	case "si_tin":
-		return AccountTaxIdentifierTaxIDTypeSiTin, nil
+		return AccountTaxRegistrationTypeSiTin, nil
 	case "za_vat":
-		return AccountTaxIdentifierTaxIDTypeZaVat, nil
+		return AccountTaxRegistrationTypeZaVat, nil
 	case "kr_brn":
-		return AccountTaxIdentifierTaxIDTypeKrBrn, nil
+		return AccountTaxRegistrationTypeKrBrn, nil
 	case "es_cif":
-		return AccountTaxIdentifierTaxIDTypeEsCif, nil
+		return AccountTaxRegistrationTypeEsCif, nil
 	case "ch_uid":
-		return AccountTaxIdentifierTaxIDTypeChUID, nil
+		return AccountTaxRegistrationTypeChUID, nil
 	case "ch_vat":
-		return AccountTaxIdentifierTaxIDTypeChVat, nil
+		return AccountTaxRegistrationTypeChVat, nil
 	case "tw_vat":
-		return AccountTaxIdentifierTaxIDTypeTwVat, nil
+		return AccountTaxRegistrationTypeTwVat, nil
 	case "tj_tin":
-		return AccountTaxIdentifierTaxIDTypeTjTin, nil
+		return AccountTaxRegistrationTypeTjTin, nil
 	case "tz_vat":
-		return AccountTaxIdentifierTaxIDTypeTzVat, nil
+		return AccountTaxRegistrationTypeTzVat, nil
 	case "th_vat":
-		return AccountTaxIdentifierTaxIDTypeThVat, nil
+		return AccountTaxRegistrationTypeThVat, nil
 	case "tr_tin":
-		return AccountTaxIdentifierTaxIDTypeTrTin, nil
+		return AccountTaxRegistrationTypeTrTin, nil
 	case "ug_tin":
-		return AccountTaxIdentifierTaxIDTypeUgTin, nil
+		return AccountTaxRegistrationTypeUgTin, nil
 	case "ua_vat":
-		return AccountTaxIdentifierTaxIDTypeUaVat, nil
+		return AccountTaxRegistrationTypeUaVat, nil
 	case "ae_trn":
-		return AccountTaxIdentifierTaxIDTypeAeTrn, nil
+		return AccountTaxRegistrationTypeAeTrn, nil
 	case "us_ein":
-		return AccountTaxIdentifierTaxIDTypeUsEin, nil
+		return AccountTaxRegistrationTypeUsEin, nil
 	case "uy_ruc":
-		return AccountTaxIdentifierTaxIDTypeUyRuc, nil
+		return AccountTaxRegistrationTypeUyRuc, nil
 	case "uz_tin":
-		return AccountTaxIdentifierTaxIDTypeUzTin, nil
+		return AccountTaxRegistrationTypeUzTin, nil
 	case "uz_vat":
-		return AccountTaxIdentifierTaxIDTypeUzVat, nil
+		return AccountTaxRegistrationTypeUzVat, nil
 	case "ve_rif":
-		return AccountTaxIdentifierTaxIDTypeVeRif, nil
+		return AccountTaxRegistrationTypeVeRif, nil
 	case "vn_tin":
-		return AccountTaxIdentifierTaxIDTypeVnTin, nil
+		return AccountTaxRegistrationTypeVnTin, nil
 	case "zm_tin":
-		return AccountTaxIdentifierTaxIDTypeZmTin, nil
+		return AccountTaxRegistrationTypeZmTin, nil
 	case "zw_tin":
-		return AccountTaxIdentifierTaxIDTypeZwTin, nil
+		return AccountTaxRegistrationTypeZwTin, nil
 	case "sr_fin":
-		return AccountTaxIdentifierTaxIDTypeSrFin, nil
+		return AccountTaxRegistrationTypeSrFin, nil
 	case "xi_vat":
-		return AccountTaxIdentifierTaxIDTypeXiVat, nil
+		return AccountTaxRegistrationTypeXiVat, nil
 	}
-	var t AccountTaxIdentifierTaxIDType
+	var t AccountTaxRegistrationType
 	return "", fmt.Errorf("%s is not a valid %T", s, t)
 }
 
-func (a AccountTaxIdentifierTaxIDType) Ptr() *AccountTaxIdentifierTaxIDType {
+func (a AccountTaxRegistrationType) Ptr() *AccountTaxRegistrationType {
 	return &a
 }
 
-// Who calculates and remits tax for the account. `whop` means Whop calculates and remits. `self` means Whop calculates, and the account collects and remits. `none` means neither, and the account is responsible. New businesses start on `whop`, and new connected accounts start on `none`. `null` means the account has no setting yet.
+// Who calculates and remits tax for the account. `whop` means Whop calculates and remits. `self` means Whop calculates, and the account collects and remits. `none` means neither, and the account is responsible. New businesses start on `whop`, and new connected accounts start on `none`. Set it with `tax_remitted_by` on update. `null` means the account has no setting yet.
 type AccountTaxRemittedBy string
 
 const (
@@ -6221,29 +6554,6 @@ func NewAccountTaxRemittedByFromString(s string) (AccountTaxRemittedBy, error) {
 }
 
 func (a AccountTaxRemittedBy) Ptr() *AccountTaxRemittedBy {
-	return &a
-}
-
-// How tax is applied to the account's prices: `inclusive` (tax included in the listed price) or `exclusive` (tax added on top). Defaults to `exclusive` when unset; `null` only when the account has no payment connection.
-type AccountTaxType string
-
-const (
-	AccountTaxTypeInclusive AccountTaxType = "inclusive"
-	AccountTaxTypeExclusive AccountTaxType = "exclusive"
-)
-
-func NewAccountTaxTypeFromString(s string) (AccountTaxType, error) {
-	switch s {
-	case "inclusive":
-		return AccountTaxTypeInclusive, nil
-	case "exclusive":
-		return AccountTaxTypeExclusive, nil
-	}
-	var t AccountTaxType
-	return "", fmt.Errorf("%s is not a valid %T", s, t)
-}
-
-func (a AccountTaxType) Ptr() *AccountTaxType {
 	return &a
 }
 
@@ -6405,6 +6715,32 @@ func NewAccountTaxValidationStatusFromString(s string) (AccountTaxValidationStat
 }
 
 func (a AccountTaxValidationStatus) Ptr() *AccountTaxValidationStatus {
+	return &a
+}
+
+// Whether the business confirmed it is registered for VAT, GST or a similar tax. `unanswered` until someone confirms, and again after a tax ID change contradicts the answer. `null` when the account has no payments setup.
+type AccountTaxVatRegistrationStatus string
+
+const (
+	AccountTaxVatRegistrationStatusRegistered    AccountTaxVatRegistrationStatus = "registered"
+	AccountTaxVatRegistrationStatusNotRegistered AccountTaxVatRegistrationStatus = "not_registered"
+	AccountTaxVatRegistrationStatusUnanswered    AccountTaxVatRegistrationStatus = "unanswered"
+)
+
+func NewAccountTaxVatRegistrationStatusFromString(s string) (AccountTaxVatRegistrationStatus, error) {
+	switch s {
+	case "registered":
+		return AccountTaxVatRegistrationStatusRegistered, nil
+	case "not_registered":
+		return AccountTaxVatRegistrationStatusNotRegistered, nil
+	case "unanswered":
+		return AccountTaxVatRegistrationStatusUnanswered, nil
+	}
+	var t AccountTaxVatRegistrationStatus
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (a AccountTaxVatRegistrationStatus) Ptr() *AccountTaxVatRegistrationStatus {
 	return &a
 }
 

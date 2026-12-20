@@ -2507,14 +2507,6 @@ func TestSettersAccount(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
-	t.Run("SetCollectVatID", func(t *testing.T) {
-		obj := &Account{}
-		var fernTestValueCollectVatID bool
-		obj.SetCollectVatID(fernTestValueCollectVatID)
-		assert.Equal(t, fernTestValueCollectVatID, obj.CollectVatID)
-		assert.NotNil(t, obj.explicitFields)
-	})
-
 	t.Run("SetCompanyFormation", func(t *testing.T) {
 		obj := &Account{}
 		var fernTestValueCompanyFormation *AccountCompanyFormation
@@ -2803,14 +2795,6 @@ func TestSettersAccount(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
-	t.Run("SetProductTaxCode", func(t *testing.T) {
-		obj := &Account{}
-		var fernTestValueProductTaxCode map[string]any
-		obj.SetProductTaxCode(fernTestValueProductTaxCode)
-		assert.Equal(t, fernTestValueProductTaxCode, obj.ProductTaxCode)
-		assert.NotNil(t, obj.explicitFields)
-	})
-
 	t.Run("SetPublishedReviewsCount", func(t *testing.T) {
 		obj := &Account{}
 		var fernTestValuePublishedReviewsCount int
@@ -2963,35 +2947,11 @@ func TestSettersAccount(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
-	t.Run("SetTaxCollectionEnabledStates", func(t *testing.T) {
+	t.Run("SetTax", func(t *testing.T) {
 		obj := &Account{}
-		var fernTestValueTaxCollectionEnabledStates []string
-		obj.SetTaxCollectionEnabledStates(fernTestValueTaxCollectionEnabledStates)
-		assert.Equal(t, fernTestValueTaxCollectionEnabledStates, obj.TaxCollectionEnabledStates)
-		assert.NotNil(t, obj.explicitFields)
-	})
-
-	t.Run("SetTaxIdentifiers", func(t *testing.T) {
-		obj := &Account{}
-		var fernTestValueTaxIdentifiers []*AccountTaxIdentifier
-		obj.SetTaxIdentifiers(fernTestValueTaxIdentifiers)
-		assert.Equal(t, fernTestValueTaxIdentifiers, obj.TaxIdentifiers)
-		assert.NotNil(t, obj.explicitFields)
-	})
-
-	t.Run("SetTaxRemittedBy", func(t *testing.T) {
-		obj := &Account{}
-		var fernTestValueTaxRemittedBy *AccountTaxRemittedBy
-		obj.SetTaxRemittedBy(fernTestValueTaxRemittedBy)
-		assert.Equal(t, fernTestValueTaxRemittedBy, obj.TaxRemittedBy)
-		assert.NotNil(t, obj.explicitFields)
-	})
-
-	t.Run("SetTaxType", func(t *testing.T) {
-		obj := &Account{}
-		var fernTestValueTaxType *AccountTaxType
-		obj.SetTaxType(fernTestValueTaxType)
-		assert.Equal(t, fernTestValueTaxType, obj.TaxType)
+		var fernTestValueTax *AccountTax
+		obj.SetTax(fernTestValueTax)
+		assert.Equal(t, fernTestValueTax, obj.Tax)
 		assert.NotNil(t, obj.explicitFields)
 	})
 
@@ -3476,29 +3436,6 @@ func TestGettersAccount(t *testing.T) {
 			}
 		}()
 		_ = obj.GetCards() // Should return zero value
-	})
-
-	t.Run("GetCollectVatID", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &Account{}
-		var expected bool
-		obj.CollectVatID = expected
-
-		// Act & Assert
-		assert.Equal(t, expected, obj.GetCollectVatID(), "getter should return the property value")
-	})
-
-	t.Run("GetCollectVatID_NilReceiver", func(t *testing.T) {
-		t.Parallel()
-		var obj *Account
-		// Should not panic - getters should handle nil receiver gracefully
-		defer func() {
-			if r := recover(); r != nil {
-				t.Errorf("Getter panicked on nil receiver: %v", r)
-			}
-		}()
-		_ = obj.GetCollectVatID() // Should return zero value
 	})
 
 	t.Run("GetCompanyFormation", func(t *testing.T) {
@@ -4639,39 +4576,6 @@ func TestGettersAccount(t *testing.T) {
 		_ = obj.GetPrivacyPolicy() // Should return zero value
 	})
 
-	t.Run("GetProductTaxCode", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &Account{}
-		var expected map[string]any
-		obj.ProductTaxCode = expected
-
-		// Act & Assert
-		assert.Equal(t, expected, obj.GetProductTaxCode(), "getter should return the property value")
-	})
-
-	t.Run("GetProductTaxCode_NilValue", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &Account{}
-		obj.ProductTaxCode = nil
-
-		// Act & Assert
-		assert.Nil(t, obj.GetProductTaxCode(), "getter should return nil when property is nil")
-	})
-
-	t.Run("GetProductTaxCode_NilReceiver", func(t *testing.T) {
-		t.Parallel()
-		var obj *Account
-		// Should not panic - getters should handle nil receiver gracefully
-		defer func() {
-			if r := recover(); r != nil {
-				t.Errorf("Getter panicked on nil receiver: %v", r)
-			}
-		}()
-		_ = obj.GetProductTaxCode() // Should return zero value
-	})
-
 	t.Run("GetPublishedReviewsCount", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
@@ -5229,28 +5133,28 @@ func TestGettersAccount(t *testing.T) {
 		_ = obj.GetTargetAudience() // Should return zero value
 	})
 
-	t.Run("GetTaxCollectionEnabledStates", func(t *testing.T) {
+	t.Run("GetTax", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
 		obj := &Account{}
-		var expected []string
-		obj.TaxCollectionEnabledStates = expected
+		var expected *AccountTax
+		obj.Tax = expected
 
 		// Act & Assert
-		assert.Equal(t, expected, obj.GetTaxCollectionEnabledStates(), "getter should return the property value")
+		assert.Equal(t, expected, obj.GetTax(), "getter should return the property value")
 	})
 
-	t.Run("GetTaxCollectionEnabledStates_NilValue", func(t *testing.T) {
+	t.Run("GetTax_NilValue", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
 		obj := &Account{}
-		obj.TaxCollectionEnabledStates = nil
+		obj.Tax = nil
 
 		// Act & Assert
-		assert.Nil(t, obj.GetTaxCollectionEnabledStates(), "getter should return nil when property is nil")
+		assert.Nil(t, obj.GetTax(), "getter should return nil when property is nil")
 	})
 
-	t.Run("GetTaxCollectionEnabledStates_NilReceiver", func(t *testing.T) {
+	t.Run("GetTax_NilReceiver", func(t *testing.T) {
 		t.Parallel()
 		var obj *Account
 		// Should not panic - getters should handle nil receiver gracefully
@@ -5259,106 +5163,7 @@ func TestGettersAccount(t *testing.T) {
 				t.Errorf("Getter panicked on nil receiver: %v", r)
 			}
 		}()
-		_ = obj.GetTaxCollectionEnabledStates() // Should return zero value
-	})
-
-	t.Run("GetTaxIdentifiers", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &Account{}
-		var expected []*AccountTaxIdentifier
-		obj.TaxIdentifiers = expected
-
-		// Act & Assert
-		assert.Equal(t, expected, obj.GetTaxIdentifiers(), "getter should return the property value")
-	})
-
-	t.Run("GetTaxIdentifiers_NilValue", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &Account{}
-		obj.TaxIdentifiers = nil
-
-		// Act & Assert
-		assert.Nil(t, obj.GetTaxIdentifiers(), "getter should return nil when property is nil")
-	})
-
-	t.Run("GetTaxIdentifiers_NilReceiver", func(t *testing.T) {
-		t.Parallel()
-		var obj *Account
-		// Should not panic - getters should handle nil receiver gracefully
-		defer func() {
-			if r := recover(); r != nil {
-				t.Errorf("Getter panicked on nil receiver: %v", r)
-			}
-		}()
-		_ = obj.GetTaxIdentifiers() // Should return zero value
-	})
-
-	t.Run("GetTaxRemittedBy", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &Account{}
-		var expected *AccountTaxRemittedBy
-		obj.TaxRemittedBy = expected
-
-		// Act & Assert
-		assert.Equal(t, expected, obj.GetTaxRemittedBy(), "getter should return the property value")
-	})
-
-	t.Run("GetTaxRemittedBy_NilValue", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &Account{}
-		obj.TaxRemittedBy = nil
-
-		// Act & Assert
-		assert.Nil(t, obj.GetTaxRemittedBy(), "getter should return nil when property is nil")
-	})
-
-	t.Run("GetTaxRemittedBy_NilReceiver", func(t *testing.T) {
-		t.Parallel()
-		var obj *Account
-		// Should not panic - getters should handle nil receiver gracefully
-		defer func() {
-			if r := recover(); r != nil {
-				t.Errorf("Getter panicked on nil receiver: %v", r)
-			}
-		}()
-		_ = obj.GetTaxRemittedBy() // Should return zero value
-	})
-
-	t.Run("GetTaxType", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &Account{}
-		var expected *AccountTaxType
-		obj.TaxType = expected
-
-		// Act & Assert
-		assert.Equal(t, expected, obj.GetTaxType(), "getter should return the property value")
-	})
-
-	t.Run("GetTaxType_NilValue", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &Account{}
-		obj.TaxType = nil
-
-		// Act & Assert
-		assert.Nil(t, obj.GetTaxType(), "getter should return nil when property is nil")
-	})
-
-	t.Run("GetTaxType_NilReceiver", func(t *testing.T) {
-		t.Parallel()
-		var obj *Account
-		// Should not panic - getters should handle nil receiver gracefully
-		defer func() {
-			if r := recover(); r != nil {
-				t.Errorf("Getter panicked on nil receiver: %v", r)
-			}
-		}()
-		_ = obj.GetTaxType() // Should return zero value
+		_ = obj.GetTax() // Should return zero value
 	})
 
 	t.Run("GetTermsOfService", func(t *testing.T) {
@@ -6122,37 +5927,6 @@ func TestSettersMarkExplicitAccount(t *testing.T) {
 
 		// Act
 		obj.SetCards(fernTestValueCards)
-
-		// Assert - object with explicitly set field can be marshaled/unmarshaled
-		bytes, err := json.Marshal(obj)
-		require.NoError(t, err, "marshaling should succeed for test setup")
-
-		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
-		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
-		if len(bytes) > 0 && bytes[0] == '{' {
-			// JSON object - unmarshal into map
-			var unmarshaled map[string]interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		} else {
-			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
-			var unmarshaled interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		}
-
-		// Note: This does not explicitly assert the presence of a specific JSON field
-		// It verifies that setting a field via setter allows successful JSON round-trip
-	})
-
-	t.Run("SetCollectVatID_MarksExplicit", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &Account{}
-		var fernTestValueCollectVatID bool
-
-		// Act
-		obj.SetCollectVatID(fernTestValueCollectVatID)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -7292,37 +7066,6 @@ func TestSettersMarkExplicitAccount(t *testing.T) {
 		// It verifies that setting a field via setter allows successful JSON round-trip
 	})
 
-	t.Run("SetProductTaxCode_MarksExplicit", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &Account{}
-		var fernTestValueProductTaxCode map[string]any
-
-		// Act
-		obj.SetProductTaxCode(fernTestValueProductTaxCode)
-
-		// Assert - object with explicitly set field can be marshaled/unmarshaled
-		bytes, err := json.Marshal(obj)
-		require.NoError(t, err, "marshaling should succeed for test setup")
-
-		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
-		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
-		if len(bytes) > 0 && bytes[0] == '{' {
-			// JSON object - unmarshal into map
-			var unmarshaled map[string]interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		} else {
-			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
-			var unmarshaled interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		}
-
-		// Note: This does not explicitly assert the presence of a specific JSON field
-		// It verifies that setting a field via setter allows successful JSON round-trip
-	})
-
 	t.Run("SetPublishedReviewsCount_MarksExplicit", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
@@ -7912,107 +7655,14 @@ func TestSettersMarkExplicitAccount(t *testing.T) {
 		// It verifies that setting a field via setter allows successful JSON round-trip
 	})
 
-	t.Run("SetTaxCollectionEnabledStates_MarksExplicit", func(t *testing.T) {
+	t.Run("SetTax_MarksExplicit", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
 		obj := &Account{}
-		var fernTestValueTaxCollectionEnabledStates []string
+		var fernTestValueTax *AccountTax
 
 		// Act
-		obj.SetTaxCollectionEnabledStates(fernTestValueTaxCollectionEnabledStates)
-
-		// Assert - object with explicitly set field can be marshaled/unmarshaled
-		bytes, err := json.Marshal(obj)
-		require.NoError(t, err, "marshaling should succeed for test setup")
-
-		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
-		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
-		if len(bytes) > 0 && bytes[0] == '{' {
-			// JSON object - unmarshal into map
-			var unmarshaled map[string]interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		} else {
-			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
-			var unmarshaled interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		}
-
-		// Note: This does not explicitly assert the presence of a specific JSON field
-		// It verifies that setting a field via setter allows successful JSON round-trip
-	})
-
-	t.Run("SetTaxIdentifiers_MarksExplicit", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &Account{}
-		var fernTestValueTaxIdentifiers []*AccountTaxIdentifier
-
-		// Act
-		obj.SetTaxIdentifiers(fernTestValueTaxIdentifiers)
-
-		// Assert - object with explicitly set field can be marshaled/unmarshaled
-		bytes, err := json.Marshal(obj)
-		require.NoError(t, err, "marshaling should succeed for test setup")
-
-		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
-		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
-		if len(bytes) > 0 && bytes[0] == '{' {
-			// JSON object - unmarshal into map
-			var unmarshaled map[string]interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		} else {
-			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
-			var unmarshaled interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		}
-
-		// Note: This does not explicitly assert the presence of a specific JSON field
-		// It verifies that setting a field via setter allows successful JSON round-trip
-	})
-
-	t.Run("SetTaxRemittedBy_MarksExplicit", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &Account{}
-		var fernTestValueTaxRemittedBy *AccountTaxRemittedBy
-
-		// Act
-		obj.SetTaxRemittedBy(fernTestValueTaxRemittedBy)
-
-		// Assert - object with explicitly set field can be marshaled/unmarshaled
-		bytes, err := json.Marshal(obj)
-		require.NoError(t, err, "marshaling should succeed for test setup")
-
-		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
-		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
-		if len(bytes) > 0 && bytes[0] == '{' {
-			// JSON object - unmarshal into map
-			var unmarshaled map[string]interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		} else {
-			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
-			var unmarshaled interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		}
-
-		// Note: This does not explicitly assert the presence of a specific JSON field
-		// It verifies that setting a field via setter allows successful JSON round-trip
-	})
-
-	t.Run("SetTaxType_MarksExplicit", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &Account{}
-		var fernTestValueTaxType *AccountTaxType
-
-		// Act
-		obj.SetTaxType(fernTestValueTaxType)
+		obj.SetTax(fernTestValueTax)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -9687,6 +9337,201 @@ func TestSettersMarkExplicitAccountCompanyFormationSignatures(t *testing.T) {
 
 		// Act
 		obj.SetSs4(fernTestValueSs4)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+}
+
+func TestSettersAccountDefaultProductTaxCode(t *testing.T) {
+	t.Run("SetID", func(t *testing.T) {
+		obj := &AccountDefaultProductTaxCode{}
+		var fernTestValueID string
+		obj.SetID(fernTestValueID)
+		assert.Equal(t, fernTestValueID, obj.ID)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetName", func(t *testing.T) {
+		obj := &AccountDefaultProductTaxCode{}
+		var fernTestValueName string
+		obj.SetName(fernTestValueName)
+		assert.Equal(t, fernTestValueName, obj.Name)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetProductType", func(t *testing.T) {
+		obj := &AccountDefaultProductTaxCode{}
+		var fernTestValueProductType AccountDefaultProductTaxCodeProductType
+		obj.SetProductType(fernTestValueProductType)
+		assert.Equal(t, fernTestValueProductType, obj.ProductType)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+}
+
+func TestGettersAccountDefaultProductTaxCode(t *testing.T) {
+	t.Run("GetID", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AccountDefaultProductTaxCode{}
+		var expected string
+		obj.ID = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetID(), "getter should return the property value")
+	})
+
+	t.Run("GetID_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AccountDefaultProductTaxCode
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetID() // Should return zero value
+	})
+
+	t.Run("GetName", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AccountDefaultProductTaxCode{}
+		var expected string
+		obj.Name = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetName(), "getter should return the property value")
+	})
+
+	t.Run("GetName_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AccountDefaultProductTaxCode
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetName() // Should return zero value
+	})
+
+	t.Run("GetProductType", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AccountDefaultProductTaxCode{}
+		var expected AccountDefaultProductTaxCodeProductType
+		obj.ProductType = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetProductType(), "getter should return the property value")
+	})
+
+	t.Run("GetProductType_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AccountDefaultProductTaxCode
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetProductType() // Should return zero value
+	})
+
+}
+
+func TestSettersMarkExplicitAccountDefaultProductTaxCode(t *testing.T) {
+	t.Run("SetID_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AccountDefaultProductTaxCode{}
+		var fernTestValueID string
+
+		// Act
+		obj.SetID(fernTestValueID)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetName_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AccountDefaultProductTaxCode{}
+		var fernTestValueName string
+
+		// Act
+		obj.SetName(fernTestValueName)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetProductType_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AccountDefaultProductTaxCode{}
+		var fernTestValueProductType AccountDefaultProductTaxCodeProductType
+
+		// Act
+		obj.SetProductType(fernTestValueProductType)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -13779,46 +13624,598 @@ func TestSettersMarkExplicitAccountStorePageConfig(t *testing.T) {
 
 }
 
-func TestSettersAccountTaxIdentifier(t *testing.T) {
+func TestSettersAccountTax(t *testing.T) {
+	t.Run("SetCollectBuyerTaxID", func(t *testing.T) {
+		obj := &AccountTax{}
+		var fernTestValueCollectBuyerTaxID bool
+		obj.SetCollectBuyerTaxID(fernTestValueCollectBuyerTaxID)
+		assert.Equal(t, fernTestValueCollectBuyerTaxID, obj.CollectBuyerTaxID)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetCollectionEnabledStates", func(t *testing.T) {
+		obj := &AccountTax{}
+		var fernTestValueCollectionEnabledStates []string
+		obj.SetCollectionEnabledStates(fernTestValueCollectionEnabledStates)
+		assert.Equal(t, fernTestValueCollectionEnabledStates, obj.CollectionEnabledStates)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetDefaultProductTaxCode", func(t *testing.T) {
+		obj := &AccountTax{}
+		var fernTestValueDefaultProductTaxCode *AccountDefaultProductTaxCode
+		obj.SetDefaultProductTaxCode(fernTestValueDefaultProductTaxCode)
+		assert.Equal(t, fernTestValueDefaultProductTaxCode, obj.DefaultProductTaxCode)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetIdentifiers", func(t *testing.T) {
+		obj := &AccountTax{}
+		var fernTestValueIdentifiers []*AccountTaxRegistration
+		obj.SetIdentifiers(fernTestValueIdentifiers)
+		assert.Equal(t, fernTestValueIdentifiers, obj.Identifiers)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetPriceBehavior", func(t *testing.T) {
+		obj := &AccountTax{}
+		var fernTestValuePriceBehavior *AccountTaxPriceBehavior
+		obj.SetPriceBehavior(fernTestValuePriceBehavior)
+		assert.Equal(t, fernTestValuePriceBehavior, obj.PriceBehavior)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetRemittedBy", func(t *testing.T) {
+		obj := &AccountTax{}
+		var fernTestValueRemittedBy *AccountTaxRemittedBy
+		obj.SetRemittedBy(fernTestValueRemittedBy)
+		assert.Equal(t, fernTestValueRemittedBy, obj.RemittedBy)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetVatRegistrationStatus", func(t *testing.T) {
+		obj := &AccountTax{}
+		var fernTestValueVatRegistrationStatus *AccountTaxVatRegistrationStatus
+		obj.SetVatRegistrationStatus(fernTestValueVatRegistrationStatus)
+		assert.Equal(t, fernTestValueVatRegistrationStatus, obj.VatRegistrationStatus)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+}
+
+func TestGettersAccountTax(t *testing.T) {
+	t.Run("GetCollectBuyerTaxID", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AccountTax{}
+		var expected bool
+		obj.CollectBuyerTaxID = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetCollectBuyerTaxID(), "getter should return the property value")
+	})
+
+	t.Run("GetCollectBuyerTaxID_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AccountTax
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetCollectBuyerTaxID() // Should return zero value
+	})
+
+	t.Run("GetCollectionEnabledStates", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AccountTax{}
+		var expected []string
+		obj.CollectionEnabledStates = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetCollectionEnabledStates(), "getter should return the property value")
+	})
+
+	t.Run("GetCollectionEnabledStates_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AccountTax{}
+		obj.CollectionEnabledStates = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetCollectionEnabledStates(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetCollectionEnabledStates_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AccountTax
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetCollectionEnabledStates() // Should return zero value
+	})
+
+	t.Run("GetDefaultProductTaxCode", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AccountTax{}
+		var expected *AccountDefaultProductTaxCode
+		obj.DefaultProductTaxCode = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetDefaultProductTaxCode(), "getter should return the property value")
+	})
+
+	t.Run("GetDefaultProductTaxCode_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AccountTax{}
+		obj.DefaultProductTaxCode = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetDefaultProductTaxCode(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetDefaultProductTaxCode_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AccountTax
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetDefaultProductTaxCode() // Should return zero value
+	})
+
+	t.Run("GetIdentifiers", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AccountTax{}
+		var expected []*AccountTaxRegistration
+		obj.Identifiers = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetIdentifiers(), "getter should return the property value")
+	})
+
+	t.Run("GetIdentifiers_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AccountTax{}
+		obj.Identifiers = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetIdentifiers(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetIdentifiers_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AccountTax
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetIdentifiers() // Should return zero value
+	})
+
+	t.Run("GetPriceBehavior", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AccountTax{}
+		var expected *AccountTaxPriceBehavior
+		obj.PriceBehavior = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetPriceBehavior(), "getter should return the property value")
+	})
+
+	t.Run("GetPriceBehavior_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AccountTax{}
+		obj.PriceBehavior = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetPriceBehavior(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetPriceBehavior_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AccountTax
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetPriceBehavior() // Should return zero value
+	})
+
+	t.Run("GetRemittedBy", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AccountTax{}
+		var expected *AccountTaxRemittedBy
+		obj.RemittedBy = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetRemittedBy(), "getter should return the property value")
+	})
+
+	t.Run("GetRemittedBy_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AccountTax{}
+		obj.RemittedBy = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetRemittedBy(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetRemittedBy_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AccountTax
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetRemittedBy() // Should return zero value
+	})
+
+	t.Run("GetVatRegistrationStatus", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AccountTax{}
+		var expected *AccountTaxVatRegistrationStatus
+		obj.VatRegistrationStatus = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetVatRegistrationStatus(), "getter should return the property value")
+	})
+
+	t.Run("GetVatRegistrationStatus_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AccountTax{}
+		obj.VatRegistrationStatus = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetVatRegistrationStatus(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetVatRegistrationStatus_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AccountTax
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetVatRegistrationStatus() // Should return zero value
+	})
+
+}
+
+func TestSettersMarkExplicitAccountTax(t *testing.T) {
+	t.Run("SetCollectBuyerTaxID_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AccountTax{}
+		var fernTestValueCollectBuyerTaxID bool
+
+		// Act
+		obj.SetCollectBuyerTaxID(fernTestValueCollectBuyerTaxID)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetCollectionEnabledStates_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AccountTax{}
+		var fernTestValueCollectionEnabledStates []string
+
+		// Act
+		obj.SetCollectionEnabledStates(fernTestValueCollectionEnabledStates)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetDefaultProductTaxCode_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AccountTax{}
+		var fernTestValueDefaultProductTaxCode *AccountDefaultProductTaxCode
+
+		// Act
+		obj.SetDefaultProductTaxCode(fernTestValueDefaultProductTaxCode)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetIdentifiers_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AccountTax{}
+		var fernTestValueIdentifiers []*AccountTaxRegistration
+
+		// Act
+		obj.SetIdentifiers(fernTestValueIdentifiers)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetPriceBehavior_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AccountTax{}
+		var fernTestValuePriceBehavior *AccountTaxPriceBehavior
+
+		// Act
+		obj.SetPriceBehavior(fernTestValuePriceBehavior)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetRemittedBy_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AccountTax{}
+		var fernTestValueRemittedBy *AccountTaxRemittedBy
+
+		// Act
+		obj.SetRemittedBy(fernTestValueRemittedBy)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetVatRegistrationStatus_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AccountTax{}
+		var fernTestValueVatRegistrationStatus *AccountTaxVatRegistrationStatus
+
+		// Act
+		obj.SetVatRegistrationStatus(fernTestValueVatRegistrationStatus)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+}
+
+func TestSettersAccountTaxRegistration(t *testing.T) {
+	t.Run("SetCountry", func(t *testing.T) {
+		obj := &AccountTaxRegistration{}
+		var fernTestValueCountry *string
+		obj.SetCountry(fernTestValueCountry)
+		assert.Equal(t, fernTestValueCountry, obj.Country)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 	t.Run("SetID", func(t *testing.T) {
-		obj := &AccountTaxIdentifier{}
+		obj := &AccountTaxRegistration{}
 		var fernTestValueID string
 		obj.SetID(fernTestValueID)
 		assert.Equal(t, fernTestValueID, obj.ID)
 		assert.NotNil(t, obj.explicitFields)
 	})
 
-	t.Run("SetTaxIDType", func(t *testing.T) {
-		obj := &AccountTaxIdentifier{}
-		var fernTestValueTaxIDType AccountTaxIdentifierTaxIDType
-		obj.SetTaxIDType(fernTestValueTaxIDType)
-		assert.Equal(t, fernTestValueTaxIDType, obj.TaxIDType)
+	t.Run("SetLast4", func(t *testing.T) {
+		obj := &AccountTaxRegistration{}
+		var fernTestValueLast4 string
+		obj.SetLast4(fernTestValueLast4)
+		assert.Equal(t, fernTestValueLast4, obj.Last4)
 		assert.NotNil(t, obj.explicitFields)
 	})
 
-	t.Run("SetTaxIDValue", func(t *testing.T) {
-		obj := &AccountTaxIdentifier{}
-		var fernTestValueTaxIDValue string
-		obj.SetTaxIDValue(fernTestValueTaxIDValue)
-		assert.Equal(t, fernTestValueTaxIDValue, obj.TaxIDValue)
+	t.Run("SetType", func(t *testing.T) {
+		obj := &AccountTaxRegistration{}
+		var fernTestValueType AccountTaxRegistrationType
+		obj.SetType(fernTestValueType)
+		assert.Equal(t, fernTestValueType, obj.Type)
 		assert.NotNil(t, obj.explicitFields)
 	})
 
 	t.Run("SetValidation", func(t *testing.T) {
-		obj := &AccountTaxIdentifier{}
+		obj := &AccountTaxRegistration{}
 		var fernTestValueValidation *AccountTaxValidation
 		obj.SetValidation(fernTestValueValidation)
 		assert.Equal(t, fernTestValueValidation, obj.Validation)
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetValue", func(t *testing.T) {
+		obj := &AccountTaxRegistration{}
+		var fernTestValueValue *string
+		obj.SetValue(fernTestValueValue)
+		assert.Equal(t, fernTestValueValue, obj.Value)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 }
 
-func TestGettersAccountTaxIdentifier(t *testing.T) {
+func TestGettersAccountTaxRegistration(t *testing.T) {
+	t.Run("GetCountry", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AccountTaxRegistration{}
+		var expected *string
+		obj.Country = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetCountry(), "getter should return the property value")
+	})
+
+	t.Run("GetCountry_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AccountTaxRegistration{}
+		obj.Country = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetCountry(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetCountry_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AccountTaxRegistration
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetCountry() // Should return zero value
+	})
+
 	t.Run("GetID", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &AccountTaxIdentifier{}
+		obj := &AccountTaxRegistration{}
 		var expected string
 		obj.ID = expected
 
@@ -13828,7 +14225,7 @@ func TestGettersAccountTaxIdentifier(t *testing.T) {
 
 	t.Run("GetID_NilReceiver", func(t *testing.T) {
 		t.Parallel()
-		var obj *AccountTaxIdentifier
+		var obj *AccountTaxRegistration
 		// Should not panic - getters should handle nil receiver gracefully
 		defer func() {
 			if r := recover(); r != nil {
@@ -13838,56 +14235,56 @@ func TestGettersAccountTaxIdentifier(t *testing.T) {
 		_ = obj.GetID() // Should return zero value
 	})
 
-	t.Run("GetTaxIDType", func(t *testing.T) {
+	t.Run("GetLast4", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &AccountTaxIdentifier{}
-		var expected AccountTaxIdentifierTaxIDType
-		obj.TaxIDType = expected
-
-		// Act & Assert
-		assert.Equal(t, expected, obj.GetTaxIDType(), "getter should return the property value")
-	})
-
-	t.Run("GetTaxIDType_NilReceiver", func(t *testing.T) {
-		t.Parallel()
-		var obj *AccountTaxIdentifier
-		// Should not panic - getters should handle nil receiver gracefully
-		defer func() {
-			if r := recover(); r != nil {
-				t.Errorf("Getter panicked on nil receiver: %v", r)
-			}
-		}()
-		_ = obj.GetTaxIDType() // Should return zero value
-	})
-
-	t.Run("GetTaxIDValue", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &AccountTaxIdentifier{}
+		obj := &AccountTaxRegistration{}
 		var expected string
-		obj.TaxIDValue = expected
+		obj.Last4 = expected
 
 		// Act & Assert
-		assert.Equal(t, expected, obj.GetTaxIDValue(), "getter should return the property value")
+		assert.Equal(t, expected, obj.GetLast4(), "getter should return the property value")
 	})
 
-	t.Run("GetTaxIDValue_NilReceiver", func(t *testing.T) {
+	t.Run("GetLast4_NilReceiver", func(t *testing.T) {
 		t.Parallel()
-		var obj *AccountTaxIdentifier
+		var obj *AccountTaxRegistration
 		// Should not panic - getters should handle nil receiver gracefully
 		defer func() {
 			if r := recover(); r != nil {
 				t.Errorf("Getter panicked on nil receiver: %v", r)
 			}
 		}()
-		_ = obj.GetTaxIDValue() // Should return zero value
+		_ = obj.GetLast4() // Should return zero value
+	})
+
+	t.Run("GetType", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AccountTaxRegistration{}
+		var expected AccountTaxRegistrationType
+		obj.Type = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetType(), "getter should return the property value")
+	})
+
+	t.Run("GetType_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AccountTaxRegistration
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetType() // Should return zero value
 	})
 
 	t.Run("GetValidation", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &AccountTaxIdentifier{}
+		obj := &AccountTaxRegistration{}
 		var expected *AccountTaxValidation
 		obj.Validation = expected
 
@@ -13898,7 +14295,7 @@ func TestGettersAccountTaxIdentifier(t *testing.T) {
 	t.Run("GetValidation_NilValue", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &AccountTaxIdentifier{}
+		obj := &AccountTaxRegistration{}
 		obj.Validation = nil
 
 		// Act & Assert
@@ -13907,7 +14304,7 @@ func TestGettersAccountTaxIdentifier(t *testing.T) {
 
 	t.Run("GetValidation_NilReceiver", func(t *testing.T) {
 		t.Parallel()
-		var obj *AccountTaxIdentifier
+		var obj *AccountTaxRegistration
 		// Should not panic - getters should handle nil receiver gracefully
 		defer func() {
 			if r := recover(); r != nil {
@@ -13917,13 +14314,77 @@ func TestGettersAccountTaxIdentifier(t *testing.T) {
 		_ = obj.GetValidation() // Should return zero value
 	})
 
+	t.Run("GetValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AccountTaxRegistration{}
+		var expected *string
+		obj.Value = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetValue(), "getter should return the property value")
+	})
+
+	t.Run("GetValue_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AccountTaxRegistration{}
+		obj.Value = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetValue(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetValue_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AccountTaxRegistration
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetValue() // Should return zero value
+	})
+
 }
 
-func TestSettersMarkExplicitAccountTaxIdentifier(t *testing.T) {
+func TestSettersMarkExplicitAccountTaxRegistration(t *testing.T) {
+	t.Run("SetCountry_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AccountTaxRegistration{}
+		var fernTestValueCountry *string
+
+		// Act
+		obj.SetCountry(fernTestValueCountry)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
 	t.Run("SetID_MarksExplicit", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &AccountTaxIdentifier{}
+		obj := &AccountTaxRegistration{}
 		var fernTestValueID string
 
 		// Act
@@ -13951,14 +14412,14 @@ func TestSettersMarkExplicitAccountTaxIdentifier(t *testing.T) {
 		// It verifies that setting a field via setter allows successful JSON round-trip
 	})
 
-	t.Run("SetTaxIDType_MarksExplicit", func(t *testing.T) {
+	t.Run("SetLast4_MarksExplicit", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &AccountTaxIdentifier{}
-		var fernTestValueTaxIDType AccountTaxIdentifierTaxIDType
+		obj := &AccountTaxRegistration{}
+		var fernTestValueLast4 string
 
 		// Act
-		obj.SetTaxIDType(fernTestValueTaxIDType)
+		obj.SetLast4(fernTestValueLast4)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -13982,14 +14443,14 @@ func TestSettersMarkExplicitAccountTaxIdentifier(t *testing.T) {
 		// It verifies that setting a field via setter allows successful JSON round-trip
 	})
 
-	t.Run("SetTaxIDValue_MarksExplicit", func(t *testing.T) {
+	t.Run("SetType_MarksExplicit", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &AccountTaxIdentifier{}
-		var fernTestValueTaxIDValue string
+		obj := &AccountTaxRegistration{}
+		var fernTestValueType AccountTaxRegistrationType
 
 		// Act
-		obj.SetTaxIDValue(fernTestValueTaxIDValue)
+		obj.SetType(fernTestValueType)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -14016,11 +14477,42 @@ func TestSettersMarkExplicitAccountTaxIdentifier(t *testing.T) {
 	t.Run("SetValidation_MarksExplicit", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &AccountTaxIdentifier{}
+		obj := &AccountTaxRegistration{}
 		var fernTestValueValidation *AccountTaxValidation
 
 		// Act
 		obj.SetValidation(fernTestValueValidation)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetValue_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AccountTaxRegistration{}
+		var fernTestValueValue *string
+
+		// Act
+		obj.SetValue(fernTestValueValue)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -23394,6 +23886,39 @@ func TestJSONMarshalingAccountCompanyFormationSignatures(t *testing.T) {
 	})
 }
 
+func TestJSONMarshalingAccountDefaultProductTaxCode(t *testing.T) {
+	t.Run("MarshalUnmarshal", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AccountDefaultProductTaxCode{}
+
+		// Act - Marshal to JSON
+		data, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed")
+		assert.NotNil(t, data, "marshaled data should not be nil")
+		assert.NotEmpty(t, data, "marshaled data should not be empty")
+
+		// Unmarshal back and verify round-trip
+		var unmarshaled AccountDefaultProductTaxCode
+		err = json.Unmarshal(data, &unmarshaled)
+		assert.NoError(t, err, "round-trip unmarshal should succeed")
+	})
+
+	t.Run("UnmarshalInvalidJSON", func(t *testing.T) {
+		t.Parallel()
+		var obj AccountDefaultProductTaxCode
+		err := json.Unmarshal([]byte(`{invalid json}`), &obj)
+		assert.Error(t, err, "unmarshaling invalid JSON should return an error")
+	})
+
+	t.Run("UnmarshalEmptyObject", func(t *testing.T) {
+		t.Parallel()
+		var obj AccountDefaultProductTaxCode
+		err := json.Unmarshal([]byte(`{}`), &obj)
+		assert.NoError(t, err, "unmarshaling empty object should succeed")
+	})
+}
+
 func TestJSONMarshalingAccountDisputeAlertAutoRefundControl(t *testing.T) {
 	t.Run("MarshalUnmarshal", func(t *testing.T) {
 		t.Parallel()
@@ -23757,11 +24282,11 @@ func TestJSONMarshalingAccountStorePageConfig(t *testing.T) {
 	})
 }
 
-func TestJSONMarshalingAccountTaxIdentifier(t *testing.T) {
+func TestJSONMarshalingAccountTax(t *testing.T) {
 	t.Run("MarshalUnmarshal", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &AccountTaxIdentifier{}
+		obj := &AccountTax{}
 
 		// Act - Marshal to JSON
 		data, err := json.Marshal(obj)
@@ -23770,21 +24295,54 @@ func TestJSONMarshalingAccountTaxIdentifier(t *testing.T) {
 		assert.NotEmpty(t, data, "marshaled data should not be empty")
 
 		// Unmarshal back and verify round-trip
-		var unmarshaled AccountTaxIdentifier
+		var unmarshaled AccountTax
 		err = json.Unmarshal(data, &unmarshaled)
 		assert.NoError(t, err, "round-trip unmarshal should succeed")
 	})
 
 	t.Run("UnmarshalInvalidJSON", func(t *testing.T) {
 		t.Parallel()
-		var obj AccountTaxIdentifier
+		var obj AccountTax
 		err := json.Unmarshal([]byte(`{invalid json}`), &obj)
 		assert.Error(t, err, "unmarshaling invalid JSON should return an error")
 	})
 
 	t.Run("UnmarshalEmptyObject", func(t *testing.T) {
 		t.Parallel()
-		var obj AccountTaxIdentifier
+		var obj AccountTax
+		err := json.Unmarshal([]byte(`{}`), &obj)
+		assert.NoError(t, err, "unmarshaling empty object should succeed")
+	})
+}
+
+func TestJSONMarshalingAccountTaxRegistration(t *testing.T) {
+	t.Run("MarshalUnmarshal", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AccountTaxRegistration{}
+
+		// Act - Marshal to JSON
+		data, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed")
+		assert.NotNil(t, data, "marshaled data should not be nil")
+		assert.NotEmpty(t, data, "marshaled data should not be empty")
+
+		// Unmarshal back and verify round-trip
+		var unmarshaled AccountTaxRegistration
+		err = json.Unmarshal(data, &unmarshaled)
+		assert.NoError(t, err, "round-trip unmarshal should succeed")
+	})
+
+	t.Run("UnmarshalInvalidJSON", func(t *testing.T) {
+		t.Parallel()
+		var obj AccountTaxRegistration
+		err := json.Unmarshal([]byte(`{invalid json}`), &obj)
+		assert.Error(t, err, "unmarshaling invalid JSON should return an error")
+	})
+
+	t.Run("UnmarshalEmptyObject", func(t *testing.T) {
+		t.Parallel()
+		var obj AccountTaxRegistration
 		err := json.Unmarshal([]byte(`{}`), &obj)
 		assert.NoError(t, err, "unmarshaling empty object should succeed")
 	})
@@ -24915,7 +25473,6 @@ func TestRequiredNullableRoundTripAccount(t *testing.T) {
 		"payment_controls",
 		"payment_method_configuration",
 		"privacy_policy",
-		"product_tax_code",
 		"recommended_actions",
 		"required_actions",
 		"return_policy",
@@ -24924,8 +25481,6 @@ func TestRequiredNullableRoundTripAccount(t *testing.T) {
 		"status",
 		"status_reason",
 		"target_audience",
-		"tax_remitted_by",
-		"tax_type",
 		"terms_of_service",
 		"three_ds_level",
 		"total_earned_usd",
@@ -24947,7 +25502,7 @@ func TestRequiredNullableRoundTripAccount(t *testing.T) {
 	t.Run("NullPreserved", func(t *testing.T) {
 		t.Parallel()
 		var obj Account
-		require.NoError(t, json.Unmarshal([]byte(`{"ads_spend_usd":null,"banner_image_url":null,"business_address":null,"business_name":null,"business_type":null,"cancellation_policy":null,"capabilities":null,"card_present_readiness":null,"cards":null,"country":null,"customers_l30d":null,"deleted_at":null,"description":null,"dispute_rate":null,"email":null,"eula":null,"external_id":null,"financing":null,"funds_release_at":null,"industry_type":null,"invoice_prefix":null,"level":null,"logo_url":null,"merchant_of_record":null,"negative_balance_liability":null,"onboarding_type":null,"opengraph_image_url":null,"opengraph_image_variant":null,"other_business_description":null,"other_industry_description":null,"parent_account":null,"payment_controls":null,"payment_method_configuration":null,"privacy_policy":null,"product_tax_code":null,"recommended_actions":null,"required_actions":null,"return_policy":null,"shipping_policy":null,"statement_descriptor":null,"status":null,"status_reason":null,"target_audience":null,"tax_remitted_by":null,"tax_type":null,"terms_of_service":null,"three_ds_level":null,"total_earned_usd":null,"total_usd":null,"trading":null,"volume_l30d_usd":null,"volume_usd":null,"wallet":null,"website":null}`), &obj))
+		require.NoError(t, json.Unmarshal([]byte(`{"ads_spend_usd":null,"banner_image_url":null,"business_address":null,"business_name":null,"business_type":null,"cancellation_policy":null,"capabilities":null,"card_present_readiness":null,"cards":null,"country":null,"customers_l30d":null,"deleted_at":null,"description":null,"dispute_rate":null,"email":null,"eula":null,"external_id":null,"financing":null,"funds_release_at":null,"industry_type":null,"invoice_prefix":null,"level":null,"logo_url":null,"merchant_of_record":null,"negative_balance_liability":null,"onboarding_type":null,"opengraph_image_url":null,"opengraph_image_variant":null,"other_business_description":null,"other_industry_description":null,"parent_account":null,"payment_controls":null,"payment_method_configuration":null,"privacy_policy":null,"recommended_actions":null,"required_actions":null,"return_policy":null,"shipping_policy":null,"statement_descriptor":null,"status":null,"status_reason":null,"target_audience":null,"terms_of_service":null,"three_ds_level":null,"total_earned_usd":null,"total_usd":null,"trading":null,"volume_l30d_usd":null,"volume_usd":null,"wallet":null,"website":null}`), &obj))
 		result := marshalToMap(t, &obj)
 		for _, key := range requiredNullableKeys {
 			value, ok := result[key]
@@ -25282,6 +25837,96 @@ func TestRequiredNullableRoundTripAccountStorePageConfig(t *testing.T) {
 	t.Run("FreshValueOmits", func(t *testing.T) {
 		t.Parallel()
 		result := marshalToMap(t, &AccountStorePageConfig{})
+		for _, key := range requiredNullableKeys {
+			assert.NotContains(t, result, key, "required nullable field %q should be omitted from a freshly constructed value", key)
+		}
+	})
+}
+
+func TestRequiredNullableRoundTripAccountTax(t *testing.T) {
+	requiredNullableKeys := []string{
+		"default_product_tax_code",
+		"price_behavior",
+		"remitted_by",
+		"vat_registration_status",
+	}
+	marshalToMap := func(t *testing.T, obj *AccountTax) map[string]json.RawMessage {
+		data, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed")
+		var result map[string]json.RawMessage
+		require.NoError(t, json.Unmarshal(data, &result), "marshaled data should be a JSON object")
+		return result
+	}
+
+	t.Run("NullPreserved", func(t *testing.T) {
+		t.Parallel()
+		var obj AccountTax
+		require.NoError(t, json.Unmarshal([]byte(`{"default_product_tax_code":null,"price_behavior":null,"remitted_by":null,"vat_registration_status":null}`), &obj))
+		result := marshalToMap(t, &obj)
+		for _, key := range requiredNullableKeys {
+			value, ok := result[key]
+			require.True(t, ok, "required nullable field %q received as null should be present in the output", key)
+			assert.Equal(t, "null", string(value), "required nullable field %q received as null should be null in the output", key)
+		}
+	})
+
+	t.Run("AbsentStaysAbsent", func(t *testing.T) {
+		t.Parallel()
+		var obj AccountTax
+		require.NoError(t, json.Unmarshal([]byte(`{}`), &obj))
+		result := marshalToMap(t, &obj)
+		for _, key := range requiredNullableKeys {
+			assert.NotContains(t, result, key, "required nullable field %q absent from the input should be absent from the output", key)
+		}
+	})
+
+	t.Run("FreshValueOmits", func(t *testing.T) {
+		t.Parallel()
+		result := marshalToMap(t, &AccountTax{})
+		for _, key := range requiredNullableKeys {
+			assert.NotContains(t, result, key, "required nullable field %q should be omitted from a freshly constructed value", key)
+		}
+	})
+}
+
+func TestRequiredNullableRoundTripAccountTaxRegistration(t *testing.T) {
+	requiredNullableKeys := []string{
+		"country",
+		"value",
+	}
+	marshalToMap := func(t *testing.T, obj *AccountTaxRegistration) map[string]json.RawMessage {
+		data, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed")
+		var result map[string]json.RawMessage
+		require.NoError(t, json.Unmarshal(data, &result), "marshaled data should be a JSON object")
+		return result
+	}
+
+	t.Run("NullPreserved", func(t *testing.T) {
+		t.Parallel()
+		var obj AccountTaxRegistration
+		require.NoError(t, json.Unmarshal([]byte(`{"country":null,"value":null}`), &obj))
+		result := marshalToMap(t, &obj)
+		for _, key := range requiredNullableKeys {
+			value, ok := result[key]
+			require.True(t, ok, "required nullable field %q received as null should be present in the output", key)
+			assert.Equal(t, "null", string(value), "required nullable field %q received as null should be null in the output", key)
+		}
+	})
+
+	t.Run("AbsentStaysAbsent", func(t *testing.T) {
+		t.Parallel()
+		var obj AccountTaxRegistration
+		require.NoError(t, json.Unmarshal([]byte(`{}`), &obj))
+		result := marshalToMap(t, &obj)
+		for _, key := range requiredNullableKeys {
+			assert.NotContains(t, result, key, "required nullable field %q absent from the input should be absent from the output", key)
+		}
+	})
+
+	t.Run("FreshValueOmits", func(t *testing.T) {
+		t.Parallel()
+		result := marshalToMap(t, &AccountTaxRegistration{})
 		for _, key := range requiredNullableKeys {
 			assert.NotContains(t, result, key, "required nullable field %q should be omitted from a freshly constructed value", key)
 		}
@@ -26000,6 +26645,22 @@ func TestStringAccountCompanyFormationSignatures(t *testing.T) {
 	})
 }
 
+func TestStringAccountDefaultProductTaxCode(t *testing.T) {
+	t.Run("StringMethod", func(t *testing.T) {
+		t.Parallel()
+		obj := &AccountDefaultProductTaxCode{}
+		result := obj.String()
+		assert.NotEmpty(t, result, "String() should return a non-empty representation")
+	})
+
+	t.Run("StringMethod_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AccountDefaultProductTaxCode
+		result := obj.String()
+		assert.Equal(t, "<nil>", result, "String() should return <nil> for nil receiver")
+	})
+}
+
 func TestStringAccountDisputeAlertAutoRefundControl(t *testing.T) {
 	t.Run("StringMethod", func(t *testing.T) {
 		t.Parallel()
@@ -26176,17 +26837,33 @@ func TestStringAccountStorePageConfig(t *testing.T) {
 	})
 }
 
-func TestStringAccountTaxIdentifier(t *testing.T) {
+func TestStringAccountTax(t *testing.T) {
 	t.Run("StringMethod", func(t *testing.T) {
 		t.Parallel()
-		obj := &AccountTaxIdentifier{}
+		obj := &AccountTax{}
 		result := obj.String()
 		assert.NotEmpty(t, result, "String() should return a non-empty representation")
 	})
 
 	t.Run("StringMethod_NilReceiver", func(t *testing.T) {
 		t.Parallel()
-		var obj *AccountTaxIdentifier
+		var obj *AccountTax
+		result := obj.String()
+		assert.Equal(t, "<nil>", result, "String() should return <nil> for nil receiver")
+	})
+}
+
+func TestStringAccountTaxRegistration(t *testing.T) {
+	t.Run("StringMethod", func(t *testing.T) {
+		t.Parallel()
+		obj := &AccountTaxRegistration{}
+		result := obj.String()
+		assert.NotEmpty(t, result, "String() should return a non-empty representation")
+	})
+
+	t.Run("StringMethod_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AccountTaxRegistration
 		result := obj.String()
 		assert.Equal(t, "<nil>", result, "String() should return <nil> for nil receiver")
 	})
@@ -26864,6 +27541,42 @@ func TestEnumAccountCompanyFormationStatus(t *testing.T) {
 
 	t.Run("Ptr", func(t *testing.T) {
 		val, err := NewAccountCompanyFormationStatusFromString("draft")
+		assert.NoError(t, err)
+		ptr := val.Ptr()
+		assert.NotNil(t, ptr)
+		assert.Equal(t, val, *ptr)
+	})
+}
+
+func TestEnumAccountDefaultProductTaxCodeProductType(t *testing.T) {
+	t.Run("NewFromString_physical", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountDefaultProductTaxCodeProductTypeFromString("physical")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountDefaultProductTaxCodeProductType("physical"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_digital", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountDefaultProductTaxCodeProductTypeFromString("digital")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountDefaultProductTaxCodeProductType("digital"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_services", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountDefaultProductTaxCodeProductTypeFromString("services")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountDefaultProductTaxCodeProductType("services"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_Invalid", func(t *testing.T) {
+		_, err := NewAccountDefaultProductTaxCodeProductTypeFromString("invalid_value_that_does_not_exist")
+		assert.Error(t, err)
+	})
+
+	t.Run("Ptr", func(t *testing.T) {
+		val, err := NewAccountDefaultProductTaxCodeProductTypeFromString("physical")
 		assert.NoError(t, err)
 		ptr := val.Ptr()
 		assert.NotNil(t, ptr)
@@ -27936,805 +28649,834 @@ func TestEnumAccountStorePageConfigProfileVariant(t *testing.T) {
 	})
 }
 
-func TestEnumAccountTaxIdentifierTaxIDType(t *testing.T) {
-	t.Run("NewFromString_ad_nrt", func(t *testing.T) {
+func TestEnumAccountTaxPriceBehavior(t *testing.T) {
+	t.Run("NewFromString_inclusive", func(t *testing.T) {
 		t.Parallel()
-		val, err := NewAccountTaxIdentifierTaxIDTypeFromString("ad_nrt")
+		val, err := NewAccountTaxPriceBehaviorFromString("inclusive")
 		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, AccountTaxIdentifierTaxIDType("ad_nrt"), val, "enum value should match expected wire value")
+		assert.Equal(t, AccountTaxPriceBehavior("inclusive"), val, "enum value should match expected wire value")
 	})
 
-	t.Run("NewFromString_ao_tin", func(t *testing.T) {
+	t.Run("NewFromString_exclusive", func(t *testing.T) {
 		t.Parallel()
-		val, err := NewAccountTaxIdentifierTaxIDTypeFromString("ao_tin")
+		val, err := NewAccountTaxPriceBehaviorFromString("exclusive")
 		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, AccountTaxIdentifierTaxIDType("ao_tin"), val, "enum value should match expected wire value")
-	})
-
-	t.Run("NewFromString_ar_cuit", func(t *testing.T) {
-		t.Parallel()
-		val, err := NewAccountTaxIdentifierTaxIDTypeFromString("ar_cuit")
-		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, AccountTaxIdentifierTaxIDType("ar_cuit"), val, "enum value should match expected wire value")
-	})
-
-	t.Run("NewFromString_al_tin", func(t *testing.T) {
-		t.Parallel()
-		val, err := NewAccountTaxIdentifierTaxIDTypeFromString("al_tin")
-		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, AccountTaxIdentifierTaxIDType("al_tin"), val, "enum value should match expected wire value")
-	})
-
-	t.Run("NewFromString_am_tin", func(t *testing.T) {
-		t.Parallel()
-		val, err := NewAccountTaxIdentifierTaxIDTypeFromString("am_tin")
-		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, AccountTaxIdentifierTaxIDType("am_tin"), val, "enum value should match expected wire value")
-	})
-
-	t.Run("NewFromString_aw_tin", func(t *testing.T) {
-		t.Parallel()
-		val, err := NewAccountTaxIdentifierTaxIDTypeFromString("aw_tin")
-		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, AccountTaxIdentifierTaxIDType("aw_tin"), val, "enum value should match expected wire value")
-	})
-
-	t.Run("NewFromString_au_abn", func(t *testing.T) {
-		t.Parallel()
-		val, err := NewAccountTaxIdentifierTaxIDTypeFromString("au_abn")
-		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, AccountTaxIdentifierTaxIDType("au_abn"), val, "enum value should match expected wire value")
-	})
-
-	t.Run("NewFromString_au_arn", func(t *testing.T) {
-		t.Parallel()
-		val, err := NewAccountTaxIdentifierTaxIDTypeFromString("au_arn")
-		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, AccountTaxIdentifierTaxIDType("au_arn"), val, "enum value should match expected wire value")
-	})
-
-	t.Run("NewFromString_eu_vat", func(t *testing.T) {
-		t.Parallel()
-		val, err := NewAccountTaxIdentifierTaxIDTypeFromString("eu_vat")
-		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, AccountTaxIdentifierTaxIDType("eu_vat"), val, "enum value should match expected wire value")
-	})
-
-	t.Run("NewFromString_az_tin", func(t *testing.T) {
-		t.Parallel()
-		val, err := NewAccountTaxIdentifierTaxIDTypeFromString("az_tin")
-		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, AccountTaxIdentifierTaxIDType("az_tin"), val, "enum value should match expected wire value")
-	})
-
-	t.Run("NewFromString_bs_tin", func(t *testing.T) {
-		t.Parallel()
-		val, err := NewAccountTaxIdentifierTaxIDTypeFromString("bs_tin")
-		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, AccountTaxIdentifierTaxIDType("bs_tin"), val, "enum value should match expected wire value")
-	})
-
-	t.Run("NewFromString_bh_vat", func(t *testing.T) {
-		t.Parallel()
-		val, err := NewAccountTaxIdentifierTaxIDTypeFromString("bh_vat")
-		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, AccountTaxIdentifierTaxIDType("bh_vat"), val, "enum value should match expected wire value")
-	})
-
-	t.Run("NewFromString_bd_bin", func(t *testing.T) {
-		t.Parallel()
-		val, err := NewAccountTaxIdentifierTaxIDTypeFromString("bd_bin")
-		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, AccountTaxIdentifierTaxIDType("bd_bin"), val, "enum value should match expected wire value")
-	})
-
-	t.Run("NewFromString_bb_tin", func(t *testing.T) {
-		t.Parallel()
-		val, err := NewAccountTaxIdentifierTaxIDTypeFromString("bb_tin")
-		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, AccountTaxIdentifierTaxIDType("bb_tin"), val, "enum value should match expected wire value")
-	})
-
-	t.Run("NewFromString_by_tin", func(t *testing.T) {
-		t.Parallel()
-		val, err := NewAccountTaxIdentifierTaxIDTypeFromString("by_tin")
-		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, AccountTaxIdentifierTaxIDType("by_tin"), val, "enum value should match expected wire value")
-	})
-
-	t.Run("NewFromString_bj_ifu", func(t *testing.T) {
-		t.Parallel()
-		val, err := NewAccountTaxIdentifierTaxIDTypeFromString("bj_ifu")
-		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, AccountTaxIdentifierTaxIDType("bj_ifu"), val, "enum value should match expected wire value")
-	})
-
-	t.Run("NewFromString_bo_tin", func(t *testing.T) {
-		t.Parallel()
-		val, err := NewAccountTaxIdentifierTaxIDTypeFromString("bo_tin")
-		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, AccountTaxIdentifierTaxIDType("bo_tin"), val, "enum value should match expected wire value")
-	})
-
-	t.Run("NewFromString_ba_tin", func(t *testing.T) {
-		t.Parallel()
-		val, err := NewAccountTaxIdentifierTaxIDTypeFromString("ba_tin")
-		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, AccountTaxIdentifierTaxIDType("ba_tin"), val, "enum value should match expected wire value")
-	})
-
-	t.Run("NewFromString_br_cnpj", func(t *testing.T) {
-		t.Parallel()
-		val, err := NewAccountTaxIdentifierTaxIDTypeFromString("br_cnpj")
-		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, AccountTaxIdentifierTaxIDType("br_cnpj"), val, "enum value should match expected wire value")
-	})
-
-	t.Run("NewFromString_br_cpf", func(t *testing.T) {
-		t.Parallel()
-		val, err := NewAccountTaxIdentifierTaxIDTypeFromString("br_cpf")
-		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, AccountTaxIdentifierTaxIDType("br_cpf"), val, "enum value should match expected wire value")
-	})
-
-	t.Run("NewFromString_bg_uic", func(t *testing.T) {
-		t.Parallel()
-		val, err := NewAccountTaxIdentifierTaxIDTypeFromString("bg_uic")
-		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, AccountTaxIdentifierTaxIDType("bg_uic"), val, "enum value should match expected wire value")
-	})
-
-	t.Run("NewFromString_bf_ifu", func(t *testing.T) {
-		t.Parallel()
-		val, err := NewAccountTaxIdentifierTaxIDTypeFromString("bf_ifu")
-		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, AccountTaxIdentifierTaxIDType("bf_ifu"), val, "enum value should match expected wire value")
-	})
-
-	t.Run("NewFromString_kh_tin", func(t *testing.T) {
-		t.Parallel()
-		val, err := NewAccountTaxIdentifierTaxIDTypeFromString("kh_tin")
-		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, AccountTaxIdentifierTaxIDType("kh_tin"), val, "enum value should match expected wire value")
-	})
-
-	t.Run("NewFromString_cm_niu", func(t *testing.T) {
-		t.Parallel()
-		val, err := NewAccountTaxIdentifierTaxIDTypeFromString("cm_niu")
-		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, AccountTaxIdentifierTaxIDType("cm_niu"), val, "enum value should match expected wire value")
-	})
-
-	t.Run("NewFromString_ca_bn", func(t *testing.T) {
-		t.Parallel()
-		val, err := NewAccountTaxIdentifierTaxIDTypeFromString("ca_bn")
-		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, AccountTaxIdentifierTaxIDType("ca_bn"), val, "enum value should match expected wire value")
-	})
-
-	t.Run("NewFromString_ca_gst_hst", func(t *testing.T) {
-		t.Parallel()
-		val, err := NewAccountTaxIdentifierTaxIDTypeFromString("ca_gst_hst")
-		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, AccountTaxIdentifierTaxIDType("ca_gst_hst"), val, "enum value should match expected wire value")
-	})
-
-	t.Run("NewFromString_ca_pst_bc", func(t *testing.T) {
-		t.Parallel()
-		val, err := NewAccountTaxIdentifierTaxIDTypeFromString("ca_pst_bc")
-		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, AccountTaxIdentifierTaxIDType("ca_pst_bc"), val, "enum value should match expected wire value")
-	})
-
-	t.Run("NewFromString_ca_pst_mb", func(t *testing.T) {
-		t.Parallel()
-		val, err := NewAccountTaxIdentifierTaxIDTypeFromString("ca_pst_mb")
-		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, AccountTaxIdentifierTaxIDType("ca_pst_mb"), val, "enum value should match expected wire value")
-	})
-
-	t.Run("NewFromString_ca_pst_sk", func(t *testing.T) {
-		t.Parallel()
-		val, err := NewAccountTaxIdentifierTaxIDTypeFromString("ca_pst_sk")
-		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, AccountTaxIdentifierTaxIDType("ca_pst_sk"), val, "enum value should match expected wire value")
-	})
-
-	t.Run("NewFromString_ca_qst", func(t *testing.T) {
-		t.Parallel()
-		val, err := NewAccountTaxIdentifierTaxIDTypeFromString("ca_qst")
-		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, AccountTaxIdentifierTaxIDType("ca_qst"), val, "enum value should match expected wire value")
-	})
-
-	t.Run("NewFromString_cv_nif", func(t *testing.T) {
-		t.Parallel()
-		val, err := NewAccountTaxIdentifierTaxIDTypeFromString("cv_nif")
-		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, AccountTaxIdentifierTaxIDType("cv_nif"), val, "enum value should match expected wire value")
-	})
-
-	t.Run("NewFromString_cl_tin", func(t *testing.T) {
-		t.Parallel()
-		val, err := NewAccountTaxIdentifierTaxIDTypeFromString("cl_tin")
-		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, AccountTaxIdentifierTaxIDType("cl_tin"), val, "enum value should match expected wire value")
-	})
-
-	t.Run("NewFromString_cn_tin", func(t *testing.T) {
-		t.Parallel()
-		val, err := NewAccountTaxIdentifierTaxIDTypeFromString("cn_tin")
-		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, AccountTaxIdentifierTaxIDType("cn_tin"), val, "enum value should match expected wire value")
-	})
-
-	t.Run("NewFromString_co_nit", func(t *testing.T) {
-		t.Parallel()
-		val, err := NewAccountTaxIdentifierTaxIDTypeFromString("co_nit")
-		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, AccountTaxIdentifierTaxIDType("co_nit"), val, "enum value should match expected wire value")
-	})
-
-	t.Run("NewFromString_cd_nif", func(t *testing.T) {
-		t.Parallel()
-		val, err := NewAccountTaxIdentifierTaxIDTypeFromString("cd_nif")
-		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, AccountTaxIdentifierTaxIDType("cd_nif"), val, "enum value should match expected wire value")
-	})
-
-	t.Run("NewFromString_cr_tin", func(t *testing.T) {
-		t.Parallel()
-		val, err := NewAccountTaxIdentifierTaxIDTypeFromString("cr_tin")
-		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, AccountTaxIdentifierTaxIDType("cr_tin"), val, "enum value should match expected wire value")
-	})
-
-	t.Run("NewFromString_hr_oib", func(t *testing.T) {
-		t.Parallel()
-		val, err := NewAccountTaxIdentifierTaxIDTypeFromString("hr_oib")
-		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, AccountTaxIdentifierTaxIDType("hr_oib"), val, "enum value should match expected wire value")
-	})
-
-	t.Run("NewFromString_do_rcn", func(t *testing.T) {
-		t.Parallel()
-		val, err := NewAccountTaxIdentifierTaxIDTypeFromString("do_rcn")
-		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, AccountTaxIdentifierTaxIDType("do_rcn"), val, "enum value should match expected wire value")
-	})
-
-	t.Run("NewFromString_ec_ruc", func(t *testing.T) {
-		t.Parallel()
-		val, err := NewAccountTaxIdentifierTaxIDTypeFromString("ec_ruc")
-		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, AccountTaxIdentifierTaxIDType("ec_ruc"), val, "enum value should match expected wire value")
-	})
-
-	t.Run("NewFromString_eg_tin", func(t *testing.T) {
-		t.Parallel()
-		val, err := NewAccountTaxIdentifierTaxIDTypeFromString("eg_tin")
-		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, AccountTaxIdentifierTaxIDType("eg_tin"), val, "enum value should match expected wire value")
-	})
-
-	t.Run("NewFromString_sv_nit", func(t *testing.T) {
-		t.Parallel()
-		val, err := NewAccountTaxIdentifierTaxIDTypeFromString("sv_nit")
-		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, AccountTaxIdentifierTaxIDType("sv_nit"), val, "enum value should match expected wire value")
-	})
-
-	t.Run("NewFromString_et_tin", func(t *testing.T) {
-		t.Parallel()
-		val, err := NewAccountTaxIdentifierTaxIDTypeFromString("et_tin")
-		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, AccountTaxIdentifierTaxIDType("et_tin"), val, "enum value should match expected wire value")
-	})
-
-	t.Run("NewFromString_eu_oss_vat", func(t *testing.T) {
-		t.Parallel()
-		val, err := NewAccountTaxIdentifierTaxIDTypeFromString("eu_oss_vat")
-		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, AccountTaxIdentifierTaxIDType("eu_oss_vat"), val, "enum value should match expected wire value")
-	})
-
-	t.Run("NewFromString_ge_vat", func(t *testing.T) {
-		t.Parallel()
-		val, err := NewAccountTaxIdentifierTaxIDTypeFromString("ge_vat")
-		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, AccountTaxIdentifierTaxIDType("ge_vat"), val, "enum value should match expected wire value")
-	})
-
-	t.Run("NewFromString_gh_tin", func(t *testing.T) {
-		t.Parallel()
-		val, err := NewAccountTaxIdentifierTaxIDTypeFromString("gh_tin")
-		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, AccountTaxIdentifierTaxIDType("gh_tin"), val, "enum value should match expected wire value")
-	})
-
-	t.Run("NewFromString_de_stn", func(t *testing.T) {
-		t.Parallel()
-		val, err := NewAccountTaxIdentifierTaxIDTypeFromString("de_stn")
-		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, AccountTaxIdentifierTaxIDType("de_stn"), val, "enum value should match expected wire value")
-	})
-
-	t.Run("NewFromString_gb_vat", func(t *testing.T) {
-		t.Parallel()
-		val, err := NewAccountTaxIdentifierTaxIDTypeFromString("gb_vat")
-		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, AccountTaxIdentifierTaxIDType("gb_vat"), val, "enum value should match expected wire value")
-	})
-
-	t.Run("NewFromString_gn_nif", func(t *testing.T) {
-		t.Parallel()
-		val, err := NewAccountTaxIdentifierTaxIDTypeFromString("gn_nif")
-		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, AccountTaxIdentifierTaxIDType("gn_nif"), val, "enum value should match expected wire value")
-	})
-
-	t.Run("NewFromString_hk_br", func(t *testing.T) {
-		t.Parallel()
-		val, err := NewAccountTaxIdentifierTaxIDTypeFromString("hk_br")
-		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, AccountTaxIdentifierTaxIDType("hk_br"), val, "enum value should match expected wire value")
-	})
-
-	t.Run("NewFromString_hu_tin", func(t *testing.T) {
-		t.Parallel()
-		val, err := NewAccountTaxIdentifierTaxIDTypeFromString("hu_tin")
-		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, AccountTaxIdentifierTaxIDType("hu_tin"), val, "enum value should match expected wire value")
-	})
-
-	t.Run("NewFromString_is_vat", func(t *testing.T) {
-		t.Parallel()
-		val, err := NewAccountTaxIdentifierTaxIDTypeFromString("is_vat")
-		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, AccountTaxIdentifierTaxIDType("is_vat"), val, "enum value should match expected wire value")
-	})
-
-	t.Run("NewFromString_in_gst", func(t *testing.T) {
-		t.Parallel()
-		val, err := NewAccountTaxIdentifierTaxIDTypeFromString("in_gst")
-		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, AccountTaxIdentifierTaxIDType("in_gst"), val, "enum value should match expected wire value")
-	})
-
-	t.Run("NewFromString_id_npwp", func(t *testing.T) {
-		t.Parallel()
-		val, err := NewAccountTaxIdentifierTaxIDTypeFromString("id_npwp")
-		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, AccountTaxIdentifierTaxIDType("id_npwp"), val, "enum value should match expected wire value")
-	})
-
-	t.Run("NewFromString_il_vat", func(t *testing.T) {
-		t.Parallel()
-		val, err := NewAccountTaxIdentifierTaxIDTypeFromString("il_vat")
-		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, AccountTaxIdentifierTaxIDType("il_vat"), val, "enum value should match expected wire value")
-	})
-
-	t.Run("NewFromString_jp_cn", func(t *testing.T) {
-		t.Parallel()
-		val, err := NewAccountTaxIdentifierTaxIDTypeFromString("jp_cn")
-		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, AccountTaxIdentifierTaxIDType("jp_cn"), val, "enum value should match expected wire value")
-	})
-
-	t.Run("NewFromString_jp_rn", func(t *testing.T) {
-		t.Parallel()
-		val, err := NewAccountTaxIdentifierTaxIDTypeFromString("jp_rn")
-		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, AccountTaxIdentifierTaxIDType("jp_rn"), val, "enum value should match expected wire value")
-	})
-
-	t.Run("NewFromString_jp_trn", func(t *testing.T) {
-		t.Parallel()
-		val, err := NewAccountTaxIdentifierTaxIDTypeFromString("jp_trn")
-		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, AccountTaxIdentifierTaxIDType("jp_trn"), val, "enum value should match expected wire value")
-	})
-
-	t.Run("NewFromString_kz_bin", func(t *testing.T) {
-		t.Parallel()
-		val, err := NewAccountTaxIdentifierTaxIDTypeFromString("kz_bin")
-		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, AccountTaxIdentifierTaxIDType("kz_bin"), val, "enum value should match expected wire value")
-	})
-
-	t.Run("NewFromString_ke_pin", func(t *testing.T) {
-		t.Parallel()
-		val, err := NewAccountTaxIdentifierTaxIDTypeFromString("ke_pin")
-		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, AccountTaxIdentifierTaxIDType("ke_pin"), val, "enum value should match expected wire value")
-	})
-
-	t.Run("NewFromString_kg_tin", func(t *testing.T) {
-		t.Parallel()
-		val, err := NewAccountTaxIdentifierTaxIDTypeFromString("kg_tin")
-		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, AccountTaxIdentifierTaxIDType("kg_tin"), val, "enum value should match expected wire value")
-	})
-
-	t.Run("NewFromString_la_tin", func(t *testing.T) {
-		t.Parallel()
-		val, err := NewAccountTaxIdentifierTaxIDTypeFromString("la_tin")
-		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, AccountTaxIdentifierTaxIDType("la_tin"), val, "enum value should match expected wire value")
-	})
-
-	t.Run("NewFromString_li_uid", func(t *testing.T) {
-		t.Parallel()
-		val, err := NewAccountTaxIdentifierTaxIDTypeFromString("li_uid")
-		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, AccountTaxIdentifierTaxIDType("li_uid"), val, "enum value should match expected wire value")
-	})
-
-	t.Run("NewFromString_li_vat", func(t *testing.T) {
-		t.Parallel()
-		val, err := NewAccountTaxIdentifierTaxIDTypeFromString("li_vat")
-		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, AccountTaxIdentifierTaxIDType("li_vat"), val, "enum value should match expected wire value")
-	})
-
-	t.Run("NewFromString_my_frp", func(t *testing.T) {
-		t.Parallel()
-		val, err := NewAccountTaxIdentifierTaxIDTypeFromString("my_frp")
-		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, AccountTaxIdentifierTaxIDType("my_frp"), val, "enum value should match expected wire value")
-	})
-
-	t.Run("NewFromString_my_itn", func(t *testing.T) {
-		t.Parallel()
-		val, err := NewAccountTaxIdentifierTaxIDTypeFromString("my_itn")
-		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, AccountTaxIdentifierTaxIDType("my_itn"), val, "enum value should match expected wire value")
-	})
-
-	t.Run("NewFromString_my_sst", func(t *testing.T) {
-		t.Parallel()
-		val, err := NewAccountTaxIdentifierTaxIDTypeFromString("my_sst")
-		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, AccountTaxIdentifierTaxIDType("my_sst"), val, "enum value should match expected wire value")
-	})
-
-	t.Run("NewFromString_mr_nif", func(t *testing.T) {
-		t.Parallel()
-		val, err := NewAccountTaxIdentifierTaxIDTypeFromString("mr_nif")
-		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, AccountTaxIdentifierTaxIDType("mr_nif"), val, "enum value should match expected wire value")
-	})
-
-	t.Run("NewFromString_mx_rfc", func(t *testing.T) {
-		t.Parallel()
-		val, err := NewAccountTaxIdentifierTaxIDTypeFromString("mx_rfc")
-		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, AccountTaxIdentifierTaxIDType("mx_rfc"), val, "enum value should match expected wire value")
-	})
-
-	t.Run("NewFromString_md_vat", func(t *testing.T) {
-		t.Parallel()
-		val, err := NewAccountTaxIdentifierTaxIDTypeFromString("md_vat")
-		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, AccountTaxIdentifierTaxIDType("md_vat"), val, "enum value should match expected wire value")
-	})
-
-	t.Run("NewFromString_me_pib", func(t *testing.T) {
-		t.Parallel()
-		val, err := NewAccountTaxIdentifierTaxIDTypeFromString("me_pib")
-		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, AccountTaxIdentifierTaxIDType("me_pib"), val, "enum value should match expected wire value")
-	})
-
-	t.Run("NewFromString_ma_vat", func(t *testing.T) {
-		t.Parallel()
-		val, err := NewAccountTaxIdentifierTaxIDTypeFromString("ma_vat")
-		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, AccountTaxIdentifierTaxIDType("ma_vat"), val, "enum value should match expected wire value")
-	})
-
-	t.Run("NewFromString_np_pan", func(t *testing.T) {
-		t.Parallel()
-		val, err := NewAccountTaxIdentifierTaxIDTypeFromString("np_pan")
-		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, AccountTaxIdentifierTaxIDType("np_pan"), val, "enum value should match expected wire value")
-	})
-
-	t.Run("NewFromString_nz_gst", func(t *testing.T) {
-		t.Parallel()
-		val, err := NewAccountTaxIdentifierTaxIDTypeFromString("nz_gst")
-		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, AccountTaxIdentifierTaxIDType("nz_gst"), val, "enum value should match expected wire value")
-	})
-
-	t.Run("NewFromString_ng_tin", func(t *testing.T) {
-		t.Parallel()
-		val, err := NewAccountTaxIdentifierTaxIDTypeFromString("ng_tin")
-		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, AccountTaxIdentifierTaxIDType("ng_tin"), val, "enum value should match expected wire value")
-	})
-
-	t.Run("NewFromString_mk_vat", func(t *testing.T) {
-		t.Parallel()
-		val, err := NewAccountTaxIdentifierTaxIDTypeFromString("mk_vat")
-		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, AccountTaxIdentifierTaxIDType("mk_vat"), val, "enum value should match expected wire value")
-	})
-
-	t.Run("NewFromString_no_vat", func(t *testing.T) {
-		t.Parallel()
-		val, err := NewAccountTaxIdentifierTaxIDTypeFromString("no_vat")
-		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, AccountTaxIdentifierTaxIDType("no_vat"), val, "enum value should match expected wire value")
-	})
-
-	t.Run("NewFromString_no_voec", func(t *testing.T) {
-		t.Parallel()
-		val, err := NewAccountTaxIdentifierTaxIDTypeFromString("no_voec")
-		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, AccountTaxIdentifierTaxIDType("no_voec"), val, "enum value should match expected wire value")
-	})
-
-	t.Run("NewFromString_om_vat", func(t *testing.T) {
-		t.Parallel()
-		val, err := NewAccountTaxIdentifierTaxIDTypeFromString("om_vat")
-		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, AccountTaxIdentifierTaxIDType("om_vat"), val, "enum value should match expected wire value")
-	})
-
-	t.Run("NewFromString_pe_ruc", func(t *testing.T) {
-		t.Parallel()
-		val, err := NewAccountTaxIdentifierTaxIDTypeFromString("pe_ruc")
-		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, AccountTaxIdentifierTaxIDType("pe_ruc"), val, "enum value should match expected wire value")
-	})
-
-	t.Run("NewFromString_ph_tin", func(t *testing.T) {
-		t.Parallel()
-		val, err := NewAccountTaxIdentifierTaxIDTypeFromString("ph_tin")
-		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, AccountTaxIdentifierTaxIDType("ph_tin"), val, "enum value should match expected wire value")
-	})
-
-	t.Run("NewFromString_pl_nip", func(t *testing.T) {
-		t.Parallel()
-		val, err := NewAccountTaxIdentifierTaxIDTypeFromString("pl_nip")
-		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, AccountTaxIdentifierTaxIDType("pl_nip"), val, "enum value should match expected wire value")
-	})
-
-	t.Run("NewFromString_ro_tin", func(t *testing.T) {
-		t.Parallel()
-		val, err := NewAccountTaxIdentifierTaxIDTypeFromString("ro_tin")
-		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, AccountTaxIdentifierTaxIDType("ro_tin"), val, "enum value should match expected wire value")
-	})
-
-	t.Run("NewFromString_ru_inn", func(t *testing.T) {
-		t.Parallel()
-		val, err := NewAccountTaxIdentifierTaxIDTypeFromString("ru_inn")
-		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, AccountTaxIdentifierTaxIDType("ru_inn"), val, "enum value should match expected wire value")
-	})
-
-	t.Run("NewFromString_ru_kpp", func(t *testing.T) {
-		t.Parallel()
-		val, err := NewAccountTaxIdentifierTaxIDTypeFromString("ru_kpp")
-		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, AccountTaxIdentifierTaxIDType("ru_kpp"), val, "enum value should match expected wire value")
-	})
-
-	t.Run("NewFromString_sa_vat", func(t *testing.T) {
-		t.Parallel()
-		val, err := NewAccountTaxIdentifierTaxIDTypeFromString("sa_vat")
-		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, AccountTaxIdentifierTaxIDType("sa_vat"), val, "enum value should match expected wire value")
-	})
-
-	t.Run("NewFromString_sn_ninea", func(t *testing.T) {
-		t.Parallel()
-		val, err := NewAccountTaxIdentifierTaxIDTypeFromString("sn_ninea")
-		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, AccountTaxIdentifierTaxIDType("sn_ninea"), val, "enum value should match expected wire value")
-	})
-
-	t.Run("NewFromString_rs_pib", func(t *testing.T) {
-		t.Parallel()
-		val, err := NewAccountTaxIdentifierTaxIDTypeFromString("rs_pib")
-		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, AccountTaxIdentifierTaxIDType("rs_pib"), val, "enum value should match expected wire value")
-	})
-
-	t.Run("NewFromString_sg_gst", func(t *testing.T) {
-		t.Parallel()
-		val, err := NewAccountTaxIdentifierTaxIDTypeFromString("sg_gst")
-		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, AccountTaxIdentifierTaxIDType("sg_gst"), val, "enum value should match expected wire value")
-	})
-
-	t.Run("NewFromString_sg_uen", func(t *testing.T) {
-		t.Parallel()
-		val, err := NewAccountTaxIdentifierTaxIDTypeFromString("sg_uen")
-		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, AccountTaxIdentifierTaxIDType("sg_uen"), val, "enum value should match expected wire value")
-	})
-
-	t.Run("NewFromString_si_tin", func(t *testing.T) {
-		t.Parallel()
-		val, err := NewAccountTaxIdentifierTaxIDTypeFromString("si_tin")
-		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, AccountTaxIdentifierTaxIDType("si_tin"), val, "enum value should match expected wire value")
-	})
-
-	t.Run("NewFromString_za_vat", func(t *testing.T) {
-		t.Parallel()
-		val, err := NewAccountTaxIdentifierTaxIDTypeFromString("za_vat")
-		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, AccountTaxIdentifierTaxIDType("za_vat"), val, "enum value should match expected wire value")
-	})
-
-	t.Run("NewFromString_kr_brn", func(t *testing.T) {
-		t.Parallel()
-		val, err := NewAccountTaxIdentifierTaxIDTypeFromString("kr_brn")
-		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, AccountTaxIdentifierTaxIDType("kr_brn"), val, "enum value should match expected wire value")
-	})
-
-	t.Run("NewFromString_es_cif", func(t *testing.T) {
-		t.Parallel()
-		val, err := NewAccountTaxIdentifierTaxIDTypeFromString("es_cif")
-		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, AccountTaxIdentifierTaxIDType("es_cif"), val, "enum value should match expected wire value")
-	})
-
-	t.Run("NewFromString_ch_uid", func(t *testing.T) {
-		t.Parallel()
-		val, err := NewAccountTaxIdentifierTaxIDTypeFromString("ch_uid")
-		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, AccountTaxIdentifierTaxIDType("ch_uid"), val, "enum value should match expected wire value")
-	})
-
-	t.Run("NewFromString_ch_vat", func(t *testing.T) {
-		t.Parallel()
-		val, err := NewAccountTaxIdentifierTaxIDTypeFromString("ch_vat")
-		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, AccountTaxIdentifierTaxIDType("ch_vat"), val, "enum value should match expected wire value")
-	})
-
-	t.Run("NewFromString_tw_vat", func(t *testing.T) {
-		t.Parallel()
-		val, err := NewAccountTaxIdentifierTaxIDTypeFromString("tw_vat")
-		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, AccountTaxIdentifierTaxIDType("tw_vat"), val, "enum value should match expected wire value")
-	})
-
-	t.Run("NewFromString_tj_tin", func(t *testing.T) {
-		t.Parallel()
-		val, err := NewAccountTaxIdentifierTaxIDTypeFromString("tj_tin")
-		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, AccountTaxIdentifierTaxIDType("tj_tin"), val, "enum value should match expected wire value")
-	})
-
-	t.Run("NewFromString_tz_vat", func(t *testing.T) {
-		t.Parallel()
-		val, err := NewAccountTaxIdentifierTaxIDTypeFromString("tz_vat")
-		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, AccountTaxIdentifierTaxIDType("tz_vat"), val, "enum value should match expected wire value")
-	})
-
-	t.Run("NewFromString_th_vat", func(t *testing.T) {
-		t.Parallel()
-		val, err := NewAccountTaxIdentifierTaxIDTypeFromString("th_vat")
-		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, AccountTaxIdentifierTaxIDType("th_vat"), val, "enum value should match expected wire value")
-	})
-
-	t.Run("NewFromString_tr_tin", func(t *testing.T) {
-		t.Parallel()
-		val, err := NewAccountTaxIdentifierTaxIDTypeFromString("tr_tin")
-		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, AccountTaxIdentifierTaxIDType("tr_tin"), val, "enum value should match expected wire value")
-	})
-
-	t.Run("NewFromString_ug_tin", func(t *testing.T) {
-		t.Parallel()
-		val, err := NewAccountTaxIdentifierTaxIDTypeFromString("ug_tin")
-		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, AccountTaxIdentifierTaxIDType("ug_tin"), val, "enum value should match expected wire value")
-	})
-
-	t.Run("NewFromString_ua_vat", func(t *testing.T) {
-		t.Parallel()
-		val, err := NewAccountTaxIdentifierTaxIDTypeFromString("ua_vat")
-		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, AccountTaxIdentifierTaxIDType("ua_vat"), val, "enum value should match expected wire value")
-	})
-
-	t.Run("NewFromString_ae_trn", func(t *testing.T) {
-		t.Parallel()
-		val, err := NewAccountTaxIdentifierTaxIDTypeFromString("ae_trn")
-		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, AccountTaxIdentifierTaxIDType("ae_trn"), val, "enum value should match expected wire value")
-	})
-
-	t.Run("NewFromString_us_ein", func(t *testing.T) {
-		t.Parallel()
-		val, err := NewAccountTaxIdentifierTaxIDTypeFromString("us_ein")
-		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, AccountTaxIdentifierTaxIDType("us_ein"), val, "enum value should match expected wire value")
-	})
-
-	t.Run("NewFromString_uy_ruc", func(t *testing.T) {
-		t.Parallel()
-		val, err := NewAccountTaxIdentifierTaxIDTypeFromString("uy_ruc")
-		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, AccountTaxIdentifierTaxIDType("uy_ruc"), val, "enum value should match expected wire value")
-	})
-
-	t.Run("NewFromString_uz_tin", func(t *testing.T) {
-		t.Parallel()
-		val, err := NewAccountTaxIdentifierTaxIDTypeFromString("uz_tin")
-		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, AccountTaxIdentifierTaxIDType("uz_tin"), val, "enum value should match expected wire value")
-	})
-
-	t.Run("NewFromString_uz_vat", func(t *testing.T) {
-		t.Parallel()
-		val, err := NewAccountTaxIdentifierTaxIDTypeFromString("uz_vat")
-		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, AccountTaxIdentifierTaxIDType("uz_vat"), val, "enum value should match expected wire value")
-	})
-
-	t.Run("NewFromString_ve_rif", func(t *testing.T) {
-		t.Parallel()
-		val, err := NewAccountTaxIdentifierTaxIDTypeFromString("ve_rif")
-		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, AccountTaxIdentifierTaxIDType("ve_rif"), val, "enum value should match expected wire value")
-	})
-
-	t.Run("NewFromString_vn_tin", func(t *testing.T) {
-		t.Parallel()
-		val, err := NewAccountTaxIdentifierTaxIDTypeFromString("vn_tin")
-		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, AccountTaxIdentifierTaxIDType("vn_tin"), val, "enum value should match expected wire value")
-	})
-
-	t.Run("NewFromString_zm_tin", func(t *testing.T) {
-		t.Parallel()
-		val, err := NewAccountTaxIdentifierTaxIDTypeFromString("zm_tin")
-		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, AccountTaxIdentifierTaxIDType("zm_tin"), val, "enum value should match expected wire value")
-	})
-
-	t.Run("NewFromString_zw_tin", func(t *testing.T) {
-		t.Parallel()
-		val, err := NewAccountTaxIdentifierTaxIDTypeFromString("zw_tin")
-		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, AccountTaxIdentifierTaxIDType("zw_tin"), val, "enum value should match expected wire value")
-	})
-
-	t.Run("NewFromString_sr_fin", func(t *testing.T) {
-		t.Parallel()
-		val, err := NewAccountTaxIdentifierTaxIDTypeFromString("sr_fin")
-		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, AccountTaxIdentifierTaxIDType("sr_fin"), val, "enum value should match expected wire value")
-	})
-
-	t.Run("NewFromString_xi_vat", func(t *testing.T) {
-		t.Parallel()
-		val, err := NewAccountTaxIdentifierTaxIDTypeFromString("xi_vat")
-		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, AccountTaxIdentifierTaxIDType("xi_vat"), val, "enum value should match expected wire value")
+		assert.Equal(t, AccountTaxPriceBehavior("exclusive"), val, "enum value should match expected wire value")
 	})
 
 	t.Run("NewFromString_Invalid", func(t *testing.T) {
-		_, err := NewAccountTaxIdentifierTaxIDTypeFromString("invalid_value_that_does_not_exist")
+		_, err := NewAccountTaxPriceBehaviorFromString("invalid_value_that_does_not_exist")
 		assert.Error(t, err)
 	})
 
 	t.Run("Ptr", func(t *testing.T) {
-		val, err := NewAccountTaxIdentifierTaxIDTypeFromString("ad_nrt")
+		val, err := NewAccountTaxPriceBehaviorFromString("inclusive")
+		assert.NoError(t, err)
+		ptr := val.Ptr()
+		assert.NotNil(t, ptr)
+		assert.Equal(t, val, *ptr)
+	})
+}
+
+func TestEnumAccountTaxRegistrationType(t *testing.T) {
+	t.Run("NewFromString_ad_nrt", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountTaxRegistrationTypeFromString("ad_nrt")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountTaxRegistrationType("ad_nrt"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_ao_tin", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountTaxRegistrationTypeFromString("ao_tin")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountTaxRegistrationType("ao_tin"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_ar_cuit", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountTaxRegistrationTypeFromString("ar_cuit")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountTaxRegistrationType("ar_cuit"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_al_tin", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountTaxRegistrationTypeFromString("al_tin")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountTaxRegistrationType("al_tin"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_am_tin", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountTaxRegistrationTypeFromString("am_tin")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountTaxRegistrationType("am_tin"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_aw_tin", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountTaxRegistrationTypeFromString("aw_tin")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountTaxRegistrationType("aw_tin"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_au_abn", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountTaxRegistrationTypeFromString("au_abn")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountTaxRegistrationType("au_abn"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_au_arn", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountTaxRegistrationTypeFromString("au_arn")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountTaxRegistrationType("au_arn"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_eu_vat", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountTaxRegistrationTypeFromString("eu_vat")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountTaxRegistrationType("eu_vat"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_az_tin", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountTaxRegistrationTypeFromString("az_tin")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountTaxRegistrationType("az_tin"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_bs_tin", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountTaxRegistrationTypeFromString("bs_tin")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountTaxRegistrationType("bs_tin"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_bh_vat", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountTaxRegistrationTypeFromString("bh_vat")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountTaxRegistrationType("bh_vat"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_bd_bin", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountTaxRegistrationTypeFromString("bd_bin")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountTaxRegistrationType("bd_bin"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_bb_tin", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountTaxRegistrationTypeFromString("bb_tin")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountTaxRegistrationType("bb_tin"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_by_tin", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountTaxRegistrationTypeFromString("by_tin")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountTaxRegistrationType("by_tin"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_bj_ifu", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountTaxRegistrationTypeFromString("bj_ifu")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountTaxRegistrationType("bj_ifu"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_bo_tin", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountTaxRegistrationTypeFromString("bo_tin")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountTaxRegistrationType("bo_tin"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_ba_tin", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountTaxRegistrationTypeFromString("ba_tin")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountTaxRegistrationType("ba_tin"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_br_cnpj", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountTaxRegistrationTypeFromString("br_cnpj")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountTaxRegistrationType("br_cnpj"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_br_cpf", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountTaxRegistrationTypeFromString("br_cpf")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountTaxRegistrationType("br_cpf"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_bg_uic", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountTaxRegistrationTypeFromString("bg_uic")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountTaxRegistrationType("bg_uic"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_bf_ifu", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountTaxRegistrationTypeFromString("bf_ifu")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountTaxRegistrationType("bf_ifu"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_kh_tin", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountTaxRegistrationTypeFromString("kh_tin")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountTaxRegistrationType("kh_tin"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_cm_niu", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountTaxRegistrationTypeFromString("cm_niu")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountTaxRegistrationType("cm_niu"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_ca_bn", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountTaxRegistrationTypeFromString("ca_bn")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountTaxRegistrationType("ca_bn"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_ca_gst_hst", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountTaxRegistrationTypeFromString("ca_gst_hst")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountTaxRegistrationType("ca_gst_hst"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_ca_pst_bc", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountTaxRegistrationTypeFromString("ca_pst_bc")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountTaxRegistrationType("ca_pst_bc"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_ca_pst_mb", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountTaxRegistrationTypeFromString("ca_pst_mb")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountTaxRegistrationType("ca_pst_mb"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_ca_pst_sk", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountTaxRegistrationTypeFromString("ca_pst_sk")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountTaxRegistrationType("ca_pst_sk"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_ca_qst", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountTaxRegistrationTypeFromString("ca_qst")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountTaxRegistrationType("ca_qst"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_cv_nif", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountTaxRegistrationTypeFromString("cv_nif")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountTaxRegistrationType("cv_nif"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_cl_tin", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountTaxRegistrationTypeFromString("cl_tin")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountTaxRegistrationType("cl_tin"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_cn_tin", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountTaxRegistrationTypeFromString("cn_tin")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountTaxRegistrationType("cn_tin"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_co_nit", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountTaxRegistrationTypeFromString("co_nit")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountTaxRegistrationType("co_nit"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_cd_nif", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountTaxRegistrationTypeFromString("cd_nif")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountTaxRegistrationType("cd_nif"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_cr_tin", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountTaxRegistrationTypeFromString("cr_tin")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountTaxRegistrationType("cr_tin"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_hr_oib", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountTaxRegistrationTypeFromString("hr_oib")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountTaxRegistrationType("hr_oib"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_do_rcn", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountTaxRegistrationTypeFromString("do_rcn")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountTaxRegistrationType("do_rcn"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_ec_ruc", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountTaxRegistrationTypeFromString("ec_ruc")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountTaxRegistrationType("ec_ruc"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_eg_tin", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountTaxRegistrationTypeFromString("eg_tin")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountTaxRegistrationType("eg_tin"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_sv_nit", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountTaxRegistrationTypeFromString("sv_nit")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountTaxRegistrationType("sv_nit"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_et_tin", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountTaxRegistrationTypeFromString("et_tin")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountTaxRegistrationType("et_tin"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_eu_oss_vat", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountTaxRegistrationTypeFromString("eu_oss_vat")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountTaxRegistrationType("eu_oss_vat"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_ge_vat", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountTaxRegistrationTypeFromString("ge_vat")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountTaxRegistrationType("ge_vat"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_gh_tin", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountTaxRegistrationTypeFromString("gh_tin")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountTaxRegistrationType("gh_tin"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_de_stn", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountTaxRegistrationTypeFromString("de_stn")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountTaxRegistrationType("de_stn"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_gb_vat", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountTaxRegistrationTypeFromString("gb_vat")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountTaxRegistrationType("gb_vat"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_gn_nif", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountTaxRegistrationTypeFromString("gn_nif")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountTaxRegistrationType("gn_nif"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_hk_br", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountTaxRegistrationTypeFromString("hk_br")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountTaxRegistrationType("hk_br"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_hu_tin", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountTaxRegistrationTypeFromString("hu_tin")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountTaxRegistrationType("hu_tin"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_is_vat", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountTaxRegistrationTypeFromString("is_vat")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountTaxRegistrationType("is_vat"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_in_gst", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountTaxRegistrationTypeFromString("in_gst")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountTaxRegistrationType("in_gst"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_id_npwp", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountTaxRegistrationTypeFromString("id_npwp")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountTaxRegistrationType("id_npwp"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_il_vat", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountTaxRegistrationTypeFromString("il_vat")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountTaxRegistrationType("il_vat"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_jp_cn", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountTaxRegistrationTypeFromString("jp_cn")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountTaxRegistrationType("jp_cn"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_jp_rn", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountTaxRegistrationTypeFromString("jp_rn")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountTaxRegistrationType("jp_rn"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_jp_trn", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountTaxRegistrationTypeFromString("jp_trn")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountTaxRegistrationType("jp_trn"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_kz_bin", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountTaxRegistrationTypeFromString("kz_bin")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountTaxRegistrationType("kz_bin"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_ke_pin", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountTaxRegistrationTypeFromString("ke_pin")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountTaxRegistrationType("ke_pin"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_kg_tin", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountTaxRegistrationTypeFromString("kg_tin")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountTaxRegistrationType("kg_tin"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_la_tin", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountTaxRegistrationTypeFromString("la_tin")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountTaxRegistrationType("la_tin"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_li_uid", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountTaxRegistrationTypeFromString("li_uid")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountTaxRegistrationType("li_uid"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_li_vat", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountTaxRegistrationTypeFromString("li_vat")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountTaxRegistrationType("li_vat"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_my_frp", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountTaxRegistrationTypeFromString("my_frp")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountTaxRegistrationType("my_frp"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_my_itn", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountTaxRegistrationTypeFromString("my_itn")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountTaxRegistrationType("my_itn"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_my_sst", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountTaxRegistrationTypeFromString("my_sst")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountTaxRegistrationType("my_sst"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_mr_nif", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountTaxRegistrationTypeFromString("mr_nif")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountTaxRegistrationType("mr_nif"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_mx_rfc", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountTaxRegistrationTypeFromString("mx_rfc")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountTaxRegistrationType("mx_rfc"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_md_vat", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountTaxRegistrationTypeFromString("md_vat")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountTaxRegistrationType("md_vat"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_me_pib", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountTaxRegistrationTypeFromString("me_pib")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountTaxRegistrationType("me_pib"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_ma_vat", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountTaxRegistrationTypeFromString("ma_vat")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountTaxRegistrationType("ma_vat"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_np_pan", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountTaxRegistrationTypeFromString("np_pan")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountTaxRegistrationType("np_pan"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_nz_gst", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountTaxRegistrationTypeFromString("nz_gst")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountTaxRegistrationType("nz_gst"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_ng_tin", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountTaxRegistrationTypeFromString("ng_tin")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountTaxRegistrationType("ng_tin"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_mk_vat", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountTaxRegistrationTypeFromString("mk_vat")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountTaxRegistrationType("mk_vat"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_no_vat", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountTaxRegistrationTypeFromString("no_vat")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountTaxRegistrationType("no_vat"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_no_voec", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountTaxRegistrationTypeFromString("no_voec")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountTaxRegistrationType("no_voec"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_om_vat", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountTaxRegistrationTypeFromString("om_vat")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountTaxRegistrationType("om_vat"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_pe_ruc", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountTaxRegistrationTypeFromString("pe_ruc")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountTaxRegistrationType("pe_ruc"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_ph_tin", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountTaxRegistrationTypeFromString("ph_tin")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountTaxRegistrationType("ph_tin"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_pl_nip", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountTaxRegistrationTypeFromString("pl_nip")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountTaxRegistrationType("pl_nip"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_ro_tin", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountTaxRegistrationTypeFromString("ro_tin")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountTaxRegistrationType("ro_tin"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_ru_inn", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountTaxRegistrationTypeFromString("ru_inn")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountTaxRegistrationType("ru_inn"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_ru_kpp", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountTaxRegistrationTypeFromString("ru_kpp")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountTaxRegistrationType("ru_kpp"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_sa_vat", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountTaxRegistrationTypeFromString("sa_vat")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountTaxRegistrationType("sa_vat"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_sn_ninea", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountTaxRegistrationTypeFromString("sn_ninea")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountTaxRegistrationType("sn_ninea"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_rs_pib", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountTaxRegistrationTypeFromString("rs_pib")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountTaxRegistrationType("rs_pib"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_sg_gst", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountTaxRegistrationTypeFromString("sg_gst")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountTaxRegistrationType("sg_gst"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_sg_uen", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountTaxRegistrationTypeFromString("sg_uen")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountTaxRegistrationType("sg_uen"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_si_tin", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountTaxRegistrationTypeFromString("si_tin")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountTaxRegistrationType("si_tin"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_za_vat", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountTaxRegistrationTypeFromString("za_vat")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountTaxRegistrationType("za_vat"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_kr_brn", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountTaxRegistrationTypeFromString("kr_brn")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountTaxRegistrationType("kr_brn"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_es_cif", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountTaxRegistrationTypeFromString("es_cif")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountTaxRegistrationType("es_cif"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_ch_uid", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountTaxRegistrationTypeFromString("ch_uid")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountTaxRegistrationType("ch_uid"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_ch_vat", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountTaxRegistrationTypeFromString("ch_vat")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountTaxRegistrationType("ch_vat"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_tw_vat", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountTaxRegistrationTypeFromString("tw_vat")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountTaxRegistrationType("tw_vat"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_tj_tin", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountTaxRegistrationTypeFromString("tj_tin")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountTaxRegistrationType("tj_tin"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_tz_vat", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountTaxRegistrationTypeFromString("tz_vat")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountTaxRegistrationType("tz_vat"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_th_vat", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountTaxRegistrationTypeFromString("th_vat")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountTaxRegistrationType("th_vat"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_tr_tin", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountTaxRegistrationTypeFromString("tr_tin")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountTaxRegistrationType("tr_tin"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_ug_tin", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountTaxRegistrationTypeFromString("ug_tin")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountTaxRegistrationType("ug_tin"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_ua_vat", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountTaxRegistrationTypeFromString("ua_vat")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountTaxRegistrationType("ua_vat"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_ae_trn", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountTaxRegistrationTypeFromString("ae_trn")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountTaxRegistrationType("ae_trn"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_us_ein", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountTaxRegistrationTypeFromString("us_ein")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountTaxRegistrationType("us_ein"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_uy_ruc", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountTaxRegistrationTypeFromString("uy_ruc")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountTaxRegistrationType("uy_ruc"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_uz_tin", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountTaxRegistrationTypeFromString("uz_tin")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountTaxRegistrationType("uz_tin"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_uz_vat", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountTaxRegistrationTypeFromString("uz_vat")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountTaxRegistrationType("uz_vat"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_ve_rif", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountTaxRegistrationTypeFromString("ve_rif")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountTaxRegistrationType("ve_rif"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_vn_tin", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountTaxRegistrationTypeFromString("vn_tin")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountTaxRegistrationType("vn_tin"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_zm_tin", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountTaxRegistrationTypeFromString("zm_tin")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountTaxRegistrationType("zm_tin"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_zw_tin", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountTaxRegistrationTypeFromString("zw_tin")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountTaxRegistrationType("zw_tin"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_sr_fin", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountTaxRegistrationTypeFromString("sr_fin")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountTaxRegistrationType("sr_fin"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_xi_vat", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountTaxRegistrationTypeFromString("xi_vat")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountTaxRegistrationType("xi_vat"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_Invalid", func(t *testing.T) {
+		_, err := NewAccountTaxRegistrationTypeFromString("invalid_value_that_does_not_exist")
+		assert.Error(t, err)
+	})
+
+	t.Run("Ptr", func(t *testing.T) {
+		val, err := NewAccountTaxRegistrationTypeFromString("ad_nrt")
 		assert.NoError(t, err)
 		ptr := val.Ptr()
 		assert.NotNil(t, ptr)
@@ -28771,35 +29513,6 @@ func TestEnumAccountTaxRemittedBy(t *testing.T) {
 
 	t.Run("Ptr", func(t *testing.T) {
 		val, err := NewAccountTaxRemittedByFromString("whop")
-		assert.NoError(t, err)
-		ptr := val.Ptr()
-		assert.NotNil(t, ptr)
-		assert.Equal(t, val, *ptr)
-	})
-}
-
-func TestEnumAccountTaxType(t *testing.T) {
-	t.Run("NewFromString_inclusive", func(t *testing.T) {
-		t.Parallel()
-		val, err := NewAccountTaxTypeFromString("inclusive")
-		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, AccountTaxType("inclusive"), val, "enum value should match expected wire value")
-	})
-
-	t.Run("NewFromString_exclusive", func(t *testing.T) {
-		t.Parallel()
-		val, err := NewAccountTaxTypeFromString("exclusive")
-		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, AccountTaxType("exclusive"), val, "enum value should match expected wire value")
-	})
-
-	t.Run("NewFromString_Invalid", func(t *testing.T) {
-		_, err := NewAccountTaxTypeFromString("invalid_value_that_does_not_exist")
-		assert.Error(t, err)
-	})
-
-	t.Run("Ptr", func(t *testing.T) {
-		val, err := NewAccountTaxTypeFromString("inclusive")
 		assert.NoError(t, err)
 		ptr := val.Ptr()
 		assert.NotNil(t, ptr)
@@ -28865,6 +29578,42 @@ func TestEnumAccountTaxValidationStatus(t *testing.T) {
 
 	t.Run("Ptr", func(t *testing.T) {
 		val, err := NewAccountTaxValidationStatusFromString("unverified")
+		assert.NoError(t, err)
+		ptr := val.Ptr()
+		assert.NotNil(t, ptr)
+		assert.Equal(t, val, *ptr)
+	})
+}
+
+func TestEnumAccountTaxVatRegistrationStatus(t *testing.T) {
+	t.Run("NewFromString_registered", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountTaxVatRegistrationStatusFromString("registered")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountTaxVatRegistrationStatus("registered"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_not_registered", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountTaxVatRegistrationStatusFromString("not_registered")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountTaxVatRegistrationStatus("not_registered"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_unanswered", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountTaxVatRegistrationStatusFromString("unanswered")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountTaxVatRegistrationStatus("unanswered"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_Invalid", func(t *testing.T) {
+		_, err := NewAccountTaxVatRegistrationStatusFromString("invalid_value_that_does_not_exist")
+		assert.Error(t, err)
+	})
+
+	t.Run("Ptr", func(t *testing.T) {
+		val, err := NewAccountTaxVatRegistrationStatusFromString("registered")
 		assert.NoError(t, err)
 		ptr := val.Ptr()
 		assert.NotNil(t, ptr)
@@ -31616,6 +32365,29 @@ func TestExtraPropertiesAccountCompanyFormationSignatures(t *testing.T) {
 	})
 }
 
+func TestExtraPropertiesAccountDefaultProductTaxCode(t *testing.T) {
+	t.Run("GetExtraProperties", func(t *testing.T) {
+		t.Parallel()
+		obj := &AccountDefaultProductTaxCode{}
+		// Should not panic when calling GetExtraProperties()
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("GetExtraProperties() panicked: %v", r)
+			}
+		}()
+		extraProps := obj.GetExtraProperties()
+		// Result can be nil or an empty/non-empty map
+		_ = extraProps
+	})
+
+	t.Run("GetExtraProperties_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AccountDefaultProductTaxCode
+		extraProps := obj.GetExtraProperties()
+		assert.Nil(t, extraProps, "nil receiver should return nil without panicking")
+	})
+}
+
 func TestExtraPropertiesAccountDisputeAlertAutoRefundControl(t *testing.T) {
 	t.Run("GetExtraProperties", func(t *testing.T) {
 		t.Parallel()
@@ -31869,10 +32641,10 @@ func TestExtraPropertiesAccountStorePageConfig(t *testing.T) {
 	})
 }
 
-func TestExtraPropertiesAccountTaxIdentifier(t *testing.T) {
+func TestExtraPropertiesAccountTax(t *testing.T) {
 	t.Run("GetExtraProperties", func(t *testing.T) {
 		t.Parallel()
-		obj := &AccountTaxIdentifier{}
+		obj := &AccountTax{}
 		// Should not panic when calling GetExtraProperties()
 		defer func() {
 			if r := recover(); r != nil {
@@ -31886,7 +32658,30 @@ func TestExtraPropertiesAccountTaxIdentifier(t *testing.T) {
 
 	t.Run("GetExtraProperties_NilReceiver", func(t *testing.T) {
 		t.Parallel()
-		var obj *AccountTaxIdentifier
+		var obj *AccountTax
+		extraProps := obj.GetExtraProperties()
+		assert.Nil(t, extraProps, "nil receiver should return nil without panicking")
+	})
+}
+
+func TestExtraPropertiesAccountTaxRegistration(t *testing.T) {
+	t.Run("GetExtraProperties", func(t *testing.T) {
+		t.Parallel()
+		obj := &AccountTaxRegistration{}
+		// Should not panic when calling GetExtraProperties()
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("GetExtraProperties() panicked: %v", r)
+			}
+		}()
+		extraProps := obj.GetExtraProperties()
+		// Result can be nil or an empty/non-empty map
+		_ = extraProps
+	})
+
+	t.Run("GetExtraProperties_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AccountTaxRegistration
 		extraProps := obj.GetExtraProperties()
 		assert.Nil(t, extraProps, "nil receiver should return nil without panicking")
 	})
