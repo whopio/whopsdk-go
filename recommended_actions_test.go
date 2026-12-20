@@ -2356,6 +2356,416 @@ func TestSettersMarkExplicitRecommendedAction(t *testing.T) {
 
 }
 
+func TestSettersRecommendedActionAdConversionEventFunnelStep(t *testing.T) {
+	t.Run("SetCount", func(t *testing.T) {
+		obj := &RecommendedActionAdConversionEventFunnelStep{}
+		var fernTestValueCount int
+		obj.SetCount(fernTestValueCount)
+		assert.Equal(t, fernTestValueCount, obj.Count)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetEvent", func(t *testing.T) {
+		obj := &RecommendedActionAdConversionEventFunnelStep{}
+		var fernTestValueEvent string
+		obj.SetEvent(fernTestValueEvent)
+		assert.Equal(t, fernTestValueEvent, obj.Event)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+}
+
+func TestGettersRecommendedActionAdConversionEventFunnelStep(t *testing.T) {
+	t.Run("GetCount", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &RecommendedActionAdConversionEventFunnelStep{}
+		var expected int
+		obj.Count = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetCount(), "getter should return the property value")
+	})
+
+	t.Run("GetCount_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *RecommendedActionAdConversionEventFunnelStep
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetCount() // Should return zero value
+	})
+
+	t.Run("GetEvent", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &RecommendedActionAdConversionEventFunnelStep{}
+		var expected string
+		obj.Event = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetEvent(), "getter should return the property value")
+	})
+
+	t.Run("GetEvent_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *RecommendedActionAdConversionEventFunnelStep
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetEvent() // Should return zero value
+	})
+
+}
+
+func TestSettersMarkExplicitRecommendedActionAdConversionEventFunnelStep(t *testing.T) {
+	t.Run("SetCount_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &RecommendedActionAdConversionEventFunnelStep{}
+		var fernTestValueCount int
+
+		// Act
+		obj.SetCount(fernTestValueCount)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetEvent_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &RecommendedActionAdConversionEventFunnelStep{}
+		var fernTestValueEvent string
+
+		// Act
+		obj.SetEvent(fernTestValueEvent)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+}
+
+func TestSettersRecommendedActionAdConversionEventPreview(t *testing.T) {
+	t.Run("SetAdGroupID", func(t *testing.T) {
+		obj := &RecommendedActionAdConversionEventPreview{}
+		var fernTestValueAdGroupID string
+		obj.SetAdGroupID(fernTestValueAdGroupID)
+		assert.Equal(t, fernTestValueAdGroupID, obj.AdGroupID)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetConversionEvent", func(t *testing.T) {
+		obj := &RecommendedActionAdConversionEventPreview{}
+		var fernTestValueConversionEvent *ConversionEvent
+		obj.SetConversionEvent(fernTestValueConversionEvent)
+		assert.Equal(t, fernTestValueConversionEvent, obj.ConversionEvent)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetFunnel", func(t *testing.T) {
+		obj := &RecommendedActionAdConversionEventPreview{}
+		var fernTestValueFunnel []*RecommendedActionAdConversionEventFunnelStep
+		obj.SetFunnel(fernTestValueFunnel)
+		assert.Equal(t, fernTestValueFunnel, obj.Funnel)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetPreviousConversionEvent", func(t *testing.T) {
+		obj := &RecommendedActionAdConversionEventPreview{}
+		var fernTestValuePreviousConversionEvent string
+		obj.SetPreviousConversionEvent(fernTestValuePreviousConversionEvent)
+		assert.Equal(t, fernTestValuePreviousConversionEvent, obj.PreviousConversionEvent)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+}
+
+func TestGettersRecommendedActionAdConversionEventPreview(t *testing.T) {
+	t.Run("GetAdGroupID", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &RecommendedActionAdConversionEventPreview{}
+		var expected string
+		obj.AdGroupID = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetAdGroupID(), "getter should return the property value")
+	})
+
+	t.Run("GetAdGroupID_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *RecommendedActionAdConversionEventPreview
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetAdGroupID() // Should return zero value
+	})
+
+	t.Run("GetConversionEvent", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &RecommendedActionAdConversionEventPreview{}
+		var expected *ConversionEvent
+		obj.ConversionEvent = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetConversionEvent(), "getter should return the property value")
+	})
+
+	t.Run("GetConversionEvent_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &RecommendedActionAdConversionEventPreview{}
+		obj.ConversionEvent = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetConversionEvent(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetConversionEvent_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *RecommendedActionAdConversionEventPreview
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetConversionEvent() // Should return zero value
+	})
+
+	t.Run("GetFunnel", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &RecommendedActionAdConversionEventPreview{}
+		var expected []*RecommendedActionAdConversionEventFunnelStep
+		obj.Funnel = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetFunnel(), "getter should return the property value")
+	})
+
+	t.Run("GetFunnel_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &RecommendedActionAdConversionEventPreview{}
+		obj.Funnel = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetFunnel(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetFunnel_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *RecommendedActionAdConversionEventPreview
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetFunnel() // Should return zero value
+	})
+
+	t.Run("GetPreviousConversionEvent", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &RecommendedActionAdConversionEventPreview{}
+		var expected string
+		obj.PreviousConversionEvent = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetPreviousConversionEvent(), "getter should return the property value")
+	})
+
+	t.Run("GetPreviousConversionEvent_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *RecommendedActionAdConversionEventPreview
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetPreviousConversionEvent() // Should return zero value
+	})
+
+}
+
+func TestSettersMarkExplicitRecommendedActionAdConversionEventPreview(t *testing.T) {
+	t.Run("SetAdGroupID_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &RecommendedActionAdConversionEventPreview{}
+		var fernTestValueAdGroupID string
+
+		// Act
+		obj.SetAdGroupID(fernTestValueAdGroupID)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetConversionEvent_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &RecommendedActionAdConversionEventPreview{}
+		var fernTestValueConversionEvent *ConversionEvent
+
+		// Act
+		obj.SetConversionEvent(fernTestValueConversionEvent)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetFunnel_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &RecommendedActionAdConversionEventPreview{}
+		var fernTestValueFunnel []*RecommendedActionAdConversionEventFunnelStep
+
+		// Act
+		obj.SetFunnel(fernTestValueFunnel)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetPreviousConversionEvent_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &RecommendedActionAdConversionEventPreview{}
+		var fernTestValuePreviousConversionEvent string
+
+		// Act
+		obj.SetPreviousConversionEvent(fernTestValuePreviousConversionEvent)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+}
+
 func TestSettersRecommendedActionAdVideoPreview(t *testing.T) {
 	t.Run("SetCallToAction", func(t *testing.T) {
 		obj := &RecommendedActionAdVideoPreview{}
@@ -4069,6 +4479,39 @@ func TestGettersRecommendedActionPreview(t *testing.T) {
 			}
 		}()
 		_ = obj.GetRecommendedActionAutomationPreview() // Should return zero value
+	})
+
+	t.Run("GetRecommendedActionAdConversionEventPreview", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &RecommendedActionPreview{}
+		var expected *RecommendedActionAdConversionEventPreview
+		obj.RecommendedActionAdConversionEventPreview = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetRecommendedActionAdConversionEventPreview(), "getter should return the property value")
+	})
+
+	t.Run("GetRecommendedActionAdConversionEventPreview_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &RecommendedActionPreview{}
+		obj.RecommendedActionAdConversionEventPreview = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetRecommendedActionAdConversionEventPreview(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetRecommendedActionAdConversionEventPreview_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *RecommendedActionPreview
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetRecommendedActionAdConversionEventPreview() // Should return zero value
 	})
 
 }
@@ -6493,6 +6936,72 @@ func TestJSONMarshalingRecommendedAction(t *testing.T) {
 	})
 }
 
+func TestJSONMarshalingRecommendedActionAdConversionEventFunnelStep(t *testing.T) {
+	t.Run("MarshalUnmarshal", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &RecommendedActionAdConversionEventFunnelStep{}
+
+		// Act - Marshal to JSON
+		data, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed")
+		assert.NotNil(t, data, "marshaled data should not be nil")
+		assert.NotEmpty(t, data, "marshaled data should not be empty")
+
+		// Unmarshal back and verify round-trip
+		var unmarshaled RecommendedActionAdConversionEventFunnelStep
+		err = json.Unmarshal(data, &unmarshaled)
+		assert.NoError(t, err, "round-trip unmarshal should succeed")
+	})
+
+	t.Run("UnmarshalInvalidJSON", func(t *testing.T) {
+		t.Parallel()
+		var obj RecommendedActionAdConversionEventFunnelStep
+		err := json.Unmarshal([]byte(`{invalid json}`), &obj)
+		assert.Error(t, err, "unmarshaling invalid JSON should return an error")
+	})
+
+	t.Run("UnmarshalEmptyObject", func(t *testing.T) {
+		t.Parallel()
+		var obj RecommendedActionAdConversionEventFunnelStep
+		err := json.Unmarshal([]byte(`{}`), &obj)
+		assert.NoError(t, err, "unmarshaling empty object should succeed")
+	})
+}
+
+func TestJSONMarshalingRecommendedActionAdConversionEventPreview(t *testing.T) {
+	t.Run("MarshalUnmarshal", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &RecommendedActionAdConversionEventPreview{}
+
+		// Act - Marshal to JSON
+		data, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed")
+		assert.NotNil(t, data, "marshaled data should not be nil")
+		assert.NotEmpty(t, data, "marshaled data should not be empty")
+
+		// Unmarshal back and verify round-trip
+		var unmarshaled RecommendedActionAdConversionEventPreview
+		err = json.Unmarshal(data, &unmarshaled)
+		assert.NoError(t, err, "round-trip unmarshal should succeed")
+	})
+
+	t.Run("UnmarshalInvalidJSON", func(t *testing.T) {
+		t.Parallel()
+		var obj RecommendedActionAdConversionEventPreview
+		err := json.Unmarshal([]byte(`{invalid json}`), &obj)
+		assert.Error(t, err, "unmarshaling invalid JSON should return an error")
+	})
+
+	t.Run("UnmarshalEmptyObject", func(t *testing.T) {
+		t.Parallel()
+		var obj RecommendedActionAdConversionEventPreview
+		err := json.Unmarshal([]byte(`{}`), &obj)
+		assert.NoError(t, err, "unmarshaling empty object should succeed")
+	})
+}
+
 func TestJSONMarshalingRecommendedActionAdVideoPreview(t *testing.T) {
 	t.Run("MarshalUnmarshal", func(t *testing.T) {
 		t.Parallel()
@@ -7100,6 +7609,49 @@ func TestRequiredNullableRoundTripRecommendedAction(t *testing.T) {
 	})
 }
 
+func TestRequiredNullableRoundTripRecommendedActionAdConversionEventPreview(t *testing.T) {
+	requiredNullableKeys := []string{
+		"conversion_event",
+	}
+	marshalToMap := func(t *testing.T, obj *RecommendedActionAdConversionEventPreview) map[string]json.RawMessage {
+		data, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed")
+		var result map[string]json.RawMessage
+		require.NoError(t, json.Unmarshal(data, &result), "marshaled data should be a JSON object")
+		return result
+	}
+
+	t.Run("NullPreserved", func(t *testing.T) {
+		t.Parallel()
+		var obj RecommendedActionAdConversionEventPreview
+		require.NoError(t, json.Unmarshal([]byte(`{"conversion_event":null}`), &obj))
+		result := marshalToMap(t, &obj)
+		for _, key := range requiredNullableKeys {
+			value, ok := result[key]
+			require.True(t, ok, "required nullable field %q received as null should be present in the output", key)
+			assert.Equal(t, "null", string(value), "required nullable field %q received as null should be null in the output", key)
+		}
+	})
+
+	t.Run("AbsentStaysAbsent", func(t *testing.T) {
+		t.Parallel()
+		var obj RecommendedActionAdConversionEventPreview
+		require.NoError(t, json.Unmarshal([]byte(`{}`), &obj))
+		result := marshalToMap(t, &obj)
+		for _, key := range requiredNullableKeys {
+			assert.NotContains(t, result, key, "required nullable field %q absent from the input should be absent from the output", key)
+		}
+	})
+
+	t.Run("FreshValueOmits", func(t *testing.T) {
+		t.Parallel()
+		result := marshalToMap(t, &RecommendedActionAdConversionEventPreview{})
+		for _, key := range requiredNullableKeys {
+			assert.NotContains(t, result, key, "required nullable field %q should be omitted from a freshly constructed value", key)
+		}
+	})
+}
+
 func TestRequiredNullableRoundTripRecommendedActionAutomationPreview(t *testing.T) {
 	requiredNullableKeys := []string{
 		"trigger_event",
@@ -7507,6 +8059,38 @@ func TestStringRecommendedAction(t *testing.T) {
 	t.Run("StringMethod_NilReceiver", func(t *testing.T) {
 		t.Parallel()
 		var obj *RecommendedAction
+		result := obj.String()
+		assert.Equal(t, "<nil>", result, "String() should return <nil> for nil receiver")
+	})
+}
+
+func TestStringRecommendedActionAdConversionEventFunnelStep(t *testing.T) {
+	t.Run("StringMethod", func(t *testing.T) {
+		t.Parallel()
+		obj := &RecommendedActionAdConversionEventFunnelStep{}
+		result := obj.String()
+		assert.NotEmpty(t, result, "String() should return a non-empty representation")
+	})
+
+	t.Run("StringMethod_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *RecommendedActionAdConversionEventFunnelStep
+		result := obj.String()
+		assert.Equal(t, "<nil>", result, "String() should return <nil> for nil receiver")
+	})
+}
+
+func TestStringRecommendedActionAdConversionEventPreview(t *testing.T) {
+	t.Run("StringMethod", func(t *testing.T) {
+		t.Parallel()
+		obj := &RecommendedActionAdConversionEventPreview{}
+		result := obj.String()
+		assert.NotEmpty(t, result, "String() should return a non-empty representation")
+	})
+
+	t.Run("StringMethod_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *RecommendedActionAdConversionEventPreview
 		result := obj.String()
 		assert.Equal(t, "<nil>", result, "String() should return <nil> for nil receiver")
 	})
@@ -8538,6 +9122,13 @@ func TestEnumRecommendedActionType(t *testing.T) {
 		assert.Equal(t, RecommendedActionType("refresh_ad_creative"), val, "enum value should match expected wire value")
 	})
 
+	t.Run("NewFromString_change_ad_conversion_event", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewRecommendedActionTypeFromString("change_ad_conversion_event")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, RecommendedActionType("change_ad_conversion_event"), val, "enum value should match expected wire value")
+	})
+
 	t.Run("NewFromString_Invalid", func(t *testing.T) {
 		_, err := NewRecommendedActionTypeFromString("invalid_value_that_does_not_exist")
 		assert.Error(t, err)
@@ -8739,6 +9330,52 @@ func TestExtraPropertiesRecommendedAction(t *testing.T) {
 	t.Run("GetExtraProperties_NilReceiver", func(t *testing.T) {
 		t.Parallel()
 		var obj *RecommendedAction
+		extraProps := obj.GetExtraProperties()
+		assert.Nil(t, extraProps, "nil receiver should return nil without panicking")
+	})
+}
+
+func TestExtraPropertiesRecommendedActionAdConversionEventFunnelStep(t *testing.T) {
+	t.Run("GetExtraProperties", func(t *testing.T) {
+		t.Parallel()
+		obj := &RecommendedActionAdConversionEventFunnelStep{}
+		// Should not panic when calling GetExtraProperties()
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("GetExtraProperties() panicked: %v", r)
+			}
+		}()
+		extraProps := obj.GetExtraProperties()
+		// Result can be nil or an empty/non-empty map
+		_ = extraProps
+	})
+
+	t.Run("GetExtraProperties_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *RecommendedActionAdConversionEventFunnelStep
+		extraProps := obj.GetExtraProperties()
+		assert.Nil(t, extraProps, "nil receiver should return nil without panicking")
+	})
+}
+
+func TestExtraPropertiesRecommendedActionAdConversionEventPreview(t *testing.T) {
+	t.Run("GetExtraProperties", func(t *testing.T) {
+		t.Parallel()
+		obj := &RecommendedActionAdConversionEventPreview{}
+		// Should not panic when calling GetExtraProperties()
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("GetExtraProperties() panicked: %v", r)
+			}
+		}()
+		extraProps := obj.GetExtraProperties()
+		// Result can be nil or an empty/non-empty map
+		_ = extraProps
+	})
+
+	t.Run("GetExtraProperties_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *RecommendedActionAdConversionEventPreview
 		extraProps := obj.GetExtraProperties()
 		assert.Nil(t, extraProps, "nil receiver should return nil without panicking")
 	})

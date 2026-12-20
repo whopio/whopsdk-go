@@ -618,7 +618,7 @@ type RecommendedAction struct {
 	ExperimentID *string `json:"experiment_id,omitempty" url:"experiment_id,omitempty"`
 	// Recommended action ID, prefixed `reca_`.
 	ID string `json:"id" url:"id"`
-	// The change the action makes when it runs, to show before running it. A website change has `app_id`, a checkout change `plan_id`, an email `html` and a video ad `video_url`. New shapes can be added, so skip a preview you do not recognize. `null` while the action is `preparing`, or when the action has nothing to show.
+	// The change the action makes when it runs, to show before running it. A website change has `app_id`, a checkout change `plan_id`, an email `html`, a video ad `video_url` and an ad group switching what it optimizes for `previous_conversion_event`. New shapes can be added, so skip a preview you do not recognize. `null` while the action is `preparing`, or when the action has nothing to show.
 	Preview *RecommendedActionPreview `json:"preview,omitempty" url:"preview,omitempty"`
 	// Why Whop recommends the action, written for the account owner.
 	Reasoning string `json:"reasoning" url:"reasoning"`
@@ -908,6 +908,258 @@ func (r *RecommendedAction) MarshalJSON() ([]byte, error) {
 }
 
 func (r *RecommendedAction) String() string {
+	if r == nil {
+		return "<nil>"
+	}
+	if len(r.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(r.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(r); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", r)
+}
+
+var (
+	recommendedActionAdConversionEventFunnelStepFieldCount = big.NewInt(1 << 0)
+	recommendedActionAdConversionEventFunnelStepFieldEvent = big.NewInt(1 << 1)
+)
+
+type RecommendedActionAdConversionEventFunnelStep struct {
+	// How many of this event the ad group's campaign brought in the window the action was written from.
+	Count int `json:"count" url:"count"`
+	// The event, by the name the ad group optimizes for, such as `purchase`, `complete_registration` or a custom pixel event's name.
+	Event string `json:"event" url:"event"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (r *RecommendedActionAdConversionEventFunnelStep) GetCount() int {
+	if r == nil {
+		return 0
+	}
+	return r.Count
+}
+
+func (r *RecommendedActionAdConversionEventFunnelStep) GetEvent() string {
+	if r == nil {
+		return ""
+	}
+	return r.Event
+}
+
+func (r *RecommendedActionAdConversionEventFunnelStep) GetExtraProperties() map[string]interface{} {
+	if r == nil {
+		return nil
+	}
+	return r.extraProperties
+}
+
+func (r *RecommendedActionAdConversionEventFunnelStep) require(field *big.Int) {
+	next := new(big.Int)
+	if r.explicitFields != nil {
+		next.Set(r.explicitFields)
+	}
+	next.Or(next, field)
+	r.explicitFields = next
+}
+
+// SetCount sets the Count field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (r *RecommendedActionAdConversionEventFunnelStep) SetCount(count int) {
+	r.Count = count
+	r.require(recommendedActionAdConversionEventFunnelStepFieldCount)
+}
+
+// SetEvent sets the Event field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (r *RecommendedActionAdConversionEventFunnelStep) SetEvent(event string) {
+	r.Event = event
+	r.require(recommendedActionAdConversionEventFunnelStepFieldEvent)
+}
+
+func (r *RecommendedActionAdConversionEventFunnelStep) UnmarshalJSON(data []byte) error {
+	type unmarshaler RecommendedActionAdConversionEventFunnelStep
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*r = RecommendedActionAdConversionEventFunnelStep(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *r)
+	if err != nil {
+		return err
+	}
+	r.extraProperties = extraProperties
+	r.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (r *RecommendedActionAdConversionEventFunnelStep) MarshalJSON() ([]byte, error) {
+	type embed RecommendedActionAdConversionEventFunnelStep
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*r),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, r.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (r *RecommendedActionAdConversionEventFunnelStep) String() string {
+	if r == nil {
+		return "<nil>"
+	}
+	if len(r.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(r.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(r); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", r)
+}
+
+var (
+	recommendedActionAdConversionEventPreviewFieldAdGroupID               = big.NewInt(1 << 0)
+	recommendedActionAdConversionEventPreviewFieldConversionEvent         = big.NewInt(1 << 1)
+	recommendedActionAdConversionEventPreviewFieldFunnel                  = big.NewInt(1 << 2)
+	recommendedActionAdConversionEventPreviewFieldPreviousConversionEvent = big.NewInt(1 << 3)
+)
+
+// recommendedActionAdConversionEventPreviewNullableFields maps the wire names of RecommendedActionAdConversionEventPreview's nullable fields (required or optional) to their field bits.
+var recommendedActionAdConversionEventPreviewNullableFields = map[string]*big.Int{
+	"conversion_event": recommendedActionAdConversionEventPreviewFieldConversionEvent,
+}
+
+type RecommendedActionAdConversionEventPreview struct {
+	// The ad group the action changes, prefixed `adgrp_`.
+	AdGroupID       string                                          `json:"ad_group_id" url:"ad_group_id"`
+	ConversionEvent *ConversionEvent                                `json:"conversion_event,omitempty" url:"conversion_event,omitempty"`
+	Funnel          []*RecommendedActionAdConversionEventFunnelStep `json:"funnel" url:"funnel"`
+	// The event the ad group optimizes for now, such as `purchase`.
+	PreviousConversionEvent string `json:"previous_conversion_event" url:"previous_conversion_event"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (r *RecommendedActionAdConversionEventPreview) GetAdGroupID() string {
+	if r == nil {
+		return ""
+	}
+	return r.AdGroupID
+}
+
+func (r *RecommendedActionAdConversionEventPreview) GetConversionEvent() *ConversionEvent {
+	if r == nil {
+		return nil
+	}
+	return r.ConversionEvent
+}
+
+func (r *RecommendedActionAdConversionEventPreview) GetFunnel() []*RecommendedActionAdConversionEventFunnelStep {
+	if r == nil {
+		return nil
+	}
+	return r.Funnel
+}
+
+func (r *RecommendedActionAdConversionEventPreview) GetPreviousConversionEvent() string {
+	if r == nil {
+		return ""
+	}
+	return r.PreviousConversionEvent
+}
+
+func (r *RecommendedActionAdConversionEventPreview) GetExtraProperties() map[string]interface{} {
+	if r == nil {
+		return nil
+	}
+	return r.extraProperties
+}
+
+func (r *RecommendedActionAdConversionEventPreview) require(field *big.Int) {
+	next := new(big.Int)
+	if r.explicitFields != nil {
+		next.Set(r.explicitFields)
+	}
+	next.Or(next, field)
+	r.explicitFields = next
+}
+
+// SetAdGroupID sets the AdGroupID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (r *RecommendedActionAdConversionEventPreview) SetAdGroupID(adGroupID string) {
+	r.AdGroupID = adGroupID
+	r.require(recommendedActionAdConversionEventPreviewFieldAdGroupID)
+}
+
+// SetConversionEvent sets the ConversionEvent field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (r *RecommendedActionAdConversionEventPreview) SetConversionEvent(conversionEvent *ConversionEvent) {
+	r.ConversionEvent = conversionEvent
+	r.require(recommendedActionAdConversionEventPreviewFieldConversionEvent)
+}
+
+// SetFunnel sets the Funnel field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (r *RecommendedActionAdConversionEventPreview) SetFunnel(funnel []*RecommendedActionAdConversionEventFunnelStep) {
+	r.Funnel = funnel
+	r.require(recommendedActionAdConversionEventPreviewFieldFunnel)
+}
+
+// SetPreviousConversionEvent sets the PreviousConversionEvent field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (r *RecommendedActionAdConversionEventPreview) SetPreviousConversionEvent(previousConversionEvent string) {
+	r.PreviousConversionEvent = previousConversionEvent
+	r.require(recommendedActionAdConversionEventPreviewFieldPreviousConversionEvent)
+}
+
+func (r *RecommendedActionAdConversionEventPreview) UnmarshalJSON(data []byte) error {
+	type unmarshaler RecommendedActionAdConversionEventPreview
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*r = RecommendedActionAdConversionEventPreview(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *r)
+	if err != nil {
+		return err
+	}
+	r.extraProperties = extraProperties
+	presentFields, err := internal.ExplicitFieldsFromJSON(data, recommendedActionAdConversionEventPreviewNullableFields)
+	if err != nil {
+		return err
+	}
+	if presentFields != nil {
+		r.require(presentFields)
+	}
+	r.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (r *RecommendedActionAdConversionEventPreview) MarshalJSON() ([]byte, error) {
+	type embed RecommendedActionAdConversionEventPreview
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*r),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, r.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (r *RecommendedActionAdConversionEventPreview) String() string {
 	if r == nil {
 		return "<nil>"
 	}
@@ -2028,14 +2280,15 @@ func (r *RecommendedActionEmailPreview) String() string {
 	return fmt.Sprintf("%#v", r)
 }
 
-// The change a recommended action makes when it runs, to show before running it. A website change has `app_id`. A checkout change has `plan_id`. An email has `html`. A member blast has `audience`. A video ad has `video_url`. A new version of an automation has `automation_id`. New shapes can be added, so skip a preview you do not recognize.
+// The change a recommended action makes when it runs, to show before running it. A website change has `app_id`. A checkout change has `plan_id`. An email has `html`. A member blast has `audience`. A video ad has `video_url`. A new version of an automation has `automation_id`. An ad group switching the event it optimizes for has `previous_conversion_event`. New shapes can be added, so skip a preview you do not recognize.
 type RecommendedActionPreview struct {
-	RecommendedActionWebsitePreview        *RecommendedActionWebsitePreview
-	RecommendedActionCheckoutChangePreview *RecommendedActionCheckoutChangePreview
-	RecommendedActionEmailPreview          *RecommendedActionEmailPreview
-	RecommendedActionBlastPreview          *RecommendedActionBlastPreview
-	RecommendedActionAdVideoPreview        *RecommendedActionAdVideoPreview
-	RecommendedActionAutomationPreview     *RecommendedActionAutomationPreview
+	RecommendedActionWebsitePreview           *RecommendedActionWebsitePreview
+	RecommendedActionCheckoutChangePreview    *RecommendedActionCheckoutChangePreview
+	RecommendedActionEmailPreview             *RecommendedActionEmailPreview
+	RecommendedActionBlastPreview             *RecommendedActionBlastPreview
+	RecommendedActionAdVideoPreview           *RecommendedActionAdVideoPreview
+	RecommendedActionAutomationPreview        *RecommendedActionAutomationPreview
+	RecommendedActionAdConversionEventPreview *RecommendedActionAdConversionEventPreview
 
 	typ string
 }
@@ -2080,6 +2333,13 @@ func (r *RecommendedActionPreview) GetRecommendedActionAutomationPreview() *Reco
 		return nil
 	}
 	return r.RecommendedActionAutomationPreview
+}
+
+func (r *RecommendedActionPreview) GetRecommendedActionAdConversionEventPreview() *RecommendedActionAdConversionEventPreview {
+	if r == nil {
+		return nil
+	}
+	return r.RecommendedActionAdConversionEventPreview
 }
 
 func (r *RecommendedActionPreview) UnmarshalJSON(data []byte) error {
@@ -2131,6 +2391,14 @@ func (r *RecommendedActionPreview) UnmarshalJSON(data []byte) error {
 			return nil
 		}
 	}
+	if internal.MatchesObjectKeys(data, []string{"ad_group_id", "conversion_event", "funnel", "previous_conversion_event"}, []string{"ad_group_id", "funnel", "previous_conversion_event"}) {
+		valueRecommendedActionAdConversionEventPreview := new(RecommendedActionAdConversionEventPreview)
+		if err := json.Unmarshal(data, &valueRecommendedActionAdConversionEventPreview); err == nil {
+			r.typ = "RecommendedActionAdConversionEventPreview"
+			r.RecommendedActionAdConversionEventPreview = valueRecommendedActionAdConversionEventPreview
+			return nil
+		}
+	}
 	if internal.HasObjectKeys(data, []string{"app_id", "changed_resources", "draft_build_id", "page_paths"}) {
 		valueRecommendedActionWebsitePreview := new(RecommendedActionWebsitePreview)
 		if err := json.Unmarshal(data, &valueRecommendedActionWebsitePreview); err == nil {
@@ -2179,6 +2447,14 @@ func (r *RecommendedActionPreview) UnmarshalJSON(data []byte) error {
 			return nil
 		}
 	}
+	if internal.HasObjectKeys(data, []string{"ad_group_id", "funnel", "previous_conversion_event"}) {
+		valueRecommendedActionAdConversionEventPreview := new(RecommendedActionAdConversionEventPreview)
+		if err := json.Unmarshal(data, &valueRecommendedActionAdConversionEventPreview); err == nil {
+			r.typ = "RecommendedActionAdConversionEventPreview"
+			r.RecommendedActionAdConversionEventPreview = valueRecommendedActionAdConversionEventPreview
+			return nil
+		}
+	}
 	valueRecommendedActionWebsitePreview := new(RecommendedActionWebsitePreview)
 	if err := json.Unmarshal(data, &valueRecommendedActionWebsitePreview); err == nil {
 		r.typ = "RecommendedActionWebsitePreview"
@@ -2215,6 +2491,12 @@ func (r *RecommendedActionPreview) UnmarshalJSON(data []byte) error {
 		r.RecommendedActionAutomationPreview = valueRecommendedActionAutomationPreview
 		return nil
 	}
+	valueRecommendedActionAdConversionEventPreview := new(RecommendedActionAdConversionEventPreview)
+	if err := json.Unmarshal(data, &valueRecommendedActionAdConversionEventPreview); err == nil {
+		r.typ = "RecommendedActionAdConversionEventPreview"
+		r.RecommendedActionAdConversionEventPreview = valueRecommendedActionAdConversionEventPreview
+		return nil
+	}
 	return fmt.Errorf("%s cannot be deserialized as a %T", data, r)
 }
 
@@ -2237,6 +2519,9 @@ func (r RecommendedActionPreview) MarshalJSON() ([]byte, error) {
 	if r.typ == "RecommendedActionAutomationPreview" || r.RecommendedActionAutomationPreview != nil {
 		return json.Marshal(r.RecommendedActionAutomationPreview)
 	}
+	if r.typ == "RecommendedActionAdConversionEventPreview" || r.RecommendedActionAdConversionEventPreview != nil {
+		return json.Marshal(r.RecommendedActionAdConversionEventPreview)
+	}
 	return nil, fmt.Errorf("type %T does not include a non-empty union type", r)
 }
 
@@ -2247,6 +2532,7 @@ type RecommendedActionPreviewVisitor interface {
 	VisitRecommendedActionBlastPreview(*RecommendedActionBlastPreview) error
 	VisitRecommendedActionAdVideoPreview(*RecommendedActionAdVideoPreview) error
 	VisitRecommendedActionAutomationPreview(*RecommendedActionAutomationPreview) error
+	VisitRecommendedActionAdConversionEventPreview(*RecommendedActionAdConversionEventPreview) error
 }
 
 func (r *RecommendedActionPreview) Accept(visitor RecommendedActionPreviewVisitor) error {
@@ -2267,6 +2553,9 @@ func (r *RecommendedActionPreview) Accept(visitor RecommendedActionPreviewVisito
 	}
 	if r.typ == "RecommendedActionAutomationPreview" || r.RecommendedActionAutomationPreview != nil {
 		return visitor.VisitRecommendedActionAutomationPreview(r.RecommendedActionAutomationPreview)
+	}
+	if r.typ == "RecommendedActionAdConversionEventPreview" || r.RecommendedActionAdConversionEventPreview != nil {
+		return visitor.VisitRecommendedActionAdConversionEventPreview(r.RecommendedActionAdConversionEventPreview)
 	}
 	return fmt.Errorf("type %T does not include a non-empty union type", r)
 }
@@ -2528,6 +2817,7 @@ const (
 	RecommendedActionTypeMakeCheckoutOnbrand         RecommendedActionType = "make_checkout_onbrand"
 	RecommendedActionTypeCreateAndLaunchAdCampaign   RecommendedActionType = "create_and_launch_ad_campaign"
 	RecommendedActionTypeRefreshAdCreative           RecommendedActionType = "refresh_ad_creative"
+	RecommendedActionTypeChangeAdConversionEvent     RecommendedActionType = "change_ad_conversion_event"
 )
 
 func NewRecommendedActionTypeFromString(s string) (RecommendedActionType, error) {
@@ -2616,6 +2906,8 @@ func NewRecommendedActionTypeFromString(s string) (RecommendedActionType, error)
 		return RecommendedActionTypeCreateAndLaunchAdCampaign, nil
 	case "refresh_ad_creative":
 		return RecommendedActionTypeRefreshAdCreative, nil
+	case "change_ad_conversion_event":
+		return RecommendedActionTypeChangeAdConversionEvent, nil
 	}
 	var t RecommendedActionType
 	return "", fmt.Errorf("%s is not a valid %T", s, t)
