@@ -38090,6 +38090,14 @@ client.Products.Create(
 <dl>
 <dd>
 
+**transferable:** `*bool` — Whether customers can transfer their memberships to another user from their billing portal. Defaults to `true`. When `false`, buyers cannot create transfer links. You can still transfer memberships on their behalf.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
 **visibility:** `*string` — Whether the product is visible to customers.
     
 </dd>
@@ -38371,6 +38379,14 @@ client.Products.Update(
 <dd>
 
 **title:** `*string` — The display name of the product. Maximum 80 characters.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**transferable:** `*bool` — Whether customers can transfer their memberships to another user from their billing portal. Defaults to `true`. When `false`, buyers cannot create transfer links. You can still transfer memberships on their behalf.
     
 </dd>
 </dl>

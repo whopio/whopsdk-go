@@ -32,8 +32,9 @@ var (
 	createProductsRequestFieldSendWelcomeMessage        = big.NewInt(1 << 18)
 	createProductsRequestFieldTaxCategory               = big.NewInt(1 << 19)
 	createProductsRequestFieldTitle                     = big.NewInt(1 << 20)
-	createProductsRequestFieldVisibility                = big.NewInt(1 << 21)
-	createProductsRequestFieldWeight                    = big.NewInt(1 << 22)
+	createProductsRequestFieldTransferable              = big.NewInt(1 << 21)
+	createProductsRequestFieldVisibility                = big.NewInt(1 << 22)
+	createProductsRequestFieldWeight                    = big.NewInt(1 << 23)
 )
 
 type CreateProductsRequest struct {
@@ -79,6 +80,8 @@ type CreateProductsRequest struct {
 	TaxCategory *CreateProductsRequestTaxCategory `json:"tax_category,omitempty" url:"-"`
 	// The display name of the product. Maximum 80 characters.
 	Title string `json:"title" url:"-"`
+	// Whether customers can transfer their memberships to another user from their billing portal. Defaults to `true`. When `false`, buyers cannot create transfer links. You can still transfer memberships on their behalf.
+	Transferable *bool `json:"transferable,omitempty" url:"-"`
 	// Whether the product is visible to customers.
 	Visibility *string `json:"visibility,omitempty" url:"-"`
 	// Weight of one item, excluding packaging. Replaces the whole weight. Send `null` to clear it.
@@ -242,6 +245,13 @@ func (c *CreateProductsRequest) SetTaxCategory(taxCategory *CreateProductsReques
 func (c *CreateProductsRequest) SetTitle(title string) {
 	c.Title = title
 	c.require(createProductsRequestFieldTitle)
+}
+
+// SetTransferable sets the Transferable field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateProductsRequest) SetTransferable(transferable *bool) {
+	c.Transferable = transferable
+	c.require(createProductsRequestFieldTransferable)
 }
 
 // SetVisibility sets the Visibility field and marks it as non-optional;
@@ -597,12 +607,13 @@ var (
 	productFieldTaxCategory               = big.NewInt(1 << 32)
 	productFieldTaxCategorySetBy          = big.NewInt(1 << 33)
 	productFieldTitle                     = big.NewInt(1 << 34)
-	productFieldUpdatedAt                 = big.NewInt(1 << 35)
-	productFieldVariantAttributes         = big.NewInt(1 << 36)
-	productFieldVariants                  = big.NewInt(1 << 37)
-	productFieldVerified                  = big.NewInt(1 << 38)
-	productFieldVisibility                = big.NewInt(1 << 39)
-	productFieldWeight                    = big.NewInt(1 << 40)
+	productFieldTransferable              = big.NewInt(1 << 35)
+	productFieldUpdatedAt                 = big.NewInt(1 << 36)
+	productFieldVariantAttributes         = big.NewInt(1 << 37)
+	productFieldVariants                  = big.NewInt(1 << 38)
+	productFieldVerified                  = big.NewInt(1 << 39)
+	productFieldVisibility                = big.NewInt(1 << 40)
+	productFieldWeight                    = big.NewInt(1 << 41)
 )
 
 // productNullableFields maps the wire names of Product's nullable fields (required or optional) to their field bits.
@@ -701,6 +712,8 @@ type Product struct {
 	TaxCategorySetBy *ProductTaxCategorySetBy `json:"tax_category_set_by,omitempty" url:"tax_category_set_by,omitempty"`
 	// Product display name shown to customers.
 	Title string `json:"title" url:"title"`
+	// Whether customers can transfer their memberships to another user. When `false`, buyers cannot create transfer links. Sellers can still transfer on their behalf.
+	Transferable bool `json:"transferable" url:"transferable"`
 	// When the product was last updated, as an ISO 8601 timestamp.
 	UpdatedAt string `json:"updated_at" url:"updated_at"`
 	// The option set the product's variants span, as a map of attribute name to the values in use, e.g. `{"color": ["Blue", "Red"], "size": ["S", "M", "L"]}`. Derived from the visible, non-invoice variants that carry `attributes`: keys alphabetical, values in the order the variants were created. Read-only. `null` when the product has no variants.
@@ -963,6 +976,13 @@ func (p *Product) GetTitle() string {
 		return ""
 	}
 	return p.Title
+}
+
+func (p *Product) GetTransferable() bool {
+	if p == nil {
+		return false
+	}
+	return p.Transferable
 }
 
 func (p *Product) GetUpdatedAt() string {
@@ -1266,6 +1286,13 @@ func (p *Product) SetTaxCategorySetBy(taxCategorySetBy *ProductTaxCategorySetBy)
 func (p *Product) SetTitle(title string) {
 	p.Title = title
 	p.require(productFieldTitle)
+}
+
+// SetTransferable sets the Transferable field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *Product) SetTransferable(transferable bool) {
+	p.Transferable = transferable
+	p.require(productFieldTransferable)
 }
 
 // SetUpdatedAt sets the UpdatedAt field and marks it as non-optional;
@@ -2154,11 +2181,12 @@ var (
 	productListItemFieldPublishedReviewsCount  = big.NewInt(1 << 16)
 	productListItemFieldRoute                  = big.NewInt(1 << 17)
 	productListItemFieldTitle                  = big.NewInt(1 << 18)
-	productListItemFieldUpdatedAt              = big.NewInt(1 << 19)
-	productListItemFieldVariantAttributes      = big.NewInt(1 << 20)
-	productListItemFieldVerified               = big.NewInt(1 << 21)
-	productListItemFieldVisibility             = big.NewInt(1 << 22)
-	productListItemFieldWeight                 = big.NewInt(1 << 23)
+	productListItemFieldTransferable           = big.NewInt(1 << 19)
+	productListItemFieldUpdatedAt              = big.NewInt(1 << 20)
+	productListItemFieldVariantAttributes      = big.NewInt(1 << 21)
+	productListItemFieldVerified               = big.NewInt(1 << 22)
+	productListItemFieldVisibility             = big.NewInt(1 << 23)
+	productListItemFieldWeight                 = big.NewInt(1 << 24)
 )
 
 // productListItemNullableFields maps the wire names of ProductListItem's nullable fields (required or optional) to their field bits.
@@ -2212,6 +2240,8 @@ type ProductListItem struct {
 	Route string `json:"route" url:"route"`
 	// Product display name shown to customers.
 	Title string `json:"title" url:"title"`
+	// Whether customers can transfer their memberships to another user. When `false`, buyers cannot create transfer links. Sellers can still transfer on their behalf.
+	Transferable bool `json:"transferable" url:"transferable"`
 	// When the product was last updated, as an ISO 8601 timestamp.
 	UpdatedAt string `json:"updated_at" url:"updated_at"`
 	// The option set the product's variants span, as a map of attribute name to the values in use, e.g. `{"color": ["Blue", "Red"], "size": ["S", "M", "L"]}`. Derived from the visible, non-invoice variants that carry `attributes`: keys alphabetical, values in the order the variants were created. Read-only. `null` when the product has no variants.
@@ -2361,6 +2391,13 @@ func (p *ProductListItem) GetTitle() string {
 		return ""
 	}
 	return p.Title
+}
+
+func (p *ProductListItem) GetTransferable() bool {
+	if p == nil {
+		return false
+	}
+	return p.Transferable
 }
 
 func (p *ProductListItem) GetUpdatedAt() string {
@@ -2545,6 +2582,13 @@ func (p *ProductListItem) SetRoute(route string) {
 func (p *ProductListItem) SetTitle(title string) {
 	p.Title = title
 	p.require(productListItemFieldTitle)
+}
+
+// SetTransferable sets the Transferable field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *ProductListItem) SetTransferable(transferable bool) {
+	p.Transferable = transferable
+	p.require(productListItemFieldTransferable)
 }
 
 // SetUpdatedAt sets the UpdatedAt field and marks it as non-optional;
@@ -6470,8 +6514,9 @@ var (
 	updateProductsRequestFieldSendWelcomeMessage = big.NewInt(1 << 9)
 	updateProductsRequestFieldTaxCategory        = big.NewInt(1 << 10)
 	updateProductsRequestFieldTitle              = big.NewInt(1 << 11)
-	updateProductsRequestFieldVisibility         = big.NewInt(1 << 12)
-	updateProductsRequestFieldWeight             = big.NewInt(1 << 13)
+	updateProductsRequestFieldTransferable       = big.NewInt(1 << 12)
+	updateProductsRequestFieldVisibility         = big.NewInt(1 << 13)
+	updateProductsRequestFieldWeight             = big.NewInt(1 << 14)
 )
 
 type UpdateProductsRequest struct {
@@ -6499,6 +6544,8 @@ type UpdateProductsRequest struct {
 	TaxCategory *UpdateProductsRequestTaxCategory `json:"tax_category,omitempty" url:"-"`
 	// The display name of the product. Maximum 80 characters.
 	Title *string `json:"title,omitempty" url:"-"`
+	// Whether customers can transfer their memberships to another user from their billing portal. Defaults to `true`. When `false`, buyers cannot create transfer links. You can still transfer memberships on their behalf.
+	Transferable *bool `json:"transferable,omitempty" url:"-"`
 	// Whether the product is visible to customers.
 	Visibility *string `json:"visibility,omitempty" url:"-"`
 	// Weight of one item, excluding packaging. Replaces the whole weight. Send `null` to clear it.
@@ -6599,6 +6646,13 @@ func (u *UpdateProductsRequest) SetTaxCategory(taxCategory *UpdateProductsReques
 func (u *UpdateProductsRequest) SetTitle(title *string) {
 	u.Title = title
 	u.require(updateProductsRequestFieldTitle)
+}
+
+// SetTransferable sets the Transferable field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateProductsRequest) SetTransferable(transferable *bool) {
+	u.Transferable = transferable
+	u.require(updateProductsRequestFieldTransferable)
 }
 
 // SetVisibility sets the Visibility field and marks it as non-optional;
