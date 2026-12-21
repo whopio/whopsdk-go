@@ -2868,18 +2868,21 @@ func (d *DomainPixelAudit) String() string {
 }
 
 var (
-	domainPixelAuditFixFieldCampaignIDs      = big.NewInt(1 << 0)
-	domainPixelAuditFixFieldLastSpendDate    = big.NewInt(1 << 1)
-	domainPixelAuditFixFieldRecordingID      = big.NewInt(1 << 2)
-	domainPixelAuditFixFieldRecordingSeconds = big.NewInt(1 << 3)
-	domainPixelAuditFixFieldSelector         = big.NewInt(1 << 4)
-	domainPixelAuditFixFieldSentence         = big.NewInt(1 << 5)
-	domainPixelAuditFixFieldSpend            = big.NewInt(1 << 6)
-	domainPixelAuditFixFieldTitle            = big.NewInt(1 << 7)
+	domainPixelAuditFixFieldAction           = big.NewInt(1 << 0)
+	domainPixelAuditFixFieldCampaignIDs      = big.NewInt(1 << 1)
+	domainPixelAuditFixFieldDone             = big.NewInt(1 << 2)
+	domainPixelAuditFixFieldLastSpendDate    = big.NewInt(1 << 3)
+	domainPixelAuditFixFieldRecordingID      = big.NewInt(1 << 4)
+	domainPixelAuditFixFieldRecordingSeconds = big.NewInt(1 << 5)
+	domainPixelAuditFixFieldSelector         = big.NewInt(1 << 6)
+	domainPixelAuditFixFieldSentence         = big.NewInt(1 << 7)
+	domainPixelAuditFixFieldSpend            = big.NewInt(1 << 8)
+	domainPixelAuditFixFieldTitle            = big.NewInt(1 << 9)
 )
 
 // domainPixelAuditFixNullableFields maps the wire names of DomainPixelAuditFix's nullable fields (required or optional) to their field bits.
 var domainPixelAuditFixNullableFields = map[string]*big.Int{
+	"action":            domainPixelAuditFixFieldAction,
 	"last_spend_date":   domainPixelAuditFixFieldLastSpendDate,
 	"recording_id":      domainPixelAuditFixFieldRecordingID,
 	"recording_seconds": domainPixelAuditFixFieldRecordingSeconds,
@@ -2888,7 +2891,11 @@ var domainPixelAuditFixNullableFields = map[string]*big.Int{
 }
 
 type DomainPixelAuditFix struct {
-	CampaignIDs []string `json:"campaign_ids" url:"campaign_ids"`
+	// The change in the ads dashboard that makes the whole fix in one click, while it still applies to the account's campaigns. `null` when the fix is on the site, needs more than one change, or you can't read the account's ad campaigns.
+	Action      *DomainPixelAuditFixAction `json:"action,omitempty" url:"action,omitempty"`
+	CampaignIDs []string                   `json:"campaign_ids" url:"campaign_ids"`
+	// Whether the account's campaigns already have the change `action` makes: the daily budget is the recommended amount, or the ad group is paused. A done fix has no `action`. `false` when you can't read the account's ad campaigns.
+	Done bool `json:"done" url:"done"`
 	// The last day those campaigns spent, as an ISO 8601 date. `null` when they spent nothing in the last 30 days.
 	LastSpendDate *string `json:"last_spend_date,omitempty" url:"last_spend_date,omitempty"`
 	// The recording that shows the problem, from `recordings`. `null` when no recording shows it.
@@ -2911,11 +2918,25 @@ type DomainPixelAuditFix struct {
 	rawJSON         json.RawMessage
 }
 
+func (d *DomainPixelAuditFix) GetAction() *DomainPixelAuditFixAction {
+	if d == nil {
+		return nil
+	}
+	return d.Action
+}
+
 func (d *DomainPixelAuditFix) GetCampaignIDs() []string {
 	if d == nil {
 		return nil
 	}
 	return d.CampaignIDs
+}
+
+func (d *DomainPixelAuditFix) GetDone() bool {
+	if d == nil {
+		return false
+	}
+	return d.Done
 }
 
 func (d *DomainPixelAuditFix) GetLastSpendDate() *string {
@@ -2983,11 +3004,25 @@ func (d *DomainPixelAuditFix) require(field *big.Int) {
 	d.explicitFields = next
 }
 
+// SetAction sets the Action field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (d *DomainPixelAuditFix) SetAction(action *DomainPixelAuditFixAction) {
+	d.Action = action
+	d.require(domainPixelAuditFixFieldAction)
+}
+
 // SetCampaignIDs sets the CampaignIDs field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
 func (d *DomainPixelAuditFix) SetCampaignIDs(campaignIDs []string) {
 	d.CampaignIDs = campaignIDs
 	d.require(domainPixelAuditFixFieldCampaignIDs)
+}
+
+// SetDone sets the Done field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (d *DomainPixelAuditFix) SetDone(done bool) {
+	d.Done = done
+	d.require(domainPixelAuditFixFieldDone)
 }
 
 // SetLastSpendDate sets the LastSpendDate field and marks it as non-optional;
@@ -3086,6 +3121,200 @@ func (d *DomainPixelAuditFix) String() string {
 		return value
 	}
 	return fmt.Sprintf("%#v", d)
+}
+
+var (
+	domainPixelAuditFixActionFieldBudget             = big.NewInt(1 << 0)
+	domainPixelAuditFixActionFieldIDs                = big.NewInt(1 << 1)
+	domainPixelAuditFixActionFieldNewConversionEvent = big.NewInt(1 << 2)
+	domainPixelAuditFixActionFieldOldConversionEvent = big.NewInt(1 << 3)
+	domainPixelAuditFixActionFieldType               = big.NewInt(1 << 4)
+)
+
+// domainPixelAuditFixActionNullableFields maps the wire names of DomainPixelAuditFixAction's nullable fields (required or optional) to their field bits.
+var domainPixelAuditFixActionNullableFields = map[string]*big.Int{
+	"budget":               domainPixelAuditFixActionFieldBudget,
+	"new_conversion_event": domainPixelAuditFixActionFieldNewConversionEvent,
+	"old_conversion_event": domainPixelAuditFixActionFieldOldConversionEvent,
+}
+
+type DomainPixelAuditFixAction struct {
+	// The new daily budget, with `set_daily_budget`. `null` for any other change.
+	Budget *Money   `json:"budget,omitempty" url:"budget,omitempty"`
+	IDs    []string `json:"ids" url:"ids"`
+	// The conversion event the copies optimize for, with `relaunch_with_conversion_event`. `null` for any other change.
+	NewConversionEvent *string `json:"new_conversion_event,omitempty" url:"new_conversion_event,omitempty"`
+	// The conversion event the affected ad groups optimize for now, with `relaunch_with_conversion_event`. Only copied ad groups on it switch. `null` for any other change.
+	OldConversionEvent *string `json:"old_conversion_event,omitempty" url:"old_conversion_event,omitempty"`
+	// The change. `pause_ad_group`: pause the ad group in `ids`. `set_daily_budget`: set the daily budget of the campaign or ad group in `ids` to `budget`. `relaunch_with_conversion_event`: a launched ad group can't change its event. Duplicate each campaign in `ids`, then set `new_conversion_event` on each copied ad group that optimizes for `old_conversion_event`.
+	Type DomainPixelAuditFixActionType `json:"type" url:"type"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (d *DomainPixelAuditFixAction) GetBudget() *Money {
+	if d == nil {
+		return nil
+	}
+	return d.Budget
+}
+
+func (d *DomainPixelAuditFixAction) GetIDs() []string {
+	if d == nil {
+		return nil
+	}
+	return d.IDs
+}
+
+func (d *DomainPixelAuditFixAction) GetNewConversionEvent() *string {
+	if d == nil {
+		return nil
+	}
+	return d.NewConversionEvent
+}
+
+func (d *DomainPixelAuditFixAction) GetOldConversionEvent() *string {
+	if d == nil {
+		return nil
+	}
+	return d.OldConversionEvent
+}
+
+func (d *DomainPixelAuditFixAction) GetType() DomainPixelAuditFixActionType {
+	if d == nil {
+		return ""
+	}
+	return d.Type
+}
+
+func (d *DomainPixelAuditFixAction) GetExtraProperties() map[string]interface{} {
+	if d == nil {
+		return nil
+	}
+	return d.extraProperties
+}
+
+func (d *DomainPixelAuditFixAction) require(field *big.Int) {
+	next := new(big.Int)
+	if d.explicitFields != nil {
+		next.Set(d.explicitFields)
+	}
+	next.Or(next, field)
+	d.explicitFields = next
+}
+
+// SetBudget sets the Budget field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (d *DomainPixelAuditFixAction) SetBudget(budget *Money) {
+	d.Budget = budget
+	d.require(domainPixelAuditFixActionFieldBudget)
+}
+
+// SetIDs sets the IDs field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (d *DomainPixelAuditFixAction) SetIDs(ids []string) {
+	d.IDs = ids
+	d.require(domainPixelAuditFixActionFieldIDs)
+}
+
+// SetNewConversionEvent sets the NewConversionEvent field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (d *DomainPixelAuditFixAction) SetNewConversionEvent(newConversionEvent *string) {
+	d.NewConversionEvent = newConversionEvent
+	d.require(domainPixelAuditFixActionFieldNewConversionEvent)
+}
+
+// SetOldConversionEvent sets the OldConversionEvent field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (d *DomainPixelAuditFixAction) SetOldConversionEvent(oldConversionEvent *string) {
+	d.OldConversionEvent = oldConversionEvent
+	d.require(domainPixelAuditFixActionFieldOldConversionEvent)
+}
+
+// SetType sets the Type field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (d *DomainPixelAuditFixAction) SetType(type_ DomainPixelAuditFixActionType) {
+	d.Type = type_
+	d.require(domainPixelAuditFixActionFieldType)
+}
+
+func (d *DomainPixelAuditFixAction) UnmarshalJSON(data []byte) error {
+	type unmarshaler DomainPixelAuditFixAction
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*d = DomainPixelAuditFixAction(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *d)
+	if err != nil {
+		return err
+	}
+	d.extraProperties = extraProperties
+	presentFields, err := internal.ExplicitFieldsFromJSON(data, domainPixelAuditFixActionNullableFields)
+	if err != nil {
+		return err
+	}
+	if presentFields != nil {
+		d.require(presentFields)
+	}
+	d.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (d *DomainPixelAuditFixAction) MarshalJSON() ([]byte, error) {
+	type embed DomainPixelAuditFixAction
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*d),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, d.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (d *DomainPixelAuditFixAction) String() string {
+	if d == nil {
+		return "<nil>"
+	}
+	if len(d.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(d.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(d); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", d)
+}
+
+// The change. `pause_ad_group`: pause the ad group in `ids`. `set_daily_budget`: set the daily budget of the campaign or ad group in `ids` to `budget`. `relaunch_with_conversion_event`: a launched ad group can't change its event. Duplicate each campaign in `ids`, then set `new_conversion_event` on each copied ad group that optimizes for `old_conversion_event`.
+type DomainPixelAuditFixActionType string
+
+const (
+	DomainPixelAuditFixActionTypePauseAdGroup                DomainPixelAuditFixActionType = "pause_ad_group"
+	DomainPixelAuditFixActionTypeSetDailyBudget              DomainPixelAuditFixActionType = "set_daily_budget"
+	DomainPixelAuditFixActionTypeRelaunchWithConversionEvent DomainPixelAuditFixActionType = "relaunch_with_conversion_event"
+)
+
+func NewDomainPixelAuditFixActionTypeFromString(s string) (DomainPixelAuditFixActionType, error) {
+	switch s {
+	case "pause_ad_group":
+		return DomainPixelAuditFixActionTypePauseAdGroup, nil
+	case "set_daily_budget":
+		return DomainPixelAuditFixActionTypeSetDailyBudget, nil
+	case "relaunch_with_conversion_event":
+		return DomainPixelAuditFixActionTypeRelaunchWithConversionEvent, nil
+	}
+	var t DomainPixelAuditFixActionType
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (d DomainPixelAuditFixActionType) Ptr() *DomainPixelAuditFixActionType {
+	return &d
 }
 
 var (
