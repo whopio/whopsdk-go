@@ -760,7 +760,7 @@ type ReportStatsAdsRequest struct {
 	HourStartedAt time.Time `json:"hour_started_at" url:"-"`
 	// The ad's impressions in the hour so far. Zero when left out.
 	Impressions *ReportStatsAdsRequestImpressions `json:"impressions,omitempty" url:"-"`
-	// The USD to be paid for the ad's hour so far, to the cent: what the ad spent plus any markup, such as 105.00 for 100.00 spent with a 5% markup.
+	// Total in USD for this ad so far this hour, to the cent, including your margin. For a 5% margin on a 100.00 daily budget, spend 95.00 on ads and report 100.00 across the day.
 	Spend *ReportStatsAdsRequestSpend `json:"spend" url:"-"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
@@ -7088,7 +7088,7 @@ func (r *ReportStatsAdsRequestImpressions) Accept(visitor ReportStatsAdsRequestI
 	return fmt.Errorf("type %T does not include a non-empty union type", r)
 }
 
-// The USD to be paid for the ad's hour so far, to the cent: what the ad spent plus any markup, such as 105.00 for 100.00 spent with a 5% markup.
+// Total in USD for this ad so far this hour, to the cent, including your margin. For a 5% margin on a 100.00 daily budget, spend 95.00 on ads and report 100.00 across the day.
 type ReportStatsAdsRequestSpend struct {
 	Double float64
 	String string
