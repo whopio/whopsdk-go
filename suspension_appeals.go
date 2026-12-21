@@ -1379,11 +1379,11 @@ type CreateSuspensionAppealsRequestSuspensionAppealSubmission struct {
 	BusinessFulfillment *string `json:"business_fulfillment,omitempty" url:"business_fulfillment,omitempty"`
 	// Optional explanation of why the suspension should be reconsidered and what changed. Must contain at least 30 words if provided.
 	BusinessRemediation *string `json:"business_remediation,omitempty" url:"business_remediation,omitempty"`
-	// Private file IDs uploaded by the caller, at most 10 MB each.
+	// Private file IDs uploaded by the caller, at most 10 MB each. A signed-in caller must include at least one when the context returns receipts.
 	EvidenceFileIDs []string `json:"evidence_file_ids,omitempty" url:"evidence_file_ids,omitempty"`
 	// Supporting website links, with or without http or https. Bare domains use https. Stored for reviewers. Never fetched automatically.
 	EvidenceLinks []string `json:"evidence_links,omitempty" url:"evidence_links,omitempty"`
-	// Optional fulfillment proofs for receipts returned by the context. May be empty.
+	// Fulfillment proofs for receipts returned by the context. A signed-in caller must include one for every receipt. An API key caller may omit them.
 	Proofs []*CreateSuspensionAppealsRequestSuspensionAppealSubmissionProofsItem `json:"proofs,omitempty" url:"proofs,omitempty"`
 	// Optional private video file ID, prefixed file_. Upload a recording of at most 50 MB to replace the written answers.
 	VideoFileID *string `json:"video_file_id,omitempty" url:"video_file_id,omitempty"`
