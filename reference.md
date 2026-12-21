@@ -13934,7 +13934,7 @@ client.Channels.Create(
 <dl>
 <dd>
 
-Retrieve a channel.
+Retrieve a channel. Pass a livestream ID, prefixed `lfeed_`, to retrieve the chat of that livestream. You can send, edit, delete, pin, and react to messages in a livestream channel. You cannot update or delete the channel itself.
 </dd>
 </dl>
 </dd>
@@ -29546,7 +29546,7 @@ client.Messages.List(
 <dl>
 <dd>
 
-**channelID:** `string` — Filter by public channel ID. An experience ID is also accepted for experience chat.
+**channelID:** `string` — Filter by public channel ID. An experience ID is also accepted for experience chat. A livestream ID, prefixed `lfeed_`, returns the chat messages of that livestream.
     
 </dd>
 </dl>
@@ -29759,7 +29759,7 @@ client.Messages.Create(
 <dl>
 <dd>
 
-**channelID:** `string` — Public channel ID, or an experience ID for experience chat.
+**channelID:** `string` — Public channel ID, or an experience ID for experience chat. A livestream ID, prefixed `lfeed_`, sends the message to the chat of that livestream.
     
 </dd>
 </dl>

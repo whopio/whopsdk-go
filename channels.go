@@ -897,22 +897,25 @@ type Channel struct {
 	// Creation time as an ISO 8601 timestamp.
 	CreatedAt string `json:"created_at" url:"created_at"`
 	// When the channel was deleted or removed from your channel list, as an ISO 8601 timestamp. Null for a live channel.
-	DeletedAt    *string `json:"deleted_at,omitempty" url:"deleted_at,omitempty"`
+	DeletedAt *string `json:"deleted_at,omitempty" url:"deleted_at,omitempty"`
+	// Experience ID, prefixed `exp_`. Community and livestream channels have one. `null` for private and support channels, and for a livestream without an experience.
 	ExperienceID *string `json:"experience_id,omitempty" url:"experience_id,omitempty"`
 	// Your own identifier for the channel, set when it was created or updated. Null when no identifier is set.
 	ExternalID *string `json:"external_id,omitempty" url:"external_id,omitempty"`
-	// The channel icon. Community channels show the experience logo, falling back to the app icon. Support channels show the account logo. Group private channels show their own icon. Null for one-to-one private channels or when no image is set.
+	// The channel icon. Community and livestream channels show the experience logo, falling back to the app icon. Support channels show the account logo. Group private channels show their own icon. `null` for one-to-one private channels or when the channel has no image.
 	Icon *File `json:"icon,omitempty" url:"icon,omitempty"`
 	// Existing public channel ID, preserved across REST and chat clients.
 	ID   string      `json:"id" url:"id"`
 	Kind ChannelKind `json:"kind" url:"kind"`
-	// When the channel last recorded message activity, as an ISO 8601 timestamp. Null when no message activity is recorded.
-	LastMessageAt *string            `json:"last_message_at,omitempty" url:"last_message_at,omitempty"`
-	LastMessageID *string            `json:"last_message_id,omitempty" url:"last_message_id,omitempty"`
-	Membership    *ChannelMember     `json:"membership,omitempty" url:"membership,omitempty"`
-	Moderation    *ChannelModeration `json:"moderation,omitempty" url:"moderation,omitempty"`
-	Name          *string            `json:"name,omitempty" url:"name,omitempty"`
-	// Whether app notifications are on. Webhooks fire either way.
+	// When the channel last recorded message activity, as an ISO 8601 timestamp. For livestream channels, it matches the creation time of the message in `last_message_id`. `null` when the channel has no recorded message activity.
+	LastMessageAt *string        `json:"last_message_at,omitempty" url:"last_message_at,omitempty"`
+	LastMessageID *string        `json:"last_message_id,omitempty" url:"last_message_id,omitempty"`
+	Membership    *ChannelMember `json:"membership,omitempty" url:"membership,omitempty"`
+	// Moderation settings of a community or livestream channel. `null` for private and support channels.
+	Moderation *ChannelModeration `json:"moderation,omitempty" url:"moderation,omitempty"`
+	// Channel display name. Community channels use the experience name. For livestream channels, it matches the livestream title. `null` when the channel has no name.
+	Name *string `json:"name,omitempty" url:"name,omitempty"`
+	// Whether app notifications are on. In private, support, and community channels, webhooks fire either way. Always `false` for livestream channels, which send no message notifications or webhooks.
 	NotificationsEnabled bool                 `json:"notifications_enabled" url:"notifications_enabled"`
 	Support              *ChannelSupportState `json:"support,omitempty" url:"support,omitempty"`
 	// Last channel change as an ISO 8601 timestamp.
@@ -1364,9 +1367,10 @@ func (c *ChannelAccount) String() string {
 type ChannelKind string
 
 const (
-	ChannelKindPrivate   ChannelKind = "private"
-	ChannelKindCommunity ChannelKind = "community"
-	ChannelKindSupport   ChannelKind = "support"
+	ChannelKindPrivate    ChannelKind = "private"
+	ChannelKindCommunity  ChannelKind = "community"
+	ChannelKindSupport    ChannelKind = "support"
+	ChannelKindLivestream ChannelKind = "livestream"
 )
 
 func NewChannelKindFromString(s string) (ChannelKind, error) {
@@ -1377,6 +1381,8 @@ func NewChannelKindFromString(s string) (ChannelKind, error) {
 		return ChannelKindCommunity, nil
 	case "support":
 		return ChannelKindSupport, nil
+	case "livestream":
+		return ChannelKindLivestream, nil
 	}
 	var t ChannelKind
 	return "", fmt.Errorf("%s is not a valid %T", s, t)
@@ -1433,25 +1439,28 @@ type ChannelListItem struct {
 	// Creation time as an ISO 8601 timestamp.
 	CreatedAt string `json:"created_at" url:"created_at"`
 	// When the channel was deleted or removed from your channel list, as an ISO 8601 timestamp. Null for a live channel.
-	DeletedAt    *string `json:"deleted_at,omitempty" url:"deleted_at,omitempty"`
+	DeletedAt *string `json:"deleted_at,omitempty" url:"deleted_at,omitempty"`
+	// Experience ID, prefixed `exp_`. Community and livestream channels have one. `null` for private and support channels, and for a livestream without an experience.
 	ExperienceID *string `json:"experience_id,omitempty" url:"experience_id,omitempty"`
 	// Your own identifier for the channel, set when it was created or updated. Null when no identifier is set.
 	ExternalID *string `json:"external_id,omitempty" url:"external_id,omitempty"`
-	// The channel icon. Community channels show the experience logo, falling back to the app icon. Support channels show the account logo. Group private channels show their own icon. Null for one-to-one private channels or when no image is set.
+	// The channel icon. Community and livestream channels show the experience logo, falling back to the app icon. Support channels show the account logo. Group private channels show their own icon. `null` for one-to-one private channels or when the channel has no image.
 	Icon *File `json:"icon,omitempty" url:"icon,omitempty"`
 	// Existing public channel ID, preserved across REST and chat clients.
 	ID   string              `json:"id" url:"id"`
 	Kind ChannelListItemKind `json:"kind" url:"kind"`
 	// Latest visible message, or null. Present when include_last_message=true.
 	LastMessage *ChatMessage `json:"last_message,omitempty" url:"last_message,omitempty"`
-	// When the channel last recorded message activity, as an ISO 8601 timestamp. Null when no message activity is recorded.
-	LastMessageAt *string            `json:"last_message_at,omitempty" url:"last_message_at,omitempty"`
-	LastMessageID *string            `json:"last_message_id,omitempty" url:"last_message_id,omitempty"`
-	Members       []*ChannelMember   `json:"members,omitempty" url:"members,omitempty"`
-	Membership    *ChannelMember     `json:"membership,omitempty" url:"membership,omitempty"`
-	Moderation    *ChannelModeration `json:"moderation,omitempty" url:"moderation,omitempty"`
-	Name          *string            `json:"name,omitempty" url:"name,omitempty"`
-	// Whether app notifications are on. Webhooks fire either way.
+	// When the channel last recorded message activity, as an ISO 8601 timestamp. For livestream channels, it matches the creation time of the message in `last_message_id`. `null` when the channel has no recorded message activity.
+	LastMessageAt *string          `json:"last_message_at,omitempty" url:"last_message_at,omitempty"`
+	LastMessageID *string          `json:"last_message_id,omitempty" url:"last_message_id,omitempty"`
+	Members       []*ChannelMember `json:"members,omitempty" url:"members,omitempty"`
+	Membership    *ChannelMember   `json:"membership,omitempty" url:"membership,omitempty"`
+	// Moderation settings of a community or livestream channel. `null` for private and support channels.
+	Moderation *ChannelModeration `json:"moderation,omitempty" url:"moderation,omitempty"`
+	// Channel display name. Community channels use the experience name. For livestream channels, it matches the livestream title. `null` when the channel has no name.
+	Name *string `json:"name,omitempty" url:"name,omitempty"`
+	// Whether app notifications are on. In private, support, and community channels, webhooks fire either way. Always `false` for livestream channels, which send no message notifications or webhooks.
 	NotificationsEnabled bool                 `json:"notifications_enabled" url:"notifications_enabled"`
 	Support              *ChannelSupportState `json:"support,omitempty" url:"support,omitempty"`
 	// Latest change to the channel or your membership, as an ISO 8601 timestamp. Use this value as updated_after for synchronization.

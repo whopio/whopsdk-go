@@ -28,7 +28,7 @@ type CreateMessagesRequest struct {
 	Attachments []*CreateMessagesRequestAttachmentsItem `json:"attachments,omitempty" url:"-"`
 	// Generate previews for URLs in content. Mutually exclusive with link_previews.
 	AutoDetectLinks *bool `json:"auto_detect_links,omitempty" url:"-"`
-	// Public channel ID, or an experience ID for experience chat.
+	// Public channel ID, or an experience ID for experience chat. A livestream ID, prefixed `lfeed_`, sends the message to the chat of that livestream.
 	ChannelID string `json:"channel_id" url:"-"`
 	// Markdown content. May be empty when the message contains media or a poll.
 	Content string `json:"content" url:"-"`
@@ -198,7 +198,7 @@ var (
 )
 
 type ListMessagesRequest struct {
-	// Filter by public channel ID. An experience ID is also accepted for experience chat.
+	// Filter by public channel ID. An experience ID is also accepted for experience chat. A livestream ID, prefixed `lfeed_`, returns the chat messages of that livestream.
 	ChannelID string `json:"-" url:"channel_id"`
 	// Return replies to this message.
 	ReplyingToMessageID *string `json:"-" url:"replying_to_message_id,omitempty"`

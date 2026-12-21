@@ -11015,7 +11015,7 @@ var chatMessageNullableFields = map[string]*big.Int{
 type ChatMessage struct {
 	Attachments []*File      `json:"attachments" url:"attachments"`
 	Author      *UserSummary `json:"author,omitempty" url:"author,omitempty"`
-	// `true` if the author is a team member of the account that owns this community channel. `false` for partners, private and support channels, and deleted messages.
+	// `true` if the author is a team member of the account that owns this community channel. `false` for partners and deleted messages, and in private, support, and livestream channels.
 	AuthorIsTeamMember bool    `json:"author_is_team_member" url:"author_is_team_member"`
 	AuthorUserID       *string `json:"author_user_id,omitempty" url:"author_user_id,omitempty"`
 	// The automation that sent this message. `null` for a message no automation sent, a deleted message, or a caller without `automation:read` on the automation's account.
@@ -11052,7 +11052,7 @@ type ChatMessage struct {
 	ReplyingToUserID *string `json:"replying_to_user_id,omitempty" url:"replying_to_user_id,omitempty"`
 	// Last message change as an ISO 8601 timestamp.
 	UpdatedAt string `json:"updated_at" url:"updated_at"`
-	// Experience view count. `null` for DM-backed channels.
+	// Experience view count. `null` for private, support, and livestream channels.
 	ViewCount *int `json:"view_count,omitempty" url:"view_count,omitempty"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
