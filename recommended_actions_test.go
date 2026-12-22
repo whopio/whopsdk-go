@@ -8856,53 +8856,53 @@ func TestEnumRecommendedActionType(t *testing.T) {
 		assert.Equal(t, RecommendedActionType("send_email_blast"), val, "enum value should match expected wire value")
 	})
 
-	t.Run("NewFromString_optimize_message_automation", func(t *testing.T) {
+	t.Run("NewFromString_test_revised_chat_automation", func(t *testing.T) {
 		t.Parallel()
-		val, err := NewRecommendedActionTypeFromString("optimize_message_automation")
+		val, err := NewRecommendedActionTypeFromString("test_revised_chat_automation")
 		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, RecommendedActionType("optimize_message_automation"), val, "enum value should match expected wire value")
+		assert.Equal(t, RecommendedActionType("test_revised_chat_automation"), val, "enum value should match expected wire value")
 	})
 
-	t.Run("NewFromString_optimize_email_automation", func(t *testing.T) {
+	t.Run("NewFromString_test_revised_email_automation", func(t *testing.T) {
 		t.Parallel()
-		val, err := NewRecommendedActionTypeFromString("optimize_email_automation")
+		val, err := NewRecommendedActionTypeFromString("test_revised_email_automation")
 		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, RecommendedActionType("optimize_email_automation"), val, "enum value should match expected wire value")
+		assert.Equal(t, RecommendedActionType("test_revised_email_automation"), val, "enum value should match expected wire value")
 	})
 
-	t.Run("NewFromString_recover_failed_renewals", func(t *testing.T) {
+	t.Run("NewFromString_request_card_update_after_failed_renewal", func(t *testing.T) {
 		t.Parallel()
-		val, err := NewRecommendedActionTypeFromString("recover_failed_renewals")
+		val, err := NewRecommendedActionTypeFromString("request_card_update_after_failed_renewal")
 		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, RecommendedActionType("recover_failed_renewals"), val, "enum value should match expected wire value")
+		assert.Equal(t, RecommendedActionType("request_card_update_after_failed_renewal"), val, "enum value should match expected wire value")
 	})
 
-	t.Run("NewFromString_convert_trials", func(t *testing.T) {
+	t.Run("NewFromString_send_trial_ending_reminder", func(t *testing.T) {
 		t.Parallel()
-		val, err := NewRecommendedActionTypeFromString("convert_trials")
+		val, err := NewRecommendedActionTypeFromString("send_trial_ending_reminder")
 		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, RecommendedActionType("convert_trials"), val, "enum value should match expected wire value")
+		assert.Equal(t, RecommendedActionType("send_trial_ending_reminder"), val, "enum value should match expected wire value")
 	})
 
-	t.Run("NewFromString_save_cancelling_members", func(t *testing.T) {
+	t.Run("NewFromString_ask_why_subscribers_are_cancelling", func(t *testing.T) {
 		t.Parallel()
-		val, err := NewRecommendedActionTypeFromString("save_cancelling_members")
+		val, err := NewRecommendedActionTypeFromString("ask_why_subscribers_are_cancelling")
 		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, RecommendedActionType("save_cancelling_members"), val, "enum value should match expected wire value")
+		assert.Equal(t, RecommendedActionType("ask_why_subscribers_are_cancelling"), val, "enum value should match expected wire value")
 	})
 
-	t.Run("NewFromString_cross_sell_after_first_purchase", func(t *testing.T) {
+	t.Run("NewFromString_send_first_purchase_follow_up_offer", func(t *testing.T) {
 		t.Parallel()
-		val, err := NewRecommendedActionTypeFromString("cross_sell_after_first_purchase")
+		val, err := NewRecommendedActionTypeFromString("send_first_purchase_follow_up_offer")
 		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, RecommendedActionType("cross_sell_after_first_purchase"), val, "enum value should match expected wire value")
+		assert.Equal(t, RecommendedActionType("send_first_purchase_follow_up_offer"), val, "enum value should match expected wire value")
 	})
 
-	t.Run("NewFromString_nurture_captured_leads", func(t *testing.T) {
+	t.Run("NewFromString_send_new_leads_product_offer", func(t *testing.T) {
 		t.Parallel()
-		val, err := NewRecommendedActionTypeFromString("nurture_captured_leads")
+		val, err := NewRecommendedActionTypeFromString("send_new_leads_product_offer")
 		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, RecommendedActionType("nurture_captured_leads"), val, "enum value should match expected wire value")
+		assert.Equal(t, RecommendedActionType("send_new_leads_product_offer"), val, "enum value should match expected wire value")
 	})
 
 	t.Run("NewFromString_welcome_new_members", func(t *testing.T) {
@@ -8912,11 +8912,11 @@ func TestEnumRecommendedActionType(t *testing.T) {
 		assert.Equal(t, RecommendedActionType("welcome_new_members"), val, "enum value should match expected wire value")
 	})
 
-	t.Run("NewFromString_encourage_lesson_progress", func(t *testing.T) {
+	t.Run("NewFromString_follow_up_after_lesson", func(t *testing.T) {
 		t.Parallel()
-		val, err := NewRecommendedActionTypeFromString("encourage_lesson_progress")
+		val, err := NewRecommendedActionTypeFromString("follow_up_after_lesson")
 		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, RecommendedActionType("encourage_lesson_progress"), val, "enum value should match expected wire value")
+		assert.Equal(t, RecommendedActionType("follow_up_after_lesson"), val, "enum value should match expected wire value")
 	})
 
 	t.Run("NewFromString_follow_up_refunds", func(t *testing.T) {
@@ -8954,11 +8954,11 @@ func TestEnumRecommendedActionType(t *testing.T) {
 		assert.Equal(t, RecommendedActionType("announce_new_invoices"), val, "enum value should match expected wire value")
 	})
 
-	t.Run("NewFromString_collect_past_due_invoices", func(t *testing.T) {
+	t.Run("NewFromString_send_overdue_invoice_reminder", func(t *testing.T) {
 		t.Parallel()
-		val, err := NewRecommendedActionTypeFromString("collect_past_due_invoices")
+		val, err := NewRecommendedActionTypeFromString("send_overdue_invoice_reminder")
 		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, RecommendedActionType("collect_past_due_invoices"), val, "enum value should match expected wire value")
+		assert.Equal(t, RecommendedActionType("send_overdue_invoice_reminder"), val, "enum value should match expected wire value")
 	})
 
 	t.Run("NewFromString_thank_invoice_payers", func(t *testing.T) {
@@ -8968,11 +8968,11 @@ func TestEnumRecommendedActionType(t *testing.T) {
 		assert.Equal(t, RecommendedActionType("thank_invoice_payers"), val, "enum value should match expected wire value")
 	})
 
-	t.Run("NewFromString_improve_landing_page", func(t *testing.T) {
+	t.Run("NewFromString_revise_landing_page", func(t *testing.T) {
 		t.Parallel()
-		val, err := NewRecommendedActionTypeFromString("improve_landing_page")
+		val, err := NewRecommendedActionTypeFromString("revise_landing_page")
 		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, RecommendedActionType("improve_landing_page"), val, "enum value should match expected wire value")
+		assert.Equal(t, RecommendedActionType("revise_landing_page"), val, "enum value should match expected wire value")
 	})
 
 	t.Run("NewFromString_fix_broken_website", func(t *testing.T) {
@@ -8989,18 +8989,18 @@ func TestEnumRecommendedActionType(t *testing.T) {
 		assert.Equal(t, RecommendedActionType("fix_conversion_tracking"), val, "enum value should match expected wire value")
 	})
 
-	t.Run("NewFromString_track_buyer_intent", func(t *testing.T) {
+	t.Run("NewFromString_track_earlier_purchase_step", func(t *testing.T) {
 		t.Parallel()
-		val, err := NewRecommendedActionTypeFromString("track_buyer_intent")
+		val, err := NewRecommendedActionTypeFromString("track_earlier_purchase_step")
 		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, RecommendedActionType("track_buyer_intent"), val, "enum value should match expected wire value")
+		assert.Equal(t, RecommendedActionType("track_earlier_purchase_step"), val, "enum value should match expected wire value")
 	})
 
-	t.Run("NewFromString_preserve_ad_attribution", func(t *testing.T) {
+	t.Run("NewFromString_fix_ad_tracking_handoff", func(t *testing.T) {
 		t.Parallel()
-		val, err := NewRecommendedActionTypeFromString("preserve_ad_attribution")
+		val, err := NewRecommendedActionTypeFromString("fix_ad_tracking_handoff")
 		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, RecommendedActionType("preserve_ad_attribution"), val, "enum value should match expected wire value")
+		assert.Equal(t, RecommendedActionType("fix_ad_tracking_handoff"), val, "enum value should match expected wire value")
 	})
 
 	t.Run("NewFromString_improve_seo", func(t *testing.T) {
@@ -9045,11 +9045,11 @@ func TestEnumRecommendedActionType(t *testing.T) {
 		assert.Equal(t, RecommendedActionType("add_order_bump"), val, "enum value should match expected wire value")
 	})
 
-	t.Run("NewFromString_add_lead_capture", func(t *testing.T) {
+	t.Run("NewFromString_add_email_signup_form", func(t *testing.T) {
 		t.Parallel()
-		val, err := NewRecommendedActionTypeFromString("add_lead_capture")
+		val, err := NewRecommendedActionTypeFromString("add_email_signup_form")
 		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, RecommendedActionType("add_lead_capture"), val, "enum value should match expected wire value")
+		assert.Equal(t, RecommendedActionType("add_email_signup_form"), val, "enum value should match expected wire value")
 	})
 
 	t.Run("NewFromString_add_competitor_comparison", func(t *testing.T) {
@@ -9080,18 +9080,18 @@ func TestEnumRecommendedActionType(t *testing.T) {
 		assert.Equal(t, RecommendedActionType("add_free_trial"), val, "enum value should match expected wire value")
 	})
 
-	t.Run("NewFromString_add_social_proof", func(t *testing.T) {
+	t.Run("NewFromString_show_verified_reviews", func(t *testing.T) {
 		t.Parallel()
-		val, err := NewRecommendedActionTypeFromString("add_social_proof")
+		val, err := NewRecommendedActionTypeFromString("show_verified_reviews")
 		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, RecommendedActionType("add_social_proof"), val, "enum value should match expected wire value")
+		assert.Equal(t, RecommendedActionType("show_verified_reviews"), val, "enum value should match expected wire value")
 	})
 
-	t.Run("NewFromString_optimize_checkout", func(t *testing.T) {
+	t.Run("NewFromString_test_checkout_change", func(t *testing.T) {
 		t.Parallel()
-		val, err := NewRecommendedActionTypeFromString("optimize_checkout")
+		val, err := NewRecommendedActionTypeFromString("test_checkout_change")
 		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, RecommendedActionType("optimize_checkout"), val, "enum value should match expected wire value")
+		assert.Equal(t, RecommendedActionType("test_checkout_change"), val, "enum value should match expected wire value")
 	})
 
 	t.Run("NewFromString_add_payment_method", func(t *testing.T) {
@@ -9101,11 +9101,11 @@ func TestEnumRecommendedActionType(t *testing.T) {
 		assert.Equal(t, RecommendedActionType("add_payment_method"), val, "enum value should match expected wire value")
 	})
 
-	t.Run("NewFromString_make_checkout_onbrand", func(t *testing.T) {
+	t.Run("NewFromString_test_branded_checkout", func(t *testing.T) {
 		t.Parallel()
-		val, err := NewRecommendedActionTypeFromString("make_checkout_onbrand")
+		val, err := NewRecommendedActionTypeFromString("test_branded_checkout")
 		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, RecommendedActionType("make_checkout_onbrand"), val, "enum value should match expected wire value")
+		assert.Equal(t, RecommendedActionType("test_branded_checkout"), val, "enum value should match expected wire value")
 	})
 
 	t.Run("NewFromString_create_and_launch_ad_campaign", func(t *testing.T) {

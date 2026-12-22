@@ -2775,49 +2775,49 @@ func (r RecommendedActionStatus) Ptr() *RecommendedActionStatus {
 type RecommendedActionType string
 
 const (
-	RecommendedActionTypeCreateMessageAutomation     RecommendedActionType = "create_message_automation"
-	RecommendedActionTypeCreateEmailAutomation       RecommendedActionType = "create_email_automation"
-	RecommendedActionTypeSendMessageBlast            RecommendedActionType = "send_message_blast"
-	RecommendedActionTypeSendEmailBlast              RecommendedActionType = "send_email_blast"
-	RecommendedActionTypeOptimizeMessageAutomation   RecommendedActionType = "optimize_message_automation"
-	RecommendedActionTypeOptimizeEmailAutomation     RecommendedActionType = "optimize_email_automation"
-	RecommendedActionTypeRecoverFailedRenewals       RecommendedActionType = "recover_failed_renewals"
-	RecommendedActionTypeConvertTrials               RecommendedActionType = "convert_trials"
-	RecommendedActionTypeSaveCancellingMembers       RecommendedActionType = "save_cancelling_members"
-	RecommendedActionTypeCrossSellAfterFirstPurchase RecommendedActionType = "cross_sell_after_first_purchase"
-	RecommendedActionTypeNurtureCapturedLeads        RecommendedActionType = "nurture_captured_leads"
-	RecommendedActionTypeWelcomeNewMembers           RecommendedActionType = "welcome_new_members"
-	RecommendedActionTypeEncourageLessonProgress     RecommendedActionType = "encourage_lesson_progress"
-	RecommendedActionTypeFollowUpRefunds             RecommendedActionType = "follow_up_refunds"
-	RecommendedActionTypeRespondToDisputes           RecommendedActionType = "respond_to_disputes"
-	RecommendedActionTypeAcknowledgeResolutionCases  RecommendedActionType = "acknowledge_resolution_cases"
-	RecommendedActionTypeFollowUpDecidedCases        RecommendedActionType = "follow_up_decided_cases"
-	RecommendedActionTypeAnnounceNewInvoices         RecommendedActionType = "announce_new_invoices"
-	RecommendedActionTypeCollectPastDueInvoices      RecommendedActionType = "collect_past_due_invoices"
-	RecommendedActionTypeThankInvoicePayers          RecommendedActionType = "thank_invoice_payers"
-	RecommendedActionTypeImproveLandingPage          RecommendedActionType = "improve_landing_page"
-	RecommendedActionTypeFixBrokenWebsite            RecommendedActionType = "fix_broken_website"
-	RecommendedActionTypeFixConversionTracking       RecommendedActionType = "fix_conversion_tracking"
-	RecommendedActionTypeTrackBuyerIntent            RecommendedActionType = "track_buyer_intent"
-	RecommendedActionTypePreserveAdAttribution       RecommendedActionType = "preserve_ad_attribution"
-	RecommendedActionTypeImproveSeo                  RecommendedActionType = "improve_seo"
-	RecommendedActionTypeImproveSiteSpeed            RecommendedActionType = "improve_site_speed"
-	RecommendedActionTypeGenerateBlogPosts           RecommendedActionType = "generate_blog_posts"
-	RecommendedActionTypeCreateWebsite               RecommendedActionType = "create_website"
-	RecommendedActionTypeAddSeasonalCampaign         RecommendedActionType = "add_seasonal_campaign"
-	RecommendedActionTypeAddOrderBump                RecommendedActionType = "add_order_bump"
-	RecommendedActionTypeAddLeadCapture              RecommendedActionType = "add_lead_capture"
-	RecommendedActionTypeAddCompetitorComparison     RecommendedActionType = "add_competitor_comparison"
-	RecommendedActionTypeAddAnnualPlan               RecommendedActionType = "add_annual_plan"
-	RecommendedActionTypeAddPaymentPlan              RecommendedActionType = "add_payment_plan"
-	RecommendedActionTypeAddFreeTrial                RecommendedActionType = "add_free_trial"
-	RecommendedActionTypeAddSocialProof              RecommendedActionType = "add_social_proof"
-	RecommendedActionTypeOptimizeCheckout            RecommendedActionType = "optimize_checkout"
-	RecommendedActionTypeAddPaymentMethod            RecommendedActionType = "add_payment_method"
-	RecommendedActionTypeMakeCheckoutOnbrand         RecommendedActionType = "make_checkout_onbrand"
-	RecommendedActionTypeCreateAndLaunchAdCampaign   RecommendedActionType = "create_and_launch_ad_campaign"
-	RecommendedActionTypeRefreshAdCreative           RecommendedActionType = "refresh_ad_creative"
-	RecommendedActionTypeChangeAdConversionEvent     RecommendedActionType = "change_ad_conversion_event"
+	RecommendedActionTypeCreateMessageAutomation             RecommendedActionType = "create_message_automation"
+	RecommendedActionTypeCreateEmailAutomation               RecommendedActionType = "create_email_automation"
+	RecommendedActionTypeSendMessageBlast                    RecommendedActionType = "send_message_blast"
+	RecommendedActionTypeSendEmailBlast                      RecommendedActionType = "send_email_blast"
+	RecommendedActionTypeTestRevisedChatAutomation           RecommendedActionType = "test_revised_chat_automation"
+	RecommendedActionTypeTestRevisedEmailAutomation          RecommendedActionType = "test_revised_email_automation"
+	RecommendedActionTypeRequestCardUpdateAfterFailedRenewal RecommendedActionType = "request_card_update_after_failed_renewal"
+	RecommendedActionTypeSendTrialEndingReminder             RecommendedActionType = "send_trial_ending_reminder"
+	RecommendedActionTypeAskWhySubscribersAreCancelling      RecommendedActionType = "ask_why_subscribers_are_cancelling"
+	RecommendedActionTypeSendFirstPurchaseFollowUpOffer      RecommendedActionType = "send_first_purchase_follow_up_offer"
+	RecommendedActionTypeSendNewLeadsProductOffer            RecommendedActionType = "send_new_leads_product_offer"
+	RecommendedActionTypeWelcomeNewMembers                   RecommendedActionType = "welcome_new_members"
+	RecommendedActionTypeFollowUpAfterLesson                 RecommendedActionType = "follow_up_after_lesson"
+	RecommendedActionTypeFollowUpRefunds                     RecommendedActionType = "follow_up_refunds"
+	RecommendedActionTypeRespondToDisputes                   RecommendedActionType = "respond_to_disputes"
+	RecommendedActionTypeAcknowledgeResolutionCases          RecommendedActionType = "acknowledge_resolution_cases"
+	RecommendedActionTypeFollowUpDecidedCases                RecommendedActionType = "follow_up_decided_cases"
+	RecommendedActionTypeAnnounceNewInvoices                 RecommendedActionType = "announce_new_invoices"
+	RecommendedActionTypeSendOverdueInvoiceReminder          RecommendedActionType = "send_overdue_invoice_reminder"
+	RecommendedActionTypeThankInvoicePayers                  RecommendedActionType = "thank_invoice_payers"
+	RecommendedActionTypeReviseLandingPage                   RecommendedActionType = "revise_landing_page"
+	RecommendedActionTypeFixBrokenWebsite                    RecommendedActionType = "fix_broken_website"
+	RecommendedActionTypeFixConversionTracking               RecommendedActionType = "fix_conversion_tracking"
+	RecommendedActionTypeTrackEarlierPurchaseStep            RecommendedActionType = "track_earlier_purchase_step"
+	RecommendedActionTypeFixAdTrackingHandoff                RecommendedActionType = "fix_ad_tracking_handoff"
+	RecommendedActionTypeImproveSeo                          RecommendedActionType = "improve_seo"
+	RecommendedActionTypeImproveSiteSpeed                    RecommendedActionType = "improve_site_speed"
+	RecommendedActionTypeGenerateBlogPosts                   RecommendedActionType = "generate_blog_posts"
+	RecommendedActionTypeCreateWebsite                       RecommendedActionType = "create_website"
+	RecommendedActionTypeAddSeasonalCampaign                 RecommendedActionType = "add_seasonal_campaign"
+	RecommendedActionTypeAddOrderBump                        RecommendedActionType = "add_order_bump"
+	RecommendedActionTypeAddEmailSignupForm                  RecommendedActionType = "add_email_signup_form"
+	RecommendedActionTypeAddCompetitorComparison             RecommendedActionType = "add_competitor_comparison"
+	RecommendedActionTypeAddAnnualPlan                       RecommendedActionType = "add_annual_plan"
+	RecommendedActionTypeAddPaymentPlan                      RecommendedActionType = "add_payment_plan"
+	RecommendedActionTypeAddFreeTrial                        RecommendedActionType = "add_free_trial"
+	RecommendedActionTypeShowVerifiedReviews                 RecommendedActionType = "show_verified_reviews"
+	RecommendedActionTypeTestCheckoutChange                  RecommendedActionType = "test_checkout_change"
+	RecommendedActionTypeAddPaymentMethod                    RecommendedActionType = "add_payment_method"
+	RecommendedActionTypeTestBrandedCheckout                 RecommendedActionType = "test_branded_checkout"
+	RecommendedActionTypeCreateAndLaunchAdCampaign           RecommendedActionType = "create_and_launch_ad_campaign"
+	RecommendedActionTypeRefreshAdCreative                   RecommendedActionType = "refresh_ad_creative"
+	RecommendedActionTypeChangeAdConversionEvent             RecommendedActionType = "change_ad_conversion_event"
 )
 
 func NewRecommendedActionTypeFromString(s string) (RecommendedActionType, error) {
@@ -2830,24 +2830,24 @@ func NewRecommendedActionTypeFromString(s string) (RecommendedActionType, error)
 		return RecommendedActionTypeSendMessageBlast, nil
 	case "send_email_blast":
 		return RecommendedActionTypeSendEmailBlast, nil
-	case "optimize_message_automation":
-		return RecommendedActionTypeOptimizeMessageAutomation, nil
-	case "optimize_email_automation":
-		return RecommendedActionTypeOptimizeEmailAutomation, nil
-	case "recover_failed_renewals":
-		return RecommendedActionTypeRecoverFailedRenewals, nil
-	case "convert_trials":
-		return RecommendedActionTypeConvertTrials, nil
-	case "save_cancelling_members":
-		return RecommendedActionTypeSaveCancellingMembers, nil
-	case "cross_sell_after_first_purchase":
-		return RecommendedActionTypeCrossSellAfterFirstPurchase, nil
-	case "nurture_captured_leads":
-		return RecommendedActionTypeNurtureCapturedLeads, nil
+	case "test_revised_chat_automation":
+		return RecommendedActionTypeTestRevisedChatAutomation, nil
+	case "test_revised_email_automation":
+		return RecommendedActionTypeTestRevisedEmailAutomation, nil
+	case "request_card_update_after_failed_renewal":
+		return RecommendedActionTypeRequestCardUpdateAfterFailedRenewal, nil
+	case "send_trial_ending_reminder":
+		return RecommendedActionTypeSendTrialEndingReminder, nil
+	case "ask_why_subscribers_are_cancelling":
+		return RecommendedActionTypeAskWhySubscribersAreCancelling, nil
+	case "send_first_purchase_follow_up_offer":
+		return RecommendedActionTypeSendFirstPurchaseFollowUpOffer, nil
+	case "send_new_leads_product_offer":
+		return RecommendedActionTypeSendNewLeadsProductOffer, nil
 	case "welcome_new_members":
 		return RecommendedActionTypeWelcomeNewMembers, nil
-	case "encourage_lesson_progress":
-		return RecommendedActionTypeEncourageLessonProgress, nil
+	case "follow_up_after_lesson":
+		return RecommendedActionTypeFollowUpAfterLesson, nil
 	case "follow_up_refunds":
 		return RecommendedActionTypeFollowUpRefunds, nil
 	case "respond_to_disputes":
@@ -2858,20 +2858,20 @@ func NewRecommendedActionTypeFromString(s string) (RecommendedActionType, error)
 		return RecommendedActionTypeFollowUpDecidedCases, nil
 	case "announce_new_invoices":
 		return RecommendedActionTypeAnnounceNewInvoices, nil
-	case "collect_past_due_invoices":
-		return RecommendedActionTypeCollectPastDueInvoices, nil
+	case "send_overdue_invoice_reminder":
+		return RecommendedActionTypeSendOverdueInvoiceReminder, nil
 	case "thank_invoice_payers":
 		return RecommendedActionTypeThankInvoicePayers, nil
-	case "improve_landing_page":
-		return RecommendedActionTypeImproveLandingPage, nil
+	case "revise_landing_page":
+		return RecommendedActionTypeReviseLandingPage, nil
 	case "fix_broken_website":
 		return RecommendedActionTypeFixBrokenWebsite, nil
 	case "fix_conversion_tracking":
 		return RecommendedActionTypeFixConversionTracking, nil
-	case "track_buyer_intent":
-		return RecommendedActionTypeTrackBuyerIntent, nil
-	case "preserve_ad_attribution":
-		return RecommendedActionTypePreserveAdAttribution, nil
+	case "track_earlier_purchase_step":
+		return RecommendedActionTypeTrackEarlierPurchaseStep, nil
+	case "fix_ad_tracking_handoff":
+		return RecommendedActionTypeFixAdTrackingHandoff, nil
 	case "improve_seo":
 		return RecommendedActionTypeImproveSeo, nil
 	case "improve_site_speed":
@@ -2884,8 +2884,8 @@ func NewRecommendedActionTypeFromString(s string) (RecommendedActionType, error)
 		return RecommendedActionTypeAddSeasonalCampaign, nil
 	case "add_order_bump":
 		return RecommendedActionTypeAddOrderBump, nil
-	case "add_lead_capture":
-		return RecommendedActionTypeAddLeadCapture, nil
+	case "add_email_signup_form":
+		return RecommendedActionTypeAddEmailSignupForm, nil
 	case "add_competitor_comparison":
 		return RecommendedActionTypeAddCompetitorComparison, nil
 	case "add_annual_plan":
@@ -2894,14 +2894,14 @@ func NewRecommendedActionTypeFromString(s string) (RecommendedActionType, error)
 		return RecommendedActionTypeAddPaymentPlan, nil
 	case "add_free_trial":
 		return RecommendedActionTypeAddFreeTrial, nil
-	case "add_social_proof":
-		return RecommendedActionTypeAddSocialProof, nil
-	case "optimize_checkout":
-		return RecommendedActionTypeOptimizeCheckout, nil
+	case "show_verified_reviews":
+		return RecommendedActionTypeShowVerifiedReviews, nil
+	case "test_checkout_change":
+		return RecommendedActionTypeTestCheckoutChange, nil
 	case "add_payment_method":
 		return RecommendedActionTypeAddPaymentMethod, nil
-	case "make_checkout_onbrand":
-		return RecommendedActionTypeMakeCheckoutOnbrand, nil
+	case "test_branded_checkout":
+		return RecommendedActionTypeTestBrandedCheckout, nil
 	case "create_and_launch_ad_campaign":
 		return RecommendedActionTypeCreateAndLaunchAdCampaign, nil
 	case "refresh_ad_creative":
