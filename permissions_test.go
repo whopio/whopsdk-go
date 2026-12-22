@@ -2317,6 +2317,13 @@ func TestEnumPermissionAction(t *testing.T) {
 		assert.Equal(t, PermissionAction("user:staff:read"), val, "enum value should match expected wire value")
 	})
 
+	t.Run("NewFromString_user_webhook_create", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewPermissionActionFromString("user:webhook:create")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, PermissionAction("user:webhook:create"), val, "enum value should match expected wire value")
+	})
+
 	t.Run("NewFromString_waitlist_entry_cancel", func(t *testing.T) {
 		t.Parallel()
 		val, err := NewPermissionActionFromString("waitlist_entry:cancel")

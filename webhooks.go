@@ -29,7 +29,7 @@ type CreateWebhooksRequest struct {
 	Enabled *bool `json:"enabled,omitempty" url:"-"`
 	// The events to send the webhook for, in dot form (for example `payment.succeeded`).
 	Events []CreateWebhooksRequestEventsItem `json:"events,omitempty" url:"-"`
-	// The account or app to create the webhook for. Defaults to the current account.
+	// The account or app to create the webhook for. Defaults to the current account. With a user API key, this can only be the user who owns the key, which is also the default.
 	ResourceID *string `json:"resource_id,omitempty" url:"-"`
 	// A label for the webhook, shown in the dashboard. Up to 255 characters.
 	Title *string `json:"title,omitempty" url:"-"`
@@ -159,7 +159,7 @@ var (
 )
 
 type ListWebhooksRequest struct {
-	// The unique identifier of the account to list webhooks for.
+	// The unique identifier of the account to list webhooks for. Omit it with a user API key to list the webhooks of the user who owns the key.
 	AccountID *string `json:"-" url:"account_id,omitempty"`
 	// Only return webhooks attached to this app. Omit to list the account's own webhooks.
 	AppID *string `json:"-" url:"app_id,omitempty"`
@@ -612,10 +612,11 @@ var (
 	webhookFieldID                  = big.NewInt(1 << 10)
 	webhookFieldLastFailureAt       = big.NewInt(1 << 11)
 	webhookFieldResourceID          = big.NewInt(1 << 12)
-	webhookFieldTestableEvents      = big.NewInt(1 << 13)
-	webhookFieldTitle               = big.NewInt(1 << 14)
-	webhookFieldURL                 = big.NewInt(1 << 15)
-	webhookFieldWebhookSecret       = big.NewInt(1 << 16)
+	webhookFieldTestPassedAt        = big.NewInt(1 << 13)
+	webhookFieldTestableEvents      = big.NewInt(1 << 14)
+	webhookFieldTitle               = big.NewInt(1 << 15)
+	webhookFieldURL                 = big.NewInt(1 << 16)
+	webhookFieldWebhookSecret       = big.NewInt(1 << 17)
 )
 
 // webhookNullableFields maps the wire names of Webhook's nullable fields (required or optional) to their field bits.
@@ -625,6 +626,7 @@ var webhookNullableFields = map[string]*big.Int{
 	"disabled_reason":  webhookFieldDisabledReason,
 	"failing_since":    webhookFieldFailingSince,
 	"last_failure_at":  webhookFieldLastFailureAt,
+	"test_passed_at":   webhookFieldTestPassedAt,
 	"title":            webhookFieldTitle,
 	"webhook_secret":   webhookFieldWebhookSecret,
 }
@@ -653,8 +655,10 @@ type Webhook struct {
 	ID string `json:"id" url:"id"`
 	// When a delivery to this endpoint most recently failed after exhausting retries, as an ISO 8601 timestamp. `null` if no delivery has ever failed.
 	LastFailureAt *string `json:"last_failure_at,omitempty" url:"last_failure_at,omitempty"`
-	// ID of the resource (account or app) this webhook is attached to.
-	ResourceID     string                      `json:"resource_id" url:"resource_id"`
+	// ID of the resource (account, app or user) this webhook is attached to.
+	ResourceID string `json:"resource_id" url:"resource_id"`
+	// When the endpoint last answered a test event with a 2xx response, as an ISO 8601 timestamp. A new `url` resets it. `null` when no passed test is recorded for the current `url`.
+	TestPassedAt   *string                     `json:"test_passed_at,omitempty" url:"test_passed_at,omitempty"`
 	TestableEvents []WebhookTestableEventsItem `json:"testable_events" url:"testable_events"`
 	// A label for this webhook endpoint, such as `Production`, shown in the dashboard. `null` if no title was set.
 	Title *string `json:"title,omitempty" url:"title,omitempty"`
@@ -759,6 +763,13 @@ func (w *Webhook) GetResourceID() string {
 		return ""
 	}
 	return w.ResourceID
+}
+
+func (w *Webhook) GetTestPassedAt() *string {
+	if w == nil {
+		return nil
+	}
+	return w.TestPassedAt
 }
 
 func (w *Webhook) GetTestableEvents() []WebhookTestableEventsItem {
@@ -894,6 +905,13 @@ func (w *Webhook) SetLastFailureAt(lastFailureAt *string) {
 func (w *Webhook) SetResourceID(resourceID string) {
 	w.ResourceID = resourceID
 	w.require(webhookFieldResourceID)
+}
+
+// SetTestPassedAt sets the TestPassedAt field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (w *Webhook) SetTestPassedAt(testPassedAt *string) {
+	w.TestPassedAt = testPassedAt
+	w.require(webhookFieldTestPassedAt)
 }
 
 // SetTestableEvents sets the TestableEvents field and marks it as non-optional;
@@ -1671,9 +1689,10 @@ var (
 	webhookListItemFieldID                  = big.NewInt(1 << 10)
 	webhookListItemFieldLastFailureAt       = big.NewInt(1 << 11)
 	webhookListItemFieldResourceID          = big.NewInt(1 << 12)
-	webhookListItemFieldTitle               = big.NewInt(1 << 13)
-	webhookListItemFieldURL                 = big.NewInt(1 << 14)
-	webhookListItemFieldWebhookSecret       = big.NewInt(1 << 15)
+	webhookListItemFieldTestPassedAt        = big.NewInt(1 << 13)
+	webhookListItemFieldTitle               = big.NewInt(1 << 14)
+	webhookListItemFieldURL                 = big.NewInt(1 << 15)
+	webhookListItemFieldWebhookSecret       = big.NewInt(1 << 16)
 )
 
 // webhookListItemNullableFields maps the wire names of WebhookListItem's nullable fields (required or optional) to their field bits.
@@ -1683,6 +1702,7 @@ var webhookListItemNullableFields = map[string]*big.Int{
 	"disabled_reason":  webhookListItemFieldDisabledReason,
 	"failing_since":    webhookListItemFieldFailingSince,
 	"last_failure_at":  webhookListItemFieldLastFailureAt,
+	"test_passed_at":   webhookListItemFieldTestPassedAt,
 	"title":            webhookListItemFieldTitle,
 	"webhook_secret":   webhookListItemFieldWebhookSecret,
 }
@@ -1711,8 +1731,10 @@ type WebhookListItem struct {
 	ID string `json:"id" url:"id"`
 	// When a delivery to this endpoint most recently failed after exhausting retries, as an ISO 8601 timestamp. `null` if no delivery has ever failed.
 	LastFailureAt *string `json:"last_failure_at,omitempty" url:"last_failure_at,omitempty"`
-	// ID of the resource (account or app) this webhook is attached to.
+	// ID of the resource (account, app or user) this webhook is attached to.
 	ResourceID string `json:"resource_id" url:"resource_id"`
+	// When the endpoint last answered a test event with a 2xx response, as an ISO 8601 timestamp. A new `url` resets it. `null` when no passed test is recorded for the current `url`.
+	TestPassedAt *string `json:"test_passed_at,omitempty" url:"test_passed_at,omitempty"`
 	// A label for this webhook endpoint, such as `Production`, shown in the dashboard. `null` if no title was set.
 	Title *string `json:"title,omitempty" url:"title,omitempty"`
 	// Destination URL where webhook payloads are delivered via HTTP POST.
@@ -1816,6 +1838,13 @@ func (w *WebhookListItem) GetResourceID() string {
 		return ""
 	}
 	return w.ResourceID
+}
+
+func (w *WebhookListItem) GetTestPassedAt() *string {
+	if w == nil {
+		return nil
+	}
+	return w.TestPassedAt
 }
 
 func (w *WebhookListItem) GetTitle() *string {
@@ -1944,6 +1973,13 @@ func (w *WebhookListItem) SetLastFailureAt(lastFailureAt *string) {
 func (w *WebhookListItem) SetResourceID(resourceID string) {
 	w.ResourceID = resourceID
 	w.require(webhookListItemFieldResourceID)
+}
+
+// SetTestPassedAt sets the TestPassedAt field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (w *WebhookListItem) SetTestPassedAt(testPassedAt *string) {
+	w.TestPassedAt = testPassedAt
+	w.require(webhookListItemFieldTestPassedAt)
 }
 
 // SetTitle sets the Title field and marks it as non-optional;

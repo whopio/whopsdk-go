@@ -1567,6 +1567,14 @@ func TestSettersWebhook(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetTestPassedAt", func(t *testing.T) {
+		obj := &Webhook{}
+		var fernTestValueTestPassedAt *string
+		obj.SetTestPassedAt(fernTestValueTestPassedAt)
+		assert.Equal(t, fernTestValueTestPassedAt, obj.TestPassedAt)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 	t.Run("SetTestableEvents", func(t *testing.T) {
 		obj := &Webhook{}
 		var fernTestValueTestableEvents []WebhookTestableEventsItem
@@ -1959,6 +1967,39 @@ func TestGettersWebhook(t *testing.T) {
 			}
 		}()
 		_ = obj.GetResourceID() // Should return zero value
+	})
+
+	t.Run("GetTestPassedAt", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &Webhook{}
+		var expected *string
+		obj.TestPassedAt = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetTestPassedAt(), "getter should return the property value")
+	})
+
+	t.Run("GetTestPassedAt_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &Webhook{}
+		obj.TestPassedAt = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetTestPassedAt(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetTestPassedAt_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *Webhook
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetTestPassedAt() // Should return zero value
 	})
 
 	t.Run("GetTestableEvents", func(t *testing.T) {
@@ -2466,6 +2507,37 @@ func TestSettersMarkExplicitWebhook(t *testing.T) {
 
 		// Act
 		obj.SetResourceID(fernTestValueResourceID)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetTestPassedAt_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &Webhook{}
+		var fernTestValueTestPassedAt *string
+
+		// Act
+		obj.SetTestPassedAt(fernTestValueTestPassedAt)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -3451,6 +3523,14 @@ func TestSettersWebhookListItem(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetTestPassedAt", func(t *testing.T) {
+		obj := &WebhookListItem{}
+		var fernTestValueTestPassedAt *string
+		obj.SetTestPassedAt(fernTestValueTestPassedAt)
+		assert.Equal(t, fernTestValueTestPassedAt, obj.TestPassedAt)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 	t.Run("SetTitle", func(t *testing.T) {
 		obj := &WebhookListItem{}
 		var fernTestValueTitle *string
@@ -3835,6 +3915,39 @@ func TestGettersWebhookListItem(t *testing.T) {
 			}
 		}()
 		_ = obj.GetResourceID() // Should return zero value
+	})
+
+	t.Run("GetTestPassedAt", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &WebhookListItem{}
+		var expected *string
+		obj.TestPassedAt = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetTestPassedAt(), "getter should return the property value")
+	})
+
+	t.Run("GetTestPassedAt_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &WebhookListItem{}
+		obj.TestPassedAt = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetTestPassedAt(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetTestPassedAt_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *WebhookListItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetTestPassedAt() // Should return zero value
 	})
 
 	t.Run("GetTitle", func(t *testing.T) {
@@ -4309,6 +4422,37 @@ func TestSettersMarkExplicitWebhookListItem(t *testing.T) {
 
 		// Act
 		obj.SetResourceID(fernTestValueResourceID)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetTestPassedAt_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &WebhookListItem{}
+		var fernTestValueTestPassedAt *string
+
+		// Act
+		obj.SetTestPassedAt(fernTestValueTestPassedAt)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -6618,6 +6762,7 @@ func TestRequiredNullableRoundTripWebhook(t *testing.T) {
 		"disabled_reason",
 		"failing_since",
 		"last_failure_at",
+		"test_passed_at",
 		"title",
 		"webhook_secret",
 	}
@@ -6632,7 +6777,7 @@ func TestRequiredNullableRoundTripWebhook(t *testing.T) {
 	t.Run("NullPreserved", func(t *testing.T) {
 		t.Parallel()
 		var obj Webhook
-		require.NoError(t, json.Unmarshal([]byte(`{"api_version_date":null,"disabled_at":null,"disabled_reason":null,"failing_since":null,"last_failure_at":null,"title":null,"webhook_secret":null}`), &obj))
+		require.NoError(t, json.Unmarshal([]byte(`{"api_version_date":null,"disabled_at":null,"disabled_reason":null,"failing_since":null,"last_failure_at":null,"test_passed_at":null,"title":null,"webhook_secret":null}`), &obj))
 		result := marshalToMap(t, &obj)
 		for _, key := range requiredNullableKeys {
 			value, ok := result[key]
@@ -6712,6 +6857,7 @@ func TestRequiredNullableRoundTripWebhookListItem(t *testing.T) {
 		"disabled_reason",
 		"failing_since",
 		"last_failure_at",
+		"test_passed_at",
 		"title",
 		"webhook_secret",
 	}
@@ -6726,7 +6872,7 @@ func TestRequiredNullableRoundTripWebhookListItem(t *testing.T) {
 	t.Run("NullPreserved", func(t *testing.T) {
 		t.Parallel()
 		var obj WebhookListItem
-		require.NoError(t, json.Unmarshal([]byte(`{"api_version_date":null,"disabled_at":null,"disabled_reason":null,"failing_since":null,"last_failure_at":null,"title":null,"webhook_secret":null}`), &obj))
+		require.NoError(t, json.Unmarshal([]byte(`{"api_version_date":null,"disabled_at":null,"disabled_reason":null,"failing_since":null,"last_failure_at":null,"test_passed_at":null,"title":null,"webhook_secret":null}`), &obj))
 		result := marshalToMap(t, &obj)
 		for _, key := range requiredNullableKeys {
 			value, ok := result[key]

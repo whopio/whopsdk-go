@@ -324,6 +324,7 @@ const (
 	PermissionActionUserPaymentCharge                 PermissionAction = "user:payment:charge"
 	PermissionActionUserProfileUpdate                 PermissionAction = "user:profile:update"
 	PermissionActionUserStaffRead                     PermissionAction = "user:staff:read"
+	PermissionActionUserWebhookCreate                 PermissionAction = "user:webhook:create"
 	PermissionActionWaitlistEntryCancel               PermissionAction = "waitlist_entry:cancel"
 	PermissionActionWaitlistEntryCreate               PermissionAction = "waitlist_entry:create"
 	PermissionActionWaitlistEntryRead                 PermissionAction = "waitlist_entry:read"
@@ -915,6 +916,8 @@ func NewPermissionActionFromString(s string) (PermissionAction, error) {
 		return PermissionActionUserProfileUpdate, nil
 	case "user:staff:read":
 		return PermissionActionUserStaffRead, nil
+	case "user:webhook:create":
+		return PermissionActionUserWebhookCreate, nil
 	case "waitlist_entry:cancel":
 		return PermissionActionWaitlistEntryCancel, nil
 	case "waitlist_entry:create":
