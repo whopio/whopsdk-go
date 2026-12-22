@@ -12589,6 +12589,38 @@
       }
     },
     {
+      "id": "882cef3a-854a-4c3b-b65b-da3cb9d08436",
+      "name": "Retrieve check shares - default",
+      "request": {
+        "urlPathTemplate": "/payment_rules/check_shares",
+        "method": "GET",
+        "headers": {
+          "Authorization": {
+            "matches": "Bearer .+"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "{\n  \"avs\": {\n    \"count\": 50,\n    \"unavailable_count\": 0,\n    \"unavailable_share\": 0\n  },\n  \"cvv\": {\n    \"count\": 50,\n    \"unavailable_count\": 0,\n    \"unavailable_share\": 0\n  }\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "882cef3a-854a-4c3b-b65b-da3cb9d08436",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      },
+      "postServeActions": []
+    },
+    {
       "id": "d06d6270-a707-40d3-b300-53d0a2a16d9d",
       "name": "List fields - default",
       "request": {
@@ -20342,6 +20374,6 @@
     }
   ],
   "meta": {
-    "total": 568
+    "total": 569
   }
 }

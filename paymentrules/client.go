@@ -158,6 +158,31 @@ func (c *Client) Create(
 	return response.Body, nil
 }
 
+// Returns how often the bank did not verify the card security code and the billing address on this account's recent approved card payments.
+//
+// Example:
+//
+//	request := &whopsdk.RetrieveCheckSharesPaymentRulesRequest{}
+//	client.PaymentRules.RetrieveCheckShares(
+//	    context.TODO(),
+//	    request,
+//	)
+func (c *Client) RetrieveCheckShares(
+	ctx context.Context,
+	request *whopsdk.RetrieveCheckSharesPaymentRulesRequest,
+	opts ...option.RequestOption,
+) (*whopsdk.PaymentRuleCheckShares, error) {
+	response, err := c.WithRawResponse.RetrieveCheckShares(
+		ctx,
+		request,
+		opts...,
+	)
+	if err != nil {
+		return nil, err
+	}
+	return response.Body, nil
+}
+
 // Lists the payment attributes a rule condition can read, with the operators and values each one accepts. Small and returned in full on one page.
 //
 // Example:

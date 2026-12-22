@@ -416,6 +416,34 @@ func (r *RetrievePaymentRulesRequest) SetID(id string) {
 }
 
 var (
+	retrieveCheckSharesPaymentRulesRequestFieldAccountID = big.NewInt(1 << 0)
+)
+
+type RetrieveCheckSharesPaymentRulesRequest struct {
+	// The account to read. Defaults to the account the request is acting for.
+	AccountID *string `json:"-" url:"account_id,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+}
+
+func (r *RetrieveCheckSharesPaymentRulesRequest) require(field *big.Int) {
+	next := new(big.Int)
+	if r.explicitFields != nil {
+		next.Set(r.explicitFields)
+	}
+	next.Or(next, field)
+	r.explicitFields = next
+}
+
+// SetAccountID sets the AccountID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (r *RetrieveCheckSharesPaymentRulesRequest) SetAccountID(accountID *string) {
+	r.AccountID = accountID
+	r.require(retrieveCheckSharesPaymentRulesRequestFieldAccountID)
+}
+
+var (
 	paymentRuleFieldAccountID  = big.NewInt(1 << 0)
 	paymentRuleFieldAction     = big.NewInt(1 << 1)
 	paymentRuleFieldConditions = big.NewInt(1 << 2)
@@ -694,6 +722,243 @@ func NewPaymentRuleActionFromString(s string) (PaymentRuleAction, error) {
 
 func (p PaymentRuleAction) Ptr() *PaymentRuleAction {
 	return &p
+}
+
+var (
+	paymentRuleCheckShareFieldCount            = big.NewInt(1 << 0)
+	paymentRuleCheckShareFieldUnavailableCount = big.NewInt(1 << 1)
+	paymentRuleCheckShareFieldUnavailableShare = big.NewInt(1 << 2)
+)
+
+// paymentRuleCheckShareNullableFields maps the wire names of PaymentRuleCheckShare's nullable fields (required or optional) to their field bits.
+var paymentRuleCheckShareNullableFields = map[string]*big.Int{
+	"unavailable_share": paymentRuleCheckShareFieldUnavailableShare,
+}
+
+type PaymentRuleCheckShare struct {
+	// How many payments in this sample had a result for this check. At most 1,000.
+	Count int `json:"count" url:"count"`
+	// How many of those payments had a Not available result.
+	UnavailableCount int `json:"unavailable_count" url:"unavailable_count"`
+	// The fraction of this sample whose bank result is Not available. A number from 0 to 1. `null` when `count` is under 50.
+	UnavailableShare *float64 `json:"unavailable_share,omitempty" url:"unavailable_share,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (p *PaymentRuleCheckShare) GetCount() int {
+	if p == nil {
+		return 0
+	}
+	return p.Count
+}
+
+func (p *PaymentRuleCheckShare) GetUnavailableCount() int {
+	if p == nil {
+		return 0
+	}
+	return p.UnavailableCount
+}
+
+func (p *PaymentRuleCheckShare) GetUnavailableShare() *float64 {
+	if p == nil {
+		return nil
+	}
+	return p.UnavailableShare
+}
+
+func (p *PaymentRuleCheckShare) GetExtraProperties() map[string]interface{} {
+	if p == nil {
+		return nil
+	}
+	return p.extraProperties
+}
+
+func (p *PaymentRuleCheckShare) require(field *big.Int) {
+	next := new(big.Int)
+	if p.explicitFields != nil {
+		next.Set(p.explicitFields)
+	}
+	next.Or(next, field)
+	p.explicitFields = next
+}
+
+// SetCount sets the Count field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PaymentRuleCheckShare) SetCount(count int) {
+	p.Count = count
+	p.require(paymentRuleCheckShareFieldCount)
+}
+
+// SetUnavailableCount sets the UnavailableCount field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PaymentRuleCheckShare) SetUnavailableCount(unavailableCount int) {
+	p.UnavailableCount = unavailableCount
+	p.require(paymentRuleCheckShareFieldUnavailableCount)
+}
+
+// SetUnavailableShare sets the UnavailableShare field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PaymentRuleCheckShare) SetUnavailableShare(unavailableShare *float64) {
+	p.UnavailableShare = unavailableShare
+	p.require(paymentRuleCheckShareFieldUnavailableShare)
+}
+
+func (p *PaymentRuleCheckShare) UnmarshalJSON(data []byte) error {
+	type unmarshaler PaymentRuleCheckShare
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*p = PaymentRuleCheckShare(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *p)
+	if err != nil {
+		return err
+	}
+	p.extraProperties = extraProperties
+	presentFields, err := internal.ExplicitFieldsFromJSON(data, paymentRuleCheckShareNullableFields)
+	if err != nil {
+		return err
+	}
+	if presentFields != nil {
+		p.require(presentFields)
+	}
+	p.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (p *PaymentRuleCheckShare) MarshalJSON() ([]byte, error) {
+	type embed PaymentRuleCheckShare
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*p),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, p.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (p *PaymentRuleCheckShare) String() string {
+	if p == nil {
+		return "<nil>"
+	}
+	if len(p.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(p.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(p); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", p)
+}
+
+var (
+	paymentRuleCheckSharesFieldAvs = big.NewInt(1 << 0)
+	paymentRuleCheckSharesFieldCvv = big.NewInt(1 << 1)
+)
+
+type PaymentRuleCheckShares struct {
+	// The billing address result for this sample.
+	Avs *PaymentRuleCheckShare `json:"avs" url:"avs"`
+	// The card security code result for this sample.
+	Cvv *PaymentRuleCheckShare `json:"cvv" url:"cvv"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (p *PaymentRuleCheckShares) GetAvs() *PaymentRuleCheckShare {
+	if p == nil {
+		return nil
+	}
+	return p.Avs
+}
+
+func (p *PaymentRuleCheckShares) GetCvv() *PaymentRuleCheckShare {
+	if p == nil {
+		return nil
+	}
+	return p.Cvv
+}
+
+func (p *PaymentRuleCheckShares) GetExtraProperties() map[string]interface{} {
+	if p == nil {
+		return nil
+	}
+	return p.extraProperties
+}
+
+func (p *PaymentRuleCheckShares) require(field *big.Int) {
+	next := new(big.Int)
+	if p.explicitFields != nil {
+		next.Set(p.explicitFields)
+	}
+	next.Or(next, field)
+	p.explicitFields = next
+}
+
+// SetAvs sets the Avs field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PaymentRuleCheckShares) SetAvs(avs *PaymentRuleCheckShare) {
+	p.Avs = avs
+	p.require(paymentRuleCheckSharesFieldAvs)
+}
+
+// SetCvv sets the Cvv field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PaymentRuleCheckShares) SetCvv(cvv *PaymentRuleCheckShare) {
+	p.Cvv = cvv
+	p.require(paymentRuleCheckSharesFieldCvv)
+}
+
+func (p *PaymentRuleCheckShares) UnmarshalJSON(data []byte) error {
+	type unmarshaler PaymentRuleCheckShares
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*p = PaymentRuleCheckShares(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *p)
+	if err != nil {
+		return err
+	}
+	p.extraProperties = extraProperties
+	p.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (p *PaymentRuleCheckShares) MarshalJSON() ([]byte, error) {
+	type embed PaymentRuleCheckShares
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*p),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, p.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (p *PaymentRuleCheckShares) String() string {
+	if p == nil {
+		return "<nil>"
+	}
+	if len(p.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(p.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(p); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", p)
 }
 
 var (

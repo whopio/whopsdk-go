@@ -139,6 +139,30 @@ func TestPaymentRulesCreateWithWireMock(
 	VerifyRequestCount(t, "TestPaymentRulesCreateWithWireMock", "POST", "/payment_rules", nil, 1)
 }
 
+func TestPaymentRulesRetrieveCheckSharesWithWireMock(
+	t *testing.T,
+) {
+	WireMockBaseURL := os.Getenv("WIREMOCK_URL")
+	if WireMockBaseURL == "" {
+		WireMockBaseURL = "http://localhost:8080"
+	}
+	client := client.NewWhop(
+		option.WithBaseURL(WireMockBaseURL),
+		option.WithToken("test-token"),
+	)
+	request := &whopsdk.RetrieveCheckSharesPaymentRulesRequest{}
+	_, invocationErr := client.PaymentRules.RetrieveCheckShares(
+		context.TODO(),
+		request,
+		option.WithHTTPHeader(
+			http.Header{"X-Test-Id": []string{"TestPaymentRulesRetrieveCheckSharesWithWireMock"}},
+		),
+	)
+
+	require.NoError(t, invocationErr, "Client method call should succeed")
+	VerifyRequestCount(t, "TestPaymentRulesRetrieveCheckSharesWithWireMock", "GET", "/payment_rules/check_shares", nil, 1)
+}
+
 func TestPaymentRulesListFieldsWithWireMock(
 	t *testing.T,
 ) {
