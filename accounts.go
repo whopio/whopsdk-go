@@ -2746,7 +2746,7 @@ type AccountCompanyFormationDocument struct {
 	ID string `json:"id" url:"id"`
 	// Human-readable document name, such as `Articles of Organization`.
 	Name string `json:"name" url:"name"`
-	// Document category: `articles_of_organization`, `operating_agreement`, `ein_letter`, `signed_ss4`, `signed_form8821`, or `mail` for postal correspondence received on the company's behalf.
+	// Document category: `articles_of_organization`, `operating_agreement`, `ein_letter`, `signed_ss4`, `signed_form8821`, or `mail` for postal correspondence received on the company's behalf. `other` for a document that has no category.
 	Type string `json:"type" url:"type"`
 	// CDN URL for downloading the document.
 	URL string `json:"url" url:"url"`
