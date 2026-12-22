@@ -566,7 +566,7 @@ type PartnerReferralRequest struct {
 	ExpiresAt *string `json:"expires_at,omitempty" url:"expires_at,omitempty"`
 	// Partner referral request ID, prefixed `prfr_`.
 	ID string `json:"id" url:"id"`
-	// The business's signup answers on a lead offer. Only the partner it was offered to sees them. `null` for anyone else and for other request types.
+	// The business's signup answers and setup steps on a lead offer. Only the partner it was offered to sees them. `null` for anyone else and for other request types.
 	Lead *PartnerReferralRequestLead `json:"lead,omitempty" url:"lead,omitempty"`
 	// Maximum permitted redemptions, when limited.
 	MaxRedemptions *int `json:"max_redemptions,omitempty" url:"max_redemptions,omitempty"`
@@ -583,7 +583,7 @@ type PartnerReferralRequest struct {
 	// How the referral request was initiated.
 	RequestType PartnerReferralRequestRequestType `json:"request_type" url:"request_type"`
 	Rewards     []*PartnerReferralReward          `json:"rewards" url:"rewards"`
-	// The approval state, or `null` for requests without an approval process. A lead offer that gets no answer before `expires_at` becomes `cancelled`.
+	// The approval state, or `null` for requests without an approval process. A lead offer that gets no answer before `expires_at` becomes `cancelled`. A lead a partner holds is `not_started` until its business submits a setup step, then `pending`. It becomes `accepted` once a setup step is approved and the business has made sales.
 	Status *PartnerReferralRequestStatus `json:"status,omitempty" url:"status,omitempty"`
 	// Why the request reached its status. `expired` means a lead offer got no answer before `expires_at`. `passed` means the partner turned down a lead offer. `withdrawn` means the partner cancelled their own request. `null` for any other status.
 	StatusReason *PartnerReferralRequestStatusReason `json:"status_reason,omitempty" url:"status_reason,omitempty"`
@@ -940,8 +940,9 @@ var (
 	partnerReferralRequestLeadFieldOwnerEmail    = big.NewInt(1 << 5)
 	partnerReferralRequestLeadFieldOwnerPhone    = big.NewInt(1 << 6)
 	partnerReferralRequestLeadFieldRevenueBand   = big.NewInt(1 << 7)
-	partnerReferralRequestLeadFieldSignedUpAt    = big.NewInt(1 << 8)
-	partnerReferralRequestLeadFieldWebsite       = big.NewInt(1 << 9)
+	partnerReferralRequestLeadFieldSetupSteps    = big.NewInt(1 << 8)
+	partnerReferralRequestLeadFieldSignedUpAt    = big.NewInt(1 << 9)
+	partnerReferralRequestLeadFieldWebsite       = big.NewInt(1 << 10)
 )
 
 // partnerReferralRequestLeadNullableFields maps the wire names of PartnerReferralRequestLead's nullable fields (required or optional) to their field bits.
@@ -972,7 +973,8 @@ type PartnerReferralRequestLead struct {
 	// The business owner's phone number in E.164 format, such as `+14155552671`. `null` until the partner accepts the offer, or when the owner gave none.
 	OwnerPhone *string `json:"owner_phone,omitempty" url:"owner_phone,omitempty"`
 	// The revenue range the owner picked at signup, such as `0-50k` or `50-250k`. `null` when they skipped it.
-	RevenueBand *string `json:"revenue_band,omitempty" url:"revenue_band,omitempty"`
+	RevenueBand *string                                `json:"revenue_band,omitempty" url:"revenue_band,omitempty"`
+	SetupSteps  []*PartnerReferralRequestLeadSetupStep `json:"setup_steps" url:"setup_steps"`
 	// When the business was created, as an ISO 8601 timestamp.
 	SignedUpAt string `json:"signed_up_at" url:"signed_up_at"`
 	// The business's website. When the owner typed none but signed up with a company email address, that address's domain, such as `acme.com`. `null` when it has neither.
@@ -1039,6 +1041,13 @@ func (p *PartnerReferralRequestLead) GetRevenueBand() *string {
 		return nil
 	}
 	return p.RevenueBand
+}
+
+func (p *PartnerReferralRequestLead) GetSetupSteps() []*PartnerReferralRequestLeadSetupStep {
+	if p == nil {
+		return nil
+	}
+	return p.SetupSteps
 }
 
 func (p *PartnerReferralRequestLead) GetSignedUpAt() string {
@@ -1127,6 +1136,13 @@ func (p *PartnerReferralRequestLead) SetRevenueBand(revenueBand *string) {
 	p.require(partnerReferralRequestLeadFieldRevenueBand)
 }
 
+// SetSetupSteps sets the SetupSteps field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PartnerReferralRequestLead) SetSetupSteps(setupSteps []*PartnerReferralRequestLeadSetupStep) {
+	p.SetupSteps = setupSteps
+	p.require(partnerReferralRequestLeadFieldSetupSteps)
+}
+
 // SetSignedUpAt sets the SignedUpAt field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
 func (p *PartnerReferralRequestLead) SetSignedUpAt(signedUpAt string) {
@@ -1190,6 +1206,168 @@ func (p *PartnerReferralRequestLead) String() string {
 	return fmt.Sprintf("%#v", p)
 }
 
+var (
+	partnerReferralRequestLeadSetupStepFieldAction = big.NewInt(1 << 0)
+	partnerReferralRequestLeadSetupStepFieldStatus = big.NewInt(1 << 1)
+)
+
+type PartnerReferralRequestLeadSetupStep struct {
+	// The setup step. `kyc` is identity or business verification. `checkout_limit` is a higher checkout price limit.
+	Action PartnerReferralRequestLeadSetupStepAction `json:"action" url:"action"`
+	// `incomplete` until Whop approves the step for the business. `completed` when Whop approved it and the partner is not credited for it. `activated` when Whop approved it and the partner helped with it.
+	Status PartnerReferralRequestLeadSetupStepStatus `json:"status" url:"status"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (p *PartnerReferralRequestLeadSetupStep) GetAction() PartnerReferralRequestLeadSetupStepAction {
+	if p == nil {
+		return ""
+	}
+	return p.Action
+}
+
+func (p *PartnerReferralRequestLeadSetupStep) GetStatus() PartnerReferralRequestLeadSetupStepStatus {
+	if p == nil {
+		return ""
+	}
+	return p.Status
+}
+
+func (p *PartnerReferralRequestLeadSetupStep) GetExtraProperties() map[string]interface{} {
+	if p == nil {
+		return nil
+	}
+	return p.extraProperties
+}
+
+func (p *PartnerReferralRequestLeadSetupStep) require(field *big.Int) {
+	next := new(big.Int)
+	if p.explicitFields != nil {
+		next.Set(p.explicitFields)
+	}
+	next.Or(next, field)
+	p.explicitFields = next
+}
+
+// SetAction sets the Action field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PartnerReferralRequestLeadSetupStep) SetAction(action PartnerReferralRequestLeadSetupStepAction) {
+	p.Action = action
+	p.require(partnerReferralRequestLeadSetupStepFieldAction)
+}
+
+// SetStatus sets the Status field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PartnerReferralRequestLeadSetupStep) SetStatus(status PartnerReferralRequestLeadSetupStepStatus) {
+	p.Status = status
+	p.require(partnerReferralRequestLeadSetupStepFieldStatus)
+}
+
+func (p *PartnerReferralRequestLeadSetupStep) UnmarshalJSON(data []byte) error {
+	type unmarshaler PartnerReferralRequestLeadSetupStep
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*p = PartnerReferralRequestLeadSetupStep(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *p)
+	if err != nil {
+		return err
+	}
+	p.extraProperties = extraProperties
+	p.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (p *PartnerReferralRequestLeadSetupStep) MarshalJSON() ([]byte, error) {
+	type embed PartnerReferralRequestLeadSetupStep
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*p),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, p.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (p *PartnerReferralRequestLeadSetupStep) String() string {
+	if p == nil {
+		return "<nil>"
+	}
+	if len(p.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(p.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(p); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", p)
+}
+
+// The setup step. `kyc` is identity or business verification. `checkout_limit` is a higher checkout price limit.
+type PartnerReferralRequestLeadSetupStepAction string
+
+const (
+	PartnerReferralRequestLeadSetupStepActionKyc           PartnerReferralRequestLeadSetupStepAction = "kyc"
+	PartnerReferralRequestLeadSetupStepActionCheckoutLimit PartnerReferralRequestLeadSetupStepAction = "checkout_limit"
+	PartnerReferralRequestLeadSetupStepActionFinancing     PartnerReferralRequestLeadSetupStepAction = "financing"
+	PartnerReferralRequestLeadSetupStepActionCard          PartnerReferralRequestLeadSetupStepAction = "card"
+	PartnerReferralRequestLeadSetupStepActionAds           PartnerReferralRequestLeadSetupStepAction = "ads"
+)
+
+func NewPartnerReferralRequestLeadSetupStepActionFromString(s string) (PartnerReferralRequestLeadSetupStepAction, error) {
+	switch s {
+	case "kyc":
+		return PartnerReferralRequestLeadSetupStepActionKyc, nil
+	case "checkout_limit":
+		return PartnerReferralRequestLeadSetupStepActionCheckoutLimit, nil
+	case "financing":
+		return PartnerReferralRequestLeadSetupStepActionFinancing, nil
+	case "card":
+		return PartnerReferralRequestLeadSetupStepActionCard, nil
+	case "ads":
+		return PartnerReferralRequestLeadSetupStepActionAds, nil
+	}
+	var t PartnerReferralRequestLeadSetupStepAction
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (p PartnerReferralRequestLeadSetupStepAction) Ptr() *PartnerReferralRequestLeadSetupStepAction {
+	return &p
+}
+
+// `incomplete` until Whop approves the step for the business. `completed` when Whop approved it and the partner is not credited for it. `activated` when Whop approved it and the partner helped with it.
+type PartnerReferralRequestLeadSetupStepStatus string
+
+const (
+	PartnerReferralRequestLeadSetupStepStatusIncomplete PartnerReferralRequestLeadSetupStepStatus = "incomplete"
+	PartnerReferralRequestLeadSetupStepStatusCompleted  PartnerReferralRequestLeadSetupStepStatus = "completed"
+	PartnerReferralRequestLeadSetupStepStatusActivated  PartnerReferralRequestLeadSetupStepStatus = "activated"
+)
+
+func NewPartnerReferralRequestLeadSetupStepStatusFromString(s string) (PartnerReferralRequestLeadSetupStepStatus, error) {
+	switch s {
+	case "incomplete":
+		return PartnerReferralRequestLeadSetupStepStatusIncomplete, nil
+	case "completed":
+		return PartnerReferralRequestLeadSetupStepStatusCompleted, nil
+	case "activated":
+		return PartnerReferralRequestLeadSetupStepStatusActivated, nil
+	}
+	var t PartnerReferralRequestLeadSetupStepStatus
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (p PartnerReferralRequestLeadSetupStepStatus) Ptr() *PartnerReferralRequestLeadSetupStepStatus {
+	return &p
+}
+
 // How the referral request was initiated.
 type PartnerReferralRequestRequestType string
 
@@ -1219,18 +1397,21 @@ func (p PartnerReferralRequestRequestType) Ptr() *PartnerReferralRequestRequestT
 	return &p
 }
 
-// The approval state, or `null` for requests without an approval process. A lead offer that gets no answer before `expires_at` becomes `cancelled`.
+// The approval state, or `null` for requests without an approval process. A lead offer that gets no answer before `expires_at` becomes `cancelled`. A lead a partner holds is `not_started` until its business submits a setup step, then `pending`. It becomes `accepted` once a setup step is approved and the business has made sales.
 type PartnerReferralRequestStatus string
 
 const (
-	PartnerReferralRequestStatusPending   PartnerReferralRequestStatus = "pending"
-	PartnerReferralRequestStatusAccepted  PartnerReferralRequestStatus = "accepted"
-	PartnerReferralRequestStatusDenied    PartnerReferralRequestStatus = "denied"
-	PartnerReferralRequestStatusCancelled PartnerReferralRequestStatus = "cancelled"
+	PartnerReferralRequestStatusNotStarted PartnerReferralRequestStatus = "not_started"
+	PartnerReferralRequestStatusPending    PartnerReferralRequestStatus = "pending"
+	PartnerReferralRequestStatusAccepted   PartnerReferralRequestStatus = "accepted"
+	PartnerReferralRequestStatusDenied     PartnerReferralRequestStatus = "denied"
+	PartnerReferralRequestStatusCancelled  PartnerReferralRequestStatus = "cancelled"
 )
 
 func NewPartnerReferralRequestStatusFromString(s string) (PartnerReferralRequestStatus, error) {
 	switch s {
+	case "not_started":
+		return PartnerReferralRequestStatusNotStarted, nil
 	case "pending":
 		return PartnerReferralRequestStatusPending, nil
 	case "accepted":
@@ -2683,14 +2864,17 @@ func (l ListPartnerReferralRequestsRequestRequestType) Ptr() *ListPartnerReferra
 type ListPartnerReferralRequestsRequestStatus string
 
 const (
-	ListPartnerReferralRequestsRequestStatusPending   ListPartnerReferralRequestsRequestStatus = "pending"
-	ListPartnerReferralRequestsRequestStatusAccepted  ListPartnerReferralRequestsRequestStatus = "accepted"
-	ListPartnerReferralRequestsRequestStatusDenied    ListPartnerReferralRequestsRequestStatus = "denied"
-	ListPartnerReferralRequestsRequestStatusCancelled ListPartnerReferralRequestsRequestStatus = "cancelled"
+	ListPartnerReferralRequestsRequestStatusNotStarted ListPartnerReferralRequestsRequestStatus = "not_started"
+	ListPartnerReferralRequestsRequestStatusPending    ListPartnerReferralRequestsRequestStatus = "pending"
+	ListPartnerReferralRequestsRequestStatusAccepted   ListPartnerReferralRequestsRequestStatus = "accepted"
+	ListPartnerReferralRequestsRequestStatusDenied     ListPartnerReferralRequestsRequestStatus = "denied"
+	ListPartnerReferralRequestsRequestStatusCancelled  ListPartnerReferralRequestsRequestStatus = "cancelled"
 )
 
 func NewListPartnerReferralRequestsRequestStatusFromString(s string) (ListPartnerReferralRequestsRequestStatus, error) {
 	switch s {
+	case "not_started":
+		return ListPartnerReferralRequestsRequestStatusNotStarted, nil
 	case "pending":
 		return ListPartnerReferralRequestsRequestStatusPending, nil
 	case "accepted":

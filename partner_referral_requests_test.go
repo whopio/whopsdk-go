@@ -2520,6 +2520,14 @@ func TestSettersPartnerReferralRequestLead(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetSetupSteps", func(t *testing.T) {
+		obj := &PartnerReferralRequestLead{}
+		var fernTestValueSetupSteps []*PartnerReferralRequestLeadSetupStep
+		obj.SetSetupSteps(fernTestValueSetupSteps)
+		assert.Equal(t, fernTestValueSetupSteps, obj.SetupSteps)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 	t.Run("SetSignedUpAt", func(t *testing.T) {
 		obj := &PartnerReferralRequestLead{}
 		var fernTestValueSignedUpAt string
@@ -2801,6 +2809,39 @@ func TestGettersPartnerReferralRequestLead(t *testing.T) {
 			}
 		}()
 		_ = obj.GetRevenueBand() // Should return zero value
+	})
+
+	t.Run("GetSetupSteps", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &PartnerReferralRequestLead{}
+		var expected []*PartnerReferralRequestLeadSetupStep
+		obj.SetupSteps = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetSetupSteps(), "getter should return the property value")
+	})
+
+	t.Run("GetSetupSteps_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &PartnerReferralRequestLead{}
+		obj.SetupSteps = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetSetupSteps(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetSetupSteps_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *PartnerReferralRequestLead
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetSetupSteps() // Should return zero value
 	})
 
 	t.Run("GetSignedUpAt", func(t *testing.T) {
@@ -3110,6 +3151,37 @@ func TestSettersMarkExplicitPartnerReferralRequestLead(t *testing.T) {
 		// It verifies that setting a field via setter allows successful JSON round-trip
 	})
 
+	t.Run("SetSetupSteps_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &PartnerReferralRequestLead{}
+		var fernTestValueSetupSteps []*PartnerReferralRequestLeadSetupStep
+
+		// Act
+		obj.SetSetupSteps(fernTestValueSetupSteps)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
 	t.Run("SetSignedUpAt_MarksExplicit", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
@@ -3149,6 +3221,139 @@ func TestSettersMarkExplicitPartnerReferralRequestLead(t *testing.T) {
 
 		// Act
 		obj.SetWebsite(fernTestValueWebsite)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+}
+
+func TestSettersPartnerReferralRequestLeadSetupStep(t *testing.T) {
+	t.Run("SetAction", func(t *testing.T) {
+		obj := &PartnerReferralRequestLeadSetupStep{}
+		var fernTestValueAction PartnerReferralRequestLeadSetupStepAction
+		obj.SetAction(fernTestValueAction)
+		assert.Equal(t, fernTestValueAction, obj.Action)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetStatus", func(t *testing.T) {
+		obj := &PartnerReferralRequestLeadSetupStep{}
+		var fernTestValueStatus PartnerReferralRequestLeadSetupStepStatus
+		obj.SetStatus(fernTestValueStatus)
+		assert.Equal(t, fernTestValueStatus, obj.Status)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+}
+
+func TestGettersPartnerReferralRequestLeadSetupStep(t *testing.T) {
+	t.Run("GetAction", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &PartnerReferralRequestLeadSetupStep{}
+		var expected PartnerReferralRequestLeadSetupStepAction
+		obj.Action = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetAction(), "getter should return the property value")
+	})
+
+	t.Run("GetAction_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *PartnerReferralRequestLeadSetupStep
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetAction() // Should return zero value
+	})
+
+	t.Run("GetStatus", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &PartnerReferralRequestLeadSetupStep{}
+		var expected PartnerReferralRequestLeadSetupStepStatus
+		obj.Status = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetStatus(), "getter should return the property value")
+	})
+
+	t.Run("GetStatus_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *PartnerReferralRequestLeadSetupStep
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetStatus() // Should return zero value
+	})
+
+}
+
+func TestSettersMarkExplicitPartnerReferralRequestLeadSetupStep(t *testing.T) {
+	t.Run("SetAction_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &PartnerReferralRequestLeadSetupStep{}
+		var fernTestValueAction PartnerReferralRequestLeadSetupStepAction
+
+		// Act
+		obj.SetAction(fernTestValueAction)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetStatus_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &PartnerReferralRequestLeadSetupStep{}
+		var fernTestValueStatus PartnerReferralRequestLeadSetupStepStatus
+
+		// Act
+		obj.SetStatus(fernTestValueStatus)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -6438,6 +6643,39 @@ func TestJSONMarshalingPartnerReferralRequestLead(t *testing.T) {
 	})
 }
 
+func TestJSONMarshalingPartnerReferralRequestLeadSetupStep(t *testing.T) {
+	t.Run("MarshalUnmarshal", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &PartnerReferralRequestLeadSetupStep{}
+
+		// Act - Marshal to JSON
+		data, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed")
+		assert.NotNil(t, data, "marshaled data should not be nil")
+		assert.NotEmpty(t, data, "marshaled data should not be empty")
+
+		// Unmarshal back and verify round-trip
+		var unmarshaled PartnerReferralRequestLeadSetupStep
+		err = json.Unmarshal(data, &unmarshaled)
+		assert.NoError(t, err, "round-trip unmarshal should succeed")
+	})
+
+	t.Run("UnmarshalInvalidJSON", func(t *testing.T) {
+		t.Parallel()
+		var obj PartnerReferralRequestLeadSetupStep
+		err := json.Unmarshal([]byte(`{invalid json}`), &obj)
+		assert.Error(t, err, "unmarshaling invalid JSON should return an error")
+	})
+
+	t.Run("UnmarshalEmptyObject", func(t *testing.T) {
+		t.Parallel()
+		var obj PartnerReferralRequestLeadSetupStep
+		err := json.Unmarshal([]byte(`{}`), &obj)
+		assert.NoError(t, err, "unmarshaling empty object should succeed")
+	})
+}
+
 func TestJSONMarshalingPartnerReferralReward(t *testing.T) {
 	t.Run("MarshalUnmarshal", func(t *testing.T) {
 		t.Parallel()
@@ -6901,6 +7139,22 @@ func TestStringPartnerReferralRequestLead(t *testing.T) {
 	})
 }
 
+func TestStringPartnerReferralRequestLeadSetupStep(t *testing.T) {
+	t.Run("StringMethod", func(t *testing.T) {
+		t.Parallel()
+		obj := &PartnerReferralRequestLeadSetupStep{}
+		result := obj.String()
+		assert.NotEmpty(t, result, "String() should return a non-empty representation")
+	})
+
+	t.Run("StringMethod_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *PartnerReferralRequestLeadSetupStep
+		result := obj.String()
+		assert.Equal(t, "<nil>", result, "String() should return <nil> for nil receiver")
+	})
+}
+
 func TestStringPartnerReferralReward(t *testing.T) {
 	t.Run("StringMethod", func(t *testing.T) {
 		t.Parallel()
@@ -7034,6 +7288,13 @@ func TestEnumListPartnerReferralRequestsRequestRequestType(t *testing.T) {
 }
 
 func TestEnumListPartnerReferralRequestsRequestStatus(t *testing.T) {
+	t.Run("NewFromString_not_started", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewListPartnerReferralRequestsRequestStatusFromString("not_started")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ListPartnerReferralRequestsRequestStatus("not_started"), val, "enum value should match expected wire value")
+	})
+
 	t.Run("NewFromString_pending", func(t *testing.T) {
 		t.Parallel()
 		val, err := NewListPartnerReferralRequestsRequestStatusFromString("pending")
@@ -7068,7 +7329,93 @@ func TestEnumListPartnerReferralRequestsRequestStatus(t *testing.T) {
 	})
 
 	t.Run("Ptr", func(t *testing.T) {
-		val, err := NewListPartnerReferralRequestsRequestStatusFromString("pending")
+		val, err := NewListPartnerReferralRequestsRequestStatusFromString("not_started")
+		assert.NoError(t, err)
+		ptr := val.Ptr()
+		assert.NotNil(t, ptr)
+		assert.Equal(t, val, *ptr)
+	})
+}
+
+func TestEnumPartnerReferralRequestLeadSetupStepAction(t *testing.T) {
+	t.Run("NewFromString_kyc", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewPartnerReferralRequestLeadSetupStepActionFromString("kyc")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, PartnerReferralRequestLeadSetupStepAction("kyc"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_checkout_limit", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewPartnerReferralRequestLeadSetupStepActionFromString("checkout_limit")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, PartnerReferralRequestLeadSetupStepAction("checkout_limit"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_financing", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewPartnerReferralRequestLeadSetupStepActionFromString("financing")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, PartnerReferralRequestLeadSetupStepAction("financing"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_card", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewPartnerReferralRequestLeadSetupStepActionFromString("card")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, PartnerReferralRequestLeadSetupStepAction("card"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_ads", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewPartnerReferralRequestLeadSetupStepActionFromString("ads")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, PartnerReferralRequestLeadSetupStepAction("ads"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_Invalid", func(t *testing.T) {
+		_, err := NewPartnerReferralRequestLeadSetupStepActionFromString("invalid_value_that_does_not_exist")
+		assert.Error(t, err)
+	})
+
+	t.Run("Ptr", func(t *testing.T) {
+		val, err := NewPartnerReferralRequestLeadSetupStepActionFromString("kyc")
+		assert.NoError(t, err)
+		ptr := val.Ptr()
+		assert.NotNil(t, ptr)
+		assert.Equal(t, val, *ptr)
+	})
+}
+
+func TestEnumPartnerReferralRequestLeadSetupStepStatus(t *testing.T) {
+	t.Run("NewFromString_incomplete", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewPartnerReferralRequestLeadSetupStepStatusFromString("incomplete")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, PartnerReferralRequestLeadSetupStepStatus("incomplete"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_completed", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewPartnerReferralRequestLeadSetupStepStatusFromString("completed")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, PartnerReferralRequestLeadSetupStepStatus("completed"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_activated", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewPartnerReferralRequestLeadSetupStepStatusFromString("activated")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, PartnerReferralRequestLeadSetupStepStatus("activated"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_Invalid", func(t *testing.T) {
+		_, err := NewPartnerReferralRequestLeadSetupStepStatusFromString("invalid_value_that_does_not_exist")
+		assert.Error(t, err)
+	})
+
+	t.Run("Ptr", func(t *testing.T) {
+		val, err := NewPartnerReferralRequestLeadSetupStepStatusFromString("incomplete")
 		assert.NoError(t, err)
 		ptr := val.Ptr()
 		assert.NotNil(t, ptr)
@@ -7120,6 +7467,13 @@ func TestEnumPartnerReferralRequestRequestType(t *testing.T) {
 }
 
 func TestEnumPartnerReferralRequestStatus(t *testing.T) {
+	t.Run("NewFromString_not_started", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewPartnerReferralRequestStatusFromString("not_started")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, PartnerReferralRequestStatus("not_started"), val, "enum value should match expected wire value")
+	})
+
 	t.Run("NewFromString_pending", func(t *testing.T) {
 		t.Parallel()
 		val, err := NewPartnerReferralRequestStatusFromString("pending")
@@ -7154,7 +7508,7 @@ func TestEnumPartnerReferralRequestStatus(t *testing.T) {
 	})
 
 	t.Run("Ptr", func(t *testing.T) {
-		val, err := NewPartnerReferralRequestStatusFromString("pending")
+		val, err := NewPartnerReferralRequestStatusFromString("not_started")
 		assert.NoError(t, err)
 		ptr := val.Ptr()
 		assert.NotNil(t, ptr)
@@ -7527,6 +7881,29 @@ func TestExtraPropertiesPartnerReferralRequestLead(t *testing.T) {
 	t.Run("GetExtraProperties_NilReceiver", func(t *testing.T) {
 		t.Parallel()
 		var obj *PartnerReferralRequestLead
+		extraProps := obj.GetExtraProperties()
+		assert.Nil(t, extraProps, "nil receiver should return nil without panicking")
+	})
+}
+
+func TestExtraPropertiesPartnerReferralRequestLeadSetupStep(t *testing.T) {
+	t.Run("GetExtraProperties", func(t *testing.T) {
+		t.Parallel()
+		obj := &PartnerReferralRequestLeadSetupStep{}
+		// Should not panic when calling GetExtraProperties()
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("GetExtraProperties() panicked: %v", r)
+			}
+		}()
+		extraProps := obj.GetExtraProperties()
+		// Result can be nil or an empty/non-empty map
+		_ = extraProps
+	})
+
+	t.Run("GetExtraProperties_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *PartnerReferralRequestLeadSetupStep
 		extraProps := obj.GetExtraProperties()
 		assert.Nil(t, extraProps, "nil receiver should return nil without panicking")
 	})
