@@ -900,41 +900,42 @@ var (
 	accountFieldPartner                             = big.NewInt(1 << 43)
 	accountFieldPaymentControls                     = big.NewInt(1 << 44)
 	accountFieldPaymentMethodConfiguration          = big.NewInt(1 << 45)
-	accountFieldPlatformCredits                     = big.NewInt(1 << 46)
-	accountFieldPrivacyPolicy                       = big.NewInt(1 << 47)
-	accountFieldPublishedReviewsCount               = big.NewInt(1 << 48)
-	accountFieldRecommendedActions                  = big.NewInt(1 << 49)
-	accountFieldReports                             = big.NewInt(1 << 50)
-	accountFieldRequire2Fa                          = big.NewInt(1 << 51)
-	accountFieldRequiredActions                     = big.NewInt(1 << 52)
-	accountFieldReturnPolicy                        = big.NewInt(1 << 53)
-	accountFieldRewards                             = big.NewInt(1 << 54)
-	accountFieldRoute                               = big.NewInt(1 << 55)
-	accountFieldSendCustomerEmails                  = big.NewInt(1 << 56)
-	accountFieldShippingPolicy                      = big.NewInt(1 << 57)
-	accountFieldShowJoinedWhops                     = big.NewInt(1 << 58)
-	accountFieldShowReviewsDtc                      = big.NewInt(1 << 59)
-	accountFieldShowUserDirectory                   = big.NewInt(1 << 60)
-	accountFieldSocialLinks                         = big.NewInt(1 << 61)
-	accountFieldStatementDescriptor                 = big.NewInt(1 << 62)
-	accountFieldStatus                              = big.NewInt(0).Lsh(big.NewInt(1), 63)
-	accountFieldStatusReason                        = big.NewInt(0).Lsh(big.NewInt(1), 64)
-	accountFieldStorePageConfig                     = big.NewInt(0).Lsh(big.NewInt(1), 65)
-	accountFieldTargetAudience                      = big.NewInt(0).Lsh(big.NewInt(1), 66)
-	accountFieldTax                                 = big.NewInt(0).Lsh(big.NewInt(1), 67)
-	accountFieldTermsOfService                      = big.NewInt(0).Lsh(big.NewInt(1), 68)
-	accountFieldThreeDsLevel                        = big.NewInt(0).Lsh(big.NewInt(1), 69)
-	accountFieldTitle                               = big.NewInt(0).Lsh(big.NewInt(1), 70)
-	accountFieldTotalEarnedUsd                      = big.NewInt(0).Lsh(big.NewInt(1), 71)
-	accountFieldTotalUsd                            = big.NewInt(0).Lsh(big.NewInt(1), 72)
-	accountFieldTrading                             = big.NewInt(0).Lsh(big.NewInt(1), 73)
-	accountFieldUseLogoAsOpengraphImageFallback     = big.NewInt(0).Lsh(big.NewInt(1), 74)
-	accountFieldVerification                        = big.NewInt(0).Lsh(big.NewInt(1), 75)
-	accountFieldVolumeL30DUsd                       = big.NewInt(0).Lsh(big.NewInt(1), 76)
-	accountFieldVolumeUsd                           = big.NewInt(0).Lsh(big.NewInt(1), 77)
-	accountFieldWallet                              = big.NewInt(0).Lsh(big.NewInt(1), 78)
-	accountFieldWebsite                             = big.NewInt(0).Lsh(big.NewInt(1), 79)
-	accountFieldWhopPartnerEnabledAt                = big.NewInt(0).Lsh(big.NewInt(1), 80)
+	accountFieldPayoutsEnabled                      = big.NewInt(1 << 46)
+	accountFieldPlatformCredits                     = big.NewInt(1 << 47)
+	accountFieldPrivacyPolicy                       = big.NewInt(1 << 48)
+	accountFieldPublishedReviewsCount               = big.NewInt(1 << 49)
+	accountFieldRecommendedActions                  = big.NewInt(1 << 50)
+	accountFieldReports                             = big.NewInt(1 << 51)
+	accountFieldRequire2Fa                          = big.NewInt(1 << 52)
+	accountFieldRequiredActions                     = big.NewInt(1 << 53)
+	accountFieldReturnPolicy                        = big.NewInt(1 << 54)
+	accountFieldRewards                             = big.NewInt(1 << 55)
+	accountFieldRoute                               = big.NewInt(1 << 56)
+	accountFieldSendCustomerEmails                  = big.NewInt(1 << 57)
+	accountFieldShippingPolicy                      = big.NewInt(1 << 58)
+	accountFieldShowJoinedWhops                     = big.NewInt(1 << 59)
+	accountFieldShowReviewsDtc                      = big.NewInt(1 << 60)
+	accountFieldShowUserDirectory                   = big.NewInt(1 << 61)
+	accountFieldSocialLinks                         = big.NewInt(1 << 62)
+	accountFieldStatementDescriptor                 = big.NewInt(0).Lsh(big.NewInt(1), 63)
+	accountFieldStatus                              = big.NewInt(0).Lsh(big.NewInt(1), 64)
+	accountFieldStatusReason                        = big.NewInt(0).Lsh(big.NewInt(1), 65)
+	accountFieldStorePageConfig                     = big.NewInt(0).Lsh(big.NewInt(1), 66)
+	accountFieldTargetAudience                      = big.NewInt(0).Lsh(big.NewInt(1), 67)
+	accountFieldTax                                 = big.NewInt(0).Lsh(big.NewInt(1), 68)
+	accountFieldTermsOfService                      = big.NewInt(0).Lsh(big.NewInt(1), 69)
+	accountFieldThreeDsLevel                        = big.NewInt(0).Lsh(big.NewInt(1), 70)
+	accountFieldTitle                               = big.NewInt(0).Lsh(big.NewInt(1), 71)
+	accountFieldTotalEarnedUsd                      = big.NewInt(0).Lsh(big.NewInt(1), 72)
+	accountFieldTotalUsd                            = big.NewInt(0).Lsh(big.NewInt(1), 73)
+	accountFieldTrading                             = big.NewInt(0).Lsh(big.NewInt(1), 74)
+	accountFieldUseLogoAsOpengraphImageFallback     = big.NewInt(0).Lsh(big.NewInt(1), 75)
+	accountFieldVerification                        = big.NewInt(0).Lsh(big.NewInt(1), 76)
+	accountFieldVolumeL30DUsd                       = big.NewInt(0).Lsh(big.NewInt(1), 77)
+	accountFieldVolumeUsd                           = big.NewInt(0).Lsh(big.NewInt(1), 78)
+	accountFieldWallet                              = big.NewInt(0).Lsh(big.NewInt(1), 79)
+	accountFieldWebsite                             = big.NewInt(0).Lsh(big.NewInt(1), 80)
+	accountFieldWhopPartnerEnabledAt                = big.NewInt(0).Lsh(big.NewInt(1), 81)
 )
 
 // accountNullableFields maps the wire names of Account's nullable fields (required or optional) to their field bits.
@@ -973,6 +974,7 @@ var accountNullableFields = map[string]*big.Int{
 	"partner":                      accountFieldPartner,
 	"payment_controls":             accountFieldPaymentControls,
 	"payment_method_configuration": accountFieldPaymentMethodConfiguration,
+	"payouts_enabled":              accountFieldPayoutsEnabled,
 	"privacy_policy":               accountFieldPrivacyPolicy,
 	"recommended_actions":          accountFieldRecommendedActions,
 	"required_actions":             accountFieldRequiredActions,
@@ -1084,7 +1086,9 @@ type Account struct {
 	PaymentControls *AccountPaymentControls `json:"payment_controls,omitempty" url:"payment_controls,omitempty"`
 	// The account's default payment methods at checkout. A variant's or checkout configuration's own `payment_method_configuration` takes precedence. `null` when the account uses Whop's platform defaults.
 	PaymentMethodConfiguration *CheckoutSessionPaymentMethodConfiguration `json:"payment_method_configuration,omitempty" url:"payment_method_configuration,omitempty"`
-	PlatformCredits            []*Money                                   `json:"platform_credits" url:"platform_credits"`
+	// Whether money can leave the account now. It is `true` when a payout account is set up and no hold, block, or open request stops withdrawals. It does not depend on which verification owns the default payout account. Computed on `retrieve` and `me` for callers with `payout:account:read`. `null` otherwise.
+	PayoutsEnabled  *bool    `json:"payouts_enabled,omitempty" url:"payouts_enabled,omitempty"`
+	PlatformCredits []*Money `json:"platform_credits" url:"platform_credits"`
 	// The account's privacy policy document, or `null` if they have not published one.
 	PrivacyPolicy *File `json:"privacy_policy,omitempty" url:"privacy_policy,omitempty"`
 	// Published customer reviews across this account's products.
@@ -1478,6 +1482,13 @@ func (a *Account) GetPaymentMethodConfiguration() *CheckoutSessionPaymentMethodC
 		return nil
 	}
 	return a.PaymentMethodConfiguration
+}
+
+func (a *Account) GetPayoutsEnabled() *bool {
+	if a == nil {
+		return nil
+	}
+	return a.PayoutsEnabled
 }
 
 func (a *Account) GetPlatformCredits() []*Money {
@@ -2061,6 +2072,13 @@ func (a *Account) SetPaymentControls(paymentControls *AccountPaymentControls) {
 func (a *Account) SetPaymentMethodConfiguration(paymentMethodConfiguration *CheckoutSessionPaymentMethodConfiguration) {
 	a.PaymentMethodConfiguration = paymentMethodConfiguration
 	a.require(accountFieldPaymentMethodConfiguration)
+}
+
+// SetPayoutsEnabled sets the PayoutsEnabled field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *Account) SetPayoutsEnabled(payoutsEnabled *bool) {
+	a.PayoutsEnabled = payoutsEnabled
+	a.require(accountFieldPayoutsEnabled)
 }
 
 // SetPlatformCredits sets the PlatformCredits field and marks it as non-optional;
