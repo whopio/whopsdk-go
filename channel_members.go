@@ -17,7 +17,7 @@ var (
 type CreateChannelMembersRequest struct {
 	// The channel to add the user to.
 	ChannelID string `json:"channel_id" url:"-"`
-	// The user to add.
+	// The user to add. A community channel accepts only members of the account that owns the channel.
 	UserID string `json:"user_id" url:"-"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted

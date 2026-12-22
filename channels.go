@@ -61,35 +61,38 @@ func (a *AcceptChannelsRequest) MarshalJSON() ([]byte, error) {
 
 var (
 	createChannelsRequestFieldAccountID            = big.NewInt(1 << 0)
-	createChannelsRequestFieldCustomerUserID       = big.NewInt(1 << 1)
-	createChannelsRequestFieldExternalID           = big.NewInt(1 << 2)
-	createChannelsRequestFieldIcon                 = big.NewInt(1 << 3)
-	createChannelsRequestFieldKind                 = big.NewInt(1 << 4)
-	createChannelsRequestFieldName                 = big.NewInt(1 << 5)
-	createChannelsRequestFieldNotificationsEnabled = big.NewInt(1 << 6)
-	createChannelsRequestFieldParticipantUserIDs   = big.NewInt(1 << 7)
-	createChannelsRequestFieldProductID            = big.NewInt(1 << 8)
-	createChannelsRequestFieldSenderUserID         = big.NewInt(1 << 9)
+	createChannelsRequestFieldCreateExperience     = big.NewInt(1 << 1)
+	createChannelsRequestFieldCustomerUserID       = big.NewInt(1 << 2)
+	createChannelsRequestFieldExternalID           = big.NewInt(1 << 3)
+	createChannelsRequestFieldIcon                 = big.NewInt(1 << 4)
+	createChannelsRequestFieldKind                 = big.NewInt(1 << 5)
+	createChannelsRequestFieldName                 = big.NewInt(1 << 6)
+	createChannelsRequestFieldNotificationsEnabled = big.NewInt(1 << 7)
+	createChannelsRequestFieldParticipantUserIDs   = big.NewInt(1 << 8)
+	createChannelsRequestFieldProductID            = big.NewInt(1 << 9)
+	createChannelsRequestFieldSenderUserID         = big.NewInt(1 << 10)
 )
 
 type CreateChannelsRequest struct {
 	// Owning account ID, prefixed `biz_`. Accepted for all channel kinds. Required for community and support channels unless supplied by the credential's account context.
 	AccountID *string `json:"account_id,omitempty" url:"-"`
+	// Create a Chat experience for the community channel. Defaults to false, or true when product_id is supplied.
+	CreateExperience *bool `json:"create_experience,omitempty" url:"-"`
 	// Customer ID, prefixed `user_`. Support channels only; requires support management permission. Omit to open your own support conversation.
 	CustomerUserID *string `json:"customer_user_id,omitempty" url:"-"`
 	// Your own identifier for the channel, for any channel kind. It must be unique among the account's live channels, and it requires an owning account. If a live channel on the account already has it, that channel is returned with status `200`. Another kind of channel with it returns `409`.
 	ExternalID *string `json:"external_id,omitempty" url:"-"`
-	// Channel icon as a file reference, for community channels and private channels with two or more participant IDs. Image files only. Group icons can be up to 5 MB. For community channels it sets the experience logo. Used only when a channel is created.
+	// Image file for a new community channel or a private channel with at least two participant IDs. Group icons: up to 5 MB. Also sets its experience logo, if any.
 	Icon *CreateChannelsRequestIcon `json:"icon,omitempty" url:"-"`
-	// Channel kind. `private` is a one-to-one or group conversation, `community` creates a Chat experience on the account, and `support` opens a conversation between the account and a customer.
+	// Channel kind. `private`: one-to-one or group chat. `community`: account-owned chat. `support`: account/customer conversation.
 	Kind CreateChannelsRequestKind `json:"kind" url:"-"`
-	// Channel display name, accepted for all channel kinds. Used only when a channel is created. For community channels, names the new Chat experience; defaults to the Chat app's name.
+	// Display name for a new channel and its Chat experience, if any.
 	Name *string `json:"name,omitempty" url:"-"`
 	// Whether app notifications are on for any channel kind. Webhooks fire either way. Defaults to `true`. Used only when a channel is created; change an existing channel with `PATCH /channels/:id`.
 	NotificationsEnabled *bool `json:"notifications_enabled,omitempty" url:"-"`
 	// Other participant IDs, prefixed `user_`, excluding the sender. Required for private channels and accepted only for them. One ID creates a one-to-one conversation; more create a group.
 	ParticipantUserIDs []string `json:"participant_user_ids,omitempty" url:"-"`
-	// Product ID, prefixed `prod_`, to attach the new community channel to. Accepted only for community channels. Must belong to the owning account and requires the `experience:attach` permission on it. Omit to leave the channel unattached.
+	// Product ID, prefixed `prod_`, for a community channel. Must belong to the owning account. Requires `experience:attach`. Omit for no product attachment.
 	ProductID *string `json:"product_id,omitempty" url:"-"`
 	// Sender ID, prefixed `user_`. Private channels only. Required for account API keys; omit when authenticating as a user. Requires channel management permission on the account.
 	SenderUserID *string `json:"sender_user_id,omitempty" url:"-"`
@@ -112,6 +115,13 @@ func (c *CreateChannelsRequest) require(field *big.Int) {
 func (c *CreateChannelsRequest) SetAccountID(accountID *string) {
 	c.AccountID = accountID
 	c.require(createChannelsRequestFieldAccountID)
+}
+
+// SetCreateExperience sets the CreateExperience field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateChannelsRequest) SetCreateExperience(createExperience *bool) {
+	c.CreateExperience = createExperience
+	c.require(createChannelsRequestFieldCreateExperience)
 }
 
 // SetCustomerUserID sets the CustomerUserID field and marks it as non-optional;
@@ -898,11 +908,11 @@ type Channel struct {
 	CreatedAt string `json:"created_at" url:"created_at"`
 	// When the channel was deleted or removed from your channel list, as an ISO 8601 timestamp. Null for a live channel.
 	DeletedAt *string `json:"deleted_at,omitempty" url:"deleted_at,omitempty"`
-	// Experience ID, prefixed `exp_`. Community and livestream channels have one. `null` for private and support channels, and for a livestream without an experience.
+	// Experience ID, prefixed `exp_`. Experience-backed community channels have one. `null` for standalone community, private, and support channels, and for a livestream without an experience.
 	ExperienceID *string `json:"experience_id,omitempty" url:"experience_id,omitempty"`
 	// Your own identifier for the channel, set when it was created or updated. Null when no identifier is set.
 	ExternalID *string `json:"external_id,omitempty" url:"external_id,omitempty"`
-	// The channel icon. Community and livestream channels show the experience logo, falling back to the app icon. Support channels show the account logo. Group private channels show their own icon. `null` for one-to-one private channels or when the channel has no image.
+	// The channel icon. Experience-backed community and livestream channels show the experience logo, falling back to the app icon. Support channels show the account logo. Standalone community and group private channels show their own icon. `null` for one-to-one private channels or when the channel has no image.
 	Icon *File `json:"icon,omitempty" url:"icon,omitempty"`
 	// Existing public channel ID, preserved across REST and chat clients.
 	ID   string      `json:"id" url:"id"`
@@ -913,7 +923,7 @@ type Channel struct {
 	Membership    *ChannelMember `json:"membership,omitempty" url:"membership,omitempty"`
 	// Moderation settings of a community or livestream channel. `null` for private and support channels.
 	Moderation *ChannelModeration `json:"moderation,omitempty" url:"moderation,omitempty"`
-	// Channel display name. Community channels use the experience name. For livestream channels, it matches the livestream title. `null` when the channel has no name.
+	// Channel display name. Experience-backed community channels use the experience name. For livestream channels, it matches the livestream title. `null` when the channel has no name.
 	Name *string `json:"name,omitempty" url:"name,omitempty"`
 	// Whether app notifications are on. In private, support, and community channels, webhooks fire either way. Always `false` for livestream channels, which send no message notifications or webhooks.
 	NotificationsEnabled bool                 `json:"notifications_enabled" url:"notifications_enabled"`
@@ -1440,11 +1450,11 @@ type ChannelListItem struct {
 	CreatedAt string `json:"created_at" url:"created_at"`
 	// When the channel was deleted or removed from your channel list, as an ISO 8601 timestamp. Null for a live channel.
 	DeletedAt *string `json:"deleted_at,omitempty" url:"deleted_at,omitempty"`
-	// Experience ID, prefixed `exp_`. Community and livestream channels have one. `null` for private and support channels, and for a livestream without an experience.
+	// Experience ID, prefixed `exp_`. Experience-backed community channels have one. `null` for standalone community, private, and support channels, and for a livestream without an experience.
 	ExperienceID *string `json:"experience_id,omitempty" url:"experience_id,omitempty"`
 	// Your own identifier for the channel, set when it was created or updated. Null when no identifier is set.
 	ExternalID *string `json:"external_id,omitempty" url:"external_id,omitempty"`
-	// The channel icon. Community and livestream channels show the experience logo, falling back to the app icon. Support channels show the account logo. Group private channels show their own icon. `null` for one-to-one private channels or when the channel has no image.
+	// The channel icon. Experience-backed community and livestream channels show the experience logo, falling back to the app icon. Support channels show the account logo. Standalone community and group private channels show their own icon. `null` for one-to-one private channels or when the channel has no image.
 	Icon *File `json:"icon,omitempty" url:"icon,omitempty"`
 	// Existing public channel ID, preserved across REST and chat clients.
 	ID   string              `json:"id" url:"id"`
@@ -1458,7 +1468,7 @@ type ChannelListItem struct {
 	Membership    *ChannelMember   `json:"membership,omitempty" url:"membership,omitempty"`
 	// Moderation settings of a community or livestream channel. `null` for private and support channels.
 	Moderation *ChannelModeration `json:"moderation,omitempty" url:"moderation,omitempty"`
-	// Channel display name. Community channels use the experience name. For livestream channels, it matches the livestream title. `null` when the channel has no name.
+	// Channel display name. Experience-backed community channels use the experience name. For livestream channels, it matches the livestream title. `null` when the channel has no name.
 	Name *string `json:"name,omitempty" url:"name,omitempty"`
 	// Whether app notifications are on. In private, support, and community channels, webhooks fire either way. Always `false` for livestream channels, which send no message notifications or webhooks.
 	NotificationsEnabled bool                 `json:"notifications_enabled" url:"notifications_enabled"`
@@ -2287,7 +2297,7 @@ var (
 	createChannelsRequestIconFieldID = big.NewInt(1 << 0)
 )
 
-// Channel icon as a file reference, for community channels and private channels with two or more participant IDs. Image files only. Group icons can be up to 5 MB. For community channels it sets the experience logo. Used only when a channel is created.
+// Image file for a new community channel or a private channel with at least two participant IDs. Group icons: up to 5 MB. Also sets its experience logo, if any.
 type CreateChannelsRequestIcon struct {
 	// File ID, prefixed `file_`.
 	ID string `json:"id" url:"id"`
@@ -2371,7 +2381,7 @@ func (c *CreateChannelsRequestIcon) String() string {
 	return fmt.Sprintf("%#v", c)
 }
 
-// Channel kind. `private` is a one-to-one or group conversation, `community` creates a Chat experience on the account, and `support` opens a conversation between the account and a customer.
+// Channel kind. `private`: one-to-one or group chat. `community`: account-owned chat. `support`: account/customer conversation.
 type CreateChannelsRequestKind string
 
 const (
@@ -2823,7 +2833,7 @@ var (
 	updateChannelsRequestIconFieldID = big.NewInt(1 << 0)
 )
 
-// Channel icon as a file reference, for community channels and group private channels. Image files only. Group icons can be up to 5 MB. For community channels it sets the experience logo, and `null` restores the app icon. For group private channels it sets the channel's own icon, and `null` clears it. Omit to keep the current icon.
+// Image file for community or group private channels. Group icons: up to 5 MB. Sets the experience logo, if any, or the channel icon. `null` restores the app icon for experience-backed channels. Otherwise, `null` clears the channel icon.
 type UpdateChannelsRequestIcon struct {
 	// File ID, prefixed `file_`.
 	ID string `json:"id" url:"id"`
@@ -3180,11 +3190,11 @@ type UpdateChannelsRequest struct {
 	ID string `json:"-" url:"-"`
 	// Your own identifier for the channel. It must be unique among the account's live channels. Another channel with it returns `409`. Send `null` to clear it.
 	ExternalID *string `json:"external_id,omitempty" url:"-"`
-	// Channel icon as a file reference, for community channels and group private channels. Image files only. Group icons can be up to 5 MB. For community channels it sets the experience logo, and `null` restores the app icon. For group private channels it sets the channel's own icon, and `null` clears it. Omit to keep the current icon.
+	// Image file for community or group private channels. Group icons: up to 5 MB. Sets the experience logo, if any, or the channel icon. `null` restores the app icon for experience-backed channels. Otherwise, `null` clears the channel icon.
 	Icon *UpdateChannelsRequestIcon `json:"icon,omitempty" url:"-"`
 	// Moderation settings, accepted only for community channels. Requires chat moderation permission. Omitted settings are preserved.
 	Moderation *UpdateChannelsRequestModeration `json:"moderation,omitempty" url:"-"`
-	// Replacement display name for any channel kind. Send `null` to clear a private or support channel name. Community channels require a name and also rename the experience.
+	// Display name for any channel kind. Also renames the experience, if any. Use `null` to clear. Experience-backed channels require a name.
 	Name *string `json:"name,omitempty" url:"-"`
 	// Whether app notifications are on for any channel kind. Webhooks fire either way. Omit to preserve the current setting.
 	NotificationsEnabled *bool `json:"notifications_enabled,omitempty" url:"-"`
