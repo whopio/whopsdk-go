@@ -234,23 +234,42 @@ func (c *CardPresentOnboarding) validate() error {
 }
 
 var (
-	cardPresentOnboardingAndroidFieldObject             = big.NewInt(1 << 0)
-	cardPresentOnboardingAndroidFieldStatus             = big.NewInt(1 << 1)
-	cardPresentOnboardingAndroidFieldSupportedCountries = big.NewInt(1 << 2)
+	cardPresentOnboardingAndroidFieldBusinessCountry    = big.NewInt(1 << 0)
+	cardPresentOnboardingAndroidFieldObject             = big.NewInt(1 << 1)
+	cardPresentOnboardingAndroidFieldStatus             = big.NewInt(1 << 2)
+	cardPresentOnboardingAndroidFieldSupportedCountries = big.NewInt(1 << 3)
+	cardPresentOnboardingAndroidFieldUnsupportedReason  = big.NewInt(1 << 4)
 )
 
+// cardPresentOnboardingAndroidNullableFields maps the wire names of CardPresentOnboardingAndroid's nullable fields (required or optional) to their field bits.
+var cardPresentOnboardingAndroidNullableFields = map[string]*big.Int{
+	"business_country":   cardPresentOnboardingAndroidFieldBusinessCountry,
+	"unsupported_reason": cardPresentOnboardingAndroidFieldUnsupportedReason,
+}
+
 type CardPresentOnboardingAndroid struct {
+	// The country of the business address that in-person payments are taken at. A two-letter ISO 3166-1 code. Null when the account has no address or country.
+	BusinessCountry *string `json:"business_country,omitempty" url:"business_country,omitempty"`
 	// Always `card_present_onboarding`.
 	Object CardPresentOnboardingAndroidObject `json:"object" url:"object"`
 	// Whether the account can collect in-person payments. `active`: the account can collect. `needs_onboarding`: the account is eligible but not enabled, so request onboarding. `pending`: onboarding was requested and Whop is still enabling card payments on the account. `unsupported`: the country, the account state, or the payment account does not allow it.
 	Status             CardPresentOnboardingAndroidStatus `json:"status" url:"status"`
 	SupportedCountries []string                           `json:"supported_countries" url:"supported_countries"`
+	// Why the status is `unsupported`. `country_unsupported`: Tap to Pay on Android is not offered in `business_country`. `business_country_mismatch`: the payment account cannot take in-person payments at a business address in `business_country`. `account_unsupported`: the account or its payment account does not allow it. Null when the status is not `unsupported`.
+	UnsupportedReason *CardPresentOnboardingAndroidUnsupportedReason `json:"unsupported_reason,omitempty" url:"unsupported_reason,omitempty"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
 
 	extraProperties map[string]interface{}
 	rawJSON         json.RawMessage
+}
+
+func (c *CardPresentOnboardingAndroid) GetBusinessCountry() *string {
+	if c == nil {
+		return nil
+	}
+	return c.BusinessCountry
 }
 
 func (c *CardPresentOnboardingAndroid) GetObject() CardPresentOnboardingAndroidObject {
@@ -274,6 +293,13 @@ func (c *CardPresentOnboardingAndroid) GetSupportedCountries() []string {
 	return c.SupportedCountries
 }
 
+func (c *CardPresentOnboardingAndroid) GetUnsupportedReason() *CardPresentOnboardingAndroidUnsupportedReason {
+	if c == nil {
+		return nil
+	}
+	return c.UnsupportedReason
+}
+
 func (c *CardPresentOnboardingAndroid) GetExtraProperties() map[string]interface{} {
 	if c == nil {
 		return nil
@@ -288,6 +314,13 @@ func (c *CardPresentOnboardingAndroid) require(field *big.Int) {
 	}
 	next.Or(next, field)
 	c.explicitFields = next
+}
+
+// SetBusinessCountry sets the BusinessCountry field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CardPresentOnboardingAndroid) SetBusinessCountry(businessCountry *string) {
+	c.BusinessCountry = businessCountry
+	c.require(cardPresentOnboardingAndroidFieldBusinessCountry)
 }
 
 // SetObject sets the Object field and marks it as non-optional;
@@ -311,6 +344,13 @@ func (c *CardPresentOnboardingAndroid) SetSupportedCountries(supportedCountries 
 	c.require(cardPresentOnboardingAndroidFieldSupportedCountries)
 }
 
+// SetUnsupportedReason sets the UnsupportedReason field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CardPresentOnboardingAndroid) SetUnsupportedReason(unsupportedReason *CardPresentOnboardingAndroidUnsupportedReason) {
+	c.UnsupportedReason = unsupportedReason
+	c.require(cardPresentOnboardingAndroidFieldUnsupportedReason)
+}
+
 func (c *CardPresentOnboardingAndroid) UnmarshalJSON(data []byte) error {
 	type unmarshaler CardPresentOnboardingAndroid
 	var value unmarshaler
@@ -323,6 +363,13 @@ func (c *CardPresentOnboardingAndroid) UnmarshalJSON(data []byte) error {
 		return err
 	}
 	c.extraProperties = extraProperties
+	presentFields, err := internal.ExplicitFieldsFromJSON(data, cardPresentOnboardingAndroidNullableFields)
+	if err != nil {
+		return err
+	}
+	if presentFields != nil {
+		c.require(presentFields)
+	}
 	c.rawJSON = json.RawMessage(data)
 	return nil
 }
@@ -402,24 +449,69 @@ func (c CardPresentOnboardingAndroidStatus) Ptr() *CardPresentOnboardingAndroidS
 	return &c
 }
 
-var (
-	cardPresentOnboardingIosFieldObject             = big.NewInt(1 << 0)
-	cardPresentOnboardingIosFieldStatus             = big.NewInt(1 << 1)
-	cardPresentOnboardingIosFieldSupportedCountries = big.NewInt(1 << 2)
+// Why the status is `unsupported`. `country_unsupported`: Tap to Pay on Android is not offered in `business_country`. `business_country_mismatch`: the payment account cannot take in-person payments at a business address in `business_country`. `account_unsupported`: the account or its payment account does not allow it. Null when the status is not `unsupported`.
+type CardPresentOnboardingAndroidUnsupportedReason string
+
+const (
+	CardPresentOnboardingAndroidUnsupportedReasonCountryUnsupported      CardPresentOnboardingAndroidUnsupportedReason = "country_unsupported"
+	CardPresentOnboardingAndroidUnsupportedReasonBusinessCountryMismatch CardPresentOnboardingAndroidUnsupportedReason = "business_country_mismatch"
+	CardPresentOnboardingAndroidUnsupportedReasonAccountUnsupported      CardPresentOnboardingAndroidUnsupportedReason = "account_unsupported"
 )
 
+func NewCardPresentOnboardingAndroidUnsupportedReasonFromString(s string) (CardPresentOnboardingAndroidUnsupportedReason, error) {
+	switch s {
+	case "country_unsupported":
+		return CardPresentOnboardingAndroidUnsupportedReasonCountryUnsupported, nil
+	case "business_country_mismatch":
+		return CardPresentOnboardingAndroidUnsupportedReasonBusinessCountryMismatch, nil
+	case "account_unsupported":
+		return CardPresentOnboardingAndroidUnsupportedReasonAccountUnsupported, nil
+	}
+	var t CardPresentOnboardingAndroidUnsupportedReason
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (c CardPresentOnboardingAndroidUnsupportedReason) Ptr() *CardPresentOnboardingAndroidUnsupportedReason {
+	return &c
+}
+
+var (
+	cardPresentOnboardingIosFieldBusinessCountry    = big.NewInt(1 << 0)
+	cardPresentOnboardingIosFieldObject             = big.NewInt(1 << 1)
+	cardPresentOnboardingIosFieldStatus             = big.NewInt(1 << 2)
+	cardPresentOnboardingIosFieldSupportedCountries = big.NewInt(1 << 3)
+	cardPresentOnboardingIosFieldUnsupportedReason  = big.NewInt(1 << 4)
+)
+
+// cardPresentOnboardingIosNullableFields maps the wire names of CardPresentOnboardingIos's nullable fields (required or optional) to their field bits.
+var cardPresentOnboardingIosNullableFields = map[string]*big.Int{
+	"business_country":   cardPresentOnboardingIosFieldBusinessCountry,
+	"unsupported_reason": cardPresentOnboardingIosFieldUnsupportedReason,
+}
+
 type CardPresentOnboardingIos struct {
+	// The country of the business address that in-person payments are taken at. A two-letter ISO 3166-1 code. Null when the account has no address or country.
+	BusinessCountry *string `json:"business_country,omitempty" url:"business_country,omitempty"`
 	// Always `card_present_onboarding`.
 	Object CardPresentOnboardingIosObject `json:"object" url:"object"`
 	// Whether the account can collect in-person payments. `active`: the account can collect. `needs_onboarding`: the account is eligible but not enabled, so request onboarding. `pending`: onboarding was requested and Whop is still enabling card payments on the account. `unsupported`: the country, the account state, or the payment account does not allow it.
 	Status             CardPresentOnboardingIosStatus `json:"status" url:"status"`
 	SupportedCountries []string                       `json:"supported_countries" url:"supported_countries"`
+	// Why the status is `unsupported`. `country_unsupported`: Tap to Pay on iPhone is not offered in `business_country`. `business_country_mismatch`: the payment account cannot take in-person payments at a business address in `business_country`. `account_unsupported`: the account or its payment account does not allow it. Null when the status is not `unsupported`.
+	UnsupportedReason *CardPresentOnboardingIosUnsupportedReason `json:"unsupported_reason,omitempty" url:"unsupported_reason,omitempty"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
 
 	extraProperties map[string]interface{}
 	rawJSON         json.RawMessage
+}
+
+func (c *CardPresentOnboardingIos) GetBusinessCountry() *string {
+	if c == nil {
+		return nil
+	}
+	return c.BusinessCountry
 }
 
 func (c *CardPresentOnboardingIos) GetObject() CardPresentOnboardingIosObject {
@@ -443,6 +535,13 @@ func (c *CardPresentOnboardingIos) GetSupportedCountries() []string {
 	return c.SupportedCountries
 }
 
+func (c *CardPresentOnboardingIos) GetUnsupportedReason() *CardPresentOnboardingIosUnsupportedReason {
+	if c == nil {
+		return nil
+	}
+	return c.UnsupportedReason
+}
+
 func (c *CardPresentOnboardingIos) GetExtraProperties() map[string]interface{} {
 	if c == nil {
 		return nil
@@ -457,6 +556,13 @@ func (c *CardPresentOnboardingIos) require(field *big.Int) {
 	}
 	next.Or(next, field)
 	c.explicitFields = next
+}
+
+// SetBusinessCountry sets the BusinessCountry field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CardPresentOnboardingIos) SetBusinessCountry(businessCountry *string) {
+	c.BusinessCountry = businessCountry
+	c.require(cardPresentOnboardingIosFieldBusinessCountry)
 }
 
 // SetObject sets the Object field and marks it as non-optional;
@@ -480,6 +586,13 @@ func (c *CardPresentOnboardingIos) SetSupportedCountries(supportedCountries []st
 	c.require(cardPresentOnboardingIosFieldSupportedCountries)
 }
 
+// SetUnsupportedReason sets the UnsupportedReason field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CardPresentOnboardingIos) SetUnsupportedReason(unsupportedReason *CardPresentOnboardingIosUnsupportedReason) {
+	c.UnsupportedReason = unsupportedReason
+	c.require(cardPresentOnboardingIosFieldUnsupportedReason)
+}
+
 func (c *CardPresentOnboardingIos) UnmarshalJSON(data []byte) error {
 	type unmarshaler CardPresentOnboardingIos
 	var value unmarshaler
@@ -492,6 +605,13 @@ func (c *CardPresentOnboardingIos) UnmarshalJSON(data []byte) error {
 		return err
 	}
 	c.extraProperties = extraProperties
+	presentFields, err := internal.ExplicitFieldsFromJSON(data, cardPresentOnboardingIosNullableFields)
+	if err != nil {
+		return err
+	}
+	if presentFields != nil {
+		c.require(presentFields)
+	}
 	c.rawJSON = json.RawMessage(data)
 	return nil
 }
@@ -568,6 +688,32 @@ func NewCardPresentOnboardingIosStatusFromString(s string) (CardPresentOnboardin
 }
 
 func (c CardPresentOnboardingIosStatus) Ptr() *CardPresentOnboardingIosStatus {
+	return &c
+}
+
+// Why the status is `unsupported`. `country_unsupported`: Tap to Pay on iPhone is not offered in `business_country`. `business_country_mismatch`: the payment account cannot take in-person payments at a business address in `business_country`. `account_unsupported`: the account or its payment account does not allow it. Null when the status is not `unsupported`.
+type CardPresentOnboardingIosUnsupportedReason string
+
+const (
+	CardPresentOnboardingIosUnsupportedReasonCountryUnsupported      CardPresentOnboardingIosUnsupportedReason = "country_unsupported"
+	CardPresentOnboardingIosUnsupportedReasonBusinessCountryMismatch CardPresentOnboardingIosUnsupportedReason = "business_country_mismatch"
+	CardPresentOnboardingIosUnsupportedReasonAccountUnsupported      CardPresentOnboardingIosUnsupportedReason = "account_unsupported"
+)
+
+func NewCardPresentOnboardingIosUnsupportedReasonFromString(s string) (CardPresentOnboardingIosUnsupportedReason, error) {
+	switch s {
+	case "country_unsupported":
+		return CardPresentOnboardingIosUnsupportedReasonCountryUnsupported, nil
+	case "business_country_mismatch":
+		return CardPresentOnboardingIosUnsupportedReasonBusinessCountryMismatch, nil
+	case "account_unsupported":
+		return CardPresentOnboardingIosUnsupportedReasonAccountUnsupported, nil
+	}
+	var t CardPresentOnboardingIosUnsupportedReason
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (c CardPresentOnboardingIosUnsupportedReason) Ptr() *CardPresentOnboardingIosUnsupportedReason {
 	return &c
 }
 

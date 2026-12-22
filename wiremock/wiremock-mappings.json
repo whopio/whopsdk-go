@@ -12274,7 +12274,7 @@
       },
       "response": {
         "status": 200,
-        "body": "{\n  \"object\": \"card_present_onboarding\",\n  \"status\": \"unsupported\",\n  \"supported_countries\": [\n    \"GB\"\n  ],\n  \"platform\": \"android\"\n}",
+        "body": "{\n  \"business_country\": \"US\",\n  \"object\": \"card_present_onboarding\",\n  \"status\": \"unsupported\",\n  \"supported_countries\": [\n    \"GB\"\n  ],\n  \"unsupported_reason\": \"country_unsupported\",\n  \"platform\": \"android\"\n}",
         "headers": {
           "Content-Type": "application/json"
         }

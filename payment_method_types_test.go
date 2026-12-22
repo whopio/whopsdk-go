@@ -270,6 +270,14 @@ func TestGettersCardPresentOnboarding(t *testing.T) {
 }
 
 func TestSettersCardPresentOnboardingAndroid(t *testing.T) {
+	t.Run("SetBusinessCountry", func(t *testing.T) {
+		obj := &CardPresentOnboardingAndroid{}
+		var fernTestValueBusinessCountry *string
+		obj.SetBusinessCountry(fernTestValueBusinessCountry)
+		assert.Equal(t, fernTestValueBusinessCountry, obj.BusinessCountry)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 	t.Run("SetObject", func(t *testing.T) {
 		obj := &CardPresentOnboardingAndroid{}
 		var fernTestValueObject CardPresentOnboardingAndroidObject
@@ -294,9 +302,50 @@ func TestSettersCardPresentOnboardingAndroid(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetUnsupportedReason", func(t *testing.T) {
+		obj := &CardPresentOnboardingAndroid{}
+		var fernTestValueUnsupportedReason *CardPresentOnboardingAndroidUnsupportedReason
+		obj.SetUnsupportedReason(fernTestValueUnsupportedReason)
+		assert.Equal(t, fernTestValueUnsupportedReason, obj.UnsupportedReason)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 }
 
 func TestGettersCardPresentOnboardingAndroid(t *testing.T) {
+	t.Run("GetBusinessCountry", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CardPresentOnboardingAndroid{}
+		var expected *string
+		obj.BusinessCountry = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetBusinessCountry(), "getter should return the property value")
+	})
+
+	t.Run("GetBusinessCountry_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CardPresentOnboardingAndroid{}
+		obj.BusinessCountry = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetBusinessCountry(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetBusinessCountry_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CardPresentOnboardingAndroid
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetBusinessCountry() // Should return zero value
+	})
+
 	t.Run("GetObject", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
@@ -376,9 +425,73 @@ func TestGettersCardPresentOnboardingAndroid(t *testing.T) {
 		_ = obj.GetSupportedCountries() // Should return zero value
 	})
 
+	t.Run("GetUnsupportedReason", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CardPresentOnboardingAndroid{}
+		var expected *CardPresentOnboardingAndroidUnsupportedReason
+		obj.UnsupportedReason = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetUnsupportedReason(), "getter should return the property value")
+	})
+
+	t.Run("GetUnsupportedReason_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CardPresentOnboardingAndroid{}
+		obj.UnsupportedReason = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetUnsupportedReason(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetUnsupportedReason_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CardPresentOnboardingAndroid
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetUnsupportedReason() // Should return zero value
+	})
+
 }
 
 func TestSettersMarkExplicitCardPresentOnboardingAndroid(t *testing.T) {
+	t.Run("SetBusinessCountry_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CardPresentOnboardingAndroid{}
+		var fernTestValueBusinessCountry *string
+
+		// Act
+		obj.SetBusinessCountry(fernTestValueBusinessCountry)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
 	t.Run("SetObject_MarksExplicit", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
@@ -472,9 +585,48 @@ func TestSettersMarkExplicitCardPresentOnboardingAndroid(t *testing.T) {
 		// It verifies that setting a field via setter allows successful JSON round-trip
 	})
 
+	t.Run("SetUnsupportedReason_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CardPresentOnboardingAndroid{}
+		var fernTestValueUnsupportedReason *CardPresentOnboardingAndroidUnsupportedReason
+
+		// Act
+		obj.SetUnsupportedReason(fernTestValueUnsupportedReason)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
 }
 
 func TestSettersCardPresentOnboardingIos(t *testing.T) {
+	t.Run("SetBusinessCountry", func(t *testing.T) {
+		obj := &CardPresentOnboardingIos{}
+		var fernTestValueBusinessCountry *string
+		obj.SetBusinessCountry(fernTestValueBusinessCountry)
+		assert.Equal(t, fernTestValueBusinessCountry, obj.BusinessCountry)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 	t.Run("SetObject", func(t *testing.T) {
 		obj := &CardPresentOnboardingIos{}
 		var fernTestValueObject CardPresentOnboardingIosObject
@@ -499,9 +651,50 @@ func TestSettersCardPresentOnboardingIos(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetUnsupportedReason", func(t *testing.T) {
+		obj := &CardPresentOnboardingIos{}
+		var fernTestValueUnsupportedReason *CardPresentOnboardingIosUnsupportedReason
+		obj.SetUnsupportedReason(fernTestValueUnsupportedReason)
+		assert.Equal(t, fernTestValueUnsupportedReason, obj.UnsupportedReason)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 }
 
 func TestGettersCardPresentOnboardingIos(t *testing.T) {
+	t.Run("GetBusinessCountry", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CardPresentOnboardingIos{}
+		var expected *string
+		obj.BusinessCountry = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetBusinessCountry(), "getter should return the property value")
+	})
+
+	t.Run("GetBusinessCountry_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CardPresentOnboardingIos{}
+		obj.BusinessCountry = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetBusinessCountry(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetBusinessCountry_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CardPresentOnboardingIos
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetBusinessCountry() // Should return zero value
+	})
+
 	t.Run("GetObject", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
@@ -581,9 +774,73 @@ func TestGettersCardPresentOnboardingIos(t *testing.T) {
 		_ = obj.GetSupportedCountries() // Should return zero value
 	})
 
+	t.Run("GetUnsupportedReason", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CardPresentOnboardingIos{}
+		var expected *CardPresentOnboardingIosUnsupportedReason
+		obj.UnsupportedReason = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetUnsupportedReason(), "getter should return the property value")
+	})
+
+	t.Run("GetUnsupportedReason_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CardPresentOnboardingIos{}
+		obj.UnsupportedReason = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetUnsupportedReason(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetUnsupportedReason_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CardPresentOnboardingIos
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetUnsupportedReason() // Should return zero value
+	})
+
 }
 
 func TestSettersMarkExplicitCardPresentOnboardingIos(t *testing.T) {
+	t.Run("SetBusinessCountry_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CardPresentOnboardingIos{}
+		var fernTestValueBusinessCountry *string
+
+		// Act
+		obj.SetBusinessCountry(fernTestValueBusinessCountry)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
 	t.Run("SetObject_MarksExplicit", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
@@ -654,6 +911,37 @@ func TestSettersMarkExplicitCardPresentOnboardingIos(t *testing.T) {
 
 		// Act
 		obj.SetSupportedCountries(fernTestValueSupportedCountries)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetUnsupportedReason_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CardPresentOnboardingIos{}
+		var fernTestValueUnsupportedReason *CardPresentOnboardingIosUnsupportedReason
+
+		// Act
+		obj.SetUnsupportedReason(fernTestValueUnsupportedReason)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -1335,6 +1623,94 @@ func TestJSONMarshalingPaymentMethodTypeSessionCardPresentReader(t *testing.T) {
 	})
 }
 
+func TestRequiredNullableRoundTripCardPresentOnboardingAndroid(t *testing.T) {
+	requiredNullableKeys := []string{
+		"business_country",
+		"unsupported_reason",
+	}
+	marshalToMap := func(t *testing.T, obj *CardPresentOnboardingAndroid) map[string]json.RawMessage {
+		data, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed")
+		var result map[string]json.RawMessage
+		require.NoError(t, json.Unmarshal(data, &result), "marshaled data should be a JSON object")
+		return result
+	}
+
+	t.Run("NullPreserved", func(t *testing.T) {
+		t.Parallel()
+		var obj CardPresentOnboardingAndroid
+		require.NoError(t, json.Unmarshal([]byte(`{"business_country":null,"unsupported_reason":null}`), &obj))
+		result := marshalToMap(t, &obj)
+		for _, key := range requiredNullableKeys {
+			value, ok := result[key]
+			require.True(t, ok, "required nullable field %q received as null should be present in the output", key)
+			assert.Equal(t, "null", string(value), "required nullable field %q received as null should be null in the output", key)
+		}
+	})
+
+	t.Run("AbsentStaysAbsent", func(t *testing.T) {
+		t.Parallel()
+		var obj CardPresentOnboardingAndroid
+		require.NoError(t, json.Unmarshal([]byte(`{}`), &obj))
+		result := marshalToMap(t, &obj)
+		for _, key := range requiredNullableKeys {
+			assert.NotContains(t, result, key, "required nullable field %q absent from the input should be absent from the output", key)
+		}
+	})
+
+	t.Run("FreshValueOmits", func(t *testing.T) {
+		t.Parallel()
+		result := marshalToMap(t, &CardPresentOnboardingAndroid{})
+		for _, key := range requiredNullableKeys {
+			assert.NotContains(t, result, key, "required nullable field %q should be omitted from a freshly constructed value", key)
+		}
+	})
+}
+
+func TestRequiredNullableRoundTripCardPresentOnboardingIos(t *testing.T) {
+	requiredNullableKeys := []string{
+		"business_country",
+		"unsupported_reason",
+	}
+	marshalToMap := func(t *testing.T, obj *CardPresentOnboardingIos) map[string]json.RawMessage {
+		data, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed")
+		var result map[string]json.RawMessage
+		require.NoError(t, json.Unmarshal(data, &result), "marshaled data should be a JSON object")
+		return result
+	}
+
+	t.Run("NullPreserved", func(t *testing.T) {
+		t.Parallel()
+		var obj CardPresentOnboardingIos
+		require.NoError(t, json.Unmarshal([]byte(`{"business_country":null,"unsupported_reason":null}`), &obj))
+		result := marshalToMap(t, &obj)
+		for _, key := range requiredNullableKeys {
+			value, ok := result[key]
+			require.True(t, ok, "required nullable field %q received as null should be present in the output", key)
+			assert.Equal(t, "null", string(value), "required nullable field %q received as null should be null in the output", key)
+		}
+	})
+
+	t.Run("AbsentStaysAbsent", func(t *testing.T) {
+		t.Parallel()
+		var obj CardPresentOnboardingIos
+		require.NoError(t, json.Unmarshal([]byte(`{}`), &obj))
+		result := marshalToMap(t, &obj)
+		for _, key := range requiredNullableKeys {
+			assert.NotContains(t, result, key, "required nullable field %q absent from the input should be absent from the output", key)
+		}
+	})
+
+	t.Run("FreshValueOmits", func(t *testing.T) {
+		t.Parallel()
+		result := marshalToMap(t, &CardPresentOnboardingIos{})
+		for _, key := range requiredNullableKeys {
+			assert.NotContains(t, result, key, "required nullable field %q should be omitted from a freshly constructed value", key)
+		}
+	})
+}
+
 func TestRequiredNullableRoundTripPaymentMethodTypeSessionCardPresentReader(t *testing.T) {
 	requiredNullableKeys := []string{
 		"on_behalf_of_account",
@@ -1507,6 +1883,42 @@ func TestEnumCardPresentOnboardingAndroidStatus(t *testing.T) {
 	})
 }
 
+func TestEnumCardPresentOnboardingAndroidUnsupportedReason(t *testing.T) {
+	t.Run("NewFromString_country_unsupported", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewCardPresentOnboardingAndroidUnsupportedReasonFromString("country_unsupported")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, CardPresentOnboardingAndroidUnsupportedReason("country_unsupported"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_business_country_mismatch", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewCardPresentOnboardingAndroidUnsupportedReasonFromString("business_country_mismatch")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, CardPresentOnboardingAndroidUnsupportedReason("business_country_mismatch"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_account_unsupported", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewCardPresentOnboardingAndroidUnsupportedReasonFromString("account_unsupported")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, CardPresentOnboardingAndroidUnsupportedReason("account_unsupported"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_Invalid", func(t *testing.T) {
+		_, err := NewCardPresentOnboardingAndroidUnsupportedReasonFromString("invalid_value_that_does_not_exist")
+		assert.Error(t, err)
+	})
+
+	t.Run("Ptr", func(t *testing.T) {
+		val, err := NewCardPresentOnboardingAndroidUnsupportedReasonFromString("country_unsupported")
+		assert.NoError(t, err)
+		ptr := val.Ptr()
+		assert.NotNil(t, ptr)
+		assert.Equal(t, val, *ptr)
+	})
+}
+
 func TestEnumCardPresentOnboardingIosObject(t *testing.T) {
 	t.Run("NewFromString_card_present_onboarding", func(t *testing.T) {
 		t.Parallel()
@@ -1565,6 +1977,42 @@ func TestEnumCardPresentOnboardingIosStatus(t *testing.T) {
 
 	t.Run("Ptr", func(t *testing.T) {
 		val, err := NewCardPresentOnboardingIosStatusFromString("unsupported")
+		assert.NoError(t, err)
+		ptr := val.Ptr()
+		assert.NotNil(t, ptr)
+		assert.Equal(t, val, *ptr)
+	})
+}
+
+func TestEnumCardPresentOnboardingIosUnsupportedReason(t *testing.T) {
+	t.Run("NewFromString_country_unsupported", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewCardPresentOnboardingIosUnsupportedReasonFromString("country_unsupported")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, CardPresentOnboardingIosUnsupportedReason("country_unsupported"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_business_country_mismatch", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewCardPresentOnboardingIosUnsupportedReasonFromString("business_country_mismatch")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, CardPresentOnboardingIosUnsupportedReason("business_country_mismatch"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_account_unsupported", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewCardPresentOnboardingIosUnsupportedReasonFromString("account_unsupported")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, CardPresentOnboardingIosUnsupportedReason("account_unsupported"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_Invalid", func(t *testing.T) {
+		_, err := NewCardPresentOnboardingIosUnsupportedReasonFromString("invalid_value_that_does_not_exist")
+		assert.Error(t, err)
+	})
+
+	t.Run("Ptr", func(t *testing.T) {
+		val, err := NewCardPresentOnboardingIosUnsupportedReasonFromString("country_unsupported")
 		assert.NoError(t, err)
 		ptr := val.Ptr()
 		assert.NotNil(t, ptr)
