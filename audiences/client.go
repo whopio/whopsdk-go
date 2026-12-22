@@ -43,9 +43,7 @@ func NewClient(options *core.RequestOptions) *Client {
 //
 // Example:
 //
-//	request := &whopsdk.ListAudiencesRequest{
-//	    AccountID: "account_id",
-//	}
+//	request := &whopsdk.ListAudiencesRequest{}
 //	client.Audiences.List(
 //	    context.TODO(),
 //	    request,
@@ -220,6 +218,34 @@ func (c *Client) AddPeople(
 	opts ...option.RequestOption,
 ) (*whopsdk.Audience, error) {
 	response, err := c.WithRawResponse.AddPeople(
+		ctx,
+		request,
+		opts...,
+	)
+	if err != nil {
+		return nil, err
+	}
+	return response.Body, nil
+}
+
+// Mints a 15-minute presigned download URL for an audience's SHA-256 hashed customer list CSV (`sha256_customer_list` layout). Takes a Whop session or a user API key with `ad_campaign:basic:read`. You must hold a live claim on `ad_campaign_id`, have signed the Runner Agreement, and have access to the audience. Every minted download is logged.
+//
+// Example:
+//
+//	request := &whopsdk.DownloadAudiencesRequest{
+//	    ID: "id",
+//	    AdCampaignID: "adcamp_xxxxxxxxxxxxxx",
+//	}
+//	client.Audiences.Download(
+//	    context.TODO(),
+//	    request,
+//	)
+func (c *Client) Download(
+	ctx context.Context,
+	request *whopsdk.DownloadAudiencesRequest,
+	opts ...option.RequestOption,
+) (*whopsdk.AudienceHashedFileDownload, error) {
+	response, err := c.WithRawResponse.Download(
 		ctx,
 		request,
 		opts...,

@@ -246,23 +246,85 @@ func (d *DeleteAudiencesRequest) SetID(id string) {
 }
 
 var (
-	listAudiencesRequestFieldAccountID    = big.NewInt(1 << 0)
-	listAudiencesRequestFieldAudienceID   = big.NewInt(1 << 1)
-	listAudiencesRequestFieldAudienceType = big.NewInt(1 << 2)
-	listAudiencesRequestFieldSourceType   = big.NewInt(1 << 3)
-	listAudiencesRequestFieldFirst        = big.NewInt(1 << 4)
-	listAudiencesRequestFieldAfter        = big.NewInt(1 << 5)
+	downloadAudiencesRequestFieldID           = big.NewInt(1 << 0)
+	downloadAudiencesRequestFieldAdCampaignID = big.NewInt(1 << 1)
+)
+
+type DownloadAudiencesRequest struct {
+	// Audience ID, prefixed `adaud_`.
+	ID string `json:"-" url:"-"`
+	// The claimed ad campaign ID, prefixed `adcamp_`.
+	AdCampaignID string `json:"ad_campaign_id" url:"-"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+}
+
+func (d *DownloadAudiencesRequest) require(field *big.Int) {
+	next := new(big.Int)
+	if d.explicitFields != nil {
+		next.Set(d.explicitFields)
+	}
+	next.Or(next, field)
+	d.explicitFields = next
+}
+
+// SetID sets the ID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (d *DownloadAudiencesRequest) SetID(id string) {
+	d.ID = id
+	d.require(downloadAudiencesRequestFieldID)
+}
+
+// SetAdCampaignID sets the AdCampaignID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (d *DownloadAudiencesRequest) SetAdCampaignID(adCampaignID string) {
+	d.AdCampaignID = adCampaignID
+	d.require(downloadAudiencesRequestFieldAdCampaignID)
+}
+
+func (d *DownloadAudiencesRequest) UnmarshalJSON(data []byte) error {
+	type unmarshaler DownloadAudiencesRequest
+	var body unmarshaler
+	if err := json.Unmarshal(data, &body); err != nil {
+		return err
+	}
+	*d = DownloadAudiencesRequest(body)
+	return nil
+}
+
+func (d *DownloadAudiencesRequest) MarshalJSON() ([]byte, error) {
+	type embed DownloadAudiencesRequest
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*d),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, d.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+var (
+	listAudiencesRequestFieldAccountID     = big.NewInt(1 << 0)
+	listAudiencesRequestFieldAudienceID    = big.NewInt(1 << 1)
+	listAudiencesRequestFieldAudienceType  = big.NewInt(1 << 2)
+	listAudiencesRequestFieldSourceType    = big.NewInt(1 << 3)
+	listAudiencesRequestFieldAdCampaignIDs = big.NewInt(1 << 4)
+	listAudiencesRequestFieldFirst         = big.NewInt(1 << 5)
+	listAudiencesRequestFieldAfter         = big.NewInt(1 << 6)
 )
 
 type ListAudiencesRequest struct {
-	// Account ID, prefixed `biz_`.
-	AccountID string `json:"-" url:"account_id"`
+	// Account ID, prefixed `biz_`. Required unless you pass `ad_campaign_ids`.
+	AccountID *string `json:"-" url:"account_id,omitempty"`
 	// Audience ID, prefixed `adaud_`, used to filter the response to one audience.
 	AudienceID *string `json:"-" url:"audience_id,omitempty"`
 	// Filter by custom or lookalike audiences.
 	AudienceType *ListAudiencesRequestAudienceType `json:"-" url:"audience_type,omitempty"`
 	// Filter by uploaded customer lists, Whop People filters, or social engagement.
 	SourceType *ListAudiencesRequestSourceType `json:"-" url:"source_type,omitempty"`
+	// Campaign IDs, prefixed `adcamp_`, used in place of `account_id` through the open advertising supply protocol. Lists non-PII People filters on unclaimed campaigns and hashed customer lists on campaigns you currently hold.
+	AdCampaignIDs []*string `json:"-" url:"ad_campaign_ids,omitempty"`
 	// Number of results to return from the start of the range.
 	First *int `json:"-" url:"first,omitempty"`
 	// Return results after this cursor. Use `page_info.end_cursor` from the previous response to fetch the next page.
@@ -283,7 +345,7 @@ func (l *ListAudiencesRequest) require(field *big.Int) {
 
 // SetAccountID sets the AccountID field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (l *ListAudiencesRequest) SetAccountID(accountID string) {
+func (l *ListAudiencesRequest) SetAccountID(accountID *string) {
 	l.AccountID = accountID
 	l.require(listAudiencesRequestFieldAccountID)
 }
@@ -309,6 +371,13 @@ func (l *ListAudiencesRequest) SetSourceType(sourceType *ListAudiencesRequestSou
 	l.require(listAudiencesRequestFieldSourceType)
 }
 
+// SetAdCampaignIDs sets the AdCampaignIDs field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *ListAudiencesRequest) SetAdCampaignIDs(adCampaignIDs []*string) {
+	l.AdCampaignIDs = adCampaignIDs
+	l.require(listAudiencesRequestFieldAdCampaignIDs)
+}
+
 // SetFirst sets the First field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
 func (l *ListAudiencesRequest) SetFirst(first *int) {
@@ -329,19 +398,20 @@ var (
 	audienceFieldCreatedAt              = big.NewInt(1 << 2)
 	audienceFieldErrorMessage           = big.NewInt(1 << 3)
 	audienceFieldFilters                = big.NewInt(1 << 4)
-	audienceFieldID                     = big.NewInt(1 << 5)
-	audienceFieldLastRefreshedAt        = big.NewInt(1 << 6)
-	audienceFieldLookalikeRatio         = big.NewInt(1 << 7)
-	audienceFieldLookalikeStartingRatio = big.NewInt(1 << 8)
-	audienceFieldMatchedRows            = big.NewInt(1 << 9)
-	audienceFieldName                   = big.NewInt(1 << 10)
-	audienceFieldProcessedRows          = big.NewInt(1 << 11)
-	audienceFieldProgressPercent        = big.NewInt(1 << 12)
-	audienceFieldSourceAudienceID       = big.NewInt(1 << 13)
-	audienceFieldSourceType             = big.NewInt(1 << 14)
-	audienceFieldStatus                 = big.NewInt(1 << 15)
-	audienceFieldTotalRows              = big.NewInt(1 << 16)
-	audienceFieldUpdatedAt              = big.NewInt(1 << 17)
+	audienceFieldHashedFile             = big.NewInt(1 << 5)
+	audienceFieldID                     = big.NewInt(1 << 6)
+	audienceFieldLastRefreshedAt        = big.NewInt(1 << 7)
+	audienceFieldLookalikeRatio         = big.NewInt(1 << 8)
+	audienceFieldLookalikeStartingRatio = big.NewInt(1 << 9)
+	audienceFieldMatchedRows            = big.NewInt(1 << 10)
+	audienceFieldName                   = big.NewInt(1 << 11)
+	audienceFieldProcessedRows          = big.NewInt(1 << 12)
+	audienceFieldProgressPercent        = big.NewInt(1 << 13)
+	audienceFieldSourceAudienceID       = big.NewInt(1 << 14)
+	audienceFieldSourceType             = big.NewInt(1 << 15)
+	audienceFieldStatus                 = big.NewInt(1 << 16)
+	audienceFieldTotalRows              = big.NewInt(1 << 17)
+	audienceFieldUpdatedAt              = big.NewInt(1 << 18)
 )
 
 // audienceNullableFields maps the wire names of Audience's nullable fields (required or optional) to their field bits.
@@ -365,6 +435,8 @@ type Audience struct {
 	ErrorMessage *string `json:"error_message,omitempty" url:"error_message,omitempty"`
 	// Saved Whop People filters that define membership, using the same keys as `GET /people`. `null` for uploaded lists, engagement audiences, and lookalikes.
 	Filters map[string]any `json:"filters,omitempty" url:"filters,omitempty"`
+	// Metadata for the SHA-256 hashed customer list CSV (`email,phone,fn,ln,ct,st,zip,country`). Returned only when you hold a live claim on the campaign and have signed the Runner Agreement. Call `POST /audiences/{id}/download` to mint a short-lived download URL.
+	HashedFile *AudienceHashedFile `json:"hashed_file,omitempty" url:"hashed_file,omitempty"`
 	// Audience ID, prefixed `adaud_`.
 	ID string `json:"id" url:"id"`
 	// When the audience membership was last rebuilt, as an ISO 8601 timestamp. `null` until the first build completes.
@@ -432,6 +504,13 @@ func (a *Audience) GetFilters() map[string]any {
 		return nil
 	}
 	return a.Filters
+}
+
+func (a *Audience) GetHashedFile() *AudienceHashedFile {
+	if a == nil {
+		return nil
+	}
+	return a.HashedFile
 }
 
 func (a *Audience) GetID() string {
@@ -574,6 +653,13 @@ func (a *Audience) SetErrorMessage(errorMessage *string) {
 func (a *Audience) SetFilters(filters map[string]any) {
 	a.Filters = filters
 	a.require(audienceFieldFilters)
+}
+
+// SetHashedFile sets the HashedFile field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *Audience) SetHashedFile(hashedFile *AudienceHashedFile) {
+	a.HashedFile = hashedFile
+	a.require(audienceFieldHashedFile)
 }
 
 // SetID sets the ID field and marks it as non-optional;
@@ -736,6 +822,471 @@ func NewAudienceAudienceTypeFromString(s string) (AudienceAudienceType, error) {
 }
 
 func (a AudienceAudienceType) Ptr() *AudienceAudienceType {
+	return &a
+}
+
+var (
+	audienceHashedFileFieldBuiltAt         = big.NewInt(1 << 0)
+	audienceHashedFileFieldCountsByCountry = big.NewInt(1 << 1)
+	audienceHashedFileFieldFormat          = big.NewInt(1 << 2)
+	audienceHashedFileFieldPurpose         = big.NewInt(1 << 3)
+	audienceHashedFileFieldReady           = big.NewInt(1 << 4)
+	audienceHashedFileFieldRowCount        = big.NewInt(1 << 5)
+)
+
+// audienceHashedFileNullableFields maps the wire names of AudienceHashedFile's nullable fields (required or optional) to their field bits.
+var audienceHashedFileNullableFields = map[string]*big.Int{
+	"built_at": audienceHashedFileFieldBuiltAt,
+}
+
+type AudienceHashedFile struct {
+	// When the hashed CSV was last built, as an ISO 8601 timestamp.
+	BuiltAt *string `json:"built_at,omitempty" url:"built_at,omitempty"`
+	// Hashed row counts keyed by uppercase ISO 3166-1 alpha-2 country code (or `UNKNOWN` when absent).
+	CountsByCountry map[string]any `json:"counts_by_country" url:"counts_by_country"`
+	// Column layout of the hashed CSV (`sha256_customer_list`: `email,phone,fn,ln,ct,st,zip,country`).
+	Format AudienceHashedFileFormat `json:"format" url:"format"`
+	// Intended use for this hashed customer list: `targeting`, `lookalike_seed`, or `exclusion`.
+	Purpose AudienceHashedFilePurpose `json:"purpose" url:"purpose"`
+	// Whether a downloadable SHA-256 hashed customer list CSV is built and meets the privacy floor.
+	Ready bool `json:"ready" url:"ready"`
+	// Hashed rows in the CSV after exact-line deduplication of the first 2,000,000 unique lines (later rows are kept as written).
+	RowCount float64 `json:"row_count" url:"row_count"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (a *AudienceHashedFile) GetBuiltAt() *string {
+	if a == nil {
+		return nil
+	}
+	return a.BuiltAt
+}
+
+func (a *AudienceHashedFile) GetCountsByCountry() map[string]any {
+	if a == nil {
+		return nil
+	}
+	return a.CountsByCountry
+}
+
+func (a *AudienceHashedFile) GetFormat() AudienceHashedFileFormat {
+	if a == nil {
+		return ""
+	}
+	return a.Format
+}
+
+func (a *AudienceHashedFile) GetPurpose() AudienceHashedFilePurpose {
+	if a == nil {
+		return ""
+	}
+	return a.Purpose
+}
+
+func (a *AudienceHashedFile) GetReady() bool {
+	if a == nil {
+		return false
+	}
+	return a.Ready
+}
+
+func (a *AudienceHashedFile) GetRowCount() float64 {
+	if a == nil {
+		return 0
+	}
+	return a.RowCount
+}
+
+func (a *AudienceHashedFile) GetExtraProperties() map[string]interface{} {
+	if a == nil {
+		return nil
+	}
+	return a.extraProperties
+}
+
+func (a *AudienceHashedFile) require(field *big.Int) {
+	next := new(big.Int)
+	if a.explicitFields != nil {
+		next.Set(a.explicitFields)
+	}
+	next.Or(next, field)
+	a.explicitFields = next
+}
+
+// SetBuiltAt sets the BuiltAt field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AudienceHashedFile) SetBuiltAt(builtAt *string) {
+	a.BuiltAt = builtAt
+	a.require(audienceHashedFileFieldBuiltAt)
+}
+
+// SetCountsByCountry sets the CountsByCountry field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AudienceHashedFile) SetCountsByCountry(countsByCountry map[string]any) {
+	a.CountsByCountry = countsByCountry
+	a.require(audienceHashedFileFieldCountsByCountry)
+}
+
+// SetFormat sets the Format field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AudienceHashedFile) SetFormat(format AudienceHashedFileFormat) {
+	a.Format = format
+	a.require(audienceHashedFileFieldFormat)
+}
+
+// SetPurpose sets the Purpose field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AudienceHashedFile) SetPurpose(purpose AudienceHashedFilePurpose) {
+	a.Purpose = purpose
+	a.require(audienceHashedFileFieldPurpose)
+}
+
+// SetReady sets the Ready field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AudienceHashedFile) SetReady(ready bool) {
+	a.Ready = ready
+	a.require(audienceHashedFileFieldReady)
+}
+
+// SetRowCount sets the RowCount field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AudienceHashedFile) SetRowCount(rowCount float64) {
+	a.RowCount = rowCount
+	a.require(audienceHashedFileFieldRowCount)
+}
+
+func (a *AudienceHashedFile) UnmarshalJSON(data []byte) error {
+	type unmarshaler AudienceHashedFile
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*a = AudienceHashedFile(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *a)
+	if err != nil {
+		return err
+	}
+	a.extraProperties = extraProperties
+	presentFields, err := internal.ExplicitFieldsFromJSON(data, audienceHashedFileNullableFields)
+	if err != nil {
+		return err
+	}
+	if presentFields != nil {
+		a.require(presentFields)
+	}
+	a.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (a *AudienceHashedFile) MarshalJSON() ([]byte, error) {
+	type embed AudienceHashedFile
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*a),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, a.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (a *AudienceHashedFile) String() string {
+	if a == nil {
+		return "<nil>"
+	}
+	if len(a.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(a.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(a); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", a)
+}
+
+var (
+	audienceHashedFileDownloadFieldCountsByCountry = big.NewInt(1 << 0)
+	audienceHashedFileDownloadFieldExpiresAt       = big.NewInt(1 << 1)
+	audienceHashedFileDownloadFieldFilename        = big.NewInt(1 << 2)
+	audienceHashedFileDownloadFieldFormat          = big.NewInt(1 << 3)
+	audienceHashedFileDownloadFieldPurpose         = big.NewInt(1 << 4)
+	audienceHashedFileDownloadFieldRowCount        = big.NewInt(1 << 5)
+	audienceHashedFileDownloadFieldURL             = big.NewInt(1 << 6)
+)
+
+type AudienceHashedFileDownload struct {
+	// Hashed row counts keyed by uppercase ISO 3166-1 alpha-2 country code (or `UNKNOWN` when absent).
+	CountsByCountry map[string]any `json:"counts_by_country" url:"counts_by_country"`
+	// When `url` expires, as an ISO 8601 timestamp.
+	ExpiresAt string `json:"expires_at" url:"expires_at"`
+	// Suggested filename for the downloaded CSV.
+	Filename string `json:"filename" url:"filename"`
+	// Column layout of the hashed CSV (`sha256_customer_list`: `email,phone,fn,ln,ct,st,zip,country`).
+	Format AudienceHashedFileDownloadFormat `json:"format" url:"format"`
+	// Intended use for this hashed customer list: `targeting`, `lookalike_seed`, or `exclusion`.
+	Purpose AudienceHashedFileDownloadPurpose `json:"purpose" url:"purpose"`
+	// Deduplicated hashed rows in the CSV.
+	RowCount float64 `json:"row_count" url:"row_count"`
+	// Short-lived presigned download URL for the SHA-256 hashed customer list CSV. Expires in 15 minutes.
+	URL string `json:"url" url:"url"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (a *AudienceHashedFileDownload) GetCountsByCountry() map[string]any {
+	if a == nil {
+		return nil
+	}
+	return a.CountsByCountry
+}
+
+func (a *AudienceHashedFileDownload) GetExpiresAt() string {
+	if a == nil {
+		return ""
+	}
+	return a.ExpiresAt
+}
+
+func (a *AudienceHashedFileDownload) GetFilename() string {
+	if a == nil {
+		return ""
+	}
+	return a.Filename
+}
+
+func (a *AudienceHashedFileDownload) GetFormat() AudienceHashedFileDownloadFormat {
+	if a == nil {
+		return ""
+	}
+	return a.Format
+}
+
+func (a *AudienceHashedFileDownload) GetPurpose() AudienceHashedFileDownloadPurpose {
+	if a == nil {
+		return ""
+	}
+	return a.Purpose
+}
+
+func (a *AudienceHashedFileDownload) GetRowCount() float64 {
+	if a == nil {
+		return 0
+	}
+	return a.RowCount
+}
+
+func (a *AudienceHashedFileDownload) GetURL() string {
+	if a == nil {
+		return ""
+	}
+	return a.URL
+}
+
+func (a *AudienceHashedFileDownload) GetExtraProperties() map[string]interface{} {
+	if a == nil {
+		return nil
+	}
+	return a.extraProperties
+}
+
+func (a *AudienceHashedFileDownload) require(field *big.Int) {
+	next := new(big.Int)
+	if a.explicitFields != nil {
+		next.Set(a.explicitFields)
+	}
+	next.Or(next, field)
+	a.explicitFields = next
+}
+
+// SetCountsByCountry sets the CountsByCountry field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AudienceHashedFileDownload) SetCountsByCountry(countsByCountry map[string]any) {
+	a.CountsByCountry = countsByCountry
+	a.require(audienceHashedFileDownloadFieldCountsByCountry)
+}
+
+// SetExpiresAt sets the ExpiresAt field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AudienceHashedFileDownload) SetExpiresAt(expiresAt string) {
+	a.ExpiresAt = expiresAt
+	a.require(audienceHashedFileDownloadFieldExpiresAt)
+}
+
+// SetFilename sets the Filename field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AudienceHashedFileDownload) SetFilename(filename string) {
+	a.Filename = filename
+	a.require(audienceHashedFileDownloadFieldFilename)
+}
+
+// SetFormat sets the Format field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AudienceHashedFileDownload) SetFormat(format AudienceHashedFileDownloadFormat) {
+	a.Format = format
+	a.require(audienceHashedFileDownloadFieldFormat)
+}
+
+// SetPurpose sets the Purpose field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AudienceHashedFileDownload) SetPurpose(purpose AudienceHashedFileDownloadPurpose) {
+	a.Purpose = purpose
+	a.require(audienceHashedFileDownloadFieldPurpose)
+}
+
+// SetRowCount sets the RowCount field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AudienceHashedFileDownload) SetRowCount(rowCount float64) {
+	a.RowCount = rowCount
+	a.require(audienceHashedFileDownloadFieldRowCount)
+}
+
+// SetURL sets the URL field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AudienceHashedFileDownload) SetURL(url string) {
+	a.URL = url
+	a.require(audienceHashedFileDownloadFieldURL)
+}
+
+func (a *AudienceHashedFileDownload) UnmarshalJSON(data []byte) error {
+	type unmarshaler AudienceHashedFileDownload
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*a = AudienceHashedFileDownload(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *a)
+	if err != nil {
+		return err
+	}
+	a.extraProperties = extraProperties
+	a.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (a *AudienceHashedFileDownload) MarshalJSON() ([]byte, error) {
+	type embed AudienceHashedFileDownload
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*a),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, a.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (a *AudienceHashedFileDownload) String() string {
+	if a == nil {
+		return "<nil>"
+	}
+	if len(a.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(a.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(a); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", a)
+}
+
+// Column layout of the hashed CSV (`sha256_customer_list`: `email,phone,fn,ln,ct,st,zip,country`).
+type AudienceHashedFileDownloadFormat string
+
+const (
+	AudienceHashedFileDownloadFormatSha256CustomerList AudienceHashedFileDownloadFormat = "sha256_customer_list"
+)
+
+func NewAudienceHashedFileDownloadFormatFromString(s string) (AudienceHashedFileDownloadFormat, error) {
+	switch s {
+	case "sha256_customer_list":
+		return AudienceHashedFileDownloadFormatSha256CustomerList, nil
+	}
+	var t AudienceHashedFileDownloadFormat
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (a AudienceHashedFileDownloadFormat) Ptr() *AudienceHashedFileDownloadFormat {
+	return &a
+}
+
+// Intended use for this hashed customer list: `targeting`, `lookalike_seed`, or `exclusion`.
+type AudienceHashedFileDownloadPurpose string
+
+const (
+	AudienceHashedFileDownloadPurposeTargeting     AudienceHashedFileDownloadPurpose = "targeting"
+	AudienceHashedFileDownloadPurposeLookalikeSeed AudienceHashedFileDownloadPurpose = "lookalike_seed"
+	AudienceHashedFileDownloadPurposeExclusion     AudienceHashedFileDownloadPurpose = "exclusion"
+)
+
+func NewAudienceHashedFileDownloadPurposeFromString(s string) (AudienceHashedFileDownloadPurpose, error) {
+	switch s {
+	case "targeting":
+		return AudienceHashedFileDownloadPurposeTargeting, nil
+	case "lookalike_seed":
+		return AudienceHashedFileDownloadPurposeLookalikeSeed, nil
+	case "exclusion":
+		return AudienceHashedFileDownloadPurposeExclusion, nil
+	}
+	var t AudienceHashedFileDownloadPurpose
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (a AudienceHashedFileDownloadPurpose) Ptr() *AudienceHashedFileDownloadPurpose {
+	return &a
+}
+
+// Column layout of the hashed CSV (`sha256_customer_list`: `email,phone,fn,ln,ct,st,zip,country`).
+type AudienceHashedFileFormat string
+
+const (
+	AudienceHashedFileFormatSha256CustomerList AudienceHashedFileFormat = "sha256_customer_list"
+)
+
+func NewAudienceHashedFileFormatFromString(s string) (AudienceHashedFileFormat, error) {
+	switch s {
+	case "sha256_customer_list":
+		return AudienceHashedFileFormatSha256CustomerList, nil
+	}
+	var t AudienceHashedFileFormat
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (a AudienceHashedFileFormat) Ptr() *AudienceHashedFileFormat {
+	return &a
+}
+
+// Intended use for this hashed customer list: `targeting`, `lookalike_seed`, or `exclusion`.
+type AudienceHashedFilePurpose string
+
+const (
+	AudienceHashedFilePurposeTargeting     AudienceHashedFilePurpose = "targeting"
+	AudienceHashedFilePurposeLookalikeSeed AudienceHashedFilePurpose = "lookalike_seed"
+	AudienceHashedFilePurposeExclusion     AudienceHashedFilePurpose = "exclusion"
+)
+
+func NewAudienceHashedFilePurposeFromString(s string) (AudienceHashedFilePurpose, error) {
+	switch s {
+	case "targeting":
+		return AudienceHashedFilePurposeTargeting, nil
+	case "lookalike_seed":
+		return AudienceHashedFilePurposeLookalikeSeed, nil
+	case "exclusion":
+		return AudienceHashedFilePurposeExclusion, nil
+	}
+	var t AudienceHashedFilePurpose
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (a AudienceHashedFilePurpose) Ptr() *AudienceHashedFilePurpose {
 	return &a
 }
 
@@ -1021,7 +1572,7 @@ func (c *CreateAudiencesResponse) GetCreateAudiencesResponseData() *CreateAudien
 }
 
 func (c *CreateAudiencesResponse) UnmarshalJSON(data []byte) error {
-	if internal.MatchesObjectKeys(data, []string{"audience_type", "auto_refresh", "created_at", "error_message", "filters", "id", "last_refreshed_at", "lookalike_ratio", "lookalike_starting_ratio", "matched_rows", "name", "processed_rows", "progress_percent", "source_audience_id", "source_type", "status", "total_rows", "updated_at"}, []string{"audience_type", "auto_refresh", "created_at", "id", "matched_rows", "name", "processed_rows", "progress_percent", "source_type", "status", "total_rows", "updated_at"}) {
+	if internal.MatchesObjectKeys(data, []string{"audience_type", "auto_refresh", "created_at", "error_message", "filters", "hashed_file", "id", "last_refreshed_at", "lookalike_ratio", "lookalike_starting_ratio", "matched_rows", "name", "processed_rows", "progress_percent", "source_audience_id", "source_type", "status", "total_rows", "updated_at"}, []string{"audience_type", "auto_refresh", "created_at", "id", "matched_rows", "name", "processed_rows", "progress_percent", "source_type", "status", "total_rows", "updated_at"}) {
 		valueAudience := new(Audience)
 		if err := json.Unmarshal(data, &valueAudience); err == nil {
 			c.typ = "Audience"

@@ -88,9 +88,7 @@ func TestAudiencesListWithWireMock(
 		option.WithBaseURL(WireMockBaseURL),
 		option.WithToken("test-token"),
 	)
-	request := &whopsdk.ListAudiencesRequest{
-		AccountID: "account_id",
-	}
+	request := &whopsdk.ListAudiencesRequest{}
 	_, invocationErr := client.Audiences.List(
 		context.TODO(),
 		request,
@@ -100,7 +98,7 @@ func TestAudiencesListWithWireMock(
 	)
 
 	require.NoError(t, invocationErr, "Client method call should succeed")
-	VerifyRequestCount(t, "TestAudiencesListWithWireMock", "GET", "/audiences", map[string]interface{}{"account_id": "account_id"}, 1)
+	VerifyRequestCount(t, "TestAudiencesListWithWireMock", "GET", "/audiences", nil, 1)
 }
 
 func TestAudiencesCreateWithWireMock(
@@ -206,4 +204,31 @@ func TestAudiencesAddPeopleWithWireMock(
 
 	require.NoError(t, invocationErr, "Client method call should succeed")
 	VerifyRequestCount(t, "TestAudiencesAddPeopleWithWireMock", "POST", "/audiences/id/add_people", nil, 1)
+}
+
+func TestAudiencesDownloadWithWireMock(
+	t *testing.T,
+) {
+	WireMockBaseURL := os.Getenv("WIREMOCK_URL")
+	if WireMockBaseURL == "" {
+		WireMockBaseURL = "http://localhost:8080"
+	}
+	client := client.NewWhop(
+		option.WithBaseURL(WireMockBaseURL),
+		option.WithToken("test-token"),
+	)
+	request := &whopsdk.DownloadAudiencesRequest{
+		ID:           "id",
+		AdCampaignID: "adcamp_xxxxxxxxxxxxxx",
+	}
+	_, invocationErr := client.Audiences.Download(
+		context.TODO(),
+		request,
+		option.WithHTTPHeader(
+			http.Header{"X-Test-Id": []string{"TestAudiencesDownloadWithWireMock"}},
+		),
+	)
+
+	require.NoError(t, invocationErr, "Client method call should succeed")
+	VerifyRequestCount(t, "TestAudiencesDownloadWithWireMock", "POST", "/audiences/id/download", nil, 1)
 }

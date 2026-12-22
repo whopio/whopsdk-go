@@ -8957,9 +8957,7 @@ Lists an account's custom and lookalike audiences.
 <dd>
 
 ```go
-request := &whopsdk.ListAudiencesRequest{
-    AccountID: "account_id",
-}
+request := &whopsdk.ListAudiencesRequest{}
 client.Audiences.List(
     context.TODO(),
     request,
@@ -8978,7 +8976,7 @@ client.Audiences.List(
 <dl>
 <dd>
 
-**accountID:** `string` — Account ID, prefixed `biz_`.
+**accountID:** `*string` — Account ID, prefixed `biz_`. Required unless you pass `ad_campaign_ids`.
     
 </dd>
 </dl>
@@ -9003,6 +9001,14 @@ client.Audiences.List(
 <dd>
 
 **sourceType:** `*whopsdk.ListAudiencesRequestSourceType` — Filter by uploaded customer lists, Whop People filters, or social engagement.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**adCampaignIDs:** `*string` — Campaign IDs, prefixed `adcamp_`, used in place of `account_id` through the open advertising supply protocol. Lists non-PII People filters on unclaimed campaigns and hashed customer lists on campaigns you currently hold.
     
 </dd>
 </dl>
@@ -9364,6 +9370,75 @@ client.Audiences.AddPeople(
 <dd>
 
 **fileID:** `string` — The new customer CSV — a file id (`file_...`) returned by `POST /files`. Its headers must match the audience's saved column mapping.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.Audiences.Download(ID, request) -> *whopsdk.AudienceHashedFileDownload</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Mints a 15-minute presigned download URL for an audience's SHA-256 hashed customer list CSV (`sha256_customer_list` layout). Takes a Whop session or a user API key with `ad_campaign:basic:read`. You must hold a live claim on `ad_campaign_id`, have signed the Runner Agreement, and have access to the audience. Every minted download is logged.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```go
+request := &whopsdk.DownloadAudiencesRequest{
+    ID: "id",
+    AdCampaignID: "adcamp_xxxxxxxxxxxxxx",
+}
+client.Audiences.Download(
+    context.TODO(),
+    request,
+)
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**id:** `string` — Audience ID, prefixed `adaud_`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**adCampaignID:** `string` — The claimed ad campaign ID, prefixed `adcamp_`.
     
 </dd>
 </dl>
