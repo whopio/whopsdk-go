@@ -968,7 +968,7 @@ var (
 )
 
 type PaymentRuleCondition struct {
-	// The payment attribute this condition reads.
+	// The payment attribute this condition reads. A rule that reads `user_age_hours` must also have a condition on a different field.
 	Field PaymentRuleConditionField `json:"field" url:"field"`
 	// How the payment attribute is compared to the value.
 	Operator PaymentRuleConditionOperator `json:"operator" url:"operator"`
@@ -1082,7 +1082,7 @@ func (p *PaymentRuleCondition) String() string {
 	return fmt.Sprintf("%#v", p)
 }
 
-// The payment attribute this condition reads.
+// The payment attribute this condition reads. A rule that reads `user_age_hours` must also have a condition on a different field.
 type PaymentRuleConditionField string
 
 const (
@@ -1095,8 +1095,10 @@ const (
 	PaymentRuleConditionFieldBillingCountry    PaymentRuleConditionField = "billing_country"
 	PaymentRuleConditionFieldBillingPostalCode PaymentRuleConditionField = "billing_postal_code"
 	PaymentRuleConditionFieldBillingCity       PaymentRuleConditionField = "billing_city"
+	PaymentRuleConditionFieldBillingStreet     PaymentRuleConditionField = "billing_street"
 	PaymentRuleConditionFieldCustomerEmail     PaymentRuleConditionField = "customer_email"
 	PaymentRuleConditionFieldEmailDomain       PaymentRuleConditionField = "email_domain"
+	PaymentRuleConditionFieldUserAgeHours      PaymentRuleConditionField = "user_age_hours"
 	PaymentRuleConditionFieldIPAddress         PaymentRuleConditionField = "ip_address"
 	PaymentRuleConditionFieldIPCountry         PaymentRuleConditionField = "ip_country"
 	PaymentRuleConditionFieldAvsCheck          PaymentRuleConditionField = "avs_check"
@@ -1123,10 +1125,14 @@ func NewPaymentRuleConditionFieldFromString(s string) (PaymentRuleConditionField
 		return PaymentRuleConditionFieldBillingPostalCode, nil
 	case "billing_city":
 		return PaymentRuleConditionFieldBillingCity, nil
+	case "billing_street":
+		return PaymentRuleConditionFieldBillingStreet, nil
 	case "customer_email":
 		return PaymentRuleConditionFieldCustomerEmail, nil
 	case "email_domain":
 		return PaymentRuleConditionFieldEmailDomain, nil
+	case "user_age_hours":
+		return PaymentRuleConditionFieldUserAgeHours, nil
 	case "ip_address":
 		return PaymentRuleConditionFieldIPAddress, nil
 	case "ip_country":
@@ -1387,7 +1393,7 @@ var paymentRuleFieldNullableFields = map[string]*big.Int{
 
 type PaymentRuleField struct {
 	Actions []PaymentRuleFieldActionsItem `json:"actions" url:"actions"`
-	// The payment attribute this condition reads.
+	// The payment attribute this condition reads. A rule that reads `user_age_hours` must also have a condition on a different field.
 	Field PaymentRuleFieldField `json:"field" url:"field"`
 	// The largest value this field accepts, or `null` when the field is not numeric.
 	Maximum *int `json:"maximum,omitempty" url:"maximum,omitempty"`
@@ -1613,7 +1619,7 @@ func (p PaymentRuleFieldActionsItem) Ptr() *PaymentRuleFieldActionsItem {
 	return &p
 }
 
-// The payment attribute this condition reads.
+// The payment attribute this condition reads. A rule that reads `user_age_hours` must also have a condition on a different field.
 type PaymentRuleFieldField string
 
 const (
@@ -1626,8 +1632,10 @@ const (
 	PaymentRuleFieldFieldBillingCountry    PaymentRuleFieldField = "billing_country"
 	PaymentRuleFieldFieldBillingPostalCode PaymentRuleFieldField = "billing_postal_code"
 	PaymentRuleFieldFieldBillingCity       PaymentRuleFieldField = "billing_city"
+	PaymentRuleFieldFieldBillingStreet     PaymentRuleFieldField = "billing_street"
 	PaymentRuleFieldFieldCustomerEmail     PaymentRuleFieldField = "customer_email"
 	PaymentRuleFieldFieldEmailDomain       PaymentRuleFieldField = "email_domain"
+	PaymentRuleFieldFieldUserAgeHours      PaymentRuleFieldField = "user_age_hours"
 	PaymentRuleFieldFieldIPAddress         PaymentRuleFieldField = "ip_address"
 	PaymentRuleFieldFieldIPCountry         PaymentRuleFieldField = "ip_country"
 	PaymentRuleFieldFieldAvsCheck          PaymentRuleFieldField = "avs_check"
@@ -1654,10 +1662,14 @@ func NewPaymentRuleFieldFieldFromString(s string) (PaymentRuleFieldField, error)
 		return PaymentRuleFieldFieldBillingPostalCode, nil
 	case "billing_city":
 		return PaymentRuleFieldFieldBillingCity, nil
+	case "billing_street":
+		return PaymentRuleFieldFieldBillingStreet, nil
 	case "customer_email":
 		return PaymentRuleFieldFieldCustomerEmail, nil
 	case "email_domain":
 		return PaymentRuleFieldFieldEmailDomain, nil
+	case "user_age_hours":
+		return PaymentRuleFieldFieldUserAgeHours, nil
 	case "ip_address":
 		return PaymentRuleFieldFieldIPAddress, nil
 	case "ip_country":
@@ -2030,7 +2042,7 @@ var (
 )
 
 type CreatePaymentRulesRequestConditionsAllItem struct {
-	// The payment attribute this condition reads.
+	// The payment attribute this condition reads. A rule that reads `user_age_hours` must also have a condition on a different field.
 	Field CreatePaymentRulesRequestConditionsAllItemField `json:"field" url:"field"`
 	// How the payment attribute is compared to the value.
 	Operator CreatePaymentRulesRequestConditionsAllItemOperator `json:"operator" url:"operator"`
@@ -2143,7 +2155,7 @@ func (c *CreatePaymentRulesRequestConditionsAllItem) String() string {
 	return fmt.Sprintf("%#v", c)
 }
 
-// The payment attribute this condition reads.
+// The payment attribute this condition reads. A rule that reads `user_age_hours` must also have a condition on a different field.
 type CreatePaymentRulesRequestConditionsAllItemField string
 
 const (
@@ -2156,8 +2168,10 @@ const (
 	CreatePaymentRulesRequestConditionsAllItemFieldBillingCountry    CreatePaymentRulesRequestConditionsAllItemField = "billing_country"
 	CreatePaymentRulesRequestConditionsAllItemFieldBillingPostalCode CreatePaymentRulesRequestConditionsAllItemField = "billing_postal_code"
 	CreatePaymentRulesRequestConditionsAllItemFieldBillingCity       CreatePaymentRulesRequestConditionsAllItemField = "billing_city"
+	CreatePaymentRulesRequestConditionsAllItemFieldBillingStreet     CreatePaymentRulesRequestConditionsAllItemField = "billing_street"
 	CreatePaymentRulesRequestConditionsAllItemFieldCustomerEmail     CreatePaymentRulesRequestConditionsAllItemField = "customer_email"
 	CreatePaymentRulesRequestConditionsAllItemFieldEmailDomain       CreatePaymentRulesRequestConditionsAllItemField = "email_domain"
+	CreatePaymentRulesRequestConditionsAllItemFieldUserAgeHours      CreatePaymentRulesRequestConditionsAllItemField = "user_age_hours"
 	CreatePaymentRulesRequestConditionsAllItemFieldIPAddress         CreatePaymentRulesRequestConditionsAllItemField = "ip_address"
 	CreatePaymentRulesRequestConditionsAllItemFieldIPCountry         CreatePaymentRulesRequestConditionsAllItemField = "ip_country"
 	CreatePaymentRulesRequestConditionsAllItemFieldAvsCheck          CreatePaymentRulesRequestConditionsAllItemField = "avs_check"
@@ -2184,10 +2198,14 @@ func NewCreatePaymentRulesRequestConditionsAllItemFieldFromString(s string) (Cre
 		return CreatePaymentRulesRequestConditionsAllItemFieldBillingPostalCode, nil
 	case "billing_city":
 		return CreatePaymentRulesRequestConditionsAllItemFieldBillingCity, nil
+	case "billing_street":
+		return CreatePaymentRulesRequestConditionsAllItemFieldBillingStreet, nil
 	case "customer_email":
 		return CreatePaymentRulesRequestConditionsAllItemFieldCustomerEmail, nil
 	case "email_domain":
 		return CreatePaymentRulesRequestConditionsAllItemFieldEmailDomain, nil
+	case "user_age_hours":
+		return CreatePaymentRulesRequestConditionsAllItemFieldUserAgeHours, nil
 	case "ip_address":
 		return CreatePaymentRulesRequestConditionsAllItemFieldIPAddress, nil
 	case "ip_country":
@@ -2973,7 +2991,7 @@ var (
 )
 
 type ReplacePaymentRulesRequestConditionsAllItem struct {
-	// The payment attribute this condition reads.
+	// The payment attribute this condition reads. A rule that reads `user_age_hours` must also have a condition on a different field.
 	Field ReplacePaymentRulesRequestConditionsAllItemField `json:"field" url:"field"`
 	// How the payment attribute is compared to the value.
 	Operator ReplacePaymentRulesRequestConditionsAllItemOperator `json:"operator" url:"operator"`
@@ -3086,7 +3104,7 @@ func (r *ReplacePaymentRulesRequestConditionsAllItem) String() string {
 	return fmt.Sprintf("%#v", r)
 }
 
-// The payment attribute this condition reads.
+// The payment attribute this condition reads. A rule that reads `user_age_hours` must also have a condition on a different field.
 type ReplacePaymentRulesRequestConditionsAllItemField string
 
 const (
@@ -3099,8 +3117,10 @@ const (
 	ReplacePaymentRulesRequestConditionsAllItemFieldBillingCountry    ReplacePaymentRulesRequestConditionsAllItemField = "billing_country"
 	ReplacePaymentRulesRequestConditionsAllItemFieldBillingPostalCode ReplacePaymentRulesRequestConditionsAllItemField = "billing_postal_code"
 	ReplacePaymentRulesRequestConditionsAllItemFieldBillingCity       ReplacePaymentRulesRequestConditionsAllItemField = "billing_city"
+	ReplacePaymentRulesRequestConditionsAllItemFieldBillingStreet     ReplacePaymentRulesRequestConditionsAllItemField = "billing_street"
 	ReplacePaymentRulesRequestConditionsAllItemFieldCustomerEmail     ReplacePaymentRulesRequestConditionsAllItemField = "customer_email"
 	ReplacePaymentRulesRequestConditionsAllItemFieldEmailDomain       ReplacePaymentRulesRequestConditionsAllItemField = "email_domain"
+	ReplacePaymentRulesRequestConditionsAllItemFieldUserAgeHours      ReplacePaymentRulesRequestConditionsAllItemField = "user_age_hours"
 	ReplacePaymentRulesRequestConditionsAllItemFieldIPAddress         ReplacePaymentRulesRequestConditionsAllItemField = "ip_address"
 	ReplacePaymentRulesRequestConditionsAllItemFieldIPCountry         ReplacePaymentRulesRequestConditionsAllItemField = "ip_country"
 	ReplacePaymentRulesRequestConditionsAllItemFieldAvsCheck          ReplacePaymentRulesRequestConditionsAllItemField = "avs_check"
@@ -3127,10 +3147,14 @@ func NewReplacePaymentRulesRequestConditionsAllItemFieldFromString(s string) (Re
 		return ReplacePaymentRulesRequestConditionsAllItemFieldBillingPostalCode, nil
 	case "billing_city":
 		return ReplacePaymentRulesRequestConditionsAllItemFieldBillingCity, nil
+	case "billing_street":
+		return ReplacePaymentRulesRequestConditionsAllItemFieldBillingStreet, nil
 	case "customer_email":
 		return ReplacePaymentRulesRequestConditionsAllItemFieldCustomerEmail, nil
 	case "email_domain":
 		return ReplacePaymentRulesRequestConditionsAllItemFieldEmailDomain, nil
+	case "user_age_hours":
+		return ReplacePaymentRulesRequestConditionsAllItemFieldUserAgeHours, nil
 	case "ip_address":
 		return ReplacePaymentRulesRequestConditionsAllItemFieldIPAddress, nil
 	case "ip_country":
