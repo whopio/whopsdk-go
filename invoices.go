@@ -71,29 +71,32 @@ func (c *ChargeInvoicesRequest) MarshalJSON() ([]byte, error) {
 
 var (
 	createInvoicesRequestFieldAccountID                  = big.NewInt(1 << 0)
-	createInvoicesRequestFieldBillingAddress             = big.NewInt(1 << 1)
-	createInvoicesRequestFieldBuyerFeePercentage         = big.NewInt(1 << 2)
-	createInvoicesRequestFieldChargeAtSubscriptionStart  = big.NewInt(1 << 3)
-	createInvoicesRequestFieldCustomerName               = big.NewInt(1 << 4)
-	createInvoicesRequestFieldDiscountAmount             = big.NewInt(1 << 5)
-	createInvoicesRequestFieldDueAt                      = big.NewInt(1 << 6)
-	createInvoicesRequestFieldEmailAddress               = big.NewInt(1 << 7)
-	createInvoicesRequestFieldItems                      = big.NewInt(1 << 8)
-	createInvoicesRequestFieldMailingAddressID           = big.NewInt(1 << 9)
-	createInvoicesRequestFieldMemberID                   = big.NewInt(1 << 10)
-	createInvoicesRequestFieldMemo                       = big.NewInt(1 << 11)
-	createInvoicesRequestFieldMetadata                   = big.NewInt(1 << 12)
-	createInvoicesRequestFieldPaymentMethodConfiguration = big.NewInt(1 << 13)
-	createInvoicesRequestFieldPaymentMethodID            = big.NewInt(1 << 14)
-	createInvoicesRequestFieldRecipientEmails            = big.NewInt(1 << 15)
-	createInvoicesRequestFieldRemindersEnabled           = big.NewInt(1 << 16)
-	createInvoicesRequestFieldSubscriptionStartsAt       = big.NewInt(1 << 17)
-	createInvoicesRequestFieldTimeZone                   = big.NewInt(1 << 18)
+	createInvoicesRequestFieldBillToName                 = big.NewInt(1 << 1)
+	createInvoicesRequestFieldBillingAddress             = big.NewInt(1 << 2)
+	createInvoicesRequestFieldBuyerFeePercentage         = big.NewInt(1 << 3)
+	createInvoicesRequestFieldChargeAtSubscriptionStart  = big.NewInt(1 << 4)
+	createInvoicesRequestFieldCustomerName               = big.NewInt(1 << 5)
+	createInvoicesRequestFieldDiscountAmount             = big.NewInt(1 << 6)
+	createInvoicesRequestFieldDueAt                      = big.NewInt(1 << 7)
+	createInvoicesRequestFieldEmailAddress               = big.NewInt(1 << 8)
+	createInvoicesRequestFieldItems                      = big.NewInt(1 << 9)
+	createInvoicesRequestFieldMailingAddressID           = big.NewInt(1 << 10)
+	createInvoicesRequestFieldMemberID                   = big.NewInt(1 << 11)
+	createInvoicesRequestFieldMemo                       = big.NewInt(1 << 12)
+	createInvoicesRequestFieldMetadata                   = big.NewInt(1 << 13)
+	createInvoicesRequestFieldPaymentMethodConfiguration = big.NewInt(1 << 14)
+	createInvoicesRequestFieldPaymentMethodID            = big.NewInt(1 << 15)
+	createInvoicesRequestFieldRecipientEmails            = big.NewInt(1 << 16)
+	createInvoicesRequestFieldRemindersEnabled           = big.NewInt(1 << 17)
+	createInvoicesRequestFieldSubscriptionStartsAt       = big.NewInt(1 << 18)
+	createInvoicesRequestFieldTimeZone                   = big.NewInt(1 << 19)
 )
 
 type CreateInvoicesRequest struct {
 	// The issuing account.
 	AccountID string `json:"account_id" url:"-"`
+	// Name that overrides the member's name on this invoice. It shows under Bill to on the invoice and its PDF. It does not change the member or their other invoices. Renewal invoices for the same subscription keep it. Whop removes spaces at the start and end. `null` or a blank string removes the override. You can change it on `draft`, `open`, and `uncollectible` invoices.
+	BillToName *string `json:"bill_to_name,omitempty" url:"-"`
 	// Create a billing address linked to this member.
 	BillingAddress *CreateInvoicesRequestBillingAddress `json:"billing_address,omitempty" url:"-"`
 	// The buyer's adjustable fee in percentage points, with at most two decimal places: `0` for none, or between 5 and 100. The account keeps it, and Whop waives its take rate on the invoice.
@@ -149,6 +152,13 @@ func (c *CreateInvoicesRequest) require(field *big.Int) {
 func (c *CreateInvoicesRequest) SetAccountID(accountID string) {
 	c.AccountID = accountID
 	c.require(createInvoicesRequestFieldAccountID)
+}
+
+// SetBillToName sets the BillToName field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateInvoicesRequest) SetBillToName(billToName *string) {
+	c.BillToName = billToName
+	c.require(createInvoicesRequestFieldBillToName)
 }
 
 // SetBillingAddress sets the BillingAddress field and marks it as non-optional;
@@ -845,53 +855,55 @@ var (
 	invoiceFieldAccount                    = big.NewInt(1 << 0)
 	invoiceFieldAccountID                  = big.NewInt(1 << 1)
 	invoiceFieldAmountDue                  = big.NewInt(1 << 2)
-	invoiceFieldBillingAddress             = big.NewInt(1 << 3)
-	invoiceFieldBuyerFeeAmount             = big.NewInt(1 << 4)
-	invoiceFieldBuyerFeePercentage         = big.NewInt(1 << 5)
-	invoiceFieldChargeAtSubscriptionStart  = big.NewInt(1 << 6)
-	invoiceFieldCheckoutLink               = big.NewInt(1 << 7)
-	invoiceFieldCreatedAt                  = big.NewInt(1 << 8)
-	invoiceFieldCustomerName               = big.NewInt(1 << 9)
-	invoiceFieldDeletable                  = big.NewInt(1 << 10)
-	invoiceFieldDiscountAmount             = big.NewInt(1 << 11)
-	invoiceFieldDueAt                      = big.NewInt(1 << 12)
-	invoiceFieldEmailAddress               = big.NewInt(1 << 13)
-	invoiceFieldID                         = big.NewInt(1 << 14)
-	invoiceFieldInvoicePrefix              = big.NewInt(1 << 15)
-	invoiceFieldIssuedAt                   = big.NewInt(1 << 16)
-	invoiceFieldLineItems                  = big.NewInt(1 << 17)
-	invoiceFieldMailingAddressID           = big.NewInt(1 << 18)
-	invoiceFieldMemberID                   = big.NewInt(1 << 19)
-	invoiceFieldMembershipID               = big.NewInt(1 << 20)
-	invoiceFieldMemo                       = big.NewInt(1 << 21)
-	invoiceFieldMetadata                   = big.NewInt(1 << 22)
-	invoiceFieldNumber                     = big.NewInt(1 << 23)
-	invoiceFieldObject                     = big.NewInt(1 << 24)
-	invoiceFieldOverdue                    = big.NewInt(1 << 25)
-	invoiceFieldPaidAt                     = big.NewInt(1 << 26)
-	invoiceFieldPaymentMethodConfiguration = big.NewInt(1 << 27)
-	invoiceFieldPaymentMethodID            = big.NewInt(1 << 28)
-	invoiceFieldPdfDownloadURL             = big.NewInt(1 << 29)
-	invoiceFieldQuote                      = big.NewInt(1 << 30)
-	invoiceFieldRecipientEmails            = big.NewInt(1 << 31)
-	invoiceFieldRemindersEnabled           = big.NewInt(1 << 32)
-	invoiceFieldScheduledChargeAt          = big.NewInt(1 << 33)
-	invoiceFieldScheduledCollectionMethod  = big.NewInt(1 << 34)
-	invoiceFieldScheduledSendAt            = big.NewInt(1 << 35)
-	invoiceFieldScheduledSendError         = big.NewInt(1 << 36)
-	invoiceFieldSendsOnDueDate             = big.NewInt(1 << 37)
-	invoiceFieldStatus                     = big.NewInt(1 << 38)
-	invoiceFieldSubscriptionStartsAt       = big.NewInt(1 << 39)
-	invoiceFieldSubtotal                   = big.NewInt(1 << 40)
-	invoiceFieldTaxAmount                  = big.NewInt(1 << 41)
-	invoiceFieldTimeZone                   = big.NewInt(1 << 42)
-	invoiceFieldTotal                      = big.NewInt(1 << 43)
-	invoiceFieldTotalsStatus               = big.NewInt(1 << 44)
-	invoiceFieldUpdatedAt                  = big.NewInt(1 << 45)
+	invoiceFieldBillToName                 = big.NewInt(1 << 3)
+	invoiceFieldBillingAddress             = big.NewInt(1 << 4)
+	invoiceFieldBuyerFeeAmount             = big.NewInt(1 << 5)
+	invoiceFieldBuyerFeePercentage         = big.NewInt(1 << 6)
+	invoiceFieldChargeAtSubscriptionStart  = big.NewInt(1 << 7)
+	invoiceFieldCheckoutLink               = big.NewInt(1 << 8)
+	invoiceFieldCreatedAt                  = big.NewInt(1 << 9)
+	invoiceFieldCustomerName               = big.NewInt(1 << 10)
+	invoiceFieldDeletable                  = big.NewInt(1 << 11)
+	invoiceFieldDiscountAmount             = big.NewInt(1 << 12)
+	invoiceFieldDueAt                      = big.NewInt(1 << 13)
+	invoiceFieldEmailAddress               = big.NewInt(1 << 14)
+	invoiceFieldID                         = big.NewInt(1 << 15)
+	invoiceFieldInvoicePrefix              = big.NewInt(1 << 16)
+	invoiceFieldIssuedAt                   = big.NewInt(1 << 17)
+	invoiceFieldLineItems                  = big.NewInt(1 << 18)
+	invoiceFieldMailingAddressID           = big.NewInt(1 << 19)
+	invoiceFieldMemberID                   = big.NewInt(1 << 20)
+	invoiceFieldMembershipID               = big.NewInt(1 << 21)
+	invoiceFieldMemo                       = big.NewInt(1 << 22)
+	invoiceFieldMetadata                   = big.NewInt(1 << 23)
+	invoiceFieldNumber                     = big.NewInt(1 << 24)
+	invoiceFieldObject                     = big.NewInt(1 << 25)
+	invoiceFieldOverdue                    = big.NewInt(1 << 26)
+	invoiceFieldPaidAt                     = big.NewInt(1 << 27)
+	invoiceFieldPaymentMethodConfiguration = big.NewInt(1 << 28)
+	invoiceFieldPaymentMethodID            = big.NewInt(1 << 29)
+	invoiceFieldPdfDownloadURL             = big.NewInt(1 << 30)
+	invoiceFieldQuote                      = big.NewInt(1 << 31)
+	invoiceFieldRecipientEmails            = big.NewInt(1 << 32)
+	invoiceFieldRemindersEnabled           = big.NewInt(1 << 33)
+	invoiceFieldScheduledChargeAt          = big.NewInt(1 << 34)
+	invoiceFieldScheduledCollectionMethod  = big.NewInt(1 << 35)
+	invoiceFieldScheduledSendAt            = big.NewInt(1 << 36)
+	invoiceFieldScheduledSendError         = big.NewInt(1 << 37)
+	invoiceFieldSendsOnDueDate             = big.NewInt(1 << 38)
+	invoiceFieldStatus                     = big.NewInt(1 << 39)
+	invoiceFieldSubscriptionStartsAt       = big.NewInt(1 << 40)
+	invoiceFieldSubtotal                   = big.NewInt(1 << 41)
+	invoiceFieldTaxAmount                  = big.NewInt(1 << 42)
+	invoiceFieldTimeZone                   = big.NewInt(1 << 43)
+	invoiceFieldTotal                      = big.NewInt(1 << 44)
+	invoiceFieldTotalsStatus               = big.NewInt(1 << 45)
+	invoiceFieldUpdatedAt                  = big.NewInt(1 << 46)
 )
 
 // invoiceNullableFields maps the wire names of Invoice's nullable fields (required or optional) to their field bits.
 var invoiceNullableFields = map[string]*big.Int{
+	"bill_to_name":                 invoiceFieldBillToName,
 	"billing_address":              invoiceFieldBillingAddress,
 	"checkout_link":                invoiceFieldCheckoutLink,
 	"customer_name":                invoiceFieldCustomerName,
@@ -918,9 +930,11 @@ var invoiceNullableFields = map[string]*big.Int{
 
 type Invoice struct {
 	// The account that sent the invoice.
-	Account            *AccountSummary `json:"account" url:"account"`
-	AccountID          string          `json:"account_id" url:"account_id"`
-	AmountDue          *Money          `json:"amount_due" url:"amount_due"`
+	Account   *AccountSummary `json:"account" url:"account"`
+	AccountID string          `json:"account_id" url:"account_id"`
+	AmountDue *Money          `json:"amount_due" url:"amount_due"`
+	// Name that overrides the member's name on this invoice. It shows under Bill to on the invoice and its PDF. It does not change the member or their other invoices. Renewal invoices for the same subscription keep it. `null` when no override is set, and without the `member:basic:read` permission.
+	BillToName         *string         `json:"bill_to_name,omitempty" url:"bill_to_name,omitempty"`
 	BillingAddress     *PaymentAddress `json:"billing_address,omitempty" url:"billing_address,omitempty"`
 	BuyerFeeAmount     *Money          `json:"buyer_fee_amount" url:"buyer_fee_amount"`
 	BuyerFeePercentage float64         `json:"buyer_fee_percentage" url:"buyer_fee_percentage"`
@@ -1011,6 +1025,13 @@ func (i *Invoice) GetAmountDue() *Money {
 		return nil
 	}
 	return i.AmountDue
+}
+
+func (i *Invoice) GetBillToName() *string {
+	if i == nil {
+		return nil
+	}
+	return i.BillToName
 }
 
 func (i *Invoice) GetBillingAddress() *PaymentAddress {
@@ -1349,6 +1370,13 @@ func (i *Invoice) SetAccountID(accountID string) {
 func (i *Invoice) SetAmountDue(amountDue *Money) {
 	i.AmountDue = amountDue
 	i.require(invoiceFieldAmountDue)
+}
+
+// SetBillToName sets the BillToName field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *Invoice) SetBillToName(billToName *string) {
+	i.BillToName = billToName
+	i.require(invoiceFieldBillToName)
 }
 
 // SetBillingAddress sets the BillingAddress field and marks it as non-optional;
@@ -7949,27 +7977,30 @@ func (u *UnscheduleInvoicesRequest) SetID(id string) {
 
 var (
 	updateInvoicesRequestFieldID                         = big.NewInt(1 << 0)
-	updateInvoicesRequestFieldBillingAddress             = big.NewInt(1 << 1)
-	updateInvoicesRequestFieldBuyerFeePercentage         = big.NewInt(1 << 2)
-	updateInvoicesRequestFieldChargeAtSubscriptionStart  = big.NewInt(1 << 3)
-	updateInvoicesRequestFieldDiscountAmount             = big.NewInt(1 << 4)
-	updateInvoicesRequestFieldDueAt                      = big.NewInt(1 << 5)
-	updateInvoicesRequestFieldItems                      = big.NewInt(1 << 6)
-	updateInvoicesRequestFieldMailingAddressID           = big.NewInt(1 << 7)
-	updateInvoicesRequestFieldMemberID                   = big.NewInt(1 << 8)
-	updateInvoicesRequestFieldMemo                       = big.NewInt(1 << 9)
-	updateInvoicesRequestFieldMetadata                   = big.NewInt(1 << 10)
-	updateInvoicesRequestFieldPaymentMethodConfiguration = big.NewInt(1 << 11)
-	updateInvoicesRequestFieldPaymentMethodID            = big.NewInt(1 << 12)
-	updateInvoicesRequestFieldRecipientEmails            = big.NewInt(1 << 13)
-	updateInvoicesRequestFieldRemindersEnabled           = big.NewInt(1 << 14)
-	updateInvoicesRequestFieldSubscriptionStartsAt       = big.NewInt(1 << 15)
-	updateInvoicesRequestFieldTimeZone                   = big.NewInt(1 << 16)
+	updateInvoicesRequestFieldBillToName                 = big.NewInt(1 << 1)
+	updateInvoicesRequestFieldBillingAddress             = big.NewInt(1 << 2)
+	updateInvoicesRequestFieldBuyerFeePercentage         = big.NewInt(1 << 3)
+	updateInvoicesRequestFieldChargeAtSubscriptionStart  = big.NewInt(1 << 4)
+	updateInvoicesRequestFieldDiscountAmount             = big.NewInt(1 << 5)
+	updateInvoicesRequestFieldDueAt                      = big.NewInt(1 << 6)
+	updateInvoicesRequestFieldItems                      = big.NewInt(1 << 7)
+	updateInvoicesRequestFieldMailingAddressID           = big.NewInt(1 << 8)
+	updateInvoicesRequestFieldMemberID                   = big.NewInt(1 << 9)
+	updateInvoicesRequestFieldMemo                       = big.NewInt(1 << 10)
+	updateInvoicesRequestFieldMetadata                   = big.NewInt(1 << 11)
+	updateInvoicesRequestFieldPaymentMethodConfiguration = big.NewInt(1 << 12)
+	updateInvoicesRequestFieldPaymentMethodID            = big.NewInt(1 << 13)
+	updateInvoicesRequestFieldRecipientEmails            = big.NewInt(1 << 14)
+	updateInvoicesRequestFieldRemindersEnabled           = big.NewInt(1 << 15)
+	updateInvoicesRequestFieldSubscriptionStartsAt       = big.NewInt(1 << 16)
+	updateInvoicesRequestFieldTimeZone                   = big.NewInt(1 << 17)
 )
 
 type UpdateInvoicesRequest struct {
 	// The invoice's pay_ ID.
 	ID string `json:"-" url:"-"`
+	// Name that overrides the member's name on this invoice. It shows under Bill to on the invoice and its PDF. It does not change the member or their other invoices. Renewal invoices for the same subscription keep it. Whop removes spaces at the start and end. `null` or a blank string removes the override. You can change it on `draft`, `open`, and `uncollectible` invoices.
+	BillToName *string `json:"bill_to_name,omitempty" url:"-"`
 	// Create a billing address linked to this member.
 	BillingAddress *UpdateInvoicesRequestBillingAddress `json:"billing_address,omitempty" url:"-"`
 	// The buyer's adjustable fee in percentage points, with at most two decimal places: `0` for none, or between 5 and 100. The account keeps it, and Whop waives its take rate on the invoice.
@@ -8021,6 +8052,13 @@ func (u *UpdateInvoicesRequest) require(field *big.Int) {
 func (u *UpdateInvoicesRequest) SetID(id string) {
 	u.ID = id
 	u.require(updateInvoicesRequestFieldID)
+}
+
+// SetBillToName sets the BillToName field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateInvoicesRequest) SetBillToName(billToName *string) {
+	u.BillToName = billToName
+	u.require(updateInvoicesRequestFieldBillToName)
 }
 
 // SetBillingAddress sets the BillingAddress field and marks it as non-optional;
