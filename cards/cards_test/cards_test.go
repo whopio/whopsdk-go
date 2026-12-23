@@ -176,3 +176,30 @@ func TestCardsUpdateWithWireMock(
 	require.NoError(t, invocationErr, "Client method call should succeed")
 	VerifyRequestCount(t, "TestCardsUpdateWithWireMock", "PATCH", "/cards/id", nil, 1)
 }
+
+func TestCardsCreateSessionWithWireMock(
+	t *testing.T,
+) {
+	WireMockBaseURL := os.Getenv("WIREMOCK_URL")
+	if WireMockBaseURL == "" {
+		WireMockBaseURL = "http://localhost:8080"
+	}
+	client := client.NewWhop(
+		option.WithBaseURL(WireMockBaseURL),
+		option.WithToken("test-token"),
+	)
+	request := &whopsdk.CreateSessionCardsRequest{
+		ID:    "id",
+		Nonce: "bt-session-nonce",
+	}
+	_, invocationErr := client.Cards.CreateSession(
+		context.TODO(),
+		request,
+		option.WithHTTPHeader(
+			http.Header{"X-Test-Id": []string{"TestCardsCreateSessionWithWireMock"}},
+		),
+	)
+
+	require.NoError(t, invocationErr, "Client method call should succeed")
+	VerifyRequestCount(t, "TestCardsCreateSessionWithWireMock", "POST", "/cards/id/session", nil, 1)
+}

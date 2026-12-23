@@ -21,7 +21,7 @@ type Client struct {
 
 func NewClient(options *core.RequestOptions) *Client {
 	if options.APIVersionDate == nil {
-		apiVersionDateDefault := "2026-12-22-1"
+		apiVersionDateDefault := "2026-12-23"
 		options.APIVersionDate = &apiVersionDateDefault
 	}
 	return &Client{
@@ -88,7 +88,7 @@ func (c *Client) Create(
 	return response.Body, nil
 }
 
-// Retrieves a single card, including its `secrets` (card number, CVC, and PIN), which List Cards does not return.
+// Retrieves a single card. The response has the last four digits of the card number, not the full number, the CVC, or the PIN.
 //
 // Example:
 //
@@ -132,6 +132,34 @@ func (c *Client) Update(
 	opts ...option.RequestOption,
 ) (*whopsdk.UpdateCardsResponse, error) {
 	response, err := c.WithRawResponse.Update(
+		ctx,
+		request,
+		opts...,
+	)
+	if err != nil {
+		return nil, err
+	}
+	return response.Body, nil
+}
+
+// Creates a short session that shows the details of an active card in Basis Theory Elements. A Basis Theory token holds the card number and CVC, and the PIN when the caller is the cardholder. The values go from the card issuer to Basis Theory, so they never pass through your servers. The session and the token expire after 3 minutes.
+//
+// Example:
+//
+//	request := &whopsdk.CreateSessionCardsRequest{
+//	    ID: "id",
+//	    Nonce: "bt-session-nonce",
+//	}
+//	client.Cards.CreateSession(
+//	    context.TODO(),
+//	    request,
+//	)
+func (c *Client) CreateSession(
+	ctx context.Context,
+	request *whopsdk.CreateSessionCardsRequest,
+	opts ...option.RequestOption,
+) (*whopsdk.CreateSessionCardsResponse, error) {
+	response, err := c.WithRawResponse.CreateSession(
 		ctx,
 		request,
 		opts...,

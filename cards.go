@@ -150,6 +150,85 @@ func (c *CreateCardsRequest) MarshalJSON() ([]byte, error) {
 }
 
 var (
+	createSessionCardsRequestFieldID        = big.NewInt(1 << 0)
+	createSessionCardsRequestFieldAccountID = big.NewInt(1 << 1)
+	createSessionCardsRequestFieldNonce     = big.NewInt(1 << 2)
+	createSessionCardsRequestFieldUserID    = big.NewInt(1 << 3)
+)
+
+type CreateSessionCardsRequest struct {
+	// The ID of the card, prefixed `icrd_`.
+	ID string `json:"-" url:"-"`
+	// The owning account ID: a biz_ identifier for a business, or a user_ identifier for a personal account. Provide this or user_id.
+	AccountID *string `json:"account_id,omitempty" url:"-"`
+	// The nonce of a Basis Theory session that your Elements client created.
+	Nonce string `json:"nonce" url:"-"`
+	// The owning user ID (a user_ identifier). Provide this or account_id.
+	UserID *string `json:"user_id,omitempty" url:"-"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+}
+
+func (c *CreateSessionCardsRequest) require(field *big.Int) {
+	next := new(big.Int)
+	if c.explicitFields != nil {
+		next.Set(c.explicitFields)
+	}
+	next.Or(next, field)
+	c.explicitFields = next
+}
+
+// SetID sets the ID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateSessionCardsRequest) SetID(id string) {
+	c.ID = id
+	c.require(createSessionCardsRequestFieldID)
+}
+
+// SetAccountID sets the AccountID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateSessionCardsRequest) SetAccountID(accountID *string) {
+	c.AccountID = accountID
+	c.require(createSessionCardsRequestFieldAccountID)
+}
+
+// SetNonce sets the Nonce field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateSessionCardsRequest) SetNonce(nonce string) {
+	c.Nonce = nonce
+	c.require(createSessionCardsRequestFieldNonce)
+}
+
+// SetUserID sets the UserID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateSessionCardsRequest) SetUserID(userID *string) {
+	c.UserID = userID
+	c.require(createSessionCardsRequestFieldUserID)
+}
+
+func (c *CreateSessionCardsRequest) UnmarshalJSON(data []byte) error {
+	type unmarshaler CreateSessionCardsRequest
+	var body unmarshaler
+	if err := json.Unmarshal(data, &body); err != nil {
+		return err
+	}
+	*c = CreateSessionCardsRequest(body)
+	return nil
+}
+
+func (c *CreateSessionCardsRequest) MarshalJSON() ([]byte, error) {
+	type embed CreateSessionCardsRequest
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*c),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, c.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+var (
 	listCardsRequestFieldAccountID = big.NewInt(1 << 0)
 	listCardsRequestFieldUserID    = big.NewInt(1 << 1)
 )
@@ -612,11 +691,10 @@ var (
 	createCardsResponseFieldLimit           = big.NewInt(1 << 9)
 	createCardsResponseFieldName            = big.NewInt(1 << 10)
 	createCardsResponseFieldObject          = big.NewInt(1 << 11)
-	createCardsResponseFieldSecrets         = big.NewInt(1 << 12)
-	createCardsResponseFieldSpentLastMonth  = big.NewInt(1 << 13)
-	createCardsResponseFieldStatus          = big.NewInt(1 << 14)
-	createCardsResponseFieldType            = big.NewInt(1 << 15)
-	createCardsResponseFieldUserID          = big.NewInt(1 << 16)
+	createCardsResponseFieldSpentLastMonth  = big.NewInt(1 << 12)
+	createCardsResponseFieldStatus          = big.NewInt(1 << 13)
+	createCardsResponseFieldType            = big.NewInt(1 << 14)
+	createCardsResponseFieldUserID          = big.NewInt(1 << 15)
 )
 
 // createCardsResponseNullableFields maps the wire names of CreateCardsResponse's nullable fields (required or optional) to their field bits.
@@ -630,7 +708,6 @@ var createCardsResponseNullableFields = map[string]*big.Int{
 	"last4":            createCardsResponseFieldLast4,
 	"limit":            createCardsResponseFieldLimit,
 	"name":             createCardsResponseFieldName,
-	"secrets":          createCardsResponseFieldSecrets,
 	"spent_last_month": createCardsResponseFieldSpentLastMonth,
 	"status":           createCardsResponseFieldStatus,
 	"type":             createCardsResponseFieldType,
@@ -661,8 +738,6 @@ type CreateCardsResponse struct {
 	// Card display name.
 	Name   *string                   `json:"name,omitempty" url:"name,omitempty"`
 	Object CreateCardsResponseObject `json:"object" url:"object"`
-	// Sensitive card details. Present only on `GET /cards/:id` for active cards; `null` when the card is inactive or details cannot be retrieved.
-	Secrets *CreateCardsResponseSecrets `json:"secrets,omitempty" url:"secrets,omitempty"`
 	// Total spend in the last 30 days, in cents.
 	SpentLastMonth *int `json:"spent_last_month,omitempty" url:"spent_last_month,omitempty"`
 	// The card status. `frozen` cards decline every purchase until unfrozen. `invited`, `pending` and `manual_review` mean the card is waiting for the cardholder to finish onboarding or review. `denied` means the issuer declined the cardholder, so the card will never be issued.
@@ -761,13 +836,6 @@ func (c *CreateCardsResponse) GetObject() CreateCardsResponseObject {
 		return ""
 	}
 	return c.Object
-}
-
-func (c *CreateCardsResponse) GetSecrets() *CreateCardsResponseSecrets {
-	if c == nil {
-		return nil
-	}
-	return c.Secrets
 }
 
 func (c *CreateCardsResponse) GetSpentLastMonth() *int {
@@ -896,13 +964,6 @@ func (c *CreateCardsResponse) SetName(name *string) {
 func (c *CreateCardsResponse) SetObject(object CreateCardsResponseObject) {
 	c.Object = object
 	c.require(createCardsResponseFieldObject)
-}
-
-// SetSecrets sets the Secrets field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (c *CreateCardsResponse) SetSecrets(secrets *CreateCardsResponseSecrets) {
-	c.Secrets = secrets
-	c.require(createCardsResponseFieldSecrets)
 }
 
 // SetSpentLastMonth sets the SpentLastMonth field and marks it as non-optional;
@@ -1362,158 +1423,6 @@ func (c CreateCardsResponseObject) Ptr() *CreateCardsResponseObject {
 	return &c
 }
 
-var (
-	createCardsResponseSecretsFieldCardNumber = big.NewInt(1 << 0)
-	createCardsResponseSecretsFieldCvc        = big.NewInt(1 << 1)
-	createCardsResponseSecretsFieldNameOnCard = big.NewInt(1 << 2)
-	createCardsResponseSecretsFieldPin        = big.NewInt(1 << 3)
-)
-
-// createCardsResponseSecretsNullableFields maps the wire names of CreateCardsResponseSecrets's nullable fields (required or optional) to their field bits.
-var createCardsResponseSecretsNullableFields = map[string]*big.Int{
-	"name_on_card": createCardsResponseSecretsFieldNameOnCard,
-	"pin":          createCardsResponseSecretsFieldPin,
-}
-
-// Sensitive card details. Present only on `GET /cards/:id` for active cards; `null` when the card is inactive or details cannot be retrieved.
-type CreateCardsResponseSecrets struct {
-	// Full card number.
-	CardNumber string `json:"card_number" url:"card_number"`
-	// Card verification code.
-	Cvc string `json:"cvc" url:"cvc"`
-	// Cardholder name printed on the card.
-	NameOnCard *string `json:"name_on_card,omitempty" url:"name_on_card,omitempty"`
-	// The card PIN. Only returned when the request is authenticated as the user the card is assigned to; `null` for all other callers, including account API keys.
-	Pin *string `json:"pin,omitempty" url:"pin,omitempty"`
-
-	// Private bitmask of fields set to an explicit value and therefore not to be omitted
-	explicitFields *big.Int `json:"-" url:"-"`
-
-	extraProperties map[string]interface{}
-	rawJSON         json.RawMessage
-}
-
-func (c *CreateCardsResponseSecrets) GetCardNumber() string {
-	if c == nil {
-		return ""
-	}
-	return c.CardNumber
-}
-
-func (c *CreateCardsResponseSecrets) GetCvc() string {
-	if c == nil {
-		return ""
-	}
-	return c.Cvc
-}
-
-func (c *CreateCardsResponseSecrets) GetNameOnCard() *string {
-	if c == nil {
-		return nil
-	}
-	return c.NameOnCard
-}
-
-func (c *CreateCardsResponseSecrets) GetPin() *string {
-	if c == nil {
-		return nil
-	}
-	return c.Pin
-}
-
-func (c *CreateCardsResponseSecrets) GetExtraProperties() map[string]interface{} {
-	if c == nil {
-		return nil
-	}
-	return c.extraProperties
-}
-
-func (c *CreateCardsResponseSecrets) require(field *big.Int) {
-	next := new(big.Int)
-	if c.explicitFields != nil {
-		next.Set(c.explicitFields)
-	}
-	next.Or(next, field)
-	c.explicitFields = next
-}
-
-// SetCardNumber sets the CardNumber field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (c *CreateCardsResponseSecrets) SetCardNumber(cardNumber string) {
-	c.CardNumber = cardNumber
-	c.require(createCardsResponseSecretsFieldCardNumber)
-}
-
-// SetCvc sets the Cvc field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (c *CreateCardsResponseSecrets) SetCvc(cvc string) {
-	c.Cvc = cvc
-	c.require(createCardsResponseSecretsFieldCvc)
-}
-
-// SetNameOnCard sets the NameOnCard field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (c *CreateCardsResponseSecrets) SetNameOnCard(nameOnCard *string) {
-	c.NameOnCard = nameOnCard
-	c.require(createCardsResponseSecretsFieldNameOnCard)
-}
-
-// SetPin sets the Pin field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (c *CreateCardsResponseSecrets) SetPin(pin *string) {
-	c.Pin = pin
-	c.require(createCardsResponseSecretsFieldPin)
-}
-
-func (c *CreateCardsResponseSecrets) UnmarshalJSON(data []byte) error {
-	type unmarshaler CreateCardsResponseSecrets
-	var value unmarshaler
-	if err := json.Unmarshal(data, &value); err != nil {
-		return err
-	}
-	*c = CreateCardsResponseSecrets(value)
-	extraProperties, err := internal.ExtractExtraProperties(data, *c)
-	if err != nil {
-		return err
-	}
-	c.extraProperties = extraProperties
-	presentFields, err := internal.ExplicitFieldsFromJSON(data, createCardsResponseSecretsNullableFields)
-	if err != nil {
-		return err
-	}
-	if presentFields != nil {
-		c.require(presentFields)
-	}
-	c.rawJSON = json.RawMessage(data)
-	return nil
-}
-
-func (c *CreateCardsResponseSecrets) MarshalJSON() ([]byte, error) {
-	type embed CreateCardsResponseSecrets
-	var marshaler = struct {
-		embed
-	}{
-		embed: embed(*c),
-	}
-	explicitMarshaler := internal.HandleExplicitFields(marshaler, c.explicitFields)
-	return json.Marshal(explicitMarshaler)
-}
-
-func (c *CreateCardsResponseSecrets) String() string {
-	if c == nil {
-		return "<nil>"
-	}
-	if len(c.rawJSON) > 0 {
-		if value, err := internal.StringifyJSON(c.rawJSON); err == nil {
-			return value
-		}
-	}
-	if value, err := internal.StringifyJSON(c); err == nil {
-		return value
-	}
-	return fmt.Sprintf("%#v", c)
-}
-
 // The card status. `frozen` cards decline every purchase until unfrozen. `invited`, `pending` and `manual_review` mean the card is waiting for the cardholder to finish onboarding or review. `denied` means the issuer declined the cardholder, so the card will never be issued.
 type CreateCardsResponseStatus string
 
@@ -1573,6 +1482,306 @@ func NewCreateCardsResponseTypeFromString(s string) (CreateCardsResponseType, er
 
 func (c CreateCardsResponseType) Ptr() *CreateCardsResponseType {
 	return &c
+}
+
+var (
+	createSessionCardsResponseFieldCardID  = big.NewInt(1 << 0)
+	createSessionCardsResponseFieldObject  = big.NewInt(1 << 1)
+	createSessionCardsResponseFieldSession = big.NewInt(1 << 2)
+)
+
+type CreateSessionCardsResponse struct {
+	// The ID of the card, prefixed `icrd_`.
+	CardID string `json:"card_id" url:"card_id"`
+	// The type of this object. Always `card_session`.
+	Object CreateSessionCardsResponseObject `json:"object" url:"object"`
+	// The Basis Theory token that holds the card details.
+	Session *CreateSessionCardsResponseSession `json:"session" url:"session"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (c *CreateSessionCardsResponse) GetCardID() string {
+	if c == nil {
+		return ""
+	}
+	return c.CardID
+}
+
+func (c *CreateSessionCardsResponse) GetObject() CreateSessionCardsResponseObject {
+	if c == nil {
+		return ""
+	}
+	return c.Object
+}
+
+func (c *CreateSessionCardsResponse) GetSession() *CreateSessionCardsResponseSession {
+	if c == nil {
+		return nil
+	}
+	return c.Session
+}
+
+func (c *CreateSessionCardsResponse) GetExtraProperties() map[string]interface{} {
+	if c == nil {
+		return nil
+	}
+	return c.extraProperties
+}
+
+func (c *CreateSessionCardsResponse) require(field *big.Int) {
+	next := new(big.Int)
+	if c.explicitFields != nil {
+		next.Set(c.explicitFields)
+	}
+	next.Or(next, field)
+	c.explicitFields = next
+}
+
+// SetCardID sets the CardID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateSessionCardsResponse) SetCardID(cardID string) {
+	c.CardID = cardID
+	c.require(createSessionCardsResponseFieldCardID)
+}
+
+// SetObject sets the Object field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateSessionCardsResponse) SetObject(object CreateSessionCardsResponseObject) {
+	c.Object = object
+	c.require(createSessionCardsResponseFieldObject)
+}
+
+// SetSession sets the Session field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateSessionCardsResponse) SetSession(session *CreateSessionCardsResponseSession) {
+	c.Session = session
+	c.require(createSessionCardsResponseFieldSession)
+}
+
+func (c *CreateSessionCardsResponse) UnmarshalJSON(data []byte) error {
+	type unmarshaler CreateSessionCardsResponse
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*c = CreateSessionCardsResponse(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *c)
+	if err != nil {
+		return err
+	}
+	c.extraProperties = extraProperties
+	c.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (c *CreateSessionCardsResponse) MarshalJSON() ([]byte, error) {
+	type embed CreateSessionCardsResponse
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*c),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, c.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (c *CreateSessionCardsResponse) String() string {
+	if c == nil {
+		return "<nil>"
+	}
+	if len(c.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(c.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(c); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", c)
+}
+
+// The type of this object. Always `card_session`.
+type CreateSessionCardsResponseObject string
+
+const (
+	CreateSessionCardsResponseObjectCardSession CreateSessionCardsResponseObject = "card_session"
+)
+
+func NewCreateSessionCardsResponseObjectFromString(s string) (CreateSessionCardsResponseObject, error) {
+	switch s {
+	case "card_session":
+		return CreateSessionCardsResponseObjectCardSession, nil
+	}
+	var t CreateSessionCardsResponseObject
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (c CreateSessionCardsResponseObject) Ptr() *CreateSessionCardsResponseObject {
+	return &c
+}
+
+var (
+	createSessionCardsResponseSessionFieldExpiresAt   = big.NewInt(1 << 0)
+	createSessionCardsResponseSessionFieldHasPin      = big.NewInt(1 << 1)
+	createSessionCardsResponseSessionFieldPinIncluded = big.NewInt(1 << 2)
+	createSessionCardsResponseSessionFieldTokenID     = big.NewInt(1 << 3)
+)
+
+// createSessionCardsResponseSessionNullableFields maps the wire names of CreateSessionCardsResponseSession's nullable fields (required or optional) to their field bits.
+var createSessionCardsResponseSessionNullableFields = map[string]*big.Int{
+	"has_pin": createSessionCardsResponseSessionFieldHasPin,
+}
+
+// The Basis Theory token that holds the card details.
+type CreateSessionCardsResponseSession struct {
+	// When the session and the token expire, as an ISO 8601 timestamp.
+	ExpiresAt time.Time `json:"expires_at" url:"expires_at"`
+	// Whether the card has a PIN, so you can offer to set one without reading the token. It is `null` when the token holds no PIN, or when the card issuer could not say.
+	HasPin *bool `json:"has_pin,omitempty" url:"has_pin,omitempty"`
+	// Whether the token holds the PIN. Only the cardholder of the card gets the PIN.
+	PinIncluded bool `json:"pin_included" url:"pin_included"`
+	// The ID of the Basis Theory token. Retrieve it with your session key in Basis Theory Elements. Its data holds `number`, `cvc`, and `pin`.
+	TokenID string `json:"token_id" url:"token_id"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (c *CreateSessionCardsResponseSession) GetExpiresAt() time.Time {
+	if c == nil {
+		return time.Time{}
+	}
+	return c.ExpiresAt
+}
+
+func (c *CreateSessionCardsResponseSession) GetHasPin() *bool {
+	if c == nil {
+		return nil
+	}
+	return c.HasPin
+}
+
+func (c *CreateSessionCardsResponseSession) GetPinIncluded() bool {
+	if c == nil {
+		return false
+	}
+	return c.PinIncluded
+}
+
+func (c *CreateSessionCardsResponseSession) GetTokenID() string {
+	if c == nil {
+		return ""
+	}
+	return c.TokenID
+}
+
+func (c *CreateSessionCardsResponseSession) GetExtraProperties() map[string]interface{} {
+	if c == nil {
+		return nil
+	}
+	return c.extraProperties
+}
+
+func (c *CreateSessionCardsResponseSession) require(field *big.Int) {
+	next := new(big.Int)
+	if c.explicitFields != nil {
+		next.Set(c.explicitFields)
+	}
+	next.Or(next, field)
+	c.explicitFields = next
+}
+
+// SetExpiresAt sets the ExpiresAt field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateSessionCardsResponseSession) SetExpiresAt(expiresAt time.Time) {
+	c.ExpiresAt = expiresAt
+	c.require(createSessionCardsResponseSessionFieldExpiresAt)
+}
+
+// SetHasPin sets the HasPin field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateSessionCardsResponseSession) SetHasPin(hasPin *bool) {
+	c.HasPin = hasPin
+	c.require(createSessionCardsResponseSessionFieldHasPin)
+}
+
+// SetPinIncluded sets the PinIncluded field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateSessionCardsResponseSession) SetPinIncluded(pinIncluded bool) {
+	c.PinIncluded = pinIncluded
+	c.require(createSessionCardsResponseSessionFieldPinIncluded)
+}
+
+// SetTokenID sets the TokenID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateSessionCardsResponseSession) SetTokenID(tokenID string) {
+	c.TokenID = tokenID
+	c.require(createSessionCardsResponseSessionFieldTokenID)
+}
+
+func (c *CreateSessionCardsResponseSession) UnmarshalJSON(data []byte) error {
+	type embed CreateSessionCardsResponseSession
+	var unmarshaler = struct {
+		embed
+		ExpiresAt *internal.DateTime `json:"expires_at"`
+	}{
+		embed: embed(*c),
+	}
+	if err := json.Unmarshal(data, &unmarshaler); err != nil {
+		return err
+	}
+	*c = CreateSessionCardsResponseSession(unmarshaler.embed)
+	c.ExpiresAt = unmarshaler.ExpiresAt.Time()
+	extraProperties, err := internal.ExtractExtraProperties(data, *c)
+	if err != nil {
+		return err
+	}
+	c.extraProperties = extraProperties
+	presentFields, err := internal.ExplicitFieldsFromJSON(data, createSessionCardsResponseSessionNullableFields)
+	if err != nil {
+		return err
+	}
+	if presentFields != nil {
+		c.require(presentFields)
+	}
+	c.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (c *CreateSessionCardsResponseSession) MarshalJSON() ([]byte, error) {
+	type embed CreateSessionCardsResponseSession
+	var marshaler = struct {
+		embed
+		ExpiresAt *internal.DateTime `json:"expires_at"`
+	}{
+		embed:     embed(*c),
+		ExpiresAt: internal.NewDateTime(c.ExpiresAt),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, c.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (c *CreateSessionCardsResponseSession) String() string {
+	if c == nil {
+		return "<nil>"
+	}
+	if len(c.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(c.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(c); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", c)
 }
 
 var (
@@ -1674,11 +1883,10 @@ var (
 	listCardsResponseDataItemFieldLimit           = big.NewInt(1 << 9)
 	listCardsResponseDataItemFieldName            = big.NewInt(1 << 10)
 	listCardsResponseDataItemFieldObject          = big.NewInt(1 << 11)
-	listCardsResponseDataItemFieldSecrets         = big.NewInt(1 << 12)
-	listCardsResponseDataItemFieldSpentLastMonth  = big.NewInt(1 << 13)
-	listCardsResponseDataItemFieldStatus          = big.NewInt(1 << 14)
-	listCardsResponseDataItemFieldType            = big.NewInt(1 << 15)
-	listCardsResponseDataItemFieldUserID          = big.NewInt(1 << 16)
+	listCardsResponseDataItemFieldSpentLastMonth  = big.NewInt(1 << 12)
+	listCardsResponseDataItemFieldStatus          = big.NewInt(1 << 13)
+	listCardsResponseDataItemFieldType            = big.NewInt(1 << 14)
+	listCardsResponseDataItemFieldUserID          = big.NewInt(1 << 15)
 )
 
 // listCardsResponseDataItemNullableFields maps the wire names of ListCardsResponseDataItem's nullable fields (required or optional) to their field bits.
@@ -1692,7 +1900,6 @@ var listCardsResponseDataItemNullableFields = map[string]*big.Int{
 	"last4":            listCardsResponseDataItemFieldLast4,
 	"limit":            listCardsResponseDataItemFieldLimit,
 	"name":             listCardsResponseDataItemFieldName,
-	"secrets":          listCardsResponseDataItemFieldSecrets,
 	"spent_last_month": listCardsResponseDataItemFieldSpentLastMonth,
 	"status":           listCardsResponseDataItemFieldStatus,
 	"type":             listCardsResponseDataItemFieldType,
@@ -1723,8 +1930,6 @@ type ListCardsResponseDataItem struct {
 	// Card display name.
 	Name   *string                         `json:"name,omitempty" url:"name,omitempty"`
 	Object ListCardsResponseDataItemObject `json:"object" url:"object"`
-	// Sensitive card details. Present only on `GET /cards/:id` for active cards; `null` when the card is inactive or details cannot be retrieved.
-	Secrets *ListCardsResponseDataItemSecrets `json:"secrets,omitempty" url:"secrets,omitempty"`
 	// Total spend in the last 30 days, in cents.
 	SpentLastMonth *int `json:"spent_last_month,omitempty" url:"spent_last_month,omitempty"`
 	// The card status. `frozen` cards decline every purchase until unfrozen. `invited`, `pending` and `manual_review` mean the card is waiting for the cardholder to finish onboarding or review. `denied` means the issuer declined the cardholder, so the card will never be issued.
@@ -1823,13 +2028,6 @@ func (l *ListCardsResponseDataItem) GetObject() ListCardsResponseDataItemObject 
 		return ""
 	}
 	return l.Object
-}
-
-func (l *ListCardsResponseDataItem) GetSecrets() *ListCardsResponseDataItemSecrets {
-	if l == nil {
-		return nil
-	}
-	return l.Secrets
 }
 
 func (l *ListCardsResponseDataItem) GetSpentLastMonth() *int {
@@ -1958,13 +2156,6 @@ func (l *ListCardsResponseDataItem) SetName(name *string) {
 func (l *ListCardsResponseDataItem) SetObject(object ListCardsResponseDataItemObject) {
 	l.Object = object
 	l.require(listCardsResponseDataItemFieldObject)
-}
-
-// SetSecrets sets the Secrets field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (l *ListCardsResponseDataItem) SetSecrets(secrets *ListCardsResponseDataItemSecrets) {
-	l.Secrets = secrets
-	l.require(listCardsResponseDataItemFieldSecrets)
 }
 
 // SetSpentLastMonth sets the SpentLastMonth field and marks it as non-optional;
@@ -2422,158 +2613,6 @@ func NewListCardsResponseDataItemObjectFromString(s string) (ListCardsResponseDa
 
 func (l ListCardsResponseDataItemObject) Ptr() *ListCardsResponseDataItemObject {
 	return &l
-}
-
-var (
-	listCardsResponseDataItemSecretsFieldCardNumber = big.NewInt(1 << 0)
-	listCardsResponseDataItemSecretsFieldCvc        = big.NewInt(1 << 1)
-	listCardsResponseDataItemSecretsFieldNameOnCard = big.NewInt(1 << 2)
-	listCardsResponseDataItemSecretsFieldPin        = big.NewInt(1 << 3)
-)
-
-// listCardsResponseDataItemSecretsNullableFields maps the wire names of ListCardsResponseDataItemSecrets's nullable fields (required or optional) to their field bits.
-var listCardsResponseDataItemSecretsNullableFields = map[string]*big.Int{
-	"name_on_card": listCardsResponseDataItemSecretsFieldNameOnCard,
-	"pin":          listCardsResponseDataItemSecretsFieldPin,
-}
-
-// Sensitive card details. Present only on `GET /cards/:id` for active cards; `null` when the card is inactive or details cannot be retrieved.
-type ListCardsResponseDataItemSecrets struct {
-	// Full card number.
-	CardNumber string `json:"card_number" url:"card_number"`
-	// Card verification code.
-	Cvc string `json:"cvc" url:"cvc"`
-	// Cardholder name printed on the card.
-	NameOnCard *string `json:"name_on_card,omitempty" url:"name_on_card,omitempty"`
-	// The card PIN. Only returned when the request is authenticated as the user the card is assigned to; `null` for all other callers, including account API keys.
-	Pin *string `json:"pin,omitempty" url:"pin,omitempty"`
-
-	// Private bitmask of fields set to an explicit value and therefore not to be omitted
-	explicitFields *big.Int `json:"-" url:"-"`
-
-	extraProperties map[string]interface{}
-	rawJSON         json.RawMessage
-}
-
-func (l *ListCardsResponseDataItemSecrets) GetCardNumber() string {
-	if l == nil {
-		return ""
-	}
-	return l.CardNumber
-}
-
-func (l *ListCardsResponseDataItemSecrets) GetCvc() string {
-	if l == nil {
-		return ""
-	}
-	return l.Cvc
-}
-
-func (l *ListCardsResponseDataItemSecrets) GetNameOnCard() *string {
-	if l == nil {
-		return nil
-	}
-	return l.NameOnCard
-}
-
-func (l *ListCardsResponseDataItemSecrets) GetPin() *string {
-	if l == nil {
-		return nil
-	}
-	return l.Pin
-}
-
-func (l *ListCardsResponseDataItemSecrets) GetExtraProperties() map[string]interface{} {
-	if l == nil {
-		return nil
-	}
-	return l.extraProperties
-}
-
-func (l *ListCardsResponseDataItemSecrets) require(field *big.Int) {
-	next := new(big.Int)
-	if l.explicitFields != nil {
-		next.Set(l.explicitFields)
-	}
-	next.Or(next, field)
-	l.explicitFields = next
-}
-
-// SetCardNumber sets the CardNumber field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (l *ListCardsResponseDataItemSecrets) SetCardNumber(cardNumber string) {
-	l.CardNumber = cardNumber
-	l.require(listCardsResponseDataItemSecretsFieldCardNumber)
-}
-
-// SetCvc sets the Cvc field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (l *ListCardsResponseDataItemSecrets) SetCvc(cvc string) {
-	l.Cvc = cvc
-	l.require(listCardsResponseDataItemSecretsFieldCvc)
-}
-
-// SetNameOnCard sets the NameOnCard field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (l *ListCardsResponseDataItemSecrets) SetNameOnCard(nameOnCard *string) {
-	l.NameOnCard = nameOnCard
-	l.require(listCardsResponseDataItemSecretsFieldNameOnCard)
-}
-
-// SetPin sets the Pin field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (l *ListCardsResponseDataItemSecrets) SetPin(pin *string) {
-	l.Pin = pin
-	l.require(listCardsResponseDataItemSecretsFieldPin)
-}
-
-func (l *ListCardsResponseDataItemSecrets) UnmarshalJSON(data []byte) error {
-	type unmarshaler ListCardsResponseDataItemSecrets
-	var value unmarshaler
-	if err := json.Unmarshal(data, &value); err != nil {
-		return err
-	}
-	*l = ListCardsResponseDataItemSecrets(value)
-	extraProperties, err := internal.ExtractExtraProperties(data, *l)
-	if err != nil {
-		return err
-	}
-	l.extraProperties = extraProperties
-	presentFields, err := internal.ExplicitFieldsFromJSON(data, listCardsResponseDataItemSecretsNullableFields)
-	if err != nil {
-		return err
-	}
-	if presentFields != nil {
-		l.require(presentFields)
-	}
-	l.rawJSON = json.RawMessage(data)
-	return nil
-}
-
-func (l *ListCardsResponseDataItemSecrets) MarshalJSON() ([]byte, error) {
-	type embed ListCardsResponseDataItemSecrets
-	var marshaler = struct {
-		embed
-	}{
-		embed: embed(*l),
-	}
-	explicitMarshaler := internal.HandleExplicitFields(marshaler, l.explicitFields)
-	return json.Marshal(explicitMarshaler)
-}
-
-func (l *ListCardsResponseDataItemSecrets) String() string {
-	if l == nil {
-		return "<nil>"
-	}
-	if len(l.rawJSON) > 0 {
-		if value, err := internal.StringifyJSON(l.rawJSON); err == nil {
-			return value
-		}
-	}
-	if value, err := internal.StringifyJSON(l); err == nil {
-		return value
-	}
-	return fmt.Sprintf("%#v", l)
 }
 
 // The card status. `frozen` cards decline every purchase until unfrozen. `invited`, `pending` and `manual_review` mean the card is waiting for the cardholder to finish onboarding or review. `denied` means the issuer declined the cardholder, so the card will never be issued.
@@ -4796,11 +4835,10 @@ var (
 	postCardCanceledPayloadDataFieldLimit           = big.NewInt(1 << 9)
 	postCardCanceledPayloadDataFieldName            = big.NewInt(1 << 10)
 	postCardCanceledPayloadDataFieldObject          = big.NewInt(1 << 11)
-	postCardCanceledPayloadDataFieldSecrets         = big.NewInt(1 << 12)
-	postCardCanceledPayloadDataFieldSpentLastMonth  = big.NewInt(1 << 13)
-	postCardCanceledPayloadDataFieldStatus          = big.NewInt(1 << 14)
-	postCardCanceledPayloadDataFieldType            = big.NewInt(1 << 15)
-	postCardCanceledPayloadDataFieldUserID          = big.NewInt(1 << 16)
+	postCardCanceledPayloadDataFieldSpentLastMonth  = big.NewInt(1 << 12)
+	postCardCanceledPayloadDataFieldStatus          = big.NewInt(1 << 13)
+	postCardCanceledPayloadDataFieldType            = big.NewInt(1 << 14)
+	postCardCanceledPayloadDataFieldUserID          = big.NewInt(1 << 15)
 )
 
 // postCardCanceledPayloadDataNullableFields maps the wire names of PostCardCanceledPayloadData's nullable fields (required or optional) to their field bits.
@@ -4814,7 +4852,6 @@ var postCardCanceledPayloadDataNullableFields = map[string]*big.Int{
 	"last4":            postCardCanceledPayloadDataFieldLast4,
 	"limit":            postCardCanceledPayloadDataFieldLimit,
 	"name":             postCardCanceledPayloadDataFieldName,
-	"secrets":          postCardCanceledPayloadDataFieldSecrets,
 	"spent_last_month": postCardCanceledPayloadDataFieldSpentLastMonth,
 	"status":           postCardCanceledPayloadDataFieldStatus,
 	"type":             postCardCanceledPayloadDataFieldType,
@@ -4845,8 +4882,6 @@ type PostCardCanceledPayloadData struct {
 	// Card display name.
 	Name   *string                           `json:"name,omitempty" url:"name,omitempty"`
 	Object PostCardCanceledPayloadDataObject `json:"object" url:"object"`
-	// Sensitive card details. Present only on `GET /cards/:id` for active cards; `null` when the card is inactive or details cannot be retrieved.
-	Secrets *PostCardCanceledPayloadDataSecrets `json:"secrets,omitempty" url:"secrets,omitempty"`
 	// Total spend in the last 30 days, in cents.
 	SpentLastMonth *int `json:"spent_last_month,omitempty" url:"spent_last_month,omitempty"`
 	// The card status. `frozen` cards decline every purchase until unfrozen. `invited`, `pending` and `manual_review` mean the card is waiting for the cardholder to finish onboarding or review. `denied` means the issuer declined the cardholder, so the card will never be issued.
@@ -4945,13 +4980,6 @@ func (p *PostCardCanceledPayloadData) GetObject() PostCardCanceledPayloadDataObj
 		return ""
 	}
 	return p.Object
-}
-
-func (p *PostCardCanceledPayloadData) GetSecrets() *PostCardCanceledPayloadDataSecrets {
-	if p == nil {
-		return nil
-	}
-	return p.Secrets
 }
 
 func (p *PostCardCanceledPayloadData) GetSpentLastMonth() *int {
@@ -5080,13 +5108,6 @@ func (p *PostCardCanceledPayloadData) SetName(name *string) {
 func (p *PostCardCanceledPayloadData) SetObject(object PostCardCanceledPayloadDataObject) {
 	p.Object = object
 	p.require(postCardCanceledPayloadDataFieldObject)
-}
-
-// SetSecrets sets the Secrets field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PostCardCanceledPayloadData) SetSecrets(secrets *PostCardCanceledPayloadDataSecrets) {
-	p.Secrets = secrets
-	p.require(postCardCanceledPayloadDataFieldSecrets)
 }
 
 // SetSpentLastMonth sets the SpentLastMonth field and marks it as non-optional;
@@ -5546,158 +5567,6 @@ func (p PostCardCanceledPayloadDataObject) Ptr() *PostCardCanceledPayloadDataObj
 	return &p
 }
 
-var (
-	postCardCanceledPayloadDataSecretsFieldCardNumber = big.NewInt(1 << 0)
-	postCardCanceledPayloadDataSecretsFieldCvc        = big.NewInt(1 << 1)
-	postCardCanceledPayloadDataSecretsFieldNameOnCard = big.NewInt(1 << 2)
-	postCardCanceledPayloadDataSecretsFieldPin        = big.NewInt(1 << 3)
-)
-
-// postCardCanceledPayloadDataSecretsNullableFields maps the wire names of PostCardCanceledPayloadDataSecrets's nullable fields (required or optional) to their field bits.
-var postCardCanceledPayloadDataSecretsNullableFields = map[string]*big.Int{
-	"name_on_card": postCardCanceledPayloadDataSecretsFieldNameOnCard,
-	"pin":          postCardCanceledPayloadDataSecretsFieldPin,
-}
-
-// Sensitive card details. Present only on `GET /cards/:id` for active cards; `null` when the card is inactive or details cannot be retrieved.
-type PostCardCanceledPayloadDataSecrets struct {
-	// Full card number.
-	CardNumber string `json:"card_number" url:"card_number"`
-	// Card verification code.
-	Cvc string `json:"cvc" url:"cvc"`
-	// Cardholder name printed on the card.
-	NameOnCard *string `json:"name_on_card,omitempty" url:"name_on_card,omitempty"`
-	// The card PIN. Only returned when the request is authenticated as the user the card is assigned to; `null` for all other callers, including account API keys.
-	Pin *string `json:"pin,omitempty" url:"pin,omitempty"`
-
-	// Private bitmask of fields set to an explicit value and therefore not to be omitted
-	explicitFields *big.Int `json:"-" url:"-"`
-
-	extraProperties map[string]interface{}
-	rawJSON         json.RawMessage
-}
-
-func (p *PostCardCanceledPayloadDataSecrets) GetCardNumber() string {
-	if p == nil {
-		return ""
-	}
-	return p.CardNumber
-}
-
-func (p *PostCardCanceledPayloadDataSecrets) GetCvc() string {
-	if p == nil {
-		return ""
-	}
-	return p.Cvc
-}
-
-func (p *PostCardCanceledPayloadDataSecrets) GetNameOnCard() *string {
-	if p == nil {
-		return nil
-	}
-	return p.NameOnCard
-}
-
-func (p *PostCardCanceledPayloadDataSecrets) GetPin() *string {
-	if p == nil {
-		return nil
-	}
-	return p.Pin
-}
-
-func (p *PostCardCanceledPayloadDataSecrets) GetExtraProperties() map[string]interface{} {
-	if p == nil {
-		return nil
-	}
-	return p.extraProperties
-}
-
-func (p *PostCardCanceledPayloadDataSecrets) require(field *big.Int) {
-	next := new(big.Int)
-	if p.explicitFields != nil {
-		next.Set(p.explicitFields)
-	}
-	next.Or(next, field)
-	p.explicitFields = next
-}
-
-// SetCardNumber sets the CardNumber field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PostCardCanceledPayloadDataSecrets) SetCardNumber(cardNumber string) {
-	p.CardNumber = cardNumber
-	p.require(postCardCanceledPayloadDataSecretsFieldCardNumber)
-}
-
-// SetCvc sets the Cvc field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PostCardCanceledPayloadDataSecrets) SetCvc(cvc string) {
-	p.Cvc = cvc
-	p.require(postCardCanceledPayloadDataSecretsFieldCvc)
-}
-
-// SetNameOnCard sets the NameOnCard field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PostCardCanceledPayloadDataSecrets) SetNameOnCard(nameOnCard *string) {
-	p.NameOnCard = nameOnCard
-	p.require(postCardCanceledPayloadDataSecretsFieldNameOnCard)
-}
-
-// SetPin sets the Pin field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PostCardCanceledPayloadDataSecrets) SetPin(pin *string) {
-	p.Pin = pin
-	p.require(postCardCanceledPayloadDataSecretsFieldPin)
-}
-
-func (p *PostCardCanceledPayloadDataSecrets) UnmarshalJSON(data []byte) error {
-	type unmarshaler PostCardCanceledPayloadDataSecrets
-	var value unmarshaler
-	if err := json.Unmarshal(data, &value); err != nil {
-		return err
-	}
-	*p = PostCardCanceledPayloadDataSecrets(value)
-	extraProperties, err := internal.ExtractExtraProperties(data, *p)
-	if err != nil {
-		return err
-	}
-	p.extraProperties = extraProperties
-	presentFields, err := internal.ExplicitFieldsFromJSON(data, postCardCanceledPayloadDataSecretsNullableFields)
-	if err != nil {
-		return err
-	}
-	if presentFields != nil {
-		p.require(presentFields)
-	}
-	p.rawJSON = json.RawMessage(data)
-	return nil
-}
-
-func (p *PostCardCanceledPayloadDataSecrets) MarshalJSON() ([]byte, error) {
-	type embed PostCardCanceledPayloadDataSecrets
-	var marshaler = struct {
-		embed
-	}{
-		embed: embed(*p),
-	}
-	explicitMarshaler := internal.HandleExplicitFields(marshaler, p.explicitFields)
-	return json.Marshal(explicitMarshaler)
-}
-
-func (p *PostCardCanceledPayloadDataSecrets) String() string {
-	if p == nil {
-		return "<nil>"
-	}
-	if len(p.rawJSON) > 0 {
-		if value, err := internal.StringifyJSON(p.rawJSON); err == nil {
-			return value
-		}
-	}
-	if value, err := internal.StringifyJSON(p); err == nil {
-		return value
-	}
-	return fmt.Sprintf("%#v", p)
-}
-
 // The card status. `frozen` cards decline every purchase until unfrozen. `invited`, `pending` and `manual_review` mean the card is waiting for the cardholder to finish onboarding or review. `denied` means the issuer declined the cardholder, so the card will never be issued.
 type PostCardCanceledPayloadDataStatus string
 
@@ -6038,11 +5907,10 @@ var (
 	postCardCreatedPayloadDataFieldLimit           = big.NewInt(1 << 9)
 	postCardCreatedPayloadDataFieldName            = big.NewInt(1 << 10)
 	postCardCreatedPayloadDataFieldObject          = big.NewInt(1 << 11)
-	postCardCreatedPayloadDataFieldSecrets         = big.NewInt(1 << 12)
-	postCardCreatedPayloadDataFieldSpentLastMonth  = big.NewInt(1 << 13)
-	postCardCreatedPayloadDataFieldStatus          = big.NewInt(1 << 14)
-	postCardCreatedPayloadDataFieldType            = big.NewInt(1 << 15)
-	postCardCreatedPayloadDataFieldUserID          = big.NewInt(1 << 16)
+	postCardCreatedPayloadDataFieldSpentLastMonth  = big.NewInt(1 << 12)
+	postCardCreatedPayloadDataFieldStatus          = big.NewInt(1 << 13)
+	postCardCreatedPayloadDataFieldType            = big.NewInt(1 << 14)
+	postCardCreatedPayloadDataFieldUserID          = big.NewInt(1 << 15)
 )
 
 // postCardCreatedPayloadDataNullableFields maps the wire names of PostCardCreatedPayloadData's nullable fields (required or optional) to their field bits.
@@ -6056,7 +5924,6 @@ var postCardCreatedPayloadDataNullableFields = map[string]*big.Int{
 	"last4":            postCardCreatedPayloadDataFieldLast4,
 	"limit":            postCardCreatedPayloadDataFieldLimit,
 	"name":             postCardCreatedPayloadDataFieldName,
-	"secrets":          postCardCreatedPayloadDataFieldSecrets,
 	"spent_last_month": postCardCreatedPayloadDataFieldSpentLastMonth,
 	"status":           postCardCreatedPayloadDataFieldStatus,
 	"type":             postCardCreatedPayloadDataFieldType,
@@ -6087,8 +5954,6 @@ type PostCardCreatedPayloadData struct {
 	// Card display name.
 	Name   *string                          `json:"name,omitempty" url:"name,omitempty"`
 	Object PostCardCreatedPayloadDataObject `json:"object" url:"object"`
-	// Sensitive card details. Present only on `GET /cards/:id` for active cards; `null` when the card is inactive or details cannot be retrieved.
-	Secrets *PostCardCreatedPayloadDataSecrets `json:"secrets,omitempty" url:"secrets,omitempty"`
 	// Total spend in the last 30 days, in cents.
 	SpentLastMonth *int `json:"spent_last_month,omitempty" url:"spent_last_month,omitempty"`
 	// The card status. `frozen` cards decline every purchase until unfrozen. `invited`, `pending` and `manual_review` mean the card is waiting for the cardholder to finish onboarding or review. `denied` means the issuer declined the cardholder, so the card will never be issued.
@@ -6187,13 +6052,6 @@ func (p *PostCardCreatedPayloadData) GetObject() PostCardCreatedPayloadDataObjec
 		return ""
 	}
 	return p.Object
-}
-
-func (p *PostCardCreatedPayloadData) GetSecrets() *PostCardCreatedPayloadDataSecrets {
-	if p == nil {
-		return nil
-	}
-	return p.Secrets
 }
 
 func (p *PostCardCreatedPayloadData) GetSpentLastMonth() *int {
@@ -6322,13 +6180,6 @@ func (p *PostCardCreatedPayloadData) SetName(name *string) {
 func (p *PostCardCreatedPayloadData) SetObject(object PostCardCreatedPayloadDataObject) {
 	p.Object = object
 	p.require(postCardCreatedPayloadDataFieldObject)
-}
-
-// SetSecrets sets the Secrets field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PostCardCreatedPayloadData) SetSecrets(secrets *PostCardCreatedPayloadDataSecrets) {
-	p.Secrets = secrets
-	p.require(postCardCreatedPayloadDataFieldSecrets)
 }
 
 // SetSpentLastMonth sets the SpentLastMonth field and marks it as non-optional;
@@ -6788,158 +6639,6 @@ func (p PostCardCreatedPayloadDataObject) Ptr() *PostCardCreatedPayloadDataObjec
 	return &p
 }
 
-var (
-	postCardCreatedPayloadDataSecretsFieldCardNumber = big.NewInt(1 << 0)
-	postCardCreatedPayloadDataSecretsFieldCvc        = big.NewInt(1 << 1)
-	postCardCreatedPayloadDataSecretsFieldNameOnCard = big.NewInt(1 << 2)
-	postCardCreatedPayloadDataSecretsFieldPin        = big.NewInt(1 << 3)
-)
-
-// postCardCreatedPayloadDataSecretsNullableFields maps the wire names of PostCardCreatedPayloadDataSecrets's nullable fields (required or optional) to their field bits.
-var postCardCreatedPayloadDataSecretsNullableFields = map[string]*big.Int{
-	"name_on_card": postCardCreatedPayloadDataSecretsFieldNameOnCard,
-	"pin":          postCardCreatedPayloadDataSecretsFieldPin,
-}
-
-// Sensitive card details. Present only on `GET /cards/:id` for active cards; `null` when the card is inactive or details cannot be retrieved.
-type PostCardCreatedPayloadDataSecrets struct {
-	// Full card number.
-	CardNumber string `json:"card_number" url:"card_number"`
-	// Card verification code.
-	Cvc string `json:"cvc" url:"cvc"`
-	// Cardholder name printed on the card.
-	NameOnCard *string `json:"name_on_card,omitempty" url:"name_on_card,omitempty"`
-	// The card PIN. Only returned when the request is authenticated as the user the card is assigned to; `null` for all other callers, including account API keys.
-	Pin *string `json:"pin,omitempty" url:"pin,omitempty"`
-
-	// Private bitmask of fields set to an explicit value and therefore not to be omitted
-	explicitFields *big.Int `json:"-" url:"-"`
-
-	extraProperties map[string]interface{}
-	rawJSON         json.RawMessage
-}
-
-func (p *PostCardCreatedPayloadDataSecrets) GetCardNumber() string {
-	if p == nil {
-		return ""
-	}
-	return p.CardNumber
-}
-
-func (p *PostCardCreatedPayloadDataSecrets) GetCvc() string {
-	if p == nil {
-		return ""
-	}
-	return p.Cvc
-}
-
-func (p *PostCardCreatedPayloadDataSecrets) GetNameOnCard() *string {
-	if p == nil {
-		return nil
-	}
-	return p.NameOnCard
-}
-
-func (p *PostCardCreatedPayloadDataSecrets) GetPin() *string {
-	if p == nil {
-		return nil
-	}
-	return p.Pin
-}
-
-func (p *PostCardCreatedPayloadDataSecrets) GetExtraProperties() map[string]interface{} {
-	if p == nil {
-		return nil
-	}
-	return p.extraProperties
-}
-
-func (p *PostCardCreatedPayloadDataSecrets) require(field *big.Int) {
-	next := new(big.Int)
-	if p.explicitFields != nil {
-		next.Set(p.explicitFields)
-	}
-	next.Or(next, field)
-	p.explicitFields = next
-}
-
-// SetCardNumber sets the CardNumber field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PostCardCreatedPayloadDataSecrets) SetCardNumber(cardNumber string) {
-	p.CardNumber = cardNumber
-	p.require(postCardCreatedPayloadDataSecretsFieldCardNumber)
-}
-
-// SetCvc sets the Cvc field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PostCardCreatedPayloadDataSecrets) SetCvc(cvc string) {
-	p.Cvc = cvc
-	p.require(postCardCreatedPayloadDataSecretsFieldCvc)
-}
-
-// SetNameOnCard sets the NameOnCard field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PostCardCreatedPayloadDataSecrets) SetNameOnCard(nameOnCard *string) {
-	p.NameOnCard = nameOnCard
-	p.require(postCardCreatedPayloadDataSecretsFieldNameOnCard)
-}
-
-// SetPin sets the Pin field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PostCardCreatedPayloadDataSecrets) SetPin(pin *string) {
-	p.Pin = pin
-	p.require(postCardCreatedPayloadDataSecretsFieldPin)
-}
-
-func (p *PostCardCreatedPayloadDataSecrets) UnmarshalJSON(data []byte) error {
-	type unmarshaler PostCardCreatedPayloadDataSecrets
-	var value unmarshaler
-	if err := json.Unmarshal(data, &value); err != nil {
-		return err
-	}
-	*p = PostCardCreatedPayloadDataSecrets(value)
-	extraProperties, err := internal.ExtractExtraProperties(data, *p)
-	if err != nil {
-		return err
-	}
-	p.extraProperties = extraProperties
-	presentFields, err := internal.ExplicitFieldsFromJSON(data, postCardCreatedPayloadDataSecretsNullableFields)
-	if err != nil {
-		return err
-	}
-	if presentFields != nil {
-		p.require(presentFields)
-	}
-	p.rawJSON = json.RawMessage(data)
-	return nil
-}
-
-func (p *PostCardCreatedPayloadDataSecrets) MarshalJSON() ([]byte, error) {
-	type embed PostCardCreatedPayloadDataSecrets
-	var marshaler = struct {
-		embed
-	}{
-		embed: embed(*p),
-	}
-	explicitMarshaler := internal.HandleExplicitFields(marshaler, p.explicitFields)
-	return json.Marshal(explicitMarshaler)
-}
-
-func (p *PostCardCreatedPayloadDataSecrets) String() string {
-	if p == nil {
-		return "<nil>"
-	}
-	if len(p.rawJSON) > 0 {
-		if value, err := internal.StringifyJSON(p.rawJSON); err == nil {
-			return value
-		}
-	}
-	if value, err := internal.StringifyJSON(p); err == nil {
-		return value
-	}
-	return fmt.Sprintf("%#v", p)
-}
-
 // The card status. `frozen` cards decline every purchase until unfrozen. `invited`, `pending` and `manual_review` mean the card is waiting for the cardholder to finish onboarding or review. `denied` means the issuer declined the cardholder, so the card will never be issued.
 type PostCardCreatedPayloadDataStatus string
 
@@ -7280,11 +6979,10 @@ var (
 	postCardFrozenPayloadDataFieldLimit           = big.NewInt(1 << 9)
 	postCardFrozenPayloadDataFieldName            = big.NewInt(1 << 10)
 	postCardFrozenPayloadDataFieldObject          = big.NewInt(1 << 11)
-	postCardFrozenPayloadDataFieldSecrets         = big.NewInt(1 << 12)
-	postCardFrozenPayloadDataFieldSpentLastMonth  = big.NewInt(1 << 13)
-	postCardFrozenPayloadDataFieldStatus          = big.NewInt(1 << 14)
-	postCardFrozenPayloadDataFieldType            = big.NewInt(1 << 15)
-	postCardFrozenPayloadDataFieldUserID          = big.NewInt(1 << 16)
+	postCardFrozenPayloadDataFieldSpentLastMonth  = big.NewInt(1 << 12)
+	postCardFrozenPayloadDataFieldStatus          = big.NewInt(1 << 13)
+	postCardFrozenPayloadDataFieldType            = big.NewInt(1 << 14)
+	postCardFrozenPayloadDataFieldUserID          = big.NewInt(1 << 15)
 )
 
 // postCardFrozenPayloadDataNullableFields maps the wire names of PostCardFrozenPayloadData's nullable fields (required or optional) to their field bits.
@@ -7298,7 +6996,6 @@ var postCardFrozenPayloadDataNullableFields = map[string]*big.Int{
 	"last4":            postCardFrozenPayloadDataFieldLast4,
 	"limit":            postCardFrozenPayloadDataFieldLimit,
 	"name":             postCardFrozenPayloadDataFieldName,
-	"secrets":          postCardFrozenPayloadDataFieldSecrets,
 	"spent_last_month": postCardFrozenPayloadDataFieldSpentLastMonth,
 	"status":           postCardFrozenPayloadDataFieldStatus,
 	"type":             postCardFrozenPayloadDataFieldType,
@@ -7329,8 +7026,6 @@ type PostCardFrozenPayloadData struct {
 	// Card display name.
 	Name   *string                         `json:"name,omitempty" url:"name,omitempty"`
 	Object PostCardFrozenPayloadDataObject `json:"object" url:"object"`
-	// Sensitive card details. Present only on `GET /cards/:id` for active cards; `null` when the card is inactive or details cannot be retrieved.
-	Secrets *PostCardFrozenPayloadDataSecrets `json:"secrets,omitempty" url:"secrets,omitempty"`
 	// Total spend in the last 30 days, in cents.
 	SpentLastMonth *int `json:"spent_last_month,omitempty" url:"spent_last_month,omitempty"`
 	// The card status. `frozen` cards decline every purchase until unfrozen. `invited`, `pending` and `manual_review` mean the card is waiting for the cardholder to finish onboarding or review. `denied` means the issuer declined the cardholder, so the card will never be issued.
@@ -7429,13 +7124,6 @@ func (p *PostCardFrozenPayloadData) GetObject() PostCardFrozenPayloadDataObject 
 		return ""
 	}
 	return p.Object
-}
-
-func (p *PostCardFrozenPayloadData) GetSecrets() *PostCardFrozenPayloadDataSecrets {
-	if p == nil {
-		return nil
-	}
-	return p.Secrets
 }
 
 func (p *PostCardFrozenPayloadData) GetSpentLastMonth() *int {
@@ -7564,13 +7252,6 @@ func (p *PostCardFrozenPayloadData) SetName(name *string) {
 func (p *PostCardFrozenPayloadData) SetObject(object PostCardFrozenPayloadDataObject) {
 	p.Object = object
 	p.require(postCardFrozenPayloadDataFieldObject)
-}
-
-// SetSecrets sets the Secrets field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PostCardFrozenPayloadData) SetSecrets(secrets *PostCardFrozenPayloadDataSecrets) {
-	p.Secrets = secrets
-	p.require(postCardFrozenPayloadDataFieldSecrets)
 }
 
 // SetSpentLastMonth sets the SpentLastMonth field and marks it as non-optional;
@@ -8028,158 +7709,6 @@ func NewPostCardFrozenPayloadDataObjectFromString(s string) (PostCardFrozenPaylo
 
 func (p PostCardFrozenPayloadDataObject) Ptr() *PostCardFrozenPayloadDataObject {
 	return &p
-}
-
-var (
-	postCardFrozenPayloadDataSecretsFieldCardNumber = big.NewInt(1 << 0)
-	postCardFrozenPayloadDataSecretsFieldCvc        = big.NewInt(1 << 1)
-	postCardFrozenPayloadDataSecretsFieldNameOnCard = big.NewInt(1 << 2)
-	postCardFrozenPayloadDataSecretsFieldPin        = big.NewInt(1 << 3)
-)
-
-// postCardFrozenPayloadDataSecretsNullableFields maps the wire names of PostCardFrozenPayloadDataSecrets's nullable fields (required or optional) to their field bits.
-var postCardFrozenPayloadDataSecretsNullableFields = map[string]*big.Int{
-	"name_on_card": postCardFrozenPayloadDataSecretsFieldNameOnCard,
-	"pin":          postCardFrozenPayloadDataSecretsFieldPin,
-}
-
-// Sensitive card details. Present only on `GET /cards/:id` for active cards; `null` when the card is inactive or details cannot be retrieved.
-type PostCardFrozenPayloadDataSecrets struct {
-	// Full card number.
-	CardNumber string `json:"card_number" url:"card_number"`
-	// Card verification code.
-	Cvc string `json:"cvc" url:"cvc"`
-	// Cardholder name printed on the card.
-	NameOnCard *string `json:"name_on_card,omitempty" url:"name_on_card,omitempty"`
-	// The card PIN. Only returned when the request is authenticated as the user the card is assigned to; `null` for all other callers, including account API keys.
-	Pin *string `json:"pin,omitempty" url:"pin,omitempty"`
-
-	// Private bitmask of fields set to an explicit value and therefore not to be omitted
-	explicitFields *big.Int `json:"-" url:"-"`
-
-	extraProperties map[string]interface{}
-	rawJSON         json.RawMessage
-}
-
-func (p *PostCardFrozenPayloadDataSecrets) GetCardNumber() string {
-	if p == nil {
-		return ""
-	}
-	return p.CardNumber
-}
-
-func (p *PostCardFrozenPayloadDataSecrets) GetCvc() string {
-	if p == nil {
-		return ""
-	}
-	return p.Cvc
-}
-
-func (p *PostCardFrozenPayloadDataSecrets) GetNameOnCard() *string {
-	if p == nil {
-		return nil
-	}
-	return p.NameOnCard
-}
-
-func (p *PostCardFrozenPayloadDataSecrets) GetPin() *string {
-	if p == nil {
-		return nil
-	}
-	return p.Pin
-}
-
-func (p *PostCardFrozenPayloadDataSecrets) GetExtraProperties() map[string]interface{} {
-	if p == nil {
-		return nil
-	}
-	return p.extraProperties
-}
-
-func (p *PostCardFrozenPayloadDataSecrets) require(field *big.Int) {
-	next := new(big.Int)
-	if p.explicitFields != nil {
-		next.Set(p.explicitFields)
-	}
-	next.Or(next, field)
-	p.explicitFields = next
-}
-
-// SetCardNumber sets the CardNumber field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PostCardFrozenPayloadDataSecrets) SetCardNumber(cardNumber string) {
-	p.CardNumber = cardNumber
-	p.require(postCardFrozenPayloadDataSecretsFieldCardNumber)
-}
-
-// SetCvc sets the Cvc field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PostCardFrozenPayloadDataSecrets) SetCvc(cvc string) {
-	p.Cvc = cvc
-	p.require(postCardFrozenPayloadDataSecretsFieldCvc)
-}
-
-// SetNameOnCard sets the NameOnCard field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PostCardFrozenPayloadDataSecrets) SetNameOnCard(nameOnCard *string) {
-	p.NameOnCard = nameOnCard
-	p.require(postCardFrozenPayloadDataSecretsFieldNameOnCard)
-}
-
-// SetPin sets the Pin field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PostCardFrozenPayloadDataSecrets) SetPin(pin *string) {
-	p.Pin = pin
-	p.require(postCardFrozenPayloadDataSecretsFieldPin)
-}
-
-func (p *PostCardFrozenPayloadDataSecrets) UnmarshalJSON(data []byte) error {
-	type unmarshaler PostCardFrozenPayloadDataSecrets
-	var value unmarshaler
-	if err := json.Unmarshal(data, &value); err != nil {
-		return err
-	}
-	*p = PostCardFrozenPayloadDataSecrets(value)
-	extraProperties, err := internal.ExtractExtraProperties(data, *p)
-	if err != nil {
-		return err
-	}
-	p.extraProperties = extraProperties
-	presentFields, err := internal.ExplicitFieldsFromJSON(data, postCardFrozenPayloadDataSecretsNullableFields)
-	if err != nil {
-		return err
-	}
-	if presentFields != nil {
-		p.require(presentFields)
-	}
-	p.rawJSON = json.RawMessage(data)
-	return nil
-}
-
-func (p *PostCardFrozenPayloadDataSecrets) MarshalJSON() ([]byte, error) {
-	type embed PostCardFrozenPayloadDataSecrets
-	var marshaler = struct {
-		embed
-	}{
-		embed: embed(*p),
-	}
-	explicitMarshaler := internal.HandleExplicitFields(marshaler, p.explicitFields)
-	return json.Marshal(explicitMarshaler)
-}
-
-func (p *PostCardFrozenPayloadDataSecrets) String() string {
-	if p == nil {
-		return "<nil>"
-	}
-	if len(p.rawJSON) > 0 {
-		if value, err := internal.StringifyJSON(p.rawJSON); err == nil {
-			return value
-		}
-	}
-	if value, err := internal.StringifyJSON(p); err == nil {
-		return value
-	}
-	return fmt.Sprintf("%#v", p)
 }
 
 // The card status. `frozen` cards decline every purchase until unfrozen. `invited`, `pending` and `manual_review` mean the card is waiting for the cardholder to finish onboarding or review. `denied` means the issuer declined the cardholder, so the card will never be issued.
@@ -9852,11 +9381,10 @@ var (
 	postCardUpdatedPayloadDataFieldLimit           = big.NewInt(1 << 9)
 	postCardUpdatedPayloadDataFieldName            = big.NewInt(1 << 10)
 	postCardUpdatedPayloadDataFieldObject          = big.NewInt(1 << 11)
-	postCardUpdatedPayloadDataFieldSecrets         = big.NewInt(1 << 12)
-	postCardUpdatedPayloadDataFieldSpentLastMonth  = big.NewInt(1 << 13)
-	postCardUpdatedPayloadDataFieldStatus          = big.NewInt(1 << 14)
-	postCardUpdatedPayloadDataFieldType            = big.NewInt(1 << 15)
-	postCardUpdatedPayloadDataFieldUserID          = big.NewInt(1 << 16)
+	postCardUpdatedPayloadDataFieldSpentLastMonth  = big.NewInt(1 << 12)
+	postCardUpdatedPayloadDataFieldStatus          = big.NewInt(1 << 13)
+	postCardUpdatedPayloadDataFieldType            = big.NewInt(1 << 14)
+	postCardUpdatedPayloadDataFieldUserID          = big.NewInt(1 << 15)
 )
 
 // postCardUpdatedPayloadDataNullableFields maps the wire names of PostCardUpdatedPayloadData's nullable fields (required or optional) to their field bits.
@@ -9870,7 +9398,6 @@ var postCardUpdatedPayloadDataNullableFields = map[string]*big.Int{
 	"last4":            postCardUpdatedPayloadDataFieldLast4,
 	"limit":            postCardUpdatedPayloadDataFieldLimit,
 	"name":             postCardUpdatedPayloadDataFieldName,
-	"secrets":          postCardUpdatedPayloadDataFieldSecrets,
 	"spent_last_month": postCardUpdatedPayloadDataFieldSpentLastMonth,
 	"status":           postCardUpdatedPayloadDataFieldStatus,
 	"type":             postCardUpdatedPayloadDataFieldType,
@@ -9901,8 +9428,6 @@ type PostCardUpdatedPayloadData struct {
 	// Card display name.
 	Name   *string                          `json:"name,omitempty" url:"name,omitempty"`
 	Object PostCardUpdatedPayloadDataObject `json:"object" url:"object"`
-	// Sensitive card details. Present only on `GET /cards/:id` for active cards; `null` when the card is inactive or details cannot be retrieved.
-	Secrets *PostCardUpdatedPayloadDataSecrets `json:"secrets,omitempty" url:"secrets,omitempty"`
 	// Total spend in the last 30 days, in cents.
 	SpentLastMonth *int `json:"spent_last_month,omitempty" url:"spent_last_month,omitempty"`
 	// The card status. `frozen` cards decline every purchase until unfrozen. `invited`, `pending` and `manual_review` mean the card is waiting for the cardholder to finish onboarding or review. `denied` means the issuer declined the cardholder, so the card will never be issued.
@@ -10001,13 +9526,6 @@ func (p *PostCardUpdatedPayloadData) GetObject() PostCardUpdatedPayloadDataObjec
 		return ""
 	}
 	return p.Object
-}
-
-func (p *PostCardUpdatedPayloadData) GetSecrets() *PostCardUpdatedPayloadDataSecrets {
-	if p == nil {
-		return nil
-	}
-	return p.Secrets
 }
 
 func (p *PostCardUpdatedPayloadData) GetSpentLastMonth() *int {
@@ -10136,13 +9654,6 @@ func (p *PostCardUpdatedPayloadData) SetName(name *string) {
 func (p *PostCardUpdatedPayloadData) SetObject(object PostCardUpdatedPayloadDataObject) {
 	p.Object = object
 	p.require(postCardUpdatedPayloadDataFieldObject)
-}
-
-// SetSecrets sets the Secrets field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PostCardUpdatedPayloadData) SetSecrets(secrets *PostCardUpdatedPayloadDataSecrets) {
-	p.Secrets = secrets
-	p.require(postCardUpdatedPayloadDataFieldSecrets)
 }
 
 // SetSpentLastMonth sets the SpentLastMonth field and marks it as non-optional;
@@ -10602,158 +10113,6 @@ func (p PostCardUpdatedPayloadDataObject) Ptr() *PostCardUpdatedPayloadDataObjec
 	return &p
 }
 
-var (
-	postCardUpdatedPayloadDataSecretsFieldCardNumber = big.NewInt(1 << 0)
-	postCardUpdatedPayloadDataSecretsFieldCvc        = big.NewInt(1 << 1)
-	postCardUpdatedPayloadDataSecretsFieldNameOnCard = big.NewInt(1 << 2)
-	postCardUpdatedPayloadDataSecretsFieldPin        = big.NewInt(1 << 3)
-)
-
-// postCardUpdatedPayloadDataSecretsNullableFields maps the wire names of PostCardUpdatedPayloadDataSecrets's nullable fields (required or optional) to their field bits.
-var postCardUpdatedPayloadDataSecretsNullableFields = map[string]*big.Int{
-	"name_on_card": postCardUpdatedPayloadDataSecretsFieldNameOnCard,
-	"pin":          postCardUpdatedPayloadDataSecretsFieldPin,
-}
-
-// Sensitive card details. Present only on `GET /cards/:id` for active cards; `null` when the card is inactive or details cannot be retrieved.
-type PostCardUpdatedPayloadDataSecrets struct {
-	// Full card number.
-	CardNumber string `json:"card_number" url:"card_number"`
-	// Card verification code.
-	Cvc string `json:"cvc" url:"cvc"`
-	// Cardholder name printed on the card.
-	NameOnCard *string `json:"name_on_card,omitempty" url:"name_on_card,omitempty"`
-	// The card PIN. Only returned when the request is authenticated as the user the card is assigned to; `null` for all other callers, including account API keys.
-	Pin *string `json:"pin,omitempty" url:"pin,omitempty"`
-
-	// Private bitmask of fields set to an explicit value and therefore not to be omitted
-	explicitFields *big.Int `json:"-" url:"-"`
-
-	extraProperties map[string]interface{}
-	rawJSON         json.RawMessage
-}
-
-func (p *PostCardUpdatedPayloadDataSecrets) GetCardNumber() string {
-	if p == nil {
-		return ""
-	}
-	return p.CardNumber
-}
-
-func (p *PostCardUpdatedPayloadDataSecrets) GetCvc() string {
-	if p == nil {
-		return ""
-	}
-	return p.Cvc
-}
-
-func (p *PostCardUpdatedPayloadDataSecrets) GetNameOnCard() *string {
-	if p == nil {
-		return nil
-	}
-	return p.NameOnCard
-}
-
-func (p *PostCardUpdatedPayloadDataSecrets) GetPin() *string {
-	if p == nil {
-		return nil
-	}
-	return p.Pin
-}
-
-func (p *PostCardUpdatedPayloadDataSecrets) GetExtraProperties() map[string]interface{} {
-	if p == nil {
-		return nil
-	}
-	return p.extraProperties
-}
-
-func (p *PostCardUpdatedPayloadDataSecrets) require(field *big.Int) {
-	next := new(big.Int)
-	if p.explicitFields != nil {
-		next.Set(p.explicitFields)
-	}
-	next.Or(next, field)
-	p.explicitFields = next
-}
-
-// SetCardNumber sets the CardNumber field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PostCardUpdatedPayloadDataSecrets) SetCardNumber(cardNumber string) {
-	p.CardNumber = cardNumber
-	p.require(postCardUpdatedPayloadDataSecretsFieldCardNumber)
-}
-
-// SetCvc sets the Cvc field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PostCardUpdatedPayloadDataSecrets) SetCvc(cvc string) {
-	p.Cvc = cvc
-	p.require(postCardUpdatedPayloadDataSecretsFieldCvc)
-}
-
-// SetNameOnCard sets the NameOnCard field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PostCardUpdatedPayloadDataSecrets) SetNameOnCard(nameOnCard *string) {
-	p.NameOnCard = nameOnCard
-	p.require(postCardUpdatedPayloadDataSecretsFieldNameOnCard)
-}
-
-// SetPin sets the Pin field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PostCardUpdatedPayloadDataSecrets) SetPin(pin *string) {
-	p.Pin = pin
-	p.require(postCardUpdatedPayloadDataSecretsFieldPin)
-}
-
-func (p *PostCardUpdatedPayloadDataSecrets) UnmarshalJSON(data []byte) error {
-	type unmarshaler PostCardUpdatedPayloadDataSecrets
-	var value unmarshaler
-	if err := json.Unmarshal(data, &value); err != nil {
-		return err
-	}
-	*p = PostCardUpdatedPayloadDataSecrets(value)
-	extraProperties, err := internal.ExtractExtraProperties(data, *p)
-	if err != nil {
-		return err
-	}
-	p.extraProperties = extraProperties
-	presentFields, err := internal.ExplicitFieldsFromJSON(data, postCardUpdatedPayloadDataSecretsNullableFields)
-	if err != nil {
-		return err
-	}
-	if presentFields != nil {
-		p.require(presentFields)
-	}
-	p.rawJSON = json.RawMessage(data)
-	return nil
-}
-
-func (p *PostCardUpdatedPayloadDataSecrets) MarshalJSON() ([]byte, error) {
-	type embed PostCardUpdatedPayloadDataSecrets
-	var marshaler = struct {
-		embed
-	}{
-		embed: embed(*p),
-	}
-	explicitMarshaler := internal.HandleExplicitFields(marshaler, p.explicitFields)
-	return json.Marshal(explicitMarshaler)
-}
-
-func (p *PostCardUpdatedPayloadDataSecrets) String() string {
-	if p == nil {
-		return "<nil>"
-	}
-	if len(p.rawJSON) > 0 {
-		if value, err := internal.StringifyJSON(p.rawJSON); err == nil {
-			return value
-		}
-	}
-	if value, err := internal.StringifyJSON(p); err == nil {
-		return value
-	}
-	return fmt.Sprintf("%#v", p)
-}
-
 // The card status. `frozen` cards decline every purchase until unfrozen. `invited`, `pending` and `manual_review` mean the card is waiting for the cardholder to finish onboarding or review. `denied` means the issuer declined the cardholder, so the card will never be issued.
 type PostCardUpdatedPayloadDataStatus string
 
@@ -10848,11 +10207,10 @@ var (
 	retrieveCardsResponseFieldLimit           = big.NewInt(1 << 9)
 	retrieveCardsResponseFieldName            = big.NewInt(1 << 10)
 	retrieveCardsResponseFieldObject          = big.NewInt(1 << 11)
-	retrieveCardsResponseFieldSecrets         = big.NewInt(1 << 12)
-	retrieveCardsResponseFieldSpentLastMonth  = big.NewInt(1 << 13)
-	retrieveCardsResponseFieldStatus          = big.NewInt(1 << 14)
-	retrieveCardsResponseFieldType            = big.NewInt(1 << 15)
-	retrieveCardsResponseFieldUserID          = big.NewInt(1 << 16)
+	retrieveCardsResponseFieldSpentLastMonth  = big.NewInt(1 << 12)
+	retrieveCardsResponseFieldStatus          = big.NewInt(1 << 13)
+	retrieveCardsResponseFieldType            = big.NewInt(1 << 14)
+	retrieveCardsResponseFieldUserID          = big.NewInt(1 << 15)
 )
 
 // retrieveCardsResponseNullableFields maps the wire names of RetrieveCardsResponse's nullable fields (required or optional) to their field bits.
@@ -10866,7 +10224,6 @@ var retrieveCardsResponseNullableFields = map[string]*big.Int{
 	"last4":            retrieveCardsResponseFieldLast4,
 	"limit":            retrieveCardsResponseFieldLimit,
 	"name":             retrieveCardsResponseFieldName,
-	"secrets":          retrieveCardsResponseFieldSecrets,
 	"spent_last_month": retrieveCardsResponseFieldSpentLastMonth,
 	"status":           retrieveCardsResponseFieldStatus,
 	"type":             retrieveCardsResponseFieldType,
@@ -10897,8 +10254,6 @@ type RetrieveCardsResponse struct {
 	// Card display name.
 	Name   *string                     `json:"name,omitempty" url:"name,omitempty"`
 	Object RetrieveCardsResponseObject `json:"object" url:"object"`
-	// Sensitive card details. Present only on `GET /cards/:id` for active cards; `null` when the card is inactive or details cannot be retrieved.
-	Secrets *RetrieveCardsResponseSecrets `json:"secrets,omitempty" url:"secrets,omitempty"`
 	// Total spend in the last 30 days, in cents.
 	SpentLastMonth *int `json:"spent_last_month,omitempty" url:"spent_last_month,omitempty"`
 	// The card status. `frozen` cards decline every purchase until unfrozen. `invited`, `pending` and `manual_review` mean the card is waiting for the cardholder to finish onboarding or review. `denied` means the issuer declined the cardholder, so the card will never be issued.
@@ -10997,13 +10352,6 @@ func (r *RetrieveCardsResponse) GetObject() RetrieveCardsResponseObject {
 		return ""
 	}
 	return r.Object
-}
-
-func (r *RetrieveCardsResponse) GetSecrets() *RetrieveCardsResponseSecrets {
-	if r == nil {
-		return nil
-	}
-	return r.Secrets
 }
 
 func (r *RetrieveCardsResponse) GetSpentLastMonth() *int {
@@ -11132,13 +10480,6 @@ func (r *RetrieveCardsResponse) SetName(name *string) {
 func (r *RetrieveCardsResponse) SetObject(object RetrieveCardsResponseObject) {
 	r.Object = object
 	r.require(retrieveCardsResponseFieldObject)
-}
-
-// SetSecrets sets the Secrets field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (r *RetrieveCardsResponse) SetSecrets(secrets *RetrieveCardsResponseSecrets) {
-	r.Secrets = secrets
-	r.require(retrieveCardsResponseFieldSecrets)
 }
 
 // SetSpentLastMonth sets the SpentLastMonth field and marks it as non-optional;
@@ -11598,158 +10939,6 @@ func (r RetrieveCardsResponseObject) Ptr() *RetrieveCardsResponseObject {
 	return &r
 }
 
-var (
-	retrieveCardsResponseSecretsFieldCardNumber = big.NewInt(1 << 0)
-	retrieveCardsResponseSecretsFieldCvc        = big.NewInt(1 << 1)
-	retrieveCardsResponseSecretsFieldNameOnCard = big.NewInt(1 << 2)
-	retrieveCardsResponseSecretsFieldPin        = big.NewInt(1 << 3)
-)
-
-// retrieveCardsResponseSecretsNullableFields maps the wire names of RetrieveCardsResponseSecrets's nullable fields (required or optional) to their field bits.
-var retrieveCardsResponseSecretsNullableFields = map[string]*big.Int{
-	"name_on_card": retrieveCardsResponseSecretsFieldNameOnCard,
-	"pin":          retrieveCardsResponseSecretsFieldPin,
-}
-
-// Sensitive card details. Present only on `GET /cards/:id` for active cards; `null` when the card is inactive or details cannot be retrieved.
-type RetrieveCardsResponseSecrets struct {
-	// Full card number.
-	CardNumber string `json:"card_number" url:"card_number"`
-	// Card verification code.
-	Cvc string `json:"cvc" url:"cvc"`
-	// Cardholder name printed on the card.
-	NameOnCard *string `json:"name_on_card,omitempty" url:"name_on_card,omitempty"`
-	// The card PIN. Only returned when the request is authenticated as the user the card is assigned to; `null` for all other callers, including account API keys.
-	Pin *string `json:"pin,omitempty" url:"pin,omitempty"`
-
-	// Private bitmask of fields set to an explicit value and therefore not to be omitted
-	explicitFields *big.Int `json:"-" url:"-"`
-
-	extraProperties map[string]interface{}
-	rawJSON         json.RawMessage
-}
-
-func (r *RetrieveCardsResponseSecrets) GetCardNumber() string {
-	if r == nil {
-		return ""
-	}
-	return r.CardNumber
-}
-
-func (r *RetrieveCardsResponseSecrets) GetCvc() string {
-	if r == nil {
-		return ""
-	}
-	return r.Cvc
-}
-
-func (r *RetrieveCardsResponseSecrets) GetNameOnCard() *string {
-	if r == nil {
-		return nil
-	}
-	return r.NameOnCard
-}
-
-func (r *RetrieveCardsResponseSecrets) GetPin() *string {
-	if r == nil {
-		return nil
-	}
-	return r.Pin
-}
-
-func (r *RetrieveCardsResponseSecrets) GetExtraProperties() map[string]interface{} {
-	if r == nil {
-		return nil
-	}
-	return r.extraProperties
-}
-
-func (r *RetrieveCardsResponseSecrets) require(field *big.Int) {
-	next := new(big.Int)
-	if r.explicitFields != nil {
-		next.Set(r.explicitFields)
-	}
-	next.Or(next, field)
-	r.explicitFields = next
-}
-
-// SetCardNumber sets the CardNumber field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (r *RetrieveCardsResponseSecrets) SetCardNumber(cardNumber string) {
-	r.CardNumber = cardNumber
-	r.require(retrieveCardsResponseSecretsFieldCardNumber)
-}
-
-// SetCvc sets the Cvc field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (r *RetrieveCardsResponseSecrets) SetCvc(cvc string) {
-	r.Cvc = cvc
-	r.require(retrieveCardsResponseSecretsFieldCvc)
-}
-
-// SetNameOnCard sets the NameOnCard field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (r *RetrieveCardsResponseSecrets) SetNameOnCard(nameOnCard *string) {
-	r.NameOnCard = nameOnCard
-	r.require(retrieveCardsResponseSecretsFieldNameOnCard)
-}
-
-// SetPin sets the Pin field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (r *RetrieveCardsResponseSecrets) SetPin(pin *string) {
-	r.Pin = pin
-	r.require(retrieveCardsResponseSecretsFieldPin)
-}
-
-func (r *RetrieveCardsResponseSecrets) UnmarshalJSON(data []byte) error {
-	type unmarshaler RetrieveCardsResponseSecrets
-	var value unmarshaler
-	if err := json.Unmarshal(data, &value); err != nil {
-		return err
-	}
-	*r = RetrieveCardsResponseSecrets(value)
-	extraProperties, err := internal.ExtractExtraProperties(data, *r)
-	if err != nil {
-		return err
-	}
-	r.extraProperties = extraProperties
-	presentFields, err := internal.ExplicitFieldsFromJSON(data, retrieveCardsResponseSecretsNullableFields)
-	if err != nil {
-		return err
-	}
-	if presentFields != nil {
-		r.require(presentFields)
-	}
-	r.rawJSON = json.RawMessage(data)
-	return nil
-}
-
-func (r *RetrieveCardsResponseSecrets) MarshalJSON() ([]byte, error) {
-	type embed RetrieveCardsResponseSecrets
-	var marshaler = struct {
-		embed
-	}{
-		embed: embed(*r),
-	}
-	explicitMarshaler := internal.HandleExplicitFields(marshaler, r.explicitFields)
-	return json.Marshal(explicitMarshaler)
-}
-
-func (r *RetrieveCardsResponseSecrets) String() string {
-	if r == nil {
-		return "<nil>"
-	}
-	if len(r.rawJSON) > 0 {
-		if value, err := internal.StringifyJSON(r.rawJSON); err == nil {
-			return value
-		}
-	}
-	if value, err := internal.StringifyJSON(r); err == nil {
-		return value
-	}
-	return fmt.Sprintf("%#v", r)
-}
-
 // The card status. `frozen` cards decline every purchase until unfrozen. `invited`, `pending` and `manual_review` mean the card is waiting for the cardholder to finish onboarding or review. `denied` means the issuer declined the cardholder, so the card will never be issued.
 type RetrieveCardsResponseStatus string
 
@@ -12165,11 +11354,10 @@ var (
 	updateCardsResponseFieldLimit           = big.NewInt(1 << 9)
 	updateCardsResponseFieldName            = big.NewInt(1 << 10)
 	updateCardsResponseFieldObject          = big.NewInt(1 << 11)
-	updateCardsResponseFieldSecrets         = big.NewInt(1 << 12)
-	updateCardsResponseFieldSpentLastMonth  = big.NewInt(1 << 13)
-	updateCardsResponseFieldStatus          = big.NewInt(1 << 14)
-	updateCardsResponseFieldType            = big.NewInt(1 << 15)
-	updateCardsResponseFieldUserID          = big.NewInt(1 << 16)
+	updateCardsResponseFieldSpentLastMonth  = big.NewInt(1 << 12)
+	updateCardsResponseFieldStatus          = big.NewInt(1 << 13)
+	updateCardsResponseFieldType            = big.NewInt(1 << 14)
+	updateCardsResponseFieldUserID          = big.NewInt(1 << 15)
 )
 
 // updateCardsResponseNullableFields maps the wire names of UpdateCardsResponse's nullable fields (required or optional) to their field bits.
@@ -12183,7 +11371,6 @@ var updateCardsResponseNullableFields = map[string]*big.Int{
 	"last4":            updateCardsResponseFieldLast4,
 	"limit":            updateCardsResponseFieldLimit,
 	"name":             updateCardsResponseFieldName,
-	"secrets":          updateCardsResponseFieldSecrets,
 	"spent_last_month": updateCardsResponseFieldSpentLastMonth,
 	"status":           updateCardsResponseFieldStatus,
 	"type":             updateCardsResponseFieldType,
@@ -12214,8 +11401,6 @@ type UpdateCardsResponse struct {
 	// Card display name.
 	Name   *string                   `json:"name,omitempty" url:"name,omitempty"`
 	Object UpdateCardsResponseObject `json:"object" url:"object"`
-	// Sensitive card details. Present only on `GET /cards/:id` for active cards; `null` when the card is inactive or details cannot be retrieved.
-	Secrets *UpdateCardsResponseSecrets `json:"secrets,omitempty" url:"secrets,omitempty"`
 	// Total spend in the last 30 days, in cents.
 	SpentLastMonth *int `json:"spent_last_month,omitempty" url:"spent_last_month,omitempty"`
 	// The card status. `frozen` cards decline every purchase until unfrozen. `invited`, `pending` and `manual_review` mean the card is waiting for the cardholder to finish onboarding or review. `denied` means the issuer declined the cardholder, so the card will never be issued.
@@ -12314,13 +11499,6 @@ func (u *UpdateCardsResponse) GetObject() UpdateCardsResponseObject {
 		return ""
 	}
 	return u.Object
-}
-
-func (u *UpdateCardsResponse) GetSecrets() *UpdateCardsResponseSecrets {
-	if u == nil {
-		return nil
-	}
-	return u.Secrets
 }
 
 func (u *UpdateCardsResponse) GetSpentLastMonth() *int {
@@ -12449,13 +11627,6 @@ func (u *UpdateCardsResponse) SetName(name *string) {
 func (u *UpdateCardsResponse) SetObject(object UpdateCardsResponseObject) {
 	u.Object = object
 	u.require(updateCardsResponseFieldObject)
-}
-
-// SetSecrets sets the Secrets field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (u *UpdateCardsResponse) SetSecrets(secrets *UpdateCardsResponseSecrets) {
-	u.Secrets = secrets
-	u.require(updateCardsResponseFieldSecrets)
 }
 
 // SetSpentLastMonth sets the SpentLastMonth field and marks it as non-optional;
@@ -12915,158 +12086,6 @@ func (u UpdateCardsResponseObject) Ptr() *UpdateCardsResponseObject {
 	return &u
 }
 
-var (
-	updateCardsResponseSecretsFieldCardNumber = big.NewInt(1 << 0)
-	updateCardsResponseSecretsFieldCvc        = big.NewInt(1 << 1)
-	updateCardsResponseSecretsFieldNameOnCard = big.NewInt(1 << 2)
-	updateCardsResponseSecretsFieldPin        = big.NewInt(1 << 3)
-)
-
-// updateCardsResponseSecretsNullableFields maps the wire names of UpdateCardsResponseSecrets's nullable fields (required or optional) to their field bits.
-var updateCardsResponseSecretsNullableFields = map[string]*big.Int{
-	"name_on_card": updateCardsResponseSecretsFieldNameOnCard,
-	"pin":          updateCardsResponseSecretsFieldPin,
-}
-
-// Sensitive card details. Present only on `GET /cards/:id` for active cards; `null` when the card is inactive or details cannot be retrieved.
-type UpdateCardsResponseSecrets struct {
-	// Full card number.
-	CardNumber string `json:"card_number" url:"card_number"`
-	// Card verification code.
-	Cvc string `json:"cvc" url:"cvc"`
-	// Cardholder name printed on the card.
-	NameOnCard *string `json:"name_on_card,omitempty" url:"name_on_card,omitempty"`
-	// The card PIN. Only returned when the request is authenticated as the user the card is assigned to; `null` for all other callers, including account API keys.
-	Pin *string `json:"pin,omitempty" url:"pin,omitempty"`
-
-	// Private bitmask of fields set to an explicit value and therefore not to be omitted
-	explicitFields *big.Int `json:"-" url:"-"`
-
-	extraProperties map[string]interface{}
-	rawJSON         json.RawMessage
-}
-
-func (u *UpdateCardsResponseSecrets) GetCardNumber() string {
-	if u == nil {
-		return ""
-	}
-	return u.CardNumber
-}
-
-func (u *UpdateCardsResponseSecrets) GetCvc() string {
-	if u == nil {
-		return ""
-	}
-	return u.Cvc
-}
-
-func (u *UpdateCardsResponseSecrets) GetNameOnCard() *string {
-	if u == nil {
-		return nil
-	}
-	return u.NameOnCard
-}
-
-func (u *UpdateCardsResponseSecrets) GetPin() *string {
-	if u == nil {
-		return nil
-	}
-	return u.Pin
-}
-
-func (u *UpdateCardsResponseSecrets) GetExtraProperties() map[string]interface{} {
-	if u == nil {
-		return nil
-	}
-	return u.extraProperties
-}
-
-func (u *UpdateCardsResponseSecrets) require(field *big.Int) {
-	next := new(big.Int)
-	if u.explicitFields != nil {
-		next.Set(u.explicitFields)
-	}
-	next.Or(next, field)
-	u.explicitFields = next
-}
-
-// SetCardNumber sets the CardNumber field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (u *UpdateCardsResponseSecrets) SetCardNumber(cardNumber string) {
-	u.CardNumber = cardNumber
-	u.require(updateCardsResponseSecretsFieldCardNumber)
-}
-
-// SetCvc sets the Cvc field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (u *UpdateCardsResponseSecrets) SetCvc(cvc string) {
-	u.Cvc = cvc
-	u.require(updateCardsResponseSecretsFieldCvc)
-}
-
-// SetNameOnCard sets the NameOnCard field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (u *UpdateCardsResponseSecrets) SetNameOnCard(nameOnCard *string) {
-	u.NameOnCard = nameOnCard
-	u.require(updateCardsResponseSecretsFieldNameOnCard)
-}
-
-// SetPin sets the Pin field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (u *UpdateCardsResponseSecrets) SetPin(pin *string) {
-	u.Pin = pin
-	u.require(updateCardsResponseSecretsFieldPin)
-}
-
-func (u *UpdateCardsResponseSecrets) UnmarshalJSON(data []byte) error {
-	type unmarshaler UpdateCardsResponseSecrets
-	var value unmarshaler
-	if err := json.Unmarshal(data, &value); err != nil {
-		return err
-	}
-	*u = UpdateCardsResponseSecrets(value)
-	extraProperties, err := internal.ExtractExtraProperties(data, *u)
-	if err != nil {
-		return err
-	}
-	u.extraProperties = extraProperties
-	presentFields, err := internal.ExplicitFieldsFromJSON(data, updateCardsResponseSecretsNullableFields)
-	if err != nil {
-		return err
-	}
-	if presentFields != nil {
-		u.require(presentFields)
-	}
-	u.rawJSON = json.RawMessage(data)
-	return nil
-}
-
-func (u *UpdateCardsResponseSecrets) MarshalJSON() ([]byte, error) {
-	type embed UpdateCardsResponseSecrets
-	var marshaler = struct {
-		embed
-	}{
-		embed: embed(*u),
-	}
-	explicitMarshaler := internal.HandleExplicitFields(marshaler, u.explicitFields)
-	return json.Marshal(explicitMarshaler)
-}
-
-func (u *UpdateCardsResponseSecrets) String() string {
-	if u == nil {
-		return "<nil>"
-	}
-	if len(u.rawJSON) > 0 {
-		if value, err := internal.StringifyJSON(u.rawJSON); err == nil {
-			return value
-		}
-	}
-	if value, err := internal.StringifyJSON(u); err == nil {
-		return value
-	}
-	return fmt.Sprintf("%#v", u)
-}
-
 // The card status. `frozen` cards decline every purchase until unfrozen. `invited`, `pending` and `manual_review` mean the card is waiting for the cardholder to finish onboarding or review. `denied` means the issuer declined the cardholder, so the card will never be issued.
 type UpdateCardsResponseStatus string
 
@@ -13136,13 +12155,12 @@ var (
 	updateCardsRequestFieldCardholder          = big.NewInt(1 << 4)
 	updateCardsRequestFieldFrozen              = big.NewInt(1 << 5)
 	updateCardsRequestFieldName                = big.NewInt(1 << 6)
-	updateCardsRequestFieldPin                 = big.NewInt(1 << 7)
-	updateCardsRequestFieldPinToken            = big.NewInt(1 << 8)
-	updateCardsRequestFieldRemoveLimit         = big.NewInt(1 << 9)
-	updateCardsRequestFieldSpendLimit          = big.NewInt(1 << 10)
-	updateCardsRequestFieldSpendLimitFrequency = big.NewInt(1 << 11)
-	updateCardsRequestFieldTransactionLimit    = big.NewInt(1 << 12)
-	updateCardsRequestFieldUserID              = big.NewInt(1 << 13)
+	updateCardsRequestFieldPinToken            = big.NewInt(1 << 7)
+	updateCardsRequestFieldRemoveLimit         = big.NewInt(1 << 8)
+	updateCardsRequestFieldSpendLimit          = big.NewInt(1 << 9)
+	updateCardsRequestFieldSpendLimitFrequency = big.NewInt(1 << 10)
+	updateCardsRequestFieldTransactionLimit    = big.NewInt(1 << 11)
+	updateCardsRequestFieldUserID              = big.NewInt(1 << 12)
 )
 
 type UpdateCardsRequest struct {
@@ -13160,9 +12178,7 @@ type UpdateCardsRequest struct {
 	Frozen *bool `json:"frozen,omitempty" url:"-"`
 	// A display name for the card.
 	Name *string `json:"name,omitempty" url:"-"`
-	// New 4-digit PIN. Can only be set on a card assigned to the acting user, who may set it without the payout:account:update scope.
-	Pin *string `json:"pin,omitempty" url:"-"`
-	// The ID of a Basis Theory token that holds the new 4-digit PIN. The PIN goes from Basis Theory to the card issuer, so it never passes through your servers. The token's data holds the PIN as `pin` and the second entry of the PIN as `confirmation`. Create the token in a container under `/card-pin/`, with an expiry of 10 minutes or less. Whop deletes the token after it reads it. The same cardholder rule as `pin` applies. Cannot be combined with `pin`.
+	// The ID of a Basis Theory token that holds the new 4-digit PIN. The PIN goes from Basis Theory to the card issuer, so it never passes through your servers. The token's data holds the PIN as `pin` and the second entry of the PIN as `confirmation`. Create the token in a container under `/card-pin/`, with an expiry of 10 minutes or less. Whop deletes the token after it reads it. Can only be set on a card assigned to the acting user, who may set it without the payout:account:update scope.
 	PinToken *string `json:"pin_token,omitempty" url:"-"`
 	// Pass `true` to remove the spending limit (make the card unlimited).
 	RemoveLimit *bool `json:"remove_limit,omitempty" url:"-"`
@@ -13235,13 +12251,6 @@ func (u *UpdateCardsRequest) SetFrozen(frozen *bool) {
 func (u *UpdateCardsRequest) SetName(name *string) {
 	u.Name = name
 	u.require(updateCardsRequestFieldName)
-}
-
-// SetPin sets the Pin field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (u *UpdateCardsRequest) SetPin(pin *string) {
-	u.Pin = pin
-	u.require(updateCardsRequestFieldPin)
 }
 
 // SetPinToken sets the PinToken field and marks it as non-optional;

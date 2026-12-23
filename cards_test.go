@@ -406,6 +406,168 @@ func TestSettersMarkExplicitCreateCardsRequest(t *testing.T) {
 
 }
 
+func TestSettersCreateSessionCardsRequest(t *testing.T) {
+	t.Run("SetID", func(t *testing.T) {
+		obj := &CreateSessionCardsRequest{}
+		var fernTestValueID string
+		obj.SetID(fernTestValueID)
+		assert.Equal(t, fernTestValueID, obj.ID)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetAccountID", func(t *testing.T) {
+		obj := &CreateSessionCardsRequest{}
+		var fernTestValueAccountID *string
+		obj.SetAccountID(fernTestValueAccountID)
+		assert.Equal(t, fernTestValueAccountID, obj.AccountID)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetNonce", func(t *testing.T) {
+		obj := &CreateSessionCardsRequest{}
+		var fernTestValueNonce string
+		obj.SetNonce(fernTestValueNonce)
+		assert.Equal(t, fernTestValueNonce, obj.Nonce)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetUserID", func(t *testing.T) {
+		obj := &CreateSessionCardsRequest{}
+		var fernTestValueUserID *string
+		obj.SetUserID(fernTestValueUserID)
+		assert.Equal(t, fernTestValueUserID, obj.UserID)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+}
+
+func TestSettersMarkExplicitCreateSessionCardsRequest(t *testing.T) {
+	t.Run("SetID_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateSessionCardsRequest{}
+		var fernTestValueID string
+
+		// Act
+		obj.SetID(fernTestValueID)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetAccountID_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateSessionCardsRequest{}
+		var fernTestValueAccountID *string
+
+		// Act
+		obj.SetAccountID(fernTestValueAccountID)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetNonce_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateSessionCardsRequest{}
+		var fernTestValueNonce string
+
+		// Act
+		obj.SetNonce(fernTestValueNonce)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetUserID_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateSessionCardsRequest{}
+		var fernTestValueUserID *string
+
+		// Act
+		obj.SetUserID(fernTestValueUserID)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+}
+
 func TestSettersListCardsRequest(t *testing.T) {
 	t.Run("SetAccountID", func(t *testing.T) {
 		obj := &ListCardsRequest{}
@@ -1408,14 +1570,6 @@ func TestSettersCreateCardsResponse(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
-	t.Run("SetSecrets", func(t *testing.T) {
-		obj := &CreateCardsResponse{}
-		var fernTestValueSecrets *CreateCardsResponseSecrets
-		obj.SetSecrets(fernTestValueSecrets)
-		assert.Equal(t, fernTestValueSecrets, obj.Secrets)
-		assert.NotNil(t, obj.explicitFields)
-	})
-
 	t.Run("SetSpentLastMonth", func(t *testing.T) {
 		obj := &CreateCardsResponse{}
 		var fernTestValueSpentLastMonth *int
@@ -1815,39 +1969,6 @@ func TestGettersCreateCardsResponse(t *testing.T) {
 			}
 		}()
 		_ = obj.GetObject() // Should return zero value
-	})
-
-	t.Run("GetSecrets", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &CreateCardsResponse{}
-		var expected *CreateCardsResponseSecrets
-		obj.Secrets = expected
-
-		// Act & Assert
-		assert.Equal(t, expected, obj.GetSecrets(), "getter should return the property value")
-	})
-
-	t.Run("GetSecrets_NilValue", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &CreateCardsResponse{}
-		obj.Secrets = nil
-
-		// Act & Assert
-		assert.Nil(t, obj.GetSecrets(), "getter should return nil when property is nil")
-	})
-
-	t.Run("GetSecrets_NilReceiver", func(t *testing.T) {
-		t.Parallel()
-		var obj *CreateCardsResponse
-		// Should not panic - getters should handle nil receiver gracefully
-		defer func() {
-			if r := recover(); r != nil {
-				t.Errorf("Getter panicked on nil receiver: %v", r)
-			}
-		}()
-		_ = obj.GetSecrets() // Should return zero value
 	})
 
 	t.Run("GetSpentLastMonth", func(t *testing.T) {
@@ -2334,37 +2455,6 @@ func TestSettersMarkExplicitCreateCardsResponse(t *testing.T) {
 
 		// Act
 		obj.SetObject(fernTestValueObject)
-
-		// Assert - object with explicitly set field can be marshaled/unmarshaled
-		bytes, err := json.Marshal(obj)
-		require.NoError(t, err, "marshaling should succeed for test setup")
-
-		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
-		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
-		if len(bytes) > 0 && bytes[0] == '{' {
-			// JSON object - unmarshal into map
-			var unmarshaled map[string]interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		} else {
-			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
-			var unmarshaled interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		}
-
-		// Note: This does not explicitly assert the presence of a specific JSON field
-		// It verifies that setting a field via setter allows successful JSON round-trip
-	})
-
-	t.Run("SetSecrets_MarksExplicit", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &CreateCardsResponse{}
-		var fernTestValueSecrets *CreateCardsResponseSecrets
-
-		// Act
-		obj.SetSecrets(fernTestValueSecrets)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -3088,165 +3178,124 @@ func TestSettersMarkExplicitCreateCardsResponseLimit(t *testing.T) {
 
 }
 
-func TestSettersCreateCardsResponseSecrets(t *testing.T) {
-	t.Run("SetCardNumber", func(t *testing.T) {
-		obj := &CreateCardsResponseSecrets{}
-		var fernTestValueCardNumber string
-		obj.SetCardNumber(fernTestValueCardNumber)
-		assert.Equal(t, fernTestValueCardNumber, obj.CardNumber)
+func TestSettersCreateSessionCardsResponse(t *testing.T) {
+	t.Run("SetCardID", func(t *testing.T) {
+		obj := &CreateSessionCardsResponse{}
+		var fernTestValueCardID string
+		obj.SetCardID(fernTestValueCardID)
+		assert.Equal(t, fernTestValueCardID, obj.CardID)
 		assert.NotNil(t, obj.explicitFields)
 	})
 
-	t.Run("SetCvc", func(t *testing.T) {
-		obj := &CreateCardsResponseSecrets{}
-		var fernTestValueCvc string
-		obj.SetCvc(fernTestValueCvc)
-		assert.Equal(t, fernTestValueCvc, obj.Cvc)
+	t.Run("SetObject", func(t *testing.T) {
+		obj := &CreateSessionCardsResponse{}
+		var fernTestValueObject CreateSessionCardsResponseObject
+		obj.SetObject(fernTestValueObject)
+		assert.Equal(t, fernTestValueObject, obj.Object)
 		assert.NotNil(t, obj.explicitFields)
 	})
 
-	t.Run("SetNameOnCard", func(t *testing.T) {
-		obj := &CreateCardsResponseSecrets{}
-		var fernTestValueNameOnCard *string
-		obj.SetNameOnCard(fernTestValueNameOnCard)
-		assert.Equal(t, fernTestValueNameOnCard, obj.NameOnCard)
-		assert.NotNil(t, obj.explicitFields)
-	})
-
-	t.Run("SetPin", func(t *testing.T) {
-		obj := &CreateCardsResponseSecrets{}
-		var fernTestValuePin *string
-		obj.SetPin(fernTestValuePin)
-		assert.Equal(t, fernTestValuePin, obj.Pin)
+	t.Run("SetSession", func(t *testing.T) {
+		obj := &CreateSessionCardsResponse{}
+		var fernTestValueSession *CreateSessionCardsResponseSession
+		obj.SetSession(fernTestValueSession)
+		assert.Equal(t, fernTestValueSession, obj.Session)
 		assert.NotNil(t, obj.explicitFields)
 	})
 
 }
 
-func TestGettersCreateCardsResponseSecrets(t *testing.T) {
-	t.Run("GetCardNumber", func(t *testing.T) {
+func TestGettersCreateSessionCardsResponse(t *testing.T) {
+	t.Run("GetCardID", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &CreateCardsResponseSecrets{}
+		obj := &CreateSessionCardsResponse{}
 		var expected string
-		obj.CardNumber = expected
+		obj.CardID = expected
 
 		// Act & Assert
-		assert.Equal(t, expected, obj.GetCardNumber(), "getter should return the property value")
+		assert.Equal(t, expected, obj.GetCardID(), "getter should return the property value")
 	})
 
-	t.Run("GetCardNumber_NilReceiver", func(t *testing.T) {
+	t.Run("GetCardID_NilReceiver", func(t *testing.T) {
 		t.Parallel()
-		var obj *CreateCardsResponseSecrets
+		var obj *CreateSessionCardsResponse
 		// Should not panic - getters should handle nil receiver gracefully
 		defer func() {
 			if r := recover(); r != nil {
 				t.Errorf("Getter panicked on nil receiver: %v", r)
 			}
 		}()
-		_ = obj.GetCardNumber() // Should return zero value
+		_ = obj.GetCardID() // Should return zero value
 	})
 
-	t.Run("GetCvc", func(t *testing.T) {
+	t.Run("GetObject", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &CreateCardsResponseSecrets{}
-		var expected string
-		obj.Cvc = expected
+		obj := &CreateSessionCardsResponse{}
+		var expected CreateSessionCardsResponseObject
+		obj.Object = expected
 
 		// Act & Assert
-		assert.Equal(t, expected, obj.GetCvc(), "getter should return the property value")
+		assert.Equal(t, expected, obj.GetObject(), "getter should return the property value")
 	})
 
-	t.Run("GetCvc_NilReceiver", func(t *testing.T) {
+	t.Run("GetObject_NilReceiver", func(t *testing.T) {
 		t.Parallel()
-		var obj *CreateCardsResponseSecrets
+		var obj *CreateSessionCardsResponse
 		// Should not panic - getters should handle nil receiver gracefully
 		defer func() {
 			if r := recover(); r != nil {
 				t.Errorf("Getter panicked on nil receiver: %v", r)
 			}
 		}()
-		_ = obj.GetCvc() // Should return zero value
+		_ = obj.GetObject() // Should return zero value
 	})
 
-	t.Run("GetNameOnCard", func(t *testing.T) {
+	t.Run("GetSession", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &CreateCardsResponseSecrets{}
-		var expected *string
-		obj.NameOnCard = expected
+		obj := &CreateSessionCardsResponse{}
+		var expected *CreateSessionCardsResponseSession
+		obj.Session = expected
 
 		// Act & Assert
-		assert.Equal(t, expected, obj.GetNameOnCard(), "getter should return the property value")
+		assert.Equal(t, expected, obj.GetSession(), "getter should return the property value")
 	})
 
-	t.Run("GetNameOnCard_NilValue", func(t *testing.T) {
+	t.Run("GetSession_NilValue", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &CreateCardsResponseSecrets{}
-		obj.NameOnCard = nil
+		obj := &CreateSessionCardsResponse{}
+		obj.Session = nil
 
 		// Act & Assert
-		assert.Nil(t, obj.GetNameOnCard(), "getter should return nil when property is nil")
+		assert.Nil(t, obj.GetSession(), "getter should return nil when property is nil")
 	})
 
-	t.Run("GetNameOnCard_NilReceiver", func(t *testing.T) {
+	t.Run("GetSession_NilReceiver", func(t *testing.T) {
 		t.Parallel()
-		var obj *CreateCardsResponseSecrets
+		var obj *CreateSessionCardsResponse
 		// Should not panic - getters should handle nil receiver gracefully
 		defer func() {
 			if r := recover(); r != nil {
 				t.Errorf("Getter panicked on nil receiver: %v", r)
 			}
 		}()
-		_ = obj.GetNameOnCard() // Should return zero value
-	})
-
-	t.Run("GetPin", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &CreateCardsResponseSecrets{}
-		var expected *string
-		obj.Pin = expected
-
-		// Act & Assert
-		assert.Equal(t, expected, obj.GetPin(), "getter should return the property value")
-	})
-
-	t.Run("GetPin_NilValue", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &CreateCardsResponseSecrets{}
-		obj.Pin = nil
-
-		// Act & Assert
-		assert.Nil(t, obj.GetPin(), "getter should return nil when property is nil")
-	})
-
-	t.Run("GetPin_NilReceiver", func(t *testing.T) {
-		t.Parallel()
-		var obj *CreateCardsResponseSecrets
-		// Should not panic - getters should handle nil receiver gracefully
-		defer func() {
-			if r := recover(); r != nil {
-				t.Errorf("Getter panicked on nil receiver: %v", r)
-			}
-		}()
-		_ = obj.GetPin() // Should return zero value
+		_ = obj.GetSession() // Should return zero value
 	})
 
 }
 
-func TestSettersMarkExplicitCreateCardsResponseSecrets(t *testing.T) {
-	t.Run("SetCardNumber_MarksExplicit", func(t *testing.T) {
+func TestSettersMarkExplicitCreateSessionCardsResponse(t *testing.T) {
+	t.Run("SetCardID_MarksExplicit", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &CreateCardsResponseSecrets{}
-		var fernTestValueCardNumber string
+		obj := &CreateSessionCardsResponse{}
+		var fernTestValueCardID string
 
 		// Act
-		obj.SetCardNumber(fernTestValueCardNumber)
+		obj.SetCardID(fernTestValueCardID)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -3270,14 +3319,14 @@ func TestSettersMarkExplicitCreateCardsResponseSecrets(t *testing.T) {
 		// It verifies that setting a field via setter allows successful JSON round-trip
 	})
 
-	t.Run("SetCvc_MarksExplicit", func(t *testing.T) {
+	t.Run("SetObject_MarksExplicit", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &CreateCardsResponseSecrets{}
-		var fernTestValueCvc string
+		obj := &CreateSessionCardsResponse{}
+		var fernTestValueObject CreateSessionCardsResponseObject
 
 		// Act
-		obj.SetCvc(fernTestValueCvc)
+		obj.SetObject(fernTestValueObject)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -3301,14 +3350,14 @@ func TestSettersMarkExplicitCreateCardsResponseSecrets(t *testing.T) {
 		// It verifies that setting a field via setter allows successful JSON round-trip
 	})
 
-	t.Run("SetNameOnCard_MarksExplicit", func(t *testing.T) {
+	t.Run("SetSession_MarksExplicit", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &CreateCardsResponseSecrets{}
-		var fernTestValueNameOnCard *string
+		obj := &CreateSessionCardsResponse{}
+		var fernTestValueSession *CreateSessionCardsResponseSession
 
 		// Act
-		obj.SetNameOnCard(fernTestValueNameOnCard)
+		obj.SetSession(fernTestValueSession)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -3332,14 +3381,250 @@ func TestSettersMarkExplicitCreateCardsResponseSecrets(t *testing.T) {
 		// It verifies that setting a field via setter allows successful JSON round-trip
 	})
 
-	t.Run("SetPin_MarksExplicit", func(t *testing.T) {
+}
+
+func TestSettersCreateSessionCardsResponseSession(t *testing.T) {
+	t.Run("SetExpiresAt", func(t *testing.T) {
+		obj := &CreateSessionCardsResponseSession{}
+		var fernTestValueExpiresAt time.Time
+		obj.SetExpiresAt(fernTestValueExpiresAt)
+		assert.Equal(t, fernTestValueExpiresAt, obj.ExpiresAt)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetHasPin", func(t *testing.T) {
+		obj := &CreateSessionCardsResponseSession{}
+		var fernTestValueHasPin *bool
+		obj.SetHasPin(fernTestValueHasPin)
+		assert.Equal(t, fernTestValueHasPin, obj.HasPin)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetPinIncluded", func(t *testing.T) {
+		obj := &CreateSessionCardsResponseSession{}
+		var fernTestValuePinIncluded bool
+		obj.SetPinIncluded(fernTestValuePinIncluded)
+		assert.Equal(t, fernTestValuePinIncluded, obj.PinIncluded)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetTokenID", func(t *testing.T) {
+		obj := &CreateSessionCardsResponseSession{}
+		var fernTestValueTokenID string
+		obj.SetTokenID(fernTestValueTokenID)
+		assert.Equal(t, fernTestValueTokenID, obj.TokenID)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+}
+
+func TestGettersCreateSessionCardsResponseSession(t *testing.T) {
+	t.Run("GetExpiresAt", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &CreateCardsResponseSecrets{}
-		var fernTestValuePin *string
+		obj := &CreateSessionCardsResponseSession{}
+		var expected time.Time
+		obj.ExpiresAt = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetExpiresAt(), "getter should return the property value")
+	})
+
+	t.Run("GetExpiresAt_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CreateSessionCardsResponseSession
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetExpiresAt() // Should return zero value
+	})
+
+	t.Run("GetHasPin", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateSessionCardsResponseSession{}
+		var expected *bool
+		obj.HasPin = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetHasPin(), "getter should return the property value")
+	})
+
+	t.Run("GetHasPin_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateSessionCardsResponseSession{}
+		obj.HasPin = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetHasPin(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetHasPin_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CreateSessionCardsResponseSession
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetHasPin() // Should return zero value
+	})
+
+	t.Run("GetPinIncluded", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateSessionCardsResponseSession{}
+		var expected bool
+		obj.PinIncluded = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetPinIncluded(), "getter should return the property value")
+	})
+
+	t.Run("GetPinIncluded_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CreateSessionCardsResponseSession
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetPinIncluded() // Should return zero value
+	})
+
+	t.Run("GetTokenID", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateSessionCardsResponseSession{}
+		var expected string
+		obj.TokenID = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetTokenID(), "getter should return the property value")
+	})
+
+	t.Run("GetTokenID_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CreateSessionCardsResponseSession
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetTokenID() // Should return zero value
+	})
+
+}
+
+func TestSettersMarkExplicitCreateSessionCardsResponseSession(t *testing.T) {
+	t.Run("SetExpiresAt_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateSessionCardsResponseSession{}
+		var fernTestValueExpiresAt time.Time
 
 		// Act
-		obj.SetPin(fernTestValuePin)
+		obj.SetExpiresAt(fernTestValueExpiresAt)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetHasPin_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateSessionCardsResponseSession{}
+		var fernTestValueHasPin *bool
+
+		// Act
+		obj.SetHasPin(fernTestValueHasPin)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetPinIncluded_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateSessionCardsResponseSession{}
+		var fernTestValuePinIncluded bool
+
+		// Act
+		obj.SetPinIncluded(fernTestValuePinIncluded)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetTokenID_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateSessionCardsResponseSession{}
+		var fernTestValueTokenID string
+
+		// Act
+		obj.SetTokenID(fernTestValueTokenID)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -3540,14 +3825,6 @@ func TestSettersListCardsResponseDataItem(t *testing.T) {
 		var fernTestValueObject ListCardsResponseDataItemObject
 		obj.SetObject(fernTestValueObject)
 		assert.Equal(t, fernTestValueObject, obj.Object)
-		assert.NotNil(t, obj.explicitFields)
-	})
-
-	t.Run("SetSecrets", func(t *testing.T) {
-		obj := &ListCardsResponseDataItem{}
-		var fernTestValueSecrets *ListCardsResponseDataItemSecrets
-		obj.SetSecrets(fernTestValueSecrets)
-		assert.Equal(t, fernTestValueSecrets, obj.Secrets)
 		assert.NotNil(t, obj.explicitFields)
 	})
 
@@ -3950,39 +4227,6 @@ func TestGettersListCardsResponseDataItem(t *testing.T) {
 			}
 		}()
 		_ = obj.GetObject() // Should return zero value
-	})
-
-	t.Run("GetSecrets", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &ListCardsResponseDataItem{}
-		var expected *ListCardsResponseDataItemSecrets
-		obj.Secrets = expected
-
-		// Act & Assert
-		assert.Equal(t, expected, obj.GetSecrets(), "getter should return the property value")
-	})
-
-	t.Run("GetSecrets_NilValue", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &ListCardsResponseDataItem{}
-		obj.Secrets = nil
-
-		// Act & Assert
-		assert.Nil(t, obj.GetSecrets(), "getter should return nil when property is nil")
-	})
-
-	t.Run("GetSecrets_NilReceiver", func(t *testing.T) {
-		t.Parallel()
-		var obj *ListCardsResponseDataItem
-		// Should not panic - getters should handle nil receiver gracefully
-		defer func() {
-			if r := recover(); r != nil {
-				t.Errorf("Getter panicked on nil receiver: %v", r)
-			}
-		}()
-		_ = obj.GetSecrets() // Should return zero value
 	})
 
 	t.Run("GetSpentLastMonth", func(t *testing.T) {
@@ -4469,37 +4713,6 @@ func TestSettersMarkExplicitListCardsResponseDataItem(t *testing.T) {
 
 		// Act
 		obj.SetObject(fernTestValueObject)
-
-		// Assert - object with explicitly set field can be marshaled/unmarshaled
-		bytes, err := json.Marshal(obj)
-		require.NoError(t, err, "marshaling should succeed for test setup")
-
-		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
-		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
-		if len(bytes) > 0 && bytes[0] == '{' {
-			// JSON object - unmarshal into map
-			var unmarshaled map[string]interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		} else {
-			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
-			var unmarshaled interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		}
-
-		// Note: This does not explicitly assert the presence of a specific JSON field
-		// It verifies that setting a field via setter allows successful JSON round-trip
-	})
-
-	t.Run("SetSecrets_MarksExplicit", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &ListCardsResponseDataItem{}
-		var fernTestValueSecrets *ListCardsResponseDataItemSecrets
-
-		// Act
-		obj.SetSecrets(fernTestValueSecrets)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -5198,283 +5411,6 @@ func TestSettersMarkExplicitListCardsResponseDataItemLimit(t *testing.T) {
 
 		// Act
 		obj.SetFrequency(fernTestValueFrequency)
-
-		// Assert - object with explicitly set field can be marshaled/unmarshaled
-		bytes, err := json.Marshal(obj)
-		require.NoError(t, err, "marshaling should succeed for test setup")
-
-		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
-		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
-		if len(bytes) > 0 && bytes[0] == '{' {
-			// JSON object - unmarshal into map
-			var unmarshaled map[string]interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		} else {
-			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
-			var unmarshaled interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		}
-
-		// Note: This does not explicitly assert the presence of a specific JSON field
-		// It verifies that setting a field via setter allows successful JSON round-trip
-	})
-
-}
-
-func TestSettersListCardsResponseDataItemSecrets(t *testing.T) {
-	t.Run("SetCardNumber", func(t *testing.T) {
-		obj := &ListCardsResponseDataItemSecrets{}
-		var fernTestValueCardNumber string
-		obj.SetCardNumber(fernTestValueCardNumber)
-		assert.Equal(t, fernTestValueCardNumber, obj.CardNumber)
-		assert.NotNil(t, obj.explicitFields)
-	})
-
-	t.Run("SetCvc", func(t *testing.T) {
-		obj := &ListCardsResponseDataItemSecrets{}
-		var fernTestValueCvc string
-		obj.SetCvc(fernTestValueCvc)
-		assert.Equal(t, fernTestValueCvc, obj.Cvc)
-		assert.NotNil(t, obj.explicitFields)
-	})
-
-	t.Run("SetNameOnCard", func(t *testing.T) {
-		obj := &ListCardsResponseDataItemSecrets{}
-		var fernTestValueNameOnCard *string
-		obj.SetNameOnCard(fernTestValueNameOnCard)
-		assert.Equal(t, fernTestValueNameOnCard, obj.NameOnCard)
-		assert.NotNil(t, obj.explicitFields)
-	})
-
-	t.Run("SetPin", func(t *testing.T) {
-		obj := &ListCardsResponseDataItemSecrets{}
-		var fernTestValuePin *string
-		obj.SetPin(fernTestValuePin)
-		assert.Equal(t, fernTestValuePin, obj.Pin)
-		assert.NotNil(t, obj.explicitFields)
-	})
-
-}
-
-func TestGettersListCardsResponseDataItemSecrets(t *testing.T) {
-	t.Run("GetCardNumber", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &ListCardsResponseDataItemSecrets{}
-		var expected string
-		obj.CardNumber = expected
-
-		// Act & Assert
-		assert.Equal(t, expected, obj.GetCardNumber(), "getter should return the property value")
-	})
-
-	t.Run("GetCardNumber_NilReceiver", func(t *testing.T) {
-		t.Parallel()
-		var obj *ListCardsResponseDataItemSecrets
-		// Should not panic - getters should handle nil receiver gracefully
-		defer func() {
-			if r := recover(); r != nil {
-				t.Errorf("Getter panicked on nil receiver: %v", r)
-			}
-		}()
-		_ = obj.GetCardNumber() // Should return zero value
-	})
-
-	t.Run("GetCvc", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &ListCardsResponseDataItemSecrets{}
-		var expected string
-		obj.Cvc = expected
-
-		// Act & Assert
-		assert.Equal(t, expected, obj.GetCvc(), "getter should return the property value")
-	})
-
-	t.Run("GetCvc_NilReceiver", func(t *testing.T) {
-		t.Parallel()
-		var obj *ListCardsResponseDataItemSecrets
-		// Should not panic - getters should handle nil receiver gracefully
-		defer func() {
-			if r := recover(); r != nil {
-				t.Errorf("Getter panicked on nil receiver: %v", r)
-			}
-		}()
-		_ = obj.GetCvc() // Should return zero value
-	})
-
-	t.Run("GetNameOnCard", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &ListCardsResponseDataItemSecrets{}
-		var expected *string
-		obj.NameOnCard = expected
-
-		// Act & Assert
-		assert.Equal(t, expected, obj.GetNameOnCard(), "getter should return the property value")
-	})
-
-	t.Run("GetNameOnCard_NilValue", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &ListCardsResponseDataItemSecrets{}
-		obj.NameOnCard = nil
-
-		// Act & Assert
-		assert.Nil(t, obj.GetNameOnCard(), "getter should return nil when property is nil")
-	})
-
-	t.Run("GetNameOnCard_NilReceiver", func(t *testing.T) {
-		t.Parallel()
-		var obj *ListCardsResponseDataItemSecrets
-		// Should not panic - getters should handle nil receiver gracefully
-		defer func() {
-			if r := recover(); r != nil {
-				t.Errorf("Getter panicked on nil receiver: %v", r)
-			}
-		}()
-		_ = obj.GetNameOnCard() // Should return zero value
-	})
-
-	t.Run("GetPin", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &ListCardsResponseDataItemSecrets{}
-		var expected *string
-		obj.Pin = expected
-
-		// Act & Assert
-		assert.Equal(t, expected, obj.GetPin(), "getter should return the property value")
-	})
-
-	t.Run("GetPin_NilValue", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &ListCardsResponseDataItemSecrets{}
-		obj.Pin = nil
-
-		// Act & Assert
-		assert.Nil(t, obj.GetPin(), "getter should return nil when property is nil")
-	})
-
-	t.Run("GetPin_NilReceiver", func(t *testing.T) {
-		t.Parallel()
-		var obj *ListCardsResponseDataItemSecrets
-		// Should not panic - getters should handle nil receiver gracefully
-		defer func() {
-			if r := recover(); r != nil {
-				t.Errorf("Getter panicked on nil receiver: %v", r)
-			}
-		}()
-		_ = obj.GetPin() // Should return zero value
-	})
-
-}
-
-func TestSettersMarkExplicitListCardsResponseDataItemSecrets(t *testing.T) {
-	t.Run("SetCardNumber_MarksExplicit", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &ListCardsResponseDataItemSecrets{}
-		var fernTestValueCardNumber string
-
-		// Act
-		obj.SetCardNumber(fernTestValueCardNumber)
-
-		// Assert - object with explicitly set field can be marshaled/unmarshaled
-		bytes, err := json.Marshal(obj)
-		require.NoError(t, err, "marshaling should succeed for test setup")
-
-		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
-		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
-		if len(bytes) > 0 && bytes[0] == '{' {
-			// JSON object - unmarshal into map
-			var unmarshaled map[string]interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		} else {
-			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
-			var unmarshaled interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		}
-
-		// Note: This does not explicitly assert the presence of a specific JSON field
-		// It verifies that setting a field via setter allows successful JSON round-trip
-	})
-
-	t.Run("SetCvc_MarksExplicit", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &ListCardsResponseDataItemSecrets{}
-		var fernTestValueCvc string
-
-		// Act
-		obj.SetCvc(fernTestValueCvc)
-
-		// Assert - object with explicitly set field can be marshaled/unmarshaled
-		bytes, err := json.Marshal(obj)
-		require.NoError(t, err, "marshaling should succeed for test setup")
-
-		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
-		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
-		if len(bytes) > 0 && bytes[0] == '{' {
-			// JSON object - unmarshal into map
-			var unmarshaled map[string]interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		} else {
-			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
-			var unmarshaled interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		}
-
-		// Note: This does not explicitly assert the presence of a specific JSON field
-		// It verifies that setting a field via setter allows successful JSON round-trip
-	})
-
-	t.Run("SetNameOnCard_MarksExplicit", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &ListCardsResponseDataItemSecrets{}
-		var fernTestValueNameOnCard *string
-
-		// Act
-		obj.SetNameOnCard(fernTestValueNameOnCard)
-
-		// Assert - object with explicitly set field can be marshaled/unmarshaled
-		bytes, err := json.Marshal(obj)
-		require.NoError(t, err, "marshaling should succeed for test setup")
-
-		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
-		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
-		if len(bytes) > 0 && bytes[0] == '{' {
-			// JSON object - unmarshal into map
-			var unmarshaled map[string]interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		} else {
-			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
-			var unmarshaled interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		}
-
-		// Note: This does not explicitly assert the presence of a specific JSON field
-		// It verifies that setting a field via setter allows successful JSON round-trip
-	})
-
-	t.Run("SetPin_MarksExplicit", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &ListCardsResponseDataItemSecrets{}
-		var fernTestValuePin *string
-
-		// Act
-		obj.SetPin(fernTestValuePin)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -9390,14 +9326,6 @@ func TestSettersPostCardCanceledPayloadData(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
-	t.Run("SetSecrets", func(t *testing.T) {
-		obj := &PostCardCanceledPayloadData{}
-		var fernTestValueSecrets *PostCardCanceledPayloadDataSecrets
-		obj.SetSecrets(fernTestValueSecrets)
-		assert.Equal(t, fernTestValueSecrets, obj.Secrets)
-		assert.NotNil(t, obj.explicitFields)
-	})
-
 	t.Run("SetSpentLastMonth", func(t *testing.T) {
 		obj := &PostCardCanceledPayloadData{}
 		var fernTestValueSpentLastMonth *int
@@ -9797,39 +9725,6 @@ func TestGettersPostCardCanceledPayloadData(t *testing.T) {
 			}
 		}()
 		_ = obj.GetObject() // Should return zero value
-	})
-
-	t.Run("GetSecrets", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &PostCardCanceledPayloadData{}
-		var expected *PostCardCanceledPayloadDataSecrets
-		obj.Secrets = expected
-
-		// Act & Assert
-		assert.Equal(t, expected, obj.GetSecrets(), "getter should return the property value")
-	})
-
-	t.Run("GetSecrets_NilValue", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &PostCardCanceledPayloadData{}
-		obj.Secrets = nil
-
-		// Act & Assert
-		assert.Nil(t, obj.GetSecrets(), "getter should return nil when property is nil")
-	})
-
-	t.Run("GetSecrets_NilReceiver", func(t *testing.T) {
-		t.Parallel()
-		var obj *PostCardCanceledPayloadData
-		// Should not panic - getters should handle nil receiver gracefully
-		defer func() {
-			if r := recover(); r != nil {
-				t.Errorf("Getter panicked on nil receiver: %v", r)
-			}
-		}()
-		_ = obj.GetSecrets() // Should return zero value
 	})
 
 	t.Run("GetSpentLastMonth", func(t *testing.T) {
@@ -10316,37 +10211,6 @@ func TestSettersMarkExplicitPostCardCanceledPayloadData(t *testing.T) {
 
 		// Act
 		obj.SetObject(fernTestValueObject)
-
-		// Assert - object with explicitly set field can be marshaled/unmarshaled
-		bytes, err := json.Marshal(obj)
-		require.NoError(t, err, "marshaling should succeed for test setup")
-
-		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
-		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
-		if len(bytes) > 0 && bytes[0] == '{' {
-			// JSON object - unmarshal into map
-			var unmarshaled map[string]interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		} else {
-			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
-			var unmarshaled interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		}
-
-		// Note: This does not explicitly assert the presence of a specific JSON field
-		// It verifies that setting a field via setter allows successful JSON round-trip
-	})
-
-	t.Run("SetSecrets_MarksExplicit", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &PostCardCanceledPayloadData{}
-		var fernTestValueSecrets *PostCardCanceledPayloadDataSecrets
-
-		// Act
-		obj.SetSecrets(fernTestValueSecrets)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -11070,283 +10934,6 @@ func TestSettersMarkExplicitPostCardCanceledPayloadDataLimit(t *testing.T) {
 
 }
 
-func TestSettersPostCardCanceledPayloadDataSecrets(t *testing.T) {
-	t.Run("SetCardNumber", func(t *testing.T) {
-		obj := &PostCardCanceledPayloadDataSecrets{}
-		var fernTestValueCardNumber string
-		obj.SetCardNumber(fernTestValueCardNumber)
-		assert.Equal(t, fernTestValueCardNumber, obj.CardNumber)
-		assert.NotNil(t, obj.explicitFields)
-	})
-
-	t.Run("SetCvc", func(t *testing.T) {
-		obj := &PostCardCanceledPayloadDataSecrets{}
-		var fernTestValueCvc string
-		obj.SetCvc(fernTestValueCvc)
-		assert.Equal(t, fernTestValueCvc, obj.Cvc)
-		assert.NotNil(t, obj.explicitFields)
-	})
-
-	t.Run("SetNameOnCard", func(t *testing.T) {
-		obj := &PostCardCanceledPayloadDataSecrets{}
-		var fernTestValueNameOnCard *string
-		obj.SetNameOnCard(fernTestValueNameOnCard)
-		assert.Equal(t, fernTestValueNameOnCard, obj.NameOnCard)
-		assert.NotNil(t, obj.explicitFields)
-	})
-
-	t.Run("SetPin", func(t *testing.T) {
-		obj := &PostCardCanceledPayloadDataSecrets{}
-		var fernTestValuePin *string
-		obj.SetPin(fernTestValuePin)
-		assert.Equal(t, fernTestValuePin, obj.Pin)
-		assert.NotNil(t, obj.explicitFields)
-	})
-
-}
-
-func TestGettersPostCardCanceledPayloadDataSecrets(t *testing.T) {
-	t.Run("GetCardNumber", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &PostCardCanceledPayloadDataSecrets{}
-		var expected string
-		obj.CardNumber = expected
-
-		// Act & Assert
-		assert.Equal(t, expected, obj.GetCardNumber(), "getter should return the property value")
-	})
-
-	t.Run("GetCardNumber_NilReceiver", func(t *testing.T) {
-		t.Parallel()
-		var obj *PostCardCanceledPayloadDataSecrets
-		// Should not panic - getters should handle nil receiver gracefully
-		defer func() {
-			if r := recover(); r != nil {
-				t.Errorf("Getter panicked on nil receiver: %v", r)
-			}
-		}()
-		_ = obj.GetCardNumber() // Should return zero value
-	})
-
-	t.Run("GetCvc", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &PostCardCanceledPayloadDataSecrets{}
-		var expected string
-		obj.Cvc = expected
-
-		// Act & Assert
-		assert.Equal(t, expected, obj.GetCvc(), "getter should return the property value")
-	})
-
-	t.Run("GetCvc_NilReceiver", func(t *testing.T) {
-		t.Parallel()
-		var obj *PostCardCanceledPayloadDataSecrets
-		// Should not panic - getters should handle nil receiver gracefully
-		defer func() {
-			if r := recover(); r != nil {
-				t.Errorf("Getter panicked on nil receiver: %v", r)
-			}
-		}()
-		_ = obj.GetCvc() // Should return zero value
-	})
-
-	t.Run("GetNameOnCard", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &PostCardCanceledPayloadDataSecrets{}
-		var expected *string
-		obj.NameOnCard = expected
-
-		// Act & Assert
-		assert.Equal(t, expected, obj.GetNameOnCard(), "getter should return the property value")
-	})
-
-	t.Run("GetNameOnCard_NilValue", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &PostCardCanceledPayloadDataSecrets{}
-		obj.NameOnCard = nil
-
-		// Act & Assert
-		assert.Nil(t, obj.GetNameOnCard(), "getter should return nil when property is nil")
-	})
-
-	t.Run("GetNameOnCard_NilReceiver", func(t *testing.T) {
-		t.Parallel()
-		var obj *PostCardCanceledPayloadDataSecrets
-		// Should not panic - getters should handle nil receiver gracefully
-		defer func() {
-			if r := recover(); r != nil {
-				t.Errorf("Getter panicked on nil receiver: %v", r)
-			}
-		}()
-		_ = obj.GetNameOnCard() // Should return zero value
-	})
-
-	t.Run("GetPin", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &PostCardCanceledPayloadDataSecrets{}
-		var expected *string
-		obj.Pin = expected
-
-		// Act & Assert
-		assert.Equal(t, expected, obj.GetPin(), "getter should return the property value")
-	})
-
-	t.Run("GetPin_NilValue", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &PostCardCanceledPayloadDataSecrets{}
-		obj.Pin = nil
-
-		// Act & Assert
-		assert.Nil(t, obj.GetPin(), "getter should return nil when property is nil")
-	})
-
-	t.Run("GetPin_NilReceiver", func(t *testing.T) {
-		t.Parallel()
-		var obj *PostCardCanceledPayloadDataSecrets
-		// Should not panic - getters should handle nil receiver gracefully
-		defer func() {
-			if r := recover(); r != nil {
-				t.Errorf("Getter panicked on nil receiver: %v", r)
-			}
-		}()
-		_ = obj.GetPin() // Should return zero value
-	})
-
-}
-
-func TestSettersMarkExplicitPostCardCanceledPayloadDataSecrets(t *testing.T) {
-	t.Run("SetCardNumber_MarksExplicit", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &PostCardCanceledPayloadDataSecrets{}
-		var fernTestValueCardNumber string
-
-		// Act
-		obj.SetCardNumber(fernTestValueCardNumber)
-
-		// Assert - object with explicitly set field can be marshaled/unmarshaled
-		bytes, err := json.Marshal(obj)
-		require.NoError(t, err, "marshaling should succeed for test setup")
-
-		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
-		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
-		if len(bytes) > 0 && bytes[0] == '{' {
-			// JSON object - unmarshal into map
-			var unmarshaled map[string]interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		} else {
-			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
-			var unmarshaled interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		}
-
-		// Note: This does not explicitly assert the presence of a specific JSON field
-		// It verifies that setting a field via setter allows successful JSON round-trip
-	})
-
-	t.Run("SetCvc_MarksExplicit", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &PostCardCanceledPayloadDataSecrets{}
-		var fernTestValueCvc string
-
-		// Act
-		obj.SetCvc(fernTestValueCvc)
-
-		// Assert - object with explicitly set field can be marshaled/unmarshaled
-		bytes, err := json.Marshal(obj)
-		require.NoError(t, err, "marshaling should succeed for test setup")
-
-		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
-		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
-		if len(bytes) > 0 && bytes[0] == '{' {
-			// JSON object - unmarshal into map
-			var unmarshaled map[string]interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		} else {
-			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
-			var unmarshaled interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		}
-
-		// Note: This does not explicitly assert the presence of a specific JSON field
-		// It verifies that setting a field via setter allows successful JSON round-trip
-	})
-
-	t.Run("SetNameOnCard_MarksExplicit", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &PostCardCanceledPayloadDataSecrets{}
-		var fernTestValueNameOnCard *string
-
-		// Act
-		obj.SetNameOnCard(fernTestValueNameOnCard)
-
-		// Assert - object with explicitly set field can be marshaled/unmarshaled
-		bytes, err := json.Marshal(obj)
-		require.NoError(t, err, "marshaling should succeed for test setup")
-
-		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
-		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
-		if len(bytes) > 0 && bytes[0] == '{' {
-			// JSON object - unmarshal into map
-			var unmarshaled map[string]interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		} else {
-			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
-			var unmarshaled interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		}
-
-		// Note: This does not explicitly assert the presence of a specific JSON field
-		// It verifies that setting a field via setter allows successful JSON round-trip
-	})
-
-	t.Run("SetPin_MarksExplicit", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &PostCardCanceledPayloadDataSecrets{}
-		var fernTestValuePin *string
-
-		// Act
-		obj.SetPin(fernTestValuePin)
-
-		// Assert - object with explicitly set field can be marshaled/unmarshaled
-		bytes, err := json.Marshal(obj)
-		require.NoError(t, err, "marshaling should succeed for test setup")
-
-		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
-		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
-		if len(bytes) > 0 && bytes[0] == '{' {
-			// JSON object - unmarshal into map
-			var unmarshaled map[string]interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		} else {
-			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
-			var unmarshaled interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		}
-
-		// Note: This does not explicitly assert the presence of a specific JSON field
-		// It verifies that setting a field via setter allows successful JSON round-trip
-	})
-
-}
-
 func TestSettersPostCardCreatedPayload(t *testing.T) {
 	t.Run("SetAccountID", func(t *testing.T) {
 		obj := &PostCardCreatedPayload{}
@@ -11989,14 +11576,6 @@ func TestSettersPostCardCreatedPayloadData(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
-	t.Run("SetSecrets", func(t *testing.T) {
-		obj := &PostCardCreatedPayloadData{}
-		var fernTestValueSecrets *PostCardCreatedPayloadDataSecrets
-		obj.SetSecrets(fernTestValueSecrets)
-		assert.Equal(t, fernTestValueSecrets, obj.Secrets)
-		assert.NotNil(t, obj.explicitFields)
-	})
-
 	t.Run("SetSpentLastMonth", func(t *testing.T) {
 		obj := &PostCardCreatedPayloadData{}
 		var fernTestValueSpentLastMonth *int
@@ -12396,39 +11975,6 @@ func TestGettersPostCardCreatedPayloadData(t *testing.T) {
 			}
 		}()
 		_ = obj.GetObject() // Should return zero value
-	})
-
-	t.Run("GetSecrets", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &PostCardCreatedPayloadData{}
-		var expected *PostCardCreatedPayloadDataSecrets
-		obj.Secrets = expected
-
-		// Act & Assert
-		assert.Equal(t, expected, obj.GetSecrets(), "getter should return the property value")
-	})
-
-	t.Run("GetSecrets_NilValue", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &PostCardCreatedPayloadData{}
-		obj.Secrets = nil
-
-		// Act & Assert
-		assert.Nil(t, obj.GetSecrets(), "getter should return nil when property is nil")
-	})
-
-	t.Run("GetSecrets_NilReceiver", func(t *testing.T) {
-		t.Parallel()
-		var obj *PostCardCreatedPayloadData
-		// Should not panic - getters should handle nil receiver gracefully
-		defer func() {
-			if r := recover(); r != nil {
-				t.Errorf("Getter panicked on nil receiver: %v", r)
-			}
-		}()
-		_ = obj.GetSecrets() // Should return zero value
 	})
 
 	t.Run("GetSpentLastMonth", func(t *testing.T) {
@@ -12915,37 +12461,6 @@ func TestSettersMarkExplicitPostCardCreatedPayloadData(t *testing.T) {
 
 		// Act
 		obj.SetObject(fernTestValueObject)
-
-		// Assert - object with explicitly set field can be marshaled/unmarshaled
-		bytes, err := json.Marshal(obj)
-		require.NoError(t, err, "marshaling should succeed for test setup")
-
-		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
-		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
-		if len(bytes) > 0 && bytes[0] == '{' {
-			// JSON object - unmarshal into map
-			var unmarshaled map[string]interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		} else {
-			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
-			var unmarshaled interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		}
-
-		// Note: This does not explicitly assert the presence of a specific JSON field
-		// It verifies that setting a field via setter allows successful JSON round-trip
-	})
-
-	t.Run("SetSecrets_MarksExplicit", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &PostCardCreatedPayloadData{}
-		var fernTestValueSecrets *PostCardCreatedPayloadDataSecrets
-
-		// Act
-		obj.SetSecrets(fernTestValueSecrets)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -13669,283 +13184,6 @@ func TestSettersMarkExplicitPostCardCreatedPayloadDataLimit(t *testing.T) {
 
 }
 
-func TestSettersPostCardCreatedPayloadDataSecrets(t *testing.T) {
-	t.Run("SetCardNumber", func(t *testing.T) {
-		obj := &PostCardCreatedPayloadDataSecrets{}
-		var fernTestValueCardNumber string
-		obj.SetCardNumber(fernTestValueCardNumber)
-		assert.Equal(t, fernTestValueCardNumber, obj.CardNumber)
-		assert.NotNil(t, obj.explicitFields)
-	})
-
-	t.Run("SetCvc", func(t *testing.T) {
-		obj := &PostCardCreatedPayloadDataSecrets{}
-		var fernTestValueCvc string
-		obj.SetCvc(fernTestValueCvc)
-		assert.Equal(t, fernTestValueCvc, obj.Cvc)
-		assert.NotNil(t, obj.explicitFields)
-	})
-
-	t.Run("SetNameOnCard", func(t *testing.T) {
-		obj := &PostCardCreatedPayloadDataSecrets{}
-		var fernTestValueNameOnCard *string
-		obj.SetNameOnCard(fernTestValueNameOnCard)
-		assert.Equal(t, fernTestValueNameOnCard, obj.NameOnCard)
-		assert.NotNil(t, obj.explicitFields)
-	})
-
-	t.Run("SetPin", func(t *testing.T) {
-		obj := &PostCardCreatedPayloadDataSecrets{}
-		var fernTestValuePin *string
-		obj.SetPin(fernTestValuePin)
-		assert.Equal(t, fernTestValuePin, obj.Pin)
-		assert.NotNil(t, obj.explicitFields)
-	})
-
-}
-
-func TestGettersPostCardCreatedPayloadDataSecrets(t *testing.T) {
-	t.Run("GetCardNumber", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &PostCardCreatedPayloadDataSecrets{}
-		var expected string
-		obj.CardNumber = expected
-
-		// Act & Assert
-		assert.Equal(t, expected, obj.GetCardNumber(), "getter should return the property value")
-	})
-
-	t.Run("GetCardNumber_NilReceiver", func(t *testing.T) {
-		t.Parallel()
-		var obj *PostCardCreatedPayloadDataSecrets
-		// Should not panic - getters should handle nil receiver gracefully
-		defer func() {
-			if r := recover(); r != nil {
-				t.Errorf("Getter panicked on nil receiver: %v", r)
-			}
-		}()
-		_ = obj.GetCardNumber() // Should return zero value
-	})
-
-	t.Run("GetCvc", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &PostCardCreatedPayloadDataSecrets{}
-		var expected string
-		obj.Cvc = expected
-
-		// Act & Assert
-		assert.Equal(t, expected, obj.GetCvc(), "getter should return the property value")
-	})
-
-	t.Run("GetCvc_NilReceiver", func(t *testing.T) {
-		t.Parallel()
-		var obj *PostCardCreatedPayloadDataSecrets
-		// Should not panic - getters should handle nil receiver gracefully
-		defer func() {
-			if r := recover(); r != nil {
-				t.Errorf("Getter panicked on nil receiver: %v", r)
-			}
-		}()
-		_ = obj.GetCvc() // Should return zero value
-	})
-
-	t.Run("GetNameOnCard", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &PostCardCreatedPayloadDataSecrets{}
-		var expected *string
-		obj.NameOnCard = expected
-
-		// Act & Assert
-		assert.Equal(t, expected, obj.GetNameOnCard(), "getter should return the property value")
-	})
-
-	t.Run("GetNameOnCard_NilValue", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &PostCardCreatedPayloadDataSecrets{}
-		obj.NameOnCard = nil
-
-		// Act & Assert
-		assert.Nil(t, obj.GetNameOnCard(), "getter should return nil when property is nil")
-	})
-
-	t.Run("GetNameOnCard_NilReceiver", func(t *testing.T) {
-		t.Parallel()
-		var obj *PostCardCreatedPayloadDataSecrets
-		// Should not panic - getters should handle nil receiver gracefully
-		defer func() {
-			if r := recover(); r != nil {
-				t.Errorf("Getter panicked on nil receiver: %v", r)
-			}
-		}()
-		_ = obj.GetNameOnCard() // Should return zero value
-	})
-
-	t.Run("GetPin", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &PostCardCreatedPayloadDataSecrets{}
-		var expected *string
-		obj.Pin = expected
-
-		// Act & Assert
-		assert.Equal(t, expected, obj.GetPin(), "getter should return the property value")
-	})
-
-	t.Run("GetPin_NilValue", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &PostCardCreatedPayloadDataSecrets{}
-		obj.Pin = nil
-
-		// Act & Assert
-		assert.Nil(t, obj.GetPin(), "getter should return nil when property is nil")
-	})
-
-	t.Run("GetPin_NilReceiver", func(t *testing.T) {
-		t.Parallel()
-		var obj *PostCardCreatedPayloadDataSecrets
-		// Should not panic - getters should handle nil receiver gracefully
-		defer func() {
-			if r := recover(); r != nil {
-				t.Errorf("Getter panicked on nil receiver: %v", r)
-			}
-		}()
-		_ = obj.GetPin() // Should return zero value
-	})
-
-}
-
-func TestSettersMarkExplicitPostCardCreatedPayloadDataSecrets(t *testing.T) {
-	t.Run("SetCardNumber_MarksExplicit", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &PostCardCreatedPayloadDataSecrets{}
-		var fernTestValueCardNumber string
-
-		// Act
-		obj.SetCardNumber(fernTestValueCardNumber)
-
-		// Assert - object with explicitly set field can be marshaled/unmarshaled
-		bytes, err := json.Marshal(obj)
-		require.NoError(t, err, "marshaling should succeed for test setup")
-
-		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
-		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
-		if len(bytes) > 0 && bytes[0] == '{' {
-			// JSON object - unmarshal into map
-			var unmarshaled map[string]interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		} else {
-			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
-			var unmarshaled interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		}
-
-		// Note: This does not explicitly assert the presence of a specific JSON field
-		// It verifies that setting a field via setter allows successful JSON round-trip
-	})
-
-	t.Run("SetCvc_MarksExplicit", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &PostCardCreatedPayloadDataSecrets{}
-		var fernTestValueCvc string
-
-		// Act
-		obj.SetCvc(fernTestValueCvc)
-
-		// Assert - object with explicitly set field can be marshaled/unmarshaled
-		bytes, err := json.Marshal(obj)
-		require.NoError(t, err, "marshaling should succeed for test setup")
-
-		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
-		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
-		if len(bytes) > 0 && bytes[0] == '{' {
-			// JSON object - unmarshal into map
-			var unmarshaled map[string]interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		} else {
-			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
-			var unmarshaled interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		}
-
-		// Note: This does not explicitly assert the presence of a specific JSON field
-		// It verifies that setting a field via setter allows successful JSON round-trip
-	})
-
-	t.Run("SetNameOnCard_MarksExplicit", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &PostCardCreatedPayloadDataSecrets{}
-		var fernTestValueNameOnCard *string
-
-		// Act
-		obj.SetNameOnCard(fernTestValueNameOnCard)
-
-		// Assert - object with explicitly set field can be marshaled/unmarshaled
-		bytes, err := json.Marshal(obj)
-		require.NoError(t, err, "marshaling should succeed for test setup")
-
-		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
-		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
-		if len(bytes) > 0 && bytes[0] == '{' {
-			// JSON object - unmarshal into map
-			var unmarshaled map[string]interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		} else {
-			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
-			var unmarshaled interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		}
-
-		// Note: This does not explicitly assert the presence of a specific JSON field
-		// It verifies that setting a field via setter allows successful JSON round-trip
-	})
-
-	t.Run("SetPin_MarksExplicit", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &PostCardCreatedPayloadDataSecrets{}
-		var fernTestValuePin *string
-
-		// Act
-		obj.SetPin(fernTestValuePin)
-
-		// Assert - object with explicitly set field can be marshaled/unmarshaled
-		bytes, err := json.Marshal(obj)
-		require.NoError(t, err, "marshaling should succeed for test setup")
-
-		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
-		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
-		if len(bytes) > 0 && bytes[0] == '{' {
-			// JSON object - unmarshal into map
-			var unmarshaled map[string]interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		} else {
-			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
-			var unmarshaled interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		}
-
-		// Note: This does not explicitly assert the presence of a specific JSON field
-		// It verifies that setting a field via setter allows successful JSON round-trip
-	})
-
-}
-
 func TestSettersPostCardFrozenPayload(t *testing.T) {
 	t.Run("SetAccountID", func(t *testing.T) {
 		obj := &PostCardFrozenPayload{}
@@ -14588,14 +13826,6 @@ func TestSettersPostCardFrozenPayloadData(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
-	t.Run("SetSecrets", func(t *testing.T) {
-		obj := &PostCardFrozenPayloadData{}
-		var fernTestValueSecrets *PostCardFrozenPayloadDataSecrets
-		obj.SetSecrets(fernTestValueSecrets)
-		assert.Equal(t, fernTestValueSecrets, obj.Secrets)
-		assert.NotNil(t, obj.explicitFields)
-	})
-
 	t.Run("SetSpentLastMonth", func(t *testing.T) {
 		obj := &PostCardFrozenPayloadData{}
 		var fernTestValueSpentLastMonth *int
@@ -14995,39 +14225,6 @@ func TestGettersPostCardFrozenPayloadData(t *testing.T) {
 			}
 		}()
 		_ = obj.GetObject() // Should return zero value
-	})
-
-	t.Run("GetSecrets", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &PostCardFrozenPayloadData{}
-		var expected *PostCardFrozenPayloadDataSecrets
-		obj.Secrets = expected
-
-		// Act & Assert
-		assert.Equal(t, expected, obj.GetSecrets(), "getter should return the property value")
-	})
-
-	t.Run("GetSecrets_NilValue", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &PostCardFrozenPayloadData{}
-		obj.Secrets = nil
-
-		// Act & Assert
-		assert.Nil(t, obj.GetSecrets(), "getter should return nil when property is nil")
-	})
-
-	t.Run("GetSecrets_NilReceiver", func(t *testing.T) {
-		t.Parallel()
-		var obj *PostCardFrozenPayloadData
-		// Should not panic - getters should handle nil receiver gracefully
-		defer func() {
-			if r := recover(); r != nil {
-				t.Errorf("Getter panicked on nil receiver: %v", r)
-			}
-		}()
-		_ = obj.GetSecrets() // Should return zero value
 	})
 
 	t.Run("GetSpentLastMonth", func(t *testing.T) {
@@ -15514,37 +14711,6 @@ func TestSettersMarkExplicitPostCardFrozenPayloadData(t *testing.T) {
 
 		// Act
 		obj.SetObject(fernTestValueObject)
-
-		// Assert - object with explicitly set field can be marshaled/unmarshaled
-		bytes, err := json.Marshal(obj)
-		require.NoError(t, err, "marshaling should succeed for test setup")
-
-		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
-		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
-		if len(bytes) > 0 && bytes[0] == '{' {
-			// JSON object - unmarshal into map
-			var unmarshaled map[string]interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		} else {
-			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
-			var unmarshaled interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		}
-
-		// Note: This does not explicitly assert the presence of a specific JSON field
-		// It verifies that setting a field via setter allows successful JSON round-trip
-	})
-
-	t.Run("SetSecrets_MarksExplicit", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &PostCardFrozenPayloadData{}
-		var fernTestValueSecrets *PostCardFrozenPayloadDataSecrets
-
-		// Act
-		obj.SetSecrets(fernTestValueSecrets)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -16243,283 +15409,6 @@ func TestSettersMarkExplicitPostCardFrozenPayloadDataLimit(t *testing.T) {
 
 		// Act
 		obj.SetFrequency(fernTestValueFrequency)
-
-		// Assert - object with explicitly set field can be marshaled/unmarshaled
-		bytes, err := json.Marshal(obj)
-		require.NoError(t, err, "marshaling should succeed for test setup")
-
-		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
-		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
-		if len(bytes) > 0 && bytes[0] == '{' {
-			// JSON object - unmarshal into map
-			var unmarshaled map[string]interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		} else {
-			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
-			var unmarshaled interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		}
-
-		// Note: This does not explicitly assert the presence of a specific JSON field
-		// It verifies that setting a field via setter allows successful JSON round-trip
-	})
-
-}
-
-func TestSettersPostCardFrozenPayloadDataSecrets(t *testing.T) {
-	t.Run("SetCardNumber", func(t *testing.T) {
-		obj := &PostCardFrozenPayloadDataSecrets{}
-		var fernTestValueCardNumber string
-		obj.SetCardNumber(fernTestValueCardNumber)
-		assert.Equal(t, fernTestValueCardNumber, obj.CardNumber)
-		assert.NotNil(t, obj.explicitFields)
-	})
-
-	t.Run("SetCvc", func(t *testing.T) {
-		obj := &PostCardFrozenPayloadDataSecrets{}
-		var fernTestValueCvc string
-		obj.SetCvc(fernTestValueCvc)
-		assert.Equal(t, fernTestValueCvc, obj.Cvc)
-		assert.NotNil(t, obj.explicitFields)
-	})
-
-	t.Run("SetNameOnCard", func(t *testing.T) {
-		obj := &PostCardFrozenPayloadDataSecrets{}
-		var fernTestValueNameOnCard *string
-		obj.SetNameOnCard(fernTestValueNameOnCard)
-		assert.Equal(t, fernTestValueNameOnCard, obj.NameOnCard)
-		assert.NotNil(t, obj.explicitFields)
-	})
-
-	t.Run("SetPin", func(t *testing.T) {
-		obj := &PostCardFrozenPayloadDataSecrets{}
-		var fernTestValuePin *string
-		obj.SetPin(fernTestValuePin)
-		assert.Equal(t, fernTestValuePin, obj.Pin)
-		assert.NotNil(t, obj.explicitFields)
-	})
-
-}
-
-func TestGettersPostCardFrozenPayloadDataSecrets(t *testing.T) {
-	t.Run("GetCardNumber", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &PostCardFrozenPayloadDataSecrets{}
-		var expected string
-		obj.CardNumber = expected
-
-		// Act & Assert
-		assert.Equal(t, expected, obj.GetCardNumber(), "getter should return the property value")
-	})
-
-	t.Run("GetCardNumber_NilReceiver", func(t *testing.T) {
-		t.Parallel()
-		var obj *PostCardFrozenPayloadDataSecrets
-		// Should not panic - getters should handle nil receiver gracefully
-		defer func() {
-			if r := recover(); r != nil {
-				t.Errorf("Getter panicked on nil receiver: %v", r)
-			}
-		}()
-		_ = obj.GetCardNumber() // Should return zero value
-	})
-
-	t.Run("GetCvc", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &PostCardFrozenPayloadDataSecrets{}
-		var expected string
-		obj.Cvc = expected
-
-		// Act & Assert
-		assert.Equal(t, expected, obj.GetCvc(), "getter should return the property value")
-	})
-
-	t.Run("GetCvc_NilReceiver", func(t *testing.T) {
-		t.Parallel()
-		var obj *PostCardFrozenPayloadDataSecrets
-		// Should not panic - getters should handle nil receiver gracefully
-		defer func() {
-			if r := recover(); r != nil {
-				t.Errorf("Getter panicked on nil receiver: %v", r)
-			}
-		}()
-		_ = obj.GetCvc() // Should return zero value
-	})
-
-	t.Run("GetNameOnCard", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &PostCardFrozenPayloadDataSecrets{}
-		var expected *string
-		obj.NameOnCard = expected
-
-		// Act & Assert
-		assert.Equal(t, expected, obj.GetNameOnCard(), "getter should return the property value")
-	})
-
-	t.Run("GetNameOnCard_NilValue", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &PostCardFrozenPayloadDataSecrets{}
-		obj.NameOnCard = nil
-
-		// Act & Assert
-		assert.Nil(t, obj.GetNameOnCard(), "getter should return nil when property is nil")
-	})
-
-	t.Run("GetNameOnCard_NilReceiver", func(t *testing.T) {
-		t.Parallel()
-		var obj *PostCardFrozenPayloadDataSecrets
-		// Should not panic - getters should handle nil receiver gracefully
-		defer func() {
-			if r := recover(); r != nil {
-				t.Errorf("Getter panicked on nil receiver: %v", r)
-			}
-		}()
-		_ = obj.GetNameOnCard() // Should return zero value
-	})
-
-	t.Run("GetPin", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &PostCardFrozenPayloadDataSecrets{}
-		var expected *string
-		obj.Pin = expected
-
-		// Act & Assert
-		assert.Equal(t, expected, obj.GetPin(), "getter should return the property value")
-	})
-
-	t.Run("GetPin_NilValue", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &PostCardFrozenPayloadDataSecrets{}
-		obj.Pin = nil
-
-		// Act & Assert
-		assert.Nil(t, obj.GetPin(), "getter should return nil when property is nil")
-	})
-
-	t.Run("GetPin_NilReceiver", func(t *testing.T) {
-		t.Parallel()
-		var obj *PostCardFrozenPayloadDataSecrets
-		// Should not panic - getters should handle nil receiver gracefully
-		defer func() {
-			if r := recover(); r != nil {
-				t.Errorf("Getter panicked on nil receiver: %v", r)
-			}
-		}()
-		_ = obj.GetPin() // Should return zero value
-	})
-
-}
-
-func TestSettersMarkExplicitPostCardFrozenPayloadDataSecrets(t *testing.T) {
-	t.Run("SetCardNumber_MarksExplicit", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &PostCardFrozenPayloadDataSecrets{}
-		var fernTestValueCardNumber string
-
-		// Act
-		obj.SetCardNumber(fernTestValueCardNumber)
-
-		// Assert - object with explicitly set field can be marshaled/unmarshaled
-		bytes, err := json.Marshal(obj)
-		require.NoError(t, err, "marshaling should succeed for test setup")
-
-		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
-		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
-		if len(bytes) > 0 && bytes[0] == '{' {
-			// JSON object - unmarshal into map
-			var unmarshaled map[string]interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		} else {
-			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
-			var unmarshaled interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		}
-
-		// Note: This does not explicitly assert the presence of a specific JSON field
-		// It verifies that setting a field via setter allows successful JSON round-trip
-	})
-
-	t.Run("SetCvc_MarksExplicit", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &PostCardFrozenPayloadDataSecrets{}
-		var fernTestValueCvc string
-
-		// Act
-		obj.SetCvc(fernTestValueCvc)
-
-		// Assert - object with explicitly set field can be marshaled/unmarshaled
-		bytes, err := json.Marshal(obj)
-		require.NoError(t, err, "marshaling should succeed for test setup")
-
-		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
-		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
-		if len(bytes) > 0 && bytes[0] == '{' {
-			// JSON object - unmarshal into map
-			var unmarshaled map[string]interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		} else {
-			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
-			var unmarshaled interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		}
-
-		// Note: This does not explicitly assert the presence of a specific JSON field
-		// It verifies that setting a field via setter allows successful JSON round-trip
-	})
-
-	t.Run("SetNameOnCard_MarksExplicit", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &PostCardFrozenPayloadDataSecrets{}
-		var fernTestValueNameOnCard *string
-
-		// Act
-		obj.SetNameOnCard(fernTestValueNameOnCard)
-
-		// Assert - object with explicitly set field can be marshaled/unmarshaled
-		bytes, err := json.Marshal(obj)
-		require.NoError(t, err, "marshaling should succeed for test setup")
-
-		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
-		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
-		if len(bytes) > 0 && bytes[0] == '{' {
-			// JSON object - unmarshal into map
-			var unmarshaled map[string]interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		} else {
-			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
-			var unmarshaled interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		}
-
-		// Note: This does not explicitly assert the presence of a specific JSON field
-		// It verifies that setting a field via setter allows successful JSON round-trip
-	})
-
-	t.Run("SetPin_MarksExplicit", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &PostCardFrozenPayloadDataSecrets{}
-		var fernTestValuePin *string
-
-		// Act
-		obj.SetPin(fernTestValuePin)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -19912,14 +18801,6 @@ func TestSettersPostCardUpdatedPayloadData(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
-	t.Run("SetSecrets", func(t *testing.T) {
-		obj := &PostCardUpdatedPayloadData{}
-		var fernTestValueSecrets *PostCardUpdatedPayloadDataSecrets
-		obj.SetSecrets(fernTestValueSecrets)
-		assert.Equal(t, fernTestValueSecrets, obj.Secrets)
-		assert.NotNil(t, obj.explicitFields)
-	})
-
 	t.Run("SetSpentLastMonth", func(t *testing.T) {
 		obj := &PostCardUpdatedPayloadData{}
 		var fernTestValueSpentLastMonth *int
@@ -20319,39 +19200,6 @@ func TestGettersPostCardUpdatedPayloadData(t *testing.T) {
 			}
 		}()
 		_ = obj.GetObject() // Should return zero value
-	})
-
-	t.Run("GetSecrets", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &PostCardUpdatedPayloadData{}
-		var expected *PostCardUpdatedPayloadDataSecrets
-		obj.Secrets = expected
-
-		// Act & Assert
-		assert.Equal(t, expected, obj.GetSecrets(), "getter should return the property value")
-	})
-
-	t.Run("GetSecrets_NilValue", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &PostCardUpdatedPayloadData{}
-		obj.Secrets = nil
-
-		// Act & Assert
-		assert.Nil(t, obj.GetSecrets(), "getter should return nil when property is nil")
-	})
-
-	t.Run("GetSecrets_NilReceiver", func(t *testing.T) {
-		t.Parallel()
-		var obj *PostCardUpdatedPayloadData
-		// Should not panic - getters should handle nil receiver gracefully
-		defer func() {
-			if r := recover(); r != nil {
-				t.Errorf("Getter panicked on nil receiver: %v", r)
-			}
-		}()
-		_ = obj.GetSecrets() // Should return zero value
 	})
 
 	t.Run("GetSpentLastMonth", func(t *testing.T) {
@@ -20838,37 +19686,6 @@ func TestSettersMarkExplicitPostCardUpdatedPayloadData(t *testing.T) {
 
 		// Act
 		obj.SetObject(fernTestValueObject)
-
-		// Assert - object with explicitly set field can be marshaled/unmarshaled
-		bytes, err := json.Marshal(obj)
-		require.NoError(t, err, "marshaling should succeed for test setup")
-
-		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
-		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
-		if len(bytes) > 0 && bytes[0] == '{' {
-			// JSON object - unmarshal into map
-			var unmarshaled map[string]interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		} else {
-			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
-			var unmarshaled interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		}
-
-		// Note: This does not explicitly assert the presence of a specific JSON field
-		// It verifies that setting a field via setter allows successful JSON round-trip
-	})
-
-	t.Run("SetSecrets_MarksExplicit", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &PostCardUpdatedPayloadData{}
-		var fernTestValueSecrets *PostCardUpdatedPayloadDataSecrets
-
-		// Act
-		obj.SetSecrets(fernTestValueSecrets)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -21592,283 +20409,6 @@ func TestSettersMarkExplicitPostCardUpdatedPayloadDataLimit(t *testing.T) {
 
 }
 
-func TestSettersPostCardUpdatedPayloadDataSecrets(t *testing.T) {
-	t.Run("SetCardNumber", func(t *testing.T) {
-		obj := &PostCardUpdatedPayloadDataSecrets{}
-		var fernTestValueCardNumber string
-		obj.SetCardNumber(fernTestValueCardNumber)
-		assert.Equal(t, fernTestValueCardNumber, obj.CardNumber)
-		assert.NotNil(t, obj.explicitFields)
-	})
-
-	t.Run("SetCvc", func(t *testing.T) {
-		obj := &PostCardUpdatedPayloadDataSecrets{}
-		var fernTestValueCvc string
-		obj.SetCvc(fernTestValueCvc)
-		assert.Equal(t, fernTestValueCvc, obj.Cvc)
-		assert.NotNil(t, obj.explicitFields)
-	})
-
-	t.Run("SetNameOnCard", func(t *testing.T) {
-		obj := &PostCardUpdatedPayloadDataSecrets{}
-		var fernTestValueNameOnCard *string
-		obj.SetNameOnCard(fernTestValueNameOnCard)
-		assert.Equal(t, fernTestValueNameOnCard, obj.NameOnCard)
-		assert.NotNil(t, obj.explicitFields)
-	})
-
-	t.Run("SetPin", func(t *testing.T) {
-		obj := &PostCardUpdatedPayloadDataSecrets{}
-		var fernTestValuePin *string
-		obj.SetPin(fernTestValuePin)
-		assert.Equal(t, fernTestValuePin, obj.Pin)
-		assert.NotNil(t, obj.explicitFields)
-	})
-
-}
-
-func TestGettersPostCardUpdatedPayloadDataSecrets(t *testing.T) {
-	t.Run("GetCardNumber", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &PostCardUpdatedPayloadDataSecrets{}
-		var expected string
-		obj.CardNumber = expected
-
-		// Act & Assert
-		assert.Equal(t, expected, obj.GetCardNumber(), "getter should return the property value")
-	})
-
-	t.Run("GetCardNumber_NilReceiver", func(t *testing.T) {
-		t.Parallel()
-		var obj *PostCardUpdatedPayloadDataSecrets
-		// Should not panic - getters should handle nil receiver gracefully
-		defer func() {
-			if r := recover(); r != nil {
-				t.Errorf("Getter panicked on nil receiver: %v", r)
-			}
-		}()
-		_ = obj.GetCardNumber() // Should return zero value
-	})
-
-	t.Run("GetCvc", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &PostCardUpdatedPayloadDataSecrets{}
-		var expected string
-		obj.Cvc = expected
-
-		// Act & Assert
-		assert.Equal(t, expected, obj.GetCvc(), "getter should return the property value")
-	})
-
-	t.Run("GetCvc_NilReceiver", func(t *testing.T) {
-		t.Parallel()
-		var obj *PostCardUpdatedPayloadDataSecrets
-		// Should not panic - getters should handle nil receiver gracefully
-		defer func() {
-			if r := recover(); r != nil {
-				t.Errorf("Getter panicked on nil receiver: %v", r)
-			}
-		}()
-		_ = obj.GetCvc() // Should return zero value
-	})
-
-	t.Run("GetNameOnCard", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &PostCardUpdatedPayloadDataSecrets{}
-		var expected *string
-		obj.NameOnCard = expected
-
-		// Act & Assert
-		assert.Equal(t, expected, obj.GetNameOnCard(), "getter should return the property value")
-	})
-
-	t.Run("GetNameOnCard_NilValue", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &PostCardUpdatedPayloadDataSecrets{}
-		obj.NameOnCard = nil
-
-		// Act & Assert
-		assert.Nil(t, obj.GetNameOnCard(), "getter should return nil when property is nil")
-	})
-
-	t.Run("GetNameOnCard_NilReceiver", func(t *testing.T) {
-		t.Parallel()
-		var obj *PostCardUpdatedPayloadDataSecrets
-		// Should not panic - getters should handle nil receiver gracefully
-		defer func() {
-			if r := recover(); r != nil {
-				t.Errorf("Getter panicked on nil receiver: %v", r)
-			}
-		}()
-		_ = obj.GetNameOnCard() // Should return zero value
-	})
-
-	t.Run("GetPin", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &PostCardUpdatedPayloadDataSecrets{}
-		var expected *string
-		obj.Pin = expected
-
-		// Act & Assert
-		assert.Equal(t, expected, obj.GetPin(), "getter should return the property value")
-	})
-
-	t.Run("GetPin_NilValue", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &PostCardUpdatedPayloadDataSecrets{}
-		obj.Pin = nil
-
-		// Act & Assert
-		assert.Nil(t, obj.GetPin(), "getter should return nil when property is nil")
-	})
-
-	t.Run("GetPin_NilReceiver", func(t *testing.T) {
-		t.Parallel()
-		var obj *PostCardUpdatedPayloadDataSecrets
-		// Should not panic - getters should handle nil receiver gracefully
-		defer func() {
-			if r := recover(); r != nil {
-				t.Errorf("Getter panicked on nil receiver: %v", r)
-			}
-		}()
-		_ = obj.GetPin() // Should return zero value
-	})
-
-}
-
-func TestSettersMarkExplicitPostCardUpdatedPayloadDataSecrets(t *testing.T) {
-	t.Run("SetCardNumber_MarksExplicit", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &PostCardUpdatedPayloadDataSecrets{}
-		var fernTestValueCardNumber string
-
-		// Act
-		obj.SetCardNumber(fernTestValueCardNumber)
-
-		// Assert - object with explicitly set field can be marshaled/unmarshaled
-		bytes, err := json.Marshal(obj)
-		require.NoError(t, err, "marshaling should succeed for test setup")
-
-		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
-		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
-		if len(bytes) > 0 && bytes[0] == '{' {
-			// JSON object - unmarshal into map
-			var unmarshaled map[string]interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		} else {
-			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
-			var unmarshaled interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		}
-
-		// Note: This does not explicitly assert the presence of a specific JSON field
-		// It verifies that setting a field via setter allows successful JSON round-trip
-	})
-
-	t.Run("SetCvc_MarksExplicit", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &PostCardUpdatedPayloadDataSecrets{}
-		var fernTestValueCvc string
-
-		// Act
-		obj.SetCvc(fernTestValueCvc)
-
-		// Assert - object with explicitly set field can be marshaled/unmarshaled
-		bytes, err := json.Marshal(obj)
-		require.NoError(t, err, "marshaling should succeed for test setup")
-
-		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
-		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
-		if len(bytes) > 0 && bytes[0] == '{' {
-			// JSON object - unmarshal into map
-			var unmarshaled map[string]interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		} else {
-			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
-			var unmarshaled interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		}
-
-		// Note: This does not explicitly assert the presence of a specific JSON field
-		// It verifies that setting a field via setter allows successful JSON round-trip
-	})
-
-	t.Run("SetNameOnCard_MarksExplicit", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &PostCardUpdatedPayloadDataSecrets{}
-		var fernTestValueNameOnCard *string
-
-		// Act
-		obj.SetNameOnCard(fernTestValueNameOnCard)
-
-		// Assert - object with explicitly set field can be marshaled/unmarshaled
-		bytes, err := json.Marshal(obj)
-		require.NoError(t, err, "marshaling should succeed for test setup")
-
-		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
-		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
-		if len(bytes) > 0 && bytes[0] == '{' {
-			// JSON object - unmarshal into map
-			var unmarshaled map[string]interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		} else {
-			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
-			var unmarshaled interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		}
-
-		// Note: This does not explicitly assert the presence of a specific JSON field
-		// It verifies that setting a field via setter allows successful JSON round-trip
-	})
-
-	t.Run("SetPin_MarksExplicit", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &PostCardUpdatedPayloadDataSecrets{}
-		var fernTestValuePin *string
-
-		// Act
-		obj.SetPin(fernTestValuePin)
-
-		// Assert - object with explicitly set field can be marshaled/unmarshaled
-		bytes, err := json.Marshal(obj)
-		require.NoError(t, err, "marshaling should succeed for test setup")
-
-		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
-		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
-		if len(bytes) > 0 && bytes[0] == '{' {
-			// JSON object - unmarshal into map
-			var unmarshaled map[string]interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		} else {
-			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
-			var unmarshaled interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		}
-
-		// Note: This does not explicitly assert the presence of a specific JSON field
-		// It verifies that setting a field via setter allows successful JSON round-trip
-	})
-
-}
-
 func TestSettersRetrieveCardsResponse(t *testing.T) {
 	t.Run("SetBilling", func(t *testing.T) {
 		obj := &RetrieveCardsResponse{}
@@ -21963,14 +20503,6 @@ func TestSettersRetrieveCardsResponse(t *testing.T) {
 		var fernTestValueObject RetrieveCardsResponseObject
 		obj.SetObject(fernTestValueObject)
 		assert.Equal(t, fernTestValueObject, obj.Object)
-		assert.NotNil(t, obj.explicitFields)
-	})
-
-	t.Run("SetSecrets", func(t *testing.T) {
-		obj := &RetrieveCardsResponse{}
-		var fernTestValueSecrets *RetrieveCardsResponseSecrets
-		obj.SetSecrets(fernTestValueSecrets)
-		assert.Equal(t, fernTestValueSecrets, obj.Secrets)
 		assert.NotNil(t, obj.explicitFields)
 	})
 
@@ -22373,39 +20905,6 @@ func TestGettersRetrieveCardsResponse(t *testing.T) {
 			}
 		}()
 		_ = obj.GetObject() // Should return zero value
-	})
-
-	t.Run("GetSecrets", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &RetrieveCardsResponse{}
-		var expected *RetrieveCardsResponseSecrets
-		obj.Secrets = expected
-
-		// Act & Assert
-		assert.Equal(t, expected, obj.GetSecrets(), "getter should return the property value")
-	})
-
-	t.Run("GetSecrets_NilValue", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &RetrieveCardsResponse{}
-		obj.Secrets = nil
-
-		// Act & Assert
-		assert.Nil(t, obj.GetSecrets(), "getter should return nil when property is nil")
-	})
-
-	t.Run("GetSecrets_NilReceiver", func(t *testing.T) {
-		t.Parallel()
-		var obj *RetrieveCardsResponse
-		// Should not panic - getters should handle nil receiver gracefully
-		defer func() {
-			if r := recover(); r != nil {
-				t.Errorf("Getter panicked on nil receiver: %v", r)
-			}
-		}()
-		_ = obj.GetSecrets() // Should return zero value
 	})
 
 	t.Run("GetSpentLastMonth", func(t *testing.T) {
@@ -22892,37 +21391,6 @@ func TestSettersMarkExplicitRetrieveCardsResponse(t *testing.T) {
 
 		// Act
 		obj.SetObject(fernTestValueObject)
-
-		// Assert - object with explicitly set field can be marshaled/unmarshaled
-		bytes, err := json.Marshal(obj)
-		require.NoError(t, err, "marshaling should succeed for test setup")
-
-		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
-		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
-		if len(bytes) > 0 && bytes[0] == '{' {
-			// JSON object - unmarshal into map
-			var unmarshaled map[string]interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		} else {
-			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
-			var unmarshaled interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		}
-
-		// Note: This does not explicitly assert the presence of a specific JSON field
-		// It verifies that setting a field via setter allows successful JSON round-trip
-	})
-
-	t.Run("SetSecrets_MarksExplicit", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &RetrieveCardsResponse{}
-		var fernTestValueSecrets *RetrieveCardsResponseSecrets
-
-		// Act
-		obj.SetSecrets(fernTestValueSecrets)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -23621,283 +22089,6 @@ func TestSettersMarkExplicitRetrieveCardsResponseLimit(t *testing.T) {
 
 		// Act
 		obj.SetFrequency(fernTestValueFrequency)
-
-		// Assert - object with explicitly set field can be marshaled/unmarshaled
-		bytes, err := json.Marshal(obj)
-		require.NoError(t, err, "marshaling should succeed for test setup")
-
-		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
-		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
-		if len(bytes) > 0 && bytes[0] == '{' {
-			// JSON object - unmarshal into map
-			var unmarshaled map[string]interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		} else {
-			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
-			var unmarshaled interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		}
-
-		// Note: This does not explicitly assert the presence of a specific JSON field
-		// It verifies that setting a field via setter allows successful JSON round-trip
-	})
-
-}
-
-func TestSettersRetrieveCardsResponseSecrets(t *testing.T) {
-	t.Run("SetCardNumber", func(t *testing.T) {
-		obj := &RetrieveCardsResponseSecrets{}
-		var fernTestValueCardNumber string
-		obj.SetCardNumber(fernTestValueCardNumber)
-		assert.Equal(t, fernTestValueCardNumber, obj.CardNumber)
-		assert.NotNil(t, obj.explicitFields)
-	})
-
-	t.Run("SetCvc", func(t *testing.T) {
-		obj := &RetrieveCardsResponseSecrets{}
-		var fernTestValueCvc string
-		obj.SetCvc(fernTestValueCvc)
-		assert.Equal(t, fernTestValueCvc, obj.Cvc)
-		assert.NotNil(t, obj.explicitFields)
-	})
-
-	t.Run("SetNameOnCard", func(t *testing.T) {
-		obj := &RetrieveCardsResponseSecrets{}
-		var fernTestValueNameOnCard *string
-		obj.SetNameOnCard(fernTestValueNameOnCard)
-		assert.Equal(t, fernTestValueNameOnCard, obj.NameOnCard)
-		assert.NotNil(t, obj.explicitFields)
-	})
-
-	t.Run("SetPin", func(t *testing.T) {
-		obj := &RetrieveCardsResponseSecrets{}
-		var fernTestValuePin *string
-		obj.SetPin(fernTestValuePin)
-		assert.Equal(t, fernTestValuePin, obj.Pin)
-		assert.NotNil(t, obj.explicitFields)
-	})
-
-}
-
-func TestGettersRetrieveCardsResponseSecrets(t *testing.T) {
-	t.Run("GetCardNumber", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &RetrieveCardsResponseSecrets{}
-		var expected string
-		obj.CardNumber = expected
-
-		// Act & Assert
-		assert.Equal(t, expected, obj.GetCardNumber(), "getter should return the property value")
-	})
-
-	t.Run("GetCardNumber_NilReceiver", func(t *testing.T) {
-		t.Parallel()
-		var obj *RetrieveCardsResponseSecrets
-		// Should not panic - getters should handle nil receiver gracefully
-		defer func() {
-			if r := recover(); r != nil {
-				t.Errorf("Getter panicked on nil receiver: %v", r)
-			}
-		}()
-		_ = obj.GetCardNumber() // Should return zero value
-	})
-
-	t.Run("GetCvc", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &RetrieveCardsResponseSecrets{}
-		var expected string
-		obj.Cvc = expected
-
-		// Act & Assert
-		assert.Equal(t, expected, obj.GetCvc(), "getter should return the property value")
-	})
-
-	t.Run("GetCvc_NilReceiver", func(t *testing.T) {
-		t.Parallel()
-		var obj *RetrieveCardsResponseSecrets
-		// Should not panic - getters should handle nil receiver gracefully
-		defer func() {
-			if r := recover(); r != nil {
-				t.Errorf("Getter panicked on nil receiver: %v", r)
-			}
-		}()
-		_ = obj.GetCvc() // Should return zero value
-	})
-
-	t.Run("GetNameOnCard", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &RetrieveCardsResponseSecrets{}
-		var expected *string
-		obj.NameOnCard = expected
-
-		// Act & Assert
-		assert.Equal(t, expected, obj.GetNameOnCard(), "getter should return the property value")
-	})
-
-	t.Run("GetNameOnCard_NilValue", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &RetrieveCardsResponseSecrets{}
-		obj.NameOnCard = nil
-
-		// Act & Assert
-		assert.Nil(t, obj.GetNameOnCard(), "getter should return nil when property is nil")
-	})
-
-	t.Run("GetNameOnCard_NilReceiver", func(t *testing.T) {
-		t.Parallel()
-		var obj *RetrieveCardsResponseSecrets
-		// Should not panic - getters should handle nil receiver gracefully
-		defer func() {
-			if r := recover(); r != nil {
-				t.Errorf("Getter panicked on nil receiver: %v", r)
-			}
-		}()
-		_ = obj.GetNameOnCard() // Should return zero value
-	})
-
-	t.Run("GetPin", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &RetrieveCardsResponseSecrets{}
-		var expected *string
-		obj.Pin = expected
-
-		// Act & Assert
-		assert.Equal(t, expected, obj.GetPin(), "getter should return the property value")
-	})
-
-	t.Run("GetPin_NilValue", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &RetrieveCardsResponseSecrets{}
-		obj.Pin = nil
-
-		// Act & Assert
-		assert.Nil(t, obj.GetPin(), "getter should return nil when property is nil")
-	})
-
-	t.Run("GetPin_NilReceiver", func(t *testing.T) {
-		t.Parallel()
-		var obj *RetrieveCardsResponseSecrets
-		// Should not panic - getters should handle nil receiver gracefully
-		defer func() {
-			if r := recover(); r != nil {
-				t.Errorf("Getter panicked on nil receiver: %v", r)
-			}
-		}()
-		_ = obj.GetPin() // Should return zero value
-	})
-
-}
-
-func TestSettersMarkExplicitRetrieveCardsResponseSecrets(t *testing.T) {
-	t.Run("SetCardNumber_MarksExplicit", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &RetrieveCardsResponseSecrets{}
-		var fernTestValueCardNumber string
-
-		// Act
-		obj.SetCardNumber(fernTestValueCardNumber)
-
-		// Assert - object with explicitly set field can be marshaled/unmarshaled
-		bytes, err := json.Marshal(obj)
-		require.NoError(t, err, "marshaling should succeed for test setup")
-
-		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
-		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
-		if len(bytes) > 0 && bytes[0] == '{' {
-			// JSON object - unmarshal into map
-			var unmarshaled map[string]interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		} else {
-			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
-			var unmarshaled interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		}
-
-		// Note: This does not explicitly assert the presence of a specific JSON field
-		// It verifies that setting a field via setter allows successful JSON round-trip
-	})
-
-	t.Run("SetCvc_MarksExplicit", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &RetrieveCardsResponseSecrets{}
-		var fernTestValueCvc string
-
-		// Act
-		obj.SetCvc(fernTestValueCvc)
-
-		// Assert - object with explicitly set field can be marshaled/unmarshaled
-		bytes, err := json.Marshal(obj)
-		require.NoError(t, err, "marshaling should succeed for test setup")
-
-		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
-		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
-		if len(bytes) > 0 && bytes[0] == '{' {
-			// JSON object - unmarshal into map
-			var unmarshaled map[string]interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		} else {
-			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
-			var unmarshaled interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		}
-
-		// Note: This does not explicitly assert the presence of a specific JSON field
-		// It verifies that setting a field via setter allows successful JSON round-trip
-	})
-
-	t.Run("SetNameOnCard_MarksExplicit", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &RetrieveCardsResponseSecrets{}
-		var fernTestValueNameOnCard *string
-
-		// Act
-		obj.SetNameOnCard(fernTestValueNameOnCard)
-
-		// Assert - object with explicitly set field can be marshaled/unmarshaled
-		bytes, err := json.Marshal(obj)
-		require.NoError(t, err, "marshaling should succeed for test setup")
-
-		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
-		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
-		if len(bytes) > 0 && bytes[0] == '{' {
-			// JSON object - unmarshal into map
-			var unmarshaled map[string]interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		} else {
-			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
-			var unmarshaled interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		}
-
-		// Note: This does not explicitly assert the presence of a specific JSON field
-		// It verifies that setting a field via setter allows successful JSON round-trip
-	})
-
-	t.Run("SetPin_MarksExplicit", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &RetrieveCardsResponseSecrets{}
-		var fernTestValuePin *string
-
-		// Act
-		obj.SetPin(fernTestValuePin)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -24718,14 +22909,6 @@ func TestSettersUpdateCardsResponse(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
-	t.Run("SetSecrets", func(t *testing.T) {
-		obj := &UpdateCardsResponse{}
-		var fernTestValueSecrets *UpdateCardsResponseSecrets
-		obj.SetSecrets(fernTestValueSecrets)
-		assert.Equal(t, fernTestValueSecrets, obj.Secrets)
-		assert.NotNil(t, obj.explicitFields)
-	})
-
 	t.Run("SetSpentLastMonth", func(t *testing.T) {
 		obj := &UpdateCardsResponse{}
 		var fernTestValueSpentLastMonth *int
@@ -25125,39 +23308,6 @@ func TestGettersUpdateCardsResponse(t *testing.T) {
 			}
 		}()
 		_ = obj.GetObject() // Should return zero value
-	})
-
-	t.Run("GetSecrets", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &UpdateCardsResponse{}
-		var expected *UpdateCardsResponseSecrets
-		obj.Secrets = expected
-
-		// Act & Assert
-		assert.Equal(t, expected, obj.GetSecrets(), "getter should return the property value")
-	})
-
-	t.Run("GetSecrets_NilValue", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &UpdateCardsResponse{}
-		obj.Secrets = nil
-
-		// Act & Assert
-		assert.Nil(t, obj.GetSecrets(), "getter should return nil when property is nil")
-	})
-
-	t.Run("GetSecrets_NilReceiver", func(t *testing.T) {
-		t.Parallel()
-		var obj *UpdateCardsResponse
-		// Should not panic - getters should handle nil receiver gracefully
-		defer func() {
-			if r := recover(); r != nil {
-				t.Errorf("Getter panicked on nil receiver: %v", r)
-			}
-		}()
-		_ = obj.GetSecrets() // Should return zero value
 	})
 
 	t.Run("GetSpentLastMonth", func(t *testing.T) {
@@ -25644,37 +23794,6 @@ func TestSettersMarkExplicitUpdateCardsResponse(t *testing.T) {
 
 		// Act
 		obj.SetObject(fernTestValueObject)
-
-		// Assert - object with explicitly set field can be marshaled/unmarshaled
-		bytes, err := json.Marshal(obj)
-		require.NoError(t, err, "marshaling should succeed for test setup")
-
-		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
-		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
-		if len(bytes) > 0 && bytes[0] == '{' {
-			// JSON object - unmarshal into map
-			var unmarshaled map[string]interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		} else {
-			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
-			var unmarshaled interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		}
-
-		// Note: This does not explicitly assert the presence of a specific JSON field
-		// It verifies that setting a field via setter allows successful JSON round-trip
-	})
-
-	t.Run("SetSecrets_MarksExplicit", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &UpdateCardsResponse{}
-		var fernTestValueSecrets *UpdateCardsResponseSecrets
-
-		// Act
-		obj.SetSecrets(fernTestValueSecrets)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -26398,283 +24517,6 @@ func TestSettersMarkExplicitUpdateCardsResponseLimit(t *testing.T) {
 
 }
 
-func TestSettersUpdateCardsResponseSecrets(t *testing.T) {
-	t.Run("SetCardNumber", func(t *testing.T) {
-		obj := &UpdateCardsResponseSecrets{}
-		var fernTestValueCardNumber string
-		obj.SetCardNumber(fernTestValueCardNumber)
-		assert.Equal(t, fernTestValueCardNumber, obj.CardNumber)
-		assert.NotNil(t, obj.explicitFields)
-	})
-
-	t.Run("SetCvc", func(t *testing.T) {
-		obj := &UpdateCardsResponseSecrets{}
-		var fernTestValueCvc string
-		obj.SetCvc(fernTestValueCvc)
-		assert.Equal(t, fernTestValueCvc, obj.Cvc)
-		assert.NotNil(t, obj.explicitFields)
-	})
-
-	t.Run("SetNameOnCard", func(t *testing.T) {
-		obj := &UpdateCardsResponseSecrets{}
-		var fernTestValueNameOnCard *string
-		obj.SetNameOnCard(fernTestValueNameOnCard)
-		assert.Equal(t, fernTestValueNameOnCard, obj.NameOnCard)
-		assert.NotNil(t, obj.explicitFields)
-	})
-
-	t.Run("SetPin", func(t *testing.T) {
-		obj := &UpdateCardsResponseSecrets{}
-		var fernTestValuePin *string
-		obj.SetPin(fernTestValuePin)
-		assert.Equal(t, fernTestValuePin, obj.Pin)
-		assert.NotNil(t, obj.explicitFields)
-	})
-
-}
-
-func TestGettersUpdateCardsResponseSecrets(t *testing.T) {
-	t.Run("GetCardNumber", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &UpdateCardsResponseSecrets{}
-		var expected string
-		obj.CardNumber = expected
-
-		// Act & Assert
-		assert.Equal(t, expected, obj.GetCardNumber(), "getter should return the property value")
-	})
-
-	t.Run("GetCardNumber_NilReceiver", func(t *testing.T) {
-		t.Parallel()
-		var obj *UpdateCardsResponseSecrets
-		// Should not panic - getters should handle nil receiver gracefully
-		defer func() {
-			if r := recover(); r != nil {
-				t.Errorf("Getter panicked on nil receiver: %v", r)
-			}
-		}()
-		_ = obj.GetCardNumber() // Should return zero value
-	})
-
-	t.Run("GetCvc", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &UpdateCardsResponseSecrets{}
-		var expected string
-		obj.Cvc = expected
-
-		// Act & Assert
-		assert.Equal(t, expected, obj.GetCvc(), "getter should return the property value")
-	})
-
-	t.Run("GetCvc_NilReceiver", func(t *testing.T) {
-		t.Parallel()
-		var obj *UpdateCardsResponseSecrets
-		// Should not panic - getters should handle nil receiver gracefully
-		defer func() {
-			if r := recover(); r != nil {
-				t.Errorf("Getter panicked on nil receiver: %v", r)
-			}
-		}()
-		_ = obj.GetCvc() // Should return zero value
-	})
-
-	t.Run("GetNameOnCard", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &UpdateCardsResponseSecrets{}
-		var expected *string
-		obj.NameOnCard = expected
-
-		// Act & Assert
-		assert.Equal(t, expected, obj.GetNameOnCard(), "getter should return the property value")
-	})
-
-	t.Run("GetNameOnCard_NilValue", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &UpdateCardsResponseSecrets{}
-		obj.NameOnCard = nil
-
-		// Act & Assert
-		assert.Nil(t, obj.GetNameOnCard(), "getter should return nil when property is nil")
-	})
-
-	t.Run("GetNameOnCard_NilReceiver", func(t *testing.T) {
-		t.Parallel()
-		var obj *UpdateCardsResponseSecrets
-		// Should not panic - getters should handle nil receiver gracefully
-		defer func() {
-			if r := recover(); r != nil {
-				t.Errorf("Getter panicked on nil receiver: %v", r)
-			}
-		}()
-		_ = obj.GetNameOnCard() // Should return zero value
-	})
-
-	t.Run("GetPin", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &UpdateCardsResponseSecrets{}
-		var expected *string
-		obj.Pin = expected
-
-		// Act & Assert
-		assert.Equal(t, expected, obj.GetPin(), "getter should return the property value")
-	})
-
-	t.Run("GetPin_NilValue", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &UpdateCardsResponseSecrets{}
-		obj.Pin = nil
-
-		// Act & Assert
-		assert.Nil(t, obj.GetPin(), "getter should return nil when property is nil")
-	})
-
-	t.Run("GetPin_NilReceiver", func(t *testing.T) {
-		t.Parallel()
-		var obj *UpdateCardsResponseSecrets
-		// Should not panic - getters should handle nil receiver gracefully
-		defer func() {
-			if r := recover(); r != nil {
-				t.Errorf("Getter panicked on nil receiver: %v", r)
-			}
-		}()
-		_ = obj.GetPin() // Should return zero value
-	})
-
-}
-
-func TestSettersMarkExplicitUpdateCardsResponseSecrets(t *testing.T) {
-	t.Run("SetCardNumber_MarksExplicit", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &UpdateCardsResponseSecrets{}
-		var fernTestValueCardNumber string
-
-		// Act
-		obj.SetCardNumber(fernTestValueCardNumber)
-
-		// Assert - object with explicitly set field can be marshaled/unmarshaled
-		bytes, err := json.Marshal(obj)
-		require.NoError(t, err, "marshaling should succeed for test setup")
-
-		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
-		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
-		if len(bytes) > 0 && bytes[0] == '{' {
-			// JSON object - unmarshal into map
-			var unmarshaled map[string]interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		} else {
-			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
-			var unmarshaled interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		}
-
-		// Note: This does not explicitly assert the presence of a specific JSON field
-		// It verifies that setting a field via setter allows successful JSON round-trip
-	})
-
-	t.Run("SetCvc_MarksExplicit", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &UpdateCardsResponseSecrets{}
-		var fernTestValueCvc string
-
-		// Act
-		obj.SetCvc(fernTestValueCvc)
-
-		// Assert - object with explicitly set field can be marshaled/unmarshaled
-		bytes, err := json.Marshal(obj)
-		require.NoError(t, err, "marshaling should succeed for test setup")
-
-		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
-		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
-		if len(bytes) > 0 && bytes[0] == '{' {
-			// JSON object - unmarshal into map
-			var unmarshaled map[string]interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		} else {
-			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
-			var unmarshaled interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		}
-
-		// Note: This does not explicitly assert the presence of a specific JSON field
-		// It verifies that setting a field via setter allows successful JSON round-trip
-	})
-
-	t.Run("SetNameOnCard_MarksExplicit", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &UpdateCardsResponseSecrets{}
-		var fernTestValueNameOnCard *string
-
-		// Act
-		obj.SetNameOnCard(fernTestValueNameOnCard)
-
-		// Assert - object with explicitly set field can be marshaled/unmarshaled
-		bytes, err := json.Marshal(obj)
-		require.NoError(t, err, "marshaling should succeed for test setup")
-
-		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
-		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
-		if len(bytes) > 0 && bytes[0] == '{' {
-			// JSON object - unmarshal into map
-			var unmarshaled map[string]interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		} else {
-			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
-			var unmarshaled interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		}
-
-		// Note: This does not explicitly assert the presence of a specific JSON field
-		// It verifies that setting a field via setter allows successful JSON round-trip
-	})
-
-	t.Run("SetPin_MarksExplicit", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &UpdateCardsResponseSecrets{}
-		var fernTestValuePin *string
-
-		// Act
-		obj.SetPin(fernTestValuePin)
-
-		// Assert - object with explicitly set field can be marshaled/unmarshaled
-		bytes, err := json.Marshal(obj)
-		require.NoError(t, err, "marshaling should succeed for test setup")
-
-		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
-		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
-		if len(bytes) > 0 && bytes[0] == '{' {
-			// JSON object - unmarshal into map
-			var unmarshaled map[string]interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		} else {
-			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
-			var unmarshaled interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		}
-
-		// Note: This does not explicitly assert the presence of a specific JSON field
-		// It verifies that setting a field via setter allows successful JSON round-trip
-	})
-
-}
-
 func TestSettersUpdateCardsRequest(t *testing.T) {
 	t.Run("SetID", func(t *testing.T) {
 		obj := &UpdateCardsRequest{}
@@ -26729,14 +24571,6 @@ func TestSettersUpdateCardsRequest(t *testing.T) {
 		var fernTestValueName *string
 		obj.SetName(fernTestValueName)
 		assert.Equal(t, fernTestValueName, obj.Name)
-		assert.NotNil(t, obj.explicitFields)
-	})
-
-	t.Run("SetPin", func(t *testing.T) {
-		obj := &UpdateCardsRequest{}
-		var fernTestValuePin *string
-		obj.SetPin(fernTestValuePin)
-		assert.Equal(t, fernTestValuePin, obj.Pin)
 		assert.NotNil(t, obj.explicitFields)
 	})
 
@@ -26985,37 +24819,6 @@ func TestSettersMarkExplicitUpdateCardsRequest(t *testing.T) {
 
 		// Act
 		obj.SetName(fernTestValueName)
-
-		// Assert - object with explicitly set field can be marshaled/unmarshaled
-		bytes, err := json.Marshal(obj)
-		require.NoError(t, err, "marshaling should succeed for test setup")
-
-		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
-		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
-		if len(bytes) > 0 && bytes[0] == '{' {
-			// JSON object - unmarshal into map
-			var unmarshaled map[string]interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		} else {
-			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
-			var unmarshaled interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		}
-
-		// Note: This does not explicitly assert the presence of a specific JSON field
-		// It verifies that setting a field via setter allows successful JSON round-trip
-	})
-
-	t.Run("SetPin_MarksExplicit", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &UpdateCardsRequest{}
-		var fernTestValuePin *string
-
-		// Act
-		obj.SetPin(fernTestValuePin)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -27392,11 +25195,11 @@ func TestJSONMarshalingCreateCardsResponseLimit(t *testing.T) {
 	})
 }
 
-func TestJSONMarshalingCreateCardsResponseSecrets(t *testing.T) {
+func TestJSONMarshalingCreateSessionCardsResponse(t *testing.T) {
 	t.Run("MarshalUnmarshal", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &CreateCardsResponseSecrets{}
+		obj := &CreateSessionCardsResponse{}
 
 		// Act - Marshal to JSON
 		data, err := json.Marshal(obj)
@@ -27405,21 +25208,54 @@ func TestJSONMarshalingCreateCardsResponseSecrets(t *testing.T) {
 		assert.NotEmpty(t, data, "marshaled data should not be empty")
 
 		// Unmarshal back and verify round-trip
-		var unmarshaled CreateCardsResponseSecrets
+		var unmarshaled CreateSessionCardsResponse
 		err = json.Unmarshal(data, &unmarshaled)
 		assert.NoError(t, err, "round-trip unmarshal should succeed")
 	})
 
 	t.Run("UnmarshalInvalidJSON", func(t *testing.T) {
 		t.Parallel()
-		var obj CreateCardsResponseSecrets
+		var obj CreateSessionCardsResponse
 		err := json.Unmarshal([]byte(`{invalid json}`), &obj)
 		assert.Error(t, err, "unmarshaling invalid JSON should return an error")
 	})
 
 	t.Run("UnmarshalEmptyObject", func(t *testing.T) {
 		t.Parallel()
-		var obj CreateCardsResponseSecrets
+		var obj CreateSessionCardsResponse
+		err := json.Unmarshal([]byte(`{}`), &obj)
+		assert.NoError(t, err, "unmarshaling empty object should succeed")
+	})
+}
+
+func TestJSONMarshalingCreateSessionCardsResponseSession(t *testing.T) {
+	t.Run("MarshalUnmarshal", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateSessionCardsResponseSession{}
+
+		// Act - Marshal to JSON
+		data, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed")
+		assert.NotNil(t, data, "marshaled data should not be nil")
+		assert.NotEmpty(t, data, "marshaled data should not be empty")
+
+		// Unmarshal back and verify round-trip
+		var unmarshaled CreateSessionCardsResponseSession
+		err = json.Unmarshal(data, &unmarshaled)
+		assert.NoError(t, err, "round-trip unmarshal should succeed")
+	})
+
+	t.Run("UnmarshalInvalidJSON", func(t *testing.T) {
+		t.Parallel()
+		var obj CreateSessionCardsResponseSession
+		err := json.Unmarshal([]byte(`{invalid json}`), &obj)
+		assert.Error(t, err, "unmarshaling invalid JSON should return an error")
+	})
+
+	t.Run("UnmarshalEmptyObject", func(t *testing.T) {
+		t.Parallel()
+		var obj CreateSessionCardsResponseSession
 		err := json.Unmarshal([]byte(`{}`), &obj)
 		assert.NoError(t, err, "unmarshaling empty object should succeed")
 	})
@@ -27552,39 +25388,6 @@ func TestJSONMarshalingListCardsResponseDataItemLimit(t *testing.T) {
 	t.Run("UnmarshalEmptyObject", func(t *testing.T) {
 		t.Parallel()
 		var obj ListCardsResponseDataItemLimit
-		err := json.Unmarshal([]byte(`{}`), &obj)
-		assert.NoError(t, err, "unmarshaling empty object should succeed")
-	})
-}
-
-func TestJSONMarshalingListCardsResponseDataItemSecrets(t *testing.T) {
-	t.Run("MarshalUnmarshal", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &ListCardsResponseDataItemSecrets{}
-
-		// Act - Marshal to JSON
-		data, err := json.Marshal(obj)
-		require.NoError(t, err, "marshaling should succeed")
-		assert.NotNil(t, data, "marshaled data should not be nil")
-		assert.NotEmpty(t, data, "marshaled data should not be empty")
-
-		// Unmarshal back and verify round-trip
-		var unmarshaled ListCardsResponseDataItemSecrets
-		err = json.Unmarshal(data, &unmarshaled)
-		assert.NoError(t, err, "round-trip unmarshal should succeed")
-	})
-
-	t.Run("UnmarshalInvalidJSON", func(t *testing.T) {
-		t.Parallel()
-		var obj ListCardsResponseDataItemSecrets
-		err := json.Unmarshal([]byte(`{invalid json}`), &obj)
-		assert.Error(t, err, "unmarshaling invalid JSON should return an error")
-	})
-
-	t.Run("UnmarshalEmptyObject", func(t *testing.T) {
-		t.Parallel()
-		var obj ListCardsResponseDataItemSecrets
 		err := json.Unmarshal([]byte(`{}`), &obj)
 		assert.NoError(t, err, "unmarshaling empty object should succeed")
 	})
@@ -27986,39 +25789,6 @@ func TestJSONMarshalingPostCardCanceledPayloadDataLimit(t *testing.T) {
 	})
 }
 
-func TestJSONMarshalingPostCardCanceledPayloadDataSecrets(t *testing.T) {
-	t.Run("MarshalUnmarshal", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &PostCardCanceledPayloadDataSecrets{}
-
-		// Act - Marshal to JSON
-		data, err := json.Marshal(obj)
-		require.NoError(t, err, "marshaling should succeed")
-		assert.NotNil(t, data, "marshaled data should not be nil")
-		assert.NotEmpty(t, data, "marshaled data should not be empty")
-
-		// Unmarshal back and verify round-trip
-		var unmarshaled PostCardCanceledPayloadDataSecrets
-		err = json.Unmarshal(data, &unmarshaled)
-		assert.NoError(t, err, "round-trip unmarshal should succeed")
-	})
-
-	t.Run("UnmarshalInvalidJSON", func(t *testing.T) {
-		t.Parallel()
-		var obj PostCardCanceledPayloadDataSecrets
-		err := json.Unmarshal([]byte(`{invalid json}`), &obj)
-		assert.Error(t, err, "unmarshaling invalid JSON should return an error")
-	})
-
-	t.Run("UnmarshalEmptyObject", func(t *testing.T) {
-		t.Parallel()
-		var obj PostCardCanceledPayloadDataSecrets
-		err := json.Unmarshal([]byte(`{}`), &obj)
-		assert.NoError(t, err, "unmarshaling empty object should succeed")
-	})
-}
-
 func TestJSONMarshalingPostCardCreatedPayload(t *testing.T) {
 	t.Run("MarshalUnmarshal", func(t *testing.T) {
 		t.Parallel()
@@ -28151,39 +25921,6 @@ func TestJSONMarshalingPostCardCreatedPayloadDataLimit(t *testing.T) {
 	})
 }
 
-func TestJSONMarshalingPostCardCreatedPayloadDataSecrets(t *testing.T) {
-	t.Run("MarshalUnmarshal", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &PostCardCreatedPayloadDataSecrets{}
-
-		// Act - Marshal to JSON
-		data, err := json.Marshal(obj)
-		require.NoError(t, err, "marshaling should succeed")
-		assert.NotNil(t, data, "marshaled data should not be nil")
-		assert.NotEmpty(t, data, "marshaled data should not be empty")
-
-		// Unmarshal back and verify round-trip
-		var unmarshaled PostCardCreatedPayloadDataSecrets
-		err = json.Unmarshal(data, &unmarshaled)
-		assert.NoError(t, err, "round-trip unmarshal should succeed")
-	})
-
-	t.Run("UnmarshalInvalidJSON", func(t *testing.T) {
-		t.Parallel()
-		var obj PostCardCreatedPayloadDataSecrets
-		err := json.Unmarshal([]byte(`{invalid json}`), &obj)
-		assert.Error(t, err, "unmarshaling invalid JSON should return an error")
-	})
-
-	t.Run("UnmarshalEmptyObject", func(t *testing.T) {
-		t.Parallel()
-		var obj PostCardCreatedPayloadDataSecrets
-		err := json.Unmarshal([]byte(`{}`), &obj)
-		assert.NoError(t, err, "unmarshaling empty object should succeed")
-	})
-}
-
 func TestJSONMarshalingPostCardFrozenPayload(t *testing.T) {
 	t.Run("MarshalUnmarshal", func(t *testing.T) {
 		t.Parallel()
@@ -28311,39 +26048,6 @@ func TestJSONMarshalingPostCardFrozenPayloadDataLimit(t *testing.T) {
 	t.Run("UnmarshalEmptyObject", func(t *testing.T) {
 		t.Parallel()
 		var obj PostCardFrozenPayloadDataLimit
-		err := json.Unmarshal([]byte(`{}`), &obj)
-		assert.NoError(t, err, "unmarshaling empty object should succeed")
-	})
-}
-
-func TestJSONMarshalingPostCardFrozenPayloadDataSecrets(t *testing.T) {
-	t.Run("MarshalUnmarshal", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &PostCardFrozenPayloadDataSecrets{}
-
-		// Act - Marshal to JSON
-		data, err := json.Marshal(obj)
-		require.NoError(t, err, "marshaling should succeed")
-		assert.NotNil(t, data, "marshaled data should not be nil")
-		assert.NotEmpty(t, data, "marshaled data should not be empty")
-
-		// Unmarshal back and verify round-trip
-		var unmarshaled PostCardFrozenPayloadDataSecrets
-		err = json.Unmarshal(data, &unmarshaled)
-		assert.NoError(t, err, "round-trip unmarshal should succeed")
-	})
-
-	t.Run("UnmarshalInvalidJSON", func(t *testing.T) {
-		t.Parallel()
-		var obj PostCardFrozenPayloadDataSecrets
-		err := json.Unmarshal([]byte(`{invalid json}`), &obj)
-		assert.Error(t, err, "unmarshaling invalid JSON should return an error")
-	})
-
-	t.Run("UnmarshalEmptyObject", func(t *testing.T) {
-		t.Parallel()
-		var obj PostCardFrozenPayloadDataSecrets
 		err := json.Unmarshal([]byte(`{}`), &obj)
 		assert.NoError(t, err, "unmarshaling empty object should succeed")
 	})
@@ -28646,39 +26350,6 @@ func TestJSONMarshalingPostCardUpdatedPayloadDataLimit(t *testing.T) {
 	})
 }
 
-func TestJSONMarshalingPostCardUpdatedPayloadDataSecrets(t *testing.T) {
-	t.Run("MarshalUnmarshal", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &PostCardUpdatedPayloadDataSecrets{}
-
-		// Act - Marshal to JSON
-		data, err := json.Marshal(obj)
-		require.NoError(t, err, "marshaling should succeed")
-		assert.NotNil(t, data, "marshaled data should not be nil")
-		assert.NotEmpty(t, data, "marshaled data should not be empty")
-
-		// Unmarshal back and verify round-trip
-		var unmarshaled PostCardUpdatedPayloadDataSecrets
-		err = json.Unmarshal(data, &unmarshaled)
-		assert.NoError(t, err, "round-trip unmarshal should succeed")
-	})
-
-	t.Run("UnmarshalInvalidJSON", func(t *testing.T) {
-		t.Parallel()
-		var obj PostCardUpdatedPayloadDataSecrets
-		err := json.Unmarshal([]byte(`{invalid json}`), &obj)
-		assert.Error(t, err, "unmarshaling invalid JSON should return an error")
-	})
-
-	t.Run("UnmarshalEmptyObject", func(t *testing.T) {
-		t.Parallel()
-		var obj PostCardUpdatedPayloadDataSecrets
-		err := json.Unmarshal([]byte(`{}`), &obj)
-		assert.NoError(t, err, "unmarshaling empty object should succeed")
-	})
-}
-
 func TestJSONMarshalingRetrieveCardsResponse(t *testing.T) {
 	t.Run("MarshalUnmarshal", func(t *testing.T) {
 		t.Parallel()
@@ -28773,39 +26444,6 @@ func TestJSONMarshalingRetrieveCardsResponseLimit(t *testing.T) {
 	t.Run("UnmarshalEmptyObject", func(t *testing.T) {
 		t.Parallel()
 		var obj RetrieveCardsResponseLimit
-		err := json.Unmarshal([]byte(`{}`), &obj)
-		assert.NoError(t, err, "unmarshaling empty object should succeed")
-	})
-}
-
-func TestJSONMarshalingRetrieveCardsResponseSecrets(t *testing.T) {
-	t.Run("MarshalUnmarshal", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &RetrieveCardsResponseSecrets{}
-
-		// Act - Marshal to JSON
-		data, err := json.Marshal(obj)
-		require.NoError(t, err, "marshaling should succeed")
-		assert.NotNil(t, data, "marshaled data should not be nil")
-		assert.NotEmpty(t, data, "marshaled data should not be empty")
-
-		// Unmarshal back and verify round-trip
-		var unmarshaled RetrieveCardsResponseSecrets
-		err = json.Unmarshal(data, &unmarshaled)
-		assert.NoError(t, err, "round-trip unmarshal should succeed")
-	})
-
-	t.Run("UnmarshalInvalidJSON", func(t *testing.T) {
-		t.Parallel()
-		var obj RetrieveCardsResponseSecrets
-		err := json.Unmarshal([]byte(`{invalid json}`), &obj)
-		assert.Error(t, err, "unmarshaling invalid JSON should return an error")
-	})
-
-	t.Run("UnmarshalEmptyObject", func(t *testing.T) {
-		t.Parallel()
-		var obj RetrieveCardsResponseSecrets
 		err := json.Unmarshal([]byte(`{}`), &obj)
 		assert.NoError(t, err, "unmarshaling empty object should succeed")
 	})
@@ -28976,39 +26614,6 @@ func TestJSONMarshalingUpdateCardsResponseLimit(t *testing.T) {
 	})
 }
 
-func TestJSONMarshalingUpdateCardsResponseSecrets(t *testing.T) {
-	t.Run("MarshalUnmarshal", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &UpdateCardsResponseSecrets{}
-
-		// Act - Marshal to JSON
-		data, err := json.Marshal(obj)
-		require.NoError(t, err, "marshaling should succeed")
-		assert.NotNil(t, data, "marshaled data should not be nil")
-		assert.NotEmpty(t, data, "marshaled data should not be empty")
-
-		// Unmarshal back and verify round-trip
-		var unmarshaled UpdateCardsResponseSecrets
-		err = json.Unmarshal(data, &unmarshaled)
-		assert.NoError(t, err, "round-trip unmarshal should succeed")
-	})
-
-	t.Run("UnmarshalInvalidJSON", func(t *testing.T) {
-		t.Parallel()
-		var obj UpdateCardsResponseSecrets
-		err := json.Unmarshal([]byte(`{invalid json}`), &obj)
-		assert.Error(t, err, "unmarshaling invalid JSON should return an error")
-	})
-
-	t.Run("UnmarshalEmptyObject", func(t *testing.T) {
-		t.Parallel()
-		var obj UpdateCardsResponseSecrets
-		err := json.Unmarshal([]byte(`{}`), &obj)
-		assert.NoError(t, err, "unmarshaling empty object should succeed")
-	})
-}
-
 func TestRequiredNullableRoundTripCreateCardsResponse(t *testing.T) {
 	requiredNullableKeys := []string{
 		"billing",
@@ -29112,12 +26717,11 @@ func TestRequiredNullableRoundTripCreateCardsResponseBilling(t *testing.T) {
 	})
 }
 
-func TestRequiredNullableRoundTripCreateCardsResponseSecrets(t *testing.T) {
+func TestRequiredNullableRoundTripCreateSessionCardsResponseSession(t *testing.T) {
 	requiredNullableKeys := []string{
-		"name_on_card",
-		"pin",
+		"has_pin",
 	}
-	marshalToMap := func(t *testing.T, obj *CreateCardsResponseSecrets) map[string]json.RawMessage {
+	marshalToMap := func(t *testing.T, obj *CreateSessionCardsResponseSession) map[string]json.RawMessage {
 		data, err := json.Marshal(obj)
 		require.NoError(t, err, "marshaling should succeed")
 		var result map[string]json.RawMessage
@@ -29127,8 +26731,8 @@ func TestRequiredNullableRoundTripCreateCardsResponseSecrets(t *testing.T) {
 
 	t.Run("NullPreserved", func(t *testing.T) {
 		t.Parallel()
-		var obj CreateCardsResponseSecrets
-		require.NoError(t, json.Unmarshal([]byte(`{"name_on_card":null,"pin":null}`), &obj))
+		var obj CreateSessionCardsResponseSession
+		require.NoError(t, json.Unmarshal([]byte(`{"has_pin":null}`), &obj))
 		result := marshalToMap(t, &obj)
 		for _, key := range requiredNullableKeys {
 			value, ok := result[key]
@@ -29139,7 +26743,7 @@ func TestRequiredNullableRoundTripCreateCardsResponseSecrets(t *testing.T) {
 
 	t.Run("AbsentStaysAbsent", func(t *testing.T) {
 		t.Parallel()
-		var obj CreateCardsResponseSecrets
+		var obj CreateSessionCardsResponseSession
 		require.NoError(t, json.Unmarshal([]byte(`{}`), &obj))
 		result := marshalToMap(t, &obj)
 		for _, key := range requiredNullableKeys {
@@ -29149,7 +26753,7 @@ func TestRequiredNullableRoundTripCreateCardsResponseSecrets(t *testing.T) {
 
 	t.Run("FreshValueOmits", func(t *testing.T) {
 		t.Parallel()
-		result := marshalToMap(t, &CreateCardsResponseSecrets{})
+		result := marshalToMap(t, &CreateSessionCardsResponseSession{})
 		for _, key := range requiredNullableKeys {
 			assert.NotContains(t, result, key, "required nullable field %q should be omitted from a freshly constructed value", key)
 		}
@@ -29253,50 +26857,6 @@ func TestRequiredNullableRoundTripListCardsResponseDataItemBilling(t *testing.T)
 	t.Run("FreshValueOmits", func(t *testing.T) {
 		t.Parallel()
 		result := marshalToMap(t, &ListCardsResponseDataItemBilling{})
-		for _, key := range requiredNullableKeys {
-			assert.NotContains(t, result, key, "required nullable field %q should be omitted from a freshly constructed value", key)
-		}
-	})
-}
-
-func TestRequiredNullableRoundTripListCardsResponseDataItemSecrets(t *testing.T) {
-	requiredNullableKeys := []string{
-		"name_on_card",
-		"pin",
-	}
-	marshalToMap := func(t *testing.T, obj *ListCardsResponseDataItemSecrets) map[string]json.RawMessage {
-		data, err := json.Marshal(obj)
-		require.NoError(t, err, "marshaling should succeed")
-		var result map[string]json.RawMessage
-		require.NoError(t, json.Unmarshal(data, &result), "marshaled data should be a JSON object")
-		return result
-	}
-
-	t.Run("NullPreserved", func(t *testing.T) {
-		t.Parallel()
-		var obj ListCardsResponseDataItemSecrets
-		require.NoError(t, json.Unmarshal([]byte(`{"name_on_card":null,"pin":null}`), &obj))
-		result := marshalToMap(t, &obj)
-		for _, key := range requiredNullableKeys {
-			value, ok := result[key]
-			require.True(t, ok, "required nullable field %q received as null should be present in the output", key)
-			assert.Equal(t, "null", string(value), "required nullable field %q received as null should be null in the output", key)
-		}
-	})
-
-	t.Run("AbsentStaysAbsent", func(t *testing.T) {
-		t.Parallel()
-		var obj ListCardsResponseDataItemSecrets
-		require.NoError(t, json.Unmarshal([]byte(`{}`), &obj))
-		result := marshalToMap(t, &obj)
-		for _, key := range requiredNullableKeys {
-			assert.NotContains(t, result, key, "required nullable field %q absent from the input should be absent from the output", key)
-		}
-	})
-
-	t.Run("FreshValueOmits", func(t *testing.T) {
-		t.Parallel()
-		result := marshalToMap(t, &ListCardsResponseDataItemSecrets{})
 		for _, key := range requiredNullableKeys {
 			assert.NotContains(t, result, key, "required nullable field %q should be omitted from a freshly constructed value", key)
 		}
@@ -29793,50 +27353,6 @@ func TestRequiredNullableRoundTripPostCardCanceledPayloadDataBilling(t *testing.
 	})
 }
 
-func TestRequiredNullableRoundTripPostCardCanceledPayloadDataSecrets(t *testing.T) {
-	requiredNullableKeys := []string{
-		"name_on_card",
-		"pin",
-	}
-	marshalToMap := func(t *testing.T, obj *PostCardCanceledPayloadDataSecrets) map[string]json.RawMessage {
-		data, err := json.Marshal(obj)
-		require.NoError(t, err, "marshaling should succeed")
-		var result map[string]json.RawMessage
-		require.NoError(t, json.Unmarshal(data, &result), "marshaled data should be a JSON object")
-		return result
-	}
-
-	t.Run("NullPreserved", func(t *testing.T) {
-		t.Parallel()
-		var obj PostCardCanceledPayloadDataSecrets
-		require.NoError(t, json.Unmarshal([]byte(`{"name_on_card":null,"pin":null}`), &obj))
-		result := marshalToMap(t, &obj)
-		for _, key := range requiredNullableKeys {
-			value, ok := result[key]
-			require.True(t, ok, "required nullable field %q received as null should be present in the output", key)
-			assert.Equal(t, "null", string(value), "required nullable field %q received as null should be null in the output", key)
-		}
-	})
-
-	t.Run("AbsentStaysAbsent", func(t *testing.T) {
-		t.Parallel()
-		var obj PostCardCanceledPayloadDataSecrets
-		require.NoError(t, json.Unmarshal([]byte(`{}`), &obj))
-		result := marshalToMap(t, &obj)
-		for _, key := range requiredNullableKeys {
-			assert.NotContains(t, result, key, "required nullable field %q absent from the input should be absent from the output", key)
-		}
-	})
-
-	t.Run("FreshValueOmits", func(t *testing.T) {
-		t.Parallel()
-		result := marshalToMap(t, &PostCardCanceledPayloadDataSecrets{})
-		for _, key := range requiredNullableKeys {
-			assert.NotContains(t, result, key, "required nullable field %q should be omitted from a freshly constructed value", key)
-		}
-	})
-}
-
 func TestRequiredNullableRoundTripPostCardCreatedPayload(t *testing.T) {
 	requiredNullableKeys := []string{
 		"api_version_date",
@@ -29983,50 +27499,6 @@ func TestRequiredNullableRoundTripPostCardCreatedPayloadDataBilling(t *testing.T
 	})
 }
 
-func TestRequiredNullableRoundTripPostCardCreatedPayloadDataSecrets(t *testing.T) {
-	requiredNullableKeys := []string{
-		"name_on_card",
-		"pin",
-	}
-	marshalToMap := func(t *testing.T, obj *PostCardCreatedPayloadDataSecrets) map[string]json.RawMessage {
-		data, err := json.Marshal(obj)
-		require.NoError(t, err, "marshaling should succeed")
-		var result map[string]json.RawMessage
-		require.NoError(t, json.Unmarshal(data, &result), "marshaled data should be a JSON object")
-		return result
-	}
-
-	t.Run("NullPreserved", func(t *testing.T) {
-		t.Parallel()
-		var obj PostCardCreatedPayloadDataSecrets
-		require.NoError(t, json.Unmarshal([]byte(`{"name_on_card":null,"pin":null}`), &obj))
-		result := marshalToMap(t, &obj)
-		for _, key := range requiredNullableKeys {
-			value, ok := result[key]
-			require.True(t, ok, "required nullable field %q received as null should be present in the output", key)
-			assert.Equal(t, "null", string(value), "required nullable field %q received as null should be null in the output", key)
-		}
-	})
-
-	t.Run("AbsentStaysAbsent", func(t *testing.T) {
-		t.Parallel()
-		var obj PostCardCreatedPayloadDataSecrets
-		require.NoError(t, json.Unmarshal([]byte(`{}`), &obj))
-		result := marshalToMap(t, &obj)
-		for _, key := range requiredNullableKeys {
-			assert.NotContains(t, result, key, "required nullable field %q absent from the input should be absent from the output", key)
-		}
-	})
-
-	t.Run("FreshValueOmits", func(t *testing.T) {
-		t.Parallel()
-		result := marshalToMap(t, &PostCardCreatedPayloadDataSecrets{})
-		for _, key := range requiredNullableKeys {
-			assert.NotContains(t, result, key, "required nullable field %q should be omitted from a freshly constructed value", key)
-		}
-	})
-}
-
 func TestRequiredNullableRoundTripPostCardFrozenPayload(t *testing.T) {
 	requiredNullableKeys := []string{
 		"api_version_date",
@@ -30167,50 +27639,6 @@ func TestRequiredNullableRoundTripPostCardFrozenPayloadDataBilling(t *testing.T)
 	t.Run("FreshValueOmits", func(t *testing.T) {
 		t.Parallel()
 		result := marshalToMap(t, &PostCardFrozenPayloadDataBilling{})
-		for _, key := range requiredNullableKeys {
-			assert.NotContains(t, result, key, "required nullable field %q should be omitted from a freshly constructed value", key)
-		}
-	})
-}
-
-func TestRequiredNullableRoundTripPostCardFrozenPayloadDataSecrets(t *testing.T) {
-	requiredNullableKeys := []string{
-		"name_on_card",
-		"pin",
-	}
-	marshalToMap := func(t *testing.T, obj *PostCardFrozenPayloadDataSecrets) map[string]json.RawMessage {
-		data, err := json.Marshal(obj)
-		require.NoError(t, err, "marshaling should succeed")
-		var result map[string]json.RawMessage
-		require.NoError(t, json.Unmarshal(data, &result), "marshaled data should be a JSON object")
-		return result
-	}
-
-	t.Run("NullPreserved", func(t *testing.T) {
-		t.Parallel()
-		var obj PostCardFrozenPayloadDataSecrets
-		require.NoError(t, json.Unmarshal([]byte(`{"name_on_card":null,"pin":null}`), &obj))
-		result := marshalToMap(t, &obj)
-		for _, key := range requiredNullableKeys {
-			value, ok := result[key]
-			require.True(t, ok, "required nullable field %q received as null should be present in the output", key)
-			assert.Equal(t, "null", string(value), "required nullable field %q received as null should be null in the output", key)
-		}
-	})
-
-	t.Run("AbsentStaysAbsent", func(t *testing.T) {
-		t.Parallel()
-		var obj PostCardFrozenPayloadDataSecrets
-		require.NoError(t, json.Unmarshal([]byte(`{}`), &obj))
-		result := marshalToMap(t, &obj)
-		for _, key := range requiredNullableKeys {
-			assert.NotContains(t, result, key, "required nullable field %q absent from the input should be absent from the output", key)
-		}
-	})
-
-	t.Run("FreshValueOmits", func(t *testing.T) {
-		t.Parallel()
-		result := marshalToMap(t, &PostCardFrozenPayloadDataSecrets{})
 		for _, key := range requiredNullableKeys {
 			assert.NotContains(t, result, key, "required nullable field %q should be omitted from a freshly constructed value", key)
 		}
@@ -30578,50 +28006,6 @@ func TestRequiredNullableRoundTripPostCardUpdatedPayloadDataBilling(t *testing.T
 	})
 }
 
-func TestRequiredNullableRoundTripPostCardUpdatedPayloadDataSecrets(t *testing.T) {
-	requiredNullableKeys := []string{
-		"name_on_card",
-		"pin",
-	}
-	marshalToMap := func(t *testing.T, obj *PostCardUpdatedPayloadDataSecrets) map[string]json.RawMessage {
-		data, err := json.Marshal(obj)
-		require.NoError(t, err, "marshaling should succeed")
-		var result map[string]json.RawMessage
-		require.NoError(t, json.Unmarshal(data, &result), "marshaled data should be a JSON object")
-		return result
-	}
-
-	t.Run("NullPreserved", func(t *testing.T) {
-		t.Parallel()
-		var obj PostCardUpdatedPayloadDataSecrets
-		require.NoError(t, json.Unmarshal([]byte(`{"name_on_card":null,"pin":null}`), &obj))
-		result := marshalToMap(t, &obj)
-		for _, key := range requiredNullableKeys {
-			value, ok := result[key]
-			require.True(t, ok, "required nullable field %q received as null should be present in the output", key)
-			assert.Equal(t, "null", string(value), "required nullable field %q received as null should be null in the output", key)
-		}
-	})
-
-	t.Run("AbsentStaysAbsent", func(t *testing.T) {
-		t.Parallel()
-		var obj PostCardUpdatedPayloadDataSecrets
-		require.NoError(t, json.Unmarshal([]byte(`{}`), &obj))
-		result := marshalToMap(t, &obj)
-		for _, key := range requiredNullableKeys {
-			assert.NotContains(t, result, key, "required nullable field %q absent from the input should be absent from the output", key)
-		}
-	})
-
-	t.Run("FreshValueOmits", func(t *testing.T) {
-		t.Parallel()
-		result := marshalToMap(t, &PostCardUpdatedPayloadDataSecrets{})
-		for _, key := range requiredNullableKeys {
-			assert.NotContains(t, result, key, "required nullable field %q should be omitted from a freshly constructed value", key)
-		}
-	})
-}
-
 func TestRequiredNullableRoundTripRetrieveCardsResponse(t *testing.T) {
 	requiredNullableKeys := []string{
 		"billing",
@@ -30719,50 +28103,6 @@ func TestRequiredNullableRoundTripRetrieveCardsResponseBilling(t *testing.T) {
 	t.Run("FreshValueOmits", func(t *testing.T) {
 		t.Parallel()
 		result := marshalToMap(t, &RetrieveCardsResponseBilling{})
-		for _, key := range requiredNullableKeys {
-			assert.NotContains(t, result, key, "required nullable field %q should be omitted from a freshly constructed value", key)
-		}
-	})
-}
-
-func TestRequiredNullableRoundTripRetrieveCardsResponseSecrets(t *testing.T) {
-	requiredNullableKeys := []string{
-		"name_on_card",
-		"pin",
-	}
-	marshalToMap := func(t *testing.T, obj *RetrieveCardsResponseSecrets) map[string]json.RawMessage {
-		data, err := json.Marshal(obj)
-		require.NoError(t, err, "marshaling should succeed")
-		var result map[string]json.RawMessage
-		require.NoError(t, json.Unmarshal(data, &result), "marshaled data should be a JSON object")
-		return result
-	}
-
-	t.Run("NullPreserved", func(t *testing.T) {
-		t.Parallel()
-		var obj RetrieveCardsResponseSecrets
-		require.NoError(t, json.Unmarshal([]byte(`{"name_on_card":null,"pin":null}`), &obj))
-		result := marshalToMap(t, &obj)
-		for _, key := range requiredNullableKeys {
-			value, ok := result[key]
-			require.True(t, ok, "required nullable field %q received as null should be present in the output", key)
-			assert.Equal(t, "null", string(value), "required nullable field %q received as null should be null in the output", key)
-		}
-	})
-
-	t.Run("AbsentStaysAbsent", func(t *testing.T) {
-		t.Parallel()
-		var obj RetrieveCardsResponseSecrets
-		require.NoError(t, json.Unmarshal([]byte(`{}`), &obj))
-		result := marshalToMap(t, &obj)
-		for _, key := range requiredNullableKeys {
-			assert.NotContains(t, result, key, "required nullable field %q absent from the input should be absent from the output", key)
-		}
-	})
-
-	t.Run("FreshValueOmits", func(t *testing.T) {
-		t.Parallel()
-		result := marshalToMap(t, &RetrieveCardsResponseSecrets{})
 		for _, key := range requiredNullableKeys {
 			assert.NotContains(t, result, key, "required nullable field %q should be omitted from a freshly constructed value", key)
 		}
@@ -30868,136 +28208,6 @@ func TestRequiredNullableRoundTripUpdateCardsResponseBilling(t *testing.T) {
 		result := marshalToMap(t, &UpdateCardsResponseBilling{})
 		for _, key := range requiredNullableKeys {
 			assert.NotContains(t, result, key, "required nullable field %q should be omitted from a freshly constructed value", key)
-		}
-	})
-}
-
-func TestRequiredNullableRoundTripUpdateCardsResponseSecrets(t *testing.T) {
-	requiredNullableKeys := []string{
-		"name_on_card",
-		"pin",
-	}
-	marshalToMap := func(t *testing.T, obj *UpdateCardsResponseSecrets) map[string]json.RawMessage {
-		data, err := json.Marshal(obj)
-		require.NoError(t, err, "marshaling should succeed")
-		var result map[string]json.RawMessage
-		require.NoError(t, json.Unmarshal(data, &result), "marshaled data should be a JSON object")
-		return result
-	}
-
-	t.Run("NullPreserved", func(t *testing.T) {
-		t.Parallel()
-		var obj UpdateCardsResponseSecrets
-		require.NoError(t, json.Unmarshal([]byte(`{"name_on_card":null,"pin":null}`), &obj))
-		result := marshalToMap(t, &obj)
-		for _, key := range requiredNullableKeys {
-			value, ok := result[key]
-			require.True(t, ok, "required nullable field %q received as null should be present in the output", key)
-			assert.Equal(t, "null", string(value), "required nullable field %q received as null should be null in the output", key)
-		}
-	})
-
-	t.Run("AbsentStaysAbsent", func(t *testing.T) {
-		t.Parallel()
-		var obj UpdateCardsResponseSecrets
-		require.NoError(t, json.Unmarshal([]byte(`{}`), &obj))
-		result := marshalToMap(t, &obj)
-		for _, key := range requiredNullableKeys {
-			assert.NotContains(t, result, key, "required nullable field %q absent from the input should be absent from the output", key)
-		}
-	})
-
-	t.Run("FreshValueOmits", func(t *testing.T) {
-		t.Parallel()
-		result := marshalToMap(t, &UpdateCardsResponseSecrets{})
-		for _, key := range requiredNullableKeys {
-			assert.NotContains(t, result, key, "required nullable field %q should be omitted from a freshly constructed value", key)
-		}
-	})
-}
-
-func TestOptionalNullableRoundTripCreateCardsResponse(t *testing.T) {
-	optionalNullableKeys := []string{
-		"secrets",
-	}
-	marshalToMap := func(t *testing.T, obj *CreateCardsResponse) map[string]json.RawMessage {
-		data, err := json.Marshal(obj)
-		require.NoError(t, err, "marshaling should succeed")
-		var result map[string]json.RawMessage
-		require.NoError(t, json.Unmarshal(data, &result), "marshaled data should be a JSON object")
-		return result
-	}
-
-	t.Run("NullPreserved", func(t *testing.T) {
-		t.Parallel()
-		var obj CreateCardsResponse
-		require.NoError(t, json.Unmarshal([]byte(`{"secrets":null}`), &obj))
-		result := marshalToMap(t, &obj)
-		for _, key := range optionalNullableKeys {
-			value, ok := result[key]
-			require.True(t, ok, "optional nullable field %q received as null should be present in the output", key)
-			assert.Equal(t, "null", string(value), "optional nullable field %q received as null should be null in the output", key)
-		}
-	})
-
-	t.Run("AbsentStaysAbsent", func(t *testing.T) {
-		t.Parallel()
-		var obj CreateCardsResponse
-		require.NoError(t, json.Unmarshal([]byte(`{}`), &obj))
-		result := marshalToMap(t, &obj)
-		for _, key := range optionalNullableKeys {
-			assert.NotContains(t, result, key, "optional nullable field %q absent from the input should be absent from the output", key)
-		}
-	})
-
-	t.Run("FreshValueOmits", func(t *testing.T) {
-		t.Parallel()
-		result := marshalToMap(t, &CreateCardsResponse{})
-		for _, key := range optionalNullableKeys {
-			assert.NotContains(t, result, key, "optional nullable field %q should be omitted from a freshly constructed value", key)
-		}
-	})
-}
-
-func TestOptionalNullableRoundTripListCardsResponseDataItem(t *testing.T) {
-	optionalNullableKeys := []string{
-		"secrets",
-	}
-	marshalToMap := func(t *testing.T, obj *ListCardsResponseDataItem) map[string]json.RawMessage {
-		data, err := json.Marshal(obj)
-		require.NoError(t, err, "marshaling should succeed")
-		var result map[string]json.RawMessage
-		require.NoError(t, json.Unmarshal(data, &result), "marshaled data should be a JSON object")
-		return result
-	}
-
-	t.Run("NullPreserved", func(t *testing.T) {
-		t.Parallel()
-		var obj ListCardsResponseDataItem
-		require.NoError(t, json.Unmarshal([]byte(`{"secrets":null}`), &obj))
-		result := marshalToMap(t, &obj)
-		for _, key := range optionalNullableKeys {
-			value, ok := result[key]
-			require.True(t, ok, "optional nullable field %q received as null should be present in the output", key)
-			assert.Equal(t, "null", string(value), "optional nullable field %q received as null should be null in the output", key)
-		}
-	})
-
-	t.Run("AbsentStaysAbsent", func(t *testing.T) {
-		t.Parallel()
-		var obj ListCardsResponseDataItem
-		require.NoError(t, json.Unmarshal([]byte(`{}`), &obj))
-		result := marshalToMap(t, &obj)
-		for _, key := range optionalNullableKeys {
-			assert.NotContains(t, result, key, "optional nullable field %q absent from the input should be absent from the output", key)
-		}
-	})
-
-	t.Run("FreshValueOmits", func(t *testing.T) {
-		t.Parallel()
-		result := marshalToMap(t, &ListCardsResponseDataItem{})
-		for _, key := range optionalNullableKeys {
-			assert.NotContains(t, result, key, "optional nullable field %q should be omitted from a freshly constructed value", key)
 		}
 	})
 }
@@ -31217,49 +28427,6 @@ func TestOptionalNullableRoundTripPostCardCanceledPayload(t *testing.T) {
 	})
 }
 
-func TestOptionalNullableRoundTripPostCardCanceledPayloadData(t *testing.T) {
-	optionalNullableKeys := []string{
-		"secrets",
-	}
-	marshalToMap := func(t *testing.T, obj *PostCardCanceledPayloadData) map[string]json.RawMessage {
-		data, err := json.Marshal(obj)
-		require.NoError(t, err, "marshaling should succeed")
-		var result map[string]json.RawMessage
-		require.NoError(t, json.Unmarshal(data, &result), "marshaled data should be a JSON object")
-		return result
-	}
-
-	t.Run("NullPreserved", func(t *testing.T) {
-		t.Parallel()
-		var obj PostCardCanceledPayloadData
-		require.NoError(t, json.Unmarshal([]byte(`{"secrets":null}`), &obj))
-		result := marshalToMap(t, &obj)
-		for _, key := range optionalNullableKeys {
-			value, ok := result[key]
-			require.True(t, ok, "optional nullable field %q received as null should be present in the output", key)
-			assert.Equal(t, "null", string(value), "optional nullable field %q received as null should be null in the output", key)
-		}
-	})
-
-	t.Run("AbsentStaysAbsent", func(t *testing.T) {
-		t.Parallel()
-		var obj PostCardCanceledPayloadData
-		require.NoError(t, json.Unmarshal([]byte(`{}`), &obj))
-		result := marshalToMap(t, &obj)
-		for _, key := range optionalNullableKeys {
-			assert.NotContains(t, result, key, "optional nullable field %q absent from the input should be absent from the output", key)
-		}
-	})
-
-	t.Run("FreshValueOmits", func(t *testing.T) {
-		t.Parallel()
-		result := marshalToMap(t, &PostCardCanceledPayloadData{})
-		for _, key := range optionalNullableKeys {
-			assert.NotContains(t, result, key, "optional nullable field %q should be omitted from a freshly constructed value", key)
-		}
-	})
-}
-
 func TestOptionalNullableRoundTripPostCardCreatedPayload(t *testing.T) {
 	optionalNullableKeys := []string{
 		"account_id",
@@ -31303,49 +28470,6 @@ func TestOptionalNullableRoundTripPostCardCreatedPayload(t *testing.T) {
 	})
 }
 
-func TestOptionalNullableRoundTripPostCardCreatedPayloadData(t *testing.T) {
-	optionalNullableKeys := []string{
-		"secrets",
-	}
-	marshalToMap := func(t *testing.T, obj *PostCardCreatedPayloadData) map[string]json.RawMessage {
-		data, err := json.Marshal(obj)
-		require.NoError(t, err, "marshaling should succeed")
-		var result map[string]json.RawMessage
-		require.NoError(t, json.Unmarshal(data, &result), "marshaled data should be a JSON object")
-		return result
-	}
-
-	t.Run("NullPreserved", func(t *testing.T) {
-		t.Parallel()
-		var obj PostCardCreatedPayloadData
-		require.NoError(t, json.Unmarshal([]byte(`{"secrets":null}`), &obj))
-		result := marshalToMap(t, &obj)
-		for _, key := range optionalNullableKeys {
-			value, ok := result[key]
-			require.True(t, ok, "optional nullable field %q received as null should be present in the output", key)
-			assert.Equal(t, "null", string(value), "optional nullable field %q received as null should be null in the output", key)
-		}
-	})
-
-	t.Run("AbsentStaysAbsent", func(t *testing.T) {
-		t.Parallel()
-		var obj PostCardCreatedPayloadData
-		require.NoError(t, json.Unmarshal([]byte(`{}`), &obj))
-		result := marshalToMap(t, &obj)
-		for _, key := range optionalNullableKeys {
-			assert.NotContains(t, result, key, "optional nullable field %q absent from the input should be absent from the output", key)
-		}
-	})
-
-	t.Run("FreshValueOmits", func(t *testing.T) {
-		t.Parallel()
-		result := marshalToMap(t, &PostCardCreatedPayloadData{})
-		for _, key := range optionalNullableKeys {
-			assert.NotContains(t, result, key, "optional nullable field %q should be omitted from a freshly constructed value", key)
-		}
-	})
-}
-
 func TestOptionalNullableRoundTripPostCardFrozenPayload(t *testing.T) {
 	optionalNullableKeys := []string{
 		"account_id",
@@ -31383,49 +28507,6 @@ func TestOptionalNullableRoundTripPostCardFrozenPayload(t *testing.T) {
 	t.Run("FreshValueOmits", func(t *testing.T) {
 		t.Parallel()
 		result := marshalToMap(t, &PostCardFrozenPayload{})
-		for _, key := range optionalNullableKeys {
-			assert.NotContains(t, result, key, "optional nullable field %q should be omitted from a freshly constructed value", key)
-		}
-	})
-}
-
-func TestOptionalNullableRoundTripPostCardFrozenPayloadData(t *testing.T) {
-	optionalNullableKeys := []string{
-		"secrets",
-	}
-	marshalToMap := func(t *testing.T, obj *PostCardFrozenPayloadData) map[string]json.RawMessage {
-		data, err := json.Marshal(obj)
-		require.NoError(t, err, "marshaling should succeed")
-		var result map[string]json.RawMessage
-		require.NoError(t, json.Unmarshal(data, &result), "marshaled data should be a JSON object")
-		return result
-	}
-
-	t.Run("NullPreserved", func(t *testing.T) {
-		t.Parallel()
-		var obj PostCardFrozenPayloadData
-		require.NoError(t, json.Unmarshal([]byte(`{"secrets":null}`), &obj))
-		result := marshalToMap(t, &obj)
-		for _, key := range optionalNullableKeys {
-			value, ok := result[key]
-			require.True(t, ok, "optional nullable field %q received as null should be present in the output", key)
-			assert.Equal(t, "null", string(value), "optional nullable field %q received as null should be null in the output", key)
-		}
-	})
-
-	t.Run("AbsentStaysAbsent", func(t *testing.T) {
-		t.Parallel()
-		var obj PostCardFrozenPayloadData
-		require.NoError(t, json.Unmarshal([]byte(`{}`), &obj))
-		result := marshalToMap(t, &obj)
-		for _, key := range optionalNullableKeys {
-			assert.NotContains(t, result, key, "optional nullable field %q absent from the input should be absent from the output", key)
-		}
-	})
-
-	t.Run("FreshValueOmits", func(t *testing.T) {
-		t.Parallel()
-		result := marshalToMap(t, &PostCardFrozenPayloadData{})
 		for _, key := range optionalNullableKeys {
 			assert.NotContains(t, result, key, "optional nullable field %q should be omitted from a freshly constructed value", key)
 		}
@@ -31690,135 +28771,6 @@ func TestOptionalNullableRoundTripPostCardUpdatedPayload(t *testing.T) {
 	})
 }
 
-func TestOptionalNullableRoundTripPostCardUpdatedPayloadData(t *testing.T) {
-	optionalNullableKeys := []string{
-		"secrets",
-	}
-	marshalToMap := func(t *testing.T, obj *PostCardUpdatedPayloadData) map[string]json.RawMessage {
-		data, err := json.Marshal(obj)
-		require.NoError(t, err, "marshaling should succeed")
-		var result map[string]json.RawMessage
-		require.NoError(t, json.Unmarshal(data, &result), "marshaled data should be a JSON object")
-		return result
-	}
-
-	t.Run("NullPreserved", func(t *testing.T) {
-		t.Parallel()
-		var obj PostCardUpdatedPayloadData
-		require.NoError(t, json.Unmarshal([]byte(`{"secrets":null}`), &obj))
-		result := marshalToMap(t, &obj)
-		for _, key := range optionalNullableKeys {
-			value, ok := result[key]
-			require.True(t, ok, "optional nullable field %q received as null should be present in the output", key)
-			assert.Equal(t, "null", string(value), "optional nullable field %q received as null should be null in the output", key)
-		}
-	})
-
-	t.Run("AbsentStaysAbsent", func(t *testing.T) {
-		t.Parallel()
-		var obj PostCardUpdatedPayloadData
-		require.NoError(t, json.Unmarshal([]byte(`{}`), &obj))
-		result := marshalToMap(t, &obj)
-		for _, key := range optionalNullableKeys {
-			assert.NotContains(t, result, key, "optional nullable field %q absent from the input should be absent from the output", key)
-		}
-	})
-
-	t.Run("FreshValueOmits", func(t *testing.T) {
-		t.Parallel()
-		result := marshalToMap(t, &PostCardUpdatedPayloadData{})
-		for _, key := range optionalNullableKeys {
-			assert.NotContains(t, result, key, "optional nullable field %q should be omitted from a freshly constructed value", key)
-		}
-	})
-}
-
-func TestOptionalNullableRoundTripRetrieveCardsResponse(t *testing.T) {
-	optionalNullableKeys := []string{
-		"secrets",
-	}
-	marshalToMap := func(t *testing.T, obj *RetrieveCardsResponse) map[string]json.RawMessage {
-		data, err := json.Marshal(obj)
-		require.NoError(t, err, "marshaling should succeed")
-		var result map[string]json.RawMessage
-		require.NoError(t, json.Unmarshal(data, &result), "marshaled data should be a JSON object")
-		return result
-	}
-
-	t.Run("NullPreserved", func(t *testing.T) {
-		t.Parallel()
-		var obj RetrieveCardsResponse
-		require.NoError(t, json.Unmarshal([]byte(`{"secrets":null}`), &obj))
-		result := marshalToMap(t, &obj)
-		for _, key := range optionalNullableKeys {
-			value, ok := result[key]
-			require.True(t, ok, "optional nullable field %q received as null should be present in the output", key)
-			assert.Equal(t, "null", string(value), "optional nullable field %q received as null should be null in the output", key)
-		}
-	})
-
-	t.Run("AbsentStaysAbsent", func(t *testing.T) {
-		t.Parallel()
-		var obj RetrieveCardsResponse
-		require.NoError(t, json.Unmarshal([]byte(`{}`), &obj))
-		result := marshalToMap(t, &obj)
-		for _, key := range optionalNullableKeys {
-			assert.NotContains(t, result, key, "optional nullable field %q absent from the input should be absent from the output", key)
-		}
-	})
-
-	t.Run("FreshValueOmits", func(t *testing.T) {
-		t.Parallel()
-		result := marshalToMap(t, &RetrieveCardsResponse{})
-		for _, key := range optionalNullableKeys {
-			assert.NotContains(t, result, key, "optional nullable field %q should be omitted from a freshly constructed value", key)
-		}
-	})
-}
-
-func TestOptionalNullableRoundTripUpdateCardsResponse(t *testing.T) {
-	optionalNullableKeys := []string{
-		"secrets",
-	}
-	marshalToMap := func(t *testing.T, obj *UpdateCardsResponse) map[string]json.RawMessage {
-		data, err := json.Marshal(obj)
-		require.NoError(t, err, "marshaling should succeed")
-		var result map[string]json.RawMessage
-		require.NoError(t, json.Unmarshal(data, &result), "marshaled data should be a JSON object")
-		return result
-	}
-
-	t.Run("NullPreserved", func(t *testing.T) {
-		t.Parallel()
-		var obj UpdateCardsResponse
-		require.NoError(t, json.Unmarshal([]byte(`{"secrets":null}`), &obj))
-		result := marshalToMap(t, &obj)
-		for _, key := range optionalNullableKeys {
-			value, ok := result[key]
-			require.True(t, ok, "optional nullable field %q received as null should be present in the output", key)
-			assert.Equal(t, "null", string(value), "optional nullable field %q received as null should be null in the output", key)
-		}
-	})
-
-	t.Run("AbsentStaysAbsent", func(t *testing.T) {
-		t.Parallel()
-		var obj UpdateCardsResponse
-		require.NoError(t, json.Unmarshal([]byte(`{}`), &obj))
-		result := marshalToMap(t, &obj)
-		for _, key := range optionalNullableKeys {
-			assert.NotContains(t, result, key, "optional nullable field %q absent from the input should be absent from the output", key)
-		}
-	})
-
-	t.Run("FreshValueOmits", func(t *testing.T) {
-		t.Parallel()
-		result := marshalToMap(t, &UpdateCardsResponse{})
-		for _, key := range optionalNullableKeys {
-			assert.NotContains(t, result, key, "optional nullable field %q should be omitted from a freshly constructed value", key)
-		}
-	})
-}
-
 func TestStringCreateCardsRequestBilling(t *testing.T) {
 	t.Run("StringMethod", func(t *testing.T) {
 		t.Parallel()
@@ -31899,17 +28851,33 @@ func TestStringCreateCardsResponseLimit(t *testing.T) {
 	})
 }
 
-func TestStringCreateCardsResponseSecrets(t *testing.T) {
+func TestStringCreateSessionCardsResponse(t *testing.T) {
 	t.Run("StringMethod", func(t *testing.T) {
 		t.Parallel()
-		obj := &CreateCardsResponseSecrets{}
+		obj := &CreateSessionCardsResponse{}
 		result := obj.String()
 		assert.NotEmpty(t, result, "String() should return a non-empty representation")
 	})
 
 	t.Run("StringMethod_NilReceiver", func(t *testing.T) {
 		t.Parallel()
-		var obj *CreateCardsResponseSecrets
+		var obj *CreateSessionCardsResponse
+		result := obj.String()
+		assert.Equal(t, "<nil>", result, "String() should return <nil> for nil receiver")
+	})
+}
+
+func TestStringCreateSessionCardsResponseSession(t *testing.T) {
+	t.Run("StringMethod", func(t *testing.T) {
+		t.Parallel()
+		obj := &CreateSessionCardsResponseSession{}
+		result := obj.String()
+		assert.NotEmpty(t, result, "String() should return a non-empty representation")
+	})
+
+	t.Run("StringMethod_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CreateSessionCardsResponseSession
 		result := obj.String()
 		assert.Equal(t, "<nil>", result, "String() should return <nil> for nil receiver")
 	})
@@ -31974,22 +28942,6 @@ func TestStringListCardsResponseDataItemLimit(t *testing.T) {
 	t.Run("StringMethod_NilReceiver", func(t *testing.T) {
 		t.Parallel()
 		var obj *ListCardsResponseDataItemLimit
-		result := obj.String()
-		assert.Equal(t, "<nil>", result, "String() should return <nil> for nil receiver")
-	})
-}
-
-func TestStringListCardsResponseDataItemSecrets(t *testing.T) {
-	t.Run("StringMethod", func(t *testing.T) {
-		t.Parallel()
-		obj := &ListCardsResponseDataItemSecrets{}
-		result := obj.String()
-		assert.NotEmpty(t, result, "String() should return a non-empty representation")
-	})
-
-	t.Run("StringMethod_NilReceiver", func(t *testing.T) {
-		t.Parallel()
-		var obj *ListCardsResponseDataItemSecrets
 		result := obj.String()
 		assert.Equal(t, "<nil>", result, "String() should return <nil> for nil receiver")
 	})
@@ -32187,22 +29139,6 @@ func TestStringPostCardCanceledPayloadDataLimit(t *testing.T) {
 	})
 }
 
-func TestStringPostCardCanceledPayloadDataSecrets(t *testing.T) {
-	t.Run("StringMethod", func(t *testing.T) {
-		t.Parallel()
-		obj := &PostCardCanceledPayloadDataSecrets{}
-		result := obj.String()
-		assert.NotEmpty(t, result, "String() should return a non-empty representation")
-	})
-
-	t.Run("StringMethod_NilReceiver", func(t *testing.T) {
-		t.Parallel()
-		var obj *PostCardCanceledPayloadDataSecrets
-		result := obj.String()
-		assert.Equal(t, "<nil>", result, "String() should return <nil> for nil receiver")
-	})
-}
-
 func TestStringPostCardCreatedPayload(t *testing.T) {
 	t.Run("StringMethod", func(t *testing.T) {
 		t.Parallel()
@@ -32267,22 +29203,6 @@ func TestStringPostCardCreatedPayloadDataLimit(t *testing.T) {
 	})
 }
 
-func TestStringPostCardCreatedPayloadDataSecrets(t *testing.T) {
-	t.Run("StringMethod", func(t *testing.T) {
-		t.Parallel()
-		obj := &PostCardCreatedPayloadDataSecrets{}
-		result := obj.String()
-		assert.NotEmpty(t, result, "String() should return a non-empty representation")
-	})
-
-	t.Run("StringMethod_NilReceiver", func(t *testing.T) {
-		t.Parallel()
-		var obj *PostCardCreatedPayloadDataSecrets
-		result := obj.String()
-		assert.Equal(t, "<nil>", result, "String() should return <nil> for nil receiver")
-	})
-}
-
 func TestStringPostCardFrozenPayload(t *testing.T) {
 	t.Run("StringMethod", func(t *testing.T) {
 		t.Parallel()
@@ -32342,22 +29262,6 @@ func TestStringPostCardFrozenPayloadDataLimit(t *testing.T) {
 	t.Run("StringMethod_NilReceiver", func(t *testing.T) {
 		t.Parallel()
 		var obj *PostCardFrozenPayloadDataLimit
-		result := obj.String()
-		assert.Equal(t, "<nil>", result, "String() should return <nil> for nil receiver")
-	})
-}
-
-func TestStringPostCardFrozenPayloadDataSecrets(t *testing.T) {
-	t.Run("StringMethod", func(t *testing.T) {
-		t.Parallel()
-		obj := &PostCardFrozenPayloadDataSecrets{}
-		result := obj.String()
-		assert.NotEmpty(t, result, "String() should return a non-empty representation")
-	})
-
-	t.Run("StringMethod_NilReceiver", func(t *testing.T) {
-		t.Parallel()
-		var obj *PostCardFrozenPayloadDataSecrets
 		result := obj.String()
 		assert.Equal(t, "<nil>", result, "String() should return <nil> for nil receiver")
 	})
@@ -32507,22 +29411,6 @@ func TestStringPostCardUpdatedPayloadDataLimit(t *testing.T) {
 	})
 }
 
-func TestStringPostCardUpdatedPayloadDataSecrets(t *testing.T) {
-	t.Run("StringMethod", func(t *testing.T) {
-		t.Parallel()
-		obj := &PostCardUpdatedPayloadDataSecrets{}
-		result := obj.String()
-		assert.NotEmpty(t, result, "String() should return a non-empty representation")
-	})
-
-	t.Run("StringMethod_NilReceiver", func(t *testing.T) {
-		t.Parallel()
-		var obj *PostCardUpdatedPayloadDataSecrets
-		result := obj.String()
-		assert.Equal(t, "<nil>", result, "String() should return <nil> for nil receiver")
-	})
-}
-
 func TestStringRetrieveCardsResponse(t *testing.T) {
 	t.Run("StringMethod", func(t *testing.T) {
 		t.Parallel()
@@ -32566,22 +29454,6 @@ func TestStringRetrieveCardsResponseLimit(t *testing.T) {
 	t.Run("StringMethod_NilReceiver", func(t *testing.T) {
 		t.Parallel()
 		var obj *RetrieveCardsResponseLimit
-		result := obj.String()
-		assert.Equal(t, "<nil>", result, "String() should return <nil> for nil receiver")
-	})
-}
-
-func TestStringRetrieveCardsResponseSecrets(t *testing.T) {
-	t.Run("StringMethod", func(t *testing.T) {
-		t.Parallel()
-		obj := &RetrieveCardsResponseSecrets{}
-		result := obj.String()
-		assert.NotEmpty(t, result, "String() should return a non-empty representation")
-	})
-
-	t.Run("StringMethod_NilReceiver", func(t *testing.T) {
-		t.Parallel()
-		var obj *RetrieveCardsResponseSecrets
 		result := obj.String()
 		assert.Equal(t, "<nil>", result, "String() should return <nil> for nil receiver")
 	})
@@ -32662,22 +29534,6 @@ func TestStringUpdateCardsResponseLimit(t *testing.T) {
 	t.Run("StringMethod_NilReceiver", func(t *testing.T) {
 		t.Parallel()
 		var obj *UpdateCardsResponseLimit
-		result := obj.String()
-		assert.Equal(t, "<nil>", result, "String() should return <nil> for nil receiver")
-	})
-}
-
-func TestStringUpdateCardsResponseSecrets(t *testing.T) {
-	t.Run("StringMethod", func(t *testing.T) {
-		t.Parallel()
-		obj := &UpdateCardsResponseSecrets{}
-		result := obj.String()
-		assert.NotEmpty(t, result, "String() should return a non-empty representation")
-	})
-
-	t.Run("StringMethod_NilReceiver", func(t *testing.T) {
-		t.Parallel()
-		var obj *UpdateCardsResponseSecrets
 		result := obj.String()
 		assert.Equal(t, "<nil>", result, "String() should return <nil> for nil receiver")
 	})
@@ -32942,6 +29798,28 @@ func TestEnumCreateCardsResponseType(t *testing.T) {
 
 	t.Run("Ptr", func(t *testing.T) {
 		val, err := NewCreateCardsResponseTypeFromString("virtual")
+		assert.NoError(t, err)
+		ptr := val.Ptr()
+		assert.NotNil(t, ptr)
+		assert.Equal(t, val, *ptr)
+	})
+}
+
+func TestEnumCreateSessionCardsResponseObject(t *testing.T) {
+	t.Run("NewFromString_card_session", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewCreateSessionCardsResponseObjectFromString("card_session")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, CreateSessionCardsResponseObject("card_session"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_Invalid", func(t *testing.T) {
+		_, err := NewCreateSessionCardsResponseObjectFromString("invalid_value_that_does_not_exist")
+		assert.Error(t, err)
+	})
+
+	t.Run("Ptr", func(t *testing.T) {
+		val, err := NewCreateSessionCardsResponseObjectFromString("card_session")
 		assert.NoError(t, err)
 		ptr := val.Ptr()
 		assert.NotNil(t, ptr)
@@ -35409,10 +32287,10 @@ func TestExtraPropertiesCreateCardsResponseLimit(t *testing.T) {
 	})
 }
 
-func TestExtraPropertiesCreateCardsResponseSecrets(t *testing.T) {
+func TestExtraPropertiesCreateSessionCardsResponse(t *testing.T) {
 	t.Run("GetExtraProperties", func(t *testing.T) {
 		t.Parallel()
-		obj := &CreateCardsResponseSecrets{}
+		obj := &CreateSessionCardsResponse{}
 		// Should not panic when calling GetExtraProperties()
 		defer func() {
 			if r := recover(); r != nil {
@@ -35426,7 +32304,30 @@ func TestExtraPropertiesCreateCardsResponseSecrets(t *testing.T) {
 
 	t.Run("GetExtraProperties_NilReceiver", func(t *testing.T) {
 		t.Parallel()
-		var obj *CreateCardsResponseSecrets
+		var obj *CreateSessionCardsResponse
+		extraProps := obj.GetExtraProperties()
+		assert.Nil(t, extraProps, "nil receiver should return nil without panicking")
+	})
+}
+
+func TestExtraPropertiesCreateSessionCardsResponseSession(t *testing.T) {
+	t.Run("GetExtraProperties", func(t *testing.T) {
+		t.Parallel()
+		obj := &CreateSessionCardsResponseSession{}
+		// Should not panic when calling GetExtraProperties()
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("GetExtraProperties() panicked: %v", r)
+			}
+		}()
+		extraProps := obj.GetExtraProperties()
+		// Result can be nil or an empty/non-empty map
+		_ = extraProps
+	})
+
+	t.Run("GetExtraProperties_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CreateSessionCardsResponseSession
 		extraProps := obj.GetExtraProperties()
 		assert.Nil(t, extraProps, "nil receiver should return nil without panicking")
 	})
@@ -35519,29 +32420,6 @@ func TestExtraPropertiesListCardsResponseDataItemLimit(t *testing.T) {
 	t.Run("GetExtraProperties_NilReceiver", func(t *testing.T) {
 		t.Parallel()
 		var obj *ListCardsResponseDataItemLimit
-		extraProps := obj.GetExtraProperties()
-		assert.Nil(t, extraProps, "nil receiver should return nil without panicking")
-	})
-}
-
-func TestExtraPropertiesListCardsResponseDataItemSecrets(t *testing.T) {
-	t.Run("GetExtraProperties", func(t *testing.T) {
-		t.Parallel()
-		obj := &ListCardsResponseDataItemSecrets{}
-		// Should not panic when calling GetExtraProperties()
-		defer func() {
-			if r := recover(); r != nil {
-				t.Errorf("GetExtraProperties() panicked: %v", r)
-			}
-		}()
-		extraProps := obj.GetExtraProperties()
-		// Result can be nil or an empty/non-empty map
-		_ = extraProps
-	})
-
-	t.Run("GetExtraProperties_NilReceiver", func(t *testing.T) {
-		t.Parallel()
-		var obj *ListCardsResponseDataItemSecrets
 		extraProps := obj.GetExtraProperties()
 		assert.Nil(t, extraProps, "nil receiver should return nil without panicking")
 	})
@@ -35823,29 +32701,6 @@ func TestExtraPropertiesPostCardCanceledPayloadDataLimit(t *testing.T) {
 	})
 }
 
-func TestExtraPropertiesPostCardCanceledPayloadDataSecrets(t *testing.T) {
-	t.Run("GetExtraProperties", func(t *testing.T) {
-		t.Parallel()
-		obj := &PostCardCanceledPayloadDataSecrets{}
-		// Should not panic when calling GetExtraProperties()
-		defer func() {
-			if r := recover(); r != nil {
-				t.Errorf("GetExtraProperties() panicked: %v", r)
-			}
-		}()
-		extraProps := obj.GetExtraProperties()
-		// Result can be nil or an empty/non-empty map
-		_ = extraProps
-	})
-
-	t.Run("GetExtraProperties_NilReceiver", func(t *testing.T) {
-		t.Parallel()
-		var obj *PostCardCanceledPayloadDataSecrets
-		extraProps := obj.GetExtraProperties()
-		assert.Nil(t, extraProps, "nil receiver should return nil without panicking")
-	})
-}
-
 func TestExtraPropertiesPostCardCreatedPayload(t *testing.T) {
 	t.Run("GetExtraProperties", func(t *testing.T) {
 		t.Parallel()
@@ -35938,29 +32793,6 @@ func TestExtraPropertiesPostCardCreatedPayloadDataLimit(t *testing.T) {
 	})
 }
 
-func TestExtraPropertiesPostCardCreatedPayloadDataSecrets(t *testing.T) {
-	t.Run("GetExtraProperties", func(t *testing.T) {
-		t.Parallel()
-		obj := &PostCardCreatedPayloadDataSecrets{}
-		// Should not panic when calling GetExtraProperties()
-		defer func() {
-			if r := recover(); r != nil {
-				t.Errorf("GetExtraProperties() panicked: %v", r)
-			}
-		}()
-		extraProps := obj.GetExtraProperties()
-		// Result can be nil or an empty/non-empty map
-		_ = extraProps
-	})
-
-	t.Run("GetExtraProperties_NilReceiver", func(t *testing.T) {
-		t.Parallel()
-		var obj *PostCardCreatedPayloadDataSecrets
-		extraProps := obj.GetExtraProperties()
-		assert.Nil(t, extraProps, "nil receiver should return nil without panicking")
-	})
-}
-
 func TestExtraPropertiesPostCardFrozenPayload(t *testing.T) {
 	t.Run("GetExtraProperties", func(t *testing.T) {
 		t.Parallel()
@@ -36048,29 +32880,6 @@ func TestExtraPropertiesPostCardFrozenPayloadDataLimit(t *testing.T) {
 	t.Run("GetExtraProperties_NilReceiver", func(t *testing.T) {
 		t.Parallel()
 		var obj *PostCardFrozenPayloadDataLimit
-		extraProps := obj.GetExtraProperties()
-		assert.Nil(t, extraProps, "nil receiver should return nil without panicking")
-	})
-}
-
-func TestExtraPropertiesPostCardFrozenPayloadDataSecrets(t *testing.T) {
-	t.Run("GetExtraProperties", func(t *testing.T) {
-		t.Parallel()
-		obj := &PostCardFrozenPayloadDataSecrets{}
-		// Should not panic when calling GetExtraProperties()
-		defer func() {
-			if r := recover(); r != nil {
-				t.Errorf("GetExtraProperties() panicked: %v", r)
-			}
-		}()
-		extraProps := obj.GetExtraProperties()
-		// Result can be nil or an empty/non-empty map
-		_ = extraProps
-	})
-
-	t.Run("GetExtraProperties_NilReceiver", func(t *testing.T) {
-		t.Parallel()
-		var obj *PostCardFrozenPayloadDataSecrets
 		extraProps := obj.GetExtraProperties()
 		assert.Nil(t, extraProps, "nil receiver should return nil without panicking")
 	})
@@ -36283,29 +33092,6 @@ func TestExtraPropertiesPostCardUpdatedPayloadDataLimit(t *testing.T) {
 	})
 }
 
-func TestExtraPropertiesPostCardUpdatedPayloadDataSecrets(t *testing.T) {
-	t.Run("GetExtraProperties", func(t *testing.T) {
-		t.Parallel()
-		obj := &PostCardUpdatedPayloadDataSecrets{}
-		// Should not panic when calling GetExtraProperties()
-		defer func() {
-			if r := recover(); r != nil {
-				t.Errorf("GetExtraProperties() panicked: %v", r)
-			}
-		}()
-		extraProps := obj.GetExtraProperties()
-		// Result can be nil or an empty/non-empty map
-		_ = extraProps
-	})
-
-	t.Run("GetExtraProperties_NilReceiver", func(t *testing.T) {
-		t.Parallel()
-		var obj *PostCardUpdatedPayloadDataSecrets
-		extraProps := obj.GetExtraProperties()
-		assert.Nil(t, extraProps, "nil receiver should return nil without panicking")
-	})
-}
-
 func TestExtraPropertiesRetrieveCardsResponse(t *testing.T) {
 	t.Run("GetExtraProperties", func(t *testing.T) {
 		t.Parallel()
@@ -36370,29 +33156,6 @@ func TestExtraPropertiesRetrieveCardsResponseLimit(t *testing.T) {
 	t.Run("GetExtraProperties_NilReceiver", func(t *testing.T) {
 		t.Parallel()
 		var obj *RetrieveCardsResponseLimit
-		extraProps := obj.GetExtraProperties()
-		assert.Nil(t, extraProps, "nil receiver should return nil without panicking")
-	})
-}
-
-func TestExtraPropertiesRetrieveCardsResponseSecrets(t *testing.T) {
-	t.Run("GetExtraProperties", func(t *testing.T) {
-		t.Parallel()
-		obj := &RetrieveCardsResponseSecrets{}
-		// Should not panic when calling GetExtraProperties()
-		defer func() {
-			if r := recover(); r != nil {
-				t.Errorf("GetExtraProperties() panicked: %v", r)
-			}
-		}()
-		extraProps := obj.GetExtraProperties()
-		// Result can be nil or an empty/non-empty map
-		_ = extraProps
-	})
-
-	t.Run("GetExtraProperties_NilReceiver", func(t *testing.T) {
-		t.Parallel()
-		var obj *RetrieveCardsResponseSecrets
 		extraProps := obj.GetExtraProperties()
 		assert.Nil(t, extraProps, "nil receiver should return nil without panicking")
 	})
@@ -36508,29 +33271,6 @@ func TestExtraPropertiesUpdateCardsResponseLimit(t *testing.T) {
 	t.Run("GetExtraProperties_NilReceiver", func(t *testing.T) {
 		t.Parallel()
 		var obj *UpdateCardsResponseLimit
-		extraProps := obj.GetExtraProperties()
-		assert.Nil(t, extraProps, "nil receiver should return nil without panicking")
-	})
-}
-
-func TestExtraPropertiesUpdateCardsResponseSecrets(t *testing.T) {
-	t.Run("GetExtraProperties", func(t *testing.T) {
-		t.Parallel()
-		obj := &UpdateCardsResponseSecrets{}
-		// Should not panic when calling GetExtraProperties()
-		defer func() {
-			if r := recover(); r != nil {
-				t.Errorf("GetExtraProperties() panicked: %v", r)
-			}
-		}()
-		extraProps := obj.GetExtraProperties()
-		// Result can be nil or an empty/non-empty map
-		_ = extraProps
-	})
-
-	t.Run("GetExtraProperties_NilReceiver", func(t *testing.T) {
-		t.Parallel()
-		var obj *UpdateCardsResponseSecrets
 		extraProps := obj.GetExtraProperties()
 		assert.Nil(t, extraProps, "nil receiver should return nil without panicking")
 	})
