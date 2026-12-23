@@ -4622,7 +4622,7 @@ func (a *AccountPaymentControls) String() string {
 	return fmt.Sprintf("%#v", a)
 }
 
-// Card brands blocked at checkout for this account. Empty when none are blocked. The account cannot re-enable them itself.
+// Card brands and payment methods blocked at checkout for this account. Empty when none are blocked. The account cannot re-enable them itself.
 type AccountPaymentControlsRestrictedPaymentMethodsItem string
 
 const (
@@ -4630,48 +4630,136 @@ const (
 	AccountPaymentControlsRestrictedPaymentMethodsItemCardMastercard            AccountPaymentControlsRestrictedPaymentMethodsItem = "card_mastercard"
 	AccountPaymentControlsRestrictedPaymentMethodsItemCardAmericanExpress       AccountPaymentControlsRestrictedPaymentMethodsItem = "card_american_express"
 	AccountPaymentControlsRestrictedPaymentMethodsItemCardDiscoverGlobalNetwork AccountPaymentControlsRestrictedPaymentMethodsItem = "card_discover_global_network"
+	AccountPaymentControlsRestrictedPaymentMethodsItemAcssDebit                 AccountPaymentControlsRestrictedPaymentMethodsItem = "acss_debit"
 	AccountPaymentControlsRestrictedPaymentMethodsItemAddi                      AccountPaymentControlsRestrictedPaymentMethodsItem = "addi"
 	AccountPaymentControlsRestrictedPaymentMethodsItemAffirm                    AccountPaymentControlsRestrictedPaymentMethodsItem = "affirm"
 	AccountPaymentControlsRestrictedPaymentMethodsItemAfterpayClearpay          AccountPaymentControlsRestrictedPaymentMethodsItem = "afterpay_clearpay"
+	AccountPaymentControlsRestrictedPaymentMethodsItemAlipay                    AccountPaymentControlsRestrictedPaymentMethodsItem = "alipay"
+	AccountPaymentControlsRestrictedPaymentMethodsItemAlipayhk                  AccountPaymentControlsRestrictedPaymentMethodsItem = "alipayhk"
 	AccountPaymentControlsRestrictedPaymentMethodsItemAlma                      AccountPaymentControlsRestrictedPaymentMethodsItem = "alma"
+	AccountPaymentControlsRestrictedPaymentMethodsItemAlma3X                    AccountPaymentControlsRestrictedPaymentMethodsItem = "alma_3x"
+	AccountPaymentControlsRestrictedPaymentMethodsItemAlma4X                    AccountPaymentControlsRestrictedPaymentMethodsItem = "alma_4x"
+	AccountPaymentControlsRestrictedPaymentMethodsItemAmazonPay                 AccountPaymentControlsRestrictedPaymentMethodsItem = "amazon_pay"
+	AccountPaymentControlsRestrictedPaymentMethodsItemAuBankTransfer            AccountPaymentControlsRestrictedPaymentMethodsItem = "au_bank_transfer"
+	AccountPaymentControlsRestrictedPaymentMethodsItemAuBecsDebit               AccountPaymentControlsRestrictedPaymentMethodsItem = "au_becs_debit"
+	AccountPaymentControlsRestrictedPaymentMethodsItemBacsDebit                 AccountPaymentControlsRestrictedPaymentMethodsItem = "bacs_debit"
+	AccountPaymentControlsRestrictedPaymentMethodsItemBancolombia               AccountPaymentControlsRestrictedPaymentMethodsItem = "bancolombia"
+	AccountPaymentControlsRestrictedPaymentMethodsItemBancontact                AccountPaymentControlsRestrictedPaymentMethodsItem = "bancontact"
+	AccountPaymentControlsRestrictedPaymentMethodsItemBankWire                  AccountPaymentControlsRestrictedPaymentMethodsItem = "bank_wire"
 	AccountPaymentControlsRestrictedPaymentMethodsItemBillie                    AccountPaymentControlsRestrictedPaymentMethodsItem = "billie"
+	AccountPaymentControlsRestrictedPaymentMethodsItemBizum                     AccountPaymentControlsRestrictedPaymentMethodsItem = "bizum"
+	AccountPaymentControlsRestrictedPaymentMethodsItemBlik                      AccountPaymentControlsRestrictedPaymentMethodsItem = "blik"
+	AccountPaymentControlsRestrictedPaymentMethodsItemBoleto                    AccountPaymentControlsRestrictedPaymentMethodsItem = "boleto"
+	AccountPaymentControlsRestrictedPaymentMethodsItemBreB                      AccountPaymentControlsRestrictedPaymentMethodsItem = "bre_b"
+	AccountPaymentControlsRestrictedPaymentMethodsItemCaBankTransfer            AccountPaymentControlsRestrictedPaymentMethodsItem = "ca_bank_transfer"
 	AccountPaymentControlsRestrictedPaymentMethodsItemCapchasePay               AccountPaymentControlsRestrictedPaymentMethodsItem = "capchase_pay"
-	AccountPaymentControlsRestrictedPaymentMethodsItemClaritypay                AccountPaymentControlsRestrictedPaymentMethodsItem = "claritypay"
-	AccountPaymentControlsRestrictedPaymentMethodsItemFlexPay                   AccountPaymentControlsRestrictedPaymentMethodsItem = "flex_pay"
-	AccountPaymentControlsRestrictedPaymentMethodsItemKlarna                    AccountPaymentControlsRestrictedPaymentMethodsItem = "klarna"
-	AccountPaymentControlsRestrictedPaymentMethodsItemKriya                     AccountPaymentControlsRestrictedPaymentMethodsItem = "kriya"
-	AccountPaymentControlsRestrictedPaymentMethodsItemKueski                    AccountPaymentControlsRestrictedPaymentMethodsItem = "kueski"
-	AccountPaymentControlsRestrictedPaymentMethodsItemMondu                     AccountPaymentControlsRestrictedPaymentMethodsItem = "mondu"
-	AccountPaymentControlsRestrictedPaymentMethodsItemOney                      AccountPaymentControlsRestrictedPaymentMethodsItem = "oney"
-	AccountPaymentControlsRestrictedPaymentMethodsItemScalapay                  AccountPaymentControlsRestrictedPaymentMethodsItem = "scalapay"
-	AccountPaymentControlsRestrictedPaymentMethodsItemSequra                    AccountPaymentControlsRestrictedPaymentMethodsItem = "sequra"
-	AccountPaymentControlsRestrictedPaymentMethodsItemSezzle                    AccountPaymentControlsRestrictedPaymentMethodsItem = "sezzle"
-	AccountPaymentControlsRestrictedPaymentMethodsItemSplitit                   AccountPaymentControlsRestrictedPaymentMethodsItem = "splitit"
-	AccountPaymentControlsRestrictedPaymentMethodsItemSunbit                    AccountPaymentControlsRestrictedPaymentMethodsItem = "sunbit"
-	AccountPaymentControlsRestrictedPaymentMethodsItemTabby                     AccountPaymentControlsRestrictedPaymentMethodsItem = "tabby"
-	AccountPaymentControlsRestrictedPaymentMethodsItemTamara                    AccountPaymentControlsRestrictedPaymentMethodsItem = "tamara"
-	AccountPaymentControlsRestrictedPaymentMethodsItemZip                       AccountPaymentControlsRestrictedPaymentMethodsItem = "zip"
 	AccountPaymentControlsRestrictedPaymentMethodsItemCardInstallmentsThree     AccountPaymentControlsRestrictedPaymentMethodsItem = "card_installments_three"
 	AccountPaymentControlsRestrictedPaymentMethodsItemCardInstallmentsSix       AccountPaymentControlsRestrictedPaymentMethodsItem = "card_installments_six"
 	AccountPaymentControlsRestrictedPaymentMethodsItemCardInstallmentsTwelve    AccountPaymentControlsRestrictedPaymentMethodsItem = "card_installments_twelve"
+	AccountPaymentControlsRestrictedPaymentMethodsItemCashapp                   AccountPaymentControlsRestrictedPaymentMethodsItem = "cashapp"
+	AccountPaymentControlsRestrictedPaymentMethodsItemClaritypay                AccountPaymentControlsRestrictedPaymentMethodsItem = "claritypay"
+	AccountPaymentControlsRestrictedPaymentMethodsItemCoinbase                  AccountPaymentControlsRestrictedPaymentMethodsItem = "coinbase"
+	AccountPaymentControlsRestrictedPaymentMethodsItemCrypto                    AccountPaymentControlsRestrictedPaymentMethodsItem = "crypto"
+	AccountPaymentControlsRestrictedPaymentMethodsItemCryptoSubscription        AccountPaymentControlsRestrictedPaymentMethodsItem = "crypto_subscription"
+	AccountPaymentControlsRestrictedPaymentMethodsItemDuitnowQr                 AccountPaymentControlsRestrictedPaymentMethodsItem = "duitnow_qr"
+	AccountPaymentControlsRestrictedPaymentMethodsItemEfecty                    AccountPaymentControlsRestrictedPaymentMethodsItem = "efecty"
+	AccountPaymentControlsRestrictedPaymentMethodsItemEps                       AccountPaymentControlsRestrictedPaymentMethodsItem = "eps"
+	AccountPaymentControlsRestrictedPaymentMethodsItemEuBankTransfer            AccountPaymentControlsRestrictedPaymentMethodsItem = "eu_bank_transfer"
+	AccountPaymentControlsRestrictedPaymentMethodsItemFpx                       AccountPaymentControlsRestrictedPaymentMethodsItem = "fpx"
+	AccountPaymentControlsRestrictedPaymentMethodsItemFlexPay                   AccountPaymentControlsRestrictedPaymentMethodsItem = "flex_pay"
+	AccountPaymentControlsRestrictedPaymentMethodsItemGbBankTransfer            AccountPaymentControlsRestrictedPaymentMethodsItem = "gb_bank_transfer"
+	AccountPaymentControlsRestrictedPaymentMethodsItemGcash                     AccountPaymentControlsRestrictedPaymentMethodsItem = "gcash"
+	AccountPaymentControlsRestrictedPaymentMethodsItemGiropay                   AccountPaymentControlsRestrictedPaymentMethodsItem = "giropay"
+	AccountPaymentControlsRestrictedPaymentMethodsItemGopay                     AccountPaymentControlsRestrictedPaymentMethodsItem = "gopay"
+	AccountPaymentControlsRestrictedPaymentMethodsItemGrabpay                   AccountPaymentControlsRestrictedPaymentMethodsItem = "grabpay"
+	AccountPaymentControlsRestrictedPaymentMethodsItemIDBankTransfer            AccountPaymentControlsRestrictedPaymentMethodsItem = "id_bank_transfer"
+	AccountPaymentControlsRestrictedPaymentMethodsItemIdeal                     AccountPaymentControlsRestrictedPaymentMethodsItem = "ideal"
+	AccountPaymentControlsRestrictedPaymentMethodsItemInterac                   AccountPaymentControlsRestrictedPaymentMethodsItem = "interac"
+	AccountPaymentControlsRestrictedPaymentMethodsItemInternationalBankWire     AccountPaymentControlsRestrictedPaymentMethodsItem = "international_bank_wire"
+	AccountPaymentControlsRestrictedPaymentMethodsItemKakaoPay                  AccountPaymentControlsRestrictedPaymentMethodsItem = "kakao_pay"
+	AccountPaymentControlsRestrictedPaymentMethodsItemKlarna                    AccountPaymentControlsRestrictedPaymentMethodsItem = "klarna"
+	AccountPaymentControlsRestrictedPaymentMethodsItemKlarnaPayLater            AccountPaymentControlsRestrictedPaymentMethodsItem = "klarna_pay_later"
+	AccountPaymentControlsRestrictedPaymentMethodsItemKlarnaPayNow              AccountPaymentControlsRestrictedPaymentMethodsItem = "klarna_pay_now"
+	AccountPaymentControlsRestrictedPaymentMethodsItemKonbini                   AccountPaymentControlsRestrictedPaymentMethodsItem = "konbini"
+	AccountPaymentControlsRestrictedPaymentMethodsItemKrCard                    AccountPaymentControlsRestrictedPaymentMethodsItem = "kr_card"
+	AccountPaymentControlsRestrictedPaymentMethodsItemKrMarket                  AccountPaymentControlsRestrictedPaymentMethodsItem = "kr_market"
+	AccountPaymentControlsRestrictedPaymentMethodsItemKriya                     AccountPaymentControlsRestrictedPaymentMethodsItem = "kriya"
+	AccountPaymentControlsRestrictedPaymentMethodsItemKueski                    AccountPaymentControlsRestrictedPaymentMethodsItem = "kueski"
+	AccountPaymentControlsRestrictedPaymentMethodsItemLink                      AccountPaymentControlsRestrictedPaymentMethodsItem = "link"
+	AccountPaymentControlsRestrictedPaymentMethodsItemMbWay                     AccountPaymentControlsRestrictedPaymentMethodsItem = "mb_way"
+	AccountPaymentControlsRestrictedPaymentMethodsItemMPesa                     AccountPaymentControlsRestrictedPaymentMethodsItem = "m_pesa"
+	AccountPaymentControlsRestrictedPaymentMethodsItemMercadoPago               AccountPaymentControlsRestrictedPaymentMethodsItem = "mercado_pago"
+	AccountPaymentControlsRestrictedPaymentMethodsItemMercadoPagoAr             AccountPaymentControlsRestrictedPaymentMethodsItem = "mercado_pago_ar"
+	AccountPaymentControlsRestrictedPaymentMethodsItemMercadoPagoMx             AccountPaymentControlsRestrictedPaymentMethodsItem = "mercado_pago_mx"
+	AccountPaymentControlsRestrictedPaymentMethodsItemMobilepay                 AccountPaymentControlsRestrictedPaymentMethodsItem = "mobilepay"
+	AccountPaymentControlsRestrictedPaymentMethodsItemModo                      AccountPaymentControlsRestrictedPaymentMethodsItem = "modo"
+	AccountPaymentControlsRestrictedPaymentMethodsItemMondu                     AccountPaymentControlsRestrictedPaymentMethodsItem = "mondu"
+	AccountPaymentControlsRestrictedPaymentMethodsItemMultibanco                AccountPaymentControlsRestrictedPaymentMethodsItem = "multibanco"
+	AccountPaymentControlsRestrictedPaymentMethodsItemNaverPay                  AccountPaymentControlsRestrictedPaymentMethodsItem = "naver_pay"
+	AccountPaymentControlsRestrictedPaymentMethodsItemNequi                     AccountPaymentControlsRestrictedPaymentMethodsItem = "nequi"
+	AccountPaymentControlsRestrictedPaymentMethodsItemNetbanking                AccountPaymentControlsRestrictedPaymentMethodsItem = "netbanking"
+	AccountPaymentControlsRestrictedPaymentMethodsItemNgBank                    AccountPaymentControlsRestrictedPaymentMethodsItem = "ng_bank"
+	AccountPaymentControlsRestrictedPaymentMethodsItemNgBankTransfer            AccountPaymentControlsRestrictedPaymentMethodsItem = "ng_bank_transfer"
+	AccountPaymentControlsRestrictedPaymentMethodsItemNgCard                    AccountPaymentControlsRestrictedPaymentMethodsItem = "ng_card"
+	AccountPaymentControlsRestrictedPaymentMethodsItemNgMarket                  AccountPaymentControlsRestrictedPaymentMethodsItem = "ng_market"
+	AccountPaymentControlsRestrictedPaymentMethodsItemNgUssd                    AccountPaymentControlsRestrictedPaymentMethodsItem = "ng_ussd"
+	AccountPaymentControlsRestrictedPaymentMethodsItemNgWallet                  AccountPaymentControlsRestrictedPaymentMethodsItem = "ng_wallet"
+	AccountPaymentControlsRestrictedPaymentMethodsItemNupay                     AccountPaymentControlsRestrictedPaymentMethodsItem = "nupay"
+	AccountPaymentControlsRestrictedPaymentMethodsItemNzBankAccount             AccountPaymentControlsRestrictedPaymentMethodsItem = "nz_bank_account"
+	AccountPaymentControlsRestrictedPaymentMethodsItemOney                      AccountPaymentControlsRestrictedPaymentMethodsItem = "oney"
 	AccountPaymentControlsRestrictedPaymentMethodsItemOney3X                    AccountPaymentControlsRestrictedPaymentMethodsItem = "oney_3x"
 	AccountPaymentControlsRestrictedPaymentMethodsItemOney4X                    AccountPaymentControlsRestrictedPaymentMethodsItem = "oney_4x"
-	AccountPaymentControlsRestrictedPaymentMethodsItemAlma3X                    AccountPaymentControlsRestrictedPaymentMethodsItem = "alma_3x"
-	AccountPaymentControlsRestrictedPaymentMethodsItemAlma4X                    AccountPaymentControlsRestrictedPaymentMethodsItem = "alma_4x"
-	AccountPaymentControlsRestrictedPaymentMethodsItemKlarnaPayNow              AccountPaymentControlsRestrictedPaymentMethodsItem = "klarna_pay_now"
-	AccountPaymentControlsRestrictedPaymentMethodsItemUsBankAccount             AccountPaymentControlsRestrictedPaymentMethodsItem = "us_bank_account"
-	AccountPaymentControlsRestrictedPaymentMethodsItemSepaDebit                 AccountPaymentControlsRestrictedPaymentMethodsItem = "sepa_debit"
-	AccountPaymentControlsRestrictedPaymentMethodsItemBacsDebit                 AccountPaymentControlsRestrictedPaymentMethodsItem = "bacs_debit"
-	AccountPaymentControlsRestrictedPaymentMethodsItemAuBecsDebit               AccountPaymentControlsRestrictedPaymentMethodsItem = "au_becs_debit"
-	AccountPaymentControlsRestrictedPaymentMethodsItemAcssDebit                 AccountPaymentControlsRestrictedPaymentMethodsItem = "acss_debit"
+	AccountPaymentControlsRestrictedPaymentMethodsItemOpay                      AccountPaymentControlsRestrictedPaymentMethodsItem = "opay"
+	AccountPaymentControlsRestrictedPaymentMethodsItemOxxo                      AccountPaymentControlsRestrictedPaymentMethodsItem = "oxxo"
+	AccountPaymentControlsRestrictedPaymentMethodsItemP24                       AccountPaymentControlsRestrictedPaymentMethodsItem = "p24"
+	AccountPaymentControlsRestrictedPaymentMethodsItemPagoEfectivo              AccountPaymentControlsRestrictedPaymentMethodsItem = "pago_efectivo"
+	AccountPaymentControlsRestrictedPaymentMethodsItemPse                       AccountPaymentControlsRestrictedPaymentMethodsItem = "pse"
 	AccountPaymentControlsRestrictedPaymentMethodsItemPayByBank                 AccountPaymentControlsRestrictedPaymentMethodsItem = "pay_by_bank"
-	AccountPaymentControlsRestrictedPaymentMethodsItemPayto                     AccountPaymentControlsRestrictedPaymentMethodsItem = "payto"
+	AccountPaymentControlsRestrictedPaymentMethodsItemPayco                     AccountPaymentControlsRestrictedPaymentMethodsItem = "payco"
+	AccountPaymentControlsRestrictedPaymentMethodsItemPaynow                    AccountPaymentControlsRestrictedPaymentMethodsItem = "paynow"
 	AccountPaymentControlsRestrictedPaymentMethodsItemPaypal                    AccountPaymentControlsRestrictedPaymentMethodsItem = "paypal"
-	AccountPaymentControlsRestrictedPaymentMethodsItemCashapp                   AccountPaymentControlsRestrictedPaymentMethodsItem = "cashapp"
+	AccountPaymentControlsRestrictedPaymentMethodsItemPaypay                    AccountPaymentControlsRestrictedPaymentMethodsItem = "paypay"
+	AccountPaymentControlsRestrictedPaymentMethodsItemPayto                     AccountPaymentControlsRestrictedPaymentMethodsItem = "payto"
+	AccountPaymentControlsRestrictedPaymentMethodsItemPaytoEmail                AccountPaymentControlsRestrictedPaymentMethodsItem = "payto_email"
+	AccountPaymentControlsRestrictedPaymentMethodsItemPaytoPhone                AccountPaymentControlsRestrictedPaymentMethodsItem = "payto_phone"
+	AccountPaymentControlsRestrictedPaymentMethodsItemPaytoBankAccount          AccountPaymentControlsRestrictedPaymentMethodsItem = "payto_bank_account"
+	AccountPaymentControlsRestrictedPaymentMethodsItemPix                       AccountPaymentControlsRestrictedPaymentMethodsItem = "pix"
+	AccountPaymentControlsRestrictedPaymentMethodsItemPixAutomatico             AccountPaymentControlsRestrictedPaymentMethodsItem = "pix_automatico"
+	AccountPaymentControlsRestrictedPaymentMethodsItemPromptpay                 AccountPaymentControlsRestrictedPaymentMethodsItem = "promptpay"
+	AccountPaymentControlsRestrictedPaymentMethodsItemQris                      AccountPaymentControlsRestrictedPaymentMethodsItem = "qris"
+	AccountPaymentControlsRestrictedPaymentMethodsItemRapipago                  AccountPaymentControlsRestrictedPaymentMethodsItem = "rapipago"
+	AccountPaymentControlsRestrictedPaymentMethodsItemRechnung                  AccountPaymentControlsRestrictedPaymentMethodsItem = "rechnung"
+	AccountPaymentControlsRestrictedPaymentMethodsItemRevolutPay                AccountPaymentControlsRestrictedPaymentMethodsItem = "revolut_pay"
+	AccountPaymentControlsRestrictedPaymentMethodsItemSamsungPay                AccountPaymentControlsRestrictedPaymentMethodsItem = "samsung_pay"
+	AccountPaymentControlsRestrictedPaymentMethodsItemSatispay                  AccountPaymentControlsRestrictedPaymentMethodsItem = "satispay"
+	AccountPaymentControlsRestrictedPaymentMethodsItemScalapay                  AccountPaymentControlsRestrictedPaymentMethodsItem = "scalapay"
+	AccountPaymentControlsRestrictedPaymentMethodsItemSencillito                AccountPaymentControlsRestrictedPaymentMethodsItem = "sencillito"
+	AccountPaymentControlsRestrictedPaymentMethodsItemSepaDebit                 AccountPaymentControlsRestrictedPaymentMethodsItem = "sepa_debit"
+	AccountPaymentControlsRestrictedPaymentMethodsItemSequra                    AccountPaymentControlsRestrictedPaymentMethodsItem = "sequra"
+	AccountPaymentControlsRestrictedPaymentMethodsItemServipag                  AccountPaymentControlsRestrictedPaymentMethodsItem = "servipag"
+	AccountPaymentControlsRestrictedPaymentMethodsItemSezzle                    AccountPaymentControlsRestrictedPaymentMethodsItem = "sezzle"
+	AccountPaymentControlsRestrictedPaymentMethodsItemShopPay                   AccountPaymentControlsRestrictedPaymentMethodsItem = "shop_pay"
+	AccountPaymentControlsRestrictedPaymentMethodsItemShopeepay                 AccountPaymentControlsRestrictedPaymentMethodsItem = "shopeepay"
+	AccountPaymentControlsRestrictedPaymentMethodsItemSofort                    AccountPaymentControlsRestrictedPaymentMethodsItem = "sofort"
+	AccountPaymentControlsRestrictedPaymentMethodsItemSouthKoreaMarket          AccountPaymentControlsRestrictedPaymentMethodsItem = "south_korea_market"
+	AccountPaymentControlsRestrictedPaymentMethodsItemSpei                      AccountPaymentControlsRestrictedPaymentMethodsItem = "spei"
+	AccountPaymentControlsRestrictedPaymentMethodsItemSplitit                   AccountPaymentControlsRestrictedPaymentMethodsItem = "splitit"
+	AccountPaymentControlsRestrictedPaymentMethodsItemSunbit                    AccountPaymentControlsRestrictedPaymentMethodsItem = "sunbit"
+	AccountPaymentControlsRestrictedPaymentMethodsItemSwish                     AccountPaymentControlsRestrictedPaymentMethodsItem = "swish"
+	AccountPaymentControlsRestrictedPaymentMethodsItemTabby                     AccountPaymentControlsRestrictedPaymentMethodsItem = "tabby"
+	AccountPaymentControlsRestrictedPaymentMethodsItemTamara                    AccountPaymentControlsRestrictedPaymentMethodsItem = "tamara"
+	AccountPaymentControlsRestrictedPaymentMethodsItemTouchNGo                  AccountPaymentControlsRestrictedPaymentMethodsItem = "touch_n_go"
+	AccountPaymentControlsRestrictedPaymentMethodsItemTwint                     AccountPaymentControlsRestrictedPaymentMethodsItem = "twint"
+	AccountPaymentControlsRestrictedPaymentMethodsItemUpi                       AccountPaymentControlsRestrictedPaymentMethodsItem = "upi"
+	AccountPaymentControlsRestrictedPaymentMethodsItemUsBankAccount             AccountPaymentControlsRestrictedPaymentMethodsItem = "us_bank_account"
+	AccountPaymentControlsRestrictedPaymentMethodsItemUsBankTransfer            AccountPaymentControlsRestrictedPaymentMethodsItem = "us_bank_transfer"
 	AccountPaymentControlsRestrictedPaymentMethodsItemVenmo                     AccountPaymentControlsRestrictedPaymentMethodsItem = "venmo"
-	AccountPaymentControlsRestrictedPaymentMethodsItemAmazonPay                 AccountPaymentControlsRestrictedPaymentMethodsItem = "amazon_pay"
-	AccountPaymentControlsRestrictedPaymentMethodsItemLink                      AccountPaymentControlsRestrictedPaymentMethodsItem = "link"
+	AccountPaymentControlsRestrictedPaymentMethodsItemVipps                     AccountPaymentControlsRestrictedPaymentMethodsItem = "vipps"
+	AccountPaymentControlsRestrictedPaymentMethodsItemWebpay                    AccountPaymentControlsRestrictedPaymentMethodsItem = "webpay"
 	AccountPaymentControlsRestrictedPaymentMethodsItemWechatPay                 AccountPaymentControlsRestrictedPaymentMethodsItem = "wechat_pay"
+	AccountPaymentControlsRestrictedPaymentMethodsItemWero                      AccountPaymentControlsRestrictedPaymentMethodsItem = "wero"
+	AccountPaymentControlsRestrictedPaymentMethodsItemYape                      AccountPaymentControlsRestrictedPaymentMethodsItem = "yape"
+	AccountPaymentControlsRestrictedPaymentMethodsItemZip                       AccountPaymentControlsRestrictedPaymentMethodsItem = "zip"
 )
 
 func NewAccountPaymentControlsRestrictedPaymentMethodsItemFromString(s string) (AccountPaymentControlsRestrictedPaymentMethodsItem, error) {
@@ -4684,90 +4772,266 @@ func NewAccountPaymentControlsRestrictedPaymentMethodsItemFromString(s string) (
 		return AccountPaymentControlsRestrictedPaymentMethodsItemCardAmericanExpress, nil
 	case "card_discover_global_network":
 		return AccountPaymentControlsRestrictedPaymentMethodsItemCardDiscoverGlobalNetwork, nil
+	case "acss_debit":
+		return AccountPaymentControlsRestrictedPaymentMethodsItemAcssDebit, nil
 	case "addi":
 		return AccountPaymentControlsRestrictedPaymentMethodsItemAddi, nil
 	case "affirm":
 		return AccountPaymentControlsRestrictedPaymentMethodsItemAffirm, nil
 	case "afterpay_clearpay":
 		return AccountPaymentControlsRestrictedPaymentMethodsItemAfterpayClearpay, nil
+	case "alipay":
+		return AccountPaymentControlsRestrictedPaymentMethodsItemAlipay, nil
+	case "alipayhk":
+		return AccountPaymentControlsRestrictedPaymentMethodsItemAlipayhk, nil
 	case "alma":
 		return AccountPaymentControlsRestrictedPaymentMethodsItemAlma, nil
+	case "alma_3x":
+		return AccountPaymentControlsRestrictedPaymentMethodsItemAlma3X, nil
+	case "alma_4x":
+		return AccountPaymentControlsRestrictedPaymentMethodsItemAlma4X, nil
+	case "amazon_pay":
+		return AccountPaymentControlsRestrictedPaymentMethodsItemAmazonPay, nil
+	case "au_bank_transfer":
+		return AccountPaymentControlsRestrictedPaymentMethodsItemAuBankTransfer, nil
+	case "au_becs_debit":
+		return AccountPaymentControlsRestrictedPaymentMethodsItemAuBecsDebit, nil
+	case "bacs_debit":
+		return AccountPaymentControlsRestrictedPaymentMethodsItemBacsDebit, nil
+	case "bancolombia":
+		return AccountPaymentControlsRestrictedPaymentMethodsItemBancolombia, nil
+	case "bancontact":
+		return AccountPaymentControlsRestrictedPaymentMethodsItemBancontact, nil
+	case "bank_wire":
+		return AccountPaymentControlsRestrictedPaymentMethodsItemBankWire, nil
 	case "billie":
 		return AccountPaymentControlsRestrictedPaymentMethodsItemBillie, nil
+	case "bizum":
+		return AccountPaymentControlsRestrictedPaymentMethodsItemBizum, nil
+	case "blik":
+		return AccountPaymentControlsRestrictedPaymentMethodsItemBlik, nil
+	case "boleto":
+		return AccountPaymentControlsRestrictedPaymentMethodsItemBoleto, nil
+	case "bre_b":
+		return AccountPaymentControlsRestrictedPaymentMethodsItemBreB, nil
+	case "ca_bank_transfer":
+		return AccountPaymentControlsRestrictedPaymentMethodsItemCaBankTransfer, nil
 	case "capchase_pay":
 		return AccountPaymentControlsRestrictedPaymentMethodsItemCapchasePay, nil
-	case "claritypay":
-		return AccountPaymentControlsRestrictedPaymentMethodsItemClaritypay, nil
-	case "flex_pay":
-		return AccountPaymentControlsRestrictedPaymentMethodsItemFlexPay, nil
-	case "klarna":
-		return AccountPaymentControlsRestrictedPaymentMethodsItemKlarna, nil
-	case "kriya":
-		return AccountPaymentControlsRestrictedPaymentMethodsItemKriya, nil
-	case "kueski":
-		return AccountPaymentControlsRestrictedPaymentMethodsItemKueski, nil
-	case "mondu":
-		return AccountPaymentControlsRestrictedPaymentMethodsItemMondu, nil
-	case "oney":
-		return AccountPaymentControlsRestrictedPaymentMethodsItemOney, nil
-	case "scalapay":
-		return AccountPaymentControlsRestrictedPaymentMethodsItemScalapay, nil
-	case "sequra":
-		return AccountPaymentControlsRestrictedPaymentMethodsItemSequra, nil
-	case "sezzle":
-		return AccountPaymentControlsRestrictedPaymentMethodsItemSezzle, nil
-	case "splitit":
-		return AccountPaymentControlsRestrictedPaymentMethodsItemSplitit, nil
-	case "sunbit":
-		return AccountPaymentControlsRestrictedPaymentMethodsItemSunbit, nil
-	case "tabby":
-		return AccountPaymentControlsRestrictedPaymentMethodsItemTabby, nil
-	case "tamara":
-		return AccountPaymentControlsRestrictedPaymentMethodsItemTamara, nil
-	case "zip":
-		return AccountPaymentControlsRestrictedPaymentMethodsItemZip, nil
 	case "card_installments_three":
 		return AccountPaymentControlsRestrictedPaymentMethodsItemCardInstallmentsThree, nil
 	case "card_installments_six":
 		return AccountPaymentControlsRestrictedPaymentMethodsItemCardInstallmentsSix, nil
 	case "card_installments_twelve":
 		return AccountPaymentControlsRestrictedPaymentMethodsItemCardInstallmentsTwelve, nil
+	case "cashapp":
+		return AccountPaymentControlsRestrictedPaymentMethodsItemCashapp, nil
+	case "claritypay":
+		return AccountPaymentControlsRestrictedPaymentMethodsItemClaritypay, nil
+	case "coinbase":
+		return AccountPaymentControlsRestrictedPaymentMethodsItemCoinbase, nil
+	case "crypto":
+		return AccountPaymentControlsRestrictedPaymentMethodsItemCrypto, nil
+	case "crypto_subscription":
+		return AccountPaymentControlsRestrictedPaymentMethodsItemCryptoSubscription, nil
+	case "duitnow_qr":
+		return AccountPaymentControlsRestrictedPaymentMethodsItemDuitnowQr, nil
+	case "efecty":
+		return AccountPaymentControlsRestrictedPaymentMethodsItemEfecty, nil
+	case "eps":
+		return AccountPaymentControlsRestrictedPaymentMethodsItemEps, nil
+	case "eu_bank_transfer":
+		return AccountPaymentControlsRestrictedPaymentMethodsItemEuBankTransfer, nil
+	case "fpx":
+		return AccountPaymentControlsRestrictedPaymentMethodsItemFpx, nil
+	case "flex_pay":
+		return AccountPaymentControlsRestrictedPaymentMethodsItemFlexPay, nil
+	case "gb_bank_transfer":
+		return AccountPaymentControlsRestrictedPaymentMethodsItemGbBankTransfer, nil
+	case "gcash":
+		return AccountPaymentControlsRestrictedPaymentMethodsItemGcash, nil
+	case "giropay":
+		return AccountPaymentControlsRestrictedPaymentMethodsItemGiropay, nil
+	case "gopay":
+		return AccountPaymentControlsRestrictedPaymentMethodsItemGopay, nil
+	case "grabpay":
+		return AccountPaymentControlsRestrictedPaymentMethodsItemGrabpay, nil
+	case "id_bank_transfer":
+		return AccountPaymentControlsRestrictedPaymentMethodsItemIDBankTransfer, nil
+	case "ideal":
+		return AccountPaymentControlsRestrictedPaymentMethodsItemIdeal, nil
+	case "interac":
+		return AccountPaymentControlsRestrictedPaymentMethodsItemInterac, nil
+	case "international_bank_wire":
+		return AccountPaymentControlsRestrictedPaymentMethodsItemInternationalBankWire, nil
+	case "kakao_pay":
+		return AccountPaymentControlsRestrictedPaymentMethodsItemKakaoPay, nil
+	case "klarna":
+		return AccountPaymentControlsRestrictedPaymentMethodsItemKlarna, nil
+	case "klarna_pay_later":
+		return AccountPaymentControlsRestrictedPaymentMethodsItemKlarnaPayLater, nil
+	case "klarna_pay_now":
+		return AccountPaymentControlsRestrictedPaymentMethodsItemKlarnaPayNow, nil
+	case "konbini":
+		return AccountPaymentControlsRestrictedPaymentMethodsItemKonbini, nil
+	case "kr_card":
+		return AccountPaymentControlsRestrictedPaymentMethodsItemKrCard, nil
+	case "kr_market":
+		return AccountPaymentControlsRestrictedPaymentMethodsItemKrMarket, nil
+	case "kriya":
+		return AccountPaymentControlsRestrictedPaymentMethodsItemKriya, nil
+	case "kueski":
+		return AccountPaymentControlsRestrictedPaymentMethodsItemKueski, nil
+	case "link":
+		return AccountPaymentControlsRestrictedPaymentMethodsItemLink, nil
+	case "mb_way":
+		return AccountPaymentControlsRestrictedPaymentMethodsItemMbWay, nil
+	case "m_pesa":
+		return AccountPaymentControlsRestrictedPaymentMethodsItemMPesa, nil
+	case "mercado_pago":
+		return AccountPaymentControlsRestrictedPaymentMethodsItemMercadoPago, nil
+	case "mercado_pago_ar":
+		return AccountPaymentControlsRestrictedPaymentMethodsItemMercadoPagoAr, nil
+	case "mercado_pago_mx":
+		return AccountPaymentControlsRestrictedPaymentMethodsItemMercadoPagoMx, nil
+	case "mobilepay":
+		return AccountPaymentControlsRestrictedPaymentMethodsItemMobilepay, nil
+	case "modo":
+		return AccountPaymentControlsRestrictedPaymentMethodsItemModo, nil
+	case "mondu":
+		return AccountPaymentControlsRestrictedPaymentMethodsItemMondu, nil
+	case "multibanco":
+		return AccountPaymentControlsRestrictedPaymentMethodsItemMultibanco, nil
+	case "naver_pay":
+		return AccountPaymentControlsRestrictedPaymentMethodsItemNaverPay, nil
+	case "nequi":
+		return AccountPaymentControlsRestrictedPaymentMethodsItemNequi, nil
+	case "netbanking":
+		return AccountPaymentControlsRestrictedPaymentMethodsItemNetbanking, nil
+	case "ng_bank":
+		return AccountPaymentControlsRestrictedPaymentMethodsItemNgBank, nil
+	case "ng_bank_transfer":
+		return AccountPaymentControlsRestrictedPaymentMethodsItemNgBankTransfer, nil
+	case "ng_card":
+		return AccountPaymentControlsRestrictedPaymentMethodsItemNgCard, nil
+	case "ng_market":
+		return AccountPaymentControlsRestrictedPaymentMethodsItemNgMarket, nil
+	case "ng_ussd":
+		return AccountPaymentControlsRestrictedPaymentMethodsItemNgUssd, nil
+	case "ng_wallet":
+		return AccountPaymentControlsRestrictedPaymentMethodsItemNgWallet, nil
+	case "nupay":
+		return AccountPaymentControlsRestrictedPaymentMethodsItemNupay, nil
+	case "nz_bank_account":
+		return AccountPaymentControlsRestrictedPaymentMethodsItemNzBankAccount, nil
+	case "oney":
+		return AccountPaymentControlsRestrictedPaymentMethodsItemOney, nil
 	case "oney_3x":
 		return AccountPaymentControlsRestrictedPaymentMethodsItemOney3X, nil
 	case "oney_4x":
 		return AccountPaymentControlsRestrictedPaymentMethodsItemOney4X, nil
-	case "alma_3x":
-		return AccountPaymentControlsRestrictedPaymentMethodsItemAlma3X, nil
-	case "alma_4x":
-		return AccountPaymentControlsRestrictedPaymentMethodsItemAlma4X, nil
-	case "klarna_pay_now":
-		return AccountPaymentControlsRestrictedPaymentMethodsItemKlarnaPayNow, nil
-	case "us_bank_account":
-		return AccountPaymentControlsRestrictedPaymentMethodsItemUsBankAccount, nil
-	case "sepa_debit":
-		return AccountPaymentControlsRestrictedPaymentMethodsItemSepaDebit, nil
-	case "bacs_debit":
-		return AccountPaymentControlsRestrictedPaymentMethodsItemBacsDebit, nil
-	case "au_becs_debit":
-		return AccountPaymentControlsRestrictedPaymentMethodsItemAuBecsDebit, nil
-	case "acss_debit":
-		return AccountPaymentControlsRestrictedPaymentMethodsItemAcssDebit, nil
+	case "opay":
+		return AccountPaymentControlsRestrictedPaymentMethodsItemOpay, nil
+	case "oxxo":
+		return AccountPaymentControlsRestrictedPaymentMethodsItemOxxo, nil
+	case "p24":
+		return AccountPaymentControlsRestrictedPaymentMethodsItemP24, nil
+	case "pago_efectivo":
+		return AccountPaymentControlsRestrictedPaymentMethodsItemPagoEfectivo, nil
+	case "pse":
+		return AccountPaymentControlsRestrictedPaymentMethodsItemPse, nil
 	case "pay_by_bank":
 		return AccountPaymentControlsRestrictedPaymentMethodsItemPayByBank, nil
-	case "payto":
-		return AccountPaymentControlsRestrictedPaymentMethodsItemPayto, nil
+	case "payco":
+		return AccountPaymentControlsRestrictedPaymentMethodsItemPayco, nil
+	case "paynow":
+		return AccountPaymentControlsRestrictedPaymentMethodsItemPaynow, nil
 	case "paypal":
 		return AccountPaymentControlsRestrictedPaymentMethodsItemPaypal, nil
-	case "cashapp":
-		return AccountPaymentControlsRestrictedPaymentMethodsItemCashapp, nil
+	case "paypay":
+		return AccountPaymentControlsRestrictedPaymentMethodsItemPaypay, nil
+	case "payto":
+		return AccountPaymentControlsRestrictedPaymentMethodsItemPayto, nil
+	case "payto_email":
+		return AccountPaymentControlsRestrictedPaymentMethodsItemPaytoEmail, nil
+	case "payto_phone":
+		return AccountPaymentControlsRestrictedPaymentMethodsItemPaytoPhone, nil
+	case "payto_bank_account":
+		return AccountPaymentControlsRestrictedPaymentMethodsItemPaytoBankAccount, nil
+	case "pix":
+		return AccountPaymentControlsRestrictedPaymentMethodsItemPix, nil
+	case "pix_automatico":
+		return AccountPaymentControlsRestrictedPaymentMethodsItemPixAutomatico, nil
+	case "promptpay":
+		return AccountPaymentControlsRestrictedPaymentMethodsItemPromptpay, nil
+	case "qris":
+		return AccountPaymentControlsRestrictedPaymentMethodsItemQris, nil
+	case "rapipago":
+		return AccountPaymentControlsRestrictedPaymentMethodsItemRapipago, nil
+	case "rechnung":
+		return AccountPaymentControlsRestrictedPaymentMethodsItemRechnung, nil
+	case "revolut_pay":
+		return AccountPaymentControlsRestrictedPaymentMethodsItemRevolutPay, nil
+	case "samsung_pay":
+		return AccountPaymentControlsRestrictedPaymentMethodsItemSamsungPay, nil
+	case "satispay":
+		return AccountPaymentControlsRestrictedPaymentMethodsItemSatispay, nil
+	case "scalapay":
+		return AccountPaymentControlsRestrictedPaymentMethodsItemScalapay, nil
+	case "sencillito":
+		return AccountPaymentControlsRestrictedPaymentMethodsItemSencillito, nil
+	case "sepa_debit":
+		return AccountPaymentControlsRestrictedPaymentMethodsItemSepaDebit, nil
+	case "sequra":
+		return AccountPaymentControlsRestrictedPaymentMethodsItemSequra, nil
+	case "servipag":
+		return AccountPaymentControlsRestrictedPaymentMethodsItemServipag, nil
+	case "sezzle":
+		return AccountPaymentControlsRestrictedPaymentMethodsItemSezzle, nil
+	case "shop_pay":
+		return AccountPaymentControlsRestrictedPaymentMethodsItemShopPay, nil
+	case "shopeepay":
+		return AccountPaymentControlsRestrictedPaymentMethodsItemShopeepay, nil
+	case "sofort":
+		return AccountPaymentControlsRestrictedPaymentMethodsItemSofort, nil
+	case "south_korea_market":
+		return AccountPaymentControlsRestrictedPaymentMethodsItemSouthKoreaMarket, nil
+	case "spei":
+		return AccountPaymentControlsRestrictedPaymentMethodsItemSpei, nil
+	case "splitit":
+		return AccountPaymentControlsRestrictedPaymentMethodsItemSplitit, nil
+	case "sunbit":
+		return AccountPaymentControlsRestrictedPaymentMethodsItemSunbit, nil
+	case "swish":
+		return AccountPaymentControlsRestrictedPaymentMethodsItemSwish, nil
+	case "tabby":
+		return AccountPaymentControlsRestrictedPaymentMethodsItemTabby, nil
+	case "tamara":
+		return AccountPaymentControlsRestrictedPaymentMethodsItemTamara, nil
+	case "touch_n_go":
+		return AccountPaymentControlsRestrictedPaymentMethodsItemTouchNGo, nil
+	case "twint":
+		return AccountPaymentControlsRestrictedPaymentMethodsItemTwint, nil
+	case "upi":
+		return AccountPaymentControlsRestrictedPaymentMethodsItemUpi, nil
+	case "us_bank_account":
+		return AccountPaymentControlsRestrictedPaymentMethodsItemUsBankAccount, nil
+	case "us_bank_transfer":
+		return AccountPaymentControlsRestrictedPaymentMethodsItemUsBankTransfer, nil
 	case "venmo":
 		return AccountPaymentControlsRestrictedPaymentMethodsItemVenmo, nil
-	case "amazon_pay":
-		return AccountPaymentControlsRestrictedPaymentMethodsItemAmazonPay, nil
-	case "link":
-		return AccountPaymentControlsRestrictedPaymentMethodsItemLink, nil
+	case "vipps":
+		return AccountPaymentControlsRestrictedPaymentMethodsItemVipps, nil
+	case "webpay":
+		return AccountPaymentControlsRestrictedPaymentMethodsItemWebpay, nil
 	case "wechat_pay":
 		return AccountPaymentControlsRestrictedPaymentMethodsItemWechatPay, nil
+	case "wero":
+		return AccountPaymentControlsRestrictedPaymentMethodsItemWero, nil
+	case "yape":
+		return AccountPaymentControlsRestrictedPaymentMethodsItemYape, nil
+	case "zip":
+		return AccountPaymentControlsRestrictedPaymentMethodsItemZip, nil
 	}
 	var t AccountPaymentControlsRestrictedPaymentMethodsItem
 	return "", fmt.Errorf("%s is not a valid %T", s, t)

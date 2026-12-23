@@ -27988,6 +27988,13 @@ func TestEnumAccountPaymentControlsRestrictedPaymentMethodsItem(t *testing.T) {
 		assert.Equal(t, AccountPaymentControlsRestrictedPaymentMethodsItem("card_discover_global_network"), val, "enum value should match expected wire value")
 	})
 
+	t.Run("NewFromString_acss_debit", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountPaymentControlsRestrictedPaymentMethodsItemFromString("acss_debit")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountPaymentControlsRestrictedPaymentMethodsItem("acss_debit"), val, "enum value should match expected wire value")
+	})
+
 	t.Run("NewFromString_addi", func(t *testing.T) {
 		t.Parallel()
 		val, err := NewAccountPaymentControlsRestrictedPaymentMethodsItemFromString("addi")
@@ -28009,11 +28016,88 @@ func TestEnumAccountPaymentControlsRestrictedPaymentMethodsItem(t *testing.T) {
 		assert.Equal(t, AccountPaymentControlsRestrictedPaymentMethodsItem("afterpay_clearpay"), val, "enum value should match expected wire value")
 	})
 
+	t.Run("NewFromString_alipay", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountPaymentControlsRestrictedPaymentMethodsItemFromString("alipay")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountPaymentControlsRestrictedPaymentMethodsItem("alipay"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_alipayhk", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountPaymentControlsRestrictedPaymentMethodsItemFromString("alipayhk")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountPaymentControlsRestrictedPaymentMethodsItem("alipayhk"), val, "enum value should match expected wire value")
+	})
+
 	t.Run("NewFromString_alma", func(t *testing.T) {
 		t.Parallel()
 		val, err := NewAccountPaymentControlsRestrictedPaymentMethodsItemFromString("alma")
 		assert.NoError(t, err, "valid enum value should not return error")
 		assert.Equal(t, AccountPaymentControlsRestrictedPaymentMethodsItem("alma"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_alma_3x", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountPaymentControlsRestrictedPaymentMethodsItemFromString("alma_3x")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountPaymentControlsRestrictedPaymentMethodsItem("alma_3x"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_alma_4x", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountPaymentControlsRestrictedPaymentMethodsItemFromString("alma_4x")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountPaymentControlsRestrictedPaymentMethodsItem("alma_4x"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_amazon_pay", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountPaymentControlsRestrictedPaymentMethodsItemFromString("amazon_pay")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountPaymentControlsRestrictedPaymentMethodsItem("amazon_pay"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_au_bank_transfer", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountPaymentControlsRestrictedPaymentMethodsItemFromString("au_bank_transfer")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountPaymentControlsRestrictedPaymentMethodsItem("au_bank_transfer"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_au_becs_debit", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountPaymentControlsRestrictedPaymentMethodsItemFromString("au_becs_debit")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountPaymentControlsRestrictedPaymentMethodsItem("au_becs_debit"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_bacs_debit", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountPaymentControlsRestrictedPaymentMethodsItemFromString("bacs_debit")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountPaymentControlsRestrictedPaymentMethodsItem("bacs_debit"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_bancolombia", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountPaymentControlsRestrictedPaymentMethodsItemFromString("bancolombia")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountPaymentControlsRestrictedPaymentMethodsItem("bancolombia"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_bancontact", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountPaymentControlsRestrictedPaymentMethodsItemFromString("bancontact")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountPaymentControlsRestrictedPaymentMethodsItem("bancontact"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_bank_wire", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountPaymentControlsRestrictedPaymentMethodsItemFromString("bank_wire")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountPaymentControlsRestrictedPaymentMethodsItem("bank_wire"), val, "enum value should match expected wire value")
 	})
 
 	t.Run("NewFromString_billie", func(t *testing.T) {
@@ -28023,116 +28107,46 @@ func TestEnumAccountPaymentControlsRestrictedPaymentMethodsItem(t *testing.T) {
 		assert.Equal(t, AccountPaymentControlsRestrictedPaymentMethodsItem("billie"), val, "enum value should match expected wire value")
 	})
 
+	t.Run("NewFromString_bizum", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountPaymentControlsRestrictedPaymentMethodsItemFromString("bizum")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountPaymentControlsRestrictedPaymentMethodsItem("bizum"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_blik", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountPaymentControlsRestrictedPaymentMethodsItemFromString("blik")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountPaymentControlsRestrictedPaymentMethodsItem("blik"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_boleto", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountPaymentControlsRestrictedPaymentMethodsItemFromString("boleto")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountPaymentControlsRestrictedPaymentMethodsItem("boleto"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_bre_b", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountPaymentControlsRestrictedPaymentMethodsItemFromString("bre_b")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountPaymentControlsRestrictedPaymentMethodsItem("bre_b"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_ca_bank_transfer", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountPaymentControlsRestrictedPaymentMethodsItemFromString("ca_bank_transfer")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountPaymentControlsRestrictedPaymentMethodsItem("ca_bank_transfer"), val, "enum value should match expected wire value")
+	})
+
 	t.Run("NewFromString_capchase_pay", func(t *testing.T) {
 		t.Parallel()
 		val, err := NewAccountPaymentControlsRestrictedPaymentMethodsItemFromString("capchase_pay")
 		assert.NoError(t, err, "valid enum value should not return error")
 		assert.Equal(t, AccountPaymentControlsRestrictedPaymentMethodsItem("capchase_pay"), val, "enum value should match expected wire value")
-	})
-
-	t.Run("NewFromString_claritypay", func(t *testing.T) {
-		t.Parallel()
-		val, err := NewAccountPaymentControlsRestrictedPaymentMethodsItemFromString("claritypay")
-		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, AccountPaymentControlsRestrictedPaymentMethodsItem("claritypay"), val, "enum value should match expected wire value")
-	})
-
-	t.Run("NewFromString_flex_pay", func(t *testing.T) {
-		t.Parallel()
-		val, err := NewAccountPaymentControlsRestrictedPaymentMethodsItemFromString("flex_pay")
-		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, AccountPaymentControlsRestrictedPaymentMethodsItem("flex_pay"), val, "enum value should match expected wire value")
-	})
-
-	t.Run("NewFromString_klarna", func(t *testing.T) {
-		t.Parallel()
-		val, err := NewAccountPaymentControlsRestrictedPaymentMethodsItemFromString("klarna")
-		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, AccountPaymentControlsRestrictedPaymentMethodsItem("klarna"), val, "enum value should match expected wire value")
-	})
-
-	t.Run("NewFromString_kriya", func(t *testing.T) {
-		t.Parallel()
-		val, err := NewAccountPaymentControlsRestrictedPaymentMethodsItemFromString("kriya")
-		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, AccountPaymentControlsRestrictedPaymentMethodsItem("kriya"), val, "enum value should match expected wire value")
-	})
-
-	t.Run("NewFromString_kueski", func(t *testing.T) {
-		t.Parallel()
-		val, err := NewAccountPaymentControlsRestrictedPaymentMethodsItemFromString("kueski")
-		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, AccountPaymentControlsRestrictedPaymentMethodsItem("kueski"), val, "enum value should match expected wire value")
-	})
-
-	t.Run("NewFromString_mondu", func(t *testing.T) {
-		t.Parallel()
-		val, err := NewAccountPaymentControlsRestrictedPaymentMethodsItemFromString("mondu")
-		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, AccountPaymentControlsRestrictedPaymentMethodsItem("mondu"), val, "enum value should match expected wire value")
-	})
-
-	t.Run("NewFromString_oney", func(t *testing.T) {
-		t.Parallel()
-		val, err := NewAccountPaymentControlsRestrictedPaymentMethodsItemFromString("oney")
-		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, AccountPaymentControlsRestrictedPaymentMethodsItem("oney"), val, "enum value should match expected wire value")
-	})
-
-	t.Run("NewFromString_scalapay", func(t *testing.T) {
-		t.Parallel()
-		val, err := NewAccountPaymentControlsRestrictedPaymentMethodsItemFromString("scalapay")
-		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, AccountPaymentControlsRestrictedPaymentMethodsItem("scalapay"), val, "enum value should match expected wire value")
-	})
-
-	t.Run("NewFromString_sequra", func(t *testing.T) {
-		t.Parallel()
-		val, err := NewAccountPaymentControlsRestrictedPaymentMethodsItemFromString("sequra")
-		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, AccountPaymentControlsRestrictedPaymentMethodsItem("sequra"), val, "enum value should match expected wire value")
-	})
-
-	t.Run("NewFromString_sezzle", func(t *testing.T) {
-		t.Parallel()
-		val, err := NewAccountPaymentControlsRestrictedPaymentMethodsItemFromString("sezzle")
-		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, AccountPaymentControlsRestrictedPaymentMethodsItem("sezzle"), val, "enum value should match expected wire value")
-	})
-
-	t.Run("NewFromString_splitit", func(t *testing.T) {
-		t.Parallel()
-		val, err := NewAccountPaymentControlsRestrictedPaymentMethodsItemFromString("splitit")
-		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, AccountPaymentControlsRestrictedPaymentMethodsItem("splitit"), val, "enum value should match expected wire value")
-	})
-
-	t.Run("NewFromString_sunbit", func(t *testing.T) {
-		t.Parallel()
-		val, err := NewAccountPaymentControlsRestrictedPaymentMethodsItemFromString("sunbit")
-		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, AccountPaymentControlsRestrictedPaymentMethodsItem("sunbit"), val, "enum value should match expected wire value")
-	})
-
-	t.Run("NewFromString_tabby", func(t *testing.T) {
-		t.Parallel()
-		val, err := NewAccountPaymentControlsRestrictedPaymentMethodsItemFromString("tabby")
-		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, AccountPaymentControlsRestrictedPaymentMethodsItem("tabby"), val, "enum value should match expected wire value")
-	})
-
-	t.Run("NewFromString_tamara", func(t *testing.T) {
-		t.Parallel()
-		val, err := NewAccountPaymentControlsRestrictedPaymentMethodsItemFromString("tamara")
-		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, AccountPaymentControlsRestrictedPaymentMethodsItem("tamara"), val, "enum value should match expected wire value")
-	})
-
-	t.Run("NewFromString_zip", func(t *testing.T) {
-		t.Parallel()
-		val, err := NewAccountPaymentControlsRestrictedPaymentMethodsItemFromString("zip")
-		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, AccountPaymentControlsRestrictedPaymentMethodsItem("zip"), val, "enum value should match expected wire value")
 	})
 
 	t.Run("NewFromString_card_installments_three", func(t *testing.T) {
@@ -28156,6 +28170,363 @@ func TestEnumAccountPaymentControlsRestrictedPaymentMethodsItem(t *testing.T) {
 		assert.Equal(t, AccountPaymentControlsRestrictedPaymentMethodsItem("card_installments_twelve"), val, "enum value should match expected wire value")
 	})
 
+	t.Run("NewFromString_cashapp", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountPaymentControlsRestrictedPaymentMethodsItemFromString("cashapp")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountPaymentControlsRestrictedPaymentMethodsItem("cashapp"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_claritypay", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountPaymentControlsRestrictedPaymentMethodsItemFromString("claritypay")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountPaymentControlsRestrictedPaymentMethodsItem("claritypay"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_coinbase", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountPaymentControlsRestrictedPaymentMethodsItemFromString("coinbase")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountPaymentControlsRestrictedPaymentMethodsItem("coinbase"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_crypto", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountPaymentControlsRestrictedPaymentMethodsItemFromString("crypto")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountPaymentControlsRestrictedPaymentMethodsItem("crypto"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_crypto_subscription", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountPaymentControlsRestrictedPaymentMethodsItemFromString("crypto_subscription")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountPaymentControlsRestrictedPaymentMethodsItem("crypto_subscription"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_duitnow_qr", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountPaymentControlsRestrictedPaymentMethodsItemFromString("duitnow_qr")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountPaymentControlsRestrictedPaymentMethodsItem("duitnow_qr"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_efecty", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountPaymentControlsRestrictedPaymentMethodsItemFromString("efecty")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountPaymentControlsRestrictedPaymentMethodsItem("efecty"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_eps", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountPaymentControlsRestrictedPaymentMethodsItemFromString("eps")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountPaymentControlsRestrictedPaymentMethodsItem("eps"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_eu_bank_transfer", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountPaymentControlsRestrictedPaymentMethodsItemFromString("eu_bank_transfer")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountPaymentControlsRestrictedPaymentMethodsItem("eu_bank_transfer"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_fpx", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountPaymentControlsRestrictedPaymentMethodsItemFromString("fpx")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountPaymentControlsRestrictedPaymentMethodsItem("fpx"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_flex_pay", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountPaymentControlsRestrictedPaymentMethodsItemFromString("flex_pay")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountPaymentControlsRestrictedPaymentMethodsItem("flex_pay"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_gb_bank_transfer", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountPaymentControlsRestrictedPaymentMethodsItemFromString("gb_bank_transfer")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountPaymentControlsRestrictedPaymentMethodsItem("gb_bank_transfer"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_gcash", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountPaymentControlsRestrictedPaymentMethodsItemFromString("gcash")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountPaymentControlsRestrictedPaymentMethodsItem("gcash"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_giropay", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountPaymentControlsRestrictedPaymentMethodsItemFromString("giropay")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountPaymentControlsRestrictedPaymentMethodsItem("giropay"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_gopay", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountPaymentControlsRestrictedPaymentMethodsItemFromString("gopay")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountPaymentControlsRestrictedPaymentMethodsItem("gopay"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_grabpay", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountPaymentControlsRestrictedPaymentMethodsItemFromString("grabpay")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountPaymentControlsRestrictedPaymentMethodsItem("grabpay"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_id_bank_transfer", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountPaymentControlsRestrictedPaymentMethodsItemFromString("id_bank_transfer")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountPaymentControlsRestrictedPaymentMethodsItem("id_bank_transfer"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_ideal", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountPaymentControlsRestrictedPaymentMethodsItemFromString("ideal")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountPaymentControlsRestrictedPaymentMethodsItem("ideal"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_interac", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountPaymentControlsRestrictedPaymentMethodsItemFromString("interac")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountPaymentControlsRestrictedPaymentMethodsItem("interac"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_international_bank_wire", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountPaymentControlsRestrictedPaymentMethodsItemFromString("international_bank_wire")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountPaymentControlsRestrictedPaymentMethodsItem("international_bank_wire"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_kakao_pay", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountPaymentControlsRestrictedPaymentMethodsItemFromString("kakao_pay")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountPaymentControlsRestrictedPaymentMethodsItem("kakao_pay"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_klarna", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountPaymentControlsRestrictedPaymentMethodsItemFromString("klarna")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountPaymentControlsRestrictedPaymentMethodsItem("klarna"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_klarna_pay_later", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountPaymentControlsRestrictedPaymentMethodsItemFromString("klarna_pay_later")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountPaymentControlsRestrictedPaymentMethodsItem("klarna_pay_later"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_klarna_pay_now", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountPaymentControlsRestrictedPaymentMethodsItemFromString("klarna_pay_now")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountPaymentControlsRestrictedPaymentMethodsItem("klarna_pay_now"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_konbini", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountPaymentControlsRestrictedPaymentMethodsItemFromString("konbini")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountPaymentControlsRestrictedPaymentMethodsItem("konbini"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_kr_card", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountPaymentControlsRestrictedPaymentMethodsItemFromString("kr_card")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountPaymentControlsRestrictedPaymentMethodsItem("kr_card"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_kr_market", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountPaymentControlsRestrictedPaymentMethodsItemFromString("kr_market")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountPaymentControlsRestrictedPaymentMethodsItem("kr_market"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_kriya", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountPaymentControlsRestrictedPaymentMethodsItemFromString("kriya")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountPaymentControlsRestrictedPaymentMethodsItem("kriya"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_kueski", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountPaymentControlsRestrictedPaymentMethodsItemFromString("kueski")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountPaymentControlsRestrictedPaymentMethodsItem("kueski"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_link", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountPaymentControlsRestrictedPaymentMethodsItemFromString("link")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountPaymentControlsRestrictedPaymentMethodsItem("link"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_mb_way", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountPaymentControlsRestrictedPaymentMethodsItemFromString("mb_way")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountPaymentControlsRestrictedPaymentMethodsItem("mb_way"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_m_pesa", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountPaymentControlsRestrictedPaymentMethodsItemFromString("m_pesa")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountPaymentControlsRestrictedPaymentMethodsItem("m_pesa"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_mercado_pago", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountPaymentControlsRestrictedPaymentMethodsItemFromString("mercado_pago")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountPaymentControlsRestrictedPaymentMethodsItem("mercado_pago"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_mercado_pago_ar", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountPaymentControlsRestrictedPaymentMethodsItemFromString("mercado_pago_ar")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountPaymentControlsRestrictedPaymentMethodsItem("mercado_pago_ar"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_mercado_pago_mx", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountPaymentControlsRestrictedPaymentMethodsItemFromString("mercado_pago_mx")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountPaymentControlsRestrictedPaymentMethodsItem("mercado_pago_mx"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_mobilepay", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountPaymentControlsRestrictedPaymentMethodsItemFromString("mobilepay")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountPaymentControlsRestrictedPaymentMethodsItem("mobilepay"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_modo", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountPaymentControlsRestrictedPaymentMethodsItemFromString("modo")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountPaymentControlsRestrictedPaymentMethodsItem("modo"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_mondu", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountPaymentControlsRestrictedPaymentMethodsItemFromString("mondu")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountPaymentControlsRestrictedPaymentMethodsItem("mondu"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_multibanco", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountPaymentControlsRestrictedPaymentMethodsItemFromString("multibanco")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountPaymentControlsRestrictedPaymentMethodsItem("multibanco"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_naver_pay", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountPaymentControlsRestrictedPaymentMethodsItemFromString("naver_pay")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountPaymentControlsRestrictedPaymentMethodsItem("naver_pay"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_nequi", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountPaymentControlsRestrictedPaymentMethodsItemFromString("nequi")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountPaymentControlsRestrictedPaymentMethodsItem("nequi"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_netbanking", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountPaymentControlsRestrictedPaymentMethodsItemFromString("netbanking")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountPaymentControlsRestrictedPaymentMethodsItem("netbanking"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_ng_bank", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountPaymentControlsRestrictedPaymentMethodsItemFromString("ng_bank")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountPaymentControlsRestrictedPaymentMethodsItem("ng_bank"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_ng_bank_transfer", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountPaymentControlsRestrictedPaymentMethodsItemFromString("ng_bank_transfer")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountPaymentControlsRestrictedPaymentMethodsItem("ng_bank_transfer"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_ng_card", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountPaymentControlsRestrictedPaymentMethodsItemFromString("ng_card")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountPaymentControlsRestrictedPaymentMethodsItem("ng_card"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_ng_market", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountPaymentControlsRestrictedPaymentMethodsItemFromString("ng_market")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountPaymentControlsRestrictedPaymentMethodsItem("ng_market"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_ng_ussd", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountPaymentControlsRestrictedPaymentMethodsItemFromString("ng_ussd")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountPaymentControlsRestrictedPaymentMethodsItem("ng_ussd"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_ng_wallet", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountPaymentControlsRestrictedPaymentMethodsItemFromString("ng_wallet")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountPaymentControlsRestrictedPaymentMethodsItem("ng_wallet"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_nupay", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountPaymentControlsRestrictedPaymentMethodsItemFromString("nupay")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountPaymentControlsRestrictedPaymentMethodsItem("nupay"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_nz_bank_account", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountPaymentControlsRestrictedPaymentMethodsItemFromString("nz_bank_account")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountPaymentControlsRestrictedPaymentMethodsItem("nz_bank_account"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_oney", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountPaymentControlsRestrictedPaymentMethodsItemFromString("oney")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountPaymentControlsRestrictedPaymentMethodsItem("oney"), val, "enum value should match expected wire value")
+	})
+
 	t.Run("NewFromString_oney_3x", func(t *testing.T) {
 		t.Parallel()
 		val, err := NewAccountPaymentControlsRestrictedPaymentMethodsItemFromString("oney_3x")
@@ -28170,60 +28541,39 @@ func TestEnumAccountPaymentControlsRestrictedPaymentMethodsItem(t *testing.T) {
 		assert.Equal(t, AccountPaymentControlsRestrictedPaymentMethodsItem("oney_4x"), val, "enum value should match expected wire value")
 	})
 
-	t.Run("NewFromString_alma_3x", func(t *testing.T) {
+	t.Run("NewFromString_opay", func(t *testing.T) {
 		t.Parallel()
-		val, err := NewAccountPaymentControlsRestrictedPaymentMethodsItemFromString("alma_3x")
+		val, err := NewAccountPaymentControlsRestrictedPaymentMethodsItemFromString("opay")
 		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, AccountPaymentControlsRestrictedPaymentMethodsItem("alma_3x"), val, "enum value should match expected wire value")
+		assert.Equal(t, AccountPaymentControlsRestrictedPaymentMethodsItem("opay"), val, "enum value should match expected wire value")
 	})
 
-	t.Run("NewFromString_alma_4x", func(t *testing.T) {
+	t.Run("NewFromString_oxxo", func(t *testing.T) {
 		t.Parallel()
-		val, err := NewAccountPaymentControlsRestrictedPaymentMethodsItemFromString("alma_4x")
+		val, err := NewAccountPaymentControlsRestrictedPaymentMethodsItemFromString("oxxo")
 		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, AccountPaymentControlsRestrictedPaymentMethodsItem("alma_4x"), val, "enum value should match expected wire value")
+		assert.Equal(t, AccountPaymentControlsRestrictedPaymentMethodsItem("oxxo"), val, "enum value should match expected wire value")
 	})
 
-	t.Run("NewFromString_klarna_pay_now", func(t *testing.T) {
+	t.Run("NewFromString_p24", func(t *testing.T) {
 		t.Parallel()
-		val, err := NewAccountPaymentControlsRestrictedPaymentMethodsItemFromString("klarna_pay_now")
+		val, err := NewAccountPaymentControlsRestrictedPaymentMethodsItemFromString("p24")
 		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, AccountPaymentControlsRestrictedPaymentMethodsItem("klarna_pay_now"), val, "enum value should match expected wire value")
+		assert.Equal(t, AccountPaymentControlsRestrictedPaymentMethodsItem("p24"), val, "enum value should match expected wire value")
 	})
 
-	t.Run("NewFromString_us_bank_account", func(t *testing.T) {
+	t.Run("NewFromString_pago_efectivo", func(t *testing.T) {
 		t.Parallel()
-		val, err := NewAccountPaymentControlsRestrictedPaymentMethodsItemFromString("us_bank_account")
+		val, err := NewAccountPaymentControlsRestrictedPaymentMethodsItemFromString("pago_efectivo")
 		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, AccountPaymentControlsRestrictedPaymentMethodsItem("us_bank_account"), val, "enum value should match expected wire value")
+		assert.Equal(t, AccountPaymentControlsRestrictedPaymentMethodsItem("pago_efectivo"), val, "enum value should match expected wire value")
 	})
 
-	t.Run("NewFromString_sepa_debit", func(t *testing.T) {
+	t.Run("NewFromString_pse", func(t *testing.T) {
 		t.Parallel()
-		val, err := NewAccountPaymentControlsRestrictedPaymentMethodsItemFromString("sepa_debit")
+		val, err := NewAccountPaymentControlsRestrictedPaymentMethodsItemFromString("pse")
 		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, AccountPaymentControlsRestrictedPaymentMethodsItem("sepa_debit"), val, "enum value should match expected wire value")
-	})
-
-	t.Run("NewFromString_bacs_debit", func(t *testing.T) {
-		t.Parallel()
-		val, err := NewAccountPaymentControlsRestrictedPaymentMethodsItemFromString("bacs_debit")
-		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, AccountPaymentControlsRestrictedPaymentMethodsItem("bacs_debit"), val, "enum value should match expected wire value")
-	})
-
-	t.Run("NewFromString_au_becs_debit", func(t *testing.T) {
-		t.Parallel()
-		val, err := NewAccountPaymentControlsRestrictedPaymentMethodsItemFromString("au_becs_debit")
-		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, AccountPaymentControlsRestrictedPaymentMethodsItem("au_becs_debit"), val, "enum value should match expected wire value")
-	})
-
-	t.Run("NewFromString_acss_debit", func(t *testing.T) {
-		t.Parallel()
-		val, err := NewAccountPaymentControlsRestrictedPaymentMethodsItemFromString("acss_debit")
-		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, AccountPaymentControlsRestrictedPaymentMethodsItem("acss_debit"), val, "enum value should match expected wire value")
+		assert.Equal(t, AccountPaymentControlsRestrictedPaymentMethodsItem("pse"), val, "enum value should match expected wire value")
 	})
 
 	t.Run("NewFromString_pay_by_bank", func(t *testing.T) {
@@ -28233,11 +28583,18 @@ func TestEnumAccountPaymentControlsRestrictedPaymentMethodsItem(t *testing.T) {
 		assert.Equal(t, AccountPaymentControlsRestrictedPaymentMethodsItem("pay_by_bank"), val, "enum value should match expected wire value")
 	})
 
-	t.Run("NewFromString_payto", func(t *testing.T) {
+	t.Run("NewFromString_payco", func(t *testing.T) {
 		t.Parallel()
-		val, err := NewAccountPaymentControlsRestrictedPaymentMethodsItemFromString("payto")
+		val, err := NewAccountPaymentControlsRestrictedPaymentMethodsItemFromString("payco")
 		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, AccountPaymentControlsRestrictedPaymentMethodsItem("payto"), val, "enum value should match expected wire value")
+		assert.Equal(t, AccountPaymentControlsRestrictedPaymentMethodsItem("payco"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_paynow", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountPaymentControlsRestrictedPaymentMethodsItemFromString("paynow")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountPaymentControlsRestrictedPaymentMethodsItem("paynow"), val, "enum value should match expected wire value")
 	})
 
 	t.Run("NewFromString_paypal", func(t *testing.T) {
@@ -28247,11 +28604,249 @@ func TestEnumAccountPaymentControlsRestrictedPaymentMethodsItem(t *testing.T) {
 		assert.Equal(t, AccountPaymentControlsRestrictedPaymentMethodsItem("paypal"), val, "enum value should match expected wire value")
 	})
 
-	t.Run("NewFromString_cashapp", func(t *testing.T) {
+	t.Run("NewFromString_paypay", func(t *testing.T) {
 		t.Parallel()
-		val, err := NewAccountPaymentControlsRestrictedPaymentMethodsItemFromString("cashapp")
+		val, err := NewAccountPaymentControlsRestrictedPaymentMethodsItemFromString("paypay")
 		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, AccountPaymentControlsRestrictedPaymentMethodsItem("cashapp"), val, "enum value should match expected wire value")
+		assert.Equal(t, AccountPaymentControlsRestrictedPaymentMethodsItem("paypay"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_payto", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountPaymentControlsRestrictedPaymentMethodsItemFromString("payto")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountPaymentControlsRestrictedPaymentMethodsItem("payto"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_payto_email", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountPaymentControlsRestrictedPaymentMethodsItemFromString("payto_email")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountPaymentControlsRestrictedPaymentMethodsItem("payto_email"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_payto_phone", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountPaymentControlsRestrictedPaymentMethodsItemFromString("payto_phone")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountPaymentControlsRestrictedPaymentMethodsItem("payto_phone"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_payto_bank_account", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountPaymentControlsRestrictedPaymentMethodsItemFromString("payto_bank_account")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountPaymentControlsRestrictedPaymentMethodsItem("payto_bank_account"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_pix", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountPaymentControlsRestrictedPaymentMethodsItemFromString("pix")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountPaymentControlsRestrictedPaymentMethodsItem("pix"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_pix_automatico", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountPaymentControlsRestrictedPaymentMethodsItemFromString("pix_automatico")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountPaymentControlsRestrictedPaymentMethodsItem("pix_automatico"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_promptpay", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountPaymentControlsRestrictedPaymentMethodsItemFromString("promptpay")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountPaymentControlsRestrictedPaymentMethodsItem("promptpay"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_qris", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountPaymentControlsRestrictedPaymentMethodsItemFromString("qris")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountPaymentControlsRestrictedPaymentMethodsItem("qris"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_rapipago", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountPaymentControlsRestrictedPaymentMethodsItemFromString("rapipago")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountPaymentControlsRestrictedPaymentMethodsItem("rapipago"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_rechnung", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountPaymentControlsRestrictedPaymentMethodsItemFromString("rechnung")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountPaymentControlsRestrictedPaymentMethodsItem("rechnung"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_revolut_pay", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountPaymentControlsRestrictedPaymentMethodsItemFromString("revolut_pay")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountPaymentControlsRestrictedPaymentMethodsItem("revolut_pay"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_samsung_pay", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountPaymentControlsRestrictedPaymentMethodsItemFromString("samsung_pay")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountPaymentControlsRestrictedPaymentMethodsItem("samsung_pay"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_satispay", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountPaymentControlsRestrictedPaymentMethodsItemFromString("satispay")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountPaymentControlsRestrictedPaymentMethodsItem("satispay"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_scalapay", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountPaymentControlsRestrictedPaymentMethodsItemFromString("scalapay")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountPaymentControlsRestrictedPaymentMethodsItem("scalapay"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_sencillito", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountPaymentControlsRestrictedPaymentMethodsItemFromString("sencillito")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountPaymentControlsRestrictedPaymentMethodsItem("sencillito"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_sepa_debit", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountPaymentControlsRestrictedPaymentMethodsItemFromString("sepa_debit")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountPaymentControlsRestrictedPaymentMethodsItem("sepa_debit"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_sequra", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountPaymentControlsRestrictedPaymentMethodsItemFromString("sequra")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountPaymentControlsRestrictedPaymentMethodsItem("sequra"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_servipag", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountPaymentControlsRestrictedPaymentMethodsItemFromString("servipag")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountPaymentControlsRestrictedPaymentMethodsItem("servipag"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_sezzle", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountPaymentControlsRestrictedPaymentMethodsItemFromString("sezzle")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountPaymentControlsRestrictedPaymentMethodsItem("sezzle"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_shop_pay", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountPaymentControlsRestrictedPaymentMethodsItemFromString("shop_pay")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountPaymentControlsRestrictedPaymentMethodsItem("shop_pay"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_shopeepay", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountPaymentControlsRestrictedPaymentMethodsItemFromString("shopeepay")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountPaymentControlsRestrictedPaymentMethodsItem("shopeepay"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_sofort", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountPaymentControlsRestrictedPaymentMethodsItemFromString("sofort")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountPaymentControlsRestrictedPaymentMethodsItem("sofort"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_south_korea_market", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountPaymentControlsRestrictedPaymentMethodsItemFromString("south_korea_market")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountPaymentControlsRestrictedPaymentMethodsItem("south_korea_market"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_spei", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountPaymentControlsRestrictedPaymentMethodsItemFromString("spei")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountPaymentControlsRestrictedPaymentMethodsItem("spei"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_splitit", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountPaymentControlsRestrictedPaymentMethodsItemFromString("splitit")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountPaymentControlsRestrictedPaymentMethodsItem("splitit"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_sunbit", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountPaymentControlsRestrictedPaymentMethodsItemFromString("sunbit")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountPaymentControlsRestrictedPaymentMethodsItem("sunbit"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_swish", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountPaymentControlsRestrictedPaymentMethodsItemFromString("swish")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountPaymentControlsRestrictedPaymentMethodsItem("swish"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_tabby", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountPaymentControlsRestrictedPaymentMethodsItemFromString("tabby")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountPaymentControlsRestrictedPaymentMethodsItem("tabby"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_tamara", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountPaymentControlsRestrictedPaymentMethodsItemFromString("tamara")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountPaymentControlsRestrictedPaymentMethodsItem("tamara"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_touch_n_go", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountPaymentControlsRestrictedPaymentMethodsItemFromString("touch_n_go")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountPaymentControlsRestrictedPaymentMethodsItem("touch_n_go"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_twint", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountPaymentControlsRestrictedPaymentMethodsItemFromString("twint")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountPaymentControlsRestrictedPaymentMethodsItem("twint"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_upi", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountPaymentControlsRestrictedPaymentMethodsItemFromString("upi")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountPaymentControlsRestrictedPaymentMethodsItem("upi"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_us_bank_account", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountPaymentControlsRestrictedPaymentMethodsItemFromString("us_bank_account")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountPaymentControlsRestrictedPaymentMethodsItem("us_bank_account"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_us_bank_transfer", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountPaymentControlsRestrictedPaymentMethodsItemFromString("us_bank_transfer")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountPaymentControlsRestrictedPaymentMethodsItem("us_bank_transfer"), val, "enum value should match expected wire value")
 	})
 
 	t.Run("NewFromString_venmo", func(t *testing.T) {
@@ -28261,18 +28856,18 @@ func TestEnumAccountPaymentControlsRestrictedPaymentMethodsItem(t *testing.T) {
 		assert.Equal(t, AccountPaymentControlsRestrictedPaymentMethodsItem("venmo"), val, "enum value should match expected wire value")
 	})
 
-	t.Run("NewFromString_amazon_pay", func(t *testing.T) {
+	t.Run("NewFromString_vipps", func(t *testing.T) {
 		t.Parallel()
-		val, err := NewAccountPaymentControlsRestrictedPaymentMethodsItemFromString("amazon_pay")
+		val, err := NewAccountPaymentControlsRestrictedPaymentMethodsItemFromString("vipps")
 		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, AccountPaymentControlsRestrictedPaymentMethodsItem("amazon_pay"), val, "enum value should match expected wire value")
+		assert.Equal(t, AccountPaymentControlsRestrictedPaymentMethodsItem("vipps"), val, "enum value should match expected wire value")
 	})
 
-	t.Run("NewFromString_link", func(t *testing.T) {
+	t.Run("NewFromString_webpay", func(t *testing.T) {
 		t.Parallel()
-		val, err := NewAccountPaymentControlsRestrictedPaymentMethodsItemFromString("link")
+		val, err := NewAccountPaymentControlsRestrictedPaymentMethodsItemFromString("webpay")
 		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, AccountPaymentControlsRestrictedPaymentMethodsItem("link"), val, "enum value should match expected wire value")
+		assert.Equal(t, AccountPaymentControlsRestrictedPaymentMethodsItem("webpay"), val, "enum value should match expected wire value")
 	})
 
 	t.Run("NewFromString_wechat_pay", func(t *testing.T) {
@@ -28280,6 +28875,27 @@ func TestEnumAccountPaymentControlsRestrictedPaymentMethodsItem(t *testing.T) {
 		val, err := NewAccountPaymentControlsRestrictedPaymentMethodsItemFromString("wechat_pay")
 		assert.NoError(t, err, "valid enum value should not return error")
 		assert.Equal(t, AccountPaymentControlsRestrictedPaymentMethodsItem("wechat_pay"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_wero", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountPaymentControlsRestrictedPaymentMethodsItemFromString("wero")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountPaymentControlsRestrictedPaymentMethodsItem("wero"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_yape", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountPaymentControlsRestrictedPaymentMethodsItemFromString("yape")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountPaymentControlsRestrictedPaymentMethodsItem("yape"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_zip", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAccountPaymentControlsRestrictedPaymentMethodsItemFromString("zip")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AccountPaymentControlsRestrictedPaymentMethodsItem("zip"), val, "enum value should match expected wire value")
 	})
 
 	t.Run("NewFromString_Invalid", func(t *testing.T) {
