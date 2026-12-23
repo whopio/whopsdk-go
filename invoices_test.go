@@ -10,6 +10,90 @@ import (
 	time "time"
 )
 
+func TestSettersCancelInvoicesRequest(t *testing.T) {
+	t.Run("SetID", func(t *testing.T) {
+		obj := &CancelInvoicesRequest{}
+		var fernTestValueID string
+		obj.SetID(fernTestValueID)
+		assert.Equal(t, fernTestValueID, obj.ID)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetCancellationMode", func(t *testing.T) {
+		obj := &CancelInvoicesRequest{}
+		var fernTestValueCancellationMode CancelInvoicesRequestCancellationMode
+		obj.SetCancellationMode(fernTestValueCancellationMode)
+		assert.Equal(t, fernTestValueCancellationMode, obj.CancellationMode)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+}
+
+func TestSettersMarkExplicitCancelInvoicesRequest(t *testing.T) {
+	t.Run("SetID_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CancelInvoicesRequest{}
+		var fernTestValueID string
+
+		// Act
+		obj.SetID(fernTestValueID)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetCancellationMode_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CancelInvoicesRequest{}
+		var fernTestValueCancellationMode CancelInvoicesRequestCancellationMode
+
+		// Act
+		obj.SetCancellationMode(fernTestValueCancellationMode)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+}
+
 func TestSettersChargeInvoicesRequest(t *testing.T) {
 	t.Run("SetID", func(t *testing.T) {
 		obj := &ChargeInvoicesRequest{}
@@ -1840,51 +1924,6 @@ func TestSettersMarkExplicitListInvoicesRequest(t *testing.T) {
 
 }
 
-func TestSettersMarkUncollectibleInvoicesRequest(t *testing.T) {
-	t.Run("SetID", func(t *testing.T) {
-		obj := &MarkUncollectibleInvoicesRequest{}
-		var fernTestValueID string
-		obj.SetID(fernTestValueID)
-		assert.Equal(t, fernTestValueID, obj.ID)
-		assert.NotNil(t, obj.explicitFields)
-	})
-
-}
-
-func TestSettersMarkExplicitMarkUncollectibleInvoicesRequest(t *testing.T) {
-	t.Run("SetID_MarksExplicit", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &MarkUncollectibleInvoicesRequest{}
-		var fernTestValueID string
-
-		// Act
-		obj.SetID(fernTestValueID)
-
-		// Assert - object with explicitly set field can be marshaled/unmarshaled
-		bytes, err := json.Marshal(obj)
-		require.NoError(t, err, "marshaling should succeed for test setup")
-
-		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
-		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
-		if len(bytes) > 0 && bytes[0] == '{' {
-			// JSON object - unmarshal into map
-			var unmarshaled map[string]interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		} else {
-			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
-			var unmarshaled interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		}
-
-		// Note: This does not explicitly assert the presence of a specific JSON field
-		// It verifies that setting a field via setter allows successful JSON round-trip
-	})
-
-}
-
 func TestSettersRetrieveInvoicesRequest(t *testing.T) {
 	t.Run("SetID", func(t *testing.T) {
 		obj := &RetrieveInvoicesRequest{}
@@ -2279,6 +2318,22 @@ func TestSettersInvoice(t *testing.T) {
 		var fernTestValueCheckoutLink *string
 		obj.SetCheckoutLink(fernTestValueCheckoutLink)
 		assert.Equal(t, fernTestValueCheckoutLink, obj.CheckoutLink)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetClosable", func(t *testing.T) {
+		obj := &Invoice{}
+		var fernTestValueClosable bool
+		obj.SetClosable(fernTestValueClosable)
+		assert.Equal(t, fernTestValueClosable, obj.Closable)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetClosedAt", func(t *testing.T) {
+		obj := &Invoice{}
+		var fernTestValueClosedAt *string
+		obj.SetClosedAt(fernTestValueClosedAt)
+		assert.Equal(t, fernTestValueClosedAt, obj.ClosedAt)
 		assert.NotNil(t, obj.explicitFields)
 	})
 
@@ -2854,6 +2909,62 @@ func TestGettersInvoice(t *testing.T) {
 			}
 		}()
 		_ = obj.GetCheckoutLink() // Should return zero value
+	})
+
+	t.Run("GetClosable", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &Invoice{}
+		var expected bool
+		obj.Closable = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetClosable(), "getter should return the property value")
+	})
+
+	t.Run("GetClosable_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *Invoice
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetClosable() // Should return zero value
+	})
+
+	t.Run("GetClosedAt", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &Invoice{}
+		var expected *string
+		obj.ClosedAt = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetClosedAt(), "getter should return the property value")
+	})
+
+	t.Run("GetClosedAt_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &Invoice{}
+		obj.ClosedAt = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetClosedAt(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetClosedAt_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *Invoice
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetClosedAt() // Should return zero value
 	})
 
 	t.Run("GetCreatedAt", func(t *testing.T) {
@@ -4249,6 +4360,68 @@ func TestSettersMarkExplicitInvoice(t *testing.T) {
 
 		// Act
 		obj.SetCheckoutLink(fernTestValueCheckoutLink)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetClosable_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &Invoice{}
+		var fernTestValueClosable bool
+
+		// Act
+		obj.SetClosable(fernTestValueClosable)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetClosedAt_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &Invoice{}
+		var fernTestValueClosedAt *string
+
+		// Act
+		obj.SetClosedAt(fernTestValueClosedAt)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -18490,51 +18663,6 @@ func TestSettersMarkExplicitUpdateInvoicesRequest(t *testing.T) {
 
 }
 
-func TestSettersVoidInvoicesRequest(t *testing.T) {
-	t.Run("SetID", func(t *testing.T) {
-		obj := &VoidInvoicesRequest{}
-		var fernTestValueID string
-		obj.SetID(fernTestValueID)
-		assert.Equal(t, fernTestValueID, obj.ID)
-		assert.NotNil(t, obj.explicitFields)
-	})
-
-}
-
-func TestSettersMarkExplicitVoidInvoicesRequest(t *testing.T) {
-	t.Run("SetID_MarksExplicit", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &VoidInvoicesRequest{}
-		var fernTestValueID string
-
-		// Act
-		obj.SetID(fernTestValueID)
-
-		// Assert - object with explicitly set field can be marshaled/unmarshaled
-		bytes, err := json.Marshal(obj)
-		require.NoError(t, err, "marshaling should succeed for test setup")
-
-		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
-		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
-		if len(bytes) > 0 && bytes[0] == '{' {
-			// JSON object - unmarshal into map
-			var unmarshaled map[string]interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		} else {
-			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
-			var unmarshaled interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		}
-
-		// Note: This does not explicitly assert the presence of a specific JSON field
-		// It verifies that setting a field via setter allows successful JSON round-trip
-	})
-
-}
-
 func TestJSONMarshalingCreateInvoicesRequestBillingAddress(t *testing.T) {
 	t.Run("MarshalUnmarshal", func(t *testing.T) {
 		t.Parallel()
@@ -19332,6 +19460,7 @@ func TestRequiredNullableRoundTripInvoice(t *testing.T) {
 		"bill_to_name",
 		"billing_address",
 		"checkout_link",
+		"closed_at",
 		"customer_name",
 		"due_at",
 		"email_address",
@@ -19364,7 +19493,7 @@ func TestRequiredNullableRoundTripInvoice(t *testing.T) {
 	t.Run("NullPreserved", func(t *testing.T) {
 		t.Parallel()
 		var obj Invoice
-		require.NoError(t, json.Unmarshal([]byte(`{"bill_to_name":null,"billing_address":null,"checkout_link":null,"customer_name":null,"due_at":null,"email_address":null,"invoice_prefix":null,"issued_at":null,"mailing_address_id":null,"member_id":null,"membership_id":null,"memo":null,"paid_at":null,"payment_method_configuration":null,"payment_method_id":null,"pdf_download_url":null,"quote":null,"scheduled_charge_at":null,"scheduled_collection_method":null,"scheduled_send_at":null,"scheduled_send_error":null,"subscription_starts_at":null,"tax_amount":null}`), &obj))
+		require.NoError(t, json.Unmarshal([]byte(`{"bill_to_name":null,"billing_address":null,"checkout_link":null,"closed_at":null,"customer_name":null,"due_at":null,"email_address":null,"invoice_prefix":null,"issued_at":null,"mailing_address_id":null,"member_id":null,"membership_id":null,"memo":null,"paid_at":null,"payment_method_configuration":null,"payment_method_id":null,"pdf_download_url":null,"quote":null,"scheduled_charge_at":null,"scheduled_collection_method":null,"scheduled_send_at":null,"scheduled_send_error":null,"subscription_starts_at":null,"tax_amount":null}`), &obj))
 		result := marshalToMap(t, &obj)
 		for _, key := range requiredNullableKeys {
 			value, ok := result[key]
@@ -20796,6 +20925,42 @@ func TestStringUpdateInvoicesRequestPaymentMethodConfiguration(t *testing.T) {
 		var obj *UpdateInvoicesRequestPaymentMethodConfiguration
 		result := obj.String()
 		assert.Equal(t, "<nil>", result, "String() should return <nil> for nil receiver")
+	})
+}
+
+func TestEnumCancelInvoicesRequestCancellationMode(t *testing.T) {
+	t.Run("NewFromString_void", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewCancelInvoicesRequestCancellationModeFromString("void")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, CancelInvoicesRequestCancellationMode("void"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_uncollectible", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewCancelInvoicesRequestCancellationModeFromString("uncollectible")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, CancelInvoicesRequestCancellationMode("uncollectible"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_close", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewCancelInvoicesRequestCancellationModeFromString("close")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, CancelInvoicesRequestCancellationMode("close"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_Invalid", func(t *testing.T) {
+		_, err := NewCancelInvoicesRequestCancellationModeFromString("invalid_value_that_does_not_exist")
+		assert.Error(t, err)
+	})
+
+	t.Run("Ptr", func(t *testing.T) {
+		val, err := NewCancelInvoicesRequestCancellationModeFromString("void")
+		assert.NoError(t, err)
+		ptr := val.Ptr()
+		assert.NotNil(t, ptr)
+		assert.Equal(t, val, *ptr)
 	})
 }
 

@@ -208,6 +208,33 @@ func TestInvoicesUpdateWithWireMock(
 	VerifyRequestCount(t, "TestInvoicesUpdateWithWireMock", "PATCH", "/invoices/id", nil, 1)
 }
 
+func TestInvoicesCancelWithWireMock(
+	t *testing.T,
+) {
+	WireMockBaseURL := os.Getenv("WIREMOCK_URL")
+	if WireMockBaseURL == "" {
+		WireMockBaseURL = "http://localhost:8080"
+	}
+	client := client.NewWhop(
+		option.WithBaseURL(WireMockBaseURL),
+		option.WithToken("test-token"),
+	)
+	request := &whopsdk.CancelInvoicesRequest{
+		ID:               "id",
+		CancellationMode: whopsdk.CancelInvoicesRequestCancellationModeVoid,
+	}
+	_, invocationErr := client.Invoices.Cancel(
+		context.TODO(),
+		request,
+		option.WithHTTPHeader(
+			http.Header{"X-Test-Id": []string{"TestInvoicesCancelWithWireMock"}},
+		),
+	)
+
+	require.NoError(t, invocationErr, "Client method call should succeed")
+	VerifyRequestCount(t, "TestInvoicesCancelWithWireMock", "POST", "/invoices/id/cancel", nil, 1)
+}
+
 func TestInvoicesChargeWithWireMock(
 	t *testing.T,
 ) {
@@ -286,32 +313,6 @@ func TestInvoicesIssueWithWireMock(
 	VerifyRequestCount(t, "TestInvoicesIssueWithWireMock", "POST", "/invoices/id/issue", nil, 1)
 }
 
-func TestInvoicesMarkUncollectibleWithWireMock(
-	t *testing.T,
-) {
-	WireMockBaseURL := os.Getenv("WIREMOCK_URL")
-	if WireMockBaseURL == "" {
-		WireMockBaseURL = "http://localhost:8080"
-	}
-	client := client.NewWhop(
-		option.WithBaseURL(WireMockBaseURL),
-		option.WithToken("test-token"),
-	)
-	request := &whopsdk.MarkUncollectibleInvoicesRequest{
-		ID: "id",
-	}
-	_, invocationErr := client.Invoices.MarkUncollectible(
-		context.TODO(),
-		request,
-		option.WithHTTPHeader(
-			http.Header{"X-Test-Id": []string{"TestInvoicesMarkUncollectibleWithWireMock"}},
-		),
-	)
-
-	require.NoError(t, invocationErr, "Client method call should succeed")
-	VerifyRequestCount(t, "TestInvoicesMarkUncollectibleWithWireMock", "POST", "/invoices/id/mark_uncollectible", nil, 1)
-}
-
 func TestInvoicesSendWithWireMock(
 	t *testing.T,
 ) {
@@ -362,30 +363,4 @@ func TestInvoicesUnscheduleWithWireMock(
 
 	require.NoError(t, invocationErr, "Client method call should succeed")
 	VerifyRequestCount(t, "TestInvoicesUnscheduleWithWireMock", "POST", "/invoices/id/unschedule", nil, 1)
-}
-
-func TestInvoicesVoidWithWireMock(
-	t *testing.T,
-) {
-	WireMockBaseURL := os.Getenv("WIREMOCK_URL")
-	if WireMockBaseURL == "" {
-		WireMockBaseURL = "http://localhost:8080"
-	}
-	client := client.NewWhop(
-		option.WithBaseURL(WireMockBaseURL),
-		option.WithToken("test-token"),
-	)
-	request := &whopsdk.VoidInvoicesRequest{
-		ID: "id",
-	}
-	_, invocationErr := client.Invoices.Void(
-		context.TODO(),
-		request,
-		option.WithHTTPHeader(
-			http.Header{"X-Test-Id": []string{"TestInvoicesVoidWithWireMock"}},
-		),
-	)
-
-	require.NoError(t, invocationErr, "Client method call should succeed")
-	VerifyRequestCount(t, "TestInvoicesVoidWithWireMock", "POST", "/invoices/id/void", nil, 1)
 }

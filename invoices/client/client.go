@@ -24,7 +24,7 @@ type Client struct {
 
 func NewClient(options *core.RequestOptions) *Client {
 	if options.APIVersionDate == nil {
-		apiVersionDateDefault := "2026-12-22"
+		apiVersionDateDefault := "2026-12-22-1"
 		options.APIVersionDate = &apiVersionDateDefault
 	}
 	return &Client{
@@ -233,7 +233,35 @@ func (c *Client) Update(
 	return response.Body, nil
 }
 
-// Charges an open invoice now to one of its customer's saved payment methods, canceling any charge scheduled for later. The charge completes asynchronously: the invoice becomes `paid`, or, if declined, stays `open` and its recipients are emailed the `checkout_link`. Refused for drafts and while another payment is in progress.
+// Cancels an invoice in the way `cancellation_mode` names. `void` voids a draft, open, or uncollectible invoice, and its `status` becomes `void`. `uncollectible` marks an open invoice as one you don't expect to collect. Its `status` becomes `uncollectible`, and its payment link stops working. `close` stops the past due reminders and automatic charges of an open invoice whose items are all one-time. Its `status` stays `open`, and the customer can still pay it with its payment link. A closed invoice can't be opened again. An invoice already canceled in the requested way is returned unchanged.
+//
+// Example:
+//
+//	request := &whopsdk.CancelInvoicesRequest{
+//	    ID: "id",
+//	    CancellationMode: whopsdk.CancelInvoicesRequestCancellationModeVoid,
+//	}
+//	client.Invoices.Cancel(
+//	    context.TODO(),
+//	    request,
+//	)
+func (c *Client) Cancel(
+	ctx context.Context,
+	request *whopsdk.CancelInvoicesRequest,
+	opts ...option.RequestOption,
+) (*whopsdk.Invoice, error) {
+	response, err := c.WithRawResponse.Cancel(
+		ctx,
+		request,
+		opts...,
+	)
+	if err != nil {
+		return nil, err
+	}
+	return response.Body, nil
+}
+
+// Charges an open invoice now to one of its customer's saved payment methods, canceling any charge scheduled for later. The charge completes asynchronously: the invoice becomes `paid`, or, if declined, stays `open` and its recipients are emailed the `checkout_link`. Refused for drafts, for closed invoices, and while another payment is in progress.
 //
 // Example:
 //
@@ -314,33 +342,6 @@ func (c *Client) Issue(
 	return response.Body, nil
 }
 
-// Marks an open invoice as uncollectible. Its checkout link stops working.
-//
-// Example:
-//
-//	request := &whopsdk.MarkUncollectibleInvoicesRequest{
-//	    ID: "id",
-//	}
-//	client.Invoices.MarkUncollectible(
-//	    context.TODO(),
-//	    request,
-//	)
-func (c *Client) MarkUncollectible(
-	ctx context.Context,
-	request *whopsdk.MarkUncollectibleInvoicesRequest,
-	opts ...option.RequestOption,
-) (*whopsdk.Invoice, error) {
-	response, err := c.WithRawResponse.MarkUncollectible(
-		ctx,
-		request,
-		opts...,
-	)
-	if err != nil {
-		return nil, err
-	}
-	return response.Body, nil
-}
-
 // Issues a draft and emails it to its recipients, with reminders after the due date. A draft with no `payment_method_id` needs `invoice:update`, `invoice:create`, or `payment:charge`, and is never charged. A draft with a `payment_method_id` needs `payment:charge`: with a `charge_at`, or when its `due_at` is still ahead, it is emailed now and charged to that method at that time (see `scheduled_charge_at`); otherwise it is charged right away instead of emailed. Voiding the invoice, marking it uncollectible, or paying it first cancels the scheduled charge, and its recipients get the payment link if a charge fails. Sending an open invoice needs `payment:charge` and emails it again, up to three emails a day including the first send. With `send_at`, the draft is sent at that time instead, and cannot be edited, except its recipients, until it is sent or unscheduled. Each email, reminders included, is sent separately to the customer email shown on the invoice and to each address in `recipient_emails`, so recipients never see each other's addresses. With `send_as` set to `quote`, the draft is emailed as a quote with a link to view it, and it stays a draft. It can still be edited, it cannot be paid, and nothing is charged. A draft sent as a quote is not issued automatically on its `due_at`. The link stops working when the invoice is paid, void, or deleted. Send the quote again after an edit. A draft can be sent as a quote up to five times a day. A quote cannot use `send_at`, `charge_at`, or `collection_method`.
 //
 // Example:
@@ -385,33 +386,6 @@ func (c *Client) Unschedule(
 	opts ...option.RequestOption,
 ) (*whopsdk.Invoice, error) {
 	response, err := c.WithRawResponse.Unschedule(
-		ctx,
-		request,
-		opts...,
-	)
-	if err != nil {
-		return nil, err
-	}
-	return response.Body, nil
-}
-
-// Voids a draft or unpaid invoice.
-//
-// Example:
-//
-//	request := &whopsdk.VoidInvoicesRequest{
-//	    ID: "id",
-//	}
-//	client.Invoices.Void(
-//	    context.TODO(),
-//	    request,
-//	)
-func (c *Client) Void(
-	ctx context.Context,
-	request *whopsdk.VoidInvoicesRequest,
-	opts ...option.RequestOption,
-) (*whopsdk.Invoice, error) {
-	response, err := c.WithRawResponse.Void(
 		ctx,
 		request,
 		opts...,

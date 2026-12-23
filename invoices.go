@@ -11,6 +11,65 @@ import (
 )
 
 var (
+	cancelInvoicesRequestFieldID               = big.NewInt(1 << 0)
+	cancelInvoicesRequestFieldCancellationMode = big.NewInt(1 << 1)
+)
+
+type CancelInvoicesRequest struct {
+	// The invoice's pay_ ID.
+	ID string `json:"-" url:"-"`
+	// How to cancel the invoice: `void`, `uncollectible`, or `close`.
+	CancellationMode CancelInvoicesRequestCancellationMode `json:"cancellation_mode" url:"-"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+}
+
+func (c *CancelInvoicesRequest) require(field *big.Int) {
+	next := new(big.Int)
+	if c.explicitFields != nil {
+		next.Set(c.explicitFields)
+	}
+	next.Or(next, field)
+	c.explicitFields = next
+}
+
+// SetID sets the ID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CancelInvoicesRequest) SetID(id string) {
+	c.ID = id
+	c.require(cancelInvoicesRequestFieldID)
+}
+
+// SetCancellationMode sets the CancellationMode field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CancelInvoicesRequest) SetCancellationMode(cancellationMode CancelInvoicesRequestCancellationMode) {
+	c.CancellationMode = cancellationMode
+	c.require(cancelInvoicesRequestFieldCancellationMode)
+}
+
+func (c *CancelInvoicesRequest) UnmarshalJSON(data []byte) error {
+	type unmarshaler CancelInvoicesRequest
+	var body unmarshaler
+	if err := json.Unmarshal(data, &body); err != nil {
+		return err
+	}
+	*c = CancelInvoicesRequest(body)
+	return nil
+}
+
+func (c *CancelInvoicesRequest) MarshalJSON() ([]byte, error) {
+	type embed CancelInvoicesRequest
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*c),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, c.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+var (
 	chargeInvoicesRequestFieldID              = big.NewInt(1 << 0)
 	chargeInvoicesRequestFieldPaymentMethodID = big.NewInt(1 << 1)
 )
@@ -675,34 +734,6 @@ func (l *ListInvoicesRequest) SetIncludeTotalCount(includeTotalCount *bool) {
 }
 
 var (
-	markUncollectibleInvoicesRequestFieldID = big.NewInt(1 << 0)
-)
-
-type MarkUncollectibleInvoicesRequest struct {
-	// The invoice's pay_ ID.
-	ID string `json:"-" url:"-"`
-
-	// Private bitmask of fields set to an explicit value and therefore not to be omitted
-	explicitFields *big.Int `json:"-" url:"-"`
-}
-
-func (m *MarkUncollectibleInvoicesRequest) require(field *big.Int) {
-	next := new(big.Int)
-	if m.explicitFields != nil {
-		next.Set(m.explicitFields)
-	}
-	next.Or(next, field)
-	m.explicitFields = next
-}
-
-// SetID sets the ID field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (m *MarkUncollectibleInvoicesRequest) SetID(id string) {
-	m.ID = id
-	m.require(markUncollectibleInvoicesRequestFieldID)
-}
-
-var (
 	retrieveInvoicesRequestFieldID = big.NewInt(1 << 0)
 )
 
@@ -861,44 +892,46 @@ var (
 	invoiceFieldBuyerFeePercentage         = big.NewInt(1 << 6)
 	invoiceFieldChargeAtSubscriptionStart  = big.NewInt(1 << 7)
 	invoiceFieldCheckoutLink               = big.NewInt(1 << 8)
-	invoiceFieldCreatedAt                  = big.NewInt(1 << 9)
-	invoiceFieldCustomerName               = big.NewInt(1 << 10)
-	invoiceFieldDeletable                  = big.NewInt(1 << 11)
-	invoiceFieldDiscountAmount             = big.NewInt(1 << 12)
-	invoiceFieldDueAt                      = big.NewInt(1 << 13)
-	invoiceFieldEmailAddress               = big.NewInt(1 << 14)
-	invoiceFieldID                         = big.NewInt(1 << 15)
-	invoiceFieldInvoicePrefix              = big.NewInt(1 << 16)
-	invoiceFieldIssuedAt                   = big.NewInt(1 << 17)
-	invoiceFieldLineItems                  = big.NewInt(1 << 18)
-	invoiceFieldMailingAddressID           = big.NewInt(1 << 19)
-	invoiceFieldMemberID                   = big.NewInt(1 << 20)
-	invoiceFieldMembershipID               = big.NewInt(1 << 21)
-	invoiceFieldMemo                       = big.NewInt(1 << 22)
-	invoiceFieldMetadata                   = big.NewInt(1 << 23)
-	invoiceFieldNumber                     = big.NewInt(1 << 24)
-	invoiceFieldObject                     = big.NewInt(1 << 25)
-	invoiceFieldOverdue                    = big.NewInt(1 << 26)
-	invoiceFieldPaidAt                     = big.NewInt(1 << 27)
-	invoiceFieldPaymentMethodConfiguration = big.NewInt(1 << 28)
-	invoiceFieldPaymentMethodID            = big.NewInt(1 << 29)
-	invoiceFieldPdfDownloadURL             = big.NewInt(1 << 30)
-	invoiceFieldQuote                      = big.NewInt(1 << 31)
-	invoiceFieldRecipientEmails            = big.NewInt(1 << 32)
-	invoiceFieldRemindersEnabled           = big.NewInt(1 << 33)
-	invoiceFieldScheduledChargeAt          = big.NewInt(1 << 34)
-	invoiceFieldScheduledCollectionMethod  = big.NewInt(1 << 35)
-	invoiceFieldScheduledSendAt            = big.NewInt(1 << 36)
-	invoiceFieldScheduledSendError         = big.NewInt(1 << 37)
-	invoiceFieldSendsOnDueDate             = big.NewInt(1 << 38)
-	invoiceFieldStatus                     = big.NewInt(1 << 39)
-	invoiceFieldSubscriptionStartsAt       = big.NewInt(1 << 40)
-	invoiceFieldSubtotal                   = big.NewInt(1 << 41)
-	invoiceFieldTaxAmount                  = big.NewInt(1 << 42)
-	invoiceFieldTimeZone                   = big.NewInt(1 << 43)
-	invoiceFieldTotal                      = big.NewInt(1 << 44)
-	invoiceFieldTotalsStatus               = big.NewInt(1 << 45)
-	invoiceFieldUpdatedAt                  = big.NewInt(1 << 46)
+	invoiceFieldClosable                   = big.NewInt(1 << 9)
+	invoiceFieldClosedAt                   = big.NewInt(1 << 10)
+	invoiceFieldCreatedAt                  = big.NewInt(1 << 11)
+	invoiceFieldCustomerName               = big.NewInt(1 << 12)
+	invoiceFieldDeletable                  = big.NewInt(1 << 13)
+	invoiceFieldDiscountAmount             = big.NewInt(1 << 14)
+	invoiceFieldDueAt                      = big.NewInt(1 << 15)
+	invoiceFieldEmailAddress               = big.NewInt(1 << 16)
+	invoiceFieldID                         = big.NewInt(1 << 17)
+	invoiceFieldInvoicePrefix              = big.NewInt(1 << 18)
+	invoiceFieldIssuedAt                   = big.NewInt(1 << 19)
+	invoiceFieldLineItems                  = big.NewInt(1 << 20)
+	invoiceFieldMailingAddressID           = big.NewInt(1 << 21)
+	invoiceFieldMemberID                   = big.NewInt(1 << 22)
+	invoiceFieldMembershipID               = big.NewInt(1 << 23)
+	invoiceFieldMemo                       = big.NewInt(1 << 24)
+	invoiceFieldMetadata                   = big.NewInt(1 << 25)
+	invoiceFieldNumber                     = big.NewInt(1 << 26)
+	invoiceFieldObject                     = big.NewInt(1 << 27)
+	invoiceFieldOverdue                    = big.NewInt(1 << 28)
+	invoiceFieldPaidAt                     = big.NewInt(1 << 29)
+	invoiceFieldPaymentMethodConfiguration = big.NewInt(1 << 30)
+	invoiceFieldPaymentMethodID            = big.NewInt(1 << 31)
+	invoiceFieldPdfDownloadURL             = big.NewInt(1 << 32)
+	invoiceFieldQuote                      = big.NewInt(1 << 33)
+	invoiceFieldRecipientEmails            = big.NewInt(1 << 34)
+	invoiceFieldRemindersEnabled           = big.NewInt(1 << 35)
+	invoiceFieldScheduledChargeAt          = big.NewInt(1 << 36)
+	invoiceFieldScheduledCollectionMethod  = big.NewInt(1 << 37)
+	invoiceFieldScheduledSendAt            = big.NewInt(1 << 38)
+	invoiceFieldScheduledSendError         = big.NewInt(1 << 39)
+	invoiceFieldSendsOnDueDate             = big.NewInt(1 << 40)
+	invoiceFieldStatus                     = big.NewInt(1 << 41)
+	invoiceFieldSubscriptionStartsAt       = big.NewInt(1 << 42)
+	invoiceFieldSubtotal                   = big.NewInt(1 << 43)
+	invoiceFieldTaxAmount                  = big.NewInt(1 << 44)
+	invoiceFieldTimeZone                   = big.NewInt(1 << 45)
+	invoiceFieldTotal                      = big.NewInt(1 << 46)
+	invoiceFieldTotalsStatus               = big.NewInt(1 << 47)
+	invoiceFieldUpdatedAt                  = big.NewInt(1 << 48)
 )
 
 // invoiceNullableFields maps the wire names of Invoice's nullable fields (required or optional) to their field bits.
@@ -906,6 +939,7 @@ var invoiceNullableFields = map[string]*big.Int{
 	"bill_to_name":                 invoiceFieldBillToName,
 	"billing_address":              invoiceFieldBillingAddress,
 	"checkout_link":                invoiceFieldCheckoutLink,
+	"closed_at":                    invoiceFieldClosedAt,
 	"customer_name":                invoiceFieldCustomerName,
 	"due_at":                       invoiceFieldDueAt,
 	"email_address":                invoiceFieldEmailAddress,
@@ -942,6 +976,10 @@ type Invoice struct {
 	ChargeAtSubscriptionStart bool `json:"charge_at_subscription_start" url:"charge_at_subscription_start"`
 	// A signed link that opens this invoice in a checkout session so the buyer can pay it. Pass it as `link` to `POST /checkout_sessions`. Present while the invoice is open. `null` in any other status, for an invoice billed to a business buyer, and for an invoice whose membership was canceled. Also `null` unless you have `payment:charge`, or `invoice:create` or `invoice:update` on an invoice with no `payment_method_id`.
 	CheckoutLink *string `json:"checkout_link,omitempty" url:"checkout_link,omitempty"`
+	// True when `POST /invoices/{id}/cancel` with `cancellation_mode` set to `close` can close this invoice. An open invoice qualifies when all its items are one-time, no payment on it is in progress, and it is not closed yet.
+	Closable bool `json:"closable" url:"closable"`
+	// When the invoice was closed, as an ISO 8601 timestamp. A closed invoice gets no past due reminders and no automatic charges. Closing does not change its `status`. The customer can still pay it with its payment link. `null` for an invoice that was never closed.
+	ClosedAt     *string `json:"closed_at,omitempty" url:"closed_at,omitempty"`
 	CreatedAt    string  `json:"created_at" url:"created_at"`
 	CustomerName *string `json:"customer_name,omitempty" url:"customer_name,omitempty"`
 	// True when `DELETE /invoices/{id}` can delete this invoice. A draft qualifies unless it is scheduled or bills a subscription. A void invoice qualifies unless it collected money or still awaits a bank wire.
@@ -975,7 +1013,7 @@ type Invoice struct {
 	// The quote this draft was emailed as: when it was sent and signed, its deposit, and the invoices that bill it. `null` until the draft is first sent with `send_as` set to `quote`. That send also sets the deposit, so an invoice without a quote has no deposit.
 	Quote           *InvoiceQuote `json:"quote,omitempty" url:"quote,omitempty"`
 	RecipientEmails []string      `json:"recipient_emails" url:"recipient_emails"`
-	// Whether past due reminders are on for this invoice. Whop sends them to the customer from the day after the due date up to 60 days after it. `true` by default. `false` stops them, including ones already scheduled. Reminders go out only while this and the account's `invoice_reminder_emails` preference are both `true`. The invoice itself is still sent.
+	// Whether past due reminders are on for this invoice. Whop sends them to the customer from the day after the due date up to 60 days after it. `true` by default. `false` stops them, including ones already scheduled. Reminders go out only while this and the account's `invoice_reminder_emails` preference are both `true`. A closed invoice gets no reminders. The invoice itself is still sent.
 	RemindersEnabled bool `json:"reminders_enabled" url:"reminders_enabled"`
 	// When the invoice's saved payment method will be charged, as an ISO 8601 timestamp. It is the `charge_at` the invoice was sent or issued with. Without one, it is `due_at` when an invoice with a `payment_method_id` is sent or issued before it is due. On a draft, it is the `charge_at` of its scheduled send. `null` otherwise, once the charge starts, and once the invoice is paid, void, or uncollectible.
 	ScheduledChargeAt *string `json:"scheduled_charge_at,omitempty" url:"scheduled_charge_at,omitempty"`
@@ -1067,6 +1105,20 @@ func (i *Invoice) GetCheckoutLink() *string {
 		return nil
 	}
 	return i.CheckoutLink
+}
+
+func (i *Invoice) GetClosable() bool {
+	if i == nil {
+		return false
+	}
+	return i.Closable
+}
+
+func (i *Invoice) GetClosedAt() *string {
+	if i == nil {
+		return nil
+	}
+	return i.ClosedAt
 }
 
 func (i *Invoice) GetCreatedAt() string {
@@ -1412,6 +1464,20 @@ func (i *Invoice) SetChargeAtSubscriptionStart(chargeAtSubscriptionStart bool) {
 func (i *Invoice) SetCheckoutLink(checkoutLink *string) {
 	i.CheckoutLink = checkoutLink
 	i.require(invoiceFieldCheckoutLink)
+}
+
+// SetClosable sets the Closable field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *Invoice) SetClosable(closable bool) {
+	i.Closable = closable
+	i.require(invoiceFieldClosable)
+}
+
+// SetClosedAt sets the ClosedAt field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *Invoice) SetClosedAt(closedAt *string) {
+	i.ClosedAt = closedAt
+	i.require(invoiceFieldClosedAt)
 }
 
 // SetCreatedAt sets the CreatedAt field and marks it as non-optional;
@@ -2626,6 +2692,32 @@ func NewInvoiceTotalsStatusFromString(s string) (InvoiceTotalsStatus, error) {
 
 func (i InvoiceTotalsStatus) Ptr() *InvoiceTotalsStatus {
 	return &i
+}
+
+// How to cancel the invoice: `void`, `uncollectible`, or `close`.
+type CancelInvoicesRequestCancellationMode string
+
+const (
+	CancelInvoicesRequestCancellationModeVoid          CancelInvoicesRequestCancellationMode = "void"
+	CancelInvoicesRequestCancellationModeUncollectible CancelInvoicesRequestCancellationMode = "uncollectible"
+	CancelInvoicesRequestCancellationModeClose         CancelInvoicesRequestCancellationMode = "close"
+)
+
+func NewCancelInvoicesRequestCancellationModeFromString(s string) (CancelInvoicesRequestCancellationMode, error) {
+	switch s {
+	case "void":
+		return CancelInvoicesRequestCancellationModeVoid, nil
+	case "uncollectible":
+		return CancelInvoicesRequestCancellationModeUncollectible, nil
+	case "close":
+		return CancelInvoicesRequestCancellationModeClose, nil
+	}
+	var t CancelInvoicesRequestCancellationMode
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (c CancelInvoicesRequestCancellationMode) Ptr() *CancelInvoicesRequestCancellationMode {
+	return &c
 }
 
 var (
@@ -8204,32 +8296,4 @@ func (u *UpdateInvoicesRequest) MarshalJSON() ([]byte, error) {
 	}
 	explicitMarshaler := internal.HandleExplicitFields(marshaler, u.explicitFields)
 	return json.Marshal(explicitMarshaler)
-}
-
-var (
-	voidInvoicesRequestFieldID = big.NewInt(1 << 0)
-)
-
-type VoidInvoicesRequest struct {
-	// The invoice's pay_ ID.
-	ID string `json:"-" url:"-"`
-
-	// Private bitmask of fields set to an explicit value and therefore not to be omitted
-	explicitFields *big.Int `json:"-" url:"-"`
-}
-
-func (v *VoidInvoicesRequest) require(field *big.Int) {
-	next := new(big.Int)
-	if v.explicitFields != nil {
-		next.Set(v.explicitFields)
-	}
-	next.Or(next, field)
-	v.explicitFields = next
-}
-
-// SetID sets the ID field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (v *VoidInvoicesRequest) SetID(id string) {
-	v.ID = id
-	v.require(voidInvoicesRequestFieldID)
 }
