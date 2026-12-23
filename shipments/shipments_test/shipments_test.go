@@ -184,7 +184,6 @@ func TestShipmentsCreateQuoteWithWireMock(
 	request := &whopsdk.CreateQuoteShipmentsRequest{
 		Parcel: &whopsdk.CreateQuoteShipmentsRequestParcel{
 			DimensionUnit: whopsdk.CreateQuoteShipmentsRequestParcelDimensionUnitIn,
-			Height:        4,
 			Length:        6,
 			Weight:        16,
 			WeightUnit:    whopsdk.CreateQuoteShipmentsRequestParcelWeightUnitOz,

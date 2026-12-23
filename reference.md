@@ -42794,7 +42794,6 @@ Quotes rates to the shipping address without reserving items or charging for a l
 request := &whopsdk.CreateQuoteShipmentsRequest{
     Parcel: &whopsdk.CreateQuoteShipmentsRequestParcel{
         DimensionUnit: whopsdk.CreateQuoteShipmentsRequestParcelDimensionUnitIn,
-        Height: 4,
         Length: 6,
         Weight: 16,
         WeightUnit: whopsdk.CreateQuoteShipmentsRequestParcelWeightUnitOz,

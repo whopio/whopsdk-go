@@ -1521,9 +1521,10 @@ var (
 	shipmentLabelParcelFieldDimensionUnit = big.NewInt(1 << 0)
 	shipmentLabelParcelFieldHeight        = big.NewInt(1 << 1)
 	shipmentLabelParcelFieldLength        = big.NewInt(1 << 2)
-	shipmentLabelParcelFieldWeight        = big.NewInt(1 << 3)
-	shipmentLabelParcelFieldWeightUnit    = big.NewInt(1 << 4)
-	shipmentLabelParcelFieldWidth         = big.NewInt(1 << 5)
+	shipmentLabelParcelFieldPackageType   = big.NewInt(1 << 3)
+	shipmentLabelParcelFieldWeight        = big.NewInt(1 << 4)
+	shipmentLabelParcelFieldWeightUnit    = big.NewInt(1 << 5)
+	shipmentLabelParcelFieldWidth         = big.NewInt(1 << 6)
 )
 
 type ShipmentLabelParcel struct {
@@ -1533,6 +1534,8 @@ type ShipmentLabelParcel struct {
 	Height float64 `json:"height" url:"height"`
 	// The parcel's length.
 	Length float64 `json:"length" url:"length"`
+	// How the parcel is packed. A `poly_mailer` sent without a `height` is rated at the carriers' minimum height.
+	PackageType ShipmentLabelParcelPackageType `json:"package_type" url:"package_type"`
 	// The parcel's weight.
 	Weight float64 `json:"weight" url:"weight"`
 	// The unit of `weight`.
@@ -1566,6 +1569,13 @@ func (s *ShipmentLabelParcel) GetLength() float64 {
 		return 0
 	}
 	return s.Length
+}
+
+func (s *ShipmentLabelParcel) GetPackageType() ShipmentLabelParcelPackageType {
+	if s == nil {
+		return ""
+	}
+	return s.PackageType
 }
 
 func (s *ShipmentLabelParcel) GetWeight() float64 {
@@ -1624,6 +1634,13 @@ func (s *ShipmentLabelParcel) SetHeight(height float64) {
 func (s *ShipmentLabelParcel) SetLength(length float64) {
 	s.Length = length
 	s.require(shipmentLabelParcelFieldLength)
+}
+
+// SetPackageType sets the PackageType field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *ShipmentLabelParcel) SetPackageType(packageType ShipmentLabelParcelPackageType) {
+	s.PackageType = packageType
+	s.require(shipmentLabelParcelFieldPackageType)
 }
 
 // SetWeight sets the Weight field and marks it as non-optional;
@@ -1709,6 +1726,29 @@ func NewShipmentLabelParcelDimensionUnitFromString(s string) (ShipmentLabelParce
 }
 
 func (s ShipmentLabelParcelDimensionUnit) Ptr() *ShipmentLabelParcelDimensionUnit {
+	return &s
+}
+
+// How the parcel is packed. A `poly_mailer` sent without a `height` is rated at the carriers' minimum height.
+type ShipmentLabelParcelPackageType string
+
+const (
+	ShipmentLabelParcelPackageTypeBox        ShipmentLabelParcelPackageType = "box"
+	ShipmentLabelParcelPackageTypePolyMailer ShipmentLabelParcelPackageType = "poly_mailer"
+)
+
+func NewShipmentLabelParcelPackageTypeFromString(s string) (ShipmentLabelParcelPackageType, error) {
+	switch s {
+	case "box":
+		return ShipmentLabelParcelPackageTypeBox, nil
+	case "poly_mailer":
+		return ShipmentLabelParcelPackageTypePolyMailer, nil
+	}
+	var t ShipmentLabelParcelPackageType
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (s ShipmentLabelParcelPackageType) Ptr() *ShipmentLabelParcelPackageType {
 	return &s
 }
 
@@ -2601,18 +2641,21 @@ var (
 	createQuoteShipmentsRequestParcelFieldDimensionUnit = big.NewInt(1 << 0)
 	createQuoteShipmentsRequestParcelFieldHeight        = big.NewInt(1 << 1)
 	createQuoteShipmentsRequestParcelFieldLength        = big.NewInt(1 << 2)
-	createQuoteShipmentsRequestParcelFieldWeight        = big.NewInt(1 << 3)
-	createQuoteShipmentsRequestParcelFieldWeightUnit    = big.NewInt(1 << 4)
-	createQuoteShipmentsRequestParcelFieldWidth         = big.NewInt(1 << 5)
+	createQuoteShipmentsRequestParcelFieldPackageType   = big.NewInt(1 << 3)
+	createQuoteShipmentsRequestParcelFieldWeight        = big.NewInt(1 << 4)
+	createQuoteShipmentsRequestParcelFieldWeightUnit    = big.NewInt(1 << 5)
+	createQuoteShipmentsRequestParcelFieldWidth         = big.NewInt(1 << 6)
 )
 
 type CreateQuoteShipmentsRequestParcel struct {
 	DimensionUnit CreateQuoteShipmentsRequestParcelDimensionUnit `json:"dimension_unit" url:"dimension_unit"`
-	Height        float64                                        `json:"height" url:"height"`
+	Height        *float64                                       `json:"height,omitempty" url:"height,omitempty"`
 	Length        float64                                        `json:"length" url:"length"`
-	Weight        float64                                        `json:"weight" url:"weight"`
-	WeightUnit    CreateQuoteShipmentsRequestParcelWeightUnit    `json:"weight_unit" url:"weight_unit"`
-	Width         float64                                        `json:"width" url:"width"`
+	// Defaults to `box`. A `poly_mailer` needs no `height`.
+	PackageType *CreateQuoteShipmentsRequestParcelPackageType `json:"package_type,omitempty" url:"package_type,omitempty"`
+	Weight      float64                                       `json:"weight" url:"weight"`
+	WeightUnit  CreateQuoteShipmentsRequestParcelWeightUnit   `json:"weight_unit" url:"weight_unit"`
+	Width       float64                                       `json:"width" url:"width"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -2628,9 +2671,9 @@ func (c *CreateQuoteShipmentsRequestParcel) GetDimensionUnit() CreateQuoteShipme
 	return c.DimensionUnit
 }
 
-func (c *CreateQuoteShipmentsRequestParcel) GetHeight() float64 {
+func (c *CreateQuoteShipmentsRequestParcel) GetHeight() *float64 {
 	if c == nil {
-		return 0
+		return nil
 	}
 	return c.Height
 }
@@ -2640,6 +2683,13 @@ func (c *CreateQuoteShipmentsRequestParcel) GetLength() float64 {
 		return 0
 	}
 	return c.Length
+}
+
+func (c *CreateQuoteShipmentsRequestParcel) GetPackageType() *CreateQuoteShipmentsRequestParcelPackageType {
+	if c == nil {
+		return nil
+	}
+	return c.PackageType
 }
 
 func (c *CreateQuoteShipmentsRequestParcel) GetWeight() float64 {
@@ -2688,7 +2738,7 @@ func (c *CreateQuoteShipmentsRequestParcel) SetDimensionUnit(dimensionUnit Creat
 
 // SetHeight sets the Height field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (c *CreateQuoteShipmentsRequestParcel) SetHeight(height float64) {
+func (c *CreateQuoteShipmentsRequestParcel) SetHeight(height *float64) {
 	c.Height = height
 	c.require(createQuoteShipmentsRequestParcelFieldHeight)
 }
@@ -2698,6 +2748,13 @@ func (c *CreateQuoteShipmentsRequestParcel) SetHeight(height float64) {
 func (c *CreateQuoteShipmentsRequestParcel) SetLength(length float64) {
 	c.Length = length
 	c.require(createQuoteShipmentsRequestParcelFieldLength)
+}
+
+// SetPackageType sets the PackageType field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateQuoteShipmentsRequestParcel) SetPackageType(packageType *CreateQuoteShipmentsRequestParcelPackageType) {
+	c.PackageType = packageType
+	c.require(createQuoteShipmentsRequestParcelFieldPackageType)
 }
 
 // SetWeight sets the Weight field and marks it as non-optional;
@@ -2782,6 +2839,29 @@ func NewCreateQuoteShipmentsRequestParcelDimensionUnitFromString(s string) (Crea
 }
 
 func (c CreateQuoteShipmentsRequestParcelDimensionUnit) Ptr() *CreateQuoteShipmentsRequestParcelDimensionUnit {
+	return &c
+}
+
+// Defaults to `box`. A `poly_mailer` needs no `height`.
+type CreateQuoteShipmentsRequestParcelPackageType string
+
+const (
+	CreateQuoteShipmentsRequestParcelPackageTypeBox        CreateQuoteShipmentsRequestParcelPackageType = "box"
+	CreateQuoteShipmentsRequestParcelPackageTypePolyMailer CreateQuoteShipmentsRequestParcelPackageType = "poly_mailer"
+)
+
+func NewCreateQuoteShipmentsRequestParcelPackageTypeFromString(s string) (CreateQuoteShipmentsRequestParcelPackageType, error) {
+	switch s {
+	case "box":
+		return CreateQuoteShipmentsRequestParcelPackageTypeBox, nil
+	case "poly_mailer":
+		return CreateQuoteShipmentsRequestParcelPackageTypePolyMailer, nil
+	}
+	var t CreateQuoteShipmentsRequestParcelPackageType
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (c CreateQuoteShipmentsRequestParcelPackageType) Ptr() *CreateQuoteShipmentsRequestParcelPackageType {
 	return &c
 }
 
