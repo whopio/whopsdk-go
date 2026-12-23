@@ -217,6 +217,14 @@ func TestSettersListPartnerReferralRequestsRequest(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetIncludeLastMessage", func(t *testing.T) {
+		obj := &ListPartnerReferralRequestsRequest{}
+		var fernTestValueIncludeLastMessage *bool
+		obj.SetIncludeLastMessage(fernTestValueIncludeLastMessage)
+		assert.Equal(t, fernTestValueIncludeLastMessage, obj.IncludeLastMessage)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 	t.Run("SetOrder", func(t *testing.T) {
 		obj := &ListPartnerReferralRequestsRequest{}
 		var fernTestValueOrder *ListPartnerReferralRequestsRequestOrder
@@ -524,6 +532,37 @@ func TestSettersMarkExplicitListPartnerReferralRequestsRequest(t *testing.T) {
 
 		// Act
 		obj.SetPersonal(fernTestValuePersonal)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetIncludeLastMessage_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ListPartnerReferralRequestsRequest{}
+		var fernTestValueIncludeLastMessage *bool
+
+		// Act
+		obj.SetIncludeLastMessage(fernTestValueIncludeLastMessage)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -2480,6 +2519,14 @@ func TestSettersPartnerReferralRequestLead(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetLastMessage", func(t *testing.T) {
+		obj := &PartnerReferralRequestLead{}
+		var fernTestValueLastMessage *ChatMessage
+		obj.SetLastMessage(fernTestValueLastMessage)
+		assert.Equal(t, fernTestValueLastMessage, obj.LastMessage)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 	t.Run("SetMigratingFrom", func(t *testing.T) {
 		obj := &PartnerReferralRequestLead{}
 		var fernTestValueMigratingFrom *string
@@ -2644,6 +2691,39 @@ func TestGettersPartnerReferralRequestLead(t *testing.T) {
 			}
 		}()
 		_ = obj.GetIndustryType() // Should return zero value
+	})
+
+	t.Run("GetLastMessage", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &PartnerReferralRequestLead{}
+		var expected *ChatMessage
+		obj.LastMessage = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetLastMessage(), "getter should return the property value")
+	})
+
+	t.Run("GetLastMessage_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &PartnerReferralRequestLead{}
+		obj.LastMessage = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetLastMessage(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetLastMessage_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *PartnerReferralRequestLead
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetLastMessage() // Should return zero value
 	})
 
 	t.Run("GetMigratingFrom", func(t *testing.T) {
@@ -2973,6 +3053,37 @@ func TestSettersMarkExplicitPartnerReferralRequestLead(t *testing.T) {
 
 		// Act
 		obj.SetIndustryType(fernTestValueIndustryType)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetLastMessage_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &PartnerReferralRequestLead{}
+		var fernTestValueLastMessage *ChatMessage
+
+		// Act
+		obj.SetLastMessage(fernTestValueLastMessage)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -6941,6 +7052,49 @@ func TestOptionalNullableRoundTripCreatePartnerReferralRequestsRequestBodyCode(t
 	t.Run("FreshValueOmits", func(t *testing.T) {
 		t.Parallel()
 		result := marshalToMap(t, &CreatePartnerReferralRequestsRequestBodyCode{})
+		for _, key := range optionalNullableKeys {
+			assert.NotContains(t, result, key, "optional nullable field %q should be omitted from a freshly constructed value", key)
+		}
+	})
+}
+
+func TestOptionalNullableRoundTripPartnerReferralRequestLead(t *testing.T) {
+	optionalNullableKeys := []string{
+		"last_message",
+	}
+	marshalToMap := func(t *testing.T, obj *PartnerReferralRequestLead) map[string]json.RawMessage {
+		data, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed")
+		var result map[string]json.RawMessage
+		require.NoError(t, json.Unmarshal(data, &result), "marshaled data should be a JSON object")
+		return result
+	}
+
+	t.Run("NullPreserved", func(t *testing.T) {
+		t.Parallel()
+		var obj PartnerReferralRequestLead
+		require.NoError(t, json.Unmarshal([]byte(`{"last_message":null}`), &obj))
+		result := marshalToMap(t, &obj)
+		for _, key := range optionalNullableKeys {
+			value, ok := result[key]
+			require.True(t, ok, "optional nullable field %q received as null should be present in the output", key)
+			assert.Equal(t, "null", string(value), "optional nullable field %q received as null should be null in the output", key)
+		}
+	})
+
+	t.Run("AbsentStaysAbsent", func(t *testing.T) {
+		t.Parallel()
+		var obj PartnerReferralRequestLead
+		require.NoError(t, json.Unmarshal([]byte(`{}`), &obj))
+		result := marshalToMap(t, &obj)
+		for _, key := range optionalNullableKeys {
+			assert.NotContains(t, result, key, "optional nullable field %q absent from the input should be absent from the output", key)
+		}
+	})
+
+	t.Run("FreshValueOmits", func(t *testing.T) {
+		t.Parallel()
+		result := marshalToMap(t, &PartnerReferralRequestLead{})
 		for _, key := range optionalNullableKeys {
 			assert.NotContains(t, result, key, "optional nullable field %q should be omitted from a freshly constructed value", key)
 		}

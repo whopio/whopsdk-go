@@ -31318,6 +31318,14 @@ client.PartnerReferralRequests.List(
 <dl>
 <dd>
 
+**includeLastMessage:** `*bool` — Whether to include `last_message` in the `lead` of each lead offer.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
 **order:** `*whopsdk.ListPartnerReferralRequestsRequestOrder` — Field used to sort requests.
     
 </dd>

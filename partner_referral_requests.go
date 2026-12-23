@@ -103,12 +103,13 @@ var (
 	listPartnerReferralRequestsRequestFieldAuthorizedUserID   = big.NewInt(1 << 6)
 	listPartnerReferralRequestsRequestFieldMemberID           = big.NewInt(1 << 7)
 	listPartnerReferralRequestsRequestFieldPersonal           = big.NewInt(1 << 8)
-	listPartnerReferralRequestsRequestFieldOrder              = big.NewInt(1 << 9)
-	listPartnerReferralRequestsRequestFieldDirection          = big.NewInt(1 << 10)
-	listPartnerReferralRequestsRequestFieldFirst              = big.NewInt(1 << 11)
-	listPartnerReferralRequestsRequestFieldAfter              = big.NewInt(1 << 12)
-	listPartnerReferralRequestsRequestFieldLast               = big.NewInt(1 << 13)
-	listPartnerReferralRequestsRequestFieldBefore             = big.NewInt(1 << 14)
+	listPartnerReferralRequestsRequestFieldIncludeLastMessage = big.NewInt(1 << 9)
+	listPartnerReferralRequestsRequestFieldOrder              = big.NewInt(1 << 10)
+	listPartnerReferralRequestsRequestFieldDirection          = big.NewInt(1 << 11)
+	listPartnerReferralRequestsRequestFieldFirst              = big.NewInt(1 << 12)
+	listPartnerReferralRequestsRequestFieldAfter              = big.NewInt(1 << 13)
+	listPartnerReferralRequestsRequestFieldLast               = big.NewInt(1 << 14)
+	listPartnerReferralRequestsRequestFieldBefore             = big.NewInt(1 << 15)
 )
 
 type ListPartnerReferralRequestsRequest struct {
@@ -130,6 +131,8 @@ type ListPartnerReferralRequestsRequest struct {
 	MemberID *string `json:"-" url:"member_id,omitempty"`
 	// When true, only personal requests, created for neither a team membership nor a member record. When false, only requests created for one.
 	Personal *bool `json:"-" url:"personal,omitempty"`
+	// Whether to include `last_message` in the `lead` of each lead offer.
+	IncludeLastMessage *bool `json:"-" url:"include_last_message,omitempty"`
 	// Field used to sort requests.
 	Order *ListPartnerReferralRequestsRequestOrder `json:"-" url:"order,omitempty"`
 	// Sort direction.
@@ -217,6 +220,13 @@ func (l *ListPartnerReferralRequestsRequest) SetMemberID(memberID *string) {
 func (l *ListPartnerReferralRequestsRequest) SetPersonal(personal *bool) {
 	l.Personal = personal
 	l.require(listPartnerReferralRequestsRequestFieldPersonal)
+}
+
+// SetIncludeLastMessage sets the IncludeLastMessage field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *ListPartnerReferralRequestsRequest) SetIncludeLastMessage(includeLastMessage *bool) {
+	l.IncludeLastMessage = includeLastMessage
+	l.require(listPartnerReferralRequestsRequestFieldIncludeLastMessage)
 }
 
 // SetOrder sets the Order field and marks it as non-optional;
@@ -935,14 +945,15 @@ var (
 	partnerReferralRequestLeadFieldBusinessType  = big.NewInt(1 << 0)
 	partnerReferralRequestLeadFieldCountry       = big.NewInt(1 << 1)
 	partnerReferralRequestLeadFieldIndustryType  = big.NewInt(1 << 2)
-	partnerReferralRequestLeadFieldMigratingFrom = big.NewInt(1 << 3)
-	partnerReferralRequestLeadFieldOwner         = big.NewInt(1 << 4)
-	partnerReferralRequestLeadFieldOwnerEmail    = big.NewInt(1 << 5)
-	partnerReferralRequestLeadFieldOwnerPhone    = big.NewInt(1 << 6)
-	partnerReferralRequestLeadFieldRevenueBand   = big.NewInt(1 << 7)
-	partnerReferralRequestLeadFieldSetupSteps    = big.NewInt(1 << 8)
-	partnerReferralRequestLeadFieldSignedUpAt    = big.NewInt(1 << 9)
-	partnerReferralRequestLeadFieldWebsite       = big.NewInt(1 << 10)
+	partnerReferralRequestLeadFieldLastMessage   = big.NewInt(1 << 3)
+	partnerReferralRequestLeadFieldMigratingFrom = big.NewInt(1 << 4)
+	partnerReferralRequestLeadFieldOwner         = big.NewInt(1 << 5)
+	partnerReferralRequestLeadFieldOwnerEmail    = big.NewInt(1 << 6)
+	partnerReferralRequestLeadFieldOwnerPhone    = big.NewInt(1 << 7)
+	partnerReferralRequestLeadFieldRevenueBand   = big.NewInt(1 << 8)
+	partnerReferralRequestLeadFieldSetupSteps    = big.NewInt(1 << 9)
+	partnerReferralRequestLeadFieldSignedUpAt    = big.NewInt(1 << 10)
+	partnerReferralRequestLeadFieldWebsite       = big.NewInt(1 << 11)
 )
 
 // partnerReferralRequestLeadNullableFields maps the wire names of PartnerReferralRequestLead's nullable fields (required or optional) to their field bits.
@@ -950,6 +961,7 @@ var partnerReferralRequestLeadNullableFields = map[string]*big.Int{
 	"business_type":  partnerReferralRequestLeadFieldBusinessType,
 	"country":        partnerReferralRequestLeadFieldCountry,
 	"industry_type":  partnerReferralRequestLeadFieldIndustryType,
+	"last_message":   partnerReferralRequestLeadFieldLastMessage,
 	"migrating_from": partnerReferralRequestLeadFieldMigratingFrom,
 	"owner_email":    partnerReferralRequestLeadFieldOwnerEmail,
 	"owner_phone":    partnerReferralRequestLeadFieldOwnerPhone,
@@ -964,6 +976,8 @@ type PartnerReferralRequestLead struct {
 	Country *string `json:"country,omitempty" url:"country,omitempty"`
 	// The industry type Whop classified the business into, the same one the account's `industry_type` names. `null` until the business is classified, or when no industry type fits.
 	IndustryType *IndustryTypeReference `json:"industry_type,omitempty" url:"industry_type,omitempty"`
+	// Newest message between the partner and the business owner since the partner received the lead. Present when `include_last_message` is `true`. `null` when neither has written since then, or when the caller cannot read the chat.
+	LastMessage *ChatMessage `json:"last_message,omitempty" url:"last_message,omitempty"`
 	// The platform the owner said they are moving from, such as `stripe`, or `none`. `null` when the form did not ask.
 	MigratingFrom *string `json:"migrating_from,omitempty" url:"migrating_from,omitempty"`
 	// The business owner. A partner messages them with this user's ID.
@@ -1006,6 +1020,13 @@ func (p *PartnerReferralRequestLead) GetIndustryType() *IndustryTypeReference {
 		return nil
 	}
 	return p.IndustryType
+}
+
+func (p *PartnerReferralRequestLead) GetLastMessage() *ChatMessage {
+	if p == nil {
+		return nil
+	}
+	return p.LastMessage
 }
 
 func (p *PartnerReferralRequestLead) GetMigratingFrom() *string {
@@ -1099,6 +1120,13 @@ func (p *PartnerReferralRequestLead) SetCountry(country *string) {
 func (p *PartnerReferralRequestLead) SetIndustryType(industryType *IndustryTypeReference) {
 	p.IndustryType = industryType
 	p.require(partnerReferralRequestLeadFieldIndustryType)
+}
+
+// SetLastMessage sets the LastMessage field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PartnerReferralRequestLead) SetLastMessage(lastMessage *ChatMessage) {
+	p.LastMessage = lastMessage
+	p.require(partnerReferralRequestLeadFieldLastMessage)
 }
 
 // SetMigratingFrom sets the MigratingFrom field and marks it as non-optional;
