@@ -4550,7 +4550,7 @@
       },
       "response": {
         "status": 201,
-        "body": "{\n  \"card_id\": \"icrd_xxxxxxxxxxxxxx\",\n  \"object\": \"card_session\",\n  \"session\": {\n    \"expires_at\": \"2026-01-01T12:00:00Z\",\n    \"has_pin\": true,\n    \"pin_included\": false,\n    \"token_id\": \"5f2c9b1e-6a34-4d87-b0c5-7e1d3f9a2b68\"\n  }\n}",
+        "body": "{\n  \"card_id\": \"icrd_xxxxxxxxxxxxxx\",\n  \"name_on_card\": \"Tanya Cole\",\n  \"object\": \"card_session\",\n  \"session\": {\n    \"expires_at\": \"2026-01-01T12:00:00Z\",\n    \"has_pin\": true,\n    \"pin_included\": false,\n    \"token_id\": \"5f2c9b1e-6a34-4d87-b0c5-7e1d3f9a2b68\"\n  }\n}",
         "headers": {
           "Content-Type": "application/json"
         }

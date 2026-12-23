@@ -1485,14 +1485,22 @@ func (c CreateCardsResponseType) Ptr() *CreateCardsResponseType {
 }
 
 var (
-	createSessionCardsResponseFieldCardID  = big.NewInt(1 << 0)
-	createSessionCardsResponseFieldObject  = big.NewInt(1 << 1)
-	createSessionCardsResponseFieldSession = big.NewInt(1 << 2)
+	createSessionCardsResponseFieldCardID     = big.NewInt(1 << 0)
+	createSessionCardsResponseFieldNameOnCard = big.NewInt(1 << 1)
+	createSessionCardsResponseFieldObject     = big.NewInt(1 << 2)
+	createSessionCardsResponseFieldSession    = big.NewInt(1 << 3)
 )
+
+// createSessionCardsResponseNullableFields maps the wire names of CreateSessionCardsResponse's nullable fields (required or optional) to their field bits.
+var createSessionCardsResponseNullableFields = map[string]*big.Int{
+	"name_on_card": createSessionCardsResponseFieldNameOnCard,
+}
 
 type CreateSessionCardsResponse struct {
 	// The ID of the card, prefixed `icrd_`.
 	CardID string `json:"card_id" url:"card_id"`
+	// The cardholder name on the card. It is `null` when the card issuer could not return the name.
+	NameOnCard *string `json:"name_on_card,omitempty" url:"name_on_card,omitempty"`
 	// The type of this object. Always `card_session`.
 	Object CreateSessionCardsResponseObject `json:"object" url:"object"`
 	// The Basis Theory token that holds the card details.
@@ -1510,6 +1518,13 @@ func (c *CreateSessionCardsResponse) GetCardID() string {
 		return ""
 	}
 	return c.CardID
+}
+
+func (c *CreateSessionCardsResponse) GetNameOnCard() *string {
+	if c == nil {
+		return nil
+	}
+	return c.NameOnCard
 }
 
 func (c *CreateSessionCardsResponse) GetObject() CreateSessionCardsResponseObject {
@@ -1549,6 +1564,13 @@ func (c *CreateSessionCardsResponse) SetCardID(cardID string) {
 	c.require(createSessionCardsResponseFieldCardID)
 }
 
+// SetNameOnCard sets the NameOnCard field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateSessionCardsResponse) SetNameOnCard(nameOnCard *string) {
+	c.NameOnCard = nameOnCard
+	c.require(createSessionCardsResponseFieldNameOnCard)
+}
+
 // SetObject sets the Object field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
 func (c *CreateSessionCardsResponse) SetObject(object CreateSessionCardsResponseObject) {
@@ -1575,6 +1597,13 @@ func (c *CreateSessionCardsResponse) UnmarshalJSON(data []byte) error {
 		return err
 	}
 	c.extraProperties = extraProperties
+	presentFields, err := internal.ExplicitFieldsFromJSON(data, createSessionCardsResponseNullableFields)
+	if err != nil {
+		return err
+	}
+	if presentFields != nil {
+		c.require(presentFields)
+	}
 	c.rawJSON = json.RawMessage(data)
 	return nil
 }
