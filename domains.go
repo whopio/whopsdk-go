@@ -2871,13 +2871,14 @@ var (
 	domainPixelAuditFixFieldAction           = big.NewInt(1 << 0)
 	domainPixelAuditFixFieldCampaignIDs      = big.NewInt(1 << 1)
 	domainPixelAuditFixFieldDone             = big.NewInt(1 << 2)
-	domainPixelAuditFixFieldLastSpendDate    = big.NewInt(1 << 3)
-	domainPixelAuditFixFieldRecordingID      = big.NewInt(1 << 4)
-	domainPixelAuditFixFieldRecordingSeconds = big.NewInt(1 << 5)
-	domainPixelAuditFixFieldSelector         = big.NewInt(1 << 6)
-	domainPixelAuditFixFieldSentence         = big.NewInt(1 << 7)
-	domainPixelAuditFixFieldSpend            = big.NewInt(1 << 8)
-	domainPixelAuditFixFieldTitle            = big.NewInt(1 << 9)
+	domainPixelAuditFixFieldKinds            = big.NewInt(1 << 3)
+	domainPixelAuditFixFieldLastSpendDate    = big.NewInt(1 << 4)
+	domainPixelAuditFixFieldRecordingID      = big.NewInt(1 << 5)
+	domainPixelAuditFixFieldRecordingSeconds = big.NewInt(1 << 6)
+	domainPixelAuditFixFieldSelector         = big.NewInt(1 << 7)
+	domainPixelAuditFixFieldSentence         = big.NewInt(1 << 8)
+	domainPixelAuditFixFieldSpend            = big.NewInt(1 << 9)
+	domainPixelAuditFixFieldTitle            = big.NewInt(1 << 10)
 )
 
 // domainPixelAuditFixNullableFields maps the wire names of DomainPixelAuditFix's nullable fields (required or optional) to their field bits.
@@ -2895,7 +2896,8 @@ type DomainPixelAuditFix struct {
 	Action      *DomainPixelAuditFixAction `json:"action,omitempty" url:"action,omitempty"`
 	CampaignIDs []string                   `json:"campaign_ids" url:"campaign_ids"`
 	// Whether the account's campaigns already have the change `action` makes: the daily budget is the recommended amount, or the ad group is paused. A done fix has no `action`. `false` when you can't read the account's ad campaigns.
-	Done bool `json:"done" url:"done"`
+	Done  bool                           `json:"done" url:"done"`
+	Kinds []DomainPixelAuditFixKindsItem `json:"kinds" url:"kinds"`
 	// The last day those campaigns spent, as an ISO 8601 date. `null` when they spent nothing in the last 30 days.
 	LastSpendDate *string `json:"last_spend_date,omitempty" url:"last_spend_date,omitempty"`
 	// The recording that shows the problem, from `recordings`. `null` when no recording shows it.
@@ -2937,6 +2939,13 @@ func (d *DomainPixelAuditFix) GetDone() bool {
 		return false
 	}
 	return d.Done
+}
+
+func (d *DomainPixelAuditFix) GetKinds() []DomainPixelAuditFixKindsItem {
+	if d == nil {
+		return nil
+	}
+	return d.Kinds
 }
 
 func (d *DomainPixelAuditFix) GetLastSpendDate() *string {
@@ -3023,6 +3032,13 @@ func (d *DomainPixelAuditFix) SetCampaignIDs(campaignIDs []string) {
 func (d *DomainPixelAuditFix) SetDone(done bool) {
 	d.Done = done
 	d.require(domainPixelAuditFixFieldDone)
+}
+
+// SetKinds sets the Kinds field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (d *DomainPixelAuditFix) SetKinds(kinds []DomainPixelAuditFixKindsItem) {
+	d.Kinds = kinds
+	d.require(domainPixelAuditFixFieldKinds)
 }
 
 // SetLastSpendDate sets the LastSpendDate field and marks it as non-optional;
@@ -3314,6 +3330,47 @@ func NewDomainPixelAuditFixActionTypeFromString(s string) (DomainPixelAuditFixAc
 }
 
 func (d DomainPixelAuditFixActionType) Ptr() *DomainPixelAuditFixActionType {
+	return &d
+}
+
+// The parts of the site or campaign the fix changes. Empty for older fixes.
+type DomainPixelAuditFixKindsItem string
+
+const (
+	DomainPixelAuditFixKindsItemTracking    DomainPixelAuditFixKindsItem = "tracking"
+	DomainPixelAuditFixKindsItemGoal        DomainPixelAuditFixKindsItem = "goal"
+	DomainPixelAuditFixKindsItemLandingPage DomainPixelAuditFixKindsItem = "landing_page"
+	DomainPixelAuditFixKindsItemBudget      DomainPixelAuditFixKindsItem = "budget"
+	DomainPixelAuditFixKindsItemSettings    DomainPixelAuditFixKindsItem = "settings"
+	DomainPixelAuditFixKindsItemDelivery    DomainPixelAuditFixKindsItem = "delivery"
+	DomainPixelAuditFixKindsItemCreative    DomainPixelAuditFixKindsItem = "creative"
+	DomainPixelAuditFixKindsItemOther       DomainPixelAuditFixKindsItem = "other"
+)
+
+func NewDomainPixelAuditFixKindsItemFromString(s string) (DomainPixelAuditFixKindsItem, error) {
+	switch s {
+	case "tracking":
+		return DomainPixelAuditFixKindsItemTracking, nil
+	case "goal":
+		return DomainPixelAuditFixKindsItemGoal, nil
+	case "landing_page":
+		return DomainPixelAuditFixKindsItemLandingPage, nil
+	case "budget":
+		return DomainPixelAuditFixKindsItemBudget, nil
+	case "settings":
+		return DomainPixelAuditFixKindsItemSettings, nil
+	case "delivery":
+		return DomainPixelAuditFixKindsItemDelivery, nil
+	case "creative":
+		return DomainPixelAuditFixKindsItemCreative, nil
+	case "other":
+		return DomainPixelAuditFixKindsItemOther, nil
+	}
+	var t DomainPixelAuditFixKindsItem
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (d DomainPixelAuditFixKindsItem) Ptr() *DomainPixelAuditFixKindsItem {
 	return &d
 }
 

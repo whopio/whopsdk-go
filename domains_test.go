@@ -6664,6 +6664,14 @@ func TestSettersDomainPixelAuditFix(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetKinds", func(t *testing.T) {
+		obj := &DomainPixelAuditFix{}
+		var fernTestValueKinds []DomainPixelAuditFixKindsItem
+		obj.SetKinds(fernTestValueKinds)
+		assert.Equal(t, fernTestValueKinds, obj.Kinds)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 	t.Run("SetLastSpendDate", func(t *testing.T) {
 		obj := &DomainPixelAuditFix{}
 		var fernTestValueLastSpendDate *string
@@ -6810,6 +6818,39 @@ func TestGettersDomainPixelAuditFix(t *testing.T) {
 			}
 		}()
 		_ = obj.GetDone() // Should return zero value
+	})
+
+	t.Run("GetKinds", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &DomainPixelAuditFix{}
+		var expected []DomainPixelAuditFixKindsItem
+		obj.Kinds = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetKinds(), "getter should return the property value")
+	})
+
+	t.Run("GetKinds_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &DomainPixelAuditFix{}
+		obj.Kinds = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetKinds(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetKinds_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *DomainPixelAuditFix
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetKinds() // Should return zero value
 	})
 
 	t.Run("GetLastSpendDate", func(t *testing.T) {
@@ -7096,6 +7137,37 @@ func TestSettersMarkExplicitDomainPixelAuditFix(t *testing.T) {
 
 		// Act
 		obj.SetDone(fernTestValueDone)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetKinds_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &DomainPixelAuditFix{}
+		var fernTestValueKinds []DomainPixelAuditFixKindsItem
+
+		// Act
+		obj.SetKinds(fernTestValueKinds)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -17979,6 +18051,77 @@ func TestEnumDomainPixelAuditFixActionType(t *testing.T) {
 
 	t.Run("Ptr", func(t *testing.T) {
 		val, err := NewDomainPixelAuditFixActionTypeFromString("pause_ad_group")
+		assert.NoError(t, err)
+		ptr := val.Ptr()
+		assert.NotNil(t, ptr)
+		assert.Equal(t, val, *ptr)
+	})
+}
+
+func TestEnumDomainPixelAuditFixKindsItem(t *testing.T) {
+	t.Run("NewFromString_tracking", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewDomainPixelAuditFixKindsItemFromString("tracking")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, DomainPixelAuditFixKindsItem("tracking"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_goal", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewDomainPixelAuditFixKindsItemFromString("goal")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, DomainPixelAuditFixKindsItem("goal"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_landing_page", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewDomainPixelAuditFixKindsItemFromString("landing_page")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, DomainPixelAuditFixKindsItem("landing_page"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_budget", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewDomainPixelAuditFixKindsItemFromString("budget")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, DomainPixelAuditFixKindsItem("budget"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_settings", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewDomainPixelAuditFixKindsItemFromString("settings")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, DomainPixelAuditFixKindsItem("settings"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_delivery", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewDomainPixelAuditFixKindsItemFromString("delivery")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, DomainPixelAuditFixKindsItem("delivery"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_creative", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewDomainPixelAuditFixKindsItemFromString("creative")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, DomainPixelAuditFixKindsItem("creative"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_other", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewDomainPixelAuditFixKindsItemFromString("other")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, DomainPixelAuditFixKindsItem("other"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_Invalid", func(t *testing.T) {
+		_, err := NewDomainPixelAuditFixKindsItemFromString("invalid_value_that_does_not_exist")
+		assert.Error(t, err)
+	})
+
+	t.Run("Ptr", func(t *testing.T) {
+		val, err := NewDomainPixelAuditFixKindsItemFromString("tracking")
 		assert.NoError(t, err)
 		ptr := val.Ptr()
 		assert.NotNil(t, ptr)
