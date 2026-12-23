@@ -94,6 +94,7 @@ const (
 	PermissionActionAuthorizedRoleCreate              PermissionAction = "authorized_role:create"
 	PermissionActionAuthorizedRoleDelete              PermissionAction = "authorized_role:delete"
 	PermissionActionAuthorizedRoleDetach              PermissionAction = "authorized_role:detach"
+	PermissionActionAuthorizedRoleManage              PermissionAction = "authorized_role:manage"
 	PermissionActionAuthorizedRoleUpdate              PermissionAction = "authorized_role:update"
 	PermissionActionAuthorizedUserCreate              PermissionAction = "authorized_user:create"
 	PermissionActionAuthorizedUserDelete              PermissionAction = "authorized_user:delete"
@@ -223,10 +224,14 @@ const (
 	PermissionActionMemberPaymentMethodsManage        PermissionAction = "member:payment_methods:manage"
 	PermissionActionMemberPaymentMethodsRead          PermissionAction = "member:payment_methods:read"
 	PermissionActionMemberPaymentMethodsUse           PermissionAction = "member:payment_methods:use"
+	PermissionActionMemberPayoutShareUpdate           PermissionAction = "member:payout_share:update"
 	PermissionActionMemberPhoneRead                   PermissionAction = "member:phone:read"
 	PermissionActionMemberReportingLineUpdate         PermissionAction = "member:reporting_line:update"
+	PermissionActionMemberReportsToUpdate             PermissionAction = "member:reports_to:update"
+	PermissionActionMemberRoleUpdate                  PermissionAction = "member:role:update"
 	PermissionActionMemberStatsExport                 PermissionAction = "member:stats:export"
 	PermissionActionMemberStatsRead                   PermissionAction = "member:stats:read"
+	PermissionActionMemberTeamNameUpdate              PermissionAction = "member:team_name:update"
 	PermissionActionMembershipCancel                  PermissionAction = "membership:cancel"
 	PermissionActionMembershipCreate                  PermissionAction = "membership:create"
 	PermissionActionMembershipResyncAccess            PermissionAction = "membership:resync_access"
@@ -456,6 +461,8 @@ func NewPermissionActionFromString(s string) (PermissionAction, error) {
 		return PermissionActionAuthorizedRoleDelete, nil
 	case "authorized_role:detach":
 		return PermissionActionAuthorizedRoleDetach, nil
+	case "authorized_role:manage":
+		return PermissionActionAuthorizedRoleManage, nil
 	case "authorized_role:update":
 		return PermissionActionAuthorizedRoleUpdate, nil
 	case "authorized_user:create":
@@ -714,14 +721,22 @@ func NewPermissionActionFromString(s string) (PermissionAction, error) {
 		return PermissionActionMemberPaymentMethodsRead, nil
 	case "member:payment_methods:use":
 		return PermissionActionMemberPaymentMethodsUse, nil
+	case "member:payout_share:update":
+		return PermissionActionMemberPayoutShareUpdate, nil
 	case "member:phone:read":
 		return PermissionActionMemberPhoneRead, nil
 	case "member:reporting_line:update":
 		return PermissionActionMemberReportingLineUpdate, nil
+	case "member:reports_to:update":
+		return PermissionActionMemberReportsToUpdate, nil
+	case "member:role:update":
+		return PermissionActionMemberRoleUpdate, nil
 	case "member:stats:export":
 		return PermissionActionMemberStatsExport, nil
 	case "member:stats:read":
 		return PermissionActionMemberStatsRead, nil
+	case "member:team_name:update":
+		return PermissionActionMemberTeamNameUpdate, nil
 	case "membership:cancel":
 		return PermissionActionMembershipCancel, nil
 	case "membership:create":

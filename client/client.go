@@ -19,6 +19,7 @@ import (
 	appsclient "github.com/whopio/whopsdk-go/v2/apps/client"
 	articles "github.com/whopio/whopsdk-go/v2/articles"
 	audiences "github.com/whopio/whopsdk-go/v2/audiences"
+	authorizedroles "github.com/whopio/whopsdk-go/v2/authorizedroles"
 	authorizedusers "github.com/whopio/whopsdk-go/v2/authorizedusers"
 	automationenrollments "github.com/whopio/whopsdk-go/v2/automationenrollments"
 	automations "github.com/whopio/whopsdk-go/v2/automations"
@@ -128,6 +129,7 @@ type Whop struct {
 	Apps                     *appsclient.Client
 	Articles                 *articles.Client
 	Audiences                *audiences.Client
+	AuthorizedRoles          *authorizedroles.Client
 	AuthorizedUsers          *authorizedusers.Client
 	AutomationEnrollments    *automationenrollments.Client
 	AutomationSteps          *automationsteps.Client
@@ -244,6 +246,7 @@ func NewWhop(opts ...option.RequestOption) *Whop {
 		Apps:                     appsclient.NewClient(options),
 		Articles:                 articles.NewClient(options),
 		Audiences:                audiences.NewClient(options),
+		AuthorizedRoles:          authorizedroles.NewClient(options),
 		AuthorizedUsers:          authorizedusers.NewClient(options),
 		AutomationEnrollments:    automationenrollments.NewClient(options),
 		AutomationSteps:          automationsteps.NewClient(options),

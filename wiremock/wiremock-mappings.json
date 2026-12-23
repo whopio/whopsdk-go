@@ -3250,6 +3250,177 @@
       }
     },
     {
+      "id": "6f2a476d-9ecb-4821-983a-a65a142bdb94",
+      "name": "List custom roles - default",
+      "request": {
+        "urlPathTemplate": "/authorized_roles",
+        "method": "GET",
+        "headers": {
+          "Authorization": {
+            "matches": "Bearer .+"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "{\n  \"data\": [\n    {\n      \"account_id\": \"biz_xxxxxxxxxxxxxx\",\n      \"created_at\": \"2026-01-01T12:00:00.000Z\",\n      \"id\": \"aurl_xxxxxxxxxxxxxx\",\n      \"name\": \"escalations\",\n      \"permissions\": {\n        \"statements\": [\n          {\n            \"actions\": [\n              \"*\"\n            ],\n            \"grant\": true,\n            \"resources\": [\n              \"biz_xxxxxxxxxxxxxx\"\n            ]\n          }\n        ],\n        \"system_role\": null\n      },\n      \"updated_at\": \"2026-01-01T12:00:00.000Z\"\n    }\n  ],\n  \"page_info\": {\n    \"end_cursor\": \"end_cursor\",\n    \"has_next_page\": false,\n    \"has_previous_page\": false,\n    \"start_cursor\": \"WyJjdXJzb3IiLDFd\"\n  }\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "6f2a476d-9ecb-4821-983a-a65a142bdb94",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      },
+      "postServeActions": []
+    },
+    {
+      "id": "794590f1-c6da-4a41-84bd-82c17c6b790b",
+      "name": "Create a custom role - default",
+      "request": {
+        "urlPathTemplate": "/authorized_roles",
+        "method": "POST",
+        "headers": {
+          "Authorization": {
+            "matches": "Bearer .+"
+          }
+        }
+      },
+      "response": {
+        "status": 201,
+        "body": "{\n  \"account_id\": \"biz_xxxxxxxxxxxxxx\",\n  \"created_at\": \"2026-01-01T12:00:00.000Z\",\n  \"id\": \"aurl_xxxxxxxxxxxxxx\",\n  \"name\": \"escalations\",\n  \"permissions\": {\n    \"statements\": [\n      {\n        \"actions\": [\n          \"*\"\n        ],\n        \"grant\": true,\n        \"resources\": [\n          \"biz_xxxxxxxxxxxxxx\"\n        ]\n      }\n    ],\n    \"system_role\": \"owner\"\n  },\n  \"updated_at\": \"2026-01-01T12:00:00.000Z\"\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "794590f1-c6da-4a41-84bd-82c17c6b790b",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
+      "id": "59d989ef-9cbd-4c94-b32f-202fca012d6c",
+      "name": "Retrieve a custom role - default",
+      "request": {
+        "urlPathTemplate": "/authorized_roles/{id}",
+        "method": "GET",
+        "headers": {
+          "Authorization": {
+            "matches": "Bearer .+"
+          }
+        },
+        "pathParameters": {
+          "id": {
+            "equalTo": "id"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "{\n  \"account_id\": \"biz_xxxxxxxxxxxxxx\",\n  \"created_at\": \"2026-01-01T12:00:00.000Z\",\n  \"id\": \"aurl_xxxxxxxxxxxxxx\",\n  \"name\": \"escalations\",\n  \"permissions\": {\n    \"statements\": [\n      {\n        \"actions\": [\n          \"*\"\n        ],\n        \"grant\": true,\n        \"resources\": [\n          \"biz_xxxxxxxxxxxxxx\"\n        ]\n      }\n    ],\n    \"system_role\": \"owner\"\n  },\n  \"updated_at\": \"2026-01-01T12:00:00.000Z\"\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "59d989ef-9cbd-4c94-b32f-202fca012d6c",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
+      "id": "b13fa2ab-c2f2-4a53-affa-35c0949de5dc",
+      "name": "Delete a custom role - default",
+      "request": {
+        "urlPathTemplate": "/authorized_roles/{id}",
+        "method": "DELETE",
+        "headers": {
+          "Authorization": {
+            "matches": "Bearer .+"
+          }
+        },
+        "pathParameters": {
+          "id": {
+            "equalTo": "id"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "{\n  \"deleted\": true,\n  \"id\": \"aurl_xxxxxxxxxxxxxx\"\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "b13fa2ab-c2f2-4a53-affa-35c0949de5dc",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
+      "id": "ca8d8ddb-d74a-4075-aab5-ad5eb06da3bc",
+      "name": "Update a custom role - default",
+      "request": {
+        "urlPathTemplate": "/authorized_roles/{id}",
+        "method": "PATCH",
+        "headers": {
+          "Authorization": {
+            "matches": "Bearer .+"
+          }
+        },
+        "pathParameters": {
+          "id": {
+            "equalTo": "id"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "{\n  \"account_id\": \"biz_xxxxxxxxxxxxxx\",\n  \"created_at\": \"2026-01-01T12:00:00.000Z\",\n  \"id\": \"aurl_xxxxxxxxxxxxxx\",\n  \"name\": \"escalations\",\n  \"permissions\": {\n    \"statements\": [\n      {\n        \"actions\": [\n          \"*\"\n        ],\n        \"grant\": true,\n        \"resources\": [\n          \"biz_xxxxxxxxxxxxxx\"\n        ]\n      }\n    ],\n    \"system_role\": \"owner\"\n  },\n  \"updated_at\": \"2026-01-01T12:00:00.000Z\"\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "ca8d8ddb-d74a-4075-aab5-ad5eb06da3bc",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
       "id": "342e6b9c-8022-4165-ae26-83e2bc148c18",
       "name": "List authorized users - default",
       "request": {
@@ -16512,7 +16683,7 @@
       },
       "response": {
         "status": 200,
-        "body": "{\n  \"data\": [\n    {\n      \"account\": {\n        \"fees\": {\n          \"crypto_swap_markup\": {\n            \"fixed_fee_usd\": 0,\n            \"percentage_fee\": 3\n          },\n          \"transfer_markup\": {\n            \"fixed_fee_usd\": 0,\n            \"percentage_fee\": 0\n          }\n        },\n        \"id\": \"biz_xxxxxxxxxxxxxx\",\n        \"logo_url\": \"https://whop-assets-example.s3.amazonaws.com/uploads/image/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx\",\n        \"route\": \"shine-time-holdings\",\n        \"title\": \"Shine Time Holdings\"\n      },\n      \"authorized_role\": {\n        \"id\": \"aurl_xxxxxxxxxxxxxx\",\n        \"name\": \"community-moderators\"\n      },\n      \"created_at\": \"2026-01-01T12:00:00.000Z\",\n      \"email\": \"marcus@shinetime.example\",\n      \"id\": \"ausr_xxxxxxxxxxxxxx\",\n      \"is_agent\": false,\n      \"is_partner\": false,\n      \"legal_name\": \"legal_name\",\n      \"reports\": {\n        \"direct_count\": 0,\n        \"total_count\": 0\n      },\n      \"reports_to_chain\": [\n        {\n          \"id\": \"ausr_xxxxxxxxxxxxxx\",\n          \"legal_name\": null,\n          \"team_name\": null,\n          \"user\": {\n            \"badges\": [\n              {\n                \"type\": \"whop_team\"\n              }\n            ],\n            \"id\": \"user_xxxxxxxxxxxxxx\",\n            \"name\": \"Dana Whitfield\",\n            \"profile_picture\": {\n              \"url\": \"https://ui-avatars.com/api/\"\n            },\n            \"username\": \"danawhitfield\"\n          }\n        }\n      ],\n      \"reports_to_id\": \"ausr_xxxxxxxxxxxxxx\",\n      \"role\": \"owner\",\n      \"status\": \"joined\",\n      \"team_name\": \"team_name\",\n      \"updated_at\": \"2026-01-01T12:00:00.000Z\",\n      \"user\": {\n        \"badges\": [\n          {\n            \"type\": \"whop_team\"\n          }\n        ],\n        \"id\": \"user_xxxxxxxxxxxxxx\",\n        \"name\": \"Dana Whitfield\",\n        \"profile_picture\": {\n          \"url\": \"https://ui-avatars.com/api/\"\n        },\n        \"username\": \"danawhitfield\"\n      }\n    }\n  ],\n  \"page_info\": {\n    \"end_cursor\": \"end_cursor\",\n    \"has_next_page\": false,\n    \"has_previous_page\": false,\n    \"start_cursor\": \"a:WyJjdXJzb3IiLDFd\"\n  }\n}",
+        "body": "{\n  \"data\": [\n    {\n      \"account\": {\n        \"fees\": {\n          \"crypto_swap_markup\": {\n            \"fixed_fee_usd\": 0,\n            \"percentage_fee\": 3\n          },\n          \"transfer_markup\": {\n            \"fixed_fee_usd\": 0,\n            \"percentage_fee\": 0\n          }\n        },\n        \"id\": \"biz_xxxxxxxxxxxxxx\",\n        \"logo_url\": \"https://whop-assets-example.s3.amazonaws.com/uploads/image/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx\",\n        \"route\": \"shine-time-holdings\",\n        \"title\": \"Shine Time Holdings\"\n      },\n      \"authorized_role\": {\n        \"id\": \"aurl_xxxxxxxxxxxxxx\",\n        \"name\": \"community-moderators\"\n      },\n      \"created_at\": \"2026-01-01T12:00:00.000Z\",\n      \"email\": \"marcus@shinetime.example\",\n      \"id\": \"ausr_xxxxxxxxxxxxxx\",\n      \"is_agent\": false,\n      \"is_partner\": false,\n      \"legal_name\": \"legal_name\",\n      \"partner_org_payout_percentage\": 10,\n      \"reports\": {\n        \"direct_count\": 0,\n        \"total_count\": 0\n      },\n      \"reports_to_chain\": [\n        {\n          \"id\": \"ausr_xxxxxxxxxxxxxx\",\n          \"legal_name\": null,\n          \"team_name\": null,\n          \"user\": {\n            \"badges\": [\n              {\n                \"type\": \"whop_team\"\n              }\n            ],\n            \"id\": \"user_xxxxxxxxxxxxxx\",\n            \"name\": \"Dana Whitfield\",\n            \"profile_picture\": {\n              \"url\": \"https://ui-avatars.com/api/\"\n            },\n            \"username\": \"danawhitfield\"\n          }\n        }\n      ],\n      \"reports_to_id\": \"ausr_xxxxxxxxxxxxxx\",\n      \"role\": \"owner\",\n      \"status\": \"joined\",\n      \"team_name\": \"team_name\",\n      \"updated_at\": \"2026-01-01T12:00:00.000Z\",\n      \"user\": {\n        \"badges\": [\n          {\n            \"type\": \"whop_team\"\n          }\n        ],\n        \"id\": \"user_xxxxxxxxxxxxxx\",\n        \"name\": \"Dana Whitfield\",\n        \"profile_picture\": {\n          \"url\": \"https://ui-avatars.com/api/\"\n        },\n        \"username\": \"danawhitfield\"\n      }\n    }\n  ],\n  \"page_info\": {\n    \"end_cursor\": \"end_cursor\",\n    \"has_next_page\": false,\n    \"has_previous_page\": false,\n    \"start_cursor\": \"a:WyJjdXJzb3IiLDFd\"\n  }\n}",
         "headers": {
           "Content-Type": "application/json"
         }
@@ -16544,7 +16715,7 @@
       },
       "response": {
         "status": 201,
-        "body": "{\n  \"account\": {\n    \"fees\": {\n      \"crypto_swap_markup\": {\n        \"fixed_fee_usd\": 0,\n        \"percentage_fee\": 3\n      },\n      \"transfer_markup\": {\n        \"fixed_fee_usd\": 0,\n        \"percentage_fee\": 0\n      }\n    },\n    \"id\": \"biz_xxxxxxxxxxxxxx\",\n    \"logo_url\": \"https://whop-assets-example.s3.amazonaws.com/uploads/image/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx\",\n    \"route\": \"shine-time-holdings\",\n    \"title\": \"Shine Time Holdings\"\n  },\n  \"authorized_role\": {\n    \"id\": \"aurl_xxxxxxxxxxxxxx\",\n    \"name\": \"community-moderators\"\n  },\n  \"created_at\": \"2026-01-01T12:00:00.000Z\",\n  \"email\": \"marcus@shinetime.example\",\n  \"id\": \"ausr_xxxxxxxxxxxxxx\",\n  \"is_agent\": false,\n  \"is_partner\": false,\n  \"legal_name\": \"legal_name\",\n  \"reports\": {\n    \"direct_count\": 0,\n    \"total_count\": 0\n  },\n  \"reports_to_chain\": [\n    {\n      \"id\": \"ausr_xxxxxxxxxxxxxx\",\n      \"legal_name\": \"legal_name\",\n      \"team_name\": \"team_name\",\n      \"user\": {\n        \"badges\": [\n          {\n            \"type\": \"whop_team\"\n          }\n        ],\n        \"id\": \"user_xxxxxxxxxxxxxx\",\n        \"name\": \"Dana Whitfield\",\n        \"profile_picture\": {\n          \"url\": \"https://ui-avatars.com/api/\"\n        },\n        \"username\": \"danawhitfield\"\n      }\n    }\n  ],\n  \"reports_to_id\": \"ausr_xxxxxxxxxxxxxx\",\n  \"role\": \"owner\",\n  \"status\": \"joined\",\n  \"team_name\": \"team_name\",\n  \"updated_at\": \"2026-01-01T12:00:00.000Z\",\n  \"user\": {\n    \"badges\": [\n      {\n        \"type\": \"whop_team\"\n      }\n    ],\n    \"id\": \"user_xxxxxxxxxxxxxx\",\n    \"name\": \"Dana Whitfield\",\n    \"profile_picture\": {\n      \"url\": \"https://ui-avatars.com/api/\"\n    },\n    \"username\": \"danawhitfield\"\n  }\n}",
+        "body": "{\n  \"account\": {\n    \"fees\": {\n      \"crypto_swap_markup\": {\n        \"fixed_fee_usd\": 0,\n        \"percentage_fee\": 3\n      },\n      \"transfer_markup\": {\n        \"fixed_fee_usd\": 0,\n        \"percentage_fee\": 0\n      }\n    },\n    \"id\": \"biz_xxxxxxxxxxxxxx\",\n    \"logo_url\": \"https://whop-assets-example.s3.amazonaws.com/uploads/image/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx\",\n    \"route\": \"shine-time-holdings\",\n    \"title\": \"Shine Time Holdings\"\n  },\n  \"authorized_role\": {\n    \"id\": \"aurl_xxxxxxxxxxxxxx\",\n    \"name\": \"community-moderators\"\n  },\n  \"created_at\": \"2026-01-01T12:00:00.000Z\",\n  \"email\": \"marcus@shinetime.example\",\n  \"id\": \"ausr_xxxxxxxxxxxxxx\",\n  \"is_agent\": false,\n  \"is_partner\": false,\n  \"legal_name\": \"legal_name\",\n  \"partner_org_payout_percentage\": 10,\n  \"reports\": {\n    \"direct_count\": 0,\n    \"total_count\": 0\n  },\n  \"reports_to_chain\": [\n    {\n      \"id\": \"ausr_xxxxxxxxxxxxxx\",\n      \"legal_name\": \"legal_name\",\n      \"team_name\": \"team_name\",\n      \"user\": {\n        \"badges\": [\n          {\n            \"type\": \"whop_team\"\n          }\n        ],\n        \"id\": \"user_xxxxxxxxxxxxxx\",\n        \"name\": \"Dana Whitfield\",\n        \"profile_picture\": {\n          \"url\": \"https://ui-avatars.com/api/\"\n        },\n        \"username\": \"danawhitfield\"\n      }\n    }\n  ],\n  \"reports_to_id\": \"ausr_xxxxxxxxxxxxxx\",\n  \"role\": \"owner\",\n  \"status\": \"joined\",\n  \"team_name\": \"team_name\",\n  \"updated_at\": \"2026-01-01T12:00:00.000Z\",\n  \"user\": {\n    \"badges\": [\n      {\n        \"type\": \"whop_team\"\n      }\n    ],\n    \"id\": \"user_xxxxxxxxxxxxxx\",\n    \"name\": \"Dana Whitfield\",\n    \"profile_picture\": {\n      \"url\": \"https://ui-avatars.com/api/\"\n    },\n    \"username\": \"danawhitfield\"\n  }\n}",
         "headers": {
           "Content-Type": "application/json"
         }
@@ -16580,7 +16751,7 @@
       },
       "response": {
         "status": 200,
-        "body": "{\n  \"account\": {\n    \"fees\": {\n      \"crypto_swap_markup\": {\n        \"fixed_fee_usd\": 0,\n        \"percentage_fee\": 3\n      },\n      \"transfer_markup\": {\n        \"fixed_fee_usd\": 0,\n        \"percentage_fee\": 0\n      }\n    },\n    \"id\": \"biz_xxxxxxxxxxxxxx\",\n    \"logo_url\": \"https://whop-assets-example.s3.amazonaws.com/uploads/image/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx\",\n    \"route\": \"shine-time-holdings\",\n    \"title\": \"Shine Time Holdings\"\n  },\n  \"authorized_role\": {\n    \"id\": \"aurl_xxxxxxxxxxxxxx\",\n    \"name\": \"community-moderators\"\n  },\n  \"created_at\": \"2026-01-01T12:00:00.000Z\",\n  \"email\": \"marcus@shinetime.example\",\n  \"id\": \"ausr_xxxxxxxxxxxxxx\",\n  \"is_agent\": false,\n  \"is_partner\": false,\n  \"legal_name\": \"legal_name\",\n  \"reports\": {\n    \"direct_count\": 0,\n    \"total_count\": 0\n  },\n  \"reports_to_chain\": [\n    {\n      \"id\": \"ausr_xxxxxxxxxxxxxx\",\n      \"legal_name\": \"legal_name\",\n      \"team_name\": \"team_name\",\n      \"user\": {\n        \"badges\": [\n          {\n            \"type\": \"whop_team\"\n          }\n        ],\n        \"id\": \"user_xxxxxxxxxxxxxx\",\n        \"name\": \"Dana Whitfield\",\n        \"profile_picture\": {\n          \"url\": \"https://ui-avatars.com/api/\"\n        },\n        \"username\": \"danawhitfield\"\n      }\n    }\n  ],\n  \"reports_to_id\": \"ausr_xxxxxxxxxxxxxx\",\n  \"role\": \"owner\",\n  \"status\": \"joined\",\n  \"team_name\": \"team_name\",\n  \"updated_at\": \"2026-01-01T12:00:00.000Z\",\n  \"user\": {\n    \"badges\": [\n      {\n        \"type\": \"whop_team\"\n      }\n    ],\n    \"id\": \"user_xxxxxxxxxxxxxx\",\n    \"name\": \"Dana Whitfield\",\n    \"profile_picture\": {\n      \"url\": \"https://ui-avatars.com/api/\"\n    },\n    \"username\": \"danawhitfield\"\n  }\n}",
+        "body": "{\n  \"account\": {\n    \"fees\": {\n      \"crypto_swap_markup\": {\n        \"fixed_fee_usd\": 0,\n        \"percentage_fee\": 3\n      },\n      \"transfer_markup\": {\n        \"fixed_fee_usd\": 0,\n        \"percentage_fee\": 0\n      }\n    },\n    \"id\": \"biz_xxxxxxxxxxxxxx\",\n    \"logo_url\": \"https://whop-assets-example.s3.amazonaws.com/uploads/image/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx\",\n    \"route\": \"shine-time-holdings\",\n    \"title\": \"Shine Time Holdings\"\n  },\n  \"authorized_role\": {\n    \"id\": \"aurl_xxxxxxxxxxxxxx\",\n    \"name\": \"community-moderators\"\n  },\n  \"created_at\": \"2026-01-01T12:00:00.000Z\",\n  \"email\": \"marcus@shinetime.example\",\n  \"id\": \"ausr_xxxxxxxxxxxxxx\",\n  \"is_agent\": false,\n  \"is_partner\": false,\n  \"legal_name\": \"legal_name\",\n  \"partner_org_payout_percentage\": 10,\n  \"reports\": {\n    \"direct_count\": 0,\n    \"total_count\": 0\n  },\n  \"reports_to_chain\": [\n    {\n      \"id\": \"ausr_xxxxxxxxxxxxxx\",\n      \"legal_name\": \"legal_name\",\n      \"team_name\": \"team_name\",\n      \"user\": {\n        \"badges\": [\n          {\n            \"type\": \"whop_team\"\n          }\n        ],\n        \"id\": \"user_xxxxxxxxxxxxxx\",\n        \"name\": \"Dana Whitfield\",\n        \"profile_picture\": {\n          \"url\": \"https://ui-avatars.com/api/\"\n        },\n        \"username\": \"danawhitfield\"\n      }\n    }\n  ],\n  \"reports_to_id\": \"ausr_xxxxxxxxxxxxxx\",\n  \"role\": \"owner\",\n  \"status\": \"joined\",\n  \"team_name\": \"team_name\",\n  \"updated_at\": \"2026-01-01T12:00:00.000Z\",\n  \"user\": {\n    \"badges\": [\n      {\n        \"type\": \"whop_team\"\n      }\n    ],\n    \"id\": \"user_xxxxxxxxxxxxxx\",\n    \"name\": \"Dana Whitfield\",\n    \"profile_picture\": {\n      \"url\": \"https://ui-avatars.com/api/\"\n    },\n    \"username\": \"danawhitfield\"\n  }\n}",
         "headers": {
           "Content-Type": "application/json"
         }
@@ -16652,7 +16823,7 @@
       },
       "response": {
         "status": 200,
-        "body": "{\n  \"account\": {\n    \"fees\": {\n      \"crypto_swap_markup\": {\n        \"fixed_fee_usd\": 0,\n        \"percentage_fee\": 3\n      },\n      \"transfer_markup\": {\n        \"fixed_fee_usd\": 0,\n        \"percentage_fee\": 0\n      }\n    },\n    \"id\": \"biz_xxxxxxxxxxxxxx\",\n    \"logo_url\": \"https://whop-assets-example.s3.amazonaws.com/uploads/image/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx\",\n    \"route\": \"shine-time-holdings\",\n    \"title\": \"Shine Time Holdings\"\n  },\n  \"authorized_role\": {\n    \"id\": \"aurl_xxxxxxxxxxxxxx\",\n    \"name\": \"community-moderators\"\n  },\n  \"created_at\": \"2026-01-01T12:00:00.000Z\",\n  \"email\": \"marcus@shinetime.example\",\n  \"id\": \"ausr_xxxxxxxxxxxxxx\",\n  \"is_agent\": false,\n  \"is_partner\": false,\n  \"legal_name\": \"legal_name\",\n  \"reports\": {\n    \"direct_count\": 0,\n    \"total_count\": 0\n  },\n  \"reports_to_chain\": [\n    {\n      \"id\": \"ausr_xxxxxxxxxxxxxx\",\n      \"legal_name\": \"legal_name\",\n      \"team_name\": \"team_name\",\n      \"user\": {\n        \"badges\": [\n          {\n            \"type\": \"whop_team\"\n          }\n        ],\n        \"id\": \"user_xxxxxxxxxxxxxx\",\n        \"name\": \"Dana Whitfield\",\n        \"profile_picture\": {\n          \"url\": \"https://ui-avatars.com/api/\"\n        },\n        \"username\": \"danawhitfield\"\n      }\n    }\n  ],\n  \"reports_to_id\": \"ausr_xxxxxxxxxxxxxx\",\n  \"role\": \"owner\",\n  \"status\": \"joined\",\n  \"team_name\": \"team_name\",\n  \"updated_at\": \"2026-01-01T12:00:00.000Z\",\n  \"user\": {\n    \"badges\": [\n      {\n        \"type\": \"whop_team\"\n      }\n    ],\n    \"id\": \"user_xxxxxxxxxxxxxx\",\n    \"name\": \"Dana Whitfield\",\n    \"profile_picture\": {\n      \"url\": \"https://ui-avatars.com/api/\"\n    },\n    \"username\": \"danawhitfield\"\n  }\n}",
+        "body": "{\n  \"account\": {\n    \"fees\": {\n      \"crypto_swap_markup\": {\n        \"fixed_fee_usd\": 0,\n        \"percentage_fee\": 3\n      },\n      \"transfer_markup\": {\n        \"fixed_fee_usd\": 0,\n        \"percentage_fee\": 0\n      }\n    },\n    \"id\": \"biz_xxxxxxxxxxxxxx\",\n    \"logo_url\": \"https://whop-assets-example.s3.amazonaws.com/uploads/image/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx\",\n    \"route\": \"shine-time-holdings\",\n    \"title\": \"Shine Time Holdings\"\n  },\n  \"authorized_role\": {\n    \"id\": \"aurl_xxxxxxxxxxxxxx\",\n    \"name\": \"community-moderators\"\n  },\n  \"created_at\": \"2026-01-01T12:00:00.000Z\",\n  \"email\": \"marcus@shinetime.example\",\n  \"id\": \"ausr_xxxxxxxxxxxxxx\",\n  \"is_agent\": false,\n  \"is_partner\": false,\n  \"legal_name\": \"legal_name\",\n  \"partner_org_payout_percentage\": 10,\n  \"reports\": {\n    \"direct_count\": 0,\n    \"total_count\": 0\n  },\n  \"reports_to_chain\": [\n    {\n      \"id\": \"ausr_xxxxxxxxxxxxxx\",\n      \"legal_name\": \"legal_name\",\n      \"team_name\": \"team_name\",\n      \"user\": {\n        \"badges\": [\n          {\n            \"type\": \"whop_team\"\n          }\n        ],\n        \"id\": \"user_xxxxxxxxxxxxxx\",\n        \"name\": \"Dana Whitfield\",\n        \"profile_picture\": {\n          \"url\": \"https://ui-avatars.com/api/\"\n        },\n        \"username\": \"danawhitfield\"\n      }\n    }\n  ],\n  \"reports_to_id\": \"ausr_xxxxxxxxxxxxxx\",\n  \"role\": \"owner\",\n  \"status\": \"joined\",\n  \"team_name\": \"team_name\",\n  \"updated_at\": \"2026-01-01T12:00:00.000Z\",\n  \"user\": {\n    \"badges\": [\n      {\n        \"type\": \"whop_team\"\n      }\n    ],\n    \"id\": \"user_xxxxxxxxxxxxxx\",\n    \"name\": \"Dana Whitfield\",\n    \"profile_picture\": {\n      \"url\": \"https://ui-avatars.com/api/\"\n    },\n    \"username\": \"danawhitfield\"\n  }\n}",
         "headers": {
           "Content-Type": "application/json"
         }
@@ -20374,6 +20545,6 @@
     }
   ],
   "meta": {
-    "total": 569
+    "total": 574
   }
 }

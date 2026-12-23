@@ -135,8 +135,13 @@ audiences/client.go
 audiences/doc.go
 audiences/raw_client.go
 audiences_test.go
+authorized_roles.go
+authorized_roles_test.go
 authorized_users.go
 authorized_users_test.go
+authorizedroles/authorized_roles_test/authorized_roles_test.go
+authorizedroles/client.go
+authorizedroles/raw_client.go
 authorizedusers/authorized_users_test/authorized_users_test.go
 authorizedusers/client.go
 authorizedusers/raw_client.go

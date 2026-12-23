@@ -707,6 +707,13 @@ func TestEnumPermissionAction(t *testing.T) {
 		assert.Equal(t, PermissionAction("authorized_role:detach"), val, "enum value should match expected wire value")
 	})
 
+	t.Run("NewFromString_authorized_role_manage", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewPermissionActionFromString("authorized_role:manage")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, PermissionAction("authorized_role:manage"), val, "enum value should match expected wire value")
+	})
+
 	t.Run("NewFromString_authorized_role_update", func(t *testing.T) {
 		t.Parallel()
 		val, err := NewPermissionActionFromString("authorized_role:update")
@@ -1610,6 +1617,13 @@ func TestEnumPermissionAction(t *testing.T) {
 		assert.Equal(t, PermissionAction("member:payment_methods:use"), val, "enum value should match expected wire value")
 	})
 
+	t.Run("NewFromString_member_payout_share_update", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewPermissionActionFromString("member:payout_share:update")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, PermissionAction("member:payout_share:update"), val, "enum value should match expected wire value")
+	})
+
 	t.Run("NewFromString_member_phone_read", func(t *testing.T) {
 		t.Parallel()
 		val, err := NewPermissionActionFromString("member:phone:read")
@@ -1624,6 +1638,20 @@ func TestEnumPermissionAction(t *testing.T) {
 		assert.Equal(t, PermissionAction("member:reporting_line:update"), val, "enum value should match expected wire value")
 	})
 
+	t.Run("NewFromString_member_reports_to_update", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewPermissionActionFromString("member:reports_to:update")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, PermissionAction("member:reports_to:update"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_member_role_update", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewPermissionActionFromString("member:role:update")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, PermissionAction("member:role:update"), val, "enum value should match expected wire value")
+	})
+
 	t.Run("NewFromString_member_stats_export", func(t *testing.T) {
 		t.Parallel()
 		val, err := NewPermissionActionFromString("member:stats:export")
@@ -1636,6 +1664,13 @@ func TestEnumPermissionAction(t *testing.T) {
 		val, err := NewPermissionActionFromString("member:stats:read")
 		assert.NoError(t, err, "valid enum value should not return error")
 		assert.Equal(t, PermissionAction("member:stats:read"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_member_team_name_update", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewPermissionActionFromString("member:team_name:update")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, PermissionAction("member:team_name:update"), val, "enum value should match expected wire value")
 	})
 
 	t.Run("NewFromString_membership_cancel", func(t *testing.T) {

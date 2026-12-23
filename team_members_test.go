@@ -1112,6 +1112,14 @@ func TestSettersTeamMember(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetPartnerOrgPayoutPercentage", func(t *testing.T) {
+		obj := &TeamMember{}
+		var fernTestValuePartnerOrgPayoutPercentage *float64
+		obj.SetPartnerOrgPayoutPercentage(fernTestValuePartnerOrgPayoutPercentage)
+		assert.Equal(t, fernTestValuePartnerOrgPayoutPercentage, obj.PartnerOrgPayoutPercentage)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 	t.Run("SetReports", func(t *testing.T) {
 		obj := &TeamMember{}
 		var fernTestValueReports *TeamReports
@@ -1401,6 +1409,39 @@ func TestGettersTeamMember(t *testing.T) {
 			}
 		}()
 		_ = obj.GetLegalName() // Should return zero value
+	})
+
+	t.Run("GetPartnerOrgPayoutPercentage", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &TeamMember{}
+		var expected *float64
+		obj.PartnerOrgPayoutPercentage = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetPartnerOrgPayoutPercentage(), "getter should return the property value")
+	})
+
+	t.Run("GetPartnerOrgPayoutPercentage_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &TeamMember{}
+		obj.PartnerOrgPayoutPercentage = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetPartnerOrgPayoutPercentage(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetPartnerOrgPayoutPercentage_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *TeamMember
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetPartnerOrgPayoutPercentage() // Should return zero value
 	})
 
 	t.Run("GetReports", func(t *testing.T) {
@@ -1865,6 +1906,37 @@ func TestSettersMarkExplicitTeamMember(t *testing.T) {
 
 		// Act
 		obj.SetLegalName(fernTestValueLegalName)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetPartnerOrgPayoutPercentage_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &TeamMember{}
+		var fernTestValuePartnerOrgPayoutPercentage *float64
+
+		// Act
+		obj.SetPartnerOrgPayoutPercentage(fernTestValuePartnerOrgPayoutPercentage)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -3068,11 +3140,43 @@ func TestSettersUpdateTeamMembersRequest(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetAuthorizedRoleID", func(t *testing.T) {
+		obj := &UpdateTeamMembersRequest{}
+		var fernTestValueAuthorizedRoleID *string
+		obj.SetAuthorizedRoleID(fernTestValueAuthorizedRoleID)
+		assert.Equal(t, fernTestValueAuthorizedRoleID, obj.AuthorizedRoleID)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetPartnerOrgPayoutPercentage", func(t *testing.T) {
+		obj := &UpdateTeamMembersRequest{}
+		var fernTestValuePartnerOrgPayoutPercentage *float64
+		obj.SetPartnerOrgPayoutPercentage(fernTestValuePartnerOrgPayoutPercentage)
+		assert.Equal(t, fernTestValuePartnerOrgPayoutPercentage, obj.PartnerOrgPayoutPercentage)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetReportsToID", func(t *testing.T) {
+		obj := &UpdateTeamMembersRequest{}
+		var fernTestValueReportsToID *string
+		obj.SetReportsToID(fernTestValueReportsToID)
+		assert.Equal(t, fernTestValueReportsToID, obj.ReportsToID)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 	t.Run("SetRole", func(t *testing.T) {
 		obj := &UpdateTeamMembersRequest{}
 		var fernTestValueRole *UpdateTeamMembersRequestRole
 		obj.SetRole(fernTestValueRole)
 		assert.Equal(t, fernTestValueRole, obj.Role)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetTeamName", func(t *testing.T) {
+		obj := &UpdateTeamMembersRequest{}
+		var fernTestValueTeamName *string
+		obj.SetTeamName(fernTestValueTeamName)
+		assert.Equal(t, fernTestValueTeamName, obj.TeamName)
 		assert.NotNil(t, obj.explicitFields)
 	})
 
@@ -3110,6 +3214,99 @@ func TestSettersMarkExplicitUpdateTeamMembersRequest(t *testing.T) {
 		// It verifies that setting a field via setter allows successful JSON round-trip
 	})
 
+	t.Run("SetAuthorizedRoleID_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &UpdateTeamMembersRequest{}
+		var fernTestValueAuthorizedRoleID *string
+
+		// Act
+		obj.SetAuthorizedRoleID(fernTestValueAuthorizedRoleID)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetPartnerOrgPayoutPercentage_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &UpdateTeamMembersRequest{}
+		var fernTestValuePartnerOrgPayoutPercentage *float64
+
+		// Act
+		obj.SetPartnerOrgPayoutPercentage(fernTestValuePartnerOrgPayoutPercentage)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetReportsToID_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &UpdateTeamMembersRequest{}
+		var fernTestValueReportsToID *string
+
+		// Act
+		obj.SetReportsToID(fernTestValueReportsToID)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
 	t.Run("SetRole_MarksExplicit", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
@@ -3118,6 +3315,37 @@ func TestSettersMarkExplicitUpdateTeamMembersRequest(t *testing.T) {
 
 		// Act
 		obj.SetRole(fernTestValueRole)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetTeamName_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &UpdateTeamMembersRequest{}
+		var fernTestValueTeamName *string
+
+		// Act
+		obj.SetTeamName(fernTestValueTeamName)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -3390,6 +3618,7 @@ func TestRequiredNullableRoundTripTeamMember(t *testing.T) {
 		"authorized_role",
 		"email",
 		"legal_name",
+		"partner_org_payout_percentage",
 		"reports",
 		"reports_to_chain",
 		"reports_to_id",
@@ -3407,7 +3636,7 @@ func TestRequiredNullableRoundTripTeamMember(t *testing.T) {
 	t.Run("NullPreserved", func(t *testing.T) {
 		t.Parallel()
 		var obj TeamMember
-		require.NoError(t, json.Unmarshal([]byte(`{"authorized_role":null,"email":null,"legal_name":null,"reports":null,"reports_to_chain":null,"reports_to_id":null,"team_name":null,"user":null}`), &obj))
+		require.NoError(t, json.Unmarshal([]byte(`{"authorized_role":null,"email":null,"legal_name":null,"partner_org_payout_percentage":null,"reports":null,"reports_to_chain":null,"reports_to_id":null,"team_name":null,"user":null}`), &obj))
 		result := marshalToMap(t, &obj)
 		for _, key := range requiredNullableKeys {
 			value, ok := result[key]

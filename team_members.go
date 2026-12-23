@@ -363,34 +363,36 @@ func (r *RetrieveTeamMembersRequest) SetID(id string) {
 }
 
 var (
-	teamMemberFieldAccount        = big.NewInt(1 << 0)
-	teamMemberFieldAuthorizedRole = big.NewInt(1 << 1)
-	teamMemberFieldCreatedAt      = big.NewInt(1 << 2)
-	teamMemberFieldEmail          = big.NewInt(1 << 3)
-	teamMemberFieldID             = big.NewInt(1 << 4)
-	teamMemberFieldIsAgent        = big.NewInt(1 << 5)
-	teamMemberFieldIsPartner      = big.NewInt(1 << 6)
-	teamMemberFieldLegalName      = big.NewInt(1 << 7)
-	teamMemberFieldReports        = big.NewInt(1 << 8)
-	teamMemberFieldReportsToChain = big.NewInt(1 << 9)
-	teamMemberFieldReportsToID    = big.NewInt(1 << 10)
-	teamMemberFieldRole           = big.NewInt(1 << 11)
-	teamMemberFieldStatus         = big.NewInt(1 << 12)
-	teamMemberFieldTeamName       = big.NewInt(1 << 13)
-	teamMemberFieldUpdatedAt      = big.NewInt(1 << 14)
-	teamMemberFieldUser           = big.NewInt(1 << 15)
+	teamMemberFieldAccount                    = big.NewInt(1 << 0)
+	teamMemberFieldAuthorizedRole             = big.NewInt(1 << 1)
+	teamMemberFieldCreatedAt                  = big.NewInt(1 << 2)
+	teamMemberFieldEmail                      = big.NewInt(1 << 3)
+	teamMemberFieldID                         = big.NewInt(1 << 4)
+	teamMemberFieldIsAgent                    = big.NewInt(1 << 5)
+	teamMemberFieldIsPartner                  = big.NewInt(1 << 6)
+	teamMemberFieldLegalName                  = big.NewInt(1 << 7)
+	teamMemberFieldPartnerOrgPayoutPercentage = big.NewInt(1 << 8)
+	teamMemberFieldReports                    = big.NewInt(1 << 9)
+	teamMemberFieldReportsToChain             = big.NewInt(1 << 10)
+	teamMemberFieldReportsToID                = big.NewInt(1 << 11)
+	teamMemberFieldRole                       = big.NewInt(1 << 12)
+	teamMemberFieldStatus                     = big.NewInt(1 << 13)
+	teamMemberFieldTeamName                   = big.NewInt(1 << 14)
+	teamMemberFieldUpdatedAt                  = big.NewInt(1 << 15)
+	teamMemberFieldUser                       = big.NewInt(1 << 16)
 )
 
 // teamMemberNullableFields maps the wire names of TeamMember's nullable fields (required or optional) to their field bits.
 var teamMemberNullableFields = map[string]*big.Int{
-	"authorized_role":  teamMemberFieldAuthorizedRole,
-	"email":            teamMemberFieldEmail,
-	"legal_name":       teamMemberFieldLegalName,
-	"reports":          teamMemberFieldReports,
-	"reports_to_chain": teamMemberFieldReportsToChain,
-	"reports_to_id":    teamMemberFieldReportsToID,
-	"team_name":        teamMemberFieldTeamName,
-	"user":             teamMemberFieldUser,
+	"authorized_role":               teamMemberFieldAuthorizedRole,
+	"email":                         teamMemberFieldEmail,
+	"legal_name":                    teamMemberFieldLegalName,
+	"partner_org_payout_percentage": teamMemberFieldPartnerOrgPayoutPercentage,
+	"reports":                       teamMemberFieldReports,
+	"reports_to_chain":              teamMemberFieldReportsToChain,
+	"reports_to_id":                 teamMemberFieldReportsToID,
+	"team_name":                     teamMemberFieldTeamName,
+	"user":                          teamMemberFieldUser,
 }
 
 type TeamMember struct {
@@ -410,6 +412,8 @@ type TeamMember struct {
 	IsPartner bool `json:"is_partner" url:"is_partner"`
 	// The first and last name on the member's approved identity verification, set only when the member has no profile name. Returned to the account's own API key when listing or retrieving a partner account's team members. `null` when the member has a profile name or no approved verification, for invites, on write responses, and for other callers.
 	LegalName *string `json:"legal_name,omitempty" url:"legal_name,omitempty"`
+	// The member's share of the business's partner payouts, as a percent from 0 to 100. `null` until it is set, for invites, and for callers who cannot read shares. An OAuth token needs the `member:payout_share:update` scope.
+	PartnerOrgPayoutPercentage *float64 `json:"partner_org_payout_percentage,omitempty" url:"partner_org_payout_percentage,omitempty"`
 	// How many team members report to this member, directly and at every level. `null` for invites.
 	Reports        *TeamReports         `json:"reports,omitempty" url:"reports,omitempty"`
 	ReportsToChain []*TeamMemberManager `json:"reports_to_chain,omitempty" url:"reports_to_chain,omitempty"`
@@ -487,6 +491,13 @@ func (t *TeamMember) GetLegalName() *string {
 		return nil
 	}
 	return t.LegalName
+}
+
+func (t *TeamMember) GetPartnerOrgPayoutPercentage() *float64 {
+	if t == nil {
+		return nil
+	}
+	return t.PartnerOrgPayoutPercentage
 }
 
 func (t *TeamMember) GetReports() *TeamReports {
@@ -615,6 +626,13 @@ func (t *TeamMember) SetIsPartner(isPartner bool) {
 func (t *TeamMember) SetLegalName(legalName *string) {
 	t.LegalName = legalName
 	t.require(teamMemberFieldLegalName)
+}
+
+// SetPartnerOrgPayoutPercentage sets the PartnerOrgPayoutPercentage field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (t *TeamMember) SetPartnerOrgPayoutPercentage(partnerOrgPayoutPercentage *float64) {
+	t.PartnerOrgPayoutPercentage = partnerOrgPayoutPercentage
+	t.require(teamMemberFieldPartnerOrgPayoutPercentage)
 }
 
 // SetReports sets the Reports field and marks it as non-optional;
@@ -1535,7 +1553,7 @@ func (l *ListTeamMembersResponsePageInfo) String() string {
 	return fmt.Sprintf("%#v", l)
 }
 
-// The system role to grant. Custom roles cannot be granted through the API. The Partner role provides view-only access.
+// The system role to grant. Send `authorized_role_id` instead to grant a custom role. The Partner role provides view-only access. An OAuth token needs the `member:role:update` scope.
 type UpdateTeamMembersRequestRole string
 
 const (
@@ -1574,15 +1592,27 @@ func (u UpdateTeamMembersRequestRole) Ptr() *UpdateTeamMembersRequestRole {
 }
 
 var (
-	updateTeamMembersRequestFieldID   = big.NewInt(1 << 0)
-	updateTeamMembersRequestFieldRole = big.NewInt(1 << 1)
+	updateTeamMembersRequestFieldID                         = big.NewInt(1 << 0)
+	updateTeamMembersRequestFieldAuthorizedRoleID           = big.NewInt(1 << 1)
+	updateTeamMembersRequestFieldPartnerOrgPayoutPercentage = big.NewInt(1 << 2)
+	updateTeamMembersRequestFieldReportsToID                = big.NewInt(1 << 3)
+	updateTeamMembersRequestFieldRole                       = big.NewInt(1 << 4)
+	updateTeamMembersRequestFieldTeamName                   = big.NewInt(1 << 5)
 )
 
 type UpdateTeamMembersRequest struct {
 	// Team member ID. Accepted members have an ID starting with `ausr_` or `mber_`, and pending invites one starting with `ausri_`. Treat it as opaque.
 	ID string `json:"-" url:"-"`
-	// The system role to grant. Custom roles cannot be granted through the API. The Partner role provides view-only access.
+	// The custom role to grant, prefixed `aurl_`. Mutually exclusive with `role`. The caller must be allowed to assign custom roles on the account. An OAuth token needs the `member:role:update` scope. Account API keys cannot send it.
+	AuthorizedRoleID *string `json:"authorized_role_id,omitempty" url:"-"`
+	// The member's share of the business's partner payouts, as a percent from 0 to 100. Cannot exceed the share of the member they report to or fall below any of their direct reports. A member with no manager can hold up to 100. May be sent without `role`. An OAuth token needs the `member:payout_share:update` scope. Account API keys cannot send it.
+	PartnerOrgPayoutPercentage *float64 `json:"partner_org_payout_percentage,omitempty" url:"-"`
+	// The ID of the team member this member reports to, starting with `ausr_` or `mber_`. Treat it as opaque. The caller must be allowed to edit every reporting line on the account, or be above the member. An OAuth token needs the `member:reports_to:update` scope. Account API keys cannot send it. May be sent without `role`.
+	ReportsToID *string `json:"reports_to_id,omitempty" url:"-"`
+	// The system role to grant. Send `authorized_role_id` instead to grant a custom role. The Partner role provides view-only access. An OAuth token needs the `member:role:update` scope.
 	Role *UpdateTeamMembersRequestRole `json:"role,omitempty" url:"-"`
+	// The name of the team this member leads, up to 64 characters. Blank or `null` removes it. The caller must be the account owner, the member, or above the member. May be sent without `role`. An OAuth token needs the `member:team_name:update` scope. Account API keys cannot send it.
+	TeamName *string `json:"team_name,omitempty" url:"-"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -1604,11 +1634,39 @@ func (u *UpdateTeamMembersRequest) SetID(id string) {
 	u.require(updateTeamMembersRequestFieldID)
 }
 
+// SetAuthorizedRoleID sets the AuthorizedRoleID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateTeamMembersRequest) SetAuthorizedRoleID(authorizedRoleID *string) {
+	u.AuthorizedRoleID = authorizedRoleID
+	u.require(updateTeamMembersRequestFieldAuthorizedRoleID)
+}
+
+// SetPartnerOrgPayoutPercentage sets the PartnerOrgPayoutPercentage field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateTeamMembersRequest) SetPartnerOrgPayoutPercentage(partnerOrgPayoutPercentage *float64) {
+	u.PartnerOrgPayoutPercentage = partnerOrgPayoutPercentage
+	u.require(updateTeamMembersRequestFieldPartnerOrgPayoutPercentage)
+}
+
+// SetReportsToID sets the ReportsToID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateTeamMembersRequest) SetReportsToID(reportsToID *string) {
+	u.ReportsToID = reportsToID
+	u.require(updateTeamMembersRequestFieldReportsToID)
+}
+
 // SetRole sets the Role field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
 func (u *UpdateTeamMembersRequest) SetRole(role *UpdateTeamMembersRequestRole) {
 	u.Role = role
 	u.require(updateTeamMembersRequestFieldRole)
+}
+
+// SetTeamName sets the TeamName field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateTeamMembersRequest) SetTeamName(teamName *string) {
+	u.TeamName = teamName
+	u.require(updateTeamMembersRequestFieldTeamName)
 }
 
 func (u *UpdateTeamMembersRequest) UnmarshalJSON(data []byte) error {
