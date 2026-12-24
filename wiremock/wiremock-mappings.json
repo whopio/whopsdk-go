@@ -1899,6 +1899,74 @@
       }
     },
     {
+      "id": "31e56ec3-2381-4048-9cc3-eb6e528f7a01",
+      "name": "List AI Chat Messages - default",
+      "request": {
+        "urlPathTemplate": "/ai_chat_messages",
+        "method": "GET",
+        "headers": {
+          "Authorization": {
+            "matches": "Bearer .+"
+          }
+        },
+        "queryParameters": {
+          "ai_chat_id": {
+            "equalTo": "ai_chat_id"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "{\n  \"data\": [\n    {\n      \"ai_chat_id\": \"aich_xxxxxxxxxxxxxx\",\n      \"created_at\": \"2026-01-01T12:00:00.000Z\",\n      \"id\": \"msg_1\",\n      \"role\": \"user\",\n      \"text\": \"Cancel both my subscriptions\"\n    }\n  ],\n  \"page_info\": {\n    \"end_cursor\": \"end_cursor\",\n    \"has_next_page\": false,\n    \"has_previous_page\": false,\n    \"start_cursor\": \"start_cursor\"\n  }\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "31e56ec3-2381-4048-9cc3-eb6e528f7a01",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      },
+      "postServeActions": []
+    },
+    {
+      "id": "a3627680-7890-46db-8139-7837a54f576f",
+      "name": "Create AI Chat Message - default",
+      "request": {
+        "urlPathTemplate": "/ai_chat_messages",
+        "method": "POST",
+        "headers": {
+          "Authorization": {
+            "matches": "Bearer .+"
+          }
+        }
+      },
+      "response": {
+        "status": 201,
+        "body": "{\n  \"ai_chat_id\": \"aich_xxxxxxxxxxxxxx\",\n  \"created_at\": \"2026-01-01T12:00:00.000Z\",\n  \"id\": \"msg_1\",\n  \"role\": \"user\",\n  \"text\": \"Cancel both my subscriptions\"\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "a3627680-7890-46db-8139-7837a54f576f",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
       "id": "62afbfe3-80d5-49be-b9f3-4e3bee2d6447",
       "name": "List ai chats - default",
       "request": {
@@ -20545,6 +20613,6 @@
     }
   ],
   "meta": {
-    "total": 574
+    "total": 576
   }
 }

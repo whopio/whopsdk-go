@@ -82,8 +82,14 @@ affiliates/overrides/client.go
 affiliates/overrides/raw_client.go
 affiliates/overrides_test.go
 affiliates_test.go
+ai_chat_messages.go
+ai_chat_messages_test.go
 ai_chats.go
 ai_chats_test.go
+aichatmessages/ai_chat_messages_test/ai_chat_messages_test.go
+aichatmessages/client.go
+aichatmessages/doc.go
+aichatmessages/raw_client.go
 aichats/ai_chats_test/ai_chats_test.go
 aichats/client.go
 aichats/raw_client.go

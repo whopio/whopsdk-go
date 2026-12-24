@@ -5641,6 +5641,136 @@ client.Affiliates.Unarchive(
 </dl>
 </details>
 
+## AI Chat Messages
+<details><summary><code>client.AiChatMessages.List() -> *whopsdk.ListAiChatMessagesResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Lists every message of one Whop AI chat, oldest first, in one page.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```go
+request := &whopsdk.ListAiChatMessagesRequest{
+    AiChatID: "ai_chat_id",
+}
+client.AiChatMessages.List(
+    context.TODO(),
+    request,
+)
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**aiChatID:** `string` — The AI chat to list messages for, prefixed `aich_`.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.AiChatMessages.Create(request) -> *whopsdk.AiChatMessage</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Sends a user message to one of the authenticated user's Whop AI chats and starts an agent reply.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```go
+request := &whopsdk.CreateAiChatMessagesRequest{
+    AiChatID: "aich_xxxxxxxxxxxxxx",
+    Text: "Can you check my payout status?",
+}
+client.AiChatMessages.Create(
+    context.TODO(),
+    request,
+)
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**aiChatID:** `string` — The AI chat to send a message to, prefixed `aich_`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**text:** `string` — Text of the message to send to the AI agent.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 ## AiChats
 <details><summary><code>client.AiChats.List() -> *whopsdk.ListAiChatsResponse</code></summary>
 <dl>

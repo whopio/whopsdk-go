@@ -11,6 +11,7 @@ import (
 	adpixels "github.com/whopio/whopsdk-go/v2/adpixels"
 	ads "github.com/whopio/whopsdk-go/v2/ads"
 	affiliatesclient "github.com/whopio/whopsdk-go/v2/affiliates/client"
+	aichatmessages "github.com/whopio/whopsdk-go/v2/aichatmessages"
 	aichats "github.com/whopio/whopsdk-go/v2/aichats"
 	apikeys "github.com/whopio/whopsdk-go/v2/apikeys"
 	apilogs "github.com/whopio/whopsdk-go/v2/apilogs"
@@ -121,6 +122,7 @@ type Whop struct {
 	Ads                      *ads.Client
 	AdPixels                 *adpixels.Client
 	Affiliates               *affiliatesclient.Client
+	AiChatMessages           *aichatmessages.Client
 	AiChats                  *aichats.Client
 	APIKeys                  *apikeys.Client
 	APILogs                  *apilogs.Client
@@ -238,6 +240,7 @@ func NewWhop(opts ...option.RequestOption) *Whop {
 		Ads:                      ads.NewClient(options),
 		AdPixels:                 adpixels.NewClient(options),
 		Affiliates:               affiliatesclient.NewClient(options),
+		AiChatMessages:           aichatmessages.NewClient(options),
 		AiChats:                  aichats.NewClient(options),
 		APIKeys:                  apikeys.NewClient(options),
 		APILogs:                  apilogs.NewClient(options),
