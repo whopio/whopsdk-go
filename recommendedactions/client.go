@@ -39,7 +39,7 @@ func NewClient(options *core.RequestOptions) *Client {
 	}
 }
 
-// Lists the actions Whop recommends for accounts with Economic Intelligence, newest first.
+// Lists recommended actions, newest first.
 //
 // Example:
 //

@@ -136,7 +136,7 @@ var (
 )
 
 type ListRecommendedActionsRequest struct {
-	// Only this account's actions, prefixed `biz_`. Without it, a user gets the actions of every account they can read that has Economic Intelligence. An account credential gets its own account.
+	// Only this account's actions, prefixed `biz_`. Without it, a user gets the actions of every account they can read. An account credential gets its own account.
 	AccountID *string `json:"-" url:"account_id,omitempty"`
 	// Only actions in any of these statuses. Repeat the parameter to pass several.
 	Statuses []*ListRecommendedActionsRequestStatusesItem `json:"-" url:"statuses,omitempty"`
