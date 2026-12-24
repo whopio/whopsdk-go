@@ -374,7 +374,7 @@ type Livestream struct {
 	ID string `json:"id" url:"id"`
 	// When the recording was pinned or last moved, as an ISO 8601 timestamp. Pinned livestreams are ordered by it, newest first. `null` when not pinned.
 	PinnedAt *string `json:"pinned_at,omitempty" url:"pinned_at,omitempty"`
-	// Top moments AI picked from chat, and chat activity. Only `retrieve` returns it, and only to callers with the `livestream:moderate` permission.
+	// Top moments AI picked from chat, and chat activity. Only `retrieve` returns it.
 	Recap *LivestreamRecap `json:"recap,omitempty" url:"recap,omitempty"`
 	// When the recording's first frame was captured, as an ISO 8601 timestamp. Offsets into the recording count from here, not from `started_at`. `null` until recording starts.
 	RecordingStartedAt *string `json:"recording_started_at,omitempty" url:"recording_started_at,omitempty"`
@@ -627,7 +627,7 @@ var livestreamRecapNullableFields = map[string]*big.Int{
 }
 
 type LivestreamRecap struct {
-	// Chat activity during the livestream. `null` while `status` is `pending`, before the livestream ends, or when the recap could not be started.
+	// Chat activity during the livestream. Only callers with the `livestream:moderate` permission get it. `null` for other callers, while `status` is `pending`, before the livestream ends, or when the recap could not be started.
 	Chat    *LivestreamRecapChat     `json:"chat,omitempty" url:"chat,omitempty"`
 	Moments []*LivestreamRecapMoment `json:"moments" url:"moments"`
 	// `pending` while the recap is being generated and `ready` once it is. `unavailable` when the livestream has not ended, had no chat, or the recap could not be started. Retrieve the livestream again later while it is `pending`, or to retry a recap that could not be started.
@@ -1005,8 +1005,14 @@ var (
 	livestreamRecapMomentFieldEndOffsetSeconds = big.NewInt(1 << 1)
 	livestreamRecapMomentFieldMessage          = big.NewInt(1 << 2)
 	livestreamRecapMomentFieldOffsetSeconds    = big.NewInt(1 << 3)
-	livestreamRecapMomentFieldTitle            = big.NewInt(1 << 4)
+	livestreamRecapMomentFieldThumbnailURL     = big.NewInt(1 << 4)
+	livestreamRecapMomentFieldTitle            = big.NewInt(1 << 5)
 )
+
+// livestreamRecapMomentNullableFields maps the wire names of LivestreamRecapMoment's nullable fields (required or optional) to their field bits.
+var livestreamRecapMomentNullableFields = map[string]*big.Int{
+	"thumbnail_url": livestreamRecapMomentFieldThumbnailURL,
+}
 
 type LivestreamRecapMoment struct {
 	// One sentence on what happened and how chat reacted, in at most 140 characters.
@@ -1017,6 +1023,8 @@ type LivestreamRecapMoment struct {
 	Message *LivestreamRecapMessage `json:"message" url:"message"`
 	// Where the moment starts, shortly before chat reacted, in seconds from `recording_started_at`, or from `started_at` when the livestream was not recorded.
 	OffsetSeconds int `json:"offset_seconds" url:"offset_seconds"`
+	// A temporary link to an image from the livestream, captured near the moment. Retrieve the livestream again for a fresh link. `null` when no image was saved, or when the recording was deleted.
+	ThumbnailURL *string `json:"thumbnail_url,omitempty" url:"thumbnail_url,omitempty"`
 	// What happened on stream, in at most 60 characters.
 	Title string `json:"title" url:"title"`
 
@@ -1053,6 +1061,13 @@ func (l *LivestreamRecapMoment) GetOffsetSeconds() int {
 		return 0
 	}
 	return l.OffsetSeconds
+}
+
+func (l *LivestreamRecapMoment) GetThumbnailURL() *string {
+	if l == nil {
+		return nil
+	}
+	return l.ThumbnailURL
 }
 
 func (l *LivestreamRecapMoment) GetTitle() string {
@@ -1106,6 +1121,13 @@ func (l *LivestreamRecapMoment) SetOffsetSeconds(offsetSeconds int) {
 	l.require(livestreamRecapMomentFieldOffsetSeconds)
 }
 
+// SetThumbnailURL sets the ThumbnailURL field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *LivestreamRecapMoment) SetThumbnailURL(thumbnailURL *string) {
+	l.ThumbnailURL = thumbnailURL
+	l.require(livestreamRecapMomentFieldThumbnailURL)
+}
+
 // SetTitle sets the Title field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
 func (l *LivestreamRecapMoment) SetTitle(title string) {
@@ -1125,6 +1147,13 @@ func (l *LivestreamRecapMoment) UnmarshalJSON(data []byte) error {
 		return err
 	}
 	l.extraProperties = extraProperties
+	presentFields, err := internal.ExplicitFieldsFromJSON(data, livestreamRecapMomentNullableFields)
+	if err != nil {
+		return err
+	}
+	if presentFields != nil {
+		l.require(presentFields)
+	}
 	l.rawJSON = json.RawMessage(data)
 	return nil
 }

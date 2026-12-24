@@ -27449,7 +27449,7 @@ client.Livestreams.List(
 <dl>
 <dd>
 
-Retrieves a livestream by ID. Callers with the `livestream:moderate` permission also get its `recap`: the top moments AI picked from chat, and chat activity.
+Retrieves a livestream by ID, with a `recap` of the top moments AI picked from chat. Callers with the `livestream:moderate` permission also get the chat activity in its `recap`.
 </dd>
 </dl>
 </dd>
