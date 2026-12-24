@@ -337,13 +337,13 @@ var (
 )
 
 type ExposuresExperimentsRequest struct {
-	// Bucketing subject: the user, member, account, or anonymous ID the experiment's `bucket_by` assigns on. Only the identity matching `bucket_by` is used. When it is missing, evaluating a single flag fails and a batch omits that experiment. Subjects outside every treatment range receive `control`. `subject[account_id]` also enables account-level targeting rules. Experiment ownership comes from the top-level `account_id`.
+	// Bucketing subject: the user, member, account, or anonymous ID the experiment's `bucket_by` assigns on. Only the identity matching `bucket_by` is used. When it is missing, evaluating a single flag fails and a `flag_keys` batch moves that experiment to `errors`. Subjects outside every treatment range receive `control`. `subject[account_id]` also enables account-level targeting rules. Experiment ownership comes from the top-level `account_id`.
 	Subject *ExposuresExperimentsRequestSubject `json:"-" url:"subject,omitempty"`
 	// Restricts batch evaluation to this related resource; omitted batches contain only unbound experiments.
 	RelatedResource *ExperimentResourceReference `json:"-" url:"related_resource,omitempty"`
 	// Flag or experiment to evaluate — the flag_key handle or the `expt_` id. Omit to return all flags the caller qualifies for.
 	FlagKey *string `json:"-" url:"flag_key,omitempty"`
-	// Flags or experiments to evaluate in one request, as flag_key handles or `expt_` IDs. Each key gets the same evaluation and exposure as `flag_key`. The response leaves out a key it cannot assign to the subject. Do not send it with `flag_key`.
+	// Flags or experiments to evaluate in one request, as flag_key handles or `expt_` IDs. Each key gets the same evaluation and exposure as `flag_key`. The response leaves out of `exposures` a key it cannot assign to the subject and says why in `errors`. Do not send it with `flag_key`.
 	FlagKeys []*string `json:"-" url:"flag_keys,omitempty"`
 	// Owning account ID. Required when evaluating by flag_key or in a batch; optional for an expt_ ID.
 	AccountID *string `json:"-" url:"account_id,omitempty"`
@@ -1705,17 +1705,27 @@ func (e *ExperimentExposure) String() string {
 }
 
 var (
-	experimentExposureBatchFieldExposures = big.NewInt(1 << 0)
+	experimentExposureBatchFieldErrors    = big.NewInt(1 << 0)
+	experimentExposureBatchFieldExposures = big.NewInt(1 << 1)
 )
 
 type ExperimentExposureBatch struct {
-	Exposures map[string]*ExperimentExposure `json:"exposures" url:"exposures"`
+	// Why a listed key was left out of `exposures`, by key: the error evaluating that key alone with `flag_key` returns. Present only when a key was left out.
+	Errors    map[string]*ExperimentExposureBatchErrorsValue `json:"errors,omitempty" url:"errors,omitempty"`
+	Exposures map[string]*ExperimentExposure                 `json:"exposures" url:"exposures"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
 
 	extraProperties map[string]interface{}
 	rawJSON         json.RawMessage
+}
+
+func (e *ExperimentExposureBatch) GetErrors() map[string]*ExperimentExposureBatchErrorsValue {
+	if e == nil {
+		return nil
+	}
+	return e.Errors
 }
 
 func (e *ExperimentExposureBatch) GetExposures() map[string]*ExperimentExposure {
@@ -1739,6 +1749,13 @@ func (e *ExperimentExposureBatch) require(field *big.Int) {
 	}
 	next.Or(next, field)
 	e.explicitFields = next
+}
+
+// SetErrors sets the Errors field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *ExperimentExposureBatch) SetErrors(errors map[string]*ExperimentExposureBatchErrorsValue) {
+	e.Errors = errors
+	e.require(experimentExposureBatchFieldErrors)
 }
 
 // SetExposures sets the Exposures field and marks it as non-optional;
@@ -1776,6 +1793,92 @@ func (e *ExperimentExposureBatch) MarshalJSON() ([]byte, error) {
 }
 
 func (e *ExperimentExposureBatch) String() string {
+	if e == nil {
+		return "<nil>"
+	}
+	if len(e.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(e.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(e); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", e)
+}
+
+var (
+	experimentExposureBatchErrorsValueFieldMessage = big.NewInt(1 << 0)
+)
+
+type ExperimentExposureBatchErrorsValue struct {
+	Message string `json:"message" url:"message"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (e *ExperimentExposureBatchErrorsValue) GetMessage() string {
+	if e == nil {
+		return ""
+	}
+	return e.Message
+}
+
+func (e *ExperimentExposureBatchErrorsValue) GetExtraProperties() map[string]interface{} {
+	if e == nil {
+		return nil
+	}
+	return e.extraProperties
+}
+
+func (e *ExperimentExposureBatchErrorsValue) require(field *big.Int) {
+	next := new(big.Int)
+	if e.explicitFields != nil {
+		next.Set(e.explicitFields)
+	}
+	next.Or(next, field)
+	e.explicitFields = next
+}
+
+// SetMessage sets the Message field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *ExperimentExposureBatchErrorsValue) SetMessage(message string) {
+	e.Message = message
+	e.require(experimentExposureBatchErrorsValueFieldMessage)
+}
+
+func (e *ExperimentExposureBatchErrorsValue) UnmarshalJSON(data []byte) error {
+	type unmarshaler ExperimentExposureBatchErrorsValue
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*e = ExperimentExposureBatchErrorsValue(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *e)
+	if err != nil {
+		return err
+	}
+	e.extraProperties = extraProperties
+	e.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (e *ExperimentExposureBatchErrorsValue) MarshalJSON() ([]byte, error) {
+	type embed ExperimentExposureBatchErrorsValue
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*e),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, e.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (e *ExperimentExposureBatchErrorsValue) String() string {
 	if e == nil {
 		return "<nil>"
 	}
@@ -3674,7 +3777,7 @@ func (e *ExposuresExperimentsResponse) UnmarshalJSON(data []byte) error {
 			return nil
 		}
 	}
-	if internal.MatchesObjectKeys(data, []string{"exposures"}, []string{"exposures"}) {
+	if internal.MatchesObjectKeys(data, []string{"errors", "exposures"}, []string{"exposures"}) {
 		valueExperimentExposureBatch := new(ExperimentExposureBatch)
 		if err := json.Unmarshal(data, &valueExperimentExposureBatch); err == nil {
 			e.typ = "ExperimentExposureBatch"
