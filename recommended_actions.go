@@ -2555,7 +2555,7 @@ func (r *RecommendedActionPreview) GetRecommendedActionAdConversionEventPreview(
 }
 
 func (r *RecommendedActionPreview) UnmarshalJSON(data []byte) error {
-	if internal.MatchesObjectKeys(data, []string{"app_id", "arm", "base_build_id", "changed_resources", "draft_build_id", "flag_key", "page_paths", "traffic_percent"}, []string{"app_id", "changed_resources", "draft_build_id", "page_paths"}) {
+	if internal.MatchesObjectKeys(data, []string{"app_id", "arm", "base_build_id", "changed_resources", "draft_build_id", "flag_key", "page_paths", "seo_changes", "traffic_percent"}, []string{"app_id", "changed_resources", "draft_build_id", "page_paths", "seo_changes"}) {
 		valueRecommendedActionWebsitePreview := new(RecommendedActionWebsitePreview)
 		if err := json.Unmarshal(data, &valueRecommendedActionWebsitePreview); err == nil {
 			r.typ = "RecommendedActionWebsitePreview"
@@ -2619,7 +2619,7 @@ func (r *RecommendedActionPreview) UnmarshalJSON(data []byte) error {
 			return nil
 		}
 	}
-	if internal.HasObjectKeys(data, []string{"app_id", "changed_resources", "draft_build_id", "page_paths"}) {
+	if internal.HasObjectKeys(data, []string{"app_id", "changed_resources", "draft_build_id", "page_paths", "seo_changes"}) {
 		valueRecommendedActionWebsitePreview := new(RecommendedActionWebsitePreview)
 		if err := json.Unmarshal(data, &valueRecommendedActionWebsitePreview); err == nil {
 			r.typ = "RecommendedActionWebsitePreview"
@@ -2799,6 +2799,279 @@ func (r *RecommendedActionPreview) Accept(visitor RecommendedActionPreviewVisito
 		return visitor.VisitRecommendedActionAdConversionEventPreview(r.RecommendedActionAdConversionEventPreview)
 	}
 	return fmt.Errorf("type %T does not include a non-empty union type", r)
+}
+
+var (
+	recommendedActionSeoChangeFieldAfter  = big.NewInt(1 << 0)
+	recommendedActionSeoChangeFieldBefore = big.NewInt(1 << 1)
+	recommendedActionSeoChangeFieldPath   = big.NewInt(1 << 2)
+)
+
+type RecommendedActionSeoChange struct {
+	// What search engines read on the drafted page.
+	After *RecommendedActionSeoPage `json:"after" url:"after"`
+	// What search engines read on the live page.
+	Before *RecommendedActionSeoPage `json:"before" url:"before"`
+	// Path of the page, such as `/pricing`.
+	Path string `json:"path" url:"path"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (r *RecommendedActionSeoChange) GetAfter() *RecommendedActionSeoPage {
+	if r == nil {
+		return nil
+	}
+	return r.After
+}
+
+func (r *RecommendedActionSeoChange) GetBefore() *RecommendedActionSeoPage {
+	if r == nil {
+		return nil
+	}
+	return r.Before
+}
+
+func (r *RecommendedActionSeoChange) GetPath() string {
+	if r == nil {
+		return ""
+	}
+	return r.Path
+}
+
+func (r *RecommendedActionSeoChange) GetExtraProperties() map[string]interface{} {
+	if r == nil {
+		return nil
+	}
+	return r.extraProperties
+}
+
+func (r *RecommendedActionSeoChange) require(field *big.Int) {
+	next := new(big.Int)
+	if r.explicitFields != nil {
+		next.Set(r.explicitFields)
+	}
+	next.Or(next, field)
+	r.explicitFields = next
+}
+
+// SetAfter sets the After field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (r *RecommendedActionSeoChange) SetAfter(after *RecommendedActionSeoPage) {
+	r.After = after
+	r.require(recommendedActionSeoChangeFieldAfter)
+}
+
+// SetBefore sets the Before field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (r *RecommendedActionSeoChange) SetBefore(before *RecommendedActionSeoPage) {
+	r.Before = before
+	r.require(recommendedActionSeoChangeFieldBefore)
+}
+
+// SetPath sets the Path field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (r *RecommendedActionSeoChange) SetPath(path string) {
+	r.Path = path
+	r.require(recommendedActionSeoChangeFieldPath)
+}
+
+func (r *RecommendedActionSeoChange) UnmarshalJSON(data []byte) error {
+	type unmarshaler RecommendedActionSeoChange
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*r = RecommendedActionSeoChange(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *r)
+	if err != nil {
+		return err
+	}
+	r.extraProperties = extraProperties
+	r.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (r *RecommendedActionSeoChange) MarshalJSON() ([]byte, error) {
+	type embed RecommendedActionSeoChange
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*r),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, r.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (r *RecommendedActionSeoChange) String() string {
+	if r == nil {
+		return "<nil>"
+	}
+	if len(r.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(r.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(r); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", r)
+}
+
+var (
+	recommendedActionSeoPageFieldDescription      = big.NewInt(1 << 0)
+	recommendedActionSeoPageFieldHeading          = big.NewInt(1 << 1)
+	recommendedActionSeoPageFieldImagesMissingAlt = big.NewInt(1 << 2)
+	recommendedActionSeoPageFieldTitle            = big.NewInt(1 << 3)
+)
+
+// recommendedActionSeoPageNullableFields maps the wire names of RecommendedActionSeoPage's nullable fields (required or optional) to their field bits.
+var recommendedActionSeoPageNullableFields = map[string]*big.Int{
+	"description": recommendedActionSeoPageFieldDescription,
+	"heading":     recommendedActionSeoPageFieldHeading,
+	"title":       recommendedActionSeoPageFieldTitle,
+}
+
+type RecommendedActionSeoPage struct {
+	// Description of the page in search results. `null` when the page has none.
+	Description *string `json:"description,omitempty" url:"description,omitempty"`
+	// Main heading of the page. `null` when the page has none.
+	Heading *string `json:"heading,omitempty" url:"heading,omitempty"`
+	// Number of images on the page with no alt text.
+	ImagesMissingAlt int `json:"images_missing_alt" url:"images_missing_alt"`
+	// Title of the page in search results. `null` when the page has none.
+	Title *string `json:"title,omitempty" url:"title,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (r *RecommendedActionSeoPage) GetDescription() *string {
+	if r == nil {
+		return nil
+	}
+	return r.Description
+}
+
+func (r *RecommendedActionSeoPage) GetHeading() *string {
+	if r == nil {
+		return nil
+	}
+	return r.Heading
+}
+
+func (r *RecommendedActionSeoPage) GetImagesMissingAlt() int {
+	if r == nil {
+		return 0
+	}
+	return r.ImagesMissingAlt
+}
+
+func (r *RecommendedActionSeoPage) GetTitle() *string {
+	if r == nil {
+		return nil
+	}
+	return r.Title
+}
+
+func (r *RecommendedActionSeoPage) GetExtraProperties() map[string]interface{} {
+	if r == nil {
+		return nil
+	}
+	return r.extraProperties
+}
+
+func (r *RecommendedActionSeoPage) require(field *big.Int) {
+	next := new(big.Int)
+	if r.explicitFields != nil {
+		next.Set(r.explicitFields)
+	}
+	next.Or(next, field)
+	r.explicitFields = next
+}
+
+// SetDescription sets the Description field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (r *RecommendedActionSeoPage) SetDescription(description *string) {
+	r.Description = description
+	r.require(recommendedActionSeoPageFieldDescription)
+}
+
+// SetHeading sets the Heading field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (r *RecommendedActionSeoPage) SetHeading(heading *string) {
+	r.Heading = heading
+	r.require(recommendedActionSeoPageFieldHeading)
+}
+
+// SetImagesMissingAlt sets the ImagesMissingAlt field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (r *RecommendedActionSeoPage) SetImagesMissingAlt(imagesMissingAlt int) {
+	r.ImagesMissingAlt = imagesMissingAlt
+	r.require(recommendedActionSeoPageFieldImagesMissingAlt)
+}
+
+// SetTitle sets the Title field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (r *RecommendedActionSeoPage) SetTitle(title *string) {
+	r.Title = title
+	r.require(recommendedActionSeoPageFieldTitle)
+}
+
+func (r *RecommendedActionSeoPage) UnmarshalJSON(data []byte) error {
+	type unmarshaler RecommendedActionSeoPage
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*r = RecommendedActionSeoPage(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *r)
+	if err != nil {
+		return err
+	}
+	r.extraProperties = extraProperties
+	presentFields, err := internal.ExplicitFieldsFromJSON(data, recommendedActionSeoPageNullableFields)
+	if err != nil {
+		return err
+	}
+	if presentFields != nil {
+		r.require(presentFields)
+	}
+	r.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (r *RecommendedActionSeoPage) MarshalJSON() ([]byte, error) {
+	type embed RecommendedActionSeoPage
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*r),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, r.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (r *RecommendedActionSeoPage) String() string {
+	if r == nil {
+		return "<nil>"
+	}
+	if len(r.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(r.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(r); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", r)
 }
 
 var (
@@ -3172,7 +3445,8 @@ var (
 	recommendedActionWebsitePreviewFieldDraftBuildID     = big.NewInt(1 << 4)
 	recommendedActionWebsitePreviewFieldFlagKey          = big.NewInt(1 << 5)
 	recommendedActionWebsitePreviewFieldPagePaths        = big.NewInt(1 << 6)
-	recommendedActionWebsitePreviewFieldTrafficPercent   = big.NewInt(1 << 7)
+	recommendedActionWebsitePreviewFieldSeoChanges       = big.NewInt(1 << 7)
+	recommendedActionWebsitePreviewFieldTrafficPercent   = big.NewInt(1 << 8)
 )
 
 // recommendedActionWebsitePreviewNullableFields maps the wire names of RecommendedActionWebsitePreview's nullable fields (required or optional) to their field bits.
@@ -3194,8 +3468,9 @@ type RecommendedActionWebsitePreview struct {
 	// App build ID of the drafted build, prefixed `apbu_`.
 	DraftBuildID string `json:"draft_build_id" url:"draft_build_id"`
 	// Flag key of the experiment the drafted build gates its change on. `null` when the change shows to every visitor.
-	FlagKey   *string  `json:"flag_key,omitempty" url:"flag_key,omitempty"`
-	PagePaths []string `json:"page_paths" url:"page_paths"`
+	FlagKey    *string                       `json:"flag_key,omitempty" url:"flag_key,omitempty"`
+	PagePaths  []string                      `json:"page_paths" url:"page_paths"`
+	SeoChanges []*RecommendedActionSeoChange `json:"seo_changes" url:"seo_changes"`
 	// Percentage of visitors who see the drafted build during the test, such as `50`. `null` when running the action publishes the drafted build to every visitor.
 	TrafficPercent *int `json:"traffic_percent,omitempty" url:"traffic_percent,omitempty"`
 
@@ -3253,6 +3528,13 @@ func (r *RecommendedActionWebsitePreview) GetPagePaths() []string {
 		return nil
 	}
 	return r.PagePaths
+}
+
+func (r *RecommendedActionWebsitePreview) GetSeoChanges() []*RecommendedActionSeoChange {
+	if r == nil {
+		return nil
+	}
+	return r.SeoChanges
 }
 
 func (r *RecommendedActionWebsitePreview) GetTrafficPercent() *int {
@@ -3325,6 +3607,13 @@ func (r *RecommendedActionWebsitePreview) SetFlagKey(flagKey *string) {
 func (r *RecommendedActionWebsitePreview) SetPagePaths(pagePaths []string) {
 	r.PagePaths = pagePaths
 	r.require(recommendedActionWebsitePreviewFieldPagePaths)
+}
+
+// SetSeoChanges sets the SeoChanges field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (r *RecommendedActionWebsitePreview) SetSeoChanges(seoChanges []*RecommendedActionSeoChange) {
+	r.SeoChanges = seoChanges
+	r.require(recommendedActionWebsitePreviewFieldSeoChanges)
 }
 
 // SetTrafficPercent sets the TrafficPercent field and marks it as non-optional;
