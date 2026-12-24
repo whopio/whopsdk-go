@@ -3022,6 +3022,7 @@ const (
 	RecommendedActionTypeSendEmailBlast                      RecommendedActionType = "send_email_blast"
 	RecommendedActionTypeTestRevisedChatAutomation           RecommendedActionType = "test_revised_chat_automation"
 	RecommendedActionTypeTestRevisedEmailAutomation          RecommendedActionType = "test_revised_email_automation"
+	RecommendedActionTypeTestRevisedAutomation               RecommendedActionType = "test_revised_automation"
 	RecommendedActionTypeRequestCardUpdateAfterFailedRenewal RecommendedActionType = "request_card_update_after_failed_renewal"
 	RecommendedActionTypeSendTrialEndingReminder             RecommendedActionType = "send_trial_ending_reminder"
 	RecommendedActionTypeAskWhySubscribersAreCancelling      RecommendedActionType = "ask_why_subscribers_are_cancelling"
@@ -3076,6 +3077,8 @@ func NewRecommendedActionTypeFromString(s string) (RecommendedActionType, error)
 		return RecommendedActionTypeTestRevisedChatAutomation, nil
 	case "test_revised_email_automation":
 		return RecommendedActionTypeTestRevisedEmailAutomation, nil
+	case "test_revised_automation":
+		return RecommendedActionTypeTestRevisedAutomation, nil
 	case "request_card_update_after_failed_renewal":
 		return RecommendedActionTypeRequestCardUpdateAfterFailedRenewal, nil
 	case "send_trial_ending_reminder":
