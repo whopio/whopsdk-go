@@ -637,7 +637,7 @@ type RecommendedAction struct {
 	Type RecommendedActionType `json:"type" url:"type"`
 	// When the action was last updated, as an ISO 8601 timestamp.
 	UpdatedAt string `json:"updated_at" url:"updated_at"`
-	// The API calls the action makes when it runs. `null` while the action is `preparing`, or when it has no steps.
+	// The API calls the action makes when it runs. `null` while the action is `preparing`, when it was retired before that finished, or when it has no steps.
 	Workflow *RecommendedActionWorkflow `json:"workflow,omitempty" url:"workflow,omitempty"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
