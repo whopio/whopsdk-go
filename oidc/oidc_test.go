@@ -747,6 +747,64 @@ func TestCallersWithNoValidTokenWaitForTheRenewalAndShareItsOutcome(t *testing.T
 	}
 }
 
+func TestCallersExchangeAgainOnlyAfterARenewalTheProcessWasFrozenIn(t *testing.T) {
+	for name, test := range map[string]struct {
+		ended     reply
+		elapsed   time.Duration
+		want      string
+		exchanges int32
+	}{
+		"frozen, then failed":                     {refused(http.StatusServiceUnavailable, nil), 3 * time.Hour, "whop-token-3<nil>", 3},
+		"frozen, then read an expired token":      {granted("whop-token-2", 3600), 3 * time.Hour, "whop-token-3<nil>", 3},
+		"failed as the token stopped being valid": {refused(http.StatusServiceUnavailable, nil), 2 * time.Second, "The token exchange is unavailable.", 2},
+	} {
+		t.Run(name, func(t *testing.T) {
+			replies := []reply{granted("whop-token-1", 3600), test.ended, granted("whop-token-3", 3600)}
+			frozen, thaw := make(chan struct{}), make(chan struct{})
+			var exchanges int32
+			clock := freezeClock(t)
+			token := tokenFunc(t, Options{RoleID: roleID, IdentityToken: staticIdentity("id-token"), HTTPClient: &http.Client{
+				Transport: roundTripper(func(*http.Request) (*http.Response, error) {
+					n := atomic.AddInt32(&exchanges, 1)
+					if n == 2 {
+						close(frozen)
+						<-thaw
+					}
+					response := httptest.NewRecorder()
+					response.WriteHeader(replies[n-1].status)
+					_, _ = response.WriteString(replies[n-1].body)
+					return response.Result(), nil
+				}),
+			}})
+			_, _ = token()
+			*clock = clock.Add(time.Hour - 31*time.Second)
+			if got, err := token(); got != "whop-token-1" || err != nil {
+				t.Fatalf("token = %q, err = %v", got, err)
+			}
+			<-frozen
+			*clock = clock.Add(test.elapsed)
+
+			results := make(chan string, 3)
+			for i := 0; i < cap(results); i++ {
+				go func() {
+					got, err := token()
+					results <- fmt.Sprint(got, err)
+				}()
+			}
+			time.Sleep(50 * time.Millisecond)
+			close(thaw)
+			for i := 0; i < cap(results); i++ {
+				if got := <-results; got != test.want {
+					t.Fatalf("a waiting caller got %s", got)
+				}
+			}
+			if got := atomic.LoadInt32(&exchanges); got != test.exchanges {
+				t.Fatalf("exchanges = %d", got)
+			}
+		})
+	}
+}
+
 func TestACancelledRequestStopsWaitingWhileTheExchangeFinishesForTheNext(t *testing.T) {
 	var exchanges int32
 	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {

@@ -160,13 +160,19 @@ type tokenSource struct {
 
 type grant struct {
 	token    string
+	sentAt   time.Time
 	lifetime time.Duration
 }
 
 type exchangeCall struct {
-	done  chan struct{}
-	token string
-	err   error
+	done       chan struct{}
+	beganValid bool
+	token      string
+	err        error
+	// outdated is set when the call began with a valid token and ended with an expired one. The deadline
+	// is too short for that unless the process was frozen meanwhile, so the call's token or error is out
+	// of date, and callers exchange again.
+	outdated bool
 }
 
 func (s *tokenSource) token(ctx context.Context) (string, error) {
@@ -183,7 +189,7 @@ func (s *tokenSource) token(ctx context.Context) (string, error) {
 	}
 	call := s.inFlight
 	if call == nil {
-		call = &exchangeCall{done: make(chan struct{})}
+		call = &exchangeCall{done: make(chan struct{}), beganValid: s.valid()}
 		s.inFlight = call
 		go s.renew(call)
 	}
@@ -196,6 +202,9 @@ func (s *tokenSource) token(ctx context.Context) (string, error) {
 
 	select {
 	case <-call.done:
+		if call.outdated {
+			return s.token(ctx)
+		}
 		return call.token, call.err
 	case <-ctx.Done():
 		return "", ctx.Err()
@@ -207,10 +216,13 @@ func (s *tokenSource) renew(call *exchangeCall) {
 	s.mu.Lock()
 	if err == nil {
 		s.current, s.failure, s.consecutiveFailures = granted.token, nil, 0
-		s.expiresAt = now().Add(granted.lifetime)
+		s.expiresAt = granted.sentAt.Add(granted.lifetime)
 		s.renewAt = s.expiresAt.Add(-renewBeforeExpiry(granted.lifetime))
+	}
+	call.outdated = call.beganValid && !now().Before(s.expiresAt)
+	if err == nil {
 		call.token = granted.token
-	} else {
+	} else if !call.outdated {
 		s.consecutiveFailures++
 		s.failure = failed(err, s.consecutiveFailures)
 		call.token, call.err = s.currentOrFailure()
@@ -277,6 +289,7 @@ func (s *tokenSource) exchange(ctx context.Context) (grant, error) {
 		baseURL = defaultBaseURL
 	}
 	return withTimeout(ctx, "The token exchange", httpTimeout, func(ctx context.Context) (grant, error) {
+		sentAt := now()
 		request, err := http.NewRequestWithContext(ctx, http.MethodPost, strings.TrimRight(baseURL, "/")+"/access_tokens/exchange", bytes.NewReader(body))
 		if err != nil {
 			return grant{}, err
@@ -313,7 +326,7 @@ func (s *tokenSource) exchange(ctx context.Context) (grant, error) {
 		if decodeErr != nil || payload.AccessToken == "" || payload.ExpiresIn <= 0 {
 			return grant{}, &Error{Status: response.StatusCode, Message: "The token exchange returned no access token."}
 		}
-		return grant{token: payload.AccessToken, lifetime: time.Duration(payload.ExpiresIn) * time.Second}, nil
+		return grant{token: payload.AccessToken, sentAt: sentAt, lifetime: time.Duration(payload.ExpiresIn) * time.Second}, nil
 	})
 }
 
