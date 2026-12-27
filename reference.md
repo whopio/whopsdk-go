@@ -27831,6 +27831,97 @@ client.Livestreams.RetrieveViewership(
 </dl>
 </details>
 
+## MailingAddresses
+<details><summary><code>client.MailingAddresses.List() -> *whopsdk.ListMailingAddressesResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Lists the mailing addresses an account has for a member. These are the addresses added for the member and the addresses on the member's paid payments to the account. Only the latest 500 payments are checked. Added and shipping addresses come first, then billing addresses. Each group lists the most recently used first. Addresses that failed validation or have no street are left out.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```go
+request := &whopsdk.ListMailingAddressesRequest{}
+client.MailingAddresses.List(
+    context.TODO(),
+    request,
+)
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**memberID:** `*string` — The member whose addresses to list, prefixed `mber_`. Required with an API key, an access token or an OAuth token.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**first:** `*int` — Number of results to return from the start of the range.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**after:** `*string` — Return results after this cursor. Use `page_info.end_cursor` from the previous response to fetch the next page.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**last:** `*int` — Number of results to return from the end of the range.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**before:** `*string` — Return results before this cursor. Use `page_info.start_cursor` from the previous response to fetch the previous page.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 ## Media
 <details><summary><code>client.Media.Generate(request) -> *whopsdk.MediaAsset</code></summary>
 <dl>

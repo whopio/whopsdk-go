@@ -67,6 +67,7 @@ import (
 	invoicesclient "github.com/whopio/whopsdk-go/v2/invoices/client"
 	ledgeraccounts "github.com/whopio/whopsdk-go/v2/ledgeraccounts"
 	livestreams "github.com/whopio/whopsdk-go/v2/livestreams"
+	mailingaddresses "github.com/whopio/whopsdk-go/v2/mailingaddresses"
 	media "github.com/whopio/whopsdk-go/v2/media"
 	membersclient "github.com/whopio/whopsdk-go/v2/members/client"
 	memberships "github.com/whopio/whopsdk-go/v2/memberships"
@@ -176,6 +177,7 @@ type Whop struct {
 	Invoices                 *invoicesclient.Client
 	LedgerAccounts           *ledgeraccounts.Client
 	Livestreams              *livestreams.Client
+	MailingAddresses         *mailingaddresses.Client
 	Media                    *media.Client
 	Members                  *membersclient.Client
 	Memberships              *memberships.Client
@@ -294,6 +296,7 @@ func NewWhop(opts ...option.RequestOption) *Whop {
 		Invoices:                 invoicesclient.NewClient(options),
 		LedgerAccounts:           ledgeraccounts.NewClient(options),
 		Livestreams:              livestreams.NewClient(options),
+		MailingAddresses:         mailingaddresses.NewClient(options),
 		Media:                    media.NewClient(options),
 		Members:                  membersclient.NewClient(options),
 		Memberships:              memberships.NewClient(options),

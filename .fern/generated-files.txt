@@ -450,6 +450,11 @@ livestreams/doc.go
 livestreams/livestreams_test/livestreams_test.go
 livestreams/raw_client.go
 livestreams_test.go
+mailing_addresses.go
+mailing_addresses_test.go
+mailingaddresses/client.go
+mailingaddresses/mailing_addresses_test/mailing_addresses_test.go
+mailingaddresses/raw_client.go
 media.go
 media/client.go
 media/doc.go

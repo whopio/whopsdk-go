@@ -10448,6 +10448,38 @@
       }
     },
     {
+      "id": "8d21c103-d926-49d5-97ef-58d8c9097503",
+      "name": "List mailing addresses - default",
+      "request": {
+        "urlPathTemplate": "/mailing_addresses",
+        "method": "GET",
+        "headers": {
+          "Authorization": {
+            "matches": "Bearer .+"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "{\n  \"data\": [\n    {\n      \"city\": \"New York\",\n      \"country\": \"US\",\n      \"created_at\": \"2026-01-01T12:00:00.000Z\",\n      \"id\": \"ma_xxxxxxxxxxxxxx\",\n      \"line1\": \"123 Main St\",\n      \"line2\": \"Apt 3\",\n      \"name\": \"Marcus Webb\",\n      \"phone\": \"+xxxxxxxxxxx\",\n      \"postal_code\": \"10001\",\n      \"state\": \"NY\",\n      \"updated_at\": \"2026-01-01T12:00:00.000Z\"\n    }\n  ],\n  \"page_info\": {\n    \"end_cursor\": \"end_cursor\",\n    \"has_next_page\": false,\n    \"has_previous_page\": false,\n    \"start_cursor\": \"WyJjdXJzb3IiLDFd\"\n  }\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "8d21c103-d926-49d5-97ef-58d8c9097503",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      },
+      "postServeActions": []
+    },
+    {
       "id": "cc1003e4-e7f3-4df5-b4a2-ee9d7ce9b5fd",
       "name": "Generate Media Asset - default",
       "request": {
@@ -20613,6 +20645,6 @@
     }
   ],
   "meta": {
-    "total": 576
+    "total": 577
   }
 }
