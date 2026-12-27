@@ -73,21 +73,18 @@ whole answer, decoded on its own.
 ## Workload identity
 
 A workload with a cloud provider's OIDC identity token can call the API without an API key.
-`oidc.NewHTTPClient` exchanges the identity token for a short-lived Whop access token and
-renews it before it expires:
+`client.NewWhopWithOIDC` returns a client that exchanges the identity token for a short-lived
+Whop access token and renews it before it expires:
 
 ```go
-httpClient, err := oidc.NewHTTPClient(oidc.Options{
+whop, err := client.NewWhopWithOIDC(oidc.Options{
     RoleID:        "aurl_xxxxxxxxxxxxx",
     IdentityToken: oidc.GitHubActions(oidc.IdentityOptions{}),
 })
-if err != nil {
-    return err
-}
-whop := client.NewWhop(option.WithHTTPClient(httpClient))
 ```
 
-`oidc.GoogleCloud` reads the identity token on Google Cloud.
+`oidc.GoogleCloud` reads the identity token on Google Cloud. The client takes the same options
+after these as `client.NewWhop` does, and the exchange goes to the environment they name.
 
 
 ## Usage

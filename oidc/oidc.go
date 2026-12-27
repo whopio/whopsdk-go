@@ -1,25 +1,21 @@
 // Package oidc authenticates the Whop client with a cloud provider's OIDC identity token instead
 // of an API key.
 //
-// NewHTTPClient returns an HTTP client for option.WithHTTPClient. Before each request it exchanges
-// an identity token for a short-lived Whop access token, reuses that token until a few minutes before
-// it expires, and then renews it in the background with a fresh identity token while requests keep
-// using the current one. A request waits only when no token with more than 30 seconds left remains.
-// Each renewal, from the call for the identity token through the exchange, is cut off after 30
-// seconds. When a renewal fails, requests keep using the current token until 30 seconds before it
-// expires, and the exchange is retried after a backoff. When no valid token remains, the request fails
-// with the exchange's error and is not sent, and later requests return the same error without another
-// exchange until its RetryAt. The package uses only the standard library, never generated client code,
-// so it survives the client being regenerated.
+// client.NewWhopWithOIDC returns a client that, before each request, exchanges an identity token for a
+// short-lived Whop access token, reuses that token until a few minutes before it expires, and then
+// renews it in the background with a fresh identity token while requests keep using the current one.
+// The exchange goes to the API the client's own options name. A request waits only when no token with
+// more than 30 seconds left remains. Each renewal, from the call for the identity token through the
+// exchange, is cut off after 30 seconds. When a renewal fails, requests keep using the current token
+// until 30 seconds before it expires, and the exchange is retried after a backoff. When no valid token
+// remains, the request fails with the exchange's error and is not sent, and later requests return the
+// same error without another exchange until its RetryAt. The package uses only the standard library,
+// never generated client code, so it survives the client being regenerated.
 //
-//	httpClient, err := oidc.NewHTTPClient(oidc.Options{
+//	whop, err := client.NewWhopWithOIDC(oidc.Options{
 //		RoleID:        "aurl_xxxxxxxxxxxxx",
 //		IdentityToken: oidc.GitHubActions(oidc.IdentityOptions{}),
 //	})
-//	if err != nil {
-//		return err
-//	}
-//	whop := client.NewWhop(option.WithHTTPClient(httpClient))
 package oidc
 
 import (
@@ -60,7 +56,7 @@ var (
 	renewalTimeout = 30 * time.Second
 )
 
-// Options configures NewHTTPClient.
+// Options configures client.NewWhopWithOIDC.
 type Options struct {
 	// RoleID is the role to assume, prefixed aurl_. A trust linked to it must accept the identity token.
 	RoleID string
@@ -68,7 +64,10 @@ type Options struct {
 	// exchange, so return a fresh token rather than a stored one. A call still running 30 seconds after
 	// the renewal started fails the renewal and is abandoned, so give your requests their own timeout.
 	IdentityToken func() (string, error)
-	// BaseURL is the API's base URL, for example https://sandbox-api.whop.com/api/v1. Defaults to production.
+	// BaseURL is the base URL of the API to exchange with, instead of the client's own.
+	//
+	// Deprecated: Give client.NewWhopWithOIDC the option.WithEnvironment or option.WithBaseURL the client
+	// uses, and the exchange follows it.
 	BaseURL string
 	// HTTPClient sends the exchange and the API requests. Defaults to http.DefaultClient, as the Whop
 	// client does. The exchange is cut off after 10 seconds whichever client sends it.
@@ -103,9 +102,8 @@ func (e *Error) Error() string { return e.Message }
 
 func (e *Error) Unwrap() error { return e.err }
 
-// HTTPClient sends the Whop client's requests with an access token from the exchange. Pass it to
-// option.WithHTTPClient. A request-level option.WithHTTPClient replaces it, and its authentication,
-// for that request.
+// HTTPClient sends the Whop client's requests with an access token from the exchange. A request-level
+// option.WithHTTPClient replaces it, and its authentication, for that request.
 type HTTPClient struct {
 	source *tokenSource
 	send   *http.Client
@@ -114,6 +112,9 @@ type HTTPClient struct {
 // NewHTTPClient returns an HTTP client for option.WithHTTPClient that exchanges your provider's identity
 // token for a Whop access token and renews it before it expires. Concurrent requests share one exchange,
 // and those that wait for it share its outcome.
+//
+// Deprecated: Use client.NewWhopWithOIDC, which exchanges with the API the client itself uses. This
+// exchanges with production unless BaseURL is set.
 func NewHTTPClient(options Options) (*HTTPClient, error) {
 	if options.RoleID == "" {
 		return nil, &Error{Message: "Pass the role to assume as RoleID."}
