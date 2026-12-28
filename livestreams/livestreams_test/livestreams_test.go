@@ -88,9 +88,7 @@ func TestLivestreamsListWithWireMock(
 		option.WithBaseURL(WireMockBaseURL),
 		option.WithToken("test-token"),
 	)
-	request := &whopsdk.ListLivestreamsRequest{
-		ExperienceID: "experience_id",
-	}
+	request := &whopsdk.ListLivestreamsRequest{}
 	_, invocationErr := client.Livestreams.List(
 		context.TODO(),
 		request,
@@ -100,7 +98,34 @@ func TestLivestreamsListWithWireMock(
 	)
 
 	require.NoError(t, invocationErr, "Client method call should succeed")
-	VerifyRequestCount(t, "TestLivestreamsListWithWireMock", "GET", "/livestreams", map[string]interface{}{"experience_id": "experience_id"}, 1)
+	VerifyRequestCount(t, "TestLivestreamsListWithWireMock", "GET", "/livestreams", nil, 1)
+}
+
+func TestLivestreamsCreateWithWireMock(
+	t *testing.T,
+) {
+	WireMockBaseURL := os.Getenv("WIREMOCK_URL")
+	if WireMockBaseURL == "" {
+		WireMockBaseURL = "http://localhost:8080"
+	}
+	client := client.NewWhop(
+		option.WithBaseURL(WireMockBaseURL),
+		option.WithToken("test-token"),
+	)
+	request := &whopsdk.CreateLivestreamsRequest{
+		ExperienceID: "exp_xxxxxxxxxxxxxx",
+		Title:        "Ceramic coating walkthrough",
+	}
+	_, invocationErr := client.Livestreams.Create(
+		context.TODO(),
+		request,
+		option.WithHTTPHeader(
+			http.Header{"X-Test-Id": []string{"TestLivestreamsCreateWithWireMock"}},
+		),
+	)
+
+	require.NoError(t, invocationErr, "Client method call should succeed")
+	VerifyRequestCount(t, "TestLivestreamsCreateWithWireMock", "POST", "/livestreams", nil, 1)
 }
 
 func TestLivestreamsRetrieveWithWireMock(
@@ -129,6 +154,58 @@ func TestLivestreamsRetrieveWithWireMock(
 	VerifyRequestCount(t, "TestLivestreamsRetrieveWithWireMock", "GET", "/livestreams/id", nil, 1)
 }
 
+func TestLivestreamsDeleteWithWireMock(
+	t *testing.T,
+) {
+	WireMockBaseURL := os.Getenv("WIREMOCK_URL")
+	if WireMockBaseURL == "" {
+		WireMockBaseURL = "http://localhost:8080"
+	}
+	client := client.NewWhop(
+		option.WithBaseURL(WireMockBaseURL),
+		option.WithToken("test-token"),
+	)
+	request := &whopsdk.DeleteLivestreamsRequest{
+		ID: "id",
+	}
+	_, invocationErr := client.Livestreams.Delete(
+		context.TODO(),
+		request,
+		option.WithHTTPHeader(
+			http.Header{"X-Test-Id": []string{"TestLivestreamsDeleteWithWireMock"}},
+		),
+	)
+
+	require.NoError(t, invocationErr, "Client method call should succeed")
+	VerifyRequestCount(t, "TestLivestreamsDeleteWithWireMock", "DELETE", "/livestreams/id", nil, 1)
+}
+
+func TestLivestreamsUpdateWithWireMock(
+	t *testing.T,
+) {
+	WireMockBaseURL := os.Getenv("WIREMOCK_URL")
+	if WireMockBaseURL == "" {
+		WireMockBaseURL = "http://localhost:8080"
+	}
+	client := client.NewWhop(
+		option.WithBaseURL(WireMockBaseURL),
+		option.WithToken("test-token"),
+	)
+	request := &whopsdk.UpdateLivestreamsRequest{
+		ID: "id",
+	}
+	_, invocationErr := client.Livestreams.Update(
+		context.TODO(),
+		request,
+		option.WithHTTPHeader(
+			http.Header{"X-Test-Id": []string{"TestLivestreamsUpdateWithWireMock"}},
+		),
+	)
+
+	require.NoError(t, invocationErr, "Client method call should succeed")
+	VerifyRequestCount(t, "TestLivestreamsUpdateWithWireMock", "PATCH", "/livestreams/id", nil, 1)
+}
+
 func TestLivestreamsAddCoHostWithWireMock(
 	t *testing.T,
 ) {
@@ -154,6 +231,58 @@ func TestLivestreamsAddCoHostWithWireMock(
 
 	require.NoError(t, invocationErr, "Client method call should succeed")
 	VerifyRequestCount(t, "TestLivestreamsAddCoHostWithWireMock", "POST", "/livestreams/id/add_co_host", nil, 1)
+}
+
+func TestLivestreamsEndWithWireMock(
+	t *testing.T,
+) {
+	WireMockBaseURL := os.Getenv("WIREMOCK_URL")
+	if WireMockBaseURL == "" {
+		WireMockBaseURL = "http://localhost:8080"
+	}
+	client := client.NewWhop(
+		option.WithBaseURL(WireMockBaseURL),
+		option.WithToken("test-token"),
+	)
+	request := &whopsdk.EndLivestreamsRequest{
+		ID: "id",
+	}
+	_, invocationErr := client.Livestreams.End(
+		context.TODO(),
+		request,
+		option.WithHTTPHeader(
+			http.Header{"X-Test-Id": []string{"TestLivestreamsEndWithWireMock"}},
+		),
+	)
+
+	require.NoError(t, invocationErr, "Client method call should succeed")
+	VerifyRequestCount(t, "TestLivestreamsEndWithWireMock", "POST", "/livestreams/id/end", nil, 1)
+}
+
+func TestLivestreamsNotifyWithWireMock(
+	t *testing.T,
+) {
+	WireMockBaseURL := os.Getenv("WIREMOCK_URL")
+	if WireMockBaseURL == "" {
+		WireMockBaseURL = "http://localhost:8080"
+	}
+	client := client.NewWhop(
+		option.WithBaseURL(WireMockBaseURL),
+		option.WithToken("test-token"),
+	)
+	request := &whopsdk.NotifyLivestreamsRequest{
+		ID: "id",
+	}
+	_, invocationErr := client.Livestreams.Notify(
+		context.TODO(),
+		request,
+		option.WithHTTPHeader(
+			http.Header{"X-Test-Id": []string{"TestLivestreamsNotifyWithWireMock"}},
+		),
+	)
+
+	require.NoError(t, invocationErr, "Client method call should succeed")
+	VerifyRequestCount(t, "TestLivestreamsNotifyWithWireMock", "POST", "/livestreams/id/notify", nil, 1)
 }
 
 func TestLivestreamsPinWithWireMock(
@@ -207,6 +336,32 @@ func TestLivestreamsRemoveCoHostWithWireMock(
 
 	require.NoError(t, invocationErr, "Client method call should succeed")
 	VerifyRequestCount(t, "TestLivestreamsRemoveCoHostWithWireMock", "POST", "/livestreams/id/remove_co_host", nil, 1)
+}
+
+func TestLivestreamsStartWithWireMock(
+	t *testing.T,
+) {
+	WireMockBaseURL := os.Getenv("WIREMOCK_URL")
+	if WireMockBaseURL == "" {
+		WireMockBaseURL = "http://localhost:8080"
+	}
+	client := client.NewWhop(
+		option.WithBaseURL(WireMockBaseURL),
+		option.WithToken("test-token"),
+	)
+	request := &whopsdk.StartLivestreamsRequest{
+		ID: "id",
+	}
+	_, invocationErr := client.Livestreams.Start(
+		context.TODO(),
+		request,
+		option.WithHTTPHeader(
+			http.Header{"X-Test-Id": []string{"TestLivestreamsStartWithWireMock"}},
+		),
+	)
+
+	require.NoError(t, invocationErr, "Client method call should succeed")
+	VerifyRequestCount(t, "TestLivestreamsStartWithWireMock", "POST", "/livestreams/id/start", nil, 1)
 }
 
 func TestLivestreamsUnpinWithWireMock(

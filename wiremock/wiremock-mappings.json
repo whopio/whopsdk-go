@@ -10204,16 +10204,11 @@
           "Authorization": {
             "matches": "Bearer .+"
           }
-        },
-        "queryParameters": {
-          "experience_id": {
-            "equalTo": "experience_id"
-          }
         }
       },
       "response": {
         "status": 200,
-        "body": "{\n  \"data\": [\n    {\n      \"created_at\": \"2026-01-01T12:00:00.000Z\",\n      \"ended_at\": \"2026-01-01T12:00:00.000Z\",\n      \"id\": \"lfeed_xxxxxxxxxxxxxxxxxxxxxx\",\n      \"pinned_at\": \"2026-01-01T12:00:00.000Z\",\n      \"recap\": {\n        \"chat\": {\n          \"chatter_count\": 87,\n          \"message_count\": 412,\n          \"per_minute\": [\n            4\n          ]\n        },\n        \"moments\": [\n          {\n            \"description\": \"Marcus demonstrated a ceramic coating and answered questions about booking a detail.\",\n            \"end_offset_seconds\": 1461,\n            \"message\": {\n              \"content\": \"How do I book a ceramic coating?\",\n              \"id\": \"post_xxxxxxxxxxxxxxxxxxxxxx\",\n              \"user_name\": \"Dana Whitfield\"\n            },\n            \"offset_seconds\": 1412,\n            \"thumbnail_url\": \"https://img.whop.com/livestream-moment.jpeg\",\n            \"title\": \"Marcus demonstrates the ceramic coating process\"\n          }\n        ],\n        \"status\": \"pending\"\n      },\n      \"recording_started_at\": \"2026-01-01T12:00:00.000Z\",\n      \"recording_status\": \"recording\",\n      \"recording_url\": \"https://whop-livestreams-example.s3.amazonaws.com/room/lfeed_xxxxxxxxxxxxxxxxxxxxxx.mp4\",\n      \"started_at\": \"2026-01-01T12:00:00.000Z\",\n      \"thumbnail_url\": \"https://img.whop.com/livestreams/lfeed_xxxxxxxxxxxxxxxxxxxxxx.jpg\",\n      \"title\": \"Live detail: ceramic coating\"\n    }\n  ],\n  \"page_info\": {\n    \"end_cursor\": \"end_cursor\",\n    \"has_next_page\": false,\n    \"has_previous_page\": false,\n    \"start_cursor\": \"WyJjdXJzb3IiLDFd\"\n  }\n}",
+        "body": "{\n  \"data\": [\n    {\n      \"bounty_submission_id\": \"bounty_submission_id\",\n      \"created_at\": \"2026-01-01T12:00:00.000Z\",\n      \"ended_at\": \"2026-01-01T12:00:00.000Z\",\n      \"experience_id\": \"exp_xxxxxxxxxxxxxx\",\n      \"host\": {\n        \"badges\": [\n          {\n            \"type\": \"whop_team\"\n          }\n        ],\n        \"id\": \"user_xxxxxxxxxxxxxx\",\n        \"name\": \"Dana Whitfield\",\n        \"profile_picture\": {\n          \"url\": \"https://ui-avatars.com/api/\"\n        },\n        \"username\": \"danawhitfield\"\n      },\n      \"id\": \"lfeed_xxxxxxxxxxxxxxxxxxxxxx\",\n      \"live_reactions_enabled\": true,\n      \"opens_at\": \"2026-01-01T12:00:00.000Z\",\n      \"pinned_at\": \"2026-01-01T12:00:00.000Z\",\n      \"recap\": {\n        \"chat\": {\n          \"chatter_count\": 87,\n          \"message_count\": 412,\n          \"per_minute\": [\n            4\n          ]\n        },\n        \"moments\": [\n          {\n            \"description\": \"Marcus demonstrated a ceramic coating and answered questions about booking a detail.\",\n            \"end_offset_seconds\": 1461,\n            \"message\": {\n              \"content\": \"How do I book a ceramic coating?\",\n              \"id\": \"post_xxxxxxxxxxxxxxxxxxxxxx\",\n              \"user_name\": \"Dana Whitfield\"\n            },\n            \"offset_seconds\": 1412,\n            \"thumbnail_url\": \"https://img.whop.com/livestream-moment.jpeg\",\n            \"title\": \"Marcus demonstrates the ceramic coating process\"\n          }\n        ],\n        \"status\": \"pending\"\n      },\n      \"recording_started_at\": \"2026-01-01T12:00:00.000Z\",\n      \"recording_status\": \"recording\",\n      \"recording_url\": \"https://whop-livestreams-example.s3.amazonaws.com/room/lfeed_xxxxxxxxxxxxxxxxxxxxxx.mp4\",\n      \"scheduled_at\": \"2026-01-01T12:00:00.000Z\",\n      \"started_at\": \"2026-01-01T12:00:00.000Z\",\n      \"status\": \"scheduled\",\n      \"thumbnail_url\": \"https://img.whop.com/livestreams/lfeed_xxxxxxxxxxxxxxxxxxxxxx.jpg\",\n      \"title\": \"Live detail: ceramic coating\"\n    }\n  ],\n  \"page_info\": {\n    \"end_cursor\": \"end_cursor\",\n    \"has_next_page\": false,\n    \"has_previous_page\": false,\n    \"start_cursor\": \"WyJjdXJzb3IiLDFd\",\n    \"total_count\": 1,\n    \"total_count_capped\": true\n  }\n}",
         "headers": {
           "Content-Type": "application/json"
         }
@@ -10230,6 +10225,37 @@
         }
       },
       "postServeActions": []
+    },
+    {
+      "id": "ece58cf3-a1f7-4850-b6bc-75777eac12be",
+      "name": "Create Livestream - default",
+      "request": {
+        "urlPathTemplate": "/livestreams",
+        "method": "POST",
+        "headers": {
+          "Authorization": {
+            "matches": "Bearer .+"
+          }
+        }
+      },
+      "response": {
+        "status": 201,
+        "body": "{\n  \"bounty_submission_id\": \"bounty_submission_id\",\n  \"created_at\": \"2026-01-01T12:00:00.000Z\",\n  \"ended_at\": \"2026-01-01T12:00:00.000Z\",\n  \"experience_id\": \"exp_xxxxxxxxxxxxxx\",\n  \"host\": {\n    \"badges\": [\n      {\n        \"type\": \"whop_team\"\n      }\n    ],\n    \"id\": \"user_xxxxxxxxxxxxxx\",\n    \"name\": \"Dana Whitfield\",\n    \"profile_picture\": {\n      \"url\": \"https://ui-avatars.com/api/\"\n    },\n    \"username\": \"danawhitfield\"\n  },\n  \"id\": \"lfeed_xxxxxxxxxxxxxxxxxxxxxx\",\n  \"live_reactions_enabled\": true,\n  \"opens_at\": \"2026-01-01T12:00:00.000Z\",\n  \"pinned_at\": \"2026-01-01T12:00:00.000Z\",\n  \"recap\": {\n    \"chat\": {\n      \"chatter_count\": 87,\n      \"message_count\": 412,\n      \"per_minute\": [\n        4\n      ]\n    },\n    \"moments\": [\n      {\n        \"description\": \"Marcus demonstrated a ceramic coating and answered questions about booking a detail.\",\n        \"end_offset_seconds\": 1461,\n        \"message\": {\n          \"content\": \"How do I book a ceramic coating?\",\n          \"id\": \"post_xxxxxxxxxxxxxxxxxxxxxx\",\n          \"user_name\": \"Dana Whitfield\"\n        },\n        \"offset_seconds\": 1412,\n        \"thumbnail_url\": \"https://img.whop.com/livestream-moment.jpeg\",\n        \"title\": \"Marcus demonstrates the ceramic coating process\"\n      }\n    ],\n    \"status\": \"pending\"\n  },\n  \"recording_started_at\": \"2026-01-01T12:00:00.000Z\",\n  \"recording_status\": \"recording\",\n  \"recording_url\": \"https://whop-livestreams-example.s3.amazonaws.com/room/lfeed_xxxxxxxxxxxxxxxxxxxxxx.mp4\",\n  \"scheduled_at\": \"2026-01-01T12:00:00.000Z\",\n  \"started_at\": \"2026-01-01T12:00:00.000Z\",\n  \"status\": \"scheduled\",\n  \"thumbnail_url\": \"https://img.whop.com/livestreams/lfeed_xxxxxxxxxxxxxxxxxxxxxx.jpg\",\n  \"title\": \"Live detail: ceramic coating\"\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "ece58cf3-a1f7-4850-b6bc-75777eac12be",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
     },
     {
       "id": "e4a98a11-b2f0-45d2-918f-619b4b80e06e",
@@ -10250,12 +10276,84 @@
       },
       "response": {
         "status": 200,
-        "body": "{\n  \"created_at\": \"2026-01-01T12:00:00.000Z\",\n  \"ended_at\": \"2026-01-01T12:00:00.000Z\",\n  \"id\": \"lfeed_xxxxxxxxxxxxxxxxxxxxxx\",\n  \"pinned_at\": \"2026-01-01T12:00:00.000Z\",\n  \"recap\": {\n    \"chat\": {\n      \"chatter_count\": 87,\n      \"message_count\": 412,\n      \"per_minute\": [\n        4\n      ]\n    },\n    \"moments\": [\n      {\n        \"description\": \"Marcus demonstrated a ceramic coating and answered questions about booking a detail.\",\n        \"end_offset_seconds\": 1461,\n        \"message\": {\n          \"content\": \"How do I book a ceramic coating?\",\n          \"id\": \"post_xxxxxxxxxxxxxxxxxxxxxx\",\n          \"user_name\": \"Dana Whitfield\"\n        },\n        \"offset_seconds\": 1412,\n        \"thumbnail_url\": \"https://img.whop.com/livestream-moment.jpeg\",\n        \"title\": \"Marcus demonstrates the ceramic coating process\"\n      }\n    ],\n    \"status\": \"pending\"\n  },\n  \"recording_started_at\": \"2026-01-01T12:00:00.000Z\",\n  \"recording_status\": \"recording\",\n  \"recording_url\": \"https://whop-livestreams-example.s3.amazonaws.com/room/lfeed_xxxxxxxxxxxxxxxxxxxxxx.mp4\",\n  \"started_at\": \"2026-01-01T12:00:00.000Z\",\n  \"thumbnail_url\": \"https://img.whop.com/livestreams/lfeed_xxxxxxxxxxxxxxxxxxxxxx.jpg\",\n  \"title\": \"Live detail: ceramic coating\"\n}",
+        "body": "{\n  \"bounty_submission_id\": \"bounty_submission_id\",\n  \"created_at\": \"2026-01-01T12:00:00.000Z\",\n  \"ended_at\": \"2026-01-01T12:00:00.000Z\",\n  \"experience_id\": \"exp_xxxxxxxxxxxxxx\",\n  \"host\": {\n    \"badges\": [\n      {\n        \"type\": \"whop_team\"\n      }\n    ],\n    \"id\": \"user_xxxxxxxxxxxxxx\",\n    \"name\": \"Dana Whitfield\",\n    \"profile_picture\": {\n      \"url\": \"https://ui-avatars.com/api/\"\n    },\n    \"username\": \"danawhitfield\"\n  },\n  \"id\": \"lfeed_xxxxxxxxxxxxxxxxxxxxxx\",\n  \"live_reactions_enabled\": true,\n  \"opens_at\": \"2026-01-01T12:00:00.000Z\",\n  \"pinned_at\": \"2026-01-01T12:00:00.000Z\",\n  \"recap\": {\n    \"chat\": {\n      \"chatter_count\": 87,\n      \"message_count\": 412,\n      \"per_minute\": [\n        4\n      ]\n    },\n    \"moments\": [\n      {\n        \"description\": \"Marcus demonstrated a ceramic coating and answered questions about booking a detail.\",\n        \"end_offset_seconds\": 1461,\n        \"message\": {\n          \"content\": \"How do I book a ceramic coating?\",\n          \"id\": \"post_xxxxxxxxxxxxxxxxxxxxxx\",\n          \"user_name\": \"Dana Whitfield\"\n        },\n        \"offset_seconds\": 1412,\n        \"thumbnail_url\": \"https://img.whop.com/livestream-moment.jpeg\",\n        \"title\": \"Marcus demonstrates the ceramic coating process\"\n      }\n    ],\n    \"status\": \"pending\"\n  },\n  \"recording_started_at\": \"2026-01-01T12:00:00.000Z\",\n  \"recording_status\": \"recording\",\n  \"recording_url\": \"https://whop-livestreams-example.s3.amazonaws.com/room/lfeed_xxxxxxxxxxxxxxxxxxxxxx.mp4\",\n  \"scheduled_at\": \"2026-01-01T12:00:00.000Z\",\n  \"started_at\": \"2026-01-01T12:00:00.000Z\",\n  \"status\": \"scheduled\",\n  \"thumbnail_url\": \"https://img.whop.com/livestreams/lfeed_xxxxxxxxxxxxxxxxxxxxxx.jpg\",\n  \"title\": \"Live detail: ceramic coating\"\n}",
         "headers": {
           "Content-Type": "application/json"
         }
       },
       "uuid": "e4a98a11-b2f0-45d2-918f-619b4b80e06e",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
+      "id": "8fa86472-2f21-42d9-ad39-2e9367b669b4",
+      "name": "Delete Livestream - default",
+      "request": {
+        "urlPathTemplate": "/livestreams/{id}",
+        "method": "DELETE",
+        "headers": {
+          "Authorization": {
+            "matches": "Bearer .+"
+          }
+        },
+        "pathParameters": {
+          "id": {
+            "equalTo": "id"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "{\n  \"deleted\": true,\n  \"id\": \"lfeed_xxxxxxxxxxxxxxxxxxxxxx\"\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "8fa86472-2f21-42d9-ad39-2e9367b669b4",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
+      "id": "35796796-6110-4da5-bc04-d4d77c396093",
+      "name": "Update Livestream - default",
+      "request": {
+        "urlPathTemplate": "/livestreams/{id}",
+        "method": "PATCH",
+        "headers": {
+          "Authorization": {
+            "matches": "Bearer .+"
+          }
+        },
+        "pathParameters": {
+          "id": {
+            "equalTo": "id"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "{\n  \"bounty_submission_id\": \"bounty_submission_id\",\n  \"created_at\": \"2026-01-01T12:00:00.000Z\",\n  \"ended_at\": \"2026-01-01T12:00:00.000Z\",\n  \"experience_id\": \"exp_xxxxxxxxxxxxxx\",\n  \"host\": {\n    \"badges\": [\n      {\n        \"type\": \"whop_team\"\n      }\n    ],\n    \"id\": \"user_xxxxxxxxxxxxxx\",\n    \"name\": \"Dana Whitfield\",\n    \"profile_picture\": {\n      \"url\": \"https://ui-avatars.com/api/\"\n    },\n    \"username\": \"danawhitfield\"\n  },\n  \"id\": \"lfeed_xxxxxxxxxxxxxxxxxxxxxx\",\n  \"live_reactions_enabled\": true,\n  \"opens_at\": \"2026-01-01T12:00:00.000Z\",\n  \"pinned_at\": \"2026-01-01T12:00:00.000Z\",\n  \"recap\": {\n    \"chat\": {\n      \"chatter_count\": 87,\n      \"message_count\": 412,\n      \"per_minute\": [\n        4\n      ]\n    },\n    \"moments\": [\n      {\n        \"description\": \"Marcus demonstrated a ceramic coating and answered questions about booking a detail.\",\n        \"end_offset_seconds\": 1461,\n        \"message\": {\n          \"content\": \"How do I book a ceramic coating?\",\n          \"id\": \"post_xxxxxxxxxxxxxxxxxxxxxx\",\n          \"user_name\": \"Dana Whitfield\"\n        },\n        \"offset_seconds\": 1412,\n        \"thumbnail_url\": \"https://img.whop.com/livestream-moment.jpeg\",\n        \"title\": \"Marcus demonstrates the ceramic coating process\"\n      }\n    ],\n    \"status\": \"pending\"\n  },\n  \"recording_started_at\": \"2026-01-01T12:00:00.000Z\",\n  \"recording_status\": \"recording\",\n  \"recording_url\": \"https://whop-livestreams-example.s3.amazonaws.com/room/lfeed_xxxxxxxxxxxxxxxxxxxxxx.mp4\",\n  \"scheduled_at\": \"2026-01-01T12:00:00.000Z\",\n  \"started_at\": \"2026-01-01T12:00:00.000Z\",\n  \"status\": \"scheduled\",\n  \"thumbnail_url\": \"https://img.whop.com/livestreams/lfeed_xxxxxxxxxxxxxxxxxxxxxx.jpg\",\n  \"title\": \"Live detail: ceramic coating\"\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "35796796-6110-4da5-bc04-d4d77c396093",
       "persistent": true,
       "priority": 3,
       "metadata": {
@@ -10286,12 +10384,84 @@
       },
       "response": {
         "status": 200,
-        "body": "{\n  \"created_at\": \"2026-01-01T12:00:00.000Z\",\n  \"ended_at\": \"2026-01-01T12:00:00.000Z\",\n  \"id\": \"lfeed_xxxxxxxxxxxxxxxxxxxxxx\",\n  \"pinned_at\": \"2026-01-01T12:00:00.000Z\",\n  \"recap\": {\n    \"chat\": {\n      \"chatter_count\": 87,\n      \"message_count\": 412,\n      \"per_minute\": [\n        4\n      ]\n    },\n    \"moments\": [\n      {\n        \"description\": \"Marcus demonstrated a ceramic coating and answered questions about booking a detail.\",\n        \"end_offset_seconds\": 1461,\n        \"message\": {\n          \"content\": \"How do I book a ceramic coating?\",\n          \"id\": \"post_xxxxxxxxxxxxxxxxxxxxxx\",\n          \"user_name\": \"Dana Whitfield\"\n        },\n        \"offset_seconds\": 1412,\n        \"thumbnail_url\": \"https://img.whop.com/livestream-moment.jpeg\",\n        \"title\": \"Marcus demonstrates the ceramic coating process\"\n      }\n    ],\n    \"status\": \"pending\"\n  },\n  \"recording_started_at\": \"2026-01-01T12:00:00.000Z\",\n  \"recording_status\": \"recording\",\n  \"recording_url\": \"https://whop-livestreams-example.s3.amazonaws.com/room/lfeed_xxxxxxxxxxxxxxxxxxxxxx.mp4\",\n  \"started_at\": \"2026-01-01T12:00:00.000Z\",\n  \"thumbnail_url\": \"https://img.whop.com/livestreams/lfeed_xxxxxxxxxxxxxxxxxxxxxx.jpg\",\n  \"title\": \"Live detail: ceramic coating\"\n}",
+        "body": "{\n  \"bounty_submission_id\": \"bounty_submission_id\",\n  \"created_at\": \"2026-01-01T12:00:00.000Z\",\n  \"ended_at\": \"2026-01-01T12:00:00.000Z\",\n  \"experience_id\": \"exp_xxxxxxxxxxxxxx\",\n  \"host\": {\n    \"badges\": [\n      {\n        \"type\": \"whop_team\"\n      }\n    ],\n    \"id\": \"user_xxxxxxxxxxxxxx\",\n    \"name\": \"Dana Whitfield\",\n    \"profile_picture\": {\n      \"url\": \"https://ui-avatars.com/api/\"\n    },\n    \"username\": \"danawhitfield\"\n  },\n  \"id\": \"lfeed_xxxxxxxxxxxxxxxxxxxxxx\",\n  \"live_reactions_enabled\": true,\n  \"opens_at\": \"2026-01-01T12:00:00.000Z\",\n  \"pinned_at\": \"2026-01-01T12:00:00.000Z\",\n  \"recap\": {\n    \"chat\": {\n      \"chatter_count\": 87,\n      \"message_count\": 412,\n      \"per_minute\": [\n        4\n      ]\n    },\n    \"moments\": [\n      {\n        \"description\": \"Marcus demonstrated a ceramic coating and answered questions about booking a detail.\",\n        \"end_offset_seconds\": 1461,\n        \"message\": {\n          \"content\": \"How do I book a ceramic coating?\",\n          \"id\": \"post_xxxxxxxxxxxxxxxxxxxxxx\",\n          \"user_name\": \"Dana Whitfield\"\n        },\n        \"offset_seconds\": 1412,\n        \"thumbnail_url\": \"https://img.whop.com/livestream-moment.jpeg\",\n        \"title\": \"Marcus demonstrates the ceramic coating process\"\n      }\n    ],\n    \"status\": \"pending\"\n  },\n  \"recording_started_at\": \"2026-01-01T12:00:00.000Z\",\n  \"recording_status\": \"recording\",\n  \"recording_url\": \"https://whop-livestreams-example.s3.amazonaws.com/room/lfeed_xxxxxxxxxxxxxxxxxxxxxx.mp4\",\n  \"scheduled_at\": \"2026-01-01T12:00:00.000Z\",\n  \"started_at\": \"2026-01-01T12:00:00.000Z\",\n  \"status\": \"scheduled\",\n  \"thumbnail_url\": \"https://img.whop.com/livestreams/lfeed_xxxxxxxxxxxxxxxxxxxxxx.jpg\",\n  \"title\": \"Live detail: ceramic coating\"\n}",
         "headers": {
           "Content-Type": "application/json"
         }
       },
       "uuid": "31140220-11b3-4baf-b68e-532b5320e5ee",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
+      "id": "252ca440-8613-4b3d-9a7a-a32049ed1242",
+      "name": "End Livestream - default",
+      "request": {
+        "urlPathTemplate": "/livestreams/{id}/end",
+        "method": "POST",
+        "headers": {
+          "Authorization": {
+            "matches": "Bearer .+"
+          }
+        },
+        "pathParameters": {
+          "id": {
+            "equalTo": "id"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "{\n  \"bounty_submission_id\": \"bounty_submission_id\",\n  \"created_at\": \"2026-01-01T12:00:00.000Z\",\n  \"ended_at\": \"2026-01-01T12:00:00.000Z\",\n  \"experience_id\": \"exp_xxxxxxxxxxxxxx\",\n  \"host\": {\n    \"badges\": [\n      {\n        \"type\": \"whop_team\"\n      }\n    ],\n    \"id\": \"user_xxxxxxxxxxxxxx\",\n    \"name\": \"Dana Whitfield\",\n    \"profile_picture\": {\n      \"url\": \"https://ui-avatars.com/api/\"\n    },\n    \"username\": \"danawhitfield\"\n  },\n  \"id\": \"lfeed_xxxxxxxxxxxxxxxxxxxxxx\",\n  \"live_reactions_enabled\": true,\n  \"opens_at\": \"2026-01-01T12:00:00.000Z\",\n  \"pinned_at\": \"2026-01-01T12:00:00.000Z\",\n  \"recap\": {\n    \"chat\": {\n      \"chatter_count\": 87,\n      \"message_count\": 412,\n      \"per_minute\": [\n        4\n      ]\n    },\n    \"moments\": [\n      {\n        \"description\": \"Marcus demonstrated a ceramic coating and answered questions about booking a detail.\",\n        \"end_offset_seconds\": 1461,\n        \"message\": {\n          \"content\": \"How do I book a ceramic coating?\",\n          \"id\": \"post_xxxxxxxxxxxxxxxxxxxxxx\",\n          \"user_name\": \"Dana Whitfield\"\n        },\n        \"offset_seconds\": 1412,\n        \"thumbnail_url\": \"https://img.whop.com/livestream-moment.jpeg\",\n        \"title\": \"Marcus demonstrates the ceramic coating process\"\n      }\n    ],\n    \"status\": \"pending\"\n  },\n  \"recording_started_at\": \"2026-01-01T12:00:00.000Z\",\n  \"recording_status\": \"recording\",\n  \"recording_url\": \"https://whop-livestreams-example.s3.amazonaws.com/room/lfeed_xxxxxxxxxxxxxxxxxxxxxx.mp4\",\n  \"scheduled_at\": \"2026-01-01T12:00:00.000Z\",\n  \"started_at\": \"2026-01-01T12:00:00.000Z\",\n  \"status\": \"scheduled\",\n  \"thumbnail_url\": \"https://img.whop.com/livestreams/lfeed_xxxxxxxxxxxxxxxxxxxxxx.jpg\",\n  \"title\": \"Live detail: ceramic coating\"\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "252ca440-8613-4b3d-9a7a-a32049ed1242",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
+      "id": "35520670-90ee-448d-a1b6-7fb4e4b3bd7b",
+      "name": "Notify Livestream Members - default",
+      "request": {
+        "urlPathTemplate": "/livestreams/{id}/notify",
+        "method": "POST",
+        "headers": {
+          "Authorization": {
+            "matches": "Bearer .+"
+          }
+        },
+        "pathParameters": {
+          "id": {
+            "equalTo": "id"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "{\n  \"bounty_submission_id\": \"bounty_submission_id\",\n  \"created_at\": \"2026-01-01T12:00:00.000Z\",\n  \"ended_at\": \"2026-01-01T12:00:00.000Z\",\n  \"experience_id\": \"exp_xxxxxxxxxxxxxx\",\n  \"host\": {\n    \"badges\": [\n      {\n        \"type\": \"whop_team\"\n      }\n    ],\n    \"id\": \"user_xxxxxxxxxxxxxx\",\n    \"name\": \"Dana Whitfield\",\n    \"profile_picture\": {\n      \"url\": \"https://ui-avatars.com/api/\"\n    },\n    \"username\": \"danawhitfield\"\n  },\n  \"id\": \"lfeed_xxxxxxxxxxxxxxxxxxxxxx\",\n  \"live_reactions_enabled\": true,\n  \"opens_at\": \"2026-01-01T12:00:00.000Z\",\n  \"pinned_at\": \"2026-01-01T12:00:00.000Z\",\n  \"recap\": {\n    \"chat\": {\n      \"chatter_count\": 87,\n      \"message_count\": 412,\n      \"per_minute\": [\n        4\n      ]\n    },\n    \"moments\": [\n      {\n        \"description\": \"Marcus demonstrated a ceramic coating and answered questions about booking a detail.\",\n        \"end_offset_seconds\": 1461,\n        \"message\": {\n          \"content\": \"How do I book a ceramic coating?\",\n          \"id\": \"post_xxxxxxxxxxxxxxxxxxxxxx\",\n          \"user_name\": \"Dana Whitfield\"\n        },\n        \"offset_seconds\": 1412,\n        \"thumbnail_url\": \"https://img.whop.com/livestream-moment.jpeg\",\n        \"title\": \"Marcus demonstrates the ceramic coating process\"\n      }\n    ],\n    \"status\": \"pending\"\n  },\n  \"recording_started_at\": \"2026-01-01T12:00:00.000Z\",\n  \"recording_status\": \"recording\",\n  \"recording_url\": \"https://whop-livestreams-example.s3.amazonaws.com/room/lfeed_xxxxxxxxxxxxxxxxxxxxxx.mp4\",\n  \"scheduled_at\": \"2026-01-01T12:00:00.000Z\",\n  \"started_at\": \"2026-01-01T12:00:00.000Z\",\n  \"status\": \"scheduled\",\n  \"thumbnail_url\": \"https://img.whop.com/livestreams/lfeed_xxxxxxxxxxxxxxxxxxxxxx.jpg\",\n  \"title\": \"Live detail: ceramic coating\"\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "35520670-90ee-448d-a1b6-7fb4e4b3bd7b",
       "persistent": true,
       "priority": 3,
       "metadata": {
@@ -10322,7 +10492,7 @@
       },
       "response": {
         "status": 200,
-        "body": "{\n  \"created_at\": \"2026-01-01T12:00:00.000Z\",\n  \"ended_at\": \"2026-01-01T12:00:00.000Z\",\n  \"id\": \"lfeed_xxxxxxxxxxxxxxxxxxxxxx\",\n  \"pinned_at\": \"2026-01-01T12:00:00.000Z\",\n  \"recap\": {\n    \"chat\": {\n      \"chatter_count\": 87,\n      \"message_count\": 412,\n      \"per_minute\": [\n        4\n      ]\n    },\n    \"moments\": [\n      {\n        \"description\": \"Marcus demonstrated a ceramic coating and answered questions about booking a detail.\",\n        \"end_offset_seconds\": 1461,\n        \"message\": {\n          \"content\": \"How do I book a ceramic coating?\",\n          \"id\": \"post_xxxxxxxxxxxxxxxxxxxxxx\",\n          \"user_name\": \"Dana Whitfield\"\n        },\n        \"offset_seconds\": 1412,\n        \"thumbnail_url\": \"https://img.whop.com/livestream-moment.jpeg\",\n        \"title\": \"Marcus demonstrates the ceramic coating process\"\n      }\n    ],\n    \"status\": \"pending\"\n  },\n  \"recording_started_at\": \"2026-01-01T12:00:00.000Z\",\n  \"recording_status\": \"recording\",\n  \"recording_url\": \"https://whop-livestreams-example.s3.amazonaws.com/room/lfeed_xxxxxxxxxxxxxxxxxxxxxx.mp4\",\n  \"started_at\": \"2026-01-01T12:00:00.000Z\",\n  \"thumbnail_url\": \"https://img.whop.com/livestreams/lfeed_xxxxxxxxxxxxxxxxxxxxxx.jpg\",\n  \"title\": \"Live detail: ceramic coating\"\n}",
+        "body": "{\n  \"bounty_submission_id\": \"bounty_submission_id\",\n  \"created_at\": \"2026-01-01T12:00:00.000Z\",\n  \"ended_at\": \"2026-01-01T12:00:00.000Z\",\n  \"experience_id\": \"exp_xxxxxxxxxxxxxx\",\n  \"host\": {\n    \"badges\": [\n      {\n        \"type\": \"whop_team\"\n      }\n    ],\n    \"id\": \"user_xxxxxxxxxxxxxx\",\n    \"name\": \"Dana Whitfield\",\n    \"profile_picture\": {\n      \"url\": \"https://ui-avatars.com/api/\"\n    },\n    \"username\": \"danawhitfield\"\n  },\n  \"id\": \"lfeed_xxxxxxxxxxxxxxxxxxxxxx\",\n  \"live_reactions_enabled\": true,\n  \"opens_at\": \"2026-01-01T12:00:00.000Z\",\n  \"pinned_at\": \"2026-01-01T12:00:00.000Z\",\n  \"recap\": {\n    \"chat\": {\n      \"chatter_count\": 87,\n      \"message_count\": 412,\n      \"per_minute\": [\n        4\n      ]\n    },\n    \"moments\": [\n      {\n        \"description\": \"Marcus demonstrated a ceramic coating and answered questions about booking a detail.\",\n        \"end_offset_seconds\": 1461,\n        \"message\": {\n          \"content\": \"How do I book a ceramic coating?\",\n          \"id\": \"post_xxxxxxxxxxxxxxxxxxxxxx\",\n          \"user_name\": \"Dana Whitfield\"\n        },\n        \"offset_seconds\": 1412,\n        \"thumbnail_url\": \"https://img.whop.com/livestream-moment.jpeg\",\n        \"title\": \"Marcus demonstrates the ceramic coating process\"\n      }\n    ],\n    \"status\": \"pending\"\n  },\n  \"recording_started_at\": \"2026-01-01T12:00:00.000Z\",\n  \"recording_status\": \"recording\",\n  \"recording_url\": \"https://whop-livestreams-example.s3.amazonaws.com/room/lfeed_xxxxxxxxxxxxxxxxxxxxxx.mp4\",\n  \"scheduled_at\": \"2026-01-01T12:00:00.000Z\",\n  \"started_at\": \"2026-01-01T12:00:00.000Z\",\n  \"status\": \"scheduled\",\n  \"thumbnail_url\": \"https://img.whop.com/livestreams/lfeed_xxxxxxxxxxxxxxxxxxxxxx.jpg\",\n  \"title\": \"Live detail: ceramic coating\"\n}",
         "headers": {
           "Content-Type": "application/json"
         }
@@ -10358,12 +10528,48 @@
       },
       "response": {
         "status": 200,
-        "body": "{\n  \"created_at\": \"2026-01-01T12:00:00.000Z\",\n  \"ended_at\": \"2026-01-01T12:00:00.000Z\",\n  \"id\": \"lfeed_xxxxxxxxxxxxxxxxxxxxxx\",\n  \"pinned_at\": \"2026-01-01T12:00:00.000Z\",\n  \"recap\": {\n    \"chat\": {\n      \"chatter_count\": 87,\n      \"message_count\": 412,\n      \"per_minute\": [\n        4\n      ]\n    },\n    \"moments\": [\n      {\n        \"description\": \"Marcus demonstrated a ceramic coating and answered questions about booking a detail.\",\n        \"end_offset_seconds\": 1461,\n        \"message\": {\n          \"content\": \"How do I book a ceramic coating?\",\n          \"id\": \"post_xxxxxxxxxxxxxxxxxxxxxx\",\n          \"user_name\": \"Dana Whitfield\"\n        },\n        \"offset_seconds\": 1412,\n        \"thumbnail_url\": \"https://img.whop.com/livestream-moment.jpeg\",\n        \"title\": \"Marcus demonstrates the ceramic coating process\"\n      }\n    ],\n    \"status\": \"pending\"\n  },\n  \"recording_started_at\": \"2026-01-01T12:00:00.000Z\",\n  \"recording_status\": \"recording\",\n  \"recording_url\": \"https://whop-livestreams-example.s3.amazonaws.com/room/lfeed_xxxxxxxxxxxxxxxxxxxxxx.mp4\",\n  \"started_at\": \"2026-01-01T12:00:00.000Z\",\n  \"thumbnail_url\": \"https://img.whop.com/livestreams/lfeed_xxxxxxxxxxxxxxxxxxxxxx.jpg\",\n  \"title\": \"Live detail: ceramic coating\"\n}",
+        "body": "{\n  \"bounty_submission_id\": \"bounty_submission_id\",\n  \"created_at\": \"2026-01-01T12:00:00.000Z\",\n  \"ended_at\": \"2026-01-01T12:00:00.000Z\",\n  \"experience_id\": \"exp_xxxxxxxxxxxxxx\",\n  \"host\": {\n    \"badges\": [\n      {\n        \"type\": \"whop_team\"\n      }\n    ],\n    \"id\": \"user_xxxxxxxxxxxxxx\",\n    \"name\": \"Dana Whitfield\",\n    \"profile_picture\": {\n      \"url\": \"https://ui-avatars.com/api/\"\n    },\n    \"username\": \"danawhitfield\"\n  },\n  \"id\": \"lfeed_xxxxxxxxxxxxxxxxxxxxxx\",\n  \"live_reactions_enabled\": true,\n  \"opens_at\": \"2026-01-01T12:00:00.000Z\",\n  \"pinned_at\": \"2026-01-01T12:00:00.000Z\",\n  \"recap\": {\n    \"chat\": {\n      \"chatter_count\": 87,\n      \"message_count\": 412,\n      \"per_minute\": [\n        4\n      ]\n    },\n    \"moments\": [\n      {\n        \"description\": \"Marcus demonstrated a ceramic coating and answered questions about booking a detail.\",\n        \"end_offset_seconds\": 1461,\n        \"message\": {\n          \"content\": \"How do I book a ceramic coating?\",\n          \"id\": \"post_xxxxxxxxxxxxxxxxxxxxxx\",\n          \"user_name\": \"Dana Whitfield\"\n        },\n        \"offset_seconds\": 1412,\n        \"thumbnail_url\": \"https://img.whop.com/livestream-moment.jpeg\",\n        \"title\": \"Marcus demonstrates the ceramic coating process\"\n      }\n    ],\n    \"status\": \"pending\"\n  },\n  \"recording_started_at\": \"2026-01-01T12:00:00.000Z\",\n  \"recording_status\": \"recording\",\n  \"recording_url\": \"https://whop-livestreams-example.s3.amazonaws.com/room/lfeed_xxxxxxxxxxxxxxxxxxxxxx.mp4\",\n  \"scheduled_at\": \"2026-01-01T12:00:00.000Z\",\n  \"started_at\": \"2026-01-01T12:00:00.000Z\",\n  \"status\": \"scheduled\",\n  \"thumbnail_url\": \"https://img.whop.com/livestreams/lfeed_xxxxxxxxxxxxxxxxxxxxxx.jpg\",\n  \"title\": \"Live detail: ceramic coating\"\n}",
         "headers": {
           "Content-Type": "application/json"
         }
       },
       "uuid": "8475bdf0-586e-4bb9-8ad7-64ca699ed637",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
+      "id": "ca6360a1-c405-4680-a459-f36c75316012",
+      "name": "Start Livestream - default",
+      "request": {
+        "urlPathTemplate": "/livestreams/{id}/start",
+        "method": "POST",
+        "headers": {
+          "Authorization": {
+            "matches": "Bearer .+"
+          }
+        },
+        "pathParameters": {
+          "id": {
+            "equalTo": "id"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "{\n  \"bounty_submission_id\": \"bounty_submission_id\",\n  \"created_at\": \"2026-01-01T12:00:00.000Z\",\n  \"ended_at\": \"2026-01-01T12:00:00.000Z\",\n  \"experience_id\": \"exp_xxxxxxxxxxxxxx\",\n  \"host\": {\n    \"badges\": [\n      {\n        \"type\": \"whop_team\"\n      }\n    ],\n    \"id\": \"user_xxxxxxxxxxxxxx\",\n    \"name\": \"Dana Whitfield\",\n    \"profile_picture\": {\n      \"url\": \"https://ui-avatars.com/api/\"\n    },\n    \"username\": \"danawhitfield\"\n  },\n  \"id\": \"lfeed_xxxxxxxxxxxxxxxxxxxxxx\",\n  \"live_reactions_enabled\": true,\n  \"opens_at\": \"2026-01-01T12:00:00.000Z\",\n  \"pinned_at\": \"2026-01-01T12:00:00.000Z\",\n  \"recap\": {\n    \"chat\": {\n      \"chatter_count\": 87,\n      \"message_count\": 412,\n      \"per_minute\": [\n        4\n      ]\n    },\n    \"moments\": [\n      {\n        \"description\": \"Marcus demonstrated a ceramic coating and answered questions about booking a detail.\",\n        \"end_offset_seconds\": 1461,\n        \"message\": {\n          \"content\": \"How do I book a ceramic coating?\",\n          \"id\": \"post_xxxxxxxxxxxxxxxxxxxxxx\",\n          \"user_name\": \"Dana Whitfield\"\n        },\n        \"offset_seconds\": 1412,\n        \"thumbnail_url\": \"https://img.whop.com/livestream-moment.jpeg\",\n        \"title\": \"Marcus demonstrates the ceramic coating process\"\n      }\n    ],\n    \"status\": \"pending\"\n  },\n  \"recording_started_at\": \"2026-01-01T12:00:00.000Z\",\n  \"recording_status\": \"recording\",\n  \"recording_url\": \"https://whop-livestreams-example.s3.amazonaws.com/room/lfeed_xxxxxxxxxxxxxxxxxxxxxx.mp4\",\n  \"scheduled_at\": \"2026-01-01T12:00:00.000Z\",\n  \"started_at\": \"2026-01-01T12:00:00.000Z\",\n  \"status\": \"scheduled\",\n  \"thumbnail_url\": \"https://img.whop.com/livestreams/lfeed_xxxxxxxxxxxxxxxxxxxxxx.jpg\",\n  \"title\": \"Live detail: ceramic coating\"\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "ca6360a1-c405-4680-a459-f36c75316012",
       "persistent": true,
       "priority": 3,
       "metadata": {
@@ -10394,7 +10600,7 @@
       },
       "response": {
         "status": 200,
-        "body": "{\n  \"created_at\": \"2026-01-01T12:00:00.000Z\",\n  \"ended_at\": \"2026-01-01T12:00:00.000Z\",\n  \"id\": \"lfeed_xxxxxxxxxxxxxxxxxxxxxx\",\n  \"pinned_at\": \"2026-01-01T12:00:00.000Z\",\n  \"recap\": {\n    \"chat\": {\n      \"chatter_count\": 87,\n      \"message_count\": 412,\n      \"per_minute\": [\n        4\n      ]\n    },\n    \"moments\": [\n      {\n        \"description\": \"Marcus demonstrated a ceramic coating and answered questions about booking a detail.\",\n        \"end_offset_seconds\": 1461,\n        \"message\": {\n          \"content\": \"How do I book a ceramic coating?\",\n          \"id\": \"post_xxxxxxxxxxxxxxxxxxxxxx\",\n          \"user_name\": \"Dana Whitfield\"\n        },\n        \"offset_seconds\": 1412,\n        \"thumbnail_url\": \"https://img.whop.com/livestream-moment.jpeg\",\n        \"title\": \"Marcus demonstrates the ceramic coating process\"\n      }\n    ],\n    \"status\": \"pending\"\n  },\n  \"recording_started_at\": \"2026-01-01T12:00:00.000Z\",\n  \"recording_status\": \"recording\",\n  \"recording_url\": \"https://whop-livestreams-example.s3.amazonaws.com/room/lfeed_xxxxxxxxxxxxxxxxxxxxxx.mp4\",\n  \"started_at\": \"2026-01-01T12:00:00.000Z\",\n  \"thumbnail_url\": \"https://img.whop.com/livestreams/lfeed_xxxxxxxxxxxxxxxxxxxxxx.jpg\",\n  \"title\": \"Live detail: ceramic coating\"\n}",
+        "body": "{\n  \"bounty_submission_id\": \"bounty_submission_id\",\n  \"created_at\": \"2026-01-01T12:00:00.000Z\",\n  \"ended_at\": \"2026-01-01T12:00:00.000Z\",\n  \"experience_id\": \"exp_xxxxxxxxxxxxxx\",\n  \"host\": {\n    \"badges\": [\n      {\n        \"type\": \"whop_team\"\n      }\n    ],\n    \"id\": \"user_xxxxxxxxxxxxxx\",\n    \"name\": \"Dana Whitfield\",\n    \"profile_picture\": {\n      \"url\": \"https://ui-avatars.com/api/\"\n    },\n    \"username\": \"danawhitfield\"\n  },\n  \"id\": \"lfeed_xxxxxxxxxxxxxxxxxxxxxx\",\n  \"live_reactions_enabled\": true,\n  \"opens_at\": \"2026-01-01T12:00:00.000Z\",\n  \"pinned_at\": \"2026-01-01T12:00:00.000Z\",\n  \"recap\": {\n    \"chat\": {\n      \"chatter_count\": 87,\n      \"message_count\": 412,\n      \"per_minute\": [\n        4\n      ]\n    },\n    \"moments\": [\n      {\n        \"description\": \"Marcus demonstrated a ceramic coating and answered questions about booking a detail.\",\n        \"end_offset_seconds\": 1461,\n        \"message\": {\n          \"content\": \"How do I book a ceramic coating?\",\n          \"id\": \"post_xxxxxxxxxxxxxxxxxxxxxx\",\n          \"user_name\": \"Dana Whitfield\"\n        },\n        \"offset_seconds\": 1412,\n        \"thumbnail_url\": \"https://img.whop.com/livestream-moment.jpeg\",\n        \"title\": \"Marcus demonstrates the ceramic coating process\"\n      }\n    ],\n    \"status\": \"pending\"\n  },\n  \"recording_started_at\": \"2026-01-01T12:00:00.000Z\",\n  \"recording_status\": \"recording\",\n  \"recording_url\": \"https://whop-livestreams-example.s3.amazonaws.com/room/lfeed_xxxxxxxxxxxxxxxxxxxxxx.mp4\",\n  \"scheduled_at\": \"2026-01-01T12:00:00.000Z\",\n  \"started_at\": \"2026-01-01T12:00:00.000Z\",\n  \"status\": \"scheduled\",\n  \"thumbnail_url\": \"https://img.whop.com/livestreams/lfeed_xxxxxxxxxxxxxxxxxxxxxx.jpg\",\n  \"title\": \"Live detail: ceramic coating\"\n}",
         "headers": {
           "Content-Type": "application/json"
         }
@@ -20645,6 +20851,6 @@
     }
   ],
   "meta": {
-    "total": 577
+    "total": 583
   }
 }

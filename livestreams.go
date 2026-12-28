@@ -7,6 +7,7 @@ import (
 	fmt "fmt"
 	internal "github.com/whopio/whopsdk-go/v2/internal"
 	big "math/big"
+	time "time"
 )
 
 var (
@@ -69,22 +70,176 @@ func (a *AddCoHostLivestreamsRequest) MarshalJSON() ([]byte, error) {
 }
 
 var (
-	listLivestreamsRequestFieldExperienceID = big.NewInt(1 << 0)
-	listLivestreamsRequestFieldPinned       = big.NewInt(1 << 1)
-	listLivestreamsRequestFieldRecorded     = big.NewInt(1 << 2)
-	listLivestreamsRequestFieldFirst        = big.NewInt(1 << 3)
-	listLivestreamsRequestFieldAfter        = big.NewInt(1 << 4)
-	listLivestreamsRequestFieldLast         = big.NewInt(1 << 5)
-	listLivestreamsRequestFieldBefore       = big.NewInt(1 << 6)
+	createLivestreamsRequestFieldExperienceID  = big.NewInt(1 << 0)
+	createLivestreamsRequestFieldNotifyMembers = big.NewInt(1 << 1)
+	createLivestreamsRequestFieldScheduledAt   = big.NewInt(1 << 2)
+	createLivestreamsRequestFieldTitle         = big.NewInt(1 << 3)
+)
+
+type CreateLivestreamsRequest struct {
+	// ID of the livestreams experience to go live or schedule the livestream in, prefixed `exp_`.
+	ExperienceID string `json:"experience_id" url:"-"`
+	// When `true`, members get a notification that the livestream is live. Defaults to `true`. Only for going live now, so you cannot send it with `scheduled_at`.
+	NotifyMembers *bool `json:"notify_members,omitempty" url:"-"`
+	// When the host plans to go live, as an ISO 8601 timestamp. Must be in the future and within one year. Leave it out to go live now.
+	ScheduledAt *time.Time `json:"scheduled_at,omitempty" url:"-"`
+	// Title members see before and during the livestream.
+	Title string `json:"title" url:"-"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+}
+
+func (c *CreateLivestreamsRequest) require(field *big.Int) {
+	next := new(big.Int)
+	if c.explicitFields != nil {
+		next.Set(c.explicitFields)
+	}
+	next.Or(next, field)
+	c.explicitFields = next
+}
+
+// SetExperienceID sets the ExperienceID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateLivestreamsRequest) SetExperienceID(experienceID string) {
+	c.ExperienceID = experienceID
+	c.require(createLivestreamsRequestFieldExperienceID)
+}
+
+// SetNotifyMembers sets the NotifyMembers field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateLivestreamsRequest) SetNotifyMembers(notifyMembers *bool) {
+	c.NotifyMembers = notifyMembers
+	c.require(createLivestreamsRequestFieldNotifyMembers)
+}
+
+// SetScheduledAt sets the ScheduledAt field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateLivestreamsRequest) SetScheduledAt(scheduledAt *time.Time) {
+	c.ScheduledAt = scheduledAt
+	c.require(createLivestreamsRequestFieldScheduledAt)
+}
+
+// SetTitle sets the Title field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateLivestreamsRequest) SetTitle(title string) {
+	c.Title = title
+	c.require(createLivestreamsRequestFieldTitle)
+}
+
+func (c *CreateLivestreamsRequest) UnmarshalJSON(data []byte) error {
+	type embed CreateLivestreamsRequest
+	var body = struct {
+		embed
+		ScheduledAt *internal.DateTime `json:"scheduled_at,omitempty"`
+	}{
+		embed: embed(*c),
+	}
+	if err := json.Unmarshal(data, &body); err != nil {
+		return err
+	}
+	*c = CreateLivestreamsRequest(body.embed)
+	c.ScheduledAt = body.ScheduledAt.TimePtr()
+	return nil
+}
+
+func (c *CreateLivestreamsRequest) MarshalJSON() ([]byte, error) {
+	type embed CreateLivestreamsRequest
+	var marshaler = struct {
+		embed
+		ScheduledAt *internal.DateTime `json:"scheduled_at,omitempty"`
+	}{
+		embed:       embed(*c),
+		ScheduledAt: internal.NewOptionalDateTime(c.ScheduledAt),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, c.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+var (
+	deleteLivestreamsRequestFieldID = big.NewInt(1 << 0)
+)
+
+type DeleteLivestreamsRequest struct {
+	// Livestream ID, prefixed `lfeed_`.
+	ID string `json:"-" url:"-"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+}
+
+func (d *DeleteLivestreamsRequest) require(field *big.Int) {
+	next := new(big.Int)
+	if d.explicitFields != nil {
+		next.Set(d.explicitFields)
+	}
+	next.Or(next, field)
+	d.explicitFields = next
+}
+
+// SetID sets the ID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (d *DeleteLivestreamsRequest) SetID(id string) {
+	d.ID = id
+	d.require(deleteLivestreamsRequestFieldID)
+}
+
+var (
+	endLivestreamsRequestFieldID = big.NewInt(1 << 0)
+)
+
+type EndLivestreamsRequest struct {
+	// Livestream ID, prefixed `lfeed_`.
+	ID string `json:"-" url:"-"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+}
+
+func (e *EndLivestreamsRequest) require(field *big.Int) {
+	next := new(big.Int)
+	if e.explicitFields != nil {
+		next.Set(e.explicitFields)
+	}
+	next.Or(next, field)
+	e.explicitFields = next
+}
+
+// SetID sets the ID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EndLivestreamsRequest) SetID(id string) {
+	e.ID = id
+	e.require(endLivestreamsRequestFieldID)
+}
+
+var (
+	listLivestreamsRequestFieldExperienceID      = big.NewInt(1 << 0)
+	listLivestreamsRequestFieldPinned            = big.NewInt(1 << 1)
+	listLivestreamsRequestFieldRecordingStatuses = big.NewInt(1 << 2)
+	listLivestreamsRequestFieldStatus            = big.NewInt(1 << 3)
+	listLivestreamsRequestFieldOrder             = big.NewInt(1 << 4)
+	listLivestreamsRequestFieldDirection         = big.NewInt(1 << 5)
+	listLivestreamsRequestFieldFirst             = big.NewInt(1 << 6)
+	listLivestreamsRequestFieldAfter             = big.NewInt(1 << 7)
+	listLivestreamsRequestFieldLast              = big.NewInt(1 << 8)
+	listLivestreamsRequestFieldBefore            = big.NewInt(1 << 9)
+	listLivestreamsRequestFieldIncludeTotalCount = big.NewInt(1 << 10)
+	listLivestreamsRequestFieldRecorded          = big.NewInt(1 << 11)
 )
 
 type ListLivestreamsRequest struct {
-	// ID of a livestreams experience, prefixed `exp_`.
-	ExperienceID string `json:"-" url:"experience_id"`
+	// Only livestreams in this livestreams experience, prefixed `exp_`. Without it, lists livestreams in every livestreams experience the caller can access.
+	ExperienceID *string `json:"-" url:"experience_id,omitempty"`
 	// When `true`, only pinned livestreams, newest `pinned_at` first. When `false`, only livestreams that are not pinned.
 	Pinned *bool `json:"-" url:"pinned,omitempty"`
-	// When `true`, only ended livestreams that were recorded, including recordings still processing. `false` or omitted lists every livestream.
-	Recorded *bool `json:"-" url:"recorded,omitempty"`
+	// Only livestreams whose `recording_status` is one of these.
+	RecordingStatuses []*ListLivestreamsRequestRecordingStatusesItem `json:"-" url:"recording_statuses,omitempty"`
+	// Only livestreams with this `status`.
+	Status *ListLivestreamsRequestStatus `json:"-" url:"status,omitempty"`
+	// The field to sort livestreams by. When `order` and `direction` are omitted, pinned livestreams keep their pinned order.
+	Order *ListLivestreamsRequestOrder `json:"-" url:"order,omitempty"`
+	// Sort direction.
+	Direction *ListLivestreamsRequestDirection `json:"-" url:"direction,omitempty"`
 	// Number of results to return from the start of the range.
 	First *int `json:"-" url:"first,omitempty"`
 	// Return results after this cursor. Use `page_info.end_cursor` from the previous response to fetch the next page.
@@ -93,6 +248,10 @@ type ListLivestreamsRequest struct {
 	Last *int `json:"-" url:"last,omitempty"`
 	// Return results before this cursor. Use `page_info.start_cursor` from the previous response to fetch the previous page.
 	Before *string `json:"-" url:"before,omitempty"`
+	// Set to `true` to return the number of matching results in `page_info.total_count`. Send `first=0` as well to return the count without any results.
+	IncludeTotalCount *bool `json:"-" url:"include_total_count,omitempty"`
+	// Deprecated: send `status` set to `ended` with `recording_statuses` instead. When `true`, lists ended livestreams that were recorded, including recordings still processing.
+	Recorded *bool `json:"-" url:"recorded,omitempty"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -109,7 +268,7 @@ func (l *ListLivestreamsRequest) require(field *big.Int) {
 
 // SetExperienceID sets the ExperienceID field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (l *ListLivestreamsRequest) SetExperienceID(experienceID string) {
+func (l *ListLivestreamsRequest) SetExperienceID(experienceID *string) {
 	l.ExperienceID = experienceID
 	l.require(listLivestreamsRequestFieldExperienceID)
 }
@@ -121,11 +280,32 @@ func (l *ListLivestreamsRequest) SetPinned(pinned *bool) {
 	l.require(listLivestreamsRequestFieldPinned)
 }
 
-// SetRecorded sets the Recorded field and marks it as non-optional;
+// SetRecordingStatuses sets the RecordingStatuses field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (l *ListLivestreamsRequest) SetRecorded(recorded *bool) {
-	l.Recorded = recorded
-	l.require(listLivestreamsRequestFieldRecorded)
+func (l *ListLivestreamsRequest) SetRecordingStatuses(recordingStatuses []*ListLivestreamsRequestRecordingStatusesItem) {
+	l.RecordingStatuses = recordingStatuses
+	l.require(listLivestreamsRequestFieldRecordingStatuses)
+}
+
+// SetStatus sets the Status field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *ListLivestreamsRequest) SetStatus(status *ListLivestreamsRequestStatus) {
+	l.Status = status
+	l.require(listLivestreamsRequestFieldStatus)
+}
+
+// SetOrder sets the Order field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *ListLivestreamsRequest) SetOrder(order *ListLivestreamsRequestOrder) {
+	l.Order = order
+	l.require(listLivestreamsRequestFieldOrder)
+}
+
+// SetDirection sets the Direction field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *ListLivestreamsRequest) SetDirection(direction *ListLivestreamsRequestDirection) {
+	l.Direction = direction
+	l.require(listLivestreamsRequestFieldDirection)
 }
 
 // SetFirst sets the First field and marks it as non-optional;
@@ -154,6 +334,48 @@ func (l *ListLivestreamsRequest) SetLast(last *int) {
 func (l *ListLivestreamsRequest) SetBefore(before *string) {
 	l.Before = before
 	l.require(listLivestreamsRequestFieldBefore)
+}
+
+// SetIncludeTotalCount sets the IncludeTotalCount field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *ListLivestreamsRequest) SetIncludeTotalCount(includeTotalCount *bool) {
+	l.IncludeTotalCount = includeTotalCount
+	l.require(listLivestreamsRequestFieldIncludeTotalCount)
+}
+
+// SetRecorded sets the Recorded field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *ListLivestreamsRequest) SetRecorded(recorded *bool) {
+	l.Recorded = recorded
+	l.require(listLivestreamsRequestFieldRecorded)
+}
+
+var (
+	notifyLivestreamsRequestFieldID = big.NewInt(1 << 0)
+)
+
+type NotifyLivestreamsRequest struct {
+	// Livestream ID, prefixed `lfeed_`.
+	ID string `json:"-" url:"-"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+}
+
+func (n *NotifyLivestreamsRequest) require(field *big.Int) {
+	next := new(big.Int)
+	if n.explicitFields != nil {
+		next.Set(n.explicitFields)
+	}
+	next.Or(next, field)
+	n.explicitFields = next
+}
+
+// SetID sets the ID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (n *NotifyLivestreamsRequest) SetID(id string) {
+	n.ID = id
+	n.require(notifyLivestreamsRequestFieldID)
 }
 
 var (
@@ -341,37 +563,118 @@ func (r *RetrieveViewershipLivestreamsRequest) SetID(id string) {
 }
 
 var (
-	livestreamFieldCreatedAt          = big.NewInt(1 << 0)
-	livestreamFieldEndedAt            = big.NewInt(1 << 1)
-	livestreamFieldID                 = big.NewInt(1 << 2)
-	livestreamFieldPinnedAt           = big.NewInt(1 << 3)
-	livestreamFieldRecap              = big.NewInt(1 << 4)
-	livestreamFieldRecordingStartedAt = big.NewInt(1 << 5)
-	livestreamFieldRecordingStatus    = big.NewInt(1 << 6)
-	livestreamFieldRecordingURL       = big.NewInt(1 << 7)
-	livestreamFieldStartedAt          = big.NewInt(1 << 8)
-	livestreamFieldThumbnailURL       = big.NewInt(1 << 9)
-	livestreamFieldTitle              = big.NewInt(1 << 10)
+	startLivestreamsRequestFieldID            = big.NewInt(1 << 0)
+	startLivestreamsRequestFieldNotifyMembers = big.NewInt(1 << 1)
+)
+
+type StartLivestreamsRequest struct {
+	// Livestream ID, prefixed `lfeed_`.
+	ID string `json:"-" url:"-"`
+	// When `true`, members get a notification that the livestream is live. Defaults to `true`.
+	NotifyMembers *bool `json:"notify_members,omitempty" url:"-"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+}
+
+func (s *StartLivestreamsRequest) require(field *big.Int) {
+	next := new(big.Int)
+	if s.explicitFields != nil {
+		next.Set(s.explicitFields)
+	}
+	next.Or(next, field)
+	s.explicitFields = next
+}
+
+// SetID sets the ID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *StartLivestreamsRequest) SetID(id string) {
+	s.ID = id
+	s.require(startLivestreamsRequestFieldID)
+}
+
+// SetNotifyMembers sets the NotifyMembers field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *StartLivestreamsRequest) SetNotifyMembers(notifyMembers *bool) {
+	s.NotifyMembers = notifyMembers
+	s.require(startLivestreamsRequestFieldNotifyMembers)
+}
+
+func (s *StartLivestreamsRequest) UnmarshalJSON(data []byte) error {
+	type unmarshaler StartLivestreamsRequest
+	var body unmarshaler
+	if err := json.Unmarshal(data, &body); err != nil {
+		return err
+	}
+	*s = StartLivestreamsRequest(body)
+	return nil
+}
+
+func (s *StartLivestreamsRequest) MarshalJSON() ([]byte, error) {
+	type embed StartLivestreamsRequest
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*s),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, s.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+var (
+	livestreamFieldBountySubmissionID   = big.NewInt(1 << 0)
+	livestreamFieldCreatedAt            = big.NewInt(1 << 1)
+	livestreamFieldEndedAt              = big.NewInt(1 << 2)
+	livestreamFieldExperienceID         = big.NewInt(1 << 3)
+	livestreamFieldHost                 = big.NewInt(1 << 4)
+	livestreamFieldID                   = big.NewInt(1 << 5)
+	livestreamFieldLiveReactionsEnabled = big.NewInt(1 << 6)
+	livestreamFieldOpensAt              = big.NewInt(1 << 7)
+	livestreamFieldPinnedAt             = big.NewInt(1 << 8)
+	livestreamFieldRecap                = big.NewInt(1 << 9)
+	livestreamFieldRecordingStartedAt   = big.NewInt(1 << 10)
+	livestreamFieldRecordingStatus      = big.NewInt(1 << 11)
+	livestreamFieldRecordingURL         = big.NewInt(1 << 12)
+	livestreamFieldScheduledAt          = big.NewInt(1 << 13)
+	livestreamFieldStartedAt            = big.NewInt(1 << 14)
+	livestreamFieldStatus               = big.NewInt(1 << 15)
+	livestreamFieldThumbnailURL         = big.NewInt(1 << 16)
+	livestreamFieldTitle                = big.NewInt(1 << 17)
 )
 
 // livestreamNullableFields maps the wire names of Livestream's nullable fields (required or optional) to their field bits.
 var livestreamNullableFields = map[string]*big.Int{
+	"bounty_submission_id": livestreamFieldBountySubmissionID,
 	"ended_at":             livestreamFieldEndedAt,
+	"experience_id":        livestreamFieldExperienceID,
+	"host":                 livestreamFieldHost,
+	"opens_at":             livestreamFieldOpensAt,
 	"pinned_at":            livestreamFieldPinnedAt,
 	"recording_started_at": livestreamFieldRecordingStartedAt,
 	"recording_status":     livestreamFieldRecordingStatus,
 	"recording_url":        livestreamFieldRecordingURL,
+	"scheduled_at":         livestreamFieldScheduledAt,
 	"started_at":           livestreamFieldStartedAt,
 	"thumbnail_url":        livestreamFieldThumbnailURL,
 }
 
 type Livestream struct {
+	// ID of the bounty submission this livestream records proof for. `null` for a regular livestream.
+	BountySubmissionID *string `json:"bounty_submission_id,omitempty" url:"bounty_submission_id,omitempty"`
 	// When the livestream was created, as an ISO 8601 timestamp.
 	CreatedAt string `json:"created_at" url:"created_at"`
 	// When the livestream ended, as an ISO 8601 timestamp. `null` while it is live or before it starts.
 	EndedAt *string `json:"ended_at,omitempty" url:"ended_at,omitempty"`
+	// ID of the livestreams experience the livestream is in, prefixed `exp_`. `null` when the experience no longer exists.
+	ExperienceID *string `json:"experience_id,omitempty" url:"experience_id,omitempty"`
+	// User who hosts the livestream. `null` when the host account no longer exists.
+	Host *UserSummary `json:"host,omitempty" url:"host,omitempty"`
 	// Livestream ID, prefixed `lfeed_`.
 	ID string `json:"id" url:"id"`
+	// Whether viewers can send live reactions, the emoji that float over the video.
+	LiveReactionsEnabled bool `json:"live_reactions_enabled" url:"live_reactions_enabled"`
+	// When members can start waiting for a scheduled livestream and the host can start it, as an ISO 8601 timestamp. `null` when the livestream was not scheduled.
+	OpensAt *string `json:"opens_at,omitempty" url:"opens_at,omitempty"`
 	// When the recording was pinned or last moved, as an ISO 8601 timestamp. Pinned livestreams are ordered by it, newest first. `null` when not pinned.
 	PinnedAt *string `json:"pinned_at,omitempty" url:"pinned_at,omitempty"`
 	// Top moments AI picked from chat, and chat activity. Only `retrieve` returns it.
@@ -380,10 +683,14 @@ type Livestream struct {
 	RecordingStartedAt *string `json:"recording_started_at,omitempty" url:"recording_started_at,omitempty"`
 	// State of the recording. `null` when the livestream was not recorded.
 	RecordingStatus *LivestreamRecordingStatus `json:"recording_status,omitempty" url:"recording_status,omitempty"`
-	// A temporary link to the recording's video file. Retrieve the livestream again for a fresh link. `null` until the recording is ready, or when it was deleted.
+	// A temporary link to the recording's video file. Retrieve the livestream again for a fresh link. `null` until the recording is ready, when it was deleted, or when it is still processing three hours after the livestream ended.
 	RecordingURL *string `json:"recording_url,omitempty" url:"recording_url,omitempty"`
+	// When the host plans to go live, as an ISO 8601 timestamp. `null` when the livestream was not scheduled.
+	ScheduledAt *string `json:"scheduled_at,omitempty" url:"scheduled_at,omitempty"`
 	// When the livestream went live, as an ISO 8601 timestamp. `null` before it starts.
 	StartedAt *string `json:"started_at,omitempty" url:"started_at,omitempty"`
+	// Where the livestream is in its lifecycle. `scheduled` until the host goes live, `live` while it streams, and `ended` after. A scheduled livestream that does not start within an hour of `scheduled_at` is deleted.
+	Status LivestreamStatus `json:"status" url:"status"`
 	// A temporary link to a still frame from the livestream. `null` when none was captured.
 	ThumbnailURL *string `json:"thumbnail_url,omitempty" url:"thumbnail_url,omitempty"`
 	// Display title of the livestream. `Untitled Livestream` when the host did not set one.
@@ -394,6 +701,13 @@ type Livestream struct {
 
 	extraProperties map[string]interface{}
 	rawJSON         json.RawMessage
+}
+
+func (l *Livestream) GetBountySubmissionID() *string {
+	if l == nil {
+		return nil
+	}
+	return l.BountySubmissionID
 }
 
 func (l *Livestream) GetCreatedAt() string {
@@ -410,11 +724,39 @@ func (l *Livestream) GetEndedAt() *string {
 	return l.EndedAt
 }
 
+func (l *Livestream) GetExperienceID() *string {
+	if l == nil {
+		return nil
+	}
+	return l.ExperienceID
+}
+
+func (l *Livestream) GetHost() *UserSummary {
+	if l == nil {
+		return nil
+	}
+	return l.Host
+}
+
 func (l *Livestream) GetID() string {
 	if l == nil {
 		return ""
 	}
 	return l.ID
+}
+
+func (l *Livestream) GetLiveReactionsEnabled() bool {
+	if l == nil {
+		return false
+	}
+	return l.LiveReactionsEnabled
+}
+
+func (l *Livestream) GetOpensAt() *string {
+	if l == nil {
+		return nil
+	}
+	return l.OpensAt
 }
 
 func (l *Livestream) GetPinnedAt() *string {
@@ -452,11 +794,25 @@ func (l *Livestream) GetRecordingURL() *string {
 	return l.RecordingURL
 }
 
+func (l *Livestream) GetScheduledAt() *string {
+	if l == nil {
+		return nil
+	}
+	return l.ScheduledAt
+}
+
 func (l *Livestream) GetStartedAt() *string {
 	if l == nil {
 		return nil
 	}
 	return l.StartedAt
+}
+
+func (l *Livestream) GetStatus() LivestreamStatus {
+	if l == nil {
+		return ""
+	}
+	return l.Status
 }
 
 func (l *Livestream) GetThumbnailURL() *string {
@@ -489,6 +845,13 @@ func (l *Livestream) require(field *big.Int) {
 	l.explicitFields = next
 }
 
+// SetBountySubmissionID sets the BountySubmissionID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *Livestream) SetBountySubmissionID(bountySubmissionID *string) {
+	l.BountySubmissionID = bountySubmissionID
+	l.require(livestreamFieldBountySubmissionID)
+}
+
 // SetCreatedAt sets the CreatedAt field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
 func (l *Livestream) SetCreatedAt(createdAt string) {
@@ -503,11 +866,39 @@ func (l *Livestream) SetEndedAt(endedAt *string) {
 	l.require(livestreamFieldEndedAt)
 }
 
+// SetExperienceID sets the ExperienceID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *Livestream) SetExperienceID(experienceID *string) {
+	l.ExperienceID = experienceID
+	l.require(livestreamFieldExperienceID)
+}
+
+// SetHost sets the Host field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *Livestream) SetHost(host *UserSummary) {
+	l.Host = host
+	l.require(livestreamFieldHost)
+}
+
 // SetID sets the ID field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
 func (l *Livestream) SetID(id string) {
 	l.ID = id
 	l.require(livestreamFieldID)
+}
+
+// SetLiveReactionsEnabled sets the LiveReactionsEnabled field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *Livestream) SetLiveReactionsEnabled(liveReactionsEnabled bool) {
+	l.LiveReactionsEnabled = liveReactionsEnabled
+	l.require(livestreamFieldLiveReactionsEnabled)
+}
+
+// SetOpensAt sets the OpensAt field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *Livestream) SetOpensAt(opensAt *string) {
+	l.OpensAt = opensAt
+	l.require(livestreamFieldOpensAt)
 }
 
 // SetPinnedAt sets the PinnedAt field and marks it as non-optional;
@@ -545,11 +936,25 @@ func (l *Livestream) SetRecordingURL(recordingURL *string) {
 	l.require(livestreamFieldRecordingURL)
 }
 
+// SetScheduledAt sets the ScheduledAt field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *Livestream) SetScheduledAt(scheduledAt *string) {
+	l.ScheduledAt = scheduledAt
+	l.require(livestreamFieldScheduledAt)
+}
+
 // SetStartedAt sets the StartedAt field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
 func (l *Livestream) SetStartedAt(startedAt *string) {
 	l.StartedAt = startedAt
 	l.require(livestreamFieldStartedAt)
+}
+
+// SetStatus sets the Status field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *Livestream) SetStatus(status LivestreamStatus) {
+	l.Status = status
+	l.require(livestreamFieldStatus)
 }
 
 // SetThumbnailURL sets the ThumbnailURL field and marks it as non-optional;
@@ -1239,6 +1644,32 @@ func (l LivestreamRecordingStatus) Ptr() *LivestreamRecordingStatus {
 	return &l
 }
 
+// Where the livestream is in its lifecycle. `scheduled` until the host goes live, `live` while it streams, and `ended` after. A scheduled livestream that does not start within an hour of `scheduled_at` is deleted.
+type LivestreamStatus string
+
+const (
+	LivestreamStatusScheduled LivestreamStatus = "scheduled"
+	LivestreamStatusLive      LivestreamStatus = "live"
+	LivestreamStatusEnded     LivestreamStatus = "ended"
+)
+
+func NewLivestreamStatusFromString(s string) (LivestreamStatus, error) {
+	switch s {
+	case "scheduled":
+		return LivestreamStatusScheduled, nil
+	case "live":
+		return LivestreamStatusLive, nil
+	case "ended":
+		return LivestreamStatusEnded, nil
+	}
+	var t LivestreamStatus
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (l LivestreamStatus) Ptr() *LivestreamStatus {
+	return &l
+}
+
 var (
 	livestreamViewersPointFieldOffsetSeconds = big.NewInt(1 << 0)
 	livestreamViewersPointFieldViewers       = big.NewInt(1 << 1)
@@ -1561,6 +1992,210 @@ func (l *LivestreamViewership) String() string {
 }
 
 var (
+	deleteLivestreamsResponseFieldDeleted = big.NewInt(1 << 0)
+	deleteLivestreamsResponseFieldID      = big.NewInt(1 << 1)
+)
+
+type DeleteLivestreamsResponse struct {
+	// Always `true`.
+	Deleted bool `json:"deleted" url:"deleted"`
+	// ID of the deleted livestream, prefixed `lfeed_`.
+	ID string `json:"id" url:"id"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (d *DeleteLivestreamsResponse) GetDeleted() bool {
+	if d == nil {
+		return false
+	}
+	return d.Deleted
+}
+
+func (d *DeleteLivestreamsResponse) GetID() string {
+	if d == nil {
+		return ""
+	}
+	return d.ID
+}
+
+func (d *DeleteLivestreamsResponse) GetExtraProperties() map[string]interface{} {
+	if d == nil {
+		return nil
+	}
+	return d.extraProperties
+}
+
+func (d *DeleteLivestreamsResponse) require(field *big.Int) {
+	next := new(big.Int)
+	if d.explicitFields != nil {
+		next.Set(d.explicitFields)
+	}
+	next.Or(next, field)
+	d.explicitFields = next
+}
+
+// SetDeleted sets the Deleted field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (d *DeleteLivestreamsResponse) SetDeleted(deleted bool) {
+	d.Deleted = deleted
+	d.require(deleteLivestreamsResponseFieldDeleted)
+}
+
+// SetID sets the ID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (d *DeleteLivestreamsResponse) SetID(id string) {
+	d.ID = id
+	d.require(deleteLivestreamsResponseFieldID)
+}
+
+func (d *DeleteLivestreamsResponse) UnmarshalJSON(data []byte) error {
+	type unmarshaler DeleteLivestreamsResponse
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*d = DeleteLivestreamsResponse(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *d)
+	if err != nil {
+		return err
+	}
+	d.extraProperties = extraProperties
+	d.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (d *DeleteLivestreamsResponse) MarshalJSON() ([]byte, error) {
+	type embed DeleteLivestreamsResponse
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*d),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, d.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (d *DeleteLivestreamsResponse) String() string {
+	if d == nil {
+		return "<nil>"
+	}
+	if len(d.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(d.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(d); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", d)
+}
+
+type ListLivestreamsRequestDirection string
+
+const (
+	ListLivestreamsRequestDirectionAsc  ListLivestreamsRequestDirection = "asc"
+	ListLivestreamsRequestDirectionDesc ListLivestreamsRequestDirection = "desc"
+)
+
+func NewListLivestreamsRequestDirectionFromString(s string) (ListLivestreamsRequestDirection, error) {
+	switch s {
+	case "asc":
+		return ListLivestreamsRequestDirectionAsc, nil
+	case "desc":
+		return ListLivestreamsRequestDirectionDesc, nil
+	}
+	var t ListLivestreamsRequestDirection
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (l ListLivestreamsRequestDirection) Ptr() *ListLivestreamsRequestDirection {
+	return &l
+}
+
+type ListLivestreamsRequestOrder string
+
+const (
+	ListLivestreamsRequestOrderCreatedAt   ListLivestreamsRequestOrder = "created_at"
+	ListLivestreamsRequestOrderStartedAt   ListLivestreamsRequestOrder = "started_at"
+	ListLivestreamsRequestOrderScheduledAt ListLivestreamsRequestOrder = "scheduled_at"
+)
+
+func NewListLivestreamsRequestOrderFromString(s string) (ListLivestreamsRequestOrder, error) {
+	switch s {
+	case "created_at":
+		return ListLivestreamsRequestOrderCreatedAt, nil
+	case "started_at":
+		return ListLivestreamsRequestOrderStartedAt, nil
+	case "scheduled_at":
+		return ListLivestreamsRequestOrderScheduledAt, nil
+	}
+	var t ListLivestreamsRequestOrder
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (l ListLivestreamsRequestOrder) Ptr() *ListLivestreamsRequestOrder {
+	return &l
+}
+
+type ListLivestreamsRequestRecordingStatusesItem string
+
+const (
+	ListLivestreamsRequestRecordingStatusesItemRecording  ListLivestreamsRequestRecordingStatusesItem = "recording"
+	ListLivestreamsRequestRecordingStatusesItemProcessing ListLivestreamsRequestRecordingStatusesItem = "processing"
+	ListLivestreamsRequestRecordingStatusesItemCompleted  ListLivestreamsRequestRecordingStatusesItem = "completed"
+	ListLivestreamsRequestRecordingStatusesItemFailed     ListLivestreamsRequestRecordingStatusesItem = "failed"
+)
+
+func NewListLivestreamsRequestRecordingStatusesItemFromString(s string) (ListLivestreamsRequestRecordingStatusesItem, error) {
+	switch s {
+	case "recording":
+		return ListLivestreamsRequestRecordingStatusesItemRecording, nil
+	case "processing":
+		return ListLivestreamsRequestRecordingStatusesItemProcessing, nil
+	case "completed":
+		return ListLivestreamsRequestRecordingStatusesItemCompleted, nil
+	case "failed":
+		return ListLivestreamsRequestRecordingStatusesItemFailed, nil
+	}
+	var t ListLivestreamsRequestRecordingStatusesItem
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (l ListLivestreamsRequestRecordingStatusesItem) Ptr() *ListLivestreamsRequestRecordingStatusesItem {
+	return &l
+}
+
+type ListLivestreamsRequestStatus string
+
+const (
+	ListLivestreamsRequestStatusScheduled ListLivestreamsRequestStatus = "scheduled"
+	ListLivestreamsRequestStatusLive      ListLivestreamsRequestStatus = "live"
+	ListLivestreamsRequestStatusEnded     ListLivestreamsRequestStatus = "ended"
+)
+
+func NewListLivestreamsRequestStatusFromString(s string) (ListLivestreamsRequestStatus, error) {
+	switch s {
+	case "scheduled":
+		return ListLivestreamsRequestStatusScheduled, nil
+	case "live":
+		return ListLivestreamsRequestStatusLive, nil
+	case "ended":
+		return ListLivestreamsRequestStatusEnded, nil
+	}
+	var t ListLivestreamsRequestStatus
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (l ListLivestreamsRequestStatus) Ptr() *ListLivestreamsRequestStatus {
+	return &l
+}
+
+var (
 	listLivestreamsResponseFieldData     = big.NewInt(1 << 0)
 	listLivestreamsResponseFieldPageInfo = big.NewInt(1 << 1)
 )
@@ -1663,16 +2298,19 @@ func (l *ListLivestreamsResponse) String() string {
 }
 
 var (
-	listLivestreamsResponsePageInfoFieldEndCursor       = big.NewInt(1 << 0)
-	listLivestreamsResponsePageInfoFieldHasNextPage     = big.NewInt(1 << 1)
-	listLivestreamsResponsePageInfoFieldHasPreviousPage = big.NewInt(1 << 2)
-	listLivestreamsResponsePageInfoFieldStartCursor     = big.NewInt(1 << 3)
+	listLivestreamsResponsePageInfoFieldEndCursor        = big.NewInt(1 << 0)
+	listLivestreamsResponsePageInfoFieldHasNextPage      = big.NewInt(1 << 1)
+	listLivestreamsResponsePageInfoFieldHasPreviousPage  = big.NewInt(1 << 2)
+	listLivestreamsResponsePageInfoFieldStartCursor      = big.NewInt(1 << 3)
+	listLivestreamsResponsePageInfoFieldTotalCount       = big.NewInt(1 << 4)
+	listLivestreamsResponsePageInfoFieldTotalCountCapped = big.NewInt(1 << 5)
 )
 
 // listLivestreamsResponsePageInfoNullableFields maps the wire names of ListLivestreamsResponsePageInfo's nullable fields (required or optional) to their field bits.
 var listLivestreamsResponsePageInfoNullableFields = map[string]*big.Int{
 	"end_cursor":   listLivestreamsResponsePageInfoFieldEndCursor,
 	"start_cursor": listLivestreamsResponsePageInfoFieldStartCursor,
+	"total_count":  listLivestreamsResponsePageInfoFieldTotalCount,
 }
 
 type ListLivestreamsResponsePageInfo struct {
@@ -1680,6 +2318,10 @@ type ListLivestreamsResponsePageInfo struct {
 	HasNextPage     bool    `json:"has_next_page" url:"has_next_page"`
 	HasPreviousPage bool    `json:"has_previous_page" url:"has_previous_page"`
 	StartCursor     *string `json:"start_cursor,omitempty" url:"start_cursor,omitempty"`
+	// Number of results matching the filters, across every page. Counting stops at 10,000. `null` when `include_total_count` isn't `true`, or when the count ran out of time.
+	TotalCount *int `json:"total_count,omitempty" url:"total_count,omitempty"`
+	// Whether counting stopped at the limit. `true` means `total_count` is 10,000 or more.
+	TotalCountCapped bool `json:"total_count_capped" url:"total_count_capped"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -1714,6 +2356,20 @@ func (l *ListLivestreamsResponsePageInfo) GetStartCursor() *string {
 		return nil
 	}
 	return l.StartCursor
+}
+
+func (l *ListLivestreamsResponsePageInfo) GetTotalCount() *int {
+	if l == nil {
+		return nil
+	}
+	return l.TotalCount
+}
+
+func (l *ListLivestreamsResponsePageInfo) GetTotalCountCapped() bool {
+	if l == nil {
+		return false
+	}
+	return l.TotalCountCapped
 }
 
 func (l *ListLivestreamsResponsePageInfo) GetExtraProperties() map[string]interface{} {
@@ -1758,6 +2414,20 @@ func (l *ListLivestreamsResponsePageInfo) SetHasPreviousPage(hasPreviousPage boo
 func (l *ListLivestreamsResponsePageInfo) SetStartCursor(startCursor *string) {
 	l.StartCursor = startCursor
 	l.require(listLivestreamsResponsePageInfoFieldStartCursor)
+}
+
+// SetTotalCount sets the TotalCount field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *ListLivestreamsResponsePageInfo) SetTotalCount(totalCount *int) {
+	l.TotalCount = totalCount
+	l.require(listLivestreamsResponsePageInfoFieldTotalCount)
+}
+
+// SetTotalCountCapped sets the TotalCountCapped field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *ListLivestreamsResponsePageInfo) SetTotalCountCapped(totalCountCapped bool) {
+	l.TotalCountCapped = totalCountCapped
+	l.require(listLivestreamsResponsePageInfoFieldTotalCountCapped)
 }
 
 func (l *ListLivestreamsResponsePageInfo) UnmarshalJSON(data []byte) error {
@@ -1835,4 +2505,91 @@ func (u *UnpinLivestreamsRequest) require(field *big.Int) {
 func (u *UnpinLivestreamsRequest) SetID(id string) {
 	u.ID = id
 	u.require(unpinLivestreamsRequestFieldID)
+}
+
+var (
+	updateLivestreamsRequestFieldID                   = big.NewInt(1 << 0)
+	updateLivestreamsRequestFieldLiveReactionsEnabled = big.NewInt(1 << 1)
+	updateLivestreamsRequestFieldScheduledAt          = big.NewInt(1 << 2)
+	updateLivestreamsRequestFieldTitle                = big.NewInt(1 << 3)
+)
+
+type UpdateLivestreamsRequest struct {
+	// Livestream ID, prefixed `lfeed_`.
+	ID string `json:"-" url:"-"`
+	// Whether viewers can send live reactions, the emoji that float over the video. Co-hosts can change it too.
+	LiveReactionsEnabled *bool `json:"live_reactions_enabled,omitempty" url:"-"`
+	// When the host plans to go live, as an ISO 8601 timestamp. Must be in the future and within one year. Only a livestream that has not started can change it.
+	ScheduledAt *time.Time `json:"scheduled_at,omitempty" url:"-"`
+	// Title members see before and during the livestream.
+	Title *string `json:"title,omitempty" url:"-"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+}
+
+func (u *UpdateLivestreamsRequest) require(field *big.Int) {
+	next := new(big.Int)
+	if u.explicitFields != nil {
+		next.Set(u.explicitFields)
+	}
+	next.Or(next, field)
+	u.explicitFields = next
+}
+
+// SetID sets the ID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateLivestreamsRequest) SetID(id string) {
+	u.ID = id
+	u.require(updateLivestreamsRequestFieldID)
+}
+
+// SetLiveReactionsEnabled sets the LiveReactionsEnabled field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateLivestreamsRequest) SetLiveReactionsEnabled(liveReactionsEnabled *bool) {
+	u.LiveReactionsEnabled = liveReactionsEnabled
+	u.require(updateLivestreamsRequestFieldLiveReactionsEnabled)
+}
+
+// SetScheduledAt sets the ScheduledAt field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateLivestreamsRequest) SetScheduledAt(scheduledAt *time.Time) {
+	u.ScheduledAt = scheduledAt
+	u.require(updateLivestreamsRequestFieldScheduledAt)
+}
+
+// SetTitle sets the Title field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateLivestreamsRequest) SetTitle(title *string) {
+	u.Title = title
+	u.require(updateLivestreamsRequestFieldTitle)
+}
+
+func (u *UpdateLivestreamsRequest) UnmarshalJSON(data []byte) error {
+	type embed UpdateLivestreamsRequest
+	var body = struct {
+		embed
+		ScheduledAt *internal.DateTime `json:"scheduled_at,omitempty"`
+	}{
+		embed: embed(*u),
+	}
+	if err := json.Unmarshal(data, &body); err != nil {
+		return err
+	}
+	*u = UpdateLivestreamsRequest(body.embed)
+	u.ScheduledAt = body.ScheduledAt.TimePtr()
+	return nil
+}
+
+func (u *UpdateLivestreamsRequest) MarshalJSON() ([]byte, error) {
+	type embed UpdateLivestreamsRequest
+	var marshaler = struct {
+		embed
+		ScheduledAt *internal.DateTime `json:"scheduled_at,omitempty"`
+	}{
+		embed:       embed(*u),
+		ScheduledAt: internal.NewOptionalDateTime(u.ScheduledAt),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, u.explicitFields)
+	return json.Marshal(explicitMarshaler)
 }

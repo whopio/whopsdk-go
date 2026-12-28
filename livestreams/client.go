@@ -39,13 +39,11 @@ func NewClient(options *core.RequestOptions) *Client {
 	}
 }
 
-// Lists the livestreams in an experience, live and ended, newest first.
+// Lists livestreams, the one that went live most recently first. Set `order` to `scheduled_at` and `direction` to `asc` to list scheduled livestreams soonest first. Without authentication, send `experience_id` for a public experience.
 //
 // Example:
 //
-//	request := &whopsdk.ListLivestreamsRequest{
-//	    ExperienceID: "experience_id",
-//	}
+//	request := &whopsdk.ListLivestreamsRequest{}
 //	client.Livestreams.List(
 //	    context.TODO(),
 //	    request,
@@ -121,7 +119,35 @@ func (c *Client) List(
 	return pager.GetPage(ctx, request.After)
 }
 
-// Retrieves a livestream by ID, with a `recap` of the top moments AI picked from chat. Callers with the `livestream:moderate` permission also get the chat activity in its `recap`.
+// Goes live now, or schedules a livestream when you send `scheduled_at`. Going live starts a livestream hosted by you. Join it to get a token for your camera and microphone. When a scheduled livestream in the experience is due, going live starts that livestream. Members see a scheduled livestream as upcoming and get a reminder 15 minutes before `scheduled_at`. An experience can have up to 10 scheduled livestreams.
+//
+// Example:
+//
+//	request := &whopsdk.CreateLivestreamsRequest{
+//	    ExperienceID: "exp_xxxxxxxxxxxxxx",
+//	    Title: "Ceramic coating walkthrough",
+//	}
+//	client.Livestreams.Create(
+//	    context.TODO(),
+//	    request,
+//	)
+func (c *Client) Create(
+	ctx context.Context,
+	request *whopsdk.CreateLivestreamsRequest,
+	opts ...option.RequestOption,
+) (*whopsdk.Livestream, error) {
+	response, err := c.WithRawResponse.Create(
+		ctx,
+		request,
+		opts...,
+	)
+	if err != nil {
+		return nil, err
+	}
+	return response.Body, nil
+}
+
+// Retrieves a livestream by ID, with a `recap` of the top moments AI picked from chat. Callers with the `livestream:moderate` permission also get the chat activity in its `recap`. Without authentication, retrieves a livestream in a public experience, without its `recap`.
 //
 // Example:
 //
@@ -138,6 +164,60 @@ func (c *Client) Retrieve(
 	opts ...option.RequestOption,
 ) (*whopsdk.Livestream, error) {
 	response, err := c.WithRawResponse.Retrieve(
+		ctx,
+		request,
+		opts...,
+	)
+	if err != nil {
+		return nil, err
+	}
+	return response.Body, nil
+}
+
+// Deletes a livestream. Deleting a livestream that has not started cancels the members' reminder. Deleting an ended livestream deletes its recording. End a live livestream before you delete it.
+//
+// Example:
+//
+//	request := &whopsdk.DeleteLivestreamsRequest{
+//	    ID: "id",
+//	}
+//	client.Livestreams.Delete(
+//	    context.TODO(),
+//	    request,
+//	)
+func (c *Client) Delete(
+	ctx context.Context,
+	request *whopsdk.DeleteLivestreamsRequest,
+	opts ...option.RequestOption,
+) (*whopsdk.DeleteLivestreamsResponse, error) {
+	response, err := c.WithRawResponse.Delete(
+		ctx,
+		request,
+		opts...,
+	)
+	if err != nil {
+		return nil, err
+	}
+	return response.Body, nil
+}
+
+// Updates a livestream's title and live reactions, or reschedules a livestream that has not started. Rescheduling moves the members' reminder to the new time. Co-hosts of a live livestream can turn live reactions on or off.
+//
+// Example:
+//
+//	request := &whopsdk.UpdateLivestreamsRequest{
+//	    ID: "id",
+//	}
+//	client.Livestreams.Update(
+//	    context.TODO(),
+//	    request,
+//	)
+func (c *Client) Update(
+	ctx context.Context,
+	request *whopsdk.UpdateLivestreamsRequest,
+	opts ...option.RequestOption,
+) (*whopsdk.Livestream, error) {
+	response, err := c.WithRawResponse.Update(
 		ctx,
 		request,
 		opts...,
@@ -166,6 +246,60 @@ func (c *Client) AddCoHost(
 	opts ...option.RequestOption,
 ) (*whopsdk.Livestream, error) {
 	response, err := c.WithRawResponse.AddCoHost(
+		ctx,
+		request,
+		opts...,
+	)
+	if err != nil {
+		return nil, err
+	}
+	return response.Body, nil
+}
+
+// Ends a live livestream. Everyone in it is disconnected, and the recording starts processing. The host or a team admin can end it. Ending a livestream that already ended changes nothing.
+//
+// Example:
+//
+//	request := &whopsdk.EndLivestreamsRequest{
+//	    ID: "id",
+//	}
+//	client.Livestreams.End(
+//	    context.TODO(),
+//	    request,
+//	)
+func (c *Client) End(
+	ctx context.Context,
+	request *whopsdk.EndLivestreamsRequest,
+	opts ...option.RequestOption,
+) (*whopsdk.Livestream, error) {
+	response, err := c.WithRawResponse.End(
+		ctx,
+		request,
+		opts...,
+	)
+	if err != nil {
+		return nil, err
+	}
+	return response.Body, nil
+}
+
+// Sends members a notification that the livestream is live. Only the host can send it, once every 20 minutes.
+//
+// Example:
+//
+//	request := &whopsdk.NotifyLivestreamsRequest{
+//	    ID: "id",
+//	}
+//	client.Livestreams.Notify(
+//	    context.TODO(),
+//	    request,
+//	)
+func (c *Client) Notify(
+	ctx context.Context,
+	request *whopsdk.NotifyLivestreamsRequest,
+	opts ...option.RequestOption,
+) (*whopsdk.Livestream, error) {
+	response, err := c.WithRawResponse.Notify(
 		ctx,
 		request,
 		opts...,
@@ -221,6 +355,33 @@ func (c *Client) RemoveCoHost(
 	opts ...option.RequestOption,
 ) (*whopsdk.Livestream, error) {
 	response, err := c.WithRawResponse.RemoveCoHost(
+		ctx,
+		request,
+		opts...,
+	)
+	if err != nil {
+		return nil, err
+	}
+	return response.Body, nil
+}
+
+// Starts a scheduled livestream, from an hour before its `scheduled_at`. The caller becomes its host, and members waiting for it join the live stream.
+//
+// Example:
+//
+//	request := &whopsdk.StartLivestreamsRequest{
+//	    ID: "id",
+//	}
+//	client.Livestreams.Start(
+//	    context.TODO(),
+//	    request,
+//	)
+func (c *Client) Start(
+	ctx context.Context,
+	request *whopsdk.StartLivestreamsRequest,
+	opts ...option.RequestOption,
+) (*whopsdk.Livestream, error) {
+	response, err := c.WithRawResponse.Start(
 		ctx,
 		request,
 		opts...,

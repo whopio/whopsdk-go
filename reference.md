@@ -27341,7 +27341,7 @@ client.LedgerAccounts.Retrieve(
 <dl>
 <dd>
 
-Lists the livestreams in an experience, live and ended, newest first.
+Lists livestreams, the one that went live most recently first. Set `order` to `scheduled_at` and `direction` to `asc` to list scheduled livestreams soonest first. Without authentication, send `experience_id` for a public experience.
 </dd>
 </dl>
 </dd>
@@ -27356,9 +27356,7 @@ Lists the livestreams in an experience, live and ended, newest first.
 <dd>
 
 ```go
-request := &whopsdk.ListLivestreamsRequest{
-    ExperienceID: "experience_id",
-}
+request := &whopsdk.ListLivestreamsRequest{}
 client.Livestreams.List(
     context.TODO(),
     request,
@@ -27377,7 +27375,7 @@ client.Livestreams.List(
 <dl>
 <dd>
 
-**experienceID:** `string` — ID of a livestreams experience, prefixed `exp_`.
+**experienceID:** `*string` — Only livestreams in this livestreams experience, prefixed `exp_`. Without it, lists livestreams in every livestreams experience the caller can access.
     
 </dd>
 </dl>
@@ -27393,7 +27391,31 @@ client.Livestreams.List(
 <dl>
 <dd>
 
-**recorded:** `*bool` — When `true`, only ended livestreams that were recorded, including recordings still processing. `false` or omitted lists every livestream.
+**recordingStatuses:** `*whopsdk.ListLivestreamsRequestRecordingStatusesItem` — Only livestreams whose `recording_status` is one of these.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**status:** `*whopsdk.ListLivestreamsRequestStatus` — Only livestreams with this `status`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**order:** `*whopsdk.ListLivestreamsRequestOrder` — The field to sort livestreams by. When `order` and `direction` are omitted, pinned livestreams keep their pinned order.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**direction:** `*whopsdk.ListLivestreamsRequestDirection` — Sort direction.
     
 </dd>
 </dl>
@@ -27429,6 +27451,107 @@ client.Livestreams.List(
     
 </dd>
 </dl>
+
+<dl>
+<dd>
+
+**includeTotalCount:** `*bool` — Set to `true` to return the number of matching results in `page_info.total_count`. Send `first=0` as well to return the count without any results.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**recorded:** `*bool` — Deprecated: send `status` set to `ended` with `recording_statuses` instead. When `true`, lists ended livestreams that were recorded, including recordings still processing.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.Livestreams.Create(request) -> *whopsdk.Livestream</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Goes live now, or schedules a livestream when you send `scheduled_at`. Going live starts a livestream hosted by you. Join it to get a token for your camera and microphone. When a scheduled livestream in the experience is due, going live starts that livestream. Members see a scheduled livestream as upcoming and get a reminder 15 minutes before `scheduled_at`. An experience can have up to 10 scheduled livestreams.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```go
+request := &whopsdk.CreateLivestreamsRequest{
+    ExperienceID: "exp_xxxxxxxxxxxxxx",
+    Title: "Ceramic coating walkthrough",
+}
+client.Livestreams.Create(
+    context.TODO(),
+    request,
+)
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**experienceID:** `string` — ID of the livestreams experience to go live or schedule the livestream in, prefixed `exp_`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**notifyMembers:** `*bool` — When `true`, members get a notification that the livestream is live. Defaults to `true`. Only for going live now, so you cannot send it with `scheduled_at`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**scheduledAt:** `*time.Time` — When the host plans to go live, as an ISO 8601 timestamp. Must be in the future and within one year. Leave it out to go live now.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**title:** `string` — Title members see before and during the livestream.
+    
+</dd>
+</dl>
 </dd>
 </dl>
 
@@ -27449,7 +27572,7 @@ client.Livestreams.List(
 <dl>
 <dd>
 
-Retrieves a livestream by ID, with a `recap` of the top moments AI picked from chat. Callers with the `livestream:moderate` permission also get the chat activity in its `recap`.
+Retrieves a livestream by ID, with a `recap` of the top moments AI picked from chat. Callers with the `livestream:moderate` permission also get the chat activity in its `recap`. Without authentication, retrieves a livestream in a public experience, without its `recap`.
 </dd>
 </dl>
 </dd>
@@ -27486,6 +27609,150 @@ client.Livestreams.Retrieve(
 <dd>
 
 **id:** `string` — Livestream ID, prefixed `lfeed_`.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.Livestreams.Delete(ID) -> *whopsdk.DeleteLivestreamsResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Deletes a livestream. Deleting a livestream that has not started cancels the members' reminder. Deleting an ended livestream deletes its recording. End a live livestream before you delete it.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```go
+request := &whopsdk.DeleteLivestreamsRequest{
+    ID: "id",
+}
+client.Livestreams.Delete(
+    context.TODO(),
+    request,
+)
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**id:** `string` — Livestream ID, prefixed `lfeed_`.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.Livestreams.Update(ID, request) -> *whopsdk.Livestream</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Updates a livestream's title and live reactions, or reschedules a livestream that has not started. Rescheduling moves the members' reminder to the new time. Co-hosts of a live livestream can turn live reactions on or off.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```go
+request := &whopsdk.UpdateLivestreamsRequest{
+    ID: "id",
+}
+client.Livestreams.Update(
+    context.TODO(),
+    request,
+)
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**id:** `string` — Livestream ID, prefixed `lfeed_`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**liveReactionsEnabled:** `*bool` — Whether viewers can send live reactions, the emoji that float over the video. Co-hosts can change it too.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**scheduledAt:** `*time.Time` — When the host plans to go live, as an ISO 8601 timestamp. Must be in the future and within one year. Only a livestream that has not started can change it.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**title:** `*string` — Title members see before and during the livestream.
     
 </dd>
 </dl>
@@ -27555,6 +27822,126 @@ client.Livestreams.AddCoHost(
 <dd>
 
 **userID:** `string` — User ID, prefixed `user_`. The user needs access to the livestream.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.Livestreams.End(ID) -> *whopsdk.Livestream</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Ends a live livestream. Everyone in it is disconnected, and the recording starts processing. The host or a team admin can end it. Ending a livestream that already ended changes nothing.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```go
+request := &whopsdk.EndLivestreamsRequest{
+    ID: "id",
+}
+client.Livestreams.End(
+    context.TODO(),
+    request,
+)
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**id:** `string` — Livestream ID, prefixed `lfeed_`.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.Livestreams.Notify(ID) -> *whopsdk.Livestream</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Sends members a notification that the livestream is live. Only the host can send it, once every 20 minutes.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```go
+request := &whopsdk.NotifyLivestreamsRequest{
+    ID: "id",
+}
+client.Livestreams.Notify(
+    context.TODO(),
+    request,
+)
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**id:** `string` — Livestream ID, prefixed `lfeed_`.
     
 </dd>
 </dl>
@@ -27700,6 +28087,74 @@ client.Livestreams.RemoveCoHost(
 <dd>
 
 **userID:** `string` — User ID, prefixed `user_`.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.Livestreams.Start(ID, request) -> *whopsdk.Livestream</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Starts a scheduled livestream, from an hour before its `scheduled_at`. The caller becomes its host, and members waiting for it join the live stream.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```go
+request := &whopsdk.StartLivestreamsRequest{
+    ID: "id",
+}
+client.Livestreams.Start(
+    context.TODO(),
+    request,
+)
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**id:** `string` — Livestream ID, prefixed `lfeed_`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**notifyMembers:** `*bool` — When `true`, members get a notification that the livestream is live. Defaults to `true`.
     
 </dd>
 </dl>
