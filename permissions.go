@@ -173,6 +173,9 @@ const (
 	PermissionActionDeveloperManageWebhook            PermissionAction = "developer:manage_webhook"
 	PermissionActionDeveloperUpdateApp                PermissionAction = "developer:update_app"
 	PermissionActionDeveloperUpdateAppAuthorization   PermissionAction = "developer:update_app_authorization"
+	PermissionActionDeviceBasicRead                   PermissionAction = "device:basic:read"
+	PermissionActionDeviceFulfill                     PermissionAction = "device:fulfill"
+	PermissionActionDeviceHeartbeat                   PermissionAction = "device:heartbeat"
 	PermissionActionDmsChannelManage                  PermissionAction = "dms:channel:manage"
 	PermissionActionDmsMessageManage                  PermissionAction = "dms:message:manage"
 	PermissionActionDmsRead                           PermissionAction = "dms:read"
@@ -619,6 +622,12 @@ func NewPermissionActionFromString(s string) (PermissionAction, error) {
 		return PermissionActionDeveloperUpdateApp, nil
 	case "developer:update_app_authorization":
 		return PermissionActionDeveloperUpdateAppAuthorization, nil
+	case "device:basic:read":
+		return PermissionActionDeviceBasicRead, nil
+	case "device:fulfill":
+		return PermissionActionDeviceFulfill, nil
+	case "device:heartbeat":
+		return PermissionActionDeviceHeartbeat, nil
 	case "dms:channel:manage":
 		return PermissionActionDmsChannelManage, nil
 	case "dms:message:manage":
