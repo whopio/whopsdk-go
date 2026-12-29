@@ -3293,6 +3293,7 @@ const (
 	RecommendedActionTypeCreateEmailAutomation               RecommendedActionType = "create_email_automation"
 	RecommendedActionTypeSendMessageBlast                    RecommendedActionType = "send_message_blast"
 	RecommendedActionTypeSendEmailBlast                      RecommendedActionType = "send_email_blast"
+	RecommendedActionTypeBlastCustomersForFeedback           RecommendedActionType = "blast_customers_for_feedback"
 	RecommendedActionTypeTestRevisedChatAutomation           RecommendedActionType = "test_revised_chat_automation"
 	RecommendedActionTypeTestRevisedEmailAutomation          RecommendedActionType = "test_revised_email_automation"
 	RecommendedActionTypeTestRevisedAutomation               RecommendedActionType = "test_revised_automation"
@@ -3346,6 +3347,8 @@ func NewRecommendedActionTypeFromString(s string) (RecommendedActionType, error)
 		return RecommendedActionTypeSendMessageBlast, nil
 	case "send_email_blast":
 		return RecommendedActionTypeSendEmailBlast, nil
+	case "blast_customers_for_feedback":
+		return RecommendedActionTypeBlastCustomersForFeedback, nil
 	case "test_revised_chat_automation":
 		return RecommendedActionTypeTestRevisedChatAutomation, nil
 	case "test_revised_email_automation":
