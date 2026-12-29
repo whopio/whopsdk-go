@@ -1948,6 +1948,14 @@ func TestSettersAdCampaign(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetEffectiveBudgetAmount", func(t *testing.T) {
+		obj := &AdCampaign{}
+		var fernTestValueEffectiveBudgetAmount *float64
+		obj.SetEffectiveBudgetAmount(fernTestValueEffectiveBudgetAmount)
+		assert.Equal(t, fernTestValueEffectiveBudgetAmount, obj.EffectiveBudgetAmount)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 	t.Run("SetEndsAt", func(t *testing.T) {
 		obj := &AdCampaign{}
 		var fernTestValueEndsAt *string
@@ -3282,6 +3290,39 @@ func TestGettersAdCampaign(t *testing.T) {
 			}
 		}()
 		_ = obj.GetDesiredCostPerResult() // Should return zero value
+	})
+
+	t.Run("GetEffectiveBudgetAmount", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AdCampaign{}
+		var expected *float64
+		obj.EffectiveBudgetAmount = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetEffectiveBudgetAmount(), "getter should return the property value")
+	})
+
+	t.Run("GetEffectiveBudgetAmount_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AdCampaign{}
+		obj.EffectiveBudgetAmount = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetEffectiveBudgetAmount(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetEffectiveBudgetAmount_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AdCampaign
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetEffectiveBudgetAmount() // Should return zero value
 	})
 
 	t.Run("GetEndsAt", func(t *testing.T) {
@@ -5333,6 +5374,37 @@ func TestSettersMarkExplicitAdCampaign(t *testing.T) {
 
 		// Act
 		obj.SetDesiredCostPerResult(fernTestValueDesiredCostPerResult)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetEffectiveBudgetAmount_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AdCampaign{}
+		var fernTestValueEffectiveBudgetAmount *float64
+
+		// Act
+		obj.SetEffectiveBudgetAmount(fernTestValueEffectiveBudgetAmount)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -9517,6 +9589,14 @@ func TestSettersPostAdCampaignPaymentFailedPayloadData(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetEffectiveBudgetAmount", func(t *testing.T) {
+		obj := &PostAdCampaignPaymentFailedPayloadData{}
+		var fernTestValueEffectiveBudgetAmount *float64
+		obj.SetEffectiveBudgetAmount(fernTestValueEffectiveBudgetAmount)
+		assert.Equal(t, fernTestValueEffectiveBudgetAmount, obj.EffectiveBudgetAmount)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 	t.Run("SetEndsAt", func(t *testing.T) {
 		obj := &PostAdCampaignPaymentFailedPayloadData{}
 		var fernTestValueEndsAt *string
@@ -10026,6 +10106,39 @@ func TestGettersPostAdCampaignPaymentFailedPayloadData(t *testing.T) {
 			}
 		}()
 		_ = obj.GetDesiredCostPerResult() // Should return zero value
+	})
+
+	t.Run("GetEffectiveBudgetAmount", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &PostAdCampaignPaymentFailedPayloadData{}
+		var expected *float64
+		obj.EffectiveBudgetAmount = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetEffectiveBudgetAmount(), "getter should return the property value")
+	})
+
+	t.Run("GetEffectiveBudgetAmount_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &PostAdCampaignPaymentFailedPayloadData{}
+		obj.EffectiveBudgetAmount = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetEffectiveBudgetAmount(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetEffectiveBudgetAmount_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *PostAdCampaignPaymentFailedPayloadData
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetEffectiveBudgetAmount() // Should return zero value
 	})
 
 	t.Run("GetEndsAt", func(t *testing.T) {
@@ -10798,6 +10911,37 @@ func TestSettersMarkExplicitPostAdCampaignPaymentFailedPayloadData(t *testing.T)
 
 		// Act
 		obj.SetDesiredCostPerResult(fernTestValueDesiredCostPerResult)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetEffectiveBudgetAmount_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &PostAdCampaignPaymentFailedPayloadData{}
+		var fernTestValueEffectiveBudgetAmount *float64
+
+		// Act
+		obj.SetEffectiveBudgetAmount(fernTestValueEffectiveBudgetAmount)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -11853,6 +11997,14 @@ func TestSettersPostAdCampaignUpdatedPayloadData(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetEffectiveBudgetAmount", func(t *testing.T) {
+		obj := &PostAdCampaignUpdatedPayloadData{}
+		var fernTestValueEffectiveBudgetAmount *float64
+		obj.SetEffectiveBudgetAmount(fernTestValueEffectiveBudgetAmount)
+		assert.Equal(t, fernTestValueEffectiveBudgetAmount, obj.EffectiveBudgetAmount)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 	t.Run("SetEndsAt", func(t *testing.T) {
 		obj := &PostAdCampaignUpdatedPayloadData{}
 		var fernTestValueEndsAt *string
@@ -12362,6 +12514,39 @@ func TestGettersPostAdCampaignUpdatedPayloadData(t *testing.T) {
 			}
 		}()
 		_ = obj.GetDesiredCostPerResult() // Should return zero value
+	})
+
+	t.Run("GetEffectiveBudgetAmount", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &PostAdCampaignUpdatedPayloadData{}
+		var expected *float64
+		obj.EffectiveBudgetAmount = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetEffectiveBudgetAmount(), "getter should return the property value")
+	})
+
+	t.Run("GetEffectiveBudgetAmount_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &PostAdCampaignUpdatedPayloadData{}
+		obj.EffectiveBudgetAmount = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetEffectiveBudgetAmount(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetEffectiveBudgetAmount_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *PostAdCampaignUpdatedPayloadData
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetEffectiveBudgetAmount() // Should return zero value
 	})
 
 	t.Run("GetEndsAt", func(t *testing.T) {
@@ -13134,6 +13319,37 @@ func TestSettersMarkExplicitPostAdCampaignUpdatedPayloadData(t *testing.T) {
 
 		// Act
 		obj.SetDesiredCostPerResult(fernTestValueDesiredCostPerResult)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetEffectiveBudgetAmount_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &PostAdCampaignUpdatedPayloadData{}
+		var fernTestValueEffectiveBudgetAmount *float64
+
+		// Act
+		obj.SetEffectiveBudgetAmount(fernTestValueEffectiveBudgetAmount)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -16487,6 +16703,7 @@ func TestRequiredNullableRoundTripAdCampaign(t *testing.T) {
 		"cost_per_unique_click",
 		"cost_per_viewed_content",
 		"delivery_schedule",
+		"effective_budget_amount",
 		"ends_at",
 		"frequency",
 		"next_schedule_change_at",
@@ -16511,7 +16728,7 @@ func TestRequiredNullableRoundTripAdCampaign(t *testing.T) {
 	t.Run("NullPreserved", func(t *testing.T) {
 		t.Parallel()
 		var obj AdCampaign
-		require.NoError(t, json.Unmarshal([]byte(`{"account":null,"budget_amount":null,"budget_amount_local":null,"budget_optimization":null,"budget_type":null,"cost_per_added_to_cart":null,"cost_per_completed_registration":null,"cost_per_contact":null,"cost_per_lead":null,"cost_per_purchase":null,"cost_per_result":null,"cost_per_schedule":null,"cost_per_submitted_application":null,"cost_per_unique_click":null,"cost_per_viewed_content":null,"delivery_schedule":null,"ends_at":null,"frequency":null,"next_schedule_change_at":null,"objective":null,"result_event":null,"result_event_name":null,"results":null,"spend_currency":null,"starts_at":null,"target_cost_per_result":null,"target_result_event":null,"unique_click_through_rate":null}`), &obj))
+		require.NoError(t, json.Unmarshal([]byte(`{"account":null,"budget_amount":null,"budget_amount_local":null,"budget_optimization":null,"budget_type":null,"cost_per_added_to_cart":null,"cost_per_completed_registration":null,"cost_per_contact":null,"cost_per_lead":null,"cost_per_purchase":null,"cost_per_result":null,"cost_per_schedule":null,"cost_per_submitted_application":null,"cost_per_unique_click":null,"cost_per_viewed_content":null,"delivery_schedule":null,"effective_budget_amount":null,"ends_at":null,"frequency":null,"next_schedule_change_at":null,"objective":null,"result_event":null,"result_event_name":null,"results":null,"spend_currency":null,"starts_at":null,"target_cost_per_result":null,"target_result_event":null,"unique_click_through_rate":null}`), &obj))
 		result := marshalToMap(t, &obj)
 		for _, key := range requiredNullableKeys {
 			value, ok := result[key]
@@ -16679,6 +16896,7 @@ func TestRequiredNullableRoundTripPostAdCampaignPaymentFailedPayloadData(t *test
 		"budget_optimization",
 		"budget_type",
 		"delivery_schedule",
+		"effective_budget_amount",
 		"ends_at",
 		"next_schedule_change_at",
 		"objective",
@@ -16697,7 +16915,7 @@ func TestRequiredNullableRoundTripPostAdCampaignPaymentFailedPayloadData(t *test
 	t.Run("NullPreserved", func(t *testing.T) {
 		t.Parallel()
 		var obj PostAdCampaignPaymentFailedPayloadData
-		require.NoError(t, json.Unmarshal([]byte(`{"account":null,"budget_amount":null,"budget_amount_local":null,"budget_optimization":null,"budget_type":null,"delivery_schedule":null,"ends_at":null,"next_schedule_change_at":null,"objective":null,"starts_at":null,"target_cost_per_result":null,"target_result_event":null}`), &obj))
+		require.NoError(t, json.Unmarshal([]byte(`{"account":null,"budget_amount":null,"budget_amount_local":null,"budget_optimization":null,"budget_type":null,"delivery_schedule":null,"effective_budget_amount":null,"ends_at":null,"next_schedule_change_at":null,"objective":null,"starts_at":null,"target_cost_per_result":null,"target_result_event":null}`), &obj))
 		result := marshalToMap(t, &obj)
 		for _, key := range requiredNullableKeys {
 			value, ok := result[key]
@@ -16776,6 +16994,7 @@ func TestRequiredNullableRoundTripPostAdCampaignUpdatedPayloadData(t *testing.T)
 		"budget_optimization",
 		"budget_type",
 		"delivery_schedule",
+		"effective_budget_amount",
 		"ends_at",
 		"next_schedule_change_at",
 		"objective",
@@ -16794,7 +17013,7 @@ func TestRequiredNullableRoundTripPostAdCampaignUpdatedPayloadData(t *testing.T)
 	t.Run("NullPreserved", func(t *testing.T) {
 		t.Parallel()
 		var obj PostAdCampaignUpdatedPayloadData
-		require.NoError(t, json.Unmarshal([]byte(`{"account":null,"budget_amount":null,"budget_amount_local":null,"budget_optimization":null,"budget_type":null,"delivery_schedule":null,"ends_at":null,"next_schedule_change_at":null,"objective":null,"starts_at":null,"target_cost_per_result":null,"target_result_event":null}`), &obj))
+		require.NoError(t, json.Unmarshal([]byte(`{"account":null,"budget_amount":null,"budget_amount_local":null,"budget_optimization":null,"budget_type":null,"delivery_schedule":null,"effective_budget_amount":null,"ends_at":null,"next_schedule_change_at":null,"objective":null,"starts_at":null,"target_cost_per_result":null,"target_result_event":null}`), &obj))
 		result := marshalToMap(t, &obj)
 		for _, key := range requiredNullableKeys {
 			value, ok := result[key]
