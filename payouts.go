@@ -95,7 +95,7 @@ type CreatePayoutsRequest struct {
 	PlatformCoversFees *bool `json:"platform_covers_fees,omitempty" url:"-"`
 	// Required server-signed token from POST /payouts/quotes, matching this payout's owner, method, amount, currency and speed. Submit before expiry. For an uncertain payout, retry with the original token and Idempotency-Key to recover the existing payout.
 	QuoteToken string `json:"quote_token" url:"-"`
-	// How fast the funds should arrive. `instant` is only accepted when the account and payout method are eligible; otherwise the payout is rejected.
+	// How fast the funds should arrive. `instant` is only accepted when the account and payout method are eligible. Otherwise, the payout is rejected. A US bank account saved once can be paid at either speed: `standard` goes over ACH and `instant` over RTP, which the bank must support.
 	Speed *CreatePayoutsRequestSpeed `json:"speed,omitempty" url:"-"`
 	// Payment description sent with the payout, such as an invoice number or what it pays for. Must be 5-80 printable ASCII characters (letters, digits, spaces and punctuation); Whop sends it in upper case. Not all countries and banks show it on the recipient's statement, and it is not the sender name. Set this value when creating the quote; the payout request may omit it but cannot add or change it.
 	StatementDescriptor *string `json:"statement_descriptor,omitempty" url:"-"`
@@ -255,7 +255,7 @@ type CreateQuotePayoutsRequest struct {
 	PlatformCoversFees *bool `json:"platform_covers_fees,omitempty" url:"-"`
 	// The amount the recipient should receive, with fees added on top. When the payout method pays out in `currency`, the quote's `destination_amount` covers it; otherwise its `net_amount` does. With `payment_method_id`, the card charge is set so the quote's `net_amount` is exactly this amount, or the quote is refused. Provide exactly one of `amount` or `recipient_amount`.
 	RecipientAmount *float64 `json:"recipient_amount,omitempty" url:"-"`
-	// How fast the funds should arrive.
+	// How fast the funds should arrive. A US bank account saved once can be paid at either speed: `standard` goes over ACH and `instant` over RTP, which the bank must support.
 	Speed *CreateQuotePayoutsRequestSpeed `json:"speed,omitempty" url:"-"`
 	// Payment description sent with the payout, such as an invoice number or what it pays for. Must be 5-80 printable ASCII characters (letters, digits, spaces and punctuation); Whop sends it in upper case. Not all countries and banks show it on the recipient's statement, and it is not the sender name. Omit or pass `null` to use the default descriptor.
 	StatementDescriptor *string `json:"statement_descriptor,omitempty" url:"-"`
@@ -953,7 +953,7 @@ type CancelPayoutsResponse struct {
 	// Free-form notes attached by the payout creator, or `null` when none were provided. Maximum 255 characters.
 	Notes  *string                     `json:"notes,omitempty" url:"notes,omitempty"`
 	Object CancelPayoutsResponseObject `json:"object" url:"object"`
-	// Name of the entity processing the payout.
+	// Display name of the payout rail this payout used, such as `ACH Bank Deposit`. It can differ from the saved payout method's rail when a US bank account is paid at its other speed.
 	PayerName *string `json:"payer_name,omitempty" url:"payer_name,omitempty"`
 	// The saved payout method used. Requires payout:destination:read; null without it.
 	PayoutMethod *CancelPayoutsResponsePayoutMethod `json:"payout_method,omitempty" url:"payout_method,omitempty"`
@@ -2240,7 +2240,7 @@ func (c CancelPayoutsResponseStatus) Ptr() *CancelPayoutsResponseStatus {
 	return &c
 }
 
-// How fast the funds should arrive. `instant` is only accepted when the account and payout method are eligible; otherwise the payout is rejected.
+// How fast the funds should arrive. `instant` is only accepted when the account and payout method are eligible. Otherwise, the payout is rejected. A US bank account saved once can be paid at either speed: `standard` goes over ACH and `instant` over RTP, which the bank must support.
 type CreatePayoutsRequestSpeed string
 
 const (
@@ -2346,7 +2346,7 @@ type CreatePayoutsResponse struct {
 	// Free-form notes attached by the payout creator, or `null` when none were provided. Maximum 255 characters.
 	Notes  *string                     `json:"notes,omitempty" url:"notes,omitempty"`
 	Object CreatePayoutsResponseObject `json:"object" url:"object"`
-	// Name of the entity processing the payout. Null until the payout settles.
+	// Display name of the payout rail this payout used, such as `ACH Bank Deposit`. Null until the payout settles.
 	PayerName *string `json:"payer_name,omitempty" url:"payer_name,omitempty"`
 	// The saved payout method used. Requires payout:destination:read; null without it.
 	PayoutMethod *CreatePayoutsResponsePayoutMethod `json:"payout_method,omitempty" url:"payout_method,omitempty"`
@@ -3633,7 +3633,7 @@ func (c CreatePayoutsResponseStatus) Ptr() *CreatePayoutsResponseStatus {
 	return &c
 }
 
-// How fast the funds should arrive.
+// How fast the funds should arrive. A US bank account saved once can be paid at either speed: `standard` goes over ACH and `instant` over RTP, which the bank must support.
 type CreateQuotePayoutsRequestSpeed string
 
 const (
@@ -4624,7 +4624,7 @@ type ListPayoutsResponseDataItem struct {
 	// Free-form notes attached by the payout creator, or `null` when none were provided. Maximum 255 characters.
 	Notes  *string                           `json:"notes,omitempty" url:"notes,omitempty"`
 	Object ListPayoutsResponseDataItemObject `json:"object" url:"object"`
-	// Name of the entity processing the payout.
+	// Display name of the payout rail this payout used, such as `ACH Bank Deposit`. It can differ from the saved payout method's rail when a US bank account is paid at its other speed.
 	PayerName *string `json:"payer_name,omitempty" url:"payer_name,omitempty"`
 	// The saved payout method used. Requires payout:destination:read; null without it.
 	PayoutMethod *ListPayoutsResponseDataItemPayoutMethod `json:"payout_method,omitempty" url:"payout_method,omitempty"`
@@ -6387,7 +6387,7 @@ type PostPayoutCreatedPayloadData struct {
 	// Free-form notes attached by the payout creator, or `null` when none were provided. Maximum 255 characters.
 	Notes  *string                            `json:"notes,omitempty" url:"notes,omitempty"`
 	Object PostPayoutCreatedPayloadDataObject `json:"object" url:"object"`
-	// Name of the entity processing the payout.
+	// Display name of the payout rail this payout used, such as `ACH Bank Deposit`. It can differ from the saved payout method's rail when a US bank account is paid at its other speed.
 	PayerName *string `json:"payer_name,omitempty" url:"payer_name,omitempty"`
 	// The saved payout method used. Requires payout:destination:read; null without it.
 	PayoutMethod *PostPayoutCreatedPayloadDataPayoutMethod `json:"payout_method,omitempty" url:"payout_method,omitempty"`
@@ -7999,7 +7999,7 @@ type PostPayoutMethodCreatedPayloadData struct {
 	FeeStructure *PostPayoutMethodCreatedPayloadDataFeeStructure `json:"fee_structure,omitempty" url:"fee_structure,omitempty"`
 	// Payout method ID.
 	ID string `json:"id" url:"id"`
-	// Why instant delivery is unavailable. `new_payout_method_hold` means the payout method is within its initial instant delivery hold. `minimum_crypto_sales_not_met` means the account has not reached the sales requirement for instant cryptocurrency payouts. `null` means neither restriction applies.
+	// Why instant delivery is unavailable. `new_payout_method_hold` means the payout method was added less than 48 hours ago. `minimum_crypto_sales_not_met` means the account has not reached the sales requirement for instant cryptocurrency payouts. `null` means neither restriction applies.
 	InstantUnavailableReason *PostPayoutMethodCreatedPayloadDataInstantUnavailableReason `json:"instant_unavailable_reason,omitempty" url:"instant_unavailable_reason,omitempty"`
 	// Name of the bank or institution receiving payouts.
 	InstitutionName *string `json:"institution_name,omitempty" url:"institution_name,omitempty"`
@@ -8737,7 +8737,7 @@ func (p *PostPayoutMethodCreatedPayloadDataFeeStructure) String() string {
 	return fmt.Sprintf("%#v", p)
 }
 
-// Why instant delivery is unavailable. `new_payout_method_hold` means the payout method is within its initial instant delivery hold. `minimum_crypto_sales_not_met` means the account has not reached the sales requirement for instant cryptocurrency payouts. `null` means neither restriction applies.
+// Why instant delivery is unavailable. `new_payout_method_hold` means the payout method was added less than 48 hours ago. `minimum_crypto_sales_not_met` means the account has not reached the sales requirement for instant cryptocurrency payouts. `null` means neither restriction applies.
 type PostPayoutMethodCreatedPayloadDataInstantUnavailableReason string
 
 const (
@@ -8808,7 +8808,7 @@ type PostPayoutMethodCreatedPayloadDataQuote struct {
 	ExchangeRate float64 `json:"exchange_rate" url:"exchange_rate"`
 	// Instant-delivery estimate. Null if the method does not support instant delivery, instant delivery is unavailable for the account, or the amount does not cover the fee.
 	Instant *PostPayoutMethodCreatedPayloadDataQuoteInstant `json:"instant,omitempty" url:"instant,omitempty"`
-	// Why instant delivery is unavailable. `new_payout_method_hold` means the payout method is within its initial instant delivery hold. `minimum_crypto_sales_not_met` means the account has not reached the sales requirement for instant cryptocurrency payouts. `null` means neither restriction applies.
+	// Why instant delivery is unavailable. `new_payout_method_hold` means the payout method was added less than 48 hours ago. `minimum_crypto_sales_not_met` means the account has not reached the sales requirement for instant cryptocurrency payouts. `null` means neither restriction applies.
 	InstantUnavailableReason *PostPayoutMethodCreatedPayloadDataQuoteInstantUnavailableReason `json:"instant_unavailable_reason,omitempty" url:"instant_unavailable_reason,omitempty"`
 	// Maximum payout amount for this method, in the payout currency.
 	MaxLimit *float64 `json:"max_limit,omitempty" url:"max_limit,omitempty"`
@@ -9106,7 +9106,7 @@ func (p *PostPayoutMethodCreatedPayloadDataQuoteInstant) String() string {
 	return fmt.Sprintf("%#v", p)
 }
 
-// Why instant delivery is unavailable. `new_payout_method_hold` means the payout method is within its initial instant delivery hold. `minimum_crypto_sales_not_met` means the account has not reached the sales requirement for instant cryptocurrency payouts. `null` means neither restriction applies.
+// Why instant delivery is unavailable. `new_payout_method_hold` means the payout method was added less than 48 hours ago. `minimum_crypto_sales_not_met` means the account has not reached the sales requirement for instant cryptocurrency payouts. `null` means neither restriction applies.
 type PostPayoutMethodCreatedPayloadDataQuoteInstantUnavailableReason string
 
 const (
@@ -10034,7 +10034,7 @@ type PostPayoutReversedPayloadData struct {
 	// Free-form notes attached by the payout creator, or `null` when none were provided. Maximum 255 characters.
 	Notes  *string                             `json:"notes,omitempty" url:"notes,omitempty"`
 	Object PostPayoutReversedPayloadDataObject `json:"object" url:"object"`
-	// Name of the entity processing the payout.
+	// Display name of the payout rail this payout used, such as `ACH Bank Deposit`. It can differ from the saved payout method's rail when a US bank account is paid at its other speed.
 	PayerName *string `json:"payer_name,omitempty" url:"payer_name,omitempty"`
 	// The saved payout method used. Requires payout:destination:read; null without it.
 	PayoutMethod *PostPayoutReversedPayloadDataPayoutMethod `json:"payout_method,omitempty" url:"payout_method,omitempty"`
@@ -11670,7 +11670,7 @@ type PostPayoutUpdatedPayloadData struct {
 	// Free-form notes attached by the payout creator, or `null` when none were provided. Maximum 255 characters.
 	Notes  *string                            `json:"notes,omitempty" url:"notes,omitempty"`
 	Object PostPayoutUpdatedPayloadDataObject `json:"object" url:"object"`
-	// Name of the entity processing the payout.
+	// Display name of the payout rail this payout used, such as `ACH Bank Deposit`. It can differ from the saved payout method's rail when a US bank account is paid at its other speed.
 	PayerName *string `json:"payer_name,omitempty" url:"payer_name,omitempty"`
 	// The saved payout method used. Requires payout:destination:read; null without it.
 	PayoutMethod *PostPayoutUpdatedPayloadDataPayoutMethod `json:"payout_method,omitempty" url:"payout_method,omitempty"`
@@ -13072,7 +13072,7 @@ type RetrievePayoutsResponse struct {
 	// Free-form notes attached by the payout creator, or `null` when none were provided. Maximum 255 characters.
 	Notes  *string                       `json:"notes,omitempty" url:"notes,omitempty"`
 	Object RetrievePayoutsResponseObject `json:"object" url:"object"`
-	// Name of the entity processing the payout.
+	// Display name of the payout rail this payout used, such as `ACH Bank Deposit`. It can differ from the saved payout method's rail when a US bank account is paid at its other speed.
 	PayerName *string `json:"payer_name,omitempty" url:"payer_name,omitempty"`
 	// Payout method display details. The nickname requires payout:destination:read on the owning ledger; otherwise it is null.
 	PayoutMethod *RetrievePayoutsResponsePayoutMethod `json:"payout_method,omitempty" url:"payout_method,omitempty"`

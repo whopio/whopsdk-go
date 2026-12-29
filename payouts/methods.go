@@ -664,7 +664,7 @@ type CreateMethodsResponse struct {
 	FeeStructure map[string]any `json:"fee_structure,omitempty" url:"fee_structure,omitempty"`
 	// Payout method ID, usable as payout_method_id on POST /payouts.
 	ID string `json:"id" url:"id"`
-	// Why instant delivery is unavailable. `new_payout_method_hold` means the payout method is within its initial instant delivery hold. `minimum_crypto_sales_not_met` means the account has not reached the sales requirement for instant cryptocurrency payouts. `null` means neither restriction applies.
+	// Why instant delivery is unavailable. `new_payout_method_hold` means the payout method was added less than 48 hours ago. `minimum_crypto_sales_not_met` means the account has not reached the sales requirement for instant cryptocurrency payouts. `null` means neither restriction applies.
 	InstantUnavailableReason *CreateMethodsResponseInstantUnavailableReason `json:"instant_unavailable_reason,omitempty" url:"instant_unavailable_reason,omitempty"`
 	InstitutionName          *string                                        `json:"institution_name,omitempty" url:"institution_name,omitempty"`
 	// Whether this method is a copy of one saved on another of the payer's accounts.
@@ -1146,7 +1146,7 @@ func (c CreateMethodsResponseBankVerificationState) Ptr() *CreateMethodsResponse
 	return &c
 }
 
-// Why instant delivery is unavailable. `new_payout_method_hold` means the payout method is within its initial instant delivery hold. `minimum_crypto_sales_not_met` means the account has not reached the sales requirement for instant cryptocurrency payouts. `null` means neither restriction applies.
+// Why instant delivery is unavailable. `new_payout_method_hold` means the payout method was added less than 48 hours ago. `minimum_crypto_sales_not_met` means the account has not reached the sales requirement for instant cryptocurrency payouts. `null` means neither restriction applies.
 type CreateMethodsResponseInstantUnavailableReason string
 
 const (
@@ -1943,7 +1943,7 @@ type ListMethodsResponseDataItem struct {
 	FeeStructure *ListMethodsResponseDataItemFeeStructure `json:"fee_structure,omitempty" url:"fee_structure,omitempty"`
 	// Payout method ID.
 	ID string `json:"id" url:"id"`
-	// Why instant delivery is unavailable. `new_payout_method_hold` means the payout method is within its initial instant delivery hold. `minimum_crypto_sales_not_met` means the account has not reached the sales requirement for instant cryptocurrency payouts. `null` means neither restriction applies.
+	// Why instant delivery is unavailable. `new_payout_method_hold` means the payout method was added less than 48 hours ago. `minimum_crypto_sales_not_met` means the account has not reached the sales requirement for instant cryptocurrency payouts. `null` means neither restriction applies.
 	InstantUnavailableReason *ListMethodsResponseDataItemInstantUnavailableReason `json:"instant_unavailable_reason,omitempty" url:"instant_unavailable_reason,omitempty"`
 	// Name of the bank or institution receiving payouts.
 	InstitutionName *string `json:"institution_name,omitempty" url:"institution_name,omitempty"`
@@ -2681,7 +2681,7 @@ func (l *ListMethodsResponseDataItemFeeStructure) String() string {
 	return fmt.Sprintf("%#v", l)
 }
 
-// Why instant delivery is unavailable. `new_payout_method_hold` means the payout method is within its initial instant delivery hold. `minimum_crypto_sales_not_met` means the account has not reached the sales requirement for instant cryptocurrency payouts. `null` means neither restriction applies.
+// Why instant delivery is unavailable. `new_payout_method_hold` means the payout method was added less than 48 hours ago. `minimum_crypto_sales_not_met` means the account has not reached the sales requirement for instant cryptocurrency payouts. `null` means neither restriction applies.
 type ListMethodsResponseDataItemInstantUnavailableReason string
 
 const (
@@ -2752,7 +2752,7 @@ type ListMethodsResponseDataItemQuote struct {
 	ExchangeRate float64 `json:"exchange_rate" url:"exchange_rate"`
 	// Instant-delivery estimate. Null if the method does not support instant delivery, instant delivery is unavailable for the account, or the amount does not cover the fee.
 	Instant *ListMethodsResponseDataItemQuoteInstant `json:"instant,omitempty" url:"instant,omitempty"`
-	// Why instant delivery is unavailable. `new_payout_method_hold` means the payout method is within its initial instant delivery hold. `minimum_crypto_sales_not_met` means the account has not reached the sales requirement for instant cryptocurrency payouts. `null` means neither restriction applies.
+	// Why instant delivery is unavailable. `new_payout_method_hold` means the payout method was added less than 48 hours ago. `minimum_crypto_sales_not_met` means the account has not reached the sales requirement for instant cryptocurrency payouts. `null` means neither restriction applies.
 	InstantUnavailableReason *ListMethodsResponseDataItemQuoteInstantUnavailableReason `json:"instant_unavailable_reason,omitempty" url:"instant_unavailable_reason,omitempty"`
 	// Maximum payout amount for this method, in the payout currency.
 	MaxLimit *float64 `json:"max_limit,omitempty" url:"max_limit,omitempty"`
@@ -3050,7 +3050,7 @@ func (l *ListMethodsResponseDataItemQuoteInstant) String() string {
 	return fmt.Sprintf("%#v", l)
 }
 
-// Why instant delivery is unavailable. `new_payout_method_hold` means the payout method is within its initial instant delivery hold. `minimum_crypto_sales_not_met` means the account has not reached the sales requirement for instant cryptocurrency payouts. `null` means neither restriction applies.
+// Why instant delivery is unavailable. `new_payout_method_hold` means the payout method was added less than 48 hours ago. `minimum_crypto_sales_not_met` means the account has not reached the sales requirement for instant cryptocurrency payouts. `null` means neither restriction applies.
 type ListMethodsResponseDataItemQuoteInstantUnavailableReason string
 
 const (
@@ -4779,7 +4779,7 @@ type UpdateMethodsResponse struct {
 	FeeStructure map[string]any `json:"fee_structure,omitempty" url:"fee_structure,omitempty"`
 	// Payout method ID, prefixed `potk_`.
 	ID string `json:"id" url:"id"`
-	// Why instant delivery is unavailable. `new_payout_method_hold` means the payout method is within its initial instant delivery hold. `minimum_crypto_sales_not_met` means the account has not reached the sales requirement for instant cryptocurrency payouts. `null` means neither restriction applies.
+	// Why instant delivery is unavailable. `new_payout_method_hold` means the payout method was added less than 48 hours ago. `minimum_crypto_sales_not_met` means the account has not reached the sales requirement for instant cryptocurrency payouts. `null` means neither restriction applies.
 	InstantUnavailableReason *UpdateMethodsResponseInstantUnavailableReason `json:"instant_unavailable_reason,omitempty" url:"instant_unavailable_reason,omitempty"`
 	InstitutionName          *string                                        `json:"institution_name,omitempty" url:"institution_name,omitempty"`
 	// Whether this method is a copy of one saved on another of the payer's accounts.
@@ -5261,7 +5261,7 @@ func (u UpdateMethodsResponseBankVerificationState) Ptr() *UpdateMethodsResponse
 	return &u
 }
 
-// Why instant delivery is unavailable. `new_payout_method_hold` means the payout method is within its initial instant delivery hold. `minimum_crypto_sales_not_met` means the account has not reached the sales requirement for instant cryptocurrency payouts. `null` means neither restriction applies.
+// Why instant delivery is unavailable. `new_payout_method_hold` means the payout method was added less than 48 hours ago. `minimum_crypto_sales_not_met` means the account has not reached the sales requirement for instant cryptocurrency payouts. `null` means neither restriction applies.
 type UpdateMethodsResponseInstantUnavailableReason string
 
 const (
