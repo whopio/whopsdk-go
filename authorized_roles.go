@@ -115,7 +115,7 @@ var (
 )
 
 type ListAuthorizedRolesRequest struct {
-	// Only roles on this account, prefixed `biz_`. Without it, lists the roles of every account whose team the caller can see.
+	// Only roles on this account, prefixed `biz_`. Without it, lists the roles of every account whose team the caller can see. An account API key lists its own account's.
 	AccountID *string `json:"-" url:"account_id,omitempty"`
 	// Number of results to return from the start of the range.
 	First *int `json:"-" url:"first,omitempty"`

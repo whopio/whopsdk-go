@@ -2254,7 +2254,7 @@ var createAPIKeysRequestPermissionsNullableFields = map[string]*big.Int{
 type CreateAPIKeysRequestPermissions struct {
 	// Explicit permission statements. Required unless `system_role` is set.
 	Statements []*CreateAPIKeysRequestPermissionsStatementsItem `json:"statements,omitempty" url:"statements,omitempty"`
-	// A system role to inherit permissions from. Only Account API keys can use a system role.
+	// A system role to inherit permissions from. Only Account API keys can use a system role. A key never inherits `authorized_role:manage`: to grant it, list the key's permissions in `statements`.
 	SystemRole *CreateAPIKeysRequestPermissionsSystemRole `json:"system_role,omitempty" url:"system_role,omitempty"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
@@ -2478,7 +2478,7 @@ func (c *CreateAPIKeysRequestPermissionsStatementsItem) String() string {
 	return fmt.Sprintf("%#v", c)
 }
 
-// A system role to inherit permissions from. Only Account API keys can use a system role.
+// A system role to inherit permissions from. Only Account API keys can use a system role. A key never inherits `authorized_role:manage`: to grant it, list the key's permissions in `statements`.
 type CreateAPIKeysRequestPermissionsSystemRole string
 
 const (
@@ -3694,7 +3694,7 @@ var updateAPIKeysRequestPermissionsNullableFields = map[string]*big.Int{
 type UpdateAPIKeysRequestPermissions struct {
 	// Explicit permission statements. Required unless `system_role` is set.
 	Statements []*UpdateAPIKeysRequestPermissionsStatementsItem `json:"statements,omitempty" url:"statements,omitempty"`
-	// A system role to inherit permissions from. Only Account API keys can use a system role.
+	// A system role to inherit permissions from. Only Account API keys can use a system role. A key never inherits `authorized_role:manage`: to grant it, list the key's permissions in `statements`.
 	SystemRole *UpdateAPIKeysRequestPermissionsSystemRole `json:"system_role,omitempty" url:"system_role,omitempty"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
@@ -3918,7 +3918,7 @@ func (u *UpdateAPIKeysRequestPermissionsStatementsItem) String() string {
 	return fmt.Sprintf("%#v", u)
 }
 
-// A system role to inherit permissions from. Only Account API keys can use a system role.
+// A system role to inherit permissions from. Only Account API keys can use a system role. A key never inherits `authorized_role:manage`: to grant it, list the key's permissions in `statements`.
 type UpdateAPIKeysRequestPermissionsSystemRole string
 
 const (
