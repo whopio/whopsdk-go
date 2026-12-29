@@ -3337,14 +3337,18 @@ func (d DomainPixelAuditFixActionType) Ptr() *DomainPixelAuditFixActionType {
 type DomainPixelAuditFixKindsItem string
 
 const (
-	DomainPixelAuditFixKindsItemTracking    DomainPixelAuditFixKindsItem = "tracking"
-	DomainPixelAuditFixKindsItemGoal        DomainPixelAuditFixKindsItem = "goal"
-	DomainPixelAuditFixKindsItemLandingPage DomainPixelAuditFixKindsItem = "landing_page"
-	DomainPixelAuditFixKindsItemBudget      DomainPixelAuditFixKindsItem = "budget"
-	DomainPixelAuditFixKindsItemSettings    DomainPixelAuditFixKindsItem = "settings"
-	DomainPixelAuditFixKindsItemDelivery    DomainPixelAuditFixKindsItem = "delivery"
-	DomainPixelAuditFixKindsItemCreative    DomainPixelAuditFixKindsItem = "creative"
-	DomainPixelAuditFixKindsItemOther       DomainPixelAuditFixKindsItem = "other"
+	DomainPixelAuditFixKindsItemTracking     DomainPixelAuditFixKindsItem = "tracking"
+	DomainPixelAuditFixKindsItemGoal         DomainPixelAuditFixKindsItem = "goal"
+	DomainPixelAuditFixKindsItemLandingPage  DomainPixelAuditFixKindsItem = "landing_page"
+	DomainPixelAuditFixKindsItemBudget       DomainPixelAuditFixKindsItem = "budget"
+	DomainPixelAuditFixKindsItemOffer        DomainPixelAuditFixKindsItem = "offer"
+	DomainPixelAuditFixKindsItemSettings     DomainPixelAuditFixKindsItem = "settings"
+	DomainPixelAuditFixKindsItemCostTarget   DomainPixelAuditFixKindsItem = "cost_target"
+	DomainPixelAuditFixKindsItemNetworkCopy  DomainPixelAuditFixKindsItem = "network_copy"
+	DomainPixelAuditFixKindsItemCopyDelivery DomainPixelAuditFixKindsItem = "copy_delivery"
+	DomainPixelAuditFixKindsItemDelivery     DomainPixelAuditFixKindsItem = "delivery"
+	DomainPixelAuditFixKindsItemCreative     DomainPixelAuditFixKindsItem = "creative"
+	DomainPixelAuditFixKindsItemOther        DomainPixelAuditFixKindsItem = "other"
 )
 
 func NewDomainPixelAuditFixKindsItemFromString(s string) (DomainPixelAuditFixKindsItem, error) {
@@ -3357,8 +3361,16 @@ func NewDomainPixelAuditFixKindsItemFromString(s string) (DomainPixelAuditFixKin
 		return DomainPixelAuditFixKindsItemLandingPage, nil
 	case "budget":
 		return DomainPixelAuditFixKindsItemBudget, nil
+	case "offer":
+		return DomainPixelAuditFixKindsItemOffer, nil
 	case "settings":
 		return DomainPixelAuditFixKindsItemSettings, nil
+	case "cost_target":
+		return DomainPixelAuditFixKindsItemCostTarget, nil
+	case "network_copy":
+		return DomainPixelAuditFixKindsItemNetworkCopy, nil
+	case "copy_delivery":
+		return DomainPixelAuditFixKindsItemCopyDelivery, nil
 	case "delivery":
 		return DomainPixelAuditFixKindsItemDelivery, nil
 	case "creative":

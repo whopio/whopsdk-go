@@ -18087,11 +18087,39 @@ func TestEnumDomainPixelAuditFixKindsItem(t *testing.T) {
 		assert.Equal(t, DomainPixelAuditFixKindsItem("budget"), val, "enum value should match expected wire value")
 	})
 
+	t.Run("NewFromString_offer", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewDomainPixelAuditFixKindsItemFromString("offer")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, DomainPixelAuditFixKindsItem("offer"), val, "enum value should match expected wire value")
+	})
+
 	t.Run("NewFromString_settings", func(t *testing.T) {
 		t.Parallel()
 		val, err := NewDomainPixelAuditFixKindsItemFromString("settings")
 		assert.NoError(t, err, "valid enum value should not return error")
 		assert.Equal(t, DomainPixelAuditFixKindsItem("settings"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_cost_target", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewDomainPixelAuditFixKindsItemFromString("cost_target")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, DomainPixelAuditFixKindsItem("cost_target"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_network_copy", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewDomainPixelAuditFixKindsItemFromString("network_copy")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, DomainPixelAuditFixKindsItem("network_copy"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_copy_delivery", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewDomainPixelAuditFixKindsItemFromString("copy_delivery")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, DomainPixelAuditFixKindsItem("copy_delivery"), val, "enum value should match expected wire value")
 	})
 
 	t.Run("NewFromString_delivery", func(t *testing.T) {
