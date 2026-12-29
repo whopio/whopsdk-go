@@ -5002,41 +5002,42 @@ var (
 	accountPreferencesFieldAdsSchedulingTimezone                   = big.NewInt(1 << 4)
 	accountPreferencesFieldAdsTripleWhaleIntegration               = big.NewInt(1 << 5)
 	accountPreferencesFieldAffiliateProgram                        = big.NewInt(1 << 6)
-	accountPreferencesFieldAppleIapFeePayer                        = big.NewInt(1 << 7)
-	accountPreferencesFieldCancellationEmails                      = big.NewInt(1 << 8)
-	accountPreferencesFieldCardApplicationImageAccountID           = big.NewInt(1 << 9)
-	accountPreferencesFieldCardApplicationImageURL                 = big.NewInt(1 << 10)
-	accountPreferencesFieldCardPresentEnabled                      = big.NewInt(1 << 11)
-	accountPreferencesFieldCardSurcharge                           = big.NewInt(1 << 12)
-	accountPreferencesFieldCardsAutoTopUp                          = big.NewInt(1 << 13)
-	accountPreferencesFieldCardsNotifications                      = big.NewInt(1 << 14)
-	accountPreferencesFieldCoversSubaccountNegativeBalances        = big.NewInt(1 << 15)
-	accountPreferencesFieldCustomerTracking                        = big.NewInt(1 << 16)
-	accountPreferencesFieldDisputeAlertAutoRefundLocked            = big.NewInt(1 << 17)
-	accountPreferencesFieldDisputeAlertAutoRefundMinimumUsd        = big.NewInt(1 << 18)
-	accountPreferencesFieldDisputeAlertAutoRefundThresholdUsd      = big.NewInt(1 << 19)
-	accountPreferencesFieldDisputeFighterEnabled                   = big.NewInt(1 << 20)
-	accountPreferencesFieldDisputeInsurance                        = big.NewInt(1 << 21)
-	accountPreferencesFieldEconomicIntelligence                    = big.NewInt(1 << 22)
-	accountPreferencesFieldEconomicIntelligenceAutoRenew           = big.NewInt(1 << 23)
-	accountPreferencesFieldEconomicIntelligenceEndsAt              = big.NewInt(1 << 24)
-	accountPreferencesFieldEconomicIntelligenceFeePercentage       = big.NewInt(1 << 25)
-	accountPreferencesFieldEconomicIntelligenceFirstRenewalAt      = big.NewInt(1 << 26)
-	accountPreferencesFieldEconomicIntelligenceOffers              = big.NewInt(1 << 27)
-	accountPreferencesFieldEconomicIntelligencePreviousPeriod      = big.NewInt(1 << 28)
-	accountPreferencesFieldFailedPaymentEmails                     = big.NewInt(1 << 29)
-	accountPreferencesFieldFeedbackOptions                         = big.NewInt(1 << 30)
-	accountPreferencesFieldInvoiceReminderEmails                   = big.NewInt(1 << 31)
-	accountPreferencesFieldMerchantOfRecord                        = big.NewInt(1 << 32)
-	accountPreferencesFieldOffSessionPaymentRules                  = big.NewInt(1 << 33)
-	accountPreferencesFieldPosReceipt                              = big.NewInt(1 << 34)
-	accountPreferencesFieldPreferredSettlementCurrency             = big.NewInt(1 << 35)
-	accountPreferencesFieldPreferredSettlementCurrencyChangeableAt = big.NewInt(1 << 36)
-	accountPreferencesFieldRenewalReminderEmails                   = big.NewInt(1 << 37)
-	accountPreferencesFieldReviewRequestEmails                     = big.NewInt(1 << 38)
-	accountPreferencesFieldSubaccountNotifications                 = big.NewInt(1 << 39)
-	accountPreferencesFieldSubaccountTeamViewOnly                  = big.NewInt(1 << 40)
-	accountPreferencesFieldSubscriptionFailureBehavior             = big.NewInt(1 << 41)
+	accountPreferencesFieldAllowDisabledCardBrandsOnRebills        = big.NewInt(1 << 7)
+	accountPreferencesFieldAppleIapFeePayer                        = big.NewInt(1 << 8)
+	accountPreferencesFieldCancellationEmails                      = big.NewInt(1 << 9)
+	accountPreferencesFieldCardApplicationImageAccountID           = big.NewInt(1 << 10)
+	accountPreferencesFieldCardApplicationImageURL                 = big.NewInt(1 << 11)
+	accountPreferencesFieldCardPresentEnabled                      = big.NewInt(1 << 12)
+	accountPreferencesFieldCardSurcharge                           = big.NewInt(1 << 13)
+	accountPreferencesFieldCardsAutoTopUp                          = big.NewInt(1 << 14)
+	accountPreferencesFieldCardsNotifications                      = big.NewInt(1 << 15)
+	accountPreferencesFieldCoversSubaccountNegativeBalances        = big.NewInt(1 << 16)
+	accountPreferencesFieldCustomerTracking                        = big.NewInt(1 << 17)
+	accountPreferencesFieldDisputeAlertAutoRefundLocked            = big.NewInt(1 << 18)
+	accountPreferencesFieldDisputeAlertAutoRefundMinimumUsd        = big.NewInt(1 << 19)
+	accountPreferencesFieldDisputeAlertAutoRefundThresholdUsd      = big.NewInt(1 << 20)
+	accountPreferencesFieldDisputeFighterEnabled                   = big.NewInt(1 << 21)
+	accountPreferencesFieldDisputeInsurance                        = big.NewInt(1 << 22)
+	accountPreferencesFieldEconomicIntelligence                    = big.NewInt(1 << 23)
+	accountPreferencesFieldEconomicIntelligenceAutoRenew           = big.NewInt(1 << 24)
+	accountPreferencesFieldEconomicIntelligenceEndsAt              = big.NewInt(1 << 25)
+	accountPreferencesFieldEconomicIntelligenceFeePercentage       = big.NewInt(1 << 26)
+	accountPreferencesFieldEconomicIntelligenceFirstRenewalAt      = big.NewInt(1 << 27)
+	accountPreferencesFieldEconomicIntelligenceOffers              = big.NewInt(1 << 28)
+	accountPreferencesFieldEconomicIntelligencePreviousPeriod      = big.NewInt(1 << 29)
+	accountPreferencesFieldFailedPaymentEmails                     = big.NewInt(1 << 30)
+	accountPreferencesFieldFeedbackOptions                         = big.NewInt(1 << 31)
+	accountPreferencesFieldInvoiceReminderEmails                   = big.NewInt(1 << 32)
+	accountPreferencesFieldMerchantOfRecord                        = big.NewInt(1 << 33)
+	accountPreferencesFieldOffSessionPaymentRules                  = big.NewInt(1 << 34)
+	accountPreferencesFieldPosReceipt                              = big.NewInt(1 << 35)
+	accountPreferencesFieldPreferredSettlementCurrency             = big.NewInt(1 << 36)
+	accountPreferencesFieldPreferredSettlementCurrencyChangeableAt = big.NewInt(1 << 37)
+	accountPreferencesFieldRenewalReminderEmails                   = big.NewInt(1 << 38)
+	accountPreferencesFieldReviewRequestEmails                     = big.NewInt(1 << 39)
+	accountPreferencesFieldSubaccountNotifications                 = big.NewInt(1 << 40)
+	accountPreferencesFieldSubaccountTeamViewOnly                  = big.NewInt(1 << 41)
+	accountPreferencesFieldSubscriptionFailureBehavior             = big.NewInt(1 << 42)
 )
 
 // accountPreferencesNullableFields maps the wire names of AccountPreferences's nullable fields (required or optional) to their field bits.
@@ -5072,6 +5073,8 @@ type AccountPreferences struct {
 	AdsTripleWhaleIntegration map[string]any `json:"ads_triple_whale_integration" url:"ads_triple_whale_integration"`
 	// The account's affiliate program: its instructions, its application and the product it features for affiliates. `GET /accounts/{account_id}/affiliate_program` returns the same object without authentication.
 	AffiliateProgram *AccountAffiliateProgram `json:"affiliate_program" url:"affiliate_program"`
+	// Whether off-session charges, such as renewals, can use a saved card of a brand the account turned off. `false` by default. Checkouts still refuse that brand. Brands that Whop restricted for the account are always refused.
+	AllowDisabledCardBrandsOnRebills bool `json:"allow_disabled_card_brands_on_rebills" url:"allow_disabled_card_brands_on_rebills"`
 	// Who pays Apple's 30% fee on one-time purchases made in the Whop iOS app. `buyer` (the default) adds about 43% to the iOS price, so the buyer pays the fee. `company` keeps the product's own price, and the fee comes out of the sale.
 	AppleIapFeePayer AccountPreferencesAppleIapFeePayer `json:"apple_iap_fee_payer" url:"apple_iap_fee_payer"`
 	// Whether Whop emails members when their membership is canceled or terminated. `true` by default. Set it to `false` to stop these emails while keeping the account's other customer emails. They also stop while the account's `send_customer_emails` is `false`.
@@ -5195,6 +5198,13 @@ func (a *AccountPreferences) GetAffiliateProgram() *AccountAffiliateProgram {
 		return nil
 	}
 	return a.AffiliateProgram
+}
+
+func (a *AccountPreferences) GetAllowDisabledCardBrandsOnRebills() bool {
+	if a == nil {
+		return false
+	}
+	return a.AllowDisabledCardBrandsOnRebills
 }
 
 func (a *AccountPreferences) GetAppleIapFeePayer() AccountPreferencesAppleIapFeePayer {
@@ -5505,6 +5515,13 @@ func (a *AccountPreferences) SetAdsTripleWhaleIntegration(adsTripleWhaleIntegrat
 func (a *AccountPreferences) SetAffiliateProgram(affiliateProgram *AccountAffiliateProgram) {
 	a.AffiliateProgram = affiliateProgram
 	a.require(accountPreferencesFieldAffiliateProgram)
+}
+
+// SetAllowDisabledCardBrandsOnRebills sets the AllowDisabledCardBrandsOnRebills field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AccountPreferences) SetAllowDisabledCardBrandsOnRebills(allowDisabledCardBrandsOnRebills bool) {
+	a.AllowDisabledCardBrandsOnRebills = allowDisabledCardBrandsOnRebills
+	a.require(accountPreferencesFieldAllowDisabledCardBrandsOnRebills)
 }
 
 // SetAppleIapFeePayer sets the AppleIapFeePayer field and marks it as non-optional;
