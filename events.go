@@ -8064,12 +8064,13 @@ var (
 	postEventsCreatedPayloadDataEventsItemFieldProductID   = big.NewInt(1 << 5)
 	postEventsCreatedPayloadDataEventsItemFieldReferrerURL = big.NewInt(1 << 6)
 	postEventsCreatedPayloadDataEventsItemFieldRelated     = big.NewInt(1 << 7)
-	postEventsCreatedPayloadDataEventsItemFieldTitle       = big.NewInt(1 << 8)
-	postEventsCreatedPayloadDataEventsItemFieldURL         = big.NewInt(1 << 9)
-	postEventsCreatedPayloadDataEventsItemFieldUser        = big.NewInt(1 << 10)
-	postEventsCreatedPayloadDataEventsItemFieldValue       = big.NewInt(1 << 11)
-	postEventsCreatedPayloadDataEventsItemFieldVariantID   = big.NewInt(1 << 12)
-	postEventsCreatedPayloadDataEventsItemFieldWuid        = big.NewInt(1 << 13)
+	postEventsCreatedPayloadDataEventsItemFieldRevision    = big.NewInt(1 << 8)
+	postEventsCreatedPayloadDataEventsItemFieldTitle       = big.NewInt(1 << 9)
+	postEventsCreatedPayloadDataEventsItemFieldURL         = big.NewInt(1 << 10)
+	postEventsCreatedPayloadDataEventsItemFieldUser        = big.NewInt(1 << 11)
+	postEventsCreatedPayloadDataEventsItemFieldValue       = big.NewInt(1 << 12)
+	postEventsCreatedPayloadDataEventsItemFieldVariantID   = big.NewInt(1 << 13)
+	postEventsCreatedPayloadDataEventsItemFieldWuid        = big.NewInt(1 << 14)
 )
 
 // postEventsCreatedPayloadDataEventsItemNullableFields maps the wire names of PostEventsCreatedPayloadDataEventsItem's nullable fields (required or optional) to their field bits.
@@ -8101,6 +8102,8 @@ type PostEventsCreatedPayloadDataEventsItem struct {
 	ReferrerURL *string `json:"referrer_url,omitempty" url:"referrer_url,omitempty"`
 	// Records the event relates to. Left out when the event has none.
 	Related *PostEventsCreatedPayloadDataEventsItemRelated `json:"related,omitempty" url:"related,omitempty"`
+	// On `checkout_started`, the copy's order. Copies of one event share its `id`. Keep the copy with the highest `revision`. Left out on other events, and without the `member:phone:read` permission.
+	Revision *int `json:"revision,omitempty" url:"revision,omitempty"`
 	// The page title.
 	Title *string `json:"title,omitempty" url:"title,omitempty"`
 	// The page the event happened on. On `checkout_started`, a link that reopens the cart on any device.
@@ -8175,6 +8178,13 @@ func (p *PostEventsCreatedPayloadDataEventsItem) GetRelated() *PostEventsCreated
 		return nil
 	}
 	return p.Related
+}
+
+func (p *PostEventsCreatedPayloadDataEventsItem) GetRevision() *int {
+	if p == nil {
+		return nil
+	}
+	return p.Revision
 }
 
 func (p *PostEventsCreatedPayloadDataEventsItem) GetTitle() *string {
@@ -8289,6 +8299,13 @@ func (p *PostEventsCreatedPayloadDataEventsItem) SetReferrerURL(referrerURL *str
 func (p *PostEventsCreatedPayloadDataEventsItem) SetRelated(related *PostEventsCreatedPayloadDataEventsItemRelated) {
 	p.Related = related
 	p.require(postEventsCreatedPayloadDataEventsItemFieldRelated)
+}
+
+// SetRevision sets the Revision field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PostEventsCreatedPayloadDataEventsItem) SetRevision(revision *int) {
+	p.Revision = revision
+	p.require(postEventsCreatedPayloadDataEventsItemFieldRevision)
 }
 
 // SetTitle sets the Title field and marks it as non-optional;
