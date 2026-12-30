@@ -31465,13 +31465,13 @@ func (l *LedgerActivityPaymentUser) String() string {
 
 // Resource associated with this ledger activity.
 type LedgerActivityResource struct {
-	LedgerActivityResourceLogoURL          *LedgerActivityResourceLogoURL
-	LedgerActivityResourceName             *LedgerActivityResourceName
-	LedgerActivityResourceTwo              *LedgerActivityResourceTwo
-	LedgerActivityResourceOwner            *LedgerActivityResourceOwner
-	LedgerActivityResourceBank             *LedgerActivityResourceBank
-	LedgerActivityResourceAccountReference *LedgerActivityResourceAccountReference
-	LedgerActivityResourceAuthorizedAt     *LedgerActivityResourceAuthorizedAt
+	LedgerActivityResourceLogoURL             *LedgerActivityResourceLogoURL
+	LedgerActivityResourceName                *LedgerActivityResourceName
+	LedgerActivityResourceTwo                 *LedgerActivityResourceTwo
+	LedgerActivityResourceOwner               *LedgerActivityResourceOwner
+	LedgerActivityResourceBank                *LedgerActivityResourceBank
+	LedgerActivityResourceAccountReference    *LedgerActivityResourceAccountReference
+	LedgerActivityResourceAuthorizationMethod *LedgerActivityResourceAuthorizationMethod
 
 	typ string
 }
@@ -31518,11 +31518,11 @@ func (l *LedgerActivityResource) GetLedgerActivityResourceAccountReference() *Le
 	return l.LedgerActivityResourceAccountReference
 }
 
-func (l *LedgerActivityResource) GetLedgerActivityResourceAuthorizedAt() *LedgerActivityResourceAuthorizedAt {
+func (l *LedgerActivityResource) GetLedgerActivityResourceAuthorizationMethod() *LedgerActivityResourceAuthorizationMethod {
 	if l == nil {
 		return nil
 	}
-	return l.LedgerActivityResourceAuthorizedAt
+	return l.LedgerActivityResourceAuthorizationMethod
 }
 
 func (l *LedgerActivityResource) UnmarshalJSON(data []byte) error {
@@ -31574,11 +31574,11 @@ func (l *LedgerActivityResource) UnmarshalJSON(data []byte) error {
 			return nil
 		}
 	}
-	if internal.MatchesObjectKeys(data, []string{"authorized_at", "card_id", "cashback_usd", "declined_reason", "id", "levels_points", "local_amount", "local_currency", "merchant_category", "merchant_icon_url", "merchant_name", "object", "posted_at", "status", "usd_amount"}, []string{"id", "object"}) {
-		valueLedgerActivityResourceAuthorizedAt := new(LedgerActivityResourceAuthorizedAt)
-		if err := json.Unmarshal(data, &valueLedgerActivityResourceAuthorizedAt); err == nil {
-			l.typ = "LedgerActivityResourceAuthorizedAt"
-			l.LedgerActivityResourceAuthorizedAt = valueLedgerActivityResourceAuthorizedAt
+	if internal.MatchesObjectKeys(data, []string{"authorization_method", "authorized_amount", "authorized_at", "card_id", "card_last4", "card_name", "cashback_usd", "declined_reason", "id", "international", "levels_points", "local_amount", "local_currency", "merchant_category", "merchant_category_code", "merchant_city", "merchant_country", "merchant_external_id", "merchant_icon_url", "merchant_name", "object", "posted_at", "statement_descriptor", "status", "usd_amount", "wallet_name"}, []string{"id", "object"}) {
+		valueLedgerActivityResourceAuthorizationMethod := new(LedgerActivityResourceAuthorizationMethod)
+		if err := json.Unmarshal(data, &valueLedgerActivityResourceAuthorizationMethod); err == nil {
+			l.typ = "LedgerActivityResourceAuthorizationMethod"
+			l.LedgerActivityResourceAuthorizationMethod = valueLedgerActivityResourceAuthorizationMethod
 			return nil
 		}
 	}
@@ -31631,10 +31631,10 @@ func (l *LedgerActivityResource) UnmarshalJSON(data []byte) error {
 		}
 	}
 	if internal.HasObjectKeys(data, []string{"id", "object"}) {
-		valueLedgerActivityResourceAuthorizedAt := new(LedgerActivityResourceAuthorizedAt)
-		if err := json.Unmarshal(data, &valueLedgerActivityResourceAuthorizedAt); err == nil {
-			l.typ = "LedgerActivityResourceAuthorizedAt"
-			l.LedgerActivityResourceAuthorizedAt = valueLedgerActivityResourceAuthorizedAt
+		valueLedgerActivityResourceAuthorizationMethod := new(LedgerActivityResourceAuthorizationMethod)
+		if err := json.Unmarshal(data, &valueLedgerActivityResourceAuthorizationMethod); err == nil {
+			l.typ = "LedgerActivityResourceAuthorizationMethod"
+			l.LedgerActivityResourceAuthorizationMethod = valueLedgerActivityResourceAuthorizationMethod
 			return nil
 		}
 	}
@@ -31674,10 +31674,10 @@ func (l *LedgerActivityResource) UnmarshalJSON(data []byte) error {
 		l.LedgerActivityResourceAccountReference = valueLedgerActivityResourceAccountReference
 		return nil
 	}
-	valueLedgerActivityResourceAuthorizedAt := new(LedgerActivityResourceAuthorizedAt)
-	if err := json.Unmarshal(data, &valueLedgerActivityResourceAuthorizedAt); err == nil {
-		l.typ = "LedgerActivityResourceAuthorizedAt"
-		l.LedgerActivityResourceAuthorizedAt = valueLedgerActivityResourceAuthorizedAt
+	valueLedgerActivityResourceAuthorizationMethod := new(LedgerActivityResourceAuthorizationMethod)
+	if err := json.Unmarshal(data, &valueLedgerActivityResourceAuthorizationMethod); err == nil {
+		l.typ = "LedgerActivityResourceAuthorizationMethod"
+		l.LedgerActivityResourceAuthorizationMethod = valueLedgerActivityResourceAuthorizationMethod
 		return nil
 	}
 	return fmt.Errorf("%s cannot be deserialized as a %T", data, l)
@@ -31702,8 +31702,8 @@ func (l LedgerActivityResource) MarshalJSON() ([]byte, error) {
 	if l.typ == "LedgerActivityResourceAccountReference" || l.LedgerActivityResourceAccountReference != nil {
 		return json.Marshal(l.LedgerActivityResourceAccountReference)
 	}
-	if l.typ == "LedgerActivityResourceAuthorizedAt" || l.LedgerActivityResourceAuthorizedAt != nil {
-		return json.Marshal(l.LedgerActivityResourceAuthorizedAt)
+	if l.typ == "LedgerActivityResourceAuthorizationMethod" || l.LedgerActivityResourceAuthorizationMethod != nil {
+		return json.Marshal(l.LedgerActivityResourceAuthorizationMethod)
 	}
 	return nil, fmt.Errorf("type %T does not include a non-empty union type", l)
 }
@@ -31715,7 +31715,7 @@ type LedgerActivityResourceVisitor interface {
 	VisitLedgerActivityResourceOwner(*LedgerActivityResourceOwner) error
 	VisitLedgerActivityResourceBank(*LedgerActivityResourceBank) error
 	VisitLedgerActivityResourceAccountReference(*LedgerActivityResourceAccountReference) error
-	VisitLedgerActivityResourceAuthorizedAt(*LedgerActivityResourceAuthorizedAt) error
+	VisitLedgerActivityResourceAuthorizationMethod(*LedgerActivityResourceAuthorizationMethod) error
 }
 
 func (l *LedgerActivityResource) Accept(visitor LedgerActivityResourceVisitor) error {
@@ -31737,8 +31737,8 @@ func (l *LedgerActivityResource) Accept(visitor LedgerActivityResourceVisitor) e
 	if l.typ == "LedgerActivityResourceAccountReference" || l.LedgerActivityResourceAccountReference != nil {
 		return visitor.VisitLedgerActivityResourceAccountReference(l.LedgerActivityResourceAccountReference)
 	}
-	if l.typ == "LedgerActivityResourceAuthorizedAt" || l.LedgerActivityResourceAuthorizedAt != nil {
-		return visitor.VisitLedgerActivityResourceAuthorizedAt(l.LedgerActivityResourceAuthorizedAt)
+	if l.typ == "LedgerActivityResourceAuthorizationMethod" || l.LedgerActivityResourceAuthorizationMethod != nil {
+		return visitor.VisitLedgerActivityResourceAuthorizationMethod(l.LedgerActivityResourceAuthorizationMethod)
 	}
 	return fmt.Errorf("type %T does not include a non-empty union type", l)
 }
@@ -31967,51 +31967,83 @@ func (l LedgerActivityResourceAccountReferenceObject) Ptr() *LedgerActivityResou
 }
 
 var (
-	ledgerActivityResourceAuthorizedAtFieldAuthorizedAt     = big.NewInt(1 << 0)
-	ledgerActivityResourceAuthorizedAtFieldCardID           = big.NewInt(1 << 1)
-	ledgerActivityResourceAuthorizedAtFieldCashbackUsd      = big.NewInt(1 << 2)
-	ledgerActivityResourceAuthorizedAtFieldDeclinedReason   = big.NewInt(1 << 3)
-	ledgerActivityResourceAuthorizedAtFieldID               = big.NewInt(1 << 4)
-	ledgerActivityResourceAuthorizedAtFieldLevelsPoints     = big.NewInt(1 << 5)
-	ledgerActivityResourceAuthorizedAtFieldLocalAmount      = big.NewInt(1 << 6)
-	ledgerActivityResourceAuthorizedAtFieldLocalCurrency    = big.NewInt(1 << 7)
-	ledgerActivityResourceAuthorizedAtFieldMerchantCategory = big.NewInt(1 << 8)
-	ledgerActivityResourceAuthorizedAtFieldMerchantIconURL  = big.NewInt(1 << 9)
-	ledgerActivityResourceAuthorizedAtFieldMerchantName     = big.NewInt(1 << 10)
-	ledgerActivityResourceAuthorizedAtFieldObject           = big.NewInt(1 << 11)
-	ledgerActivityResourceAuthorizedAtFieldPostedAt         = big.NewInt(1 << 12)
-	ledgerActivityResourceAuthorizedAtFieldStatus           = big.NewInt(1 << 13)
-	ledgerActivityResourceAuthorizedAtFieldUsdAmount        = big.NewInt(1 << 14)
+	ledgerActivityResourceAuthorizationMethodFieldAuthorizationMethod  = big.NewInt(1 << 0)
+	ledgerActivityResourceAuthorizationMethodFieldAuthorizedAmount     = big.NewInt(1 << 1)
+	ledgerActivityResourceAuthorizationMethodFieldAuthorizedAt         = big.NewInt(1 << 2)
+	ledgerActivityResourceAuthorizationMethodFieldCardID               = big.NewInt(1 << 3)
+	ledgerActivityResourceAuthorizationMethodFieldCardLast4            = big.NewInt(1 << 4)
+	ledgerActivityResourceAuthorizationMethodFieldCardName             = big.NewInt(1 << 5)
+	ledgerActivityResourceAuthorizationMethodFieldCashbackUsd          = big.NewInt(1 << 6)
+	ledgerActivityResourceAuthorizationMethodFieldDeclinedReason       = big.NewInt(1 << 7)
+	ledgerActivityResourceAuthorizationMethodFieldID                   = big.NewInt(1 << 8)
+	ledgerActivityResourceAuthorizationMethodFieldInternational        = big.NewInt(1 << 9)
+	ledgerActivityResourceAuthorizationMethodFieldLevelsPoints         = big.NewInt(1 << 10)
+	ledgerActivityResourceAuthorizationMethodFieldLocalAmount          = big.NewInt(1 << 11)
+	ledgerActivityResourceAuthorizationMethodFieldLocalCurrency        = big.NewInt(1 << 12)
+	ledgerActivityResourceAuthorizationMethodFieldMerchantCategory     = big.NewInt(1 << 13)
+	ledgerActivityResourceAuthorizationMethodFieldMerchantCategoryCode = big.NewInt(1 << 14)
+	ledgerActivityResourceAuthorizationMethodFieldMerchantCity         = big.NewInt(1 << 15)
+	ledgerActivityResourceAuthorizationMethodFieldMerchantCountry      = big.NewInt(1 << 16)
+	ledgerActivityResourceAuthorizationMethodFieldMerchantExternalID   = big.NewInt(1 << 17)
+	ledgerActivityResourceAuthorizationMethodFieldMerchantIconURL      = big.NewInt(1 << 18)
+	ledgerActivityResourceAuthorizationMethodFieldMerchantName         = big.NewInt(1 << 19)
+	ledgerActivityResourceAuthorizationMethodFieldObject               = big.NewInt(1 << 20)
+	ledgerActivityResourceAuthorizationMethodFieldPostedAt             = big.NewInt(1 << 21)
+	ledgerActivityResourceAuthorizationMethodFieldStatementDescriptor  = big.NewInt(1 << 22)
+	ledgerActivityResourceAuthorizationMethodFieldStatus               = big.NewInt(1 << 23)
+	ledgerActivityResourceAuthorizationMethodFieldUsdAmount            = big.NewInt(1 << 24)
+	ledgerActivityResourceAuthorizationMethodFieldWalletName           = big.NewInt(1 << 25)
 )
 
-// ledgerActivityResourceAuthorizedAtNullableFields maps the wire names of LedgerActivityResourceAuthorizedAt's nullable fields (required or optional) to their field bits.
-var ledgerActivityResourceAuthorizedAtNullableFields = map[string]*big.Int{
-	"authorized_at":     ledgerActivityResourceAuthorizedAtFieldAuthorizedAt,
-	"card_id":           ledgerActivityResourceAuthorizedAtFieldCardID,
-	"cashback_usd":      ledgerActivityResourceAuthorizedAtFieldCashbackUsd,
-	"declined_reason":   ledgerActivityResourceAuthorizedAtFieldDeclinedReason,
-	"levels_points":     ledgerActivityResourceAuthorizedAtFieldLevelsPoints,
-	"local_amount":      ledgerActivityResourceAuthorizedAtFieldLocalAmount,
-	"local_currency":    ledgerActivityResourceAuthorizedAtFieldLocalCurrency,
-	"merchant_category": ledgerActivityResourceAuthorizedAtFieldMerchantCategory,
-	"merchant_icon_url": ledgerActivityResourceAuthorizedAtFieldMerchantIconURL,
-	"merchant_name":     ledgerActivityResourceAuthorizedAtFieldMerchantName,
-	"posted_at":         ledgerActivityResourceAuthorizedAtFieldPostedAt,
-	"status":            ledgerActivityResourceAuthorizedAtFieldStatus,
-	"usd_amount":        ledgerActivityResourceAuthorizedAtFieldUsdAmount,
+// ledgerActivityResourceAuthorizationMethodNullableFields maps the wire names of LedgerActivityResourceAuthorizationMethod's nullable fields (required or optional) to their field bits.
+var ledgerActivityResourceAuthorizationMethodNullableFields = map[string]*big.Int{
+	"authorization_method":   ledgerActivityResourceAuthorizationMethodFieldAuthorizationMethod,
+	"authorized_amount":      ledgerActivityResourceAuthorizationMethodFieldAuthorizedAmount,
+	"authorized_at":          ledgerActivityResourceAuthorizationMethodFieldAuthorizedAt,
+	"card_id":                ledgerActivityResourceAuthorizationMethodFieldCardID,
+	"card_last4":             ledgerActivityResourceAuthorizationMethodFieldCardLast4,
+	"card_name":              ledgerActivityResourceAuthorizationMethodFieldCardName,
+	"cashback_usd":           ledgerActivityResourceAuthorizationMethodFieldCashbackUsd,
+	"declined_reason":        ledgerActivityResourceAuthorizationMethodFieldDeclinedReason,
+	"international":          ledgerActivityResourceAuthorizationMethodFieldInternational,
+	"levels_points":          ledgerActivityResourceAuthorizationMethodFieldLevelsPoints,
+	"local_amount":           ledgerActivityResourceAuthorizationMethodFieldLocalAmount,
+	"local_currency":         ledgerActivityResourceAuthorizationMethodFieldLocalCurrency,
+	"merchant_category":      ledgerActivityResourceAuthorizationMethodFieldMerchantCategory,
+	"merchant_category_code": ledgerActivityResourceAuthorizationMethodFieldMerchantCategoryCode,
+	"merchant_city":          ledgerActivityResourceAuthorizationMethodFieldMerchantCity,
+	"merchant_country":       ledgerActivityResourceAuthorizationMethodFieldMerchantCountry,
+	"merchant_external_id":   ledgerActivityResourceAuthorizationMethodFieldMerchantExternalID,
+	"merchant_icon_url":      ledgerActivityResourceAuthorizationMethodFieldMerchantIconURL,
+	"merchant_name":          ledgerActivityResourceAuthorizationMethodFieldMerchantName,
+	"posted_at":              ledgerActivityResourceAuthorizationMethodFieldPostedAt,
+	"statement_descriptor":   ledgerActivityResourceAuthorizationMethodFieldStatementDescriptor,
+	"status":                 ledgerActivityResourceAuthorizationMethodFieldStatus,
+	"usd_amount":             ledgerActivityResourceAuthorizationMethodFieldUsdAmount,
+	"wallet_name":            ledgerActivityResourceAuthorizationMethodFieldWalletName,
 }
 
-type LedgerActivityResourceAuthorizedAt struct {
+type LedgerActivityResourceAuthorizationMethod struct {
+	// How the card was used. `presentment` is a normal purchase at a staffed terminal. `ecommerce` is online and `moto` is by mail or phone. Null for other methods. Null when the caller cannot read this card. Reading it needs the payout:account:read scope, and a caller limited to their own cards cannot read other cards.
+	AuthorizationMethod *LedgerActivityResourceAuthorizationMethodAuthorizationMethod `json:"authorization_method,omitempty" url:"authorization_method,omitempty"`
+	// Amount the card network authorized, in USD. It can differ from `usd_amount`, which is the amount that settled. Null when the network sent no authorized amount. Null when the caller cannot read this card. Reading it needs the payout:account:read scope, and a caller limited to their own cards cannot read other cards.
+	AuthorizedAmount *Money `json:"authorized_amount,omitempty" url:"authorized_amount,omitempty"`
 	// ISO 8601 timestamp the transaction was authorized.
 	AuthorizedAt *time.Time `json:"authorized_at,omitempty" url:"authorized_at,omitempty"`
 	// Identifier of the card that the transaction was charged to.
 	CardID *string `json:"card_id,omitempty" url:"card_id,omitempty"`
+	// Last four digits of the card this transaction was charged to. Null when the caller cannot read this card. Reading it needs the payout:account:read scope, and a caller limited to their own cards cannot read other cards.
+	CardLast4 *string `json:"card_last4,omitempty" url:"card_last4,omitempty"`
+	// Name of the card this transaction was charged to. Null when the card has no name, or when `card_last4` is null.
+	CardName *string `json:"card_name,omitempty" url:"card_name,omitempty"`
 	// Cashback earned on this transaction as a USD decimal string. Zero for declined or ineligible transactions; null when cashback has not been computed yet.
 	CashbackUsd *string `json:"cashback_usd,omitempty" url:"cashback_usd,omitempty"`
 	// Reason the transaction was declined (when status is declined).
 	DeclinedReason *string `json:"declined_reason,omitempty" url:"declined_reason,omitempty"`
 	// Card transaction ID.
 	ID string `json:"id" url:"id"`
+	// True when the merchant is outside the card's home country. Null when the caller cannot read this card. Reading it needs the payout:account:read scope, and a caller limited to their own cards cannot read other cards.
+	International *bool `json:"international,omitempty" url:"international,omitempty"`
 	// Whop Levels points this transaction earned for the business, as a decimal string. Negative for a refund that takes them back. Null when it earns none: a transaction that hasn't settled, was declined, or was made on a personal card.
 	LevelsPoints *string `json:"levels_points,omitempty" url:"levels_points,omitempty"`
 	// Amount the merchant charged in their local currency, as a decimal string. Pair with local_currency.
@@ -32020,17 +32052,29 @@ type LedgerActivityResourceAuthorizedAt struct {
 	LocalCurrency *string `json:"local_currency,omitempty" url:"local_currency,omitempty"`
 	// Merchant category.
 	MerchantCategory *string `json:"merchant_category,omitempty" url:"merchant_category,omitempty"`
+	// Four-digit ISO 18245 merchant category code (MCC). Null when the caller cannot read this card. Reading it needs the payout:account:read scope, and a caller limited to their own cards cannot read other cards.
+	MerchantCategoryCode *string `json:"merchant_category_code,omitempty" url:"merchant_category_code,omitempty"`
+	// City of the merchant as the card network reported it. Null when the network sent a phone number, website or email address in its place. Null when the caller cannot read this card. Reading it needs the payout:account:read scope, and a caller limited to their own cards cannot read other cards.
+	MerchantCity *string `json:"merchant_city,omitempty" url:"merchant_city,omitempty"`
+	// Country of the merchant, as an ISO 3166-1 alpha-2 code. Null when the card network sent no valid country. Null when the caller cannot read this card. Reading it needs the payout:account:read scope, and a caller limited to their own cards cannot read other cards.
+	MerchantCountry *string `json:"merchant_country,omitempty" url:"merchant_country,omitempty"`
+	// The card issuer's identifier for the merchant. It is the same for every transaction at that merchant. Null when the card issuer sent none. Null when the caller cannot read this card. Reading it needs the payout:account:read scope, and a caller limited to their own cards cannot read other cards.
+	MerchantExternalID *string `json:"merchant_external_id,omitempty" url:"merchant_external_id,omitempty"`
 	// Merchant icon URL.
 	MerchantIconURL *string `json:"merchant_icon_url,omitempty" url:"merchant_icon_url,omitempty"`
 	// Merchant display name.
-	MerchantName *string                                  `json:"merchant_name,omitempty" url:"merchant_name,omitempty"`
-	Object       LedgerActivityResourceAuthorizedAtObject `json:"object" url:"object"`
+	MerchantName *string                                         `json:"merchant_name,omitempty" url:"merchant_name,omitempty"`
+	Object       LedgerActivityResourceAuthorizationMethodObject `json:"object" url:"object"`
 	// ISO 8601 timestamp the transaction was settled by the card network.
 	PostedAt *time.Time `json:"posted_at,omitempty" url:"posted_at,omitempty"`
+	// Merchant name exactly as the card network reported it, before enrichment. Bank statements usually show this text. Null when the caller cannot read this card. Reading it needs the payout:account:read scope, and a caller limited to their own cards cannot read other cards.
+	StatementDescriptor *string `json:"statement_descriptor,omitempty" url:"statement_descriptor,omitempty"`
 	// Current card transaction status.
 	Status *string `json:"status,omitempty" url:"status,omitempty"`
 	// The processor-settled USD amount as a decimal string.
 	UsdAmount *string `json:"usd_amount,omitempty" url:"usd_amount,omitempty"`
+	// Digital wallet used for the purchase, as the card network reported it. Null when the network reported no wallet. Null when the caller cannot read this card. Reading it needs the payout:account:read scope, and a caller limited to their own cards cannot read other cards.
+	WalletName *string `json:"wallet_name,omitempty" url:"wallet_name,omitempty"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -32039,119 +32083,196 @@ type LedgerActivityResourceAuthorizedAt struct {
 	rawJSON         json.RawMessage
 }
 
-func (l *LedgerActivityResourceAuthorizedAt) GetAuthorizedAt() *time.Time {
+func (l *LedgerActivityResourceAuthorizationMethod) GetAuthorizationMethod() *LedgerActivityResourceAuthorizationMethodAuthorizationMethod {
+	if l == nil {
+		return nil
+	}
+	return l.AuthorizationMethod
+}
+
+func (l *LedgerActivityResourceAuthorizationMethod) GetAuthorizedAmount() *Money {
+	if l == nil {
+		return nil
+	}
+	return l.AuthorizedAmount
+}
+
+func (l *LedgerActivityResourceAuthorizationMethod) GetAuthorizedAt() *time.Time {
 	if l == nil {
 		return nil
 	}
 	return l.AuthorizedAt
 }
 
-func (l *LedgerActivityResourceAuthorizedAt) GetCardID() *string {
+func (l *LedgerActivityResourceAuthorizationMethod) GetCardID() *string {
 	if l == nil {
 		return nil
 	}
 	return l.CardID
 }
 
-func (l *LedgerActivityResourceAuthorizedAt) GetCashbackUsd() *string {
+func (l *LedgerActivityResourceAuthorizationMethod) GetCardLast4() *string {
+	if l == nil {
+		return nil
+	}
+	return l.CardLast4
+}
+
+func (l *LedgerActivityResourceAuthorizationMethod) GetCardName() *string {
+	if l == nil {
+		return nil
+	}
+	return l.CardName
+}
+
+func (l *LedgerActivityResourceAuthorizationMethod) GetCashbackUsd() *string {
 	if l == nil {
 		return nil
 	}
 	return l.CashbackUsd
 }
 
-func (l *LedgerActivityResourceAuthorizedAt) GetDeclinedReason() *string {
+func (l *LedgerActivityResourceAuthorizationMethod) GetDeclinedReason() *string {
 	if l == nil {
 		return nil
 	}
 	return l.DeclinedReason
 }
 
-func (l *LedgerActivityResourceAuthorizedAt) GetID() string {
+func (l *LedgerActivityResourceAuthorizationMethod) GetID() string {
 	if l == nil {
 		return ""
 	}
 	return l.ID
 }
 
-func (l *LedgerActivityResourceAuthorizedAt) GetLevelsPoints() *string {
+func (l *LedgerActivityResourceAuthorizationMethod) GetInternational() *bool {
+	if l == nil {
+		return nil
+	}
+	return l.International
+}
+
+func (l *LedgerActivityResourceAuthorizationMethod) GetLevelsPoints() *string {
 	if l == nil {
 		return nil
 	}
 	return l.LevelsPoints
 }
 
-func (l *LedgerActivityResourceAuthorizedAt) GetLocalAmount() *string {
+func (l *LedgerActivityResourceAuthorizationMethod) GetLocalAmount() *string {
 	if l == nil {
 		return nil
 	}
 	return l.LocalAmount
 }
 
-func (l *LedgerActivityResourceAuthorizedAt) GetLocalCurrency() *string {
+func (l *LedgerActivityResourceAuthorizationMethod) GetLocalCurrency() *string {
 	if l == nil {
 		return nil
 	}
 	return l.LocalCurrency
 }
 
-func (l *LedgerActivityResourceAuthorizedAt) GetMerchantCategory() *string {
+func (l *LedgerActivityResourceAuthorizationMethod) GetMerchantCategory() *string {
 	if l == nil {
 		return nil
 	}
 	return l.MerchantCategory
 }
 
-func (l *LedgerActivityResourceAuthorizedAt) GetMerchantIconURL() *string {
+func (l *LedgerActivityResourceAuthorizationMethod) GetMerchantCategoryCode() *string {
+	if l == nil {
+		return nil
+	}
+	return l.MerchantCategoryCode
+}
+
+func (l *LedgerActivityResourceAuthorizationMethod) GetMerchantCity() *string {
+	if l == nil {
+		return nil
+	}
+	return l.MerchantCity
+}
+
+func (l *LedgerActivityResourceAuthorizationMethod) GetMerchantCountry() *string {
+	if l == nil {
+		return nil
+	}
+	return l.MerchantCountry
+}
+
+func (l *LedgerActivityResourceAuthorizationMethod) GetMerchantExternalID() *string {
+	if l == nil {
+		return nil
+	}
+	return l.MerchantExternalID
+}
+
+func (l *LedgerActivityResourceAuthorizationMethod) GetMerchantIconURL() *string {
 	if l == nil {
 		return nil
 	}
 	return l.MerchantIconURL
 }
 
-func (l *LedgerActivityResourceAuthorizedAt) GetMerchantName() *string {
+func (l *LedgerActivityResourceAuthorizationMethod) GetMerchantName() *string {
 	if l == nil {
 		return nil
 	}
 	return l.MerchantName
 }
 
-func (l *LedgerActivityResourceAuthorizedAt) GetObject() LedgerActivityResourceAuthorizedAtObject {
+func (l *LedgerActivityResourceAuthorizationMethod) GetObject() LedgerActivityResourceAuthorizationMethodObject {
 	if l == nil {
 		return ""
 	}
 	return l.Object
 }
 
-func (l *LedgerActivityResourceAuthorizedAt) GetPostedAt() *time.Time {
+func (l *LedgerActivityResourceAuthorizationMethod) GetPostedAt() *time.Time {
 	if l == nil {
 		return nil
 	}
 	return l.PostedAt
 }
 
-func (l *LedgerActivityResourceAuthorizedAt) GetStatus() *string {
+func (l *LedgerActivityResourceAuthorizationMethod) GetStatementDescriptor() *string {
+	if l == nil {
+		return nil
+	}
+	return l.StatementDescriptor
+}
+
+func (l *LedgerActivityResourceAuthorizationMethod) GetStatus() *string {
 	if l == nil {
 		return nil
 	}
 	return l.Status
 }
 
-func (l *LedgerActivityResourceAuthorizedAt) GetUsdAmount() *string {
+func (l *LedgerActivityResourceAuthorizationMethod) GetUsdAmount() *string {
 	if l == nil {
 		return nil
 	}
 	return l.UsdAmount
 }
 
-func (l *LedgerActivityResourceAuthorizedAt) GetExtraProperties() map[string]interface{} {
+func (l *LedgerActivityResourceAuthorizationMethod) GetWalletName() *string {
+	if l == nil {
+		return nil
+	}
+	return l.WalletName
+}
+
+func (l *LedgerActivityResourceAuthorizationMethod) GetExtraProperties() map[string]interface{} {
 	if l == nil {
 		return nil
 	}
 	return l.extraProperties
 }
 
-func (l *LedgerActivityResourceAuthorizedAt) require(field *big.Int) {
+func (l *LedgerActivityResourceAuthorizationMethod) require(field *big.Int) {
 	next := new(big.Int)
 	if l.explicitFields != nil {
 		next.Set(l.explicitFields)
@@ -32160,113 +32281,190 @@ func (l *LedgerActivityResourceAuthorizedAt) require(field *big.Int) {
 	l.explicitFields = next
 }
 
+// SetAuthorizationMethod sets the AuthorizationMethod field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *LedgerActivityResourceAuthorizationMethod) SetAuthorizationMethod(authorizationMethod *LedgerActivityResourceAuthorizationMethodAuthorizationMethod) {
+	l.AuthorizationMethod = authorizationMethod
+	l.require(ledgerActivityResourceAuthorizationMethodFieldAuthorizationMethod)
+}
+
+// SetAuthorizedAmount sets the AuthorizedAmount field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *LedgerActivityResourceAuthorizationMethod) SetAuthorizedAmount(authorizedAmount *Money) {
+	l.AuthorizedAmount = authorizedAmount
+	l.require(ledgerActivityResourceAuthorizationMethodFieldAuthorizedAmount)
+}
+
 // SetAuthorizedAt sets the AuthorizedAt field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (l *LedgerActivityResourceAuthorizedAt) SetAuthorizedAt(authorizedAt *time.Time) {
+func (l *LedgerActivityResourceAuthorizationMethod) SetAuthorizedAt(authorizedAt *time.Time) {
 	l.AuthorizedAt = authorizedAt
-	l.require(ledgerActivityResourceAuthorizedAtFieldAuthorizedAt)
+	l.require(ledgerActivityResourceAuthorizationMethodFieldAuthorizedAt)
 }
 
 // SetCardID sets the CardID field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (l *LedgerActivityResourceAuthorizedAt) SetCardID(cardID *string) {
+func (l *LedgerActivityResourceAuthorizationMethod) SetCardID(cardID *string) {
 	l.CardID = cardID
-	l.require(ledgerActivityResourceAuthorizedAtFieldCardID)
+	l.require(ledgerActivityResourceAuthorizationMethodFieldCardID)
+}
+
+// SetCardLast4 sets the CardLast4 field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *LedgerActivityResourceAuthorizationMethod) SetCardLast4(cardLast4 *string) {
+	l.CardLast4 = cardLast4
+	l.require(ledgerActivityResourceAuthorizationMethodFieldCardLast4)
+}
+
+// SetCardName sets the CardName field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *LedgerActivityResourceAuthorizationMethod) SetCardName(cardName *string) {
+	l.CardName = cardName
+	l.require(ledgerActivityResourceAuthorizationMethodFieldCardName)
 }
 
 // SetCashbackUsd sets the CashbackUsd field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (l *LedgerActivityResourceAuthorizedAt) SetCashbackUsd(cashbackUsd *string) {
+func (l *LedgerActivityResourceAuthorizationMethod) SetCashbackUsd(cashbackUsd *string) {
 	l.CashbackUsd = cashbackUsd
-	l.require(ledgerActivityResourceAuthorizedAtFieldCashbackUsd)
+	l.require(ledgerActivityResourceAuthorizationMethodFieldCashbackUsd)
 }
 
 // SetDeclinedReason sets the DeclinedReason field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (l *LedgerActivityResourceAuthorizedAt) SetDeclinedReason(declinedReason *string) {
+func (l *LedgerActivityResourceAuthorizationMethod) SetDeclinedReason(declinedReason *string) {
 	l.DeclinedReason = declinedReason
-	l.require(ledgerActivityResourceAuthorizedAtFieldDeclinedReason)
+	l.require(ledgerActivityResourceAuthorizationMethodFieldDeclinedReason)
 }
 
 // SetID sets the ID field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (l *LedgerActivityResourceAuthorizedAt) SetID(id string) {
+func (l *LedgerActivityResourceAuthorizationMethod) SetID(id string) {
 	l.ID = id
-	l.require(ledgerActivityResourceAuthorizedAtFieldID)
+	l.require(ledgerActivityResourceAuthorizationMethodFieldID)
+}
+
+// SetInternational sets the International field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *LedgerActivityResourceAuthorizationMethod) SetInternational(international *bool) {
+	l.International = international
+	l.require(ledgerActivityResourceAuthorizationMethodFieldInternational)
 }
 
 // SetLevelsPoints sets the LevelsPoints field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (l *LedgerActivityResourceAuthorizedAt) SetLevelsPoints(levelsPoints *string) {
+func (l *LedgerActivityResourceAuthorizationMethod) SetLevelsPoints(levelsPoints *string) {
 	l.LevelsPoints = levelsPoints
-	l.require(ledgerActivityResourceAuthorizedAtFieldLevelsPoints)
+	l.require(ledgerActivityResourceAuthorizationMethodFieldLevelsPoints)
 }
 
 // SetLocalAmount sets the LocalAmount field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (l *LedgerActivityResourceAuthorizedAt) SetLocalAmount(localAmount *string) {
+func (l *LedgerActivityResourceAuthorizationMethod) SetLocalAmount(localAmount *string) {
 	l.LocalAmount = localAmount
-	l.require(ledgerActivityResourceAuthorizedAtFieldLocalAmount)
+	l.require(ledgerActivityResourceAuthorizationMethodFieldLocalAmount)
 }
 
 // SetLocalCurrency sets the LocalCurrency field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (l *LedgerActivityResourceAuthorizedAt) SetLocalCurrency(localCurrency *string) {
+func (l *LedgerActivityResourceAuthorizationMethod) SetLocalCurrency(localCurrency *string) {
 	l.LocalCurrency = localCurrency
-	l.require(ledgerActivityResourceAuthorizedAtFieldLocalCurrency)
+	l.require(ledgerActivityResourceAuthorizationMethodFieldLocalCurrency)
 }
 
 // SetMerchantCategory sets the MerchantCategory field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (l *LedgerActivityResourceAuthorizedAt) SetMerchantCategory(merchantCategory *string) {
+func (l *LedgerActivityResourceAuthorizationMethod) SetMerchantCategory(merchantCategory *string) {
 	l.MerchantCategory = merchantCategory
-	l.require(ledgerActivityResourceAuthorizedAtFieldMerchantCategory)
+	l.require(ledgerActivityResourceAuthorizationMethodFieldMerchantCategory)
+}
+
+// SetMerchantCategoryCode sets the MerchantCategoryCode field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *LedgerActivityResourceAuthorizationMethod) SetMerchantCategoryCode(merchantCategoryCode *string) {
+	l.MerchantCategoryCode = merchantCategoryCode
+	l.require(ledgerActivityResourceAuthorizationMethodFieldMerchantCategoryCode)
+}
+
+// SetMerchantCity sets the MerchantCity field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *LedgerActivityResourceAuthorizationMethod) SetMerchantCity(merchantCity *string) {
+	l.MerchantCity = merchantCity
+	l.require(ledgerActivityResourceAuthorizationMethodFieldMerchantCity)
+}
+
+// SetMerchantCountry sets the MerchantCountry field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *LedgerActivityResourceAuthorizationMethod) SetMerchantCountry(merchantCountry *string) {
+	l.MerchantCountry = merchantCountry
+	l.require(ledgerActivityResourceAuthorizationMethodFieldMerchantCountry)
+}
+
+// SetMerchantExternalID sets the MerchantExternalID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *LedgerActivityResourceAuthorizationMethod) SetMerchantExternalID(merchantExternalID *string) {
+	l.MerchantExternalID = merchantExternalID
+	l.require(ledgerActivityResourceAuthorizationMethodFieldMerchantExternalID)
 }
 
 // SetMerchantIconURL sets the MerchantIconURL field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (l *LedgerActivityResourceAuthorizedAt) SetMerchantIconURL(merchantIconURL *string) {
+func (l *LedgerActivityResourceAuthorizationMethod) SetMerchantIconURL(merchantIconURL *string) {
 	l.MerchantIconURL = merchantIconURL
-	l.require(ledgerActivityResourceAuthorizedAtFieldMerchantIconURL)
+	l.require(ledgerActivityResourceAuthorizationMethodFieldMerchantIconURL)
 }
 
 // SetMerchantName sets the MerchantName field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (l *LedgerActivityResourceAuthorizedAt) SetMerchantName(merchantName *string) {
+func (l *LedgerActivityResourceAuthorizationMethod) SetMerchantName(merchantName *string) {
 	l.MerchantName = merchantName
-	l.require(ledgerActivityResourceAuthorizedAtFieldMerchantName)
+	l.require(ledgerActivityResourceAuthorizationMethodFieldMerchantName)
 }
 
 // SetObject sets the Object field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (l *LedgerActivityResourceAuthorizedAt) SetObject(object LedgerActivityResourceAuthorizedAtObject) {
+func (l *LedgerActivityResourceAuthorizationMethod) SetObject(object LedgerActivityResourceAuthorizationMethodObject) {
 	l.Object = object
-	l.require(ledgerActivityResourceAuthorizedAtFieldObject)
+	l.require(ledgerActivityResourceAuthorizationMethodFieldObject)
 }
 
 // SetPostedAt sets the PostedAt field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (l *LedgerActivityResourceAuthorizedAt) SetPostedAt(postedAt *time.Time) {
+func (l *LedgerActivityResourceAuthorizationMethod) SetPostedAt(postedAt *time.Time) {
 	l.PostedAt = postedAt
-	l.require(ledgerActivityResourceAuthorizedAtFieldPostedAt)
+	l.require(ledgerActivityResourceAuthorizationMethodFieldPostedAt)
+}
+
+// SetStatementDescriptor sets the StatementDescriptor field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *LedgerActivityResourceAuthorizationMethod) SetStatementDescriptor(statementDescriptor *string) {
+	l.StatementDescriptor = statementDescriptor
+	l.require(ledgerActivityResourceAuthorizationMethodFieldStatementDescriptor)
 }
 
 // SetStatus sets the Status field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (l *LedgerActivityResourceAuthorizedAt) SetStatus(status *string) {
+func (l *LedgerActivityResourceAuthorizationMethod) SetStatus(status *string) {
 	l.Status = status
-	l.require(ledgerActivityResourceAuthorizedAtFieldStatus)
+	l.require(ledgerActivityResourceAuthorizationMethodFieldStatus)
 }
 
 // SetUsdAmount sets the UsdAmount field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (l *LedgerActivityResourceAuthorizedAt) SetUsdAmount(usdAmount *string) {
+func (l *LedgerActivityResourceAuthorizationMethod) SetUsdAmount(usdAmount *string) {
 	l.UsdAmount = usdAmount
-	l.require(ledgerActivityResourceAuthorizedAtFieldUsdAmount)
+	l.require(ledgerActivityResourceAuthorizationMethodFieldUsdAmount)
 }
 
-func (l *LedgerActivityResourceAuthorizedAt) UnmarshalJSON(data []byte) error {
-	type embed LedgerActivityResourceAuthorizedAt
+// SetWalletName sets the WalletName field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *LedgerActivityResourceAuthorizationMethod) SetWalletName(walletName *string) {
+	l.WalletName = walletName
+	l.require(ledgerActivityResourceAuthorizationMethodFieldWalletName)
+}
+
+func (l *LedgerActivityResourceAuthorizationMethod) UnmarshalJSON(data []byte) error {
+	type embed LedgerActivityResourceAuthorizationMethod
 	var unmarshaler = struct {
 		embed
 		AuthorizedAt *internal.DateTime `json:"authorized_at,omitempty"`
@@ -32277,7 +32475,7 @@ func (l *LedgerActivityResourceAuthorizedAt) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, &unmarshaler); err != nil {
 		return err
 	}
-	*l = LedgerActivityResourceAuthorizedAt(unmarshaler.embed)
+	*l = LedgerActivityResourceAuthorizationMethod(unmarshaler.embed)
 	l.AuthorizedAt = unmarshaler.AuthorizedAt.TimePtr()
 	l.PostedAt = unmarshaler.PostedAt.TimePtr()
 	extraProperties, err := internal.ExtractExtraProperties(data, *l)
@@ -32285,7 +32483,7 @@ func (l *LedgerActivityResourceAuthorizedAt) UnmarshalJSON(data []byte) error {
 		return err
 	}
 	l.extraProperties = extraProperties
-	presentFields, err := internal.ExplicitFieldsFromJSON(data, ledgerActivityResourceAuthorizedAtNullableFields)
+	presentFields, err := internal.ExplicitFieldsFromJSON(data, ledgerActivityResourceAuthorizationMethodNullableFields)
 	if err != nil {
 		return err
 	}
@@ -32296,8 +32494,8 @@ func (l *LedgerActivityResourceAuthorizedAt) UnmarshalJSON(data []byte) error {
 	return nil
 }
 
-func (l *LedgerActivityResourceAuthorizedAt) MarshalJSON() ([]byte, error) {
-	type embed LedgerActivityResourceAuthorizedAt
+func (l *LedgerActivityResourceAuthorizationMethod) MarshalJSON() ([]byte, error) {
+	type embed LedgerActivityResourceAuthorizationMethod
 	var marshaler = struct {
 		embed
 		AuthorizedAt *internal.DateTime `json:"authorized_at,omitempty"`
@@ -32311,7 +32509,7 @@ func (l *LedgerActivityResourceAuthorizedAt) MarshalJSON() ([]byte, error) {
 	return json.Marshal(explicitMarshaler)
 }
 
-func (l *LedgerActivityResourceAuthorizedAt) String() string {
+func (l *LedgerActivityResourceAuthorizationMethod) String() string {
 	if l == nil {
 		return "<nil>"
 	}
@@ -32326,22 +32524,54 @@ func (l *LedgerActivityResourceAuthorizedAt) String() string {
 	return fmt.Sprintf("%#v", l)
 }
 
-type LedgerActivityResourceAuthorizedAtObject string
+// How the card was used. `presentment` is a normal purchase at a staffed terminal. `ecommerce` is online and `moto` is by mail or phone. Null for other methods. Null when the caller cannot read this card. Reading it needs the payout:account:read scope, and a caller limited to their own cards cannot read other cards.
+type LedgerActivityResourceAuthorizationMethodAuthorizationMethod string
 
 const (
-	LedgerActivityResourceAuthorizedAtObjectCardTransaction LedgerActivityResourceAuthorizedAtObject = "card_transaction"
+	LedgerActivityResourceAuthorizationMethodAuthorizationMethodEcommerce          LedgerActivityResourceAuthorizationMethodAuthorizationMethod = "ecommerce"
+	LedgerActivityResourceAuthorizationMethodAuthorizationMethodPresentment        LedgerActivityResourceAuthorizationMethodAuthorizationMethod = "presentment"
+	LedgerActivityResourceAuthorizationMethodAuthorizationMethodMoto               LedgerActivityResourceAuthorizationMethodAuthorizationMethod = "moto"
+	LedgerActivityResourceAuthorizationMethodAuthorizationMethodUnattendedTerminal LedgerActivityResourceAuthorizationMethodAuthorizationMethod = "unattended_terminal"
+	LedgerActivityResourceAuthorizationMethodAuthorizationMethodVerification       LedgerActivityResourceAuthorizationMethodAuthorizationMethod = "verification"
 )
 
-func NewLedgerActivityResourceAuthorizedAtObjectFromString(s string) (LedgerActivityResourceAuthorizedAtObject, error) {
+func NewLedgerActivityResourceAuthorizationMethodAuthorizationMethodFromString(s string) (LedgerActivityResourceAuthorizationMethodAuthorizationMethod, error) {
 	switch s {
-	case "card_transaction":
-		return LedgerActivityResourceAuthorizedAtObjectCardTransaction, nil
+	case "ecommerce":
+		return LedgerActivityResourceAuthorizationMethodAuthorizationMethodEcommerce, nil
+	case "presentment":
+		return LedgerActivityResourceAuthorizationMethodAuthorizationMethodPresentment, nil
+	case "moto":
+		return LedgerActivityResourceAuthorizationMethodAuthorizationMethodMoto, nil
+	case "unattended_terminal":
+		return LedgerActivityResourceAuthorizationMethodAuthorizationMethodUnattendedTerminal, nil
+	case "verification":
+		return LedgerActivityResourceAuthorizationMethodAuthorizationMethodVerification, nil
 	}
-	var t LedgerActivityResourceAuthorizedAtObject
+	var t LedgerActivityResourceAuthorizationMethodAuthorizationMethod
 	return "", fmt.Errorf("%s is not a valid %T", s, t)
 }
 
-func (l LedgerActivityResourceAuthorizedAtObject) Ptr() *LedgerActivityResourceAuthorizedAtObject {
+func (l LedgerActivityResourceAuthorizationMethodAuthorizationMethod) Ptr() *LedgerActivityResourceAuthorizationMethodAuthorizationMethod {
+	return &l
+}
+
+type LedgerActivityResourceAuthorizationMethodObject string
+
+const (
+	LedgerActivityResourceAuthorizationMethodObjectCardTransaction LedgerActivityResourceAuthorizationMethodObject = "card_transaction"
+)
+
+func NewLedgerActivityResourceAuthorizationMethodObjectFromString(s string) (LedgerActivityResourceAuthorizationMethodObject, error) {
+	switch s {
+	case "card_transaction":
+		return LedgerActivityResourceAuthorizationMethodObjectCardTransaction, nil
+	}
+	var t LedgerActivityResourceAuthorizationMethodObject
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (l LedgerActivityResourceAuthorizationMethodObject) Ptr() *LedgerActivityResourceAuthorizationMethodObject {
 	return &l
 }
 

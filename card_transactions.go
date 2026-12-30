@@ -10,20 +10,21 @@ import (
 )
 
 var (
-	listCardTransactionsRequestFieldAccountID      = big.NewInt(1 << 0)
-	listCardTransactionsRequestFieldUserID         = big.NewInt(1 << 1)
-	listCardTransactionsRequestFieldTransactionIDs = big.NewInt(1 << 2)
-	listCardTransactionsRequestFieldCardID         = big.NewInt(1 << 3)
-	listCardTransactionsRequestFieldCardholderID   = big.NewInt(1 << 4)
-	listCardTransactionsRequestFieldStatus         = big.NewInt(1 << 5)
-	listCardTransactionsRequestFieldCreatedAfter   = big.NewInt(1 << 6)
-	listCardTransactionsRequestFieldCreatedBefore  = big.NewInt(1 << 7)
-	listCardTransactionsRequestFieldOrder          = big.NewInt(1 << 8)
-	listCardTransactionsRequestFieldDirection      = big.NewInt(1 << 9)
-	listCardTransactionsRequestFieldFirst          = big.NewInt(1 << 10)
-	listCardTransactionsRequestFieldAfter          = big.NewInt(1 << 11)
-	listCardTransactionsRequestFieldLast           = big.NewInt(1 << 12)
-	listCardTransactionsRequestFieldBefore         = big.NewInt(1 << 13)
+	listCardTransactionsRequestFieldAccountID          = big.NewInt(1 << 0)
+	listCardTransactionsRequestFieldUserID             = big.NewInt(1 << 1)
+	listCardTransactionsRequestFieldTransactionIDs     = big.NewInt(1 << 2)
+	listCardTransactionsRequestFieldCardID             = big.NewInt(1 << 3)
+	listCardTransactionsRequestFieldCardholderID       = big.NewInt(1 << 4)
+	listCardTransactionsRequestFieldStatus             = big.NewInt(1 << 5)
+	listCardTransactionsRequestFieldCreatedAfter       = big.NewInt(1 << 6)
+	listCardTransactionsRequestFieldCreatedBefore      = big.NewInt(1 << 7)
+	listCardTransactionsRequestFieldMerchantExternalID = big.NewInt(1 << 8)
+	listCardTransactionsRequestFieldOrder              = big.NewInt(1 << 9)
+	listCardTransactionsRequestFieldDirection          = big.NewInt(1 << 10)
+	listCardTransactionsRequestFieldFirst              = big.NewInt(1 << 11)
+	listCardTransactionsRequestFieldAfter              = big.NewInt(1 << 12)
+	listCardTransactionsRequestFieldLast               = big.NewInt(1 << 13)
+	listCardTransactionsRequestFieldBefore             = big.NewInt(1 << 14)
 )
 
 type ListCardTransactionsRequest struct {
@@ -43,6 +44,8 @@ type ListCardTransactionsRequest struct {
 	CreatedAfter *string `json:"-" url:"created_after,omitempty"`
 	// Return only transactions authorized at or before this ISO 8601 timestamp.
 	CreatedBefore *string `json:"-" url:"created_before,omitempty"`
+	// Return only transactions at this merchant, matched on the transaction's `merchant_external_id`. Requires `created_after` and `created_before`, no more than 92 days apart.
+	MerchantExternalID *string `json:"-" url:"merchant_external_id,omitempty"`
 	// The field to sort by. Defaults to `created_at`.
 	Order *ListCardTransactionsRequestOrder `json:"-" url:"order,omitempty"`
 	// The sort direction. Defaults to `desc`.
@@ -123,6 +126,13 @@ func (l *ListCardTransactionsRequest) SetCreatedAfter(createdAfter *string) {
 func (l *ListCardTransactionsRequest) SetCreatedBefore(createdBefore *string) {
 	l.CreatedBefore = createdBefore
 	l.require(listCardTransactionsRequestFieldCreatedBefore)
+}
+
+// SetMerchantExternalID sets the MerchantExternalID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *ListCardTransactionsRequest) SetMerchantExternalID(merchantExternalID *string) {
+	l.MerchantExternalID = merchantExternalID
+	l.require(listCardTransactionsRequestFieldMerchantExternalID)
 }
 
 // SetOrder sets the Order field and marks it as non-optional;
@@ -216,28 +226,41 @@ func (r *RetrieveCardTransactionsRequest) SetUserID(userID *string) {
 }
 
 var (
-	cardTransactionFieldCardID               = big.NewInt(1 << 0)
-	cardTransactionFieldCardholderID         = big.NewInt(1 << 1)
-	cardTransactionFieldCashbackUsdAmount    = big.NewInt(1 << 2)
-	cardTransactionFieldCreatedAt            = big.NewInt(1 << 3)
-	cardTransactionFieldCurrency             = big.NewInt(1 << 4)
-	cardTransactionFieldDeclinedReason       = big.NewInt(1 << 5)
-	cardTransactionFieldID                   = big.NewInt(1 << 6)
-	cardTransactionFieldInternational        = big.NewInt(1 << 7)
-	cardTransactionFieldLevelsPoints         = big.NewInt(1 << 8)
-	cardTransactionFieldLocalAmount          = big.NewInt(1 << 9)
-	cardTransactionFieldMerchantCategory     = big.NewInt(1 << 10)
-	cardTransactionFieldMerchantCategoryCode = big.NewInt(1 << 11)
-	cardTransactionFieldMerchantIconURL      = big.NewInt(1 << 12)
-	cardTransactionFieldMerchantName         = big.NewInt(1 << 13)
-	cardTransactionFieldPostedAt             = big.NewInt(1 << 14)
-	cardTransactionFieldStatus               = big.NewInt(1 << 15)
-	cardTransactionFieldTransactionType      = big.NewInt(1 << 16)
-	cardTransactionFieldUsdAmount            = big.NewInt(1 << 17)
+	cardTransactionFieldAuthorizationMethod  = big.NewInt(1 << 0)
+	cardTransactionFieldAuthorizedAmount     = big.NewInt(1 << 1)
+	cardTransactionFieldCardID               = big.NewInt(1 << 2)
+	cardTransactionFieldCardLast4            = big.NewInt(1 << 3)
+	cardTransactionFieldCardName             = big.NewInt(1 << 4)
+	cardTransactionFieldCardholderID         = big.NewInt(1 << 5)
+	cardTransactionFieldCashbackUsdAmount    = big.NewInt(1 << 6)
+	cardTransactionFieldCreatedAt            = big.NewInt(1 << 7)
+	cardTransactionFieldCurrency             = big.NewInt(1 << 8)
+	cardTransactionFieldDeclinedReason       = big.NewInt(1 << 9)
+	cardTransactionFieldID                   = big.NewInt(1 << 10)
+	cardTransactionFieldInternational        = big.NewInt(1 << 11)
+	cardTransactionFieldLevelsPoints         = big.NewInt(1 << 12)
+	cardTransactionFieldLocalAmount          = big.NewInt(1 << 13)
+	cardTransactionFieldMerchantCategory     = big.NewInt(1 << 14)
+	cardTransactionFieldMerchantCategoryCode = big.NewInt(1 << 15)
+	cardTransactionFieldMerchantCity         = big.NewInt(1 << 16)
+	cardTransactionFieldMerchantCountry      = big.NewInt(1 << 17)
+	cardTransactionFieldMerchantExternalID   = big.NewInt(1 << 18)
+	cardTransactionFieldMerchantIconURL      = big.NewInt(1 << 19)
+	cardTransactionFieldMerchantName         = big.NewInt(1 << 20)
+	cardTransactionFieldPostedAt             = big.NewInt(1 << 21)
+	cardTransactionFieldStatementDescriptor  = big.NewInt(1 << 22)
+	cardTransactionFieldStatus               = big.NewInt(1 << 23)
+	cardTransactionFieldTransactionType      = big.NewInt(1 << 24)
+	cardTransactionFieldUsdAmount            = big.NewInt(1 << 25)
+	cardTransactionFieldWalletName           = big.NewInt(1 << 26)
 )
 
 // cardTransactionNullableFields maps the wire names of CardTransaction's nullable fields (required or optional) to their field bits.
 var cardTransactionNullableFields = map[string]*big.Int{
+	"authorization_method":   cardTransactionFieldAuthorizationMethod,
+	"authorized_amount":      cardTransactionFieldAuthorizedAmount,
+	"card_last4":             cardTransactionFieldCardLast4,
+	"card_name":              cardTransactionFieldCardName,
 	"cardholder_id":          cardTransactionFieldCardholderID,
 	"cashback_usd_amount":    cardTransactionFieldCashbackUsdAmount,
 	"currency":               cardTransactionFieldCurrency,
@@ -246,15 +269,28 @@ var cardTransactionNullableFields = map[string]*big.Int{
 	"local_amount":           cardTransactionFieldLocalAmount,
 	"merchant_category":      cardTransactionFieldMerchantCategory,
 	"merchant_category_code": cardTransactionFieldMerchantCategoryCode,
+	"merchant_city":          cardTransactionFieldMerchantCity,
+	"merchant_country":       cardTransactionFieldMerchantCountry,
+	"merchant_external_id":   cardTransactionFieldMerchantExternalID,
 	"merchant_icon_url":      cardTransactionFieldMerchantIconURL,
 	"merchant_name":          cardTransactionFieldMerchantName,
 	"posted_at":              cardTransactionFieldPostedAt,
+	"statement_descriptor":   cardTransactionFieldStatementDescriptor,
 	"usd_amount":             cardTransactionFieldUsdAmount,
+	"wallet_name":            cardTransactionFieldWalletName,
 }
 
 type CardTransaction struct {
+	// How the card was used. `presentment` is a normal purchase at a staffed terminal. `ecommerce` is online and `moto` is by mail or phone. Null for other methods.
+	AuthorizationMethod *CardTransactionAuthorizationMethod `json:"authorization_method,omitempty" url:"authorization_method,omitempty"`
+	// Amount the card network authorized, in USD. It can differ from `usd_amount`, which is the amount that settled. Null when the network sent no authorized amount.
+	AuthorizedAmount *Money `json:"authorized_amount,omitempty" url:"authorized_amount,omitempty"`
 	// The card this transaction was charged to, prefixed `icrd_`.
 	CardID string `json:"card_id" url:"card_id"`
+	// Last four digits of the card this transaction was charged to.
+	CardLast4 *string `json:"card_last4,omitempty" url:"card_last4,omitempty"`
+	// Name of the card this transaction was charged to. Null when the card has no name.
+	CardName *string `json:"card_name,omitempty" url:"card_name,omitempty"`
 	// The user the card is assigned to, prefixed `user_`. Null when the card has no assigned cardholder.
 	CardholderID *string `json:"cardholder_id,omitempty" url:"cardholder_id,omitempty"`
 	// Cashback earned on this transaction as a USD amount. Zero for declined or ineligible transactions, and null when cashback has not been computed yet.
@@ -277,18 +313,28 @@ type CardTransaction struct {
 	MerchantCategory *string `json:"merchant_category,omitempty" url:"merchant_category,omitempty"`
 	// Four-digit ISO 18245 merchant category code (MCC).
 	MerchantCategoryCode *string `json:"merchant_category_code,omitempty" url:"merchant_category_code,omitempty"`
+	// City of the merchant as the card network reported it. Null when the network sent a phone number, website or email address in its place.
+	MerchantCity *string `json:"merchant_city,omitempty" url:"merchant_city,omitempty"`
+	// Country of the merchant, as an ISO 3166-1 alpha-2 code. Null when the card network sent no valid country.
+	MerchantCountry *string `json:"merchant_country,omitempty" url:"merchant_country,omitempty"`
+	// The card issuer's identifier for the merchant. It is the same for every transaction at that merchant. Null when the card issuer sent none.
+	MerchantExternalID *string `json:"merchant_external_id,omitempty" url:"merchant_external_id,omitempty"`
 	// URL of the enriched merchant logo. Null when no logo was matched.
 	MerchantIconURL *string `json:"merchant_icon_url,omitempty" url:"merchant_icon_url,omitempty"`
 	// Merchant name, enriched where available and otherwise as the card network reported it.
 	MerchantName *string `json:"merchant_name,omitempty" url:"merchant_name,omitempty"`
 	// When the card network settled the transaction, as an ISO 8601 timestamp. Null until it settles.
 	PostedAt *string `json:"posted_at,omitempty" url:"posted_at,omitempty"`
+	// Merchant name exactly as the card network reported it, before enrichment. Bank statements usually show this text.
+	StatementDescriptor *string `json:"statement_descriptor,omitempty" url:"statement_descriptor,omitempty"`
 	// Current status of the transaction.
 	Status CardTransactionStatus `json:"status" url:"status"`
 	// The kind of card transaction. Always `spend` today.
 	TransactionType CardTransactionTransactionType `json:"transaction_type" url:"transaction_type"`
 	// Amount charged in USD. Negative when the merchant refunded the card.
 	UsdAmount *float64 `json:"usd_amount,omitempty" url:"usd_amount,omitempty"`
+	// Digital wallet used for the purchase, as the card network reported it. Null when the network reported no wallet.
+	WalletName *string `json:"wallet_name,omitempty" url:"wallet_name,omitempty"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -297,11 +343,39 @@ type CardTransaction struct {
 	rawJSON         json.RawMessage
 }
 
+func (c *CardTransaction) GetAuthorizationMethod() *CardTransactionAuthorizationMethod {
+	if c == nil {
+		return nil
+	}
+	return c.AuthorizationMethod
+}
+
+func (c *CardTransaction) GetAuthorizedAmount() *Money {
+	if c == nil {
+		return nil
+	}
+	return c.AuthorizedAmount
+}
+
 func (c *CardTransaction) GetCardID() string {
 	if c == nil {
 		return ""
 	}
 	return c.CardID
+}
+
+func (c *CardTransaction) GetCardLast4() *string {
+	if c == nil {
+		return nil
+	}
+	return c.CardLast4
+}
+
+func (c *CardTransaction) GetCardName() *string {
+	if c == nil {
+		return nil
+	}
+	return c.CardName
 }
 
 func (c *CardTransaction) GetCardholderID() *string {
@@ -381,6 +455,27 @@ func (c *CardTransaction) GetMerchantCategoryCode() *string {
 	return c.MerchantCategoryCode
 }
 
+func (c *CardTransaction) GetMerchantCity() *string {
+	if c == nil {
+		return nil
+	}
+	return c.MerchantCity
+}
+
+func (c *CardTransaction) GetMerchantCountry() *string {
+	if c == nil {
+		return nil
+	}
+	return c.MerchantCountry
+}
+
+func (c *CardTransaction) GetMerchantExternalID() *string {
+	if c == nil {
+		return nil
+	}
+	return c.MerchantExternalID
+}
+
 func (c *CardTransaction) GetMerchantIconURL() *string {
 	if c == nil {
 		return nil
@@ -400,6 +495,13 @@ func (c *CardTransaction) GetPostedAt() *string {
 		return nil
 	}
 	return c.PostedAt
+}
+
+func (c *CardTransaction) GetStatementDescriptor() *string {
+	if c == nil {
+		return nil
+	}
+	return c.StatementDescriptor
 }
 
 func (c *CardTransaction) GetStatus() CardTransactionStatus {
@@ -423,6 +525,13 @@ func (c *CardTransaction) GetUsdAmount() *float64 {
 	return c.UsdAmount
 }
 
+func (c *CardTransaction) GetWalletName() *string {
+	if c == nil {
+		return nil
+	}
+	return c.WalletName
+}
+
 func (c *CardTransaction) GetExtraProperties() map[string]interface{} {
 	if c == nil {
 		return nil
@@ -439,11 +548,39 @@ func (c *CardTransaction) require(field *big.Int) {
 	c.explicitFields = next
 }
 
+// SetAuthorizationMethod sets the AuthorizationMethod field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CardTransaction) SetAuthorizationMethod(authorizationMethod *CardTransactionAuthorizationMethod) {
+	c.AuthorizationMethod = authorizationMethod
+	c.require(cardTransactionFieldAuthorizationMethod)
+}
+
+// SetAuthorizedAmount sets the AuthorizedAmount field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CardTransaction) SetAuthorizedAmount(authorizedAmount *Money) {
+	c.AuthorizedAmount = authorizedAmount
+	c.require(cardTransactionFieldAuthorizedAmount)
+}
+
 // SetCardID sets the CardID field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
 func (c *CardTransaction) SetCardID(cardID string) {
 	c.CardID = cardID
 	c.require(cardTransactionFieldCardID)
+}
+
+// SetCardLast4 sets the CardLast4 field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CardTransaction) SetCardLast4(cardLast4 *string) {
+	c.CardLast4 = cardLast4
+	c.require(cardTransactionFieldCardLast4)
+}
+
+// SetCardName sets the CardName field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CardTransaction) SetCardName(cardName *string) {
+	c.CardName = cardName
+	c.require(cardTransactionFieldCardName)
 }
 
 // SetCardholderID sets the CardholderID field and marks it as non-optional;
@@ -523,6 +660,27 @@ func (c *CardTransaction) SetMerchantCategoryCode(merchantCategoryCode *string) 
 	c.require(cardTransactionFieldMerchantCategoryCode)
 }
 
+// SetMerchantCity sets the MerchantCity field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CardTransaction) SetMerchantCity(merchantCity *string) {
+	c.MerchantCity = merchantCity
+	c.require(cardTransactionFieldMerchantCity)
+}
+
+// SetMerchantCountry sets the MerchantCountry field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CardTransaction) SetMerchantCountry(merchantCountry *string) {
+	c.MerchantCountry = merchantCountry
+	c.require(cardTransactionFieldMerchantCountry)
+}
+
+// SetMerchantExternalID sets the MerchantExternalID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CardTransaction) SetMerchantExternalID(merchantExternalID *string) {
+	c.MerchantExternalID = merchantExternalID
+	c.require(cardTransactionFieldMerchantExternalID)
+}
+
 // SetMerchantIconURL sets the MerchantIconURL field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
 func (c *CardTransaction) SetMerchantIconURL(merchantIconURL *string) {
@@ -544,6 +702,13 @@ func (c *CardTransaction) SetPostedAt(postedAt *string) {
 	c.require(cardTransactionFieldPostedAt)
 }
 
+// SetStatementDescriptor sets the StatementDescriptor field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CardTransaction) SetStatementDescriptor(statementDescriptor *string) {
+	c.StatementDescriptor = statementDescriptor
+	c.require(cardTransactionFieldStatementDescriptor)
+}
+
 // SetStatus sets the Status field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
 func (c *CardTransaction) SetStatus(status CardTransactionStatus) {
@@ -563,6 +728,13 @@ func (c *CardTransaction) SetTransactionType(transactionType CardTransactionTran
 func (c *CardTransaction) SetUsdAmount(usdAmount *float64) {
 	c.UsdAmount = usdAmount
 	c.require(cardTransactionFieldUsdAmount)
+}
+
+// SetWalletName sets the WalletName field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CardTransaction) SetWalletName(walletName *string) {
+	c.WalletName = walletName
+	c.require(cardTransactionFieldWalletName)
 }
 
 func (c *CardTransaction) UnmarshalJSON(data []byte) error {
@@ -612,6 +784,38 @@ func (c *CardTransaction) String() string {
 		return value
 	}
 	return fmt.Sprintf("%#v", c)
+}
+
+// How the card was used. `presentment` is a normal purchase at a staffed terminal. `ecommerce` is online and `moto` is by mail or phone. Null for other methods.
+type CardTransactionAuthorizationMethod string
+
+const (
+	CardTransactionAuthorizationMethodEcommerce          CardTransactionAuthorizationMethod = "ecommerce"
+	CardTransactionAuthorizationMethodPresentment        CardTransactionAuthorizationMethod = "presentment"
+	CardTransactionAuthorizationMethodMoto               CardTransactionAuthorizationMethod = "moto"
+	CardTransactionAuthorizationMethodUnattendedTerminal CardTransactionAuthorizationMethod = "unattended_terminal"
+	CardTransactionAuthorizationMethodVerification       CardTransactionAuthorizationMethod = "verification"
+)
+
+func NewCardTransactionAuthorizationMethodFromString(s string) (CardTransactionAuthorizationMethod, error) {
+	switch s {
+	case "ecommerce":
+		return CardTransactionAuthorizationMethodEcommerce, nil
+	case "presentment":
+		return CardTransactionAuthorizationMethodPresentment, nil
+	case "moto":
+		return CardTransactionAuthorizationMethodMoto, nil
+	case "unattended_terminal":
+		return CardTransactionAuthorizationMethodUnattendedTerminal, nil
+	case "verification":
+		return CardTransactionAuthorizationMethodVerification, nil
+	}
+	var t CardTransactionAuthorizationMethod
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (c CardTransactionAuthorizationMethod) Ptr() *CardTransactionAuthorizationMethod {
+	return &c
 }
 
 // Current status of the transaction.

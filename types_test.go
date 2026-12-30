@@ -58363,28 +58363,28 @@ func TestGettersLedgerActivityResource(t *testing.T) {
 		_ = obj.GetLedgerActivityResourceAccountReference() // Should return zero value
 	})
 
-	t.Run("GetLedgerActivityResourceAuthorizedAt", func(t *testing.T) {
+	t.Run("GetLedgerActivityResourceAuthorizationMethod", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
 		obj := &LedgerActivityResource{}
-		var expected *LedgerActivityResourceAuthorizedAt
-		obj.LedgerActivityResourceAuthorizedAt = expected
+		var expected *LedgerActivityResourceAuthorizationMethod
+		obj.LedgerActivityResourceAuthorizationMethod = expected
 
 		// Act & Assert
-		assert.Equal(t, expected, obj.GetLedgerActivityResourceAuthorizedAt(), "getter should return the property value")
+		assert.Equal(t, expected, obj.GetLedgerActivityResourceAuthorizationMethod(), "getter should return the property value")
 	})
 
-	t.Run("GetLedgerActivityResourceAuthorizedAt_NilValue", func(t *testing.T) {
+	t.Run("GetLedgerActivityResourceAuthorizationMethod_NilValue", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
 		obj := &LedgerActivityResource{}
-		obj.LedgerActivityResourceAuthorizedAt = nil
+		obj.LedgerActivityResourceAuthorizationMethod = nil
 
 		// Act & Assert
-		assert.Nil(t, obj.GetLedgerActivityResourceAuthorizedAt(), "getter should return nil when property is nil")
+		assert.Nil(t, obj.GetLedgerActivityResourceAuthorizationMethod(), "getter should return nil when property is nil")
 	})
 
-	t.Run("GetLedgerActivityResourceAuthorizedAt_NilReceiver", func(t *testing.T) {
+	t.Run("GetLedgerActivityResourceAuthorizationMethod_NilReceiver", func(t *testing.T) {
 		t.Parallel()
 		var obj *LedgerActivityResource
 		// Should not panic - getters should handle nil receiver gracefully
@@ -58393,7 +58393,7 @@ func TestGettersLedgerActivityResource(t *testing.T) {
 				t.Errorf("Getter panicked on nil receiver: %v", r)
 			}
 		}()
-		_ = obj.GetLedgerActivityResourceAuthorizedAt() // Should return zero value
+		_ = obj.GetLedgerActivityResourceAuthorizationMethod() // Should return zero value
 	})
 
 }
@@ -58891,9 +58891,25 @@ func TestSettersMarkExplicitLedgerActivityResourceAccountReference(t *testing.T)
 
 }
 
-func TestSettersLedgerActivityResourceAuthorizedAt(t *testing.T) {
+func TestSettersLedgerActivityResourceAuthorizationMethod(t *testing.T) {
+	t.Run("SetAuthorizationMethod", func(t *testing.T) {
+		obj := &LedgerActivityResourceAuthorizationMethod{}
+		var fernTestValueAuthorizationMethod *LedgerActivityResourceAuthorizationMethodAuthorizationMethod
+		obj.SetAuthorizationMethod(fernTestValueAuthorizationMethod)
+		assert.Equal(t, fernTestValueAuthorizationMethod, obj.AuthorizationMethod)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetAuthorizedAmount", func(t *testing.T) {
+		obj := &LedgerActivityResourceAuthorizationMethod{}
+		var fernTestValueAuthorizedAmount *Money
+		obj.SetAuthorizedAmount(fernTestValueAuthorizedAmount)
+		assert.Equal(t, fernTestValueAuthorizedAmount, obj.AuthorizedAmount)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 	t.Run("SetAuthorizedAt", func(t *testing.T) {
-		obj := &LedgerActivityResourceAuthorizedAt{}
+		obj := &LedgerActivityResourceAuthorizationMethod{}
 		var fernTestValueAuthorizedAt *time.Time
 		obj.SetAuthorizedAt(fernTestValueAuthorizedAt)
 		assert.Equal(t, fernTestValueAuthorizedAt, obj.AuthorizedAt)
@@ -58901,15 +58917,31 @@ func TestSettersLedgerActivityResourceAuthorizedAt(t *testing.T) {
 	})
 
 	t.Run("SetCardID", func(t *testing.T) {
-		obj := &LedgerActivityResourceAuthorizedAt{}
+		obj := &LedgerActivityResourceAuthorizationMethod{}
 		var fernTestValueCardID *string
 		obj.SetCardID(fernTestValueCardID)
 		assert.Equal(t, fernTestValueCardID, obj.CardID)
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetCardLast4", func(t *testing.T) {
+		obj := &LedgerActivityResourceAuthorizationMethod{}
+		var fernTestValueCardLast4 *string
+		obj.SetCardLast4(fernTestValueCardLast4)
+		assert.Equal(t, fernTestValueCardLast4, obj.CardLast4)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetCardName", func(t *testing.T) {
+		obj := &LedgerActivityResourceAuthorizationMethod{}
+		var fernTestValueCardName *string
+		obj.SetCardName(fernTestValueCardName)
+		assert.Equal(t, fernTestValueCardName, obj.CardName)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 	t.Run("SetCashbackUsd", func(t *testing.T) {
-		obj := &LedgerActivityResourceAuthorizedAt{}
+		obj := &LedgerActivityResourceAuthorizationMethod{}
 		var fernTestValueCashbackUsd *string
 		obj.SetCashbackUsd(fernTestValueCashbackUsd)
 		assert.Equal(t, fernTestValueCashbackUsd, obj.CashbackUsd)
@@ -58917,7 +58949,7 @@ func TestSettersLedgerActivityResourceAuthorizedAt(t *testing.T) {
 	})
 
 	t.Run("SetDeclinedReason", func(t *testing.T) {
-		obj := &LedgerActivityResourceAuthorizedAt{}
+		obj := &LedgerActivityResourceAuthorizationMethod{}
 		var fernTestValueDeclinedReason *string
 		obj.SetDeclinedReason(fernTestValueDeclinedReason)
 		assert.Equal(t, fernTestValueDeclinedReason, obj.DeclinedReason)
@@ -58925,15 +58957,23 @@ func TestSettersLedgerActivityResourceAuthorizedAt(t *testing.T) {
 	})
 
 	t.Run("SetID", func(t *testing.T) {
-		obj := &LedgerActivityResourceAuthorizedAt{}
+		obj := &LedgerActivityResourceAuthorizationMethod{}
 		var fernTestValueID string
 		obj.SetID(fernTestValueID)
 		assert.Equal(t, fernTestValueID, obj.ID)
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetInternational", func(t *testing.T) {
+		obj := &LedgerActivityResourceAuthorizationMethod{}
+		var fernTestValueInternational *bool
+		obj.SetInternational(fernTestValueInternational)
+		assert.Equal(t, fernTestValueInternational, obj.International)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 	t.Run("SetLevelsPoints", func(t *testing.T) {
-		obj := &LedgerActivityResourceAuthorizedAt{}
+		obj := &LedgerActivityResourceAuthorizationMethod{}
 		var fernTestValueLevelsPoints *string
 		obj.SetLevelsPoints(fernTestValueLevelsPoints)
 		assert.Equal(t, fernTestValueLevelsPoints, obj.LevelsPoints)
@@ -58941,7 +58981,7 @@ func TestSettersLedgerActivityResourceAuthorizedAt(t *testing.T) {
 	})
 
 	t.Run("SetLocalAmount", func(t *testing.T) {
-		obj := &LedgerActivityResourceAuthorizedAt{}
+		obj := &LedgerActivityResourceAuthorizationMethod{}
 		var fernTestValueLocalAmount *string
 		obj.SetLocalAmount(fernTestValueLocalAmount)
 		assert.Equal(t, fernTestValueLocalAmount, obj.LocalAmount)
@@ -58949,7 +58989,7 @@ func TestSettersLedgerActivityResourceAuthorizedAt(t *testing.T) {
 	})
 
 	t.Run("SetLocalCurrency", func(t *testing.T) {
-		obj := &LedgerActivityResourceAuthorizedAt{}
+		obj := &LedgerActivityResourceAuthorizationMethod{}
 		var fernTestValueLocalCurrency *string
 		obj.SetLocalCurrency(fernTestValueLocalCurrency)
 		assert.Equal(t, fernTestValueLocalCurrency, obj.LocalCurrency)
@@ -58957,15 +58997,47 @@ func TestSettersLedgerActivityResourceAuthorizedAt(t *testing.T) {
 	})
 
 	t.Run("SetMerchantCategory", func(t *testing.T) {
-		obj := &LedgerActivityResourceAuthorizedAt{}
+		obj := &LedgerActivityResourceAuthorizationMethod{}
 		var fernTestValueMerchantCategory *string
 		obj.SetMerchantCategory(fernTestValueMerchantCategory)
 		assert.Equal(t, fernTestValueMerchantCategory, obj.MerchantCategory)
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetMerchantCategoryCode", func(t *testing.T) {
+		obj := &LedgerActivityResourceAuthorizationMethod{}
+		var fernTestValueMerchantCategoryCode *string
+		obj.SetMerchantCategoryCode(fernTestValueMerchantCategoryCode)
+		assert.Equal(t, fernTestValueMerchantCategoryCode, obj.MerchantCategoryCode)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetMerchantCity", func(t *testing.T) {
+		obj := &LedgerActivityResourceAuthorizationMethod{}
+		var fernTestValueMerchantCity *string
+		obj.SetMerchantCity(fernTestValueMerchantCity)
+		assert.Equal(t, fernTestValueMerchantCity, obj.MerchantCity)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetMerchantCountry", func(t *testing.T) {
+		obj := &LedgerActivityResourceAuthorizationMethod{}
+		var fernTestValueMerchantCountry *string
+		obj.SetMerchantCountry(fernTestValueMerchantCountry)
+		assert.Equal(t, fernTestValueMerchantCountry, obj.MerchantCountry)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetMerchantExternalID", func(t *testing.T) {
+		obj := &LedgerActivityResourceAuthorizationMethod{}
+		var fernTestValueMerchantExternalID *string
+		obj.SetMerchantExternalID(fernTestValueMerchantExternalID)
+		assert.Equal(t, fernTestValueMerchantExternalID, obj.MerchantExternalID)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 	t.Run("SetMerchantIconURL", func(t *testing.T) {
-		obj := &LedgerActivityResourceAuthorizedAt{}
+		obj := &LedgerActivityResourceAuthorizationMethod{}
 		var fernTestValueMerchantIconURL *string
 		obj.SetMerchantIconURL(fernTestValueMerchantIconURL)
 		assert.Equal(t, fernTestValueMerchantIconURL, obj.MerchantIconURL)
@@ -58973,7 +59045,7 @@ func TestSettersLedgerActivityResourceAuthorizedAt(t *testing.T) {
 	})
 
 	t.Run("SetMerchantName", func(t *testing.T) {
-		obj := &LedgerActivityResourceAuthorizedAt{}
+		obj := &LedgerActivityResourceAuthorizationMethod{}
 		var fernTestValueMerchantName *string
 		obj.SetMerchantName(fernTestValueMerchantName)
 		assert.Equal(t, fernTestValueMerchantName, obj.MerchantName)
@@ -58981,23 +59053,31 @@ func TestSettersLedgerActivityResourceAuthorizedAt(t *testing.T) {
 	})
 
 	t.Run("SetObject", func(t *testing.T) {
-		obj := &LedgerActivityResourceAuthorizedAt{}
-		var fernTestValueObject LedgerActivityResourceAuthorizedAtObject
+		obj := &LedgerActivityResourceAuthorizationMethod{}
+		var fernTestValueObject LedgerActivityResourceAuthorizationMethodObject
 		obj.SetObject(fernTestValueObject)
 		assert.Equal(t, fernTestValueObject, obj.Object)
 		assert.NotNil(t, obj.explicitFields)
 	})
 
 	t.Run("SetPostedAt", func(t *testing.T) {
-		obj := &LedgerActivityResourceAuthorizedAt{}
+		obj := &LedgerActivityResourceAuthorizationMethod{}
 		var fernTestValuePostedAt *time.Time
 		obj.SetPostedAt(fernTestValuePostedAt)
 		assert.Equal(t, fernTestValuePostedAt, obj.PostedAt)
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetStatementDescriptor", func(t *testing.T) {
+		obj := &LedgerActivityResourceAuthorizationMethod{}
+		var fernTestValueStatementDescriptor *string
+		obj.SetStatementDescriptor(fernTestValueStatementDescriptor)
+		assert.Equal(t, fernTestValueStatementDescriptor, obj.StatementDescriptor)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 	t.Run("SetStatus", func(t *testing.T) {
-		obj := &LedgerActivityResourceAuthorizedAt{}
+		obj := &LedgerActivityResourceAuthorizationMethod{}
 		var fernTestValueStatus *string
 		obj.SetStatus(fernTestValueStatus)
 		assert.Equal(t, fernTestValueStatus, obj.Status)
@@ -59005,20 +59085,94 @@ func TestSettersLedgerActivityResourceAuthorizedAt(t *testing.T) {
 	})
 
 	t.Run("SetUsdAmount", func(t *testing.T) {
-		obj := &LedgerActivityResourceAuthorizedAt{}
+		obj := &LedgerActivityResourceAuthorizationMethod{}
 		var fernTestValueUsdAmount *string
 		obj.SetUsdAmount(fernTestValueUsdAmount)
 		assert.Equal(t, fernTestValueUsdAmount, obj.UsdAmount)
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetWalletName", func(t *testing.T) {
+		obj := &LedgerActivityResourceAuthorizationMethod{}
+		var fernTestValueWalletName *string
+		obj.SetWalletName(fernTestValueWalletName)
+		assert.Equal(t, fernTestValueWalletName, obj.WalletName)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 }
 
-func TestGettersLedgerActivityResourceAuthorizedAt(t *testing.T) {
+func TestGettersLedgerActivityResourceAuthorizationMethod(t *testing.T) {
+	t.Run("GetAuthorizationMethod", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &LedgerActivityResourceAuthorizationMethod{}
+		var expected *LedgerActivityResourceAuthorizationMethodAuthorizationMethod
+		obj.AuthorizationMethod = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetAuthorizationMethod(), "getter should return the property value")
+	})
+
+	t.Run("GetAuthorizationMethod_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &LedgerActivityResourceAuthorizationMethod{}
+		obj.AuthorizationMethod = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetAuthorizationMethod(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetAuthorizationMethod_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *LedgerActivityResourceAuthorizationMethod
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetAuthorizationMethod() // Should return zero value
+	})
+
+	t.Run("GetAuthorizedAmount", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &LedgerActivityResourceAuthorizationMethod{}
+		var expected *Money
+		obj.AuthorizedAmount = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetAuthorizedAmount(), "getter should return the property value")
+	})
+
+	t.Run("GetAuthorizedAmount_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &LedgerActivityResourceAuthorizationMethod{}
+		obj.AuthorizedAmount = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetAuthorizedAmount(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetAuthorizedAmount_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *LedgerActivityResourceAuthorizationMethod
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetAuthorizedAmount() // Should return zero value
+	})
+
 	t.Run("GetAuthorizedAt", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &LedgerActivityResourceAuthorizedAt{}
+		obj := &LedgerActivityResourceAuthorizationMethod{}
 		var expected *time.Time
 		obj.AuthorizedAt = expected
 
@@ -59029,7 +59183,7 @@ func TestGettersLedgerActivityResourceAuthorizedAt(t *testing.T) {
 	t.Run("GetAuthorizedAt_NilValue", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &LedgerActivityResourceAuthorizedAt{}
+		obj := &LedgerActivityResourceAuthorizationMethod{}
 		obj.AuthorizedAt = nil
 
 		// Act & Assert
@@ -59038,7 +59192,7 @@ func TestGettersLedgerActivityResourceAuthorizedAt(t *testing.T) {
 
 	t.Run("GetAuthorizedAt_NilReceiver", func(t *testing.T) {
 		t.Parallel()
-		var obj *LedgerActivityResourceAuthorizedAt
+		var obj *LedgerActivityResourceAuthorizationMethod
 		// Should not panic - getters should handle nil receiver gracefully
 		defer func() {
 			if r := recover(); r != nil {
@@ -59051,7 +59205,7 @@ func TestGettersLedgerActivityResourceAuthorizedAt(t *testing.T) {
 	t.Run("GetCardID", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &LedgerActivityResourceAuthorizedAt{}
+		obj := &LedgerActivityResourceAuthorizationMethod{}
 		var expected *string
 		obj.CardID = expected
 
@@ -59062,7 +59216,7 @@ func TestGettersLedgerActivityResourceAuthorizedAt(t *testing.T) {
 	t.Run("GetCardID_NilValue", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &LedgerActivityResourceAuthorizedAt{}
+		obj := &LedgerActivityResourceAuthorizationMethod{}
 		obj.CardID = nil
 
 		// Act & Assert
@@ -59071,7 +59225,7 @@ func TestGettersLedgerActivityResourceAuthorizedAt(t *testing.T) {
 
 	t.Run("GetCardID_NilReceiver", func(t *testing.T) {
 		t.Parallel()
-		var obj *LedgerActivityResourceAuthorizedAt
+		var obj *LedgerActivityResourceAuthorizationMethod
 		// Should not panic - getters should handle nil receiver gracefully
 		defer func() {
 			if r := recover(); r != nil {
@@ -59081,10 +59235,76 @@ func TestGettersLedgerActivityResourceAuthorizedAt(t *testing.T) {
 		_ = obj.GetCardID() // Should return zero value
 	})
 
+	t.Run("GetCardLast4", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &LedgerActivityResourceAuthorizationMethod{}
+		var expected *string
+		obj.CardLast4 = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetCardLast4(), "getter should return the property value")
+	})
+
+	t.Run("GetCardLast4_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &LedgerActivityResourceAuthorizationMethod{}
+		obj.CardLast4 = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetCardLast4(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetCardLast4_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *LedgerActivityResourceAuthorizationMethod
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetCardLast4() // Should return zero value
+	})
+
+	t.Run("GetCardName", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &LedgerActivityResourceAuthorizationMethod{}
+		var expected *string
+		obj.CardName = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetCardName(), "getter should return the property value")
+	})
+
+	t.Run("GetCardName_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &LedgerActivityResourceAuthorizationMethod{}
+		obj.CardName = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetCardName(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetCardName_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *LedgerActivityResourceAuthorizationMethod
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetCardName() // Should return zero value
+	})
+
 	t.Run("GetCashbackUsd", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &LedgerActivityResourceAuthorizedAt{}
+		obj := &LedgerActivityResourceAuthorizationMethod{}
 		var expected *string
 		obj.CashbackUsd = expected
 
@@ -59095,7 +59315,7 @@ func TestGettersLedgerActivityResourceAuthorizedAt(t *testing.T) {
 	t.Run("GetCashbackUsd_NilValue", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &LedgerActivityResourceAuthorizedAt{}
+		obj := &LedgerActivityResourceAuthorizationMethod{}
 		obj.CashbackUsd = nil
 
 		// Act & Assert
@@ -59104,7 +59324,7 @@ func TestGettersLedgerActivityResourceAuthorizedAt(t *testing.T) {
 
 	t.Run("GetCashbackUsd_NilReceiver", func(t *testing.T) {
 		t.Parallel()
-		var obj *LedgerActivityResourceAuthorizedAt
+		var obj *LedgerActivityResourceAuthorizationMethod
 		// Should not panic - getters should handle nil receiver gracefully
 		defer func() {
 			if r := recover(); r != nil {
@@ -59117,7 +59337,7 @@ func TestGettersLedgerActivityResourceAuthorizedAt(t *testing.T) {
 	t.Run("GetDeclinedReason", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &LedgerActivityResourceAuthorizedAt{}
+		obj := &LedgerActivityResourceAuthorizationMethod{}
 		var expected *string
 		obj.DeclinedReason = expected
 
@@ -59128,7 +59348,7 @@ func TestGettersLedgerActivityResourceAuthorizedAt(t *testing.T) {
 	t.Run("GetDeclinedReason_NilValue", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &LedgerActivityResourceAuthorizedAt{}
+		obj := &LedgerActivityResourceAuthorizationMethod{}
 		obj.DeclinedReason = nil
 
 		// Act & Assert
@@ -59137,7 +59357,7 @@ func TestGettersLedgerActivityResourceAuthorizedAt(t *testing.T) {
 
 	t.Run("GetDeclinedReason_NilReceiver", func(t *testing.T) {
 		t.Parallel()
-		var obj *LedgerActivityResourceAuthorizedAt
+		var obj *LedgerActivityResourceAuthorizationMethod
 		// Should not panic - getters should handle nil receiver gracefully
 		defer func() {
 			if r := recover(); r != nil {
@@ -59150,7 +59370,7 @@ func TestGettersLedgerActivityResourceAuthorizedAt(t *testing.T) {
 	t.Run("GetID", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &LedgerActivityResourceAuthorizedAt{}
+		obj := &LedgerActivityResourceAuthorizationMethod{}
 		var expected string
 		obj.ID = expected
 
@@ -59160,7 +59380,7 @@ func TestGettersLedgerActivityResourceAuthorizedAt(t *testing.T) {
 
 	t.Run("GetID_NilReceiver", func(t *testing.T) {
 		t.Parallel()
-		var obj *LedgerActivityResourceAuthorizedAt
+		var obj *LedgerActivityResourceAuthorizationMethod
 		// Should not panic - getters should handle nil receiver gracefully
 		defer func() {
 			if r := recover(); r != nil {
@@ -59170,10 +59390,43 @@ func TestGettersLedgerActivityResourceAuthorizedAt(t *testing.T) {
 		_ = obj.GetID() // Should return zero value
 	})
 
+	t.Run("GetInternational", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &LedgerActivityResourceAuthorizationMethod{}
+		var expected *bool
+		obj.International = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetInternational(), "getter should return the property value")
+	})
+
+	t.Run("GetInternational_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &LedgerActivityResourceAuthorizationMethod{}
+		obj.International = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetInternational(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetInternational_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *LedgerActivityResourceAuthorizationMethod
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetInternational() // Should return zero value
+	})
+
 	t.Run("GetLevelsPoints", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &LedgerActivityResourceAuthorizedAt{}
+		obj := &LedgerActivityResourceAuthorizationMethod{}
 		var expected *string
 		obj.LevelsPoints = expected
 
@@ -59184,7 +59437,7 @@ func TestGettersLedgerActivityResourceAuthorizedAt(t *testing.T) {
 	t.Run("GetLevelsPoints_NilValue", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &LedgerActivityResourceAuthorizedAt{}
+		obj := &LedgerActivityResourceAuthorizationMethod{}
 		obj.LevelsPoints = nil
 
 		// Act & Assert
@@ -59193,7 +59446,7 @@ func TestGettersLedgerActivityResourceAuthorizedAt(t *testing.T) {
 
 	t.Run("GetLevelsPoints_NilReceiver", func(t *testing.T) {
 		t.Parallel()
-		var obj *LedgerActivityResourceAuthorizedAt
+		var obj *LedgerActivityResourceAuthorizationMethod
 		// Should not panic - getters should handle nil receiver gracefully
 		defer func() {
 			if r := recover(); r != nil {
@@ -59206,7 +59459,7 @@ func TestGettersLedgerActivityResourceAuthorizedAt(t *testing.T) {
 	t.Run("GetLocalAmount", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &LedgerActivityResourceAuthorizedAt{}
+		obj := &LedgerActivityResourceAuthorizationMethod{}
 		var expected *string
 		obj.LocalAmount = expected
 
@@ -59217,7 +59470,7 @@ func TestGettersLedgerActivityResourceAuthorizedAt(t *testing.T) {
 	t.Run("GetLocalAmount_NilValue", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &LedgerActivityResourceAuthorizedAt{}
+		obj := &LedgerActivityResourceAuthorizationMethod{}
 		obj.LocalAmount = nil
 
 		// Act & Assert
@@ -59226,7 +59479,7 @@ func TestGettersLedgerActivityResourceAuthorizedAt(t *testing.T) {
 
 	t.Run("GetLocalAmount_NilReceiver", func(t *testing.T) {
 		t.Parallel()
-		var obj *LedgerActivityResourceAuthorizedAt
+		var obj *LedgerActivityResourceAuthorizationMethod
 		// Should not panic - getters should handle nil receiver gracefully
 		defer func() {
 			if r := recover(); r != nil {
@@ -59239,7 +59492,7 @@ func TestGettersLedgerActivityResourceAuthorizedAt(t *testing.T) {
 	t.Run("GetLocalCurrency", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &LedgerActivityResourceAuthorizedAt{}
+		obj := &LedgerActivityResourceAuthorizationMethod{}
 		var expected *string
 		obj.LocalCurrency = expected
 
@@ -59250,7 +59503,7 @@ func TestGettersLedgerActivityResourceAuthorizedAt(t *testing.T) {
 	t.Run("GetLocalCurrency_NilValue", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &LedgerActivityResourceAuthorizedAt{}
+		obj := &LedgerActivityResourceAuthorizationMethod{}
 		obj.LocalCurrency = nil
 
 		// Act & Assert
@@ -59259,7 +59512,7 @@ func TestGettersLedgerActivityResourceAuthorizedAt(t *testing.T) {
 
 	t.Run("GetLocalCurrency_NilReceiver", func(t *testing.T) {
 		t.Parallel()
-		var obj *LedgerActivityResourceAuthorizedAt
+		var obj *LedgerActivityResourceAuthorizationMethod
 		// Should not panic - getters should handle nil receiver gracefully
 		defer func() {
 			if r := recover(); r != nil {
@@ -59272,7 +59525,7 @@ func TestGettersLedgerActivityResourceAuthorizedAt(t *testing.T) {
 	t.Run("GetMerchantCategory", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &LedgerActivityResourceAuthorizedAt{}
+		obj := &LedgerActivityResourceAuthorizationMethod{}
 		var expected *string
 		obj.MerchantCategory = expected
 
@@ -59283,7 +59536,7 @@ func TestGettersLedgerActivityResourceAuthorizedAt(t *testing.T) {
 	t.Run("GetMerchantCategory_NilValue", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &LedgerActivityResourceAuthorizedAt{}
+		obj := &LedgerActivityResourceAuthorizationMethod{}
 		obj.MerchantCategory = nil
 
 		// Act & Assert
@@ -59292,7 +59545,7 @@ func TestGettersLedgerActivityResourceAuthorizedAt(t *testing.T) {
 
 	t.Run("GetMerchantCategory_NilReceiver", func(t *testing.T) {
 		t.Parallel()
-		var obj *LedgerActivityResourceAuthorizedAt
+		var obj *LedgerActivityResourceAuthorizationMethod
 		// Should not panic - getters should handle nil receiver gracefully
 		defer func() {
 			if r := recover(); r != nil {
@@ -59302,10 +59555,142 @@ func TestGettersLedgerActivityResourceAuthorizedAt(t *testing.T) {
 		_ = obj.GetMerchantCategory() // Should return zero value
 	})
 
+	t.Run("GetMerchantCategoryCode", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &LedgerActivityResourceAuthorizationMethod{}
+		var expected *string
+		obj.MerchantCategoryCode = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetMerchantCategoryCode(), "getter should return the property value")
+	})
+
+	t.Run("GetMerchantCategoryCode_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &LedgerActivityResourceAuthorizationMethod{}
+		obj.MerchantCategoryCode = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetMerchantCategoryCode(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetMerchantCategoryCode_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *LedgerActivityResourceAuthorizationMethod
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetMerchantCategoryCode() // Should return zero value
+	})
+
+	t.Run("GetMerchantCity", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &LedgerActivityResourceAuthorizationMethod{}
+		var expected *string
+		obj.MerchantCity = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetMerchantCity(), "getter should return the property value")
+	})
+
+	t.Run("GetMerchantCity_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &LedgerActivityResourceAuthorizationMethod{}
+		obj.MerchantCity = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetMerchantCity(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetMerchantCity_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *LedgerActivityResourceAuthorizationMethod
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetMerchantCity() // Should return zero value
+	})
+
+	t.Run("GetMerchantCountry", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &LedgerActivityResourceAuthorizationMethod{}
+		var expected *string
+		obj.MerchantCountry = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetMerchantCountry(), "getter should return the property value")
+	})
+
+	t.Run("GetMerchantCountry_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &LedgerActivityResourceAuthorizationMethod{}
+		obj.MerchantCountry = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetMerchantCountry(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetMerchantCountry_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *LedgerActivityResourceAuthorizationMethod
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetMerchantCountry() // Should return zero value
+	})
+
+	t.Run("GetMerchantExternalID", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &LedgerActivityResourceAuthorizationMethod{}
+		var expected *string
+		obj.MerchantExternalID = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetMerchantExternalID(), "getter should return the property value")
+	})
+
+	t.Run("GetMerchantExternalID_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &LedgerActivityResourceAuthorizationMethod{}
+		obj.MerchantExternalID = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetMerchantExternalID(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetMerchantExternalID_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *LedgerActivityResourceAuthorizationMethod
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetMerchantExternalID() // Should return zero value
+	})
+
 	t.Run("GetMerchantIconURL", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &LedgerActivityResourceAuthorizedAt{}
+		obj := &LedgerActivityResourceAuthorizationMethod{}
 		var expected *string
 		obj.MerchantIconURL = expected
 
@@ -59316,7 +59701,7 @@ func TestGettersLedgerActivityResourceAuthorizedAt(t *testing.T) {
 	t.Run("GetMerchantIconURL_NilValue", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &LedgerActivityResourceAuthorizedAt{}
+		obj := &LedgerActivityResourceAuthorizationMethod{}
 		obj.MerchantIconURL = nil
 
 		// Act & Assert
@@ -59325,7 +59710,7 @@ func TestGettersLedgerActivityResourceAuthorizedAt(t *testing.T) {
 
 	t.Run("GetMerchantIconURL_NilReceiver", func(t *testing.T) {
 		t.Parallel()
-		var obj *LedgerActivityResourceAuthorizedAt
+		var obj *LedgerActivityResourceAuthorizationMethod
 		// Should not panic - getters should handle nil receiver gracefully
 		defer func() {
 			if r := recover(); r != nil {
@@ -59338,7 +59723,7 @@ func TestGettersLedgerActivityResourceAuthorizedAt(t *testing.T) {
 	t.Run("GetMerchantName", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &LedgerActivityResourceAuthorizedAt{}
+		obj := &LedgerActivityResourceAuthorizationMethod{}
 		var expected *string
 		obj.MerchantName = expected
 
@@ -59349,7 +59734,7 @@ func TestGettersLedgerActivityResourceAuthorizedAt(t *testing.T) {
 	t.Run("GetMerchantName_NilValue", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &LedgerActivityResourceAuthorizedAt{}
+		obj := &LedgerActivityResourceAuthorizationMethod{}
 		obj.MerchantName = nil
 
 		// Act & Assert
@@ -59358,7 +59743,7 @@ func TestGettersLedgerActivityResourceAuthorizedAt(t *testing.T) {
 
 	t.Run("GetMerchantName_NilReceiver", func(t *testing.T) {
 		t.Parallel()
-		var obj *LedgerActivityResourceAuthorizedAt
+		var obj *LedgerActivityResourceAuthorizationMethod
 		// Should not panic - getters should handle nil receiver gracefully
 		defer func() {
 			if r := recover(); r != nil {
@@ -59371,8 +59756,8 @@ func TestGettersLedgerActivityResourceAuthorizedAt(t *testing.T) {
 	t.Run("GetObject", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &LedgerActivityResourceAuthorizedAt{}
-		var expected LedgerActivityResourceAuthorizedAtObject
+		obj := &LedgerActivityResourceAuthorizationMethod{}
+		var expected LedgerActivityResourceAuthorizationMethodObject
 		obj.Object = expected
 
 		// Act & Assert
@@ -59381,7 +59766,7 @@ func TestGettersLedgerActivityResourceAuthorizedAt(t *testing.T) {
 
 	t.Run("GetObject_NilReceiver", func(t *testing.T) {
 		t.Parallel()
-		var obj *LedgerActivityResourceAuthorizedAt
+		var obj *LedgerActivityResourceAuthorizationMethod
 		// Should not panic - getters should handle nil receiver gracefully
 		defer func() {
 			if r := recover(); r != nil {
@@ -59394,7 +59779,7 @@ func TestGettersLedgerActivityResourceAuthorizedAt(t *testing.T) {
 	t.Run("GetPostedAt", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &LedgerActivityResourceAuthorizedAt{}
+		obj := &LedgerActivityResourceAuthorizationMethod{}
 		var expected *time.Time
 		obj.PostedAt = expected
 
@@ -59405,7 +59790,7 @@ func TestGettersLedgerActivityResourceAuthorizedAt(t *testing.T) {
 	t.Run("GetPostedAt_NilValue", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &LedgerActivityResourceAuthorizedAt{}
+		obj := &LedgerActivityResourceAuthorizationMethod{}
 		obj.PostedAt = nil
 
 		// Act & Assert
@@ -59414,7 +59799,7 @@ func TestGettersLedgerActivityResourceAuthorizedAt(t *testing.T) {
 
 	t.Run("GetPostedAt_NilReceiver", func(t *testing.T) {
 		t.Parallel()
-		var obj *LedgerActivityResourceAuthorizedAt
+		var obj *LedgerActivityResourceAuthorizationMethod
 		// Should not panic - getters should handle nil receiver gracefully
 		defer func() {
 			if r := recover(); r != nil {
@@ -59424,10 +59809,43 @@ func TestGettersLedgerActivityResourceAuthorizedAt(t *testing.T) {
 		_ = obj.GetPostedAt() // Should return zero value
 	})
 
+	t.Run("GetStatementDescriptor", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &LedgerActivityResourceAuthorizationMethod{}
+		var expected *string
+		obj.StatementDescriptor = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetStatementDescriptor(), "getter should return the property value")
+	})
+
+	t.Run("GetStatementDescriptor_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &LedgerActivityResourceAuthorizationMethod{}
+		obj.StatementDescriptor = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetStatementDescriptor(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetStatementDescriptor_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *LedgerActivityResourceAuthorizationMethod
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetStatementDescriptor() // Should return zero value
+	})
+
 	t.Run("GetStatus", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &LedgerActivityResourceAuthorizedAt{}
+		obj := &LedgerActivityResourceAuthorizationMethod{}
 		var expected *string
 		obj.Status = expected
 
@@ -59438,7 +59856,7 @@ func TestGettersLedgerActivityResourceAuthorizedAt(t *testing.T) {
 	t.Run("GetStatus_NilValue", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &LedgerActivityResourceAuthorizedAt{}
+		obj := &LedgerActivityResourceAuthorizationMethod{}
 		obj.Status = nil
 
 		// Act & Assert
@@ -59447,7 +59865,7 @@ func TestGettersLedgerActivityResourceAuthorizedAt(t *testing.T) {
 
 	t.Run("GetStatus_NilReceiver", func(t *testing.T) {
 		t.Parallel()
-		var obj *LedgerActivityResourceAuthorizedAt
+		var obj *LedgerActivityResourceAuthorizationMethod
 		// Should not panic - getters should handle nil receiver gracefully
 		defer func() {
 			if r := recover(); r != nil {
@@ -59460,7 +59878,7 @@ func TestGettersLedgerActivityResourceAuthorizedAt(t *testing.T) {
 	t.Run("GetUsdAmount", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &LedgerActivityResourceAuthorizedAt{}
+		obj := &LedgerActivityResourceAuthorizationMethod{}
 		var expected *string
 		obj.UsdAmount = expected
 
@@ -59471,7 +59889,7 @@ func TestGettersLedgerActivityResourceAuthorizedAt(t *testing.T) {
 	t.Run("GetUsdAmount_NilValue", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &LedgerActivityResourceAuthorizedAt{}
+		obj := &LedgerActivityResourceAuthorizationMethod{}
 		obj.UsdAmount = nil
 
 		// Act & Assert
@@ -59480,7 +59898,7 @@ func TestGettersLedgerActivityResourceAuthorizedAt(t *testing.T) {
 
 	t.Run("GetUsdAmount_NilReceiver", func(t *testing.T) {
 		t.Parallel()
-		var obj *LedgerActivityResourceAuthorizedAt
+		var obj *LedgerActivityResourceAuthorizationMethod
 		// Should not panic - getters should handle nil receiver gracefully
 		defer func() {
 			if r := recover(); r != nil {
@@ -59490,13 +59908,108 @@ func TestGettersLedgerActivityResourceAuthorizedAt(t *testing.T) {
 		_ = obj.GetUsdAmount() // Should return zero value
 	})
 
+	t.Run("GetWalletName", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &LedgerActivityResourceAuthorizationMethod{}
+		var expected *string
+		obj.WalletName = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetWalletName(), "getter should return the property value")
+	})
+
+	t.Run("GetWalletName_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &LedgerActivityResourceAuthorizationMethod{}
+		obj.WalletName = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetWalletName(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetWalletName_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *LedgerActivityResourceAuthorizationMethod
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetWalletName() // Should return zero value
+	})
+
 }
 
-func TestSettersMarkExplicitLedgerActivityResourceAuthorizedAt(t *testing.T) {
+func TestSettersMarkExplicitLedgerActivityResourceAuthorizationMethod(t *testing.T) {
+	t.Run("SetAuthorizationMethod_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &LedgerActivityResourceAuthorizationMethod{}
+		var fernTestValueAuthorizationMethod *LedgerActivityResourceAuthorizationMethodAuthorizationMethod
+
+		// Act
+		obj.SetAuthorizationMethod(fernTestValueAuthorizationMethod)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetAuthorizedAmount_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &LedgerActivityResourceAuthorizationMethod{}
+		var fernTestValueAuthorizedAmount *Money
+
+		// Act
+		obj.SetAuthorizedAmount(fernTestValueAuthorizedAmount)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
 	t.Run("SetAuthorizedAt_MarksExplicit", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &LedgerActivityResourceAuthorizedAt{}
+		obj := &LedgerActivityResourceAuthorizationMethod{}
 		var fernTestValueAuthorizedAt *time.Time
 
 		// Act
@@ -59527,7 +60040,7 @@ func TestSettersMarkExplicitLedgerActivityResourceAuthorizedAt(t *testing.T) {
 	t.Run("SetCardID_MarksExplicit", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &LedgerActivityResourceAuthorizedAt{}
+		obj := &LedgerActivityResourceAuthorizationMethod{}
 		var fernTestValueCardID *string
 
 		// Act
@@ -59555,10 +60068,72 @@ func TestSettersMarkExplicitLedgerActivityResourceAuthorizedAt(t *testing.T) {
 		// It verifies that setting a field via setter allows successful JSON round-trip
 	})
 
+	t.Run("SetCardLast4_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &LedgerActivityResourceAuthorizationMethod{}
+		var fernTestValueCardLast4 *string
+
+		// Act
+		obj.SetCardLast4(fernTestValueCardLast4)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetCardName_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &LedgerActivityResourceAuthorizationMethod{}
+		var fernTestValueCardName *string
+
+		// Act
+		obj.SetCardName(fernTestValueCardName)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
 	t.Run("SetCashbackUsd_MarksExplicit", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &LedgerActivityResourceAuthorizedAt{}
+		obj := &LedgerActivityResourceAuthorizationMethod{}
 		var fernTestValueCashbackUsd *string
 
 		// Act
@@ -59589,7 +60164,7 @@ func TestSettersMarkExplicitLedgerActivityResourceAuthorizedAt(t *testing.T) {
 	t.Run("SetDeclinedReason_MarksExplicit", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &LedgerActivityResourceAuthorizedAt{}
+		obj := &LedgerActivityResourceAuthorizationMethod{}
 		var fernTestValueDeclinedReason *string
 
 		// Act
@@ -59620,7 +60195,7 @@ func TestSettersMarkExplicitLedgerActivityResourceAuthorizedAt(t *testing.T) {
 	t.Run("SetID_MarksExplicit", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &LedgerActivityResourceAuthorizedAt{}
+		obj := &LedgerActivityResourceAuthorizationMethod{}
 		var fernTestValueID string
 
 		// Act
@@ -59648,10 +60223,41 @@ func TestSettersMarkExplicitLedgerActivityResourceAuthorizedAt(t *testing.T) {
 		// It verifies that setting a field via setter allows successful JSON round-trip
 	})
 
+	t.Run("SetInternational_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &LedgerActivityResourceAuthorizationMethod{}
+		var fernTestValueInternational *bool
+
+		// Act
+		obj.SetInternational(fernTestValueInternational)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
 	t.Run("SetLevelsPoints_MarksExplicit", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &LedgerActivityResourceAuthorizedAt{}
+		obj := &LedgerActivityResourceAuthorizationMethod{}
 		var fernTestValueLevelsPoints *string
 
 		// Act
@@ -59682,7 +60288,7 @@ func TestSettersMarkExplicitLedgerActivityResourceAuthorizedAt(t *testing.T) {
 	t.Run("SetLocalAmount_MarksExplicit", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &LedgerActivityResourceAuthorizedAt{}
+		obj := &LedgerActivityResourceAuthorizationMethod{}
 		var fernTestValueLocalAmount *string
 
 		// Act
@@ -59713,7 +60319,7 @@ func TestSettersMarkExplicitLedgerActivityResourceAuthorizedAt(t *testing.T) {
 	t.Run("SetLocalCurrency_MarksExplicit", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &LedgerActivityResourceAuthorizedAt{}
+		obj := &LedgerActivityResourceAuthorizationMethod{}
 		var fernTestValueLocalCurrency *string
 
 		// Act
@@ -59744,7 +60350,7 @@ func TestSettersMarkExplicitLedgerActivityResourceAuthorizedAt(t *testing.T) {
 	t.Run("SetMerchantCategory_MarksExplicit", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &LedgerActivityResourceAuthorizedAt{}
+		obj := &LedgerActivityResourceAuthorizationMethod{}
 		var fernTestValueMerchantCategory *string
 
 		// Act
@@ -59772,10 +60378,134 @@ func TestSettersMarkExplicitLedgerActivityResourceAuthorizedAt(t *testing.T) {
 		// It verifies that setting a field via setter allows successful JSON round-trip
 	})
 
+	t.Run("SetMerchantCategoryCode_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &LedgerActivityResourceAuthorizationMethod{}
+		var fernTestValueMerchantCategoryCode *string
+
+		// Act
+		obj.SetMerchantCategoryCode(fernTestValueMerchantCategoryCode)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetMerchantCity_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &LedgerActivityResourceAuthorizationMethod{}
+		var fernTestValueMerchantCity *string
+
+		// Act
+		obj.SetMerchantCity(fernTestValueMerchantCity)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetMerchantCountry_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &LedgerActivityResourceAuthorizationMethod{}
+		var fernTestValueMerchantCountry *string
+
+		// Act
+		obj.SetMerchantCountry(fernTestValueMerchantCountry)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetMerchantExternalID_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &LedgerActivityResourceAuthorizationMethod{}
+		var fernTestValueMerchantExternalID *string
+
+		// Act
+		obj.SetMerchantExternalID(fernTestValueMerchantExternalID)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
 	t.Run("SetMerchantIconURL_MarksExplicit", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &LedgerActivityResourceAuthorizedAt{}
+		obj := &LedgerActivityResourceAuthorizationMethod{}
 		var fernTestValueMerchantIconURL *string
 
 		// Act
@@ -59806,7 +60536,7 @@ func TestSettersMarkExplicitLedgerActivityResourceAuthorizedAt(t *testing.T) {
 	t.Run("SetMerchantName_MarksExplicit", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &LedgerActivityResourceAuthorizedAt{}
+		obj := &LedgerActivityResourceAuthorizationMethod{}
 		var fernTestValueMerchantName *string
 
 		// Act
@@ -59837,8 +60567,8 @@ func TestSettersMarkExplicitLedgerActivityResourceAuthorizedAt(t *testing.T) {
 	t.Run("SetObject_MarksExplicit", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &LedgerActivityResourceAuthorizedAt{}
-		var fernTestValueObject LedgerActivityResourceAuthorizedAtObject
+		obj := &LedgerActivityResourceAuthorizationMethod{}
+		var fernTestValueObject LedgerActivityResourceAuthorizationMethodObject
 
 		// Act
 		obj.SetObject(fernTestValueObject)
@@ -59868,7 +60598,7 @@ func TestSettersMarkExplicitLedgerActivityResourceAuthorizedAt(t *testing.T) {
 	t.Run("SetPostedAt_MarksExplicit", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &LedgerActivityResourceAuthorizedAt{}
+		obj := &LedgerActivityResourceAuthorizationMethod{}
 		var fernTestValuePostedAt *time.Time
 
 		// Act
@@ -59896,10 +60626,41 @@ func TestSettersMarkExplicitLedgerActivityResourceAuthorizedAt(t *testing.T) {
 		// It verifies that setting a field via setter allows successful JSON round-trip
 	})
 
+	t.Run("SetStatementDescriptor_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &LedgerActivityResourceAuthorizationMethod{}
+		var fernTestValueStatementDescriptor *string
+
+		// Act
+		obj.SetStatementDescriptor(fernTestValueStatementDescriptor)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
 	t.Run("SetStatus_MarksExplicit", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &LedgerActivityResourceAuthorizedAt{}
+		obj := &LedgerActivityResourceAuthorizationMethod{}
 		var fernTestValueStatus *string
 
 		// Act
@@ -59930,11 +60691,42 @@ func TestSettersMarkExplicitLedgerActivityResourceAuthorizedAt(t *testing.T) {
 	t.Run("SetUsdAmount_MarksExplicit", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &LedgerActivityResourceAuthorizedAt{}
+		obj := &LedgerActivityResourceAuthorizationMethod{}
 		var fernTestValueUsdAmount *string
 
 		// Act
 		obj.SetUsdAmount(fernTestValueUsdAmount)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetWalletName_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &LedgerActivityResourceAuthorizationMethod{}
+		var fernTestValueWalletName *string
+
+		// Act
+		obj.SetWalletName(fernTestValueWalletName)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -178995,11 +179787,11 @@ func TestJSONMarshalingLedgerActivityResourceAccountReference(t *testing.T) {
 	})
 }
 
-func TestJSONMarshalingLedgerActivityResourceAuthorizedAt(t *testing.T) {
+func TestJSONMarshalingLedgerActivityResourceAuthorizationMethod(t *testing.T) {
 	t.Run("MarshalUnmarshal", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &LedgerActivityResourceAuthorizedAt{}
+		obj := &LedgerActivityResourceAuthorizationMethod{}
 
 		// Act - Marshal to JSON
 		data, err := json.Marshal(obj)
@@ -179008,21 +179800,21 @@ func TestJSONMarshalingLedgerActivityResourceAuthorizedAt(t *testing.T) {
 		assert.NotEmpty(t, data, "marshaled data should not be empty")
 
 		// Unmarshal back and verify round-trip
-		var unmarshaled LedgerActivityResourceAuthorizedAt
+		var unmarshaled LedgerActivityResourceAuthorizationMethod
 		err = json.Unmarshal(data, &unmarshaled)
 		assert.NoError(t, err, "round-trip unmarshal should succeed")
 	})
 
 	t.Run("UnmarshalInvalidJSON", func(t *testing.T) {
 		t.Parallel()
-		var obj LedgerActivityResourceAuthorizedAt
+		var obj LedgerActivityResourceAuthorizationMethod
 		err := json.Unmarshal([]byte(`{invalid json}`), &obj)
 		assert.Error(t, err, "unmarshaling invalid JSON should return an error")
 	})
 
 	t.Run("UnmarshalEmptyObject", func(t *testing.T) {
 		t.Parallel()
-		var obj LedgerActivityResourceAuthorizedAt
+		var obj LedgerActivityResourceAuthorizationMethod
 		err := json.Unmarshal([]byte(`{}`), &obj)
 		assert.NoError(t, err, "unmarshaling empty object should succeed")
 	})
@@ -192025,23 +192817,34 @@ func TestRequiredNullableRoundTripLedgerActivityResourceAccountReference(t *test
 	})
 }
 
-func TestRequiredNullableRoundTripLedgerActivityResourceAuthorizedAt(t *testing.T) {
+func TestRequiredNullableRoundTripLedgerActivityResourceAuthorizationMethod(t *testing.T) {
 	requiredNullableKeys := []string{
+		"authorization_method",
+		"authorized_amount",
 		"authorized_at",
 		"card_id",
+		"card_last4",
+		"card_name",
 		"cashback_usd",
 		"declined_reason",
+		"international",
 		"levels_points",
 		"local_amount",
 		"local_currency",
 		"merchant_category",
+		"merchant_category_code",
+		"merchant_city",
+		"merchant_country",
+		"merchant_external_id",
 		"merchant_icon_url",
 		"merchant_name",
 		"posted_at",
+		"statement_descriptor",
 		"status",
 		"usd_amount",
+		"wallet_name",
 	}
-	marshalToMap := func(t *testing.T, obj *LedgerActivityResourceAuthorizedAt) map[string]json.RawMessage {
+	marshalToMap := func(t *testing.T, obj *LedgerActivityResourceAuthorizationMethod) map[string]json.RawMessage {
 		data, err := json.Marshal(obj)
 		require.NoError(t, err, "marshaling should succeed")
 		var result map[string]json.RawMessage
@@ -192051,8 +192854,8 @@ func TestRequiredNullableRoundTripLedgerActivityResourceAuthorizedAt(t *testing.
 
 	t.Run("NullPreserved", func(t *testing.T) {
 		t.Parallel()
-		var obj LedgerActivityResourceAuthorizedAt
-		require.NoError(t, json.Unmarshal([]byte(`{"authorized_at":null,"card_id":null,"cashback_usd":null,"declined_reason":null,"levels_points":null,"local_amount":null,"local_currency":null,"merchant_category":null,"merchant_icon_url":null,"merchant_name":null,"posted_at":null,"status":null,"usd_amount":null}`), &obj))
+		var obj LedgerActivityResourceAuthorizationMethod
+		require.NoError(t, json.Unmarshal([]byte(`{"authorization_method":null,"authorized_amount":null,"authorized_at":null,"card_id":null,"card_last4":null,"card_name":null,"cashback_usd":null,"declined_reason":null,"international":null,"levels_points":null,"local_amount":null,"local_currency":null,"merchant_category":null,"merchant_category_code":null,"merchant_city":null,"merchant_country":null,"merchant_external_id":null,"merchant_icon_url":null,"merchant_name":null,"posted_at":null,"statement_descriptor":null,"status":null,"usd_amount":null,"wallet_name":null}`), &obj))
 		result := marshalToMap(t, &obj)
 		for _, key := range requiredNullableKeys {
 			value, ok := result[key]
@@ -192063,7 +192866,7 @@ func TestRequiredNullableRoundTripLedgerActivityResourceAuthorizedAt(t *testing.
 
 	t.Run("AbsentStaysAbsent", func(t *testing.T) {
 		t.Parallel()
-		var obj LedgerActivityResourceAuthorizedAt
+		var obj LedgerActivityResourceAuthorizationMethod
 		require.NoError(t, json.Unmarshal([]byte(`{}`), &obj))
 		result := marshalToMap(t, &obj)
 		for _, key := range requiredNullableKeys {
@@ -192073,7 +192876,7 @@ func TestRequiredNullableRoundTripLedgerActivityResourceAuthorizedAt(t *testing.
 
 	t.Run("FreshValueOmits", func(t *testing.T) {
 		t.Parallel()
-		result := marshalToMap(t, &LedgerActivityResourceAuthorizedAt{})
+		result := marshalToMap(t, &LedgerActivityResourceAuthorizationMethod{})
 		for _, key := range requiredNullableKeys {
 			assert.NotContains(t, result, key, "required nullable field %q should be omitted from a freshly constructed value", key)
 		}
@@ -202596,17 +203399,17 @@ func TestStringLedgerActivityResourceAccountReference(t *testing.T) {
 	})
 }
 
-func TestStringLedgerActivityResourceAuthorizedAt(t *testing.T) {
+func TestStringLedgerActivityResourceAuthorizationMethod(t *testing.T) {
 	t.Run("StringMethod", func(t *testing.T) {
 		t.Parallel()
-		obj := &LedgerActivityResourceAuthorizedAt{}
+		obj := &LedgerActivityResourceAuthorizationMethod{}
 		result := obj.String()
 		assert.NotEmpty(t, result, "String() should return a non-empty representation")
 	})
 
 	t.Run("StringMethod_NilReceiver", func(t *testing.T) {
 		t.Parallel()
-		var obj *LedgerActivityResourceAuthorizedAt
+		var obj *LedgerActivityResourceAuthorizationMethod
 		result := obj.String()
 		assert.Equal(t, "<nil>", result, "String() should return <nil> for nil receiver")
 	})
@@ -217266,21 +218069,71 @@ func TestEnumLedgerActivityResourceAccountReferenceObject(t *testing.T) {
 	})
 }
 
-func TestEnumLedgerActivityResourceAuthorizedAtObject(t *testing.T) {
-	t.Run("NewFromString_card_transaction", func(t *testing.T) {
+func TestEnumLedgerActivityResourceAuthorizationMethodAuthorizationMethod(t *testing.T) {
+	t.Run("NewFromString_ecommerce", func(t *testing.T) {
 		t.Parallel()
-		val, err := NewLedgerActivityResourceAuthorizedAtObjectFromString("card_transaction")
+		val, err := NewLedgerActivityResourceAuthorizationMethodAuthorizationMethodFromString("ecommerce")
 		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, LedgerActivityResourceAuthorizedAtObject("card_transaction"), val, "enum value should match expected wire value")
+		assert.Equal(t, LedgerActivityResourceAuthorizationMethodAuthorizationMethod("ecommerce"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_presentment", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewLedgerActivityResourceAuthorizationMethodAuthorizationMethodFromString("presentment")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, LedgerActivityResourceAuthorizationMethodAuthorizationMethod("presentment"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_moto", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewLedgerActivityResourceAuthorizationMethodAuthorizationMethodFromString("moto")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, LedgerActivityResourceAuthorizationMethodAuthorizationMethod("moto"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_unattended_terminal", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewLedgerActivityResourceAuthorizationMethodAuthorizationMethodFromString("unattended_terminal")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, LedgerActivityResourceAuthorizationMethodAuthorizationMethod("unattended_terminal"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_verification", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewLedgerActivityResourceAuthorizationMethodAuthorizationMethodFromString("verification")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, LedgerActivityResourceAuthorizationMethodAuthorizationMethod("verification"), val, "enum value should match expected wire value")
 	})
 
 	t.Run("NewFromString_Invalid", func(t *testing.T) {
-		_, err := NewLedgerActivityResourceAuthorizedAtObjectFromString("invalid_value_that_does_not_exist")
+		_, err := NewLedgerActivityResourceAuthorizationMethodAuthorizationMethodFromString("invalid_value_that_does_not_exist")
 		assert.Error(t, err)
 	})
 
 	t.Run("Ptr", func(t *testing.T) {
-		val, err := NewLedgerActivityResourceAuthorizedAtObjectFromString("card_transaction")
+		val, err := NewLedgerActivityResourceAuthorizationMethodAuthorizationMethodFromString("ecommerce")
+		assert.NoError(t, err)
+		ptr := val.Ptr()
+		assert.NotNil(t, ptr)
+		assert.Equal(t, val, *ptr)
+	})
+}
+
+func TestEnumLedgerActivityResourceAuthorizationMethodObject(t *testing.T) {
+	t.Run("NewFromString_card_transaction", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewLedgerActivityResourceAuthorizationMethodObjectFromString("card_transaction")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, LedgerActivityResourceAuthorizationMethodObject("card_transaction"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_Invalid", func(t *testing.T) {
+		_, err := NewLedgerActivityResourceAuthorizationMethodObjectFromString("invalid_value_that_does_not_exist")
+		assert.Error(t, err)
+	})
+
+	t.Run("Ptr", func(t *testing.T) {
+		val, err := NewLedgerActivityResourceAuthorizationMethodObjectFromString("card_transaction")
 		assert.NoError(t, err)
 		ptr := val.Ptr()
 		assert.NotNil(t, ptr)
@@ -229820,10 +230673,10 @@ func TestExtraPropertiesLedgerActivityResourceAccountReference(t *testing.T) {
 	})
 }
 
-func TestExtraPropertiesLedgerActivityResourceAuthorizedAt(t *testing.T) {
+func TestExtraPropertiesLedgerActivityResourceAuthorizationMethod(t *testing.T) {
 	t.Run("GetExtraProperties", func(t *testing.T) {
 		t.Parallel()
-		obj := &LedgerActivityResourceAuthorizedAt{}
+		obj := &LedgerActivityResourceAuthorizationMethod{}
 		// Should not panic when calling GetExtraProperties()
 		defer func() {
 			if r := recover(); r != nil {
@@ -229837,7 +230690,7 @@ func TestExtraPropertiesLedgerActivityResourceAuthorizedAt(t *testing.T) {
 
 	t.Run("GetExtraProperties_NilReceiver", func(t *testing.T) {
 		t.Parallel()
-		var obj *LedgerActivityResourceAuthorizedAt
+		var obj *LedgerActivityResourceAuthorizationMethod
 		extraProps := obj.GetExtraProperties()
 		assert.Nil(t, extraProps, "nil receiver should return nil without panicking")
 	})

@@ -7844,8 +7844,8 @@ type PostCardTransactionCompletedPayload struct {
 	// The API version for this webhook
 	APIVersion PostCardTransactionCompletedPayloadAPIVersion `json:"api_version" url:"api_version"`
 	// The dated API version (Api-Version-Date) the payload is serialized to
-	APIVersionDate *string          `json:"api_version_date,omitempty" url:"api_version_date,omitempty"`
-	Data           *CardTransaction `json:"data" url:"data"`
+	APIVersionDate *string                                  `json:"api_version_date,omitempty" url:"api_version_date,omitempty"`
+	Data           *PostCardTransactionCompletedPayloadData `json:"data" url:"data"`
 	// A unique ID for every single webhook request
 	ID string `json:"id" url:"id"`
 	// For some `.updated` events, the old values of the payload fields that changed, keyed by field name. Omitted when no capture is available for the event
@@ -7883,7 +7883,7 @@ func (p *PostCardTransactionCompletedPayload) GetAPIVersionDate() *string {
 	return p.APIVersionDate
 }
 
-func (p *PostCardTransactionCompletedPayload) GetData() *CardTransaction {
+func (p *PostCardTransactionCompletedPayload) GetData() *PostCardTransactionCompletedPayloadData {
 	if p == nil {
 		return nil
 	}
@@ -7957,7 +7957,7 @@ func (p *PostCardTransactionCompletedPayload) SetAPIVersionDate(apiVersionDate *
 
 // SetData sets the Data field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PostCardTransactionCompletedPayload) SetData(data *CardTransaction) {
+func (p *PostCardTransactionCompletedPayload) SetData(data *PostCardTransactionCompletedPayloadData) {
 	p.Data = data
 	p.require(postCardTransactionCompletedPayloadFieldData)
 }
@@ -8067,6 +8067,454 @@ func (p PostCardTransactionCompletedPayloadAPIVersion) Ptr() *PostCardTransactio
 	return &p
 }
 
+var (
+	postCardTransactionCompletedPayloadDataFieldCardID               = big.NewInt(1 << 0)
+	postCardTransactionCompletedPayloadDataFieldCardholderID         = big.NewInt(1 << 1)
+	postCardTransactionCompletedPayloadDataFieldCashbackUsdAmount    = big.NewInt(1 << 2)
+	postCardTransactionCompletedPayloadDataFieldCreatedAt            = big.NewInt(1 << 3)
+	postCardTransactionCompletedPayloadDataFieldCurrency             = big.NewInt(1 << 4)
+	postCardTransactionCompletedPayloadDataFieldDeclinedReason       = big.NewInt(1 << 5)
+	postCardTransactionCompletedPayloadDataFieldID                   = big.NewInt(1 << 6)
+	postCardTransactionCompletedPayloadDataFieldInternational        = big.NewInt(1 << 7)
+	postCardTransactionCompletedPayloadDataFieldLevelsPoints         = big.NewInt(1 << 8)
+	postCardTransactionCompletedPayloadDataFieldLocalAmount          = big.NewInt(1 << 9)
+	postCardTransactionCompletedPayloadDataFieldMerchantCategory     = big.NewInt(1 << 10)
+	postCardTransactionCompletedPayloadDataFieldMerchantCategoryCode = big.NewInt(1 << 11)
+	postCardTransactionCompletedPayloadDataFieldMerchantIconURL      = big.NewInt(1 << 12)
+	postCardTransactionCompletedPayloadDataFieldMerchantName         = big.NewInt(1 << 13)
+	postCardTransactionCompletedPayloadDataFieldPostedAt             = big.NewInt(1 << 14)
+	postCardTransactionCompletedPayloadDataFieldStatus               = big.NewInt(1 << 15)
+	postCardTransactionCompletedPayloadDataFieldTransactionType      = big.NewInt(1 << 16)
+	postCardTransactionCompletedPayloadDataFieldUsdAmount            = big.NewInt(1 << 17)
+)
+
+// postCardTransactionCompletedPayloadDataNullableFields maps the wire names of PostCardTransactionCompletedPayloadData's nullable fields (required or optional) to their field bits.
+var postCardTransactionCompletedPayloadDataNullableFields = map[string]*big.Int{
+	"cardholder_id":          postCardTransactionCompletedPayloadDataFieldCardholderID,
+	"cashback_usd_amount":    postCardTransactionCompletedPayloadDataFieldCashbackUsdAmount,
+	"currency":               postCardTransactionCompletedPayloadDataFieldCurrency,
+	"declined_reason":        postCardTransactionCompletedPayloadDataFieldDeclinedReason,
+	"levels_points":          postCardTransactionCompletedPayloadDataFieldLevelsPoints,
+	"local_amount":           postCardTransactionCompletedPayloadDataFieldLocalAmount,
+	"merchant_category":      postCardTransactionCompletedPayloadDataFieldMerchantCategory,
+	"merchant_category_code": postCardTransactionCompletedPayloadDataFieldMerchantCategoryCode,
+	"merchant_icon_url":      postCardTransactionCompletedPayloadDataFieldMerchantIconURL,
+	"merchant_name":          postCardTransactionCompletedPayloadDataFieldMerchantName,
+	"posted_at":              postCardTransactionCompletedPayloadDataFieldPostedAt,
+	"usd_amount":             postCardTransactionCompletedPayloadDataFieldUsdAmount,
+}
+
+type PostCardTransactionCompletedPayloadData struct {
+	// The card this transaction was charged to, prefixed `icrd_`.
+	CardID string `json:"card_id" url:"card_id"`
+	// The user the card is assigned to, prefixed `user_`. Null when the card has no assigned cardholder.
+	CardholderID *string `json:"cardholder_id,omitempty" url:"cardholder_id,omitempty"`
+	// Cashback earned on this transaction as a USD amount. Zero for declined or ineligible transactions, and null when cashback has not been computed yet.
+	CashbackUsdAmount *float64 `json:"cashback_usd_amount,omitempty" url:"cashback_usd_amount,omitempty"`
+	// When the transaction was authorized, as an ISO 8601 timestamp.
+	CreatedAt string `json:"created_at" url:"created_at"`
+	// ISO 4217 currency code the merchant charged in.
+	Currency *string `json:"currency,omitempty" url:"currency,omitempty"`
+	// Why the transaction was declined. Null unless `status` is `declined`.
+	DeclinedReason *string `json:"declined_reason,omitempty" url:"declined_reason,omitempty"`
+	// Card transaction ID, prefixed `citx_`.
+	ID string `json:"id" url:"id"`
+	// True when the merchant is outside the card's home country.
+	International bool `json:"international" url:"international"`
+	// Whop Levels points this transaction earned for the business. Negative for a refund that takes them back. For a pending transaction, the points it will earn once it settles. Null when it earns none, such as a declined transaction.
+	LevelsPoints *float64 `json:"levels_points,omitempty" url:"levels_points,omitempty"`
+	// Amount the merchant charged in their own currency. Pair with `currency`.
+	LocalAmount *float64 `json:"local_amount,omitempty" url:"local_amount,omitempty"`
+	// Merchant category label, enriched where available and otherwise as the card network reported it.
+	MerchantCategory *string `json:"merchant_category,omitempty" url:"merchant_category,omitempty"`
+	// Four-digit ISO 18245 merchant category code (MCC).
+	MerchantCategoryCode *string `json:"merchant_category_code,omitempty" url:"merchant_category_code,omitempty"`
+	// URL of the enriched merchant logo. Null when no logo was matched.
+	MerchantIconURL *string `json:"merchant_icon_url,omitempty" url:"merchant_icon_url,omitempty"`
+	// Merchant name, enriched where available and otherwise as the card network reported it.
+	MerchantName *string `json:"merchant_name,omitempty" url:"merchant_name,omitempty"`
+	// When the card network settled the transaction, as an ISO 8601 timestamp. Null until it settles.
+	PostedAt *string `json:"posted_at,omitempty" url:"posted_at,omitempty"`
+	// Current status of the transaction.
+	Status PostCardTransactionCompletedPayloadDataStatus `json:"status" url:"status"`
+	// The kind of card transaction. Always `spend` today.
+	TransactionType PostCardTransactionCompletedPayloadDataTransactionType `json:"transaction_type" url:"transaction_type"`
+	// Amount charged in USD. Negative when the merchant refunded the card.
+	UsdAmount *float64 `json:"usd_amount,omitempty" url:"usd_amount,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (p *PostCardTransactionCompletedPayloadData) GetCardID() string {
+	if p == nil {
+		return ""
+	}
+	return p.CardID
+}
+
+func (p *PostCardTransactionCompletedPayloadData) GetCardholderID() *string {
+	if p == nil {
+		return nil
+	}
+	return p.CardholderID
+}
+
+func (p *PostCardTransactionCompletedPayloadData) GetCashbackUsdAmount() *float64 {
+	if p == nil {
+		return nil
+	}
+	return p.CashbackUsdAmount
+}
+
+func (p *PostCardTransactionCompletedPayloadData) GetCreatedAt() string {
+	if p == nil {
+		return ""
+	}
+	return p.CreatedAt
+}
+
+func (p *PostCardTransactionCompletedPayloadData) GetCurrency() *string {
+	if p == nil {
+		return nil
+	}
+	return p.Currency
+}
+
+func (p *PostCardTransactionCompletedPayloadData) GetDeclinedReason() *string {
+	if p == nil {
+		return nil
+	}
+	return p.DeclinedReason
+}
+
+func (p *PostCardTransactionCompletedPayloadData) GetID() string {
+	if p == nil {
+		return ""
+	}
+	return p.ID
+}
+
+func (p *PostCardTransactionCompletedPayloadData) GetInternational() bool {
+	if p == nil {
+		return false
+	}
+	return p.International
+}
+
+func (p *PostCardTransactionCompletedPayloadData) GetLevelsPoints() *float64 {
+	if p == nil {
+		return nil
+	}
+	return p.LevelsPoints
+}
+
+func (p *PostCardTransactionCompletedPayloadData) GetLocalAmount() *float64 {
+	if p == nil {
+		return nil
+	}
+	return p.LocalAmount
+}
+
+func (p *PostCardTransactionCompletedPayloadData) GetMerchantCategory() *string {
+	if p == nil {
+		return nil
+	}
+	return p.MerchantCategory
+}
+
+func (p *PostCardTransactionCompletedPayloadData) GetMerchantCategoryCode() *string {
+	if p == nil {
+		return nil
+	}
+	return p.MerchantCategoryCode
+}
+
+func (p *PostCardTransactionCompletedPayloadData) GetMerchantIconURL() *string {
+	if p == nil {
+		return nil
+	}
+	return p.MerchantIconURL
+}
+
+func (p *PostCardTransactionCompletedPayloadData) GetMerchantName() *string {
+	if p == nil {
+		return nil
+	}
+	return p.MerchantName
+}
+
+func (p *PostCardTransactionCompletedPayloadData) GetPostedAt() *string {
+	if p == nil {
+		return nil
+	}
+	return p.PostedAt
+}
+
+func (p *PostCardTransactionCompletedPayloadData) GetStatus() PostCardTransactionCompletedPayloadDataStatus {
+	if p == nil {
+		return ""
+	}
+	return p.Status
+}
+
+func (p *PostCardTransactionCompletedPayloadData) GetTransactionType() PostCardTransactionCompletedPayloadDataTransactionType {
+	if p == nil {
+		return ""
+	}
+	return p.TransactionType
+}
+
+func (p *PostCardTransactionCompletedPayloadData) GetUsdAmount() *float64 {
+	if p == nil {
+		return nil
+	}
+	return p.UsdAmount
+}
+
+func (p *PostCardTransactionCompletedPayloadData) GetExtraProperties() map[string]interface{} {
+	if p == nil {
+		return nil
+	}
+	return p.extraProperties
+}
+
+func (p *PostCardTransactionCompletedPayloadData) require(field *big.Int) {
+	next := new(big.Int)
+	if p.explicitFields != nil {
+		next.Set(p.explicitFields)
+	}
+	next.Or(next, field)
+	p.explicitFields = next
+}
+
+// SetCardID sets the CardID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PostCardTransactionCompletedPayloadData) SetCardID(cardID string) {
+	p.CardID = cardID
+	p.require(postCardTransactionCompletedPayloadDataFieldCardID)
+}
+
+// SetCardholderID sets the CardholderID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PostCardTransactionCompletedPayloadData) SetCardholderID(cardholderID *string) {
+	p.CardholderID = cardholderID
+	p.require(postCardTransactionCompletedPayloadDataFieldCardholderID)
+}
+
+// SetCashbackUsdAmount sets the CashbackUsdAmount field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PostCardTransactionCompletedPayloadData) SetCashbackUsdAmount(cashbackUsdAmount *float64) {
+	p.CashbackUsdAmount = cashbackUsdAmount
+	p.require(postCardTransactionCompletedPayloadDataFieldCashbackUsdAmount)
+}
+
+// SetCreatedAt sets the CreatedAt field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PostCardTransactionCompletedPayloadData) SetCreatedAt(createdAt string) {
+	p.CreatedAt = createdAt
+	p.require(postCardTransactionCompletedPayloadDataFieldCreatedAt)
+}
+
+// SetCurrency sets the Currency field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PostCardTransactionCompletedPayloadData) SetCurrency(currency *string) {
+	p.Currency = currency
+	p.require(postCardTransactionCompletedPayloadDataFieldCurrency)
+}
+
+// SetDeclinedReason sets the DeclinedReason field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PostCardTransactionCompletedPayloadData) SetDeclinedReason(declinedReason *string) {
+	p.DeclinedReason = declinedReason
+	p.require(postCardTransactionCompletedPayloadDataFieldDeclinedReason)
+}
+
+// SetID sets the ID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PostCardTransactionCompletedPayloadData) SetID(id string) {
+	p.ID = id
+	p.require(postCardTransactionCompletedPayloadDataFieldID)
+}
+
+// SetInternational sets the International field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PostCardTransactionCompletedPayloadData) SetInternational(international bool) {
+	p.International = international
+	p.require(postCardTransactionCompletedPayloadDataFieldInternational)
+}
+
+// SetLevelsPoints sets the LevelsPoints field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PostCardTransactionCompletedPayloadData) SetLevelsPoints(levelsPoints *float64) {
+	p.LevelsPoints = levelsPoints
+	p.require(postCardTransactionCompletedPayloadDataFieldLevelsPoints)
+}
+
+// SetLocalAmount sets the LocalAmount field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PostCardTransactionCompletedPayloadData) SetLocalAmount(localAmount *float64) {
+	p.LocalAmount = localAmount
+	p.require(postCardTransactionCompletedPayloadDataFieldLocalAmount)
+}
+
+// SetMerchantCategory sets the MerchantCategory field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PostCardTransactionCompletedPayloadData) SetMerchantCategory(merchantCategory *string) {
+	p.MerchantCategory = merchantCategory
+	p.require(postCardTransactionCompletedPayloadDataFieldMerchantCategory)
+}
+
+// SetMerchantCategoryCode sets the MerchantCategoryCode field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PostCardTransactionCompletedPayloadData) SetMerchantCategoryCode(merchantCategoryCode *string) {
+	p.MerchantCategoryCode = merchantCategoryCode
+	p.require(postCardTransactionCompletedPayloadDataFieldMerchantCategoryCode)
+}
+
+// SetMerchantIconURL sets the MerchantIconURL field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PostCardTransactionCompletedPayloadData) SetMerchantIconURL(merchantIconURL *string) {
+	p.MerchantIconURL = merchantIconURL
+	p.require(postCardTransactionCompletedPayloadDataFieldMerchantIconURL)
+}
+
+// SetMerchantName sets the MerchantName field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PostCardTransactionCompletedPayloadData) SetMerchantName(merchantName *string) {
+	p.MerchantName = merchantName
+	p.require(postCardTransactionCompletedPayloadDataFieldMerchantName)
+}
+
+// SetPostedAt sets the PostedAt field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PostCardTransactionCompletedPayloadData) SetPostedAt(postedAt *string) {
+	p.PostedAt = postedAt
+	p.require(postCardTransactionCompletedPayloadDataFieldPostedAt)
+}
+
+// SetStatus sets the Status field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PostCardTransactionCompletedPayloadData) SetStatus(status PostCardTransactionCompletedPayloadDataStatus) {
+	p.Status = status
+	p.require(postCardTransactionCompletedPayloadDataFieldStatus)
+}
+
+// SetTransactionType sets the TransactionType field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PostCardTransactionCompletedPayloadData) SetTransactionType(transactionType PostCardTransactionCompletedPayloadDataTransactionType) {
+	p.TransactionType = transactionType
+	p.require(postCardTransactionCompletedPayloadDataFieldTransactionType)
+}
+
+// SetUsdAmount sets the UsdAmount field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PostCardTransactionCompletedPayloadData) SetUsdAmount(usdAmount *float64) {
+	p.UsdAmount = usdAmount
+	p.require(postCardTransactionCompletedPayloadDataFieldUsdAmount)
+}
+
+func (p *PostCardTransactionCompletedPayloadData) UnmarshalJSON(data []byte) error {
+	type unmarshaler PostCardTransactionCompletedPayloadData
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*p = PostCardTransactionCompletedPayloadData(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *p)
+	if err != nil {
+		return err
+	}
+	p.extraProperties = extraProperties
+	presentFields, err := internal.ExplicitFieldsFromJSON(data, postCardTransactionCompletedPayloadDataNullableFields)
+	if err != nil {
+		return err
+	}
+	if presentFields != nil {
+		p.require(presentFields)
+	}
+	p.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (p *PostCardTransactionCompletedPayloadData) MarshalJSON() ([]byte, error) {
+	type embed PostCardTransactionCompletedPayloadData
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*p),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, p.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (p *PostCardTransactionCompletedPayloadData) String() string {
+	if p == nil {
+		return "<nil>"
+	}
+	if len(p.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(p.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(p); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", p)
+}
+
+// Current status of the transaction.
+type PostCardTransactionCompletedPayloadDataStatus string
+
+const (
+	PostCardTransactionCompletedPayloadDataStatusPending   PostCardTransactionCompletedPayloadDataStatus = "pending"
+	PostCardTransactionCompletedPayloadDataStatusCompleted PostCardTransactionCompletedPayloadDataStatus = "completed"
+	PostCardTransactionCompletedPayloadDataStatusReversed  PostCardTransactionCompletedPayloadDataStatus = "reversed"
+	PostCardTransactionCompletedPayloadDataStatusDeclined  PostCardTransactionCompletedPayloadDataStatus = "declined"
+)
+
+func NewPostCardTransactionCompletedPayloadDataStatusFromString(s string) (PostCardTransactionCompletedPayloadDataStatus, error) {
+	switch s {
+	case "pending":
+		return PostCardTransactionCompletedPayloadDataStatusPending, nil
+	case "completed":
+		return PostCardTransactionCompletedPayloadDataStatusCompleted, nil
+	case "reversed":
+		return PostCardTransactionCompletedPayloadDataStatusReversed, nil
+	case "declined":
+		return PostCardTransactionCompletedPayloadDataStatusDeclined, nil
+	}
+	var t PostCardTransactionCompletedPayloadDataStatus
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (p PostCardTransactionCompletedPayloadDataStatus) Ptr() *PostCardTransactionCompletedPayloadDataStatus {
+	return &p
+}
+
+// The kind of card transaction. Always `spend` today.
+type PostCardTransactionCompletedPayloadDataTransactionType string
+
+const (
+	PostCardTransactionCompletedPayloadDataTransactionTypeSpend PostCardTransactionCompletedPayloadDataTransactionType = "spend"
+)
+
+func NewPostCardTransactionCompletedPayloadDataTransactionTypeFromString(s string) (PostCardTransactionCompletedPayloadDataTransactionType, error) {
+	switch s {
+	case "spend":
+		return PostCardTransactionCompletedPayloadDataTransactionTypeSpend, nil
+	}
+	var t PostCardTransactionCompletedPayloadDataTransactionType
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (p PostCardTransactionCompletedPayloadDataTransactionType) Ptr() *PostCardTransactionCompletedPayloadDataTransactionType {
+	return &p
+}
+
 // The webhook event type
 type PostCardTransactionCompletedPayloadType string
 
@@ -8110,8 +8558,8 @@ type PostCardTransactionCreatedPayload struct {
 	// The API version for this webhook
 	APIVersion PostCardTransactionCreatedPayloadAPIVersion `json:"api_version" url:"api_version"`
 	// The dated API version (Api-Version-Date) the payload is serialized to
-	APIVersionDate *string          `json:"api_version_date,omitempty" url:"api_version_date,omitempty"`
-	Data           *CardTransaction `json:"data" url:"data"`
+	APIVersionDate *string                                `json:"api_version_date,omitempty" url:"api_version_date,omitempty"`
+	Data           *PostCardTransactionCreatedPayloadData `json:"data" url:"data"`
 	// A unique ID for every single webhook request
 	ID string `json:"id" url:"id"`
 	// For some `.updated` events, the old values of the payload fields that changed, keyed by field name. Omitted when no capture is available for the event
@@ -8149,7 +8597,7 @@ func (p *PostCardTransactionCreatedPayload) GetAPIVersionDate() *string {
 	return p.APIVersionDate
 }
 
-func (p *PostCardTransactionCreatedPayload) GetData() *CardTransaction {
+func (p *PostCardTransactionCreatedPayload) GetData() *PostCardTransactionCreatedPayloadData {
 	if p == nil {
 		return nil
 	}
@@ -8223,7 +8671,7 @@ func (p *PostCardTransactionCreatedPayload) SetAPIVersionDate(apiVersionDate *st
 
 // SetData sets the Data field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PostCardTransactionCreatedPayload) SetData(data *CardTransaction) {
+func (p *PostCardTransactionCreatedPayload) SetData(data *PostCardTransactionCreatedPayloadData) {
 	p.Data = data
 	p.require(postCardTransactionCreatedPayloadFieldData)
 }
@@ -8333,6 +8781,454 @@ func (p PostCardTransactionCreatedPayloadAPIVersion) Ptr() *PostCardTransactionC
 	return &p
 }
 
+var (
+	postCardTransactionCreatedPayloadDataFieldCardID               = big.NewInt(1 << 0)
+	postCardTransactionCreatedPayloadDataFieldCardholderID         = big.NewInt(1 << 1)
+	postCardTransactionCreatedPayloadDataFieldCashbackUsdAmount    = big.NewInt(1 << 2)
+	postCardTransactionCreatedPayloadDataFieldCreatedAt            = big.NewInt(1 << 3)
+	postCardTransactionCreatedPayloadDataFieldCurrency             = big.NewInt(1 << 4)
+	postCardTransactionCreatedPayloadDataFieldDeclinedReason       = big.NewInt(1 << 5)
+	postCardTransactionCreatedPayloadDataFieldID                   = big.NewInt(1 << 6)
+	postCardTransactionCreatedPayloadDataFieldInternational        = big.NewInt(1 << 7)
+	postCardTransactionCreatedPayloadDataFieldLevelsPoints         = big.NewInt(1 << 8)
+	postCardTransactionCreatedPayloadDataFieldLocalAmount          = big.NewInt(1 << 9)
+	postCardTransactionCreatedPayloadDataFieldMerchantCategory     = big.NewInt(1 << 10)
+	postCardTransactionCreatedPayloadDataFieldMerchantCategoryCode = big.NewInt(1 << 11)
+	postCardTransactionCreatedPayloadDataFieldMerchantIconURL      = big.NewInt(1 << 12)
+	postCardTransactionCreatedPayloadDataFieldMerchantName         = big.NewInt(1 << 13)
+	postCardTransactionCreatedPayloadDataFieldPostedAt             = big.NewInt(1 << 14)
+	postCardTransactionCreatedPayloadDataFieldStatus               = big.NewInt(1 << 15)
+	postCardTransactionCreatedPayloadDataFieldTransactionType      = big.NewInt(1 << 16)
+	postCardTransactionCreatedPayloadDataFieldUsdAmount            = big.NewInt(1 << 17)
+)
+
+// postCardTransactionCreatedPayloadDataNullableFields maps the wire names of PostCardTransactionCreatedPayloadData's nullable fields (required or optional) to their field bits.
+var postCardTransactionCreatedPayloadDataNullableFields = map[string]*big.Int{
+	"cardholder_id":          postCardTransactionCreatedPayloadDataFieldCardholderID,
+	"cashback_usd_amount":    postCardTransactionCreatedPayloadDataFieldCashbackUsdAmount,
+	"currency":               postCardTransactionCreatedPayloadDataFieldCurrency,
+	"declined_reason":        postCardTransactionCreatedPayloadDataFieldDeclinedReason,
+	"levels_points":          postCardTransactionCreatedPayloadDataFieldLevelsPoints,
+	"local_amount":           postCardTransactionCreatedPayloadDataFieldLocalAmount,
+	"merchant_category":      postCardTransactionCreatedPayloadDataFieldMerchantCategory,
+	"merchant_category_code": postCardTransactionCreatedPayloadDataFieldMerchantCategoryCode,
+	"merchant_icon_url":      postCardTransactionCreatedPayloadDataFieldMerchantIconURL,
+	"merchant_name":          postCardTransactionCreatedPayloadDataFieldMerchantName,
+	"posted_at":              postCardTransactionCreatedPayloadDataFieldPostedAt,
+	"usd_amount":             postCardTransactionCreatedPayloadDataFieldUsdAmount,
+}
+
+type PostCardTransactionCreatedPayloadData struct {
+	// The card this transaction was charged to, prefixed `icrd_`.
+	CardID string `json:"card_id" url:"card_id"`
+	// The user the card is assigned to, prefixed `user_`. Null when the card has no assigned cardholder.
+	CardholderID *string `json:"cardholder_id,omitempty" url:"cardholder_id,omitempty"`
+	// Cashback earned on this transaction as a USD amount. Zero for declined or ineligible transactions, and null when cashback has not been computed yet.
+	CashbackUsdAmount *float64 `json:"cashback_usd_amount,omitempty" url:"cashback_usd_amount,omitempty"`
+	// When the transaction was authorized, as an ISO 8601 timestamp.
+	CreatedAt string `json:"created_at" url:"created_at"`
+	// ISO 4217 currency code the merchant charged in.
+	Currency *string `json:"currency,omitempty" url:"currency,omitempty"`
+	// Why the transaction was declined. Null unless `status` is `declined`.
+	DeclinedReason *string `json:"declined_reason,omitempty" url:"declined_reason,omitempty"`
+	// Card transaction ID, prefixed `citx_`.
+	ID string `json:"id" url:"id"`
+	// True when the merchant is outside the card's home country.
+	International bool `json:"international" url:"international"`
+	// Whop Levels points this transaction earned for the business. Negative for a refund that takes them back. For a pending transaction, the points it will earn once it settles. Null when it earns none, such as a declined transaction.
+	LevelsPoints *float64 `json:"levels_points,omitempty" url:"levels_points,omitempty"`
+	// Amount the merchant charged in their own currency. Pair with `currency`.
+	LocalAmount *float64 `json:"local_amount,omitempty" url:"local_amount,omitempty"`
+	// Merchant category label, enriched where available and otherwise as the card network reported it.
+	MerchantCategory *string `json:"merchant_category,omitempty" url:"merchant_category,omitempty"`
+	// Four-digit ISO 18245 merchant category code (MCC).
+	MerchantCategoryCode *string `json:"merchant_category_code,omitempty" url:"merchant_category_code,omitempty"`
+	// URL of the enriched merchant logo. Null when no logo was matched.
+	MerchantIconURL *string `json:"merchant_icon_url,omitempty" url:"merchant_icon_url,omitempty"`
+	// Merchant name, enriched where available and otherwise as the card network reported it.
+	MerchantName *string `json:"merchant_name,omitempty" url:"merchant_name,omitempty"`
+	// When the card network settled the transaction, as an ISO 8601 timestamp. Null until it settles.
+	PostedAt *string `json:"posted_at,omitempty" url:"posted_at,omitempty"`
+	// Current status of the transaction.
+	Status PostCardTransactionCreatedPayloadDataStatus `json:"status" url:"status"`
+	// The kind of card transaction. Always `spend` today.
+	TransactionType PostCardTransactionCreatedPayloadDataTransactionType `json:"transaction_type" url:"transaction_type"`
+	// Amount charged in USD. Negative when the merchant refunded the card.
+	UsdAmount *float64 `json:"usd_amount,omitempty" url:"usd_amount,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (p *PostCardTransactionCreatedPayloadData) GetCardID() string {
+	if p == nil {
+		return ""
+	}
+	return p.CardID
+}
+
+func (p *PostCardTransactionCreatedPayloadData) GetCardholderID() *string {
+	if p == nil {
+		return nil
+	}
+	return p.CardholderID
+}
+
+func (p *PostCardTransactionCreatedPayloadData) GetCashbackUsdAmount() *float64 {
+	if p == nil {
+		return nil
+	}
+	return p.CashbackUsdAmount
+}
+
+func (p *PostCardTransactionCreatedPayloadData) GetCreatedAt() string {
+	if p == nil {
+		return ""
+	}
+	return p.CreatedAt
+}
+
+func (p *PostCardTransactionCreatedPayloadData) GetCurrency() *string {
+	if p == nil {
+		return nil
+	}
+	return p.Currency
+}
+
+func (p *PostCardTransactionCreatedPayloadData) GetDeclinedReason() *string {
+	if p == nil {
+		return nil
+	}
+	return p.DeclinedReason
+}
+
+func (p *PostCardTransactionCreatedPayloadData) GetID() string {
+	if p == nil {
+		return ""
+	}
+	return p.ID
+}
+
+func (p *PostCardTransactionCreatedPayloadData) GetInternational() bool {
+	if p == nil {
+		return false
+	}
+	return p.International
+}
+
+func (p *PostCardTransactionCreatedPayloadData) GetLevelsPoints() *float64 {
+	if p == nil {
+		return nil
+	}
+	return p.LevelsPoints
+}
+
+func (p *PostCardTransactionCreatedPayloadData) GetLocalAmount() *float64 {
+	if p == nil {
+		return nil
+	}
+	return p.LocalAmount
+}
+
+func (p *PostCardTransactionCreatedPayloadData) GetMerchantCategory() *string {
+	if p == nil {
+		return nil
+	}
+	return p.MerchantCategory
+}
+
+func (p *PostCardTransactionCreatedPayloadData) GetMerchantCategoryCode() *string {
+	if p == nil {
+		return nil
+	}
+	return p.MerchantCategoryCode
+}
+
+func (p *PostCardTransactionCreatedPayloadData) GetMerchantIconURL() *string {
+	if p == nil {
+		return nil
+	}
+	return p.MerchantIconURL
+}
+
+func (p *PostCardTransactionCreatedPayloadData) GetMerchantName() *string {
+	if p == nil {
+		return nil
+	}
+	return p.MerchantName
+}
+
+func (p *PostCardTransactionCreatedPayloadData) GetPostedAt() *string {
+	if p == nil {
+		return nil
+	}
+	return p.PostedAt
+}
+
+func (p *PostCardTransactionCreatedPayloadData) GetStatus() PostCardTransactionCreatedPayloadDataStatus {
+	if p == nil {
+		return ""
+	}
+	return p.Status
+}
+
+func (p *PostCardTransactionCreatedPayloadData) GetTransactionType() PostCardTransactionCreatedPayloadDataTransactionType {
+	if p == nil {
+		return ""
+	}
+	return p.TransactionType
+}
+
+func (p *PostCardTransactionCreatedPayloadData) GetUsdAmount() *float64 {
+	if p == nil {
+		return nil
+	}
+	return p.UsdAmount
+}
+
+func (p *PostCardTransactionCreatedPayloadData) GetExtraProperties() map[string]interface{} {
+	if p == nil {
+		return nil
+	}
+	return p.extraProperties
+}
+
+func (p *PostCardTransactionCreatedPayloadData) require(field *big.Int) {
+	next := new(big.Int)
+	if p.explicitFields != nil {
+		next.Set(p.explicitFields)
+	}
+	next.Or(next, field)
+	p.explicitFields = next
+}
+
+// SetCardID sets the CardID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PostCardTransactionCreatedPayloadData) SetCardID(cardID string) {
+	p.CardID = cardID
+	p.require(postCardTransactionCreatedPayloadDataFieldCardID)
+}
+
+// SetCardholderID sets the CardholderID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PostCardTransactionCreatedPayloadData) SetCardholderID(cardholderID *string) {
+	p.CardholderID = cardholderID
+	p.require(postCardTransactionCreatedPayloadDataFieldCardholderID)
+}
+
+// SetCashbackUsdAmount sets the CashbackUsdAmount field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PostCardTransactionCreatedPayloadData) SetCashbackUsdAmount(cashbackUsdAmount *float64) {
+	p.CashbackUsdAmount = cashbackUsdAmount
+	p.require(postCardTransactionCreatedPayloadDataFieldCashbackUsdAmount)
+}
+
+// SetCreatedAt sets the CreatedAt field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PostCardTransactionCreatedPayloadData) SetCreatedAt(createdAt string) {
+	p.CreatedAt = createdAt
+	p.require(postCardTransactionCreatedPayloadDataFieldCreatedAt)
+}
+
+// SetCurrency sets the Currency field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PostCardTransactionCreatedPayloadData) SetCurrency(currency *string) {
+	p.Currency = currency
+	p.require(postCardTransactionCreatedPayloadDataFieldCurrency)
+}
+
+// SetDeclinedReason sets the DeclinedReason field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PostCardTransactionCreatedPayloadData) SetDeclinedReason(declinedReason *string) {
+	p.DeclinedReason = declinedReason
+	p.require(postCardTransactionCreatedPayloadDataFieldDeclinedReason)
+}
+
+// SetID sets the ID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PostCardTransactionCreatedPayloadData) SetID(id string) {
+	p.ID = id
+	p.require(postCardTransactionCreatedPayloadDataFieldID)
+}
+
+// SetInternational sets the International field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PostCardTransactionCreatedPayloadData) SetInternational(international bool) {
+	p.International = international
+	p.require(postCardTransactionCreatedPayloadDataFieldInternational)
+}
+
+// SetLevelsPoints sets the LevelsPoints field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PostCardTransactionCreatedPayloadData) SetLevelsPoints(levelsPoints *float64) {
+	p.LevelsPoints = levelsPoints
+	p.require(postCardTransactionCreatedPayloadDataFieldLevelsPoints)
+}
+
+// SetLocalAmount sets the LocalAmount field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PostCardTransactionCreatedPayloadData) SetLocalAmount(localAmount *float64) {
+	p.LocalAmount = localAmount
+	p.require(postCardTransactionCreatedPayloadDataFieldLocalAmount)
+}
+
+// SetMerchantCategory sets the MerchantCategory field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PostCardTransactionCreatedPayloadData) SetMerchantCategory(merchantCategory *string) {
+	p.MerchantCategory = merchantCategory
+	p.require(postCardTransactionCreatedPayloadDataFieldMerchantCategory)
+}
+
+// SetMerchantCategoryCode sets the MerchantCategoryCode field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PostCardTransactionCreatedPayloadData) SetMerchantCategoryCode(merchantCategoryCode *string) {
+	p.MerchantCategoryCode = merchantCategoryCode
+	p.require(postCardTransactionCreatedPayloadDataFieldMerchantCategoryCode)
+}
+
+// SetMerchantIconURL sets the MerchantIconURL field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PostCardTransactionCreatedPayloadData) SetMerchantIconURL(merchantIconURL *string) {
+	p.MerchantIconURL = merchantIconURL
+	p.require(postCardTransactionCreatedPayloadDataFieldMerchantIconURL)
+}
+
+// SetMerchantName sets the MerchantName field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PostCardTransactionCreatedPayloadData) SetMerchantName(merchantName *string) {
+	p.MerchantName = merchantName
+	p.require(postCardTransactionCreatedPayloadDataFieldMerchantName)
+}
+
+// SetPostedAt sets the PostedAt field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PostCardTransactionCreatedPayloadData) SetPostedAt(postedAt *string) {
+	p.PostedAt = postedAt
+	p.require(postCardTransactionCreatedPayloadDataFieldPostedAt)
+}
+
+// SetStatus sets the Status field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PostCardTransactionCreatedPayloadData) SetStatus(status PostCardTransactionCreatedPayloadDataStatus) {
+	p.Status = status
+	p.require(postCardTransactionCreatedPayloadDataFieldStatus)
+}
+
+// SetTransactionType sets the TransactionType field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PostCardTransactionCreatedPayloadData) SetTransactionType(transactionType PostCardTransactionCreatedPayloadDataTransactionType) {
+	p.TransactionType = transactionType
+	p.require(postCardTransactionCreatedPayloadDataFieldTransactionType)
+}
+
+// SetUsdAmount sets the UsdAmount field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PostCardTransactionCreatedPayloadData) SetUsdAmount(usdAmount *float64) {
+	p.UsdAmount = usdAmount
+	p.require(postCardTransactionCreatedPayloadDataFieldUsdAmount)
+}
+
+func (p *PostCardTransactionCreatedPayloadData) UnmarshalJSON(data []byte) error {
+	type unmarshaler PostCardTransactionCreatedPayloadData
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*p = PostCardTransactionCreatedPayloadData(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *p)
+	if err != nil {
+		return err
+	}
+	p.extraProperties = extraProperties
+	presentFields, err := internal.ExplicitFieldsFromJSON(data, postCardTransactionCreatedPayloadDataNullableFields)
+	if err != nil {
+		return err
+	}
+	if presentFields != nil {
+		p.require(presentFields)
+	}
+	p.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (p *PostCardTransactionCreatedPayloadData) MarshalJSON() ([]byte, error) {
+	type embed PostCardTransactionCreatedPayloadData
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*p),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, p.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (p *PostCardTransactionCreatedPayloadData) String() string {
+	if p == nil {
+		return "<nil>"
+	}
+	if len(p.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(p.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(p); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", p)
+}
+
+// Current status of the transaction.
+type PostCardTransactionCreatedPayloadDataStatus string
+
+const (
+	PostCardTransactionCreatedPayloadDataStatusPending   PostCardTransactionCreatedPayloadDataStatus = "pending"
+	PostCardTransactionCreatedPayloadDataStatusCompleted PostCardTransactionCreatedPayloadDataStatus = "completed"
+	PostCardTransactionCreatedPayloadDataStatusReversed  PostCardTransactionCreatedPayloadDataStatus = "reversed"
+	PostCardTransactionCreatedPayloadDataStatusDeclined  PostCardTransactionCreatedPayloadDataStatus = "declined"
+)
+
+func NewPostCardTransactionCreatedPayloadDataStatusFromString(s string) (PostCardTransactionCreatedPayloadDataStatus, error) {
+	switch s {
+	case "pending":
+		return PostCardTransactionCreatedPayloadDataStatusPending, nil
+	case "completed":
+		return PostCardTransactionCreatedPayloadDataStatusCompleted, nil
+	case "reversed":
+		return PostCardTransactionCreatedPayloadDataStatusReversed, nil
+	case "declined":
+		return PostCardTransactionCreatedPayloadDataStatusDeclined, nil
+	}
+	var t PostCardTransactionCreatedPayloadDataStatus
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (p PostCardTransactionCreatedPayloadDataStatus) Ptr() *PostCardTransactionCreatedPayloadDataStatus {
+	return &p
+}
+
+// The kind of card transaction. Always `spend` today.
+type PostCardTransactionCreatedPayloadDataTransactionType string
+
+const (
+	PostCardTransactionCreatedPayloadDataTransactionTypeSpend PostCardTransactionCreatedPayloadDataTransactionType = "spend"
+)
+
+func NewPostCardTransactionCreatedPayloadDataTransactionTypeFromString(s string) (PostCardTransactionCreatedPayloadDataTransactionType, error) {
+	switch s {
+	case "spend":
+		return PostCardTransactionCreatedPayloadDataTransactionTypeSpend, nil
+	}
+	var t PostCardTransactionCreatedPayloadDataTransactionType
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (p PostCardTransactionCreatedPayloadDataTransactionType) Ptr() *PostCardTransactionCreatedPayloadDataTransactionType {
+	return &p
+}
+
 // The webhook event type
 type PostCardTransactionCreatedPayloadType string
 
@@ -8376,8 +9272,8 @@ type PostCardTransactionDeclinedPayload struct {
 	// The API version for this webhook
 	APIVersion PostCardTransactionDeclinedPayloadAPIVersion `json:"api_version" url:"api_version"`
 	// The dated API version (Api-Version-Date) the payload is serialized to
-	APIVersionDate *string          `json:"api_version_date,omitempty" url:"api_version_date,omitempty"`
-	Data           *CardTransaction `json:"data" url:"data"`
+	APIVersionDate *string                                 `json:"api_version_date,omitempty" url:"api_version_date,omitempty"`
+	Data           *PostCardTransactionDeclinedPayloadData `json:"data" url:"data"`
 	// A unique ID for every single webhook request
 	ID string `json:"id" url:"id"`
 	// For some `.updated` events, the old values of the payload fields that changed, keyed by field name. Omitted when no capture is available for the event
@@ -8415,7 +9311,7 @@ func (p *PostCardTransactionDeclinedPayload) GetAPIVersionDate() *string {
 	return p.APIVersionDate
 }
 
-func (p *PostCardTransactionDeclinedPayload) GetData() *CardTransaction {
+func (p *PostCardTransactionDeclinedPayload) GetData() *PostCardTransactionDeclinedPayloadData {
 	if p == nil {
 		return nil
 	}
@@ -8489,7 +9385,7 @@ func (p *PostCardTransactionDeclinedPayload) SetAPIVersionDate(apiVersionDate *s
 
 // SetData sets the Data field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PostCardTransactionDeclinedPayload) SetData(data *CardTransaction) {
+func (p *PostCardTransactionDeclinedPayload) SetData(data *PostCardTransactionDeclinedPayloadData) {
 	p.Data = data
 	p.require(postCardTransactionDeclinedPayloadFieldData)
 }
@@ -8599,6 +9495,454 @@ func (p PostCardTransactionDeclinedPayloadAPIVersion) Ptr() *PostCardTransaction
 	return &p
 }
 
+var (
+	postCardTransactionDeclinedPayloadDataFieldCardID               = big.NewInt(1 << 0)
+	postCardTransactionDeclinedPayloadDataFieldCardholderID         = big.NewInt(1 << 1)
+	postCardTransactionDeclinedPayloadDataFieldCashbackUsdAmount    = big.NewInt(1 << 2)
+	postCardTransactionDeclinedPayloadDataFieldCreatedAt            = big.NewInt(1 << 3)
+	postCardTransactionDeclinedPayloadDataFieldCurrency             = big.NewInt(1 << 4)
+	postCardTransactionDeclinedPayloadDataFieldDeclinedReason       = big.NewInt(1 << 5)
+	postCardTransactionDeclinedPayloadDataFieldID                   = big.NewInt(1 << 6)
+	postCardTransactionDeclinedPayloadDataFieldInternational        = big.NewInt(1 << 7)
+	postCardTransactionDeclinedPayloadDataFieldLevelsPoints         = big.NewInt(1 << 8)
+	postCardTransactionDeclinedPayloadDataFieldLocalAmount          = big.NewInt(1 << 9)
+	postCardTransactionDeclinedPayloadDataFieldMerchantCategory     = big.NewInt(1 << 10)
+	postCardTransactionDeclinedPayloadDataFieldMerchantCategoryCode = big.NewInt(1 << 11)
+	postCardTransactionDeclinedPayloadDataFieldMerchantIconURL      = big.NewInt(1 << 12)
+	postCardTransactionDeclinedPayloadDataFieldMerchantName         = big.NewInt(1 << 13)
+	postCardTransactionDeclinedPayloadDataFieldPostedAt             = big.NewInt(1 << 14)
+	postCardTransactionDeclinedPayloadDataFieldStatus               = big.NewInt(1 << 15)
+	postCardTransactionDeclinedPayloadDataFieldTransactionType      = big.NewInt(1 << 16)
+	postCardTransactionDeclinedPayloadDataFieldUsdAmount            = big.NewInt(1 << 17)
+)
+
+// postCardTransactionDeclinedPayloadDataNullableFields maps the wire names of PostCardTransactionDeclinedPayloadData's nullable fields (required or optional) to their field bits.
+var postCardTransactionDeclinedPayloadDataNullableFields = map[string]*big.Int{
+	"cardholder_id":          postCardTransactionDeclinedPayloadDataFieldCardholderID,
+	"cashback_usd_amount":    postCardTransactionDeclinedPayloadDataFieldCashbackUsdAmount,
+	"currency":               postCardTransactionDeclinedPayloadDataFieldCurrency,
+	"declined_reason":        postCardTransactionDeclinedPayloadDataFieldDeclinedReason,
+	"levels_points":          postCardTransactionDeclinedPayloadDataFieldLevelsPoints,
+	"local_amount":           postCardTransactionDeclinedPayloadDataFieldLocalAmount,
+	"merchant_category":      postCardTransactionDeclinedPayloadDataFieldMerchantCategory,
+	"merchant_category_code": postCardTransactionDeclinedPayloadDataFieldMerchantCategoryCode,
+	"merchant_icon_url":      postCardTransactionDeclinedPayloadDataFieldMerchantIconURL,
+	"merchant_name":          postCardTransactionDeclinedPayloadDataFieldMerchantName,
+	"posted_at":              postCardTransactionDeclinedPayloadDataFieldPostedAt,
+	"usd_amount":             postCardTransactionDeclinedPayloadDataFieldUsdAmount,
+}
+
+type PostCardTransactionDeclinedPayloadData struct {
+	// The card this transaction was charged to, prefixed `icrd_`.
+	CardID string `json:"card_id" url:"card_id"`
+	// The user the card is assigned to, prefixed `user_`. Null when the card has no assigned cardholder.
+	CardholderID *string `json:"cardholder_id,omitempty" url:"cardholder_id,omitempty"`
+	// Cashback earned on this transaction as a USD amount. Zero for declined or ineligible transactions, and null when cashback has not been computed yet.
+	CashbackUsdAmount *float64 `json:"cashback_usd_amount,omitempty" url:"cashback_usd_amount,omitempty"`
+	// When the transaction was authorized, as an ISO 8601 timestamp.
+	CreatedAt string `json:"created_at" url:"created_at"`
+	// ISO 4217 currency code the merchant charged in.
+	Currency *string `json:"currency,omitempty" url:"currency,omitempty"`
+	// Why the transaction was declined. Null unless `status` is `declined`.
+	DeclinedReason *string `json:"declined_reason,omitempty" url:"declined_reason,omitempty"`
+	// Card transaction ID, prefixed `citx_`.
+	ID string `json:"id" url:"id"`
+	// True when the merchant is outside the card's home country.
+	International bool `json:"international" url:"international"`
+	// Whop Levels points this transaction earned for the business. Negative for a refund that takes them back. For a pending transaction, the points it will earn once it settles. Null when it earns none, such as a declined transaction.
+	LevelsPoints *float64 `json:"levels_points,omitempty" url:"levels_points,omitempty"`
+	// Amount the merchant charged in their own currency. Pair with `currency`.
+	LocalAmount *float64 `json:"local_amount,omitempty" url:"local_amount,omitempty"`
+	// Merchant category label, enriched where available and otherwise as the card network reported it.
+	MerchantCategory *string `json:"merchant_category,omitempty" url:"merchant_category,omitempty"`
+	// Four-digit ISO 18245 merchant category code (MCC).
+	MerchantCategoryCode *string `json:"merchant_category_code,omitempty" url:"merchant_category_code,omitempty"`
+	// URL of the enriched merchant logo. Null when no logo was matched.
+	MerchantIconURL *string `json:"merchant_icon_url,omitempty" url:"merchant_icon_url,omitempty"`
+	// Merchant name, enriched where available and otherwise as the card network reported it.
+	MerchantName *string `json:"merchant_name,omitempty" url:"merchant_name,omitempty"`
+	// When the card network settled the transaction, as an ISO 8601 timestamp. Null until it settles.
+	PostedAt *string `json:"posted_at,omitempty" url:"posted_at,omitempty"`
+	// Current status of the transaction.
+	Status PostCardTransactionDeclinedPayloadDataStatus `json:"status" url:"status"`
+	// The kind of card transaction. Always `spend` today.
+	TransactionType PostCardTransactionDeclinedPayloadDataTransactionType `json:"transaction_type" url:"transaction_type"`
+	// Amount charged in USD. Negative when the merchant refunded the card.
+	UsdAmount *float64 `json:"usd_amount,omitempty" url:"usd_amount,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (p *PostCardTransactionDeclinedPayloadData) GetCardID() string {
+	if p == nil {
+		return ""
+	}
+	return p.CardID
+}
+
+func (p *PostCardTransactionDeclinedPayloadData) GetCardholderID() *string {
+	if p == nil {
+		return nil
+	}
+	return p.CardholderID
+}
+
+func (p *PostCardTransactionDeclinedPayloadData) GetCashbackUsdAmount() *float64 {
+	if p == nil {
+		return nil
+	}
+	return p.CashbackUsdAmount
+}
+
+func (p *PostCardTransactionDeclinedPayloadData) GetCreatedAt() string {
+	if p == nil {
+		return ""
+	}
+	return p.CreatedAt
+}
+
+func (p *PostCardTransactionDeclinedPayloadData) GetCurrency() *string {
+	if p == nil {
+		return nil
+	}
+	return p.Currency
+}
+
+func (p *PostCardTransactionDeclinedPayloadData) GetDeclinedReason() *string {
+	if p == nil {
+		return nil
+	}
+	return p.DeclinedReason
+}
+
+func (p *PostCardTransactionDeclinedPayloadData) GetID() string {
+	if p == nil {
+		return ""
+	}
+	return p.ID
+}
+
+func (p *PostCardTransactionDeclinedPayloadData) GetInternational() bool {
+	if p == nil {
+		return false
+	}
+	return p.International
+}
+
+func (p *PostCardTransactionDeclinedPayloadData) GetLevelsPoints() *float64 {
+	if p == nil {
+		return nil
+	}
+	return p.LevelsPoints
+}
+
+func (p *PostCardTransactionDeclinedPayloadData) GetLocalAmount() *float64 {
+	if p == nil {
+		return nil
+	}
+	return p.LocalAmount
+}
+
+func (p *PostCardTransactionDeclinedPayloadData) GetMerchantCategory() *string {
+	if p == nil {
+		return nil
+	}
+	return p.MerchantCategory
+}
+
+func (p *PostCardTransactionDeclinedPayloadData) GetMerchantCategoryCode() *string {
+	if p == nil {
+		return nil
+	}
+	return p.MerchantCategoryCode
+}
+
+func (p *PostCardTransactionDeclinedPayloadData) GetMerchantIconURL() *string {
+	if p == nil {
+		return nil
+	}
+	return p.MerchantIconURL
+}
+
+func (p *PostCardTransactionDeclinedPayloadData) GetMerchantName() *string {
+	if p == nil {
+		return nil
+	}
+	return p.MerchantName
+}
+
+func (p *PostCardTransactionDeclinedPayloadData) GetPostedAt() *string {
+	if p == nil {
+		return nil
+	}
+	return p.PostedAt
+}
+
+func (p *PostCardTransactionDeclinedPayloadData) GetStatus() PostCardTransactionDeclinedPayloadDataStatus {
+	if p == nil {
+		return ""
+	}
+	return p.Status
+}
+
+func (p *PostCardTransactionDeclinedPayloadData) GetTransactionType() PostCardTransactionDeclinedPayloadDataTransactionType {
+	if p == nil {
+		return ""
+	}
+	return p.TransactionType
+}
+
+func (p *PostCardTransactionDeclinedPayloadData) GetUsdAmount() *float64 {
+	if p == nil {
+		return nil
+	}
+	return p.UsdAmount
+}
+
+func (p *PostCardTransactionDeclinedPayloadData) GetExtraProperties() map[string]interface{} {
+	if p == nil {
+		return nil
+	}
+	return p.extraProperties
+}
+
+func (p *PostCardTransactionDeclinedPayloadData) require(field *big.Int) {
+	next := new(big.Int)
+	if p.explicitFields != nil {
+		next.Set(p.explicitFields)
+	}
+	next.Or(next, field)
+	p.explicitFields = next
+}
+
+// SetCardID sets the CardID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PostCardTransactionDeclinedPayloadData) SetCardID(cardID string) {
+	p.CardID = cardID
+	p.require(postCardTransactionDeclinedPayloadDataFieldCardID)
+}
+
+// SetCardholderID sets the CardholderID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PostCardTransactionDeclinedPayloadData) SetCardholderID(cardholderID *string) {
+	p.CardholderID = cardholderID
+	p.require(postCardTransactionDeclinedPayloadDataFieldCardholderID)
+}
+
+// SetCashbackUsdAmount sets the CashbackUsdAmount field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PostCardTransactionDeclinedPayloadData) SetCashbackUsdAmount(cashbackUsdAmount *float64) {
+	p.CashbackUsdAmount = cashbackUsdAmount
+	p.require(postCardTransactionDeclinedPayloadDataFieldCashbackUsdAmount)
+}
+
+// SetCreatedAt sets the CreatedAt field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PostCardTransactionDeclinedPayloadData) SetCreatedAt(createdAt string) {
+	p.CreatedAt = createdAt
+	p.require(postCardTransactionDeclinedPayloadDataFieldCreatedAt)
+}
+
+// SetCurrency sets the Currency field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PostCardTransactionDeclinedPayloadData) SetCurrency(currency *string) {
+	p.Currency = currency
+	p.require(postCardTransactionDeclinedPayloadDataFieldCurrency)
+}
+
+// SetDeclinedReason sets the DeclinedReason field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PostCardTransactionDeclinedPayloadData) SetDeclinedReason(declinedReason *string) {
+	p.DeclinedReason = declinedReason
+	p.require(postCardTransactionDeclinedPayloadDataFieldDeclinedReason)
+}
+
+// SetID sets the ID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PostCardTransactionDeclinedPayloadData) SetID(id string) {
+	p.ID = id
+	p.require(postCardTransactionDeclinedPayloadDataFieldID)
+}
+
+// SetInternational sets the International field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PostCardTransactionDeclinedPayloadData) SetInternational(international bool) {
+	p.International = international
+	p.require(postCardTransactionDeclinedPayloadDataFieldInternational)
+}
+
+// SetLevelsPoints sets the LevelsPoints field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PostCardTransactionDeclinedPayloadData) SetLevelsPoints(levelsPoints *float64) {
+	p.LevelsPoints = levelsPoints
+	p.require(postCardTransactionDeclinedPayloadDataFieldLevelsPoints)
+}
+
+// SetLocalAmount sets the LocalAmount field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PostCardTransactionDeclinedPayloadData) SetLocalAmount(localAmount *float64) {
+	p.LocalAmount = localAmount
+	p.require(postCardTransactionDeclinedPayloadDataFieldLocalAmount)
+}
+
+// SetMerchantCategory sets the MerchantCategory field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PostCardTransactionDeclinedPayloadData) SetMerchantCategory(merchantCategory *string) {
+	p.MerchantCategory = merchantCategory
+	p.require(postCardTransactionDeclinedPayloadDataFieldMerchantCategory)
+}
+
+// SetMerchantCategoryCode sets the MerchantCategoryCode field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PostCardTransactionDeclinedPayloadData) SetMerchantCategoryCode(merchantCategoryCode *string) {
+	p.MerchantCategoryCode = merchantCategoryCode
+	p.require(postCardTransactionDeclinedPayloadDataFieldMerchantCategoryCode)
+}
+
+// SetMerchantIconURL sets the MerchantIconURL field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PostCardTransactionDeclinedPayloadData) SetMerchantIconURL(merchantIconURL *string) {
+	p.MerchantIconURL = merchantIconURL
+	p.require(postCardTransactionDeclinedPayloadDataFieldMerchantIconURL)
+}
+
+// SetMerchantName sets the MerchantName field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PostCardTransactionDeclinedPayloadData) SetMerchantName(merchantName *string) {
+	p.MerchantName = merchantName
+	p.require(postCardTransactionDeclinedPayloadDataFieldMerchantName)
+}
+
+// SetPostedAt sets the PostedAt field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PostCardTransactionDeclinedPayloadData) SetPostedAt(postedAt *string) {
+	p.PostedAt = postedAt
+	p.require(postCardTransactionDeclinedPayloadDataFieldPostedAt)
+}
+
+// SetStatus sets the Status field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PostCardTransactionDeclinedPayloadData) SetStatus(status PostCardTransactionDeclinedPayloadDataStatus) {
+	p.Status = status
+	p.require(postCardTransactionDeclinedPayloadDataFieldStatus)
+}
+
+// SetTransactionType sets the TransactionType field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PostCardTransactionDeclinedPayloadData) SetTransactionType(transactionType PostCardTransactionDeclinedPayloadDataTransactionType) {
+	p.TransactionType = transactionType
+	p.require(postCardTransactionDeclinedPayloadDataFieldTransactionType)
+}
+
+// SetUsdAmount sets the UsdAmount field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PostCardTransactionDeclinedPayloadData) SetUsdAmount(usdAmount *float64) {
+	p.UsdAmount = usdAmount
+	p.require(postCardTransactionDeclinedPayloadDataFieldUsdAmount)
+}
+
+func (p *PostCardTransactionDeclinedPayloadData) UnmarshalJSON(data []byte) error {
+	type unmarshaler PostCardTransactionDeclinedPayloadData
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*p = PostCardTransactionDeclinedPayloadData(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *p)
+	if err != nil {
+		return err
+	}
+	p.extraProperties = extraProperties
+	presentFields, err := internal.ExplicitFieldsFromJSON(data, postCardTransactionDeclinedPayloadDataNullableFields)
+	if err != nil {
+		return err
+	}
+	if presentFields != nil {
+		p.require(presentFields)
+	}
+	p.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (p *PostCardTransactionDeclinedPayloadData) MarshalJSON() ([]byte, error) {
+	type embed PostCardTransactionDeclinedPayloadData
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*p),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, p.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (p *PostCardTransactionDeclinedPayloadData) String() string {
+	if p == nil {
+		return "<nil>"
+	}
+	if len(p.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(p.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(p); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", p)
+}
+
+// Current status of the transaction.
+type PostCardTransactionDeclinedPayloadDataStatus string
+
+const (
+	PostCardTransactionDeclinedPayloadDataStatusPending   PostCardTransactionDeclinedPayloadDataStatus = "pending"
+	PostCardTransactionDeclinedPayloadDataStatusCompleted PostCardTransactionDeclinedPayloadDataStatus = "completed"
+	PostCardTransactionDeclinedPayloadDataStatusReversed  PostCardTransactionDeclinedPayloadDataStatus = "reversed"
+	PostCardTransactionDeclinedPayloadDataStatusDeclined  PostCardTransactionDeclinedPayloadDataStatus = "declined"
+)
+
+func NewPostCardTransactionDeclinedPayloadDataStatusFromString(s string) (PostCardTransactionDeclinedPayloadDataStatus, error) {
+	switch s {
+	case "pending":
+		return PostCardTransactionDeclinedPayloadDataStatusPending, nil
+	case "completed":
+		return PostCardTransactionDeclinedPayloadDataStatusCompleted, nil
+	case "reversed":
+		return PostCardTransactionDeclinedPayloadDataStatusReversed, nil
+	case "declined":
+		return PostCardTransactionDeclinedPayloadDataStatusDeclined, nil
+	}
+	var t PostCardTransactionDeclinedPayloadDataStatus
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (p PostCardTransactionDeclinedPayloadDataStatus) Ptr() *PostCardTransactionDeclinedPayloadDataStatus {
+	return &p
+}
+
+// The kind of card transaction. Always `spend` today.
+type PostCardTransactionDeclinedPayloadDataTransactionType string
+
+const (
+	PostCardTransactionDeclinedPayloadDataTransactionTypeSpend PostCardTransactionDeclinedPayloadDataTransactionType = "spend"
+)
+
+func NewPostCardTransactionDeclinedPayloadDataTransactionTypeFromString(s string) (PostCardTransactionDeclinedPayloadDataTransactionType, error) {
+	switch s {
+	case "spend":
+		return PostCardTransactionDeclinedPayloadDataTransactionTypeSpend, nil
+	}
+	var t PostCardTransactionDeclinedPayloadDataTransactionType
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (p PostCardTransactionDeclinedPayloadDataTransactionType) Ptr() *PostCardTransactionDeclinedPayloadDataTransactionType {
+	return &p
+}
+
 // The webhook event type
 type PostCardTransactionDeclinedPayloadType string
 
@@ -8642,8 +9986,8 @@ type PostCardTransactionReversedPayload struct {
 	// The API version for this webhook
 	APIVersion PostCardTransactionReversedPayloadAPIVersion `json:"api_version" url:"api_version"`
 	// The dated API version (Api-Version-Date) the payload is serialized to
-	APIVersionDate *string          `json:"api_version_date,omitempty" url:"api_version_date,omitempty"`
-	Data           *CardTransaction `json:"data" url:"data"`
+	APIVersionDate *string                                 `json:"api_version_date,omitempty" url:"api_version_date,omitempty"`
+	Data           *PostCardTransactionReversedPayloadData `json:"data" url:"data"`
 	// A unique ID for every single webhook request
 	ID string `json:"id" url:"id"`
 	// For some `.updated` events, the old values of the payload fields that changed, keyed by field name. Omitted when no capture is available for the event
@@ -8681,7 +10025,7 @@ func (p *PostCardTransactionReversedPayload) GetAPIVersionDate() *string {
 	return p.APIVersionDate
 }
 
-func (p *PostCardTransactionReversedPayload) GetData() *CardTransaction {
+func (p *PostCardTransactionReversedPayload) GetData() *PostCardTransactionReversedPayloadData {
 	if p == nil {
 		return nil
 	}
@@ -8755,7 +10099,7 @@ func (p *PostCardTransactionReversedPayload) SetAPIVersionDate(apiVersionDate *s
 
 // SetData sets the Data field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PostCardTransactionReversedPayload) SetData(data *CardTransaction) {
+func (p *PostCardTransactionReversedPayload) SetData(data *PostCardTransactionReversedPayloadData) {
 	p.Data = data
 	p.require(postCardTransactionReversedPayloadFieldData)
 }
@@ -8865,6 +10209,454 @@ func (p PostCardTransactionReversedPayloadAPIVersion) Ptr() *PostCardTransaction
 	return &p
 }
 
+var (
+	postCardTransactionReversedPayloadDataFieldCardID               = big.NewInt(1 << 0)
+	postCardTransactionReversedPayloadDataFieldCardholderID         = big.NewInt(1 << 1)
+	postCardTransactionReversedPayloadDataFieldCashbackUsdAmount    = big.NewInt(1 << 2)
+	postCardTransactionReversedPayloadDataFieldCreatedAt            = big.NewInt(1 << 3)
+	postCardTransactionReversedPayloadDataFieldCurrency             = big.NewInt(1 << 4)
+	postCardTransactionReversedPayloadDataFieldDeclinedReason       = big.NewInt(1 << 5)
+	postCardTransactionReversedPayloadDataFieldID                   = big.NewInt(1 << 6)
+	postCardTransactionReversedPayloadDataFieldInternational        = big.NewInt(1 << 7)
+	postCardTransactionReversedPayloadDataFieldLevelsPoints         = big.NewInt(1 << 8)
+	postCardTransactionReversedPayloadDataFieldLocalAmount          = big.NewInt(1 << 9)
+	postCardTransactionReversedPayloadDataFieldMerchantCategory     = big.NewInt(1 << 10)
+	postCardTransactionReversedPayloadDataFieldMerchantCategoryCode = big.NewInt(1 << 11)
+	postCardTransactionReversedPayloadDataFieldMerchantIconURL      = big.NewInt(1 << 12)
+	postCardTransactionReversedPayloadDataFieldMerchantName         = big.NewInt(1 << 13)
+	postCardTransactionReversedPayloadDataFieldPostedAt             = big.NewInt(1 << 14)
+	postCardTransactionReversedPayloadDataFieldStatus               = big.NewInt(1 << 15)
+	postCardTransactionReversedPayloadDataFieldTransactionType      = big.NewInt(1 << 16)
+	postCardTransactionReversedPayloadDataFieldUsdAmount            = big.NewInt(1 << 17)
+)
+
+// postCardTransactionReversedPayloadDataNullableFields maps the wire names of PostCardTransactionReversedPayloadData's nullable fields (required or optional) to their field bits.
+var postCardTransactionReversedPayloadDataNullableFields = map[string]*big.Int{
+	"cardholder_id":          postCardTransactionReversedPayloadDataFieldCardholderID,
+	"cashback_usd_amount":    postCardTransactionReversedPayloadDataFieldCashbackUsdAmount,
+	"currency":               postCardTransactionReversedPayloadDataFieldCurrency,
+	"declined_reason":        postCardTransactionReversedPayloadDataFieldDeclinedReason,
+	"levels_points":          postCardTransactionReversedPayloadDataFieldLevelsPoints,
+	"local_amount":           postCardTransactionReversedPayloadDataFieldLocalAmount,
+	"merchant_category":      postCardTransactionReversedPayloadDataFieldMerchantCategory,
+	"merchant_category_code": postCardTransactionReversedPayloadDataFieldMerchantCategoryCode,
+	"merchant_icon_url":      postCardTransactionReversedPayloadDataFieldMerchantIconURL,
+	"merchant_name":          postCardTransactionReversedPayloadDataFieldMerchantName,
+	"posted_at":              postCardTransactionReversedPayloadDataFieldPostedAt,
+	"usd_amount":             postCardTransactionReversedPayloadDataFieldUsdAmount,
+}
+
+type PostCardTransactionReversedPayloadData struct {
+	// The card this transaction was charged to, prefixed `icrd_`.
+	CardID string `json:"card_id" url:"card_id"`
+	// The user the card is assigned to, prefixed `user_`. Null when the card has no assigned cardholder.
+	CardholderID *string `json:"cardholder_id,omitempty" url:"cardholder_id,omitempty"`
+	// Cashback earned on this transaction as a USD amount. Zero for declined or ineligible transactions, and null when cashback has not been computed yet.
+	CashbackUsdAmount *float64 `json:"cashback_usd_amount,omitempty" url:"cashback_usd_amount,omitempty"`
+	// When the transaction was authorized, as an ISO 8601 timestamp.
+	CreatedAt string `json:"created_at" url:"created_at"`
+	// ISO 4217 currency code the merchant charged in.
+	Currency *string `json:"currency,omitempty" url:"currency,omitempty"`
+	// Why the transaction was declined. Null unless `status` is `declined`.
+	DeclinedReason *string `json:"declined_reason,omitempty" url:"declined_reason,omitempty"`
+	// Card transaction ID, prefixed `citx_`.
+	ID string `json:"id" url:"id"`
+	// True when the merchant is outside the card's home country.
+	International bool `json:"international" url:"international"`
+	// Whop Levels points this transaction earned for the business. Negative for a refund that takes them back. For a pending transaction, the points it will earn once it settles. Null when it earns none, such as a declined transaction.
+	LevelsPoints *float64 `json:"levels_points,omitempty" url:"levels_points,omitempty"`
+	// Amount the merchant charged in their own currency. Pair with `currency`.
+	LocalAmount *float64 `json:"local_amount,omitempty" url:"local_amount,omitempty"`
+	// Merchant category label, enriched where available and otherwise as the card network reported it.
+	MerchantCategory *string `json:"merchant_category,omitempty" url:"merchant_category,omitempty"`
+	// Four-digit ISO 18245 merchant category code (MCC).
+	MerchantCategoryCode *string `json:"merchant_category_code,omitempty" url:"merchant_category_code,omitempty"`
+	// URL of the enriched merchant logo. Null when no logo was matched.
+	MerchantIconURL *string `json:"merchant_icon_url,omitempty" url:"merchant_icon_url,omitempty"`
+	// Merchant name, enriched where available and otherwise as the card network reported it.
+	MerchantName *string `json:"merchant_name,omitempty" url:"merchant_name,omitempty"`
+	// When the card network settled the transaction, as an ISO 8601 timestamp. Null until it settles.
+	PostedAt *string `json:"posted_at,omitempty" url:"posted_at,omitempty"`
+	// Current status of the transaction.
+	Status PostCardTransactionReversedPayloadDataStatus `json:"status" url:"status"`
+	// The kind of card transaction. Always `spend` today.
+	TransactionType PostCardTransactionReversedPayloadDataTransactionType `json:"transaction_type" url:"transaction_type"`
+	// Amount charged in USD. Negative when the merchant refunded the card.
+	UsdAmount *float64 `json:"usd_amount,omitempty" url:"usd_amount,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (p *PostCardTransactionReversedPayloadData) GetCardID() string {
+	if p == nil {
+		return ""
+	}
+	return p.CardID
+}
+
+func (p *PostCardTransactionReversedPayloadData) GetCardholderID() *string {
+	if p == nil {
+		return nil
+	}
+	return p.CardholderID
+}
+
+func (p *PostCardTransactionReversedPayloadData) GetCashbackUsdAmount() *float64 {
+	if p == nil {
+		return nil
+	}
+	return p.CashbackUsdAmount
+}
+
+func (p *PostCardTransactionReversedPayloadData) GetCreatedAt() string {
+	if p == nil {
+		return ""
+	}
+	return p.CreatedAt
+}
+
+func (p *PostCardTransactionReversedPayloadData) GetCurrency() *string {
+	if p == nil {
+		return nil
+	}
+	return p.Currency
+}
+
+func (p *PostCardTransactionReversedPayloadData) GetDeclinedReason() *string {
+	if p == nil {
+		return nil
+	}
+	return p.DeclinedReason
+}
+
+func (p *PostCardTransactionReversedPayloadData) GetID() string {
+	if p == nil {
+		return ""
+	}
+	return p.ID
+}
+
+func (p *PostCardTransactionReversedPayloadData) GetInternational() bool {
+	if p == nil {
+		return false
+	}
+	return p.International
+}
+
+func (p *PostCardTransactionReversedPayloadData) GetLevelsPoints() *float64 {
+	if p == nil {
+		return nil
+	}
+	return p.LevelsPoints
+}
+
+func (p *PostCardTransactionReversedPayloadData) GetLocalAmount() *float64 {
+	if p == nil {
+		return nil
+	}
+	return p.LocalAmount
+}
+
+func (p *PostCardTransactionReversedPayloadData) GetMerchantCategory() *string {
+	if p == nil {
+		return nil
+	}
+	return p.MerchantCategory
+}
+
+func (p *PostCardTransactionReversedPayloadData) GetMerchantCategoryCode() *string {
+	if p == nil {
+		return nil
+	}
+	return p.MerchantCategoryCode
+}
+
+func (p *PostCardTransactionReversedPayloadData) GetMerchantIconURL() *string {
+	if p == nil {
+		return nil
+	}
+	return p.MerchantIconURL
+}
+
+func (p *PostCardTransactionReversedPayloadData) GetMerchantName() *string {
+	if p == nil {
+		return nil
+	}
+	return p.MerchantName
+}
+
+func (p *PostCardTransactionReversedPayloadData) GetPostedAt() *string {
+	if p == nil {
+		return nil
+	}
+	return p.PostedAt
+}
+
+func (p *PostCardTransactionReversedPayloadData) GetStatus() PostCardTransactionReversedPayloadDataStatus {
+	if p == nil {
+		return ""
+	}
+	return p.Status
+}
+
+func (p *PostCardTransactionReversedPayloadData) GetTransactionType() PostCardTransactionReversedPayloadDataTransactionType {
+	if p == nil {
+		return ""
+	}
+	return p.TransactionType
+}
+
+func (p *PostCardTransactionReversedPayloadData) GetUsdAmount() *float64 {
+	if p == nil {
+		return nil
+	}
+	return p.UsdAmount
+}
+
+func (p *PostCardTransactionReversedPayloadData) GetExtraProperties() map[string]interface{} {
+	if p == nil {
+		return nil
+	}
+	return p.extraProperties
+}
+
+func (p *PostCardTransactionReversedPayloadData) require(field *big.Int) {
+	next := new(big.Int)
+	if p.explicitFields != nil {
+		next.Set(p.explicitFields)
+	}
+	next.Or(next, field)
+	p.explicitFields = next
+}
+
+// SetCardID sets the CardID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PostCardTransactionReversedPayloadData) SetCardID(cardID string) {
+	p.CardID = cardID
+	p.require(postCardTransactionReversedPayloadDataFieldCardID)
+}
+
+// SetCardholderID sets the CardholderID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PostCardTransactionReversedPayloadData) SetCardholderID(cardholderID *string) {
+	p.CardholderID = cardholderID
+	p.require(postCardTransactionReversedPayloadDataFieldCardholderID)
+}
+
+// SetCashbackUsdAmount sets the CashbackUsdAmount field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PostCardTransactionReversedPayloadData) SetCashbackUsdAmount(cashbackUsdAmount *float64) {
+	p.CashbackUsdAmount = cashbackUsdAmount
+	p.require(postCardTransactionReversedPayloadDataFieldCashbackUsdAmount)
+}
+
+// SetCreatedAt sets the CreatedAt field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PostCardTransactionReversedPayloadData) SetCreatedAt(createdAt string) {
+	p.CreatedAt = createdAt
+	p.require(postCardTransactionReversedPayloadDataFieldCreatedAt)
+}
+
+// SetCurrency sets the Currency field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PostCardTransactionReversedPayloadData) SetCurrency(currency *string) {
+	p.Currency = currency
+	p.require(postCardTransactionReversedPayloadDataFieldCurrency)
+}
+
+// SetDeclinedReason sets the DeclinedReason field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PostCardTransactionReversedPayloadData) SetDeclinedReason(declinedReason *string) {
+	p.DeclinedReason = declinedReason
+	p.require(postCardTransactionReversedPayloadDataFieldDeclinedReason)
+}
+
+// SetID sets the ID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PostCardTransactionReversedPayloadData) SetID(id string) {
+	p.ID = id
+	p.require(postCardTransactionReversedPayloadDataFieldID)
+}
+
+// SetInternational sets the International field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PostCardTransactionReversedPayloadData) SetInternational(international bool) {
+	p.International = international
+	p.require(postCardTransactionReversedPayloadDataFieldInternational)
+}
+
+// SetLevelsPoints sets the LevelsPoints field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PostCardTransactionReversedPayloadData) SetLevelsPoints(levelsPoints *float64) {
+	p.LevelsPoints = levelsPoints
+	p.require(postCardTransactionReversedPayloadDataFieldLevelsPoints)
+}
+
+// SetLocalAmount sets the LocalAmount field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PostCardTransactionReversedPayloadData) SetLocalAmount(localAmount *float64) {
+	p.LocalAmount = localAmount
+	p.require(postCardTransactionReversedPayloadDataFieldLocalAmount)
+}
+
+// SetMerchantCategory sets the MerchantCategory field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PostCardTransactionReversedPayloadData) SetMerchantCategory(merchantCategory *string) {
+	p.MerchantCategory = merchantCategory
+	p.require(postCardTransactionReversedPayloadDataFieldMerchantCategory)
+}
+
+// SetMerchantCategoryCode sets the MerchantCategoryCode field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PostCardTransactionReversedPayloadData) SetMerchantCategoryCode(merchantCategoryCode *string) {
+	p.MerchantCategoryCode = merchantCategoryCode
+	p.require(postCardTransactionReversedPayloadDataFieldMerchantCategoryCode)
+}
+
+// SetMerchantIconURL sets the MerchantIconURL field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PostCardTransactionReversedPayloadData) SetMerchantIconURL(merchantIconURL *string) {
+	p.MerchantIconURL = merchantIconURL
+	p.require(postCardTransactionReversedPayloadDataFieldMerchantIconURL)
+}
+
+// SetMerchantName sets the MerchantName field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PostCardTransactionReversedPayloadData) SetMerchantName(merchantName *string) {
+	p.MerchantName = merchantName
+	p.require(postCardTransactionReversedPayloadDataFieldMerchantName)
+}
+
+// SetPostedAt sets the PostedAt field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PostCardTransactionReversedPayloadData) SetPostedAt(postedAt *string) {
+	p.PostedAt = postedAt
+	p.require(postCardTransactionReversedPayloadDataFieldPostedAt)
+}
+
+// SetStatus sets the Status field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PostCardTransactionReversedPayloadData) SetStatus(status PostCardTransactionReversedPayloadDataStatus) {
+	p.Status = status
+	p.require(postCardTransactionReversedPayloadDataFieldStatus)
+}
+
+// SetTransactionType sets the TransactionType field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PostCardTransactionReversedPayloadData) SetTransactionType(transactionType PostCardTransactionReversedPayloadDataTransactionType) {
+	p.TransactionType = transactionType
+	p.require(postCardTransactionReversedPayloadDataFieldTransactionType)
+}
+
+// SetUsdAmount sets the UsdAmount field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PostCardTransactionReversedPayloadData) SetUsdAmount(usdAmount *float64) {
+	p.UsdAmount = usdAmount
+	p.require(postCardTransactionReversedPayloadDataFieldUsdAmount)
+}
+
+func (p *PostCardTransactionReversedPayloadData) UnmarshalJSON(data []byte) error {
+	type unmarshaler PostCardTransactionReversedPayloadData
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*p = PostCardTransactionReversedPayloadData(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *p)
+	if err != nil {
+		return err
+	}
+	p.extraProperties = extraProperties
+	presentFields, err := internal.ExplicitFieldsFromJSON(data, postCardTransactionReversedPayloadDataNullableFields)
+	if err != nil {
+		return err
+	}
+	if presentFields != nil {
+		p.require(presentFields)
+	}
+	p.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (p *PostCardTransactionReversedPayloadData) MarshalJSON() ([]byte, error) {
+	type embed PostCardTransactionReversedPayloadData
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*p),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, p.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (p *PostCardTransactionReversedPayloadData) String() string {
+	if p == nil {
+		return "<nil>"
+	}
+	if len(p.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(p.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(p); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", p)
+}
+
+// Current status of the transaction.
+type PostCardTransactionReversedPayloadDataStatus string
+
+const (
+	PostCardTransactionReversedPayloadDataStatusPending   PostCardTransactionReversedPayloadDataStatus = "pending"
+	PostCardTransactionReversedPayloadDataStatusCompleted PostCardTransactionReversedPayloadDataStatus = "completed"
+	PostCardTransactionReversedPayloadDataStatusReversed  PostCardTransactionReversedPayloadDataStatus = "reversed"
+	PostCardTransactionReversedPayloadDataStatusDeclined  PostCardTransactionReversedPayloadDataStatus = "declined"
+)
+
+func NewPostCardTransactionReversedPayloadDataStatusFromString(s string) (PostCardTransactionReversedPayloadDataStatus, error) {
+	switch s {
+	case "pending":
+		return PostCardTransactionReversedPayloadDataStatusPending, nil
+	case "completed":
+		return PostCardTransactionReversedPayloadDataStatusCompleted, nil
+	case "reversed":
+		return PostCardTransactionReversedPayloadDataStatusReversed, nil
+	case "declined":
+		return PostCardTransactionReversedPayloadDataStatusDeclined, nil
+	}
+	var t PostCardTransactionReversedPayloadDataStatus
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (p PostCardTransactionReversedPayloadDataStatus) Ptr() *PostCardTransactionReversedPayloadDataStatus {
+	return &p
+}
+
+// The kind of card transaction. Always `spend` today.
+type PostCardTransactionReversedPayloadDataTransactionType string
+
+const (
+	PostCardTransactionReversedPayloadDataTransactionTypeSpend PostCardTransactionReversedPayloadDataTransactionType = "spend"
+)
+
+func NewPostCardTransactionReversedPayloadDataTransactionTypeFromString(s string) (PostCardTransactionReversedPayloadDataTransactionType, error) {
+	switch s {
+	case "spend":
+		return PostCardTransactionReversedPayloadDataTransactionTypeSpend, nil
+	}
+	var t PostCardTransactionReversedPayloadDataTransactionType
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (p PostCardTransactionReversedPayloadDataTransactionType) Ptr() *PostCardTransactionReversedPayloadDataTransactionType {
+	return &p
+}
+
 // The webhook event type
 type PostCardTransactionReversedPayloadType string
 
@@ -8908,8 +10700,8 @@ type PostCardTransactionUpdatedPayload struct {
 	// The API version for this webhook
 	APIVersion PostCardTransactionUpdatedPayloadAPIVersion `json:"api_version" url:"api_version"`
 	// The dated API version (Api-Version-Date) the payload is serialized to
-	APIVersionDate *string          `json:"api_version_date,omitempty" url:"api_version_date,omitempty"`
-	Data           *CardTransaction `json:"data" url:"data"`
+	APIVersionDate *string                                `json:"api_version_date,omitempty" url:"api_version_date,omitempty"`
+	Data           *PostCardTransactionUpdatedPayloadData `json:"data" url:"data"`
 	// A unique ID for every single webhook request
 	ID string `json:"id" url:"id"`
 	// For some `.updated` events, the old values of the payload fields that changed, keyed by field name. Omitted when no capture is available for the event
@@ -8947,7 +10739,7 @@ func (p *PostCardTransactionUpdatedPayload) GetAPIVersionDate() *string {
 	return p.APIVersionDate
 }
 
-func (p *PostCardTransactionUpdatedPayload) GetData() *CardTransaction {
+func (p *PostCardTransactionUpdatedPayload) GetData() *PostCardTransactionUpdatedPayloadData {
 	if p == nil {
 		return nil
 	}
@@ -9021,7 +10813,7 @@ func (p *PostCardTransactionUpdatedPayload) SetAPIVersionDate(apiVersionDate *st
 
 // SetData sets the Data field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PostCardTransactionUpdatedPayload) SetData(data *CardTransaction) {
+func (p *PostCardTransactionUpdatedPayload) SetData(data *PostCardTransactionUpdatedPayloadData) {
 	p.Data = data
 	p.require(postCardTransactionUpdatedPayloadFieldData)
 }
@@ -9128,6 +10920,454 @@ func NewPostCardTransactionUpdatedPayloadAPIVersionFromString(s string) (PostCar
 }
 
 func (p PostCardTransactionUpdatedPayloadAPIVersion) Ptr() *PostCardTransactionUpdatedPayloadAPIVersion {
+	return &p
+}
+
+var (
+	postCardTransactionUpdatedPayloadDataFieldCardID               = big.NewInt(1 << 0)
+	postCardTransactionUpdatedPayloadDataFieldCardholderID         = big.NewInt(1 << 1)
+	postCardTransactionUpdatedPayloadDataFieldCashbackUsdAmount    = big.NewInt(1 << 2)
+	postCardTransactionUpdatedPayloadDataFieldCreatedAt            = big.NewInt(1 << 3)
+	postCardTransactionUpdatedPayloadDataFieldCurrency             = big.NewInt(1 << 4)
+	postCardTransactionUpdatedPayloadDataFieldDeclinedReason       = big.NewInt(1 << 5)
+	postCardTransactionUpdatedPayloadDataFieldID                   = big.NewInt(1 << 6)
+	postCardTransactionUpdatedPayloadDataFieldInternational        = big.NewInt(1 << 7)
+	postCardTransactionUpdatedPayloadDataFieldLevelsPoints         = big.NewInt(1 << 8)
+	postCardTransactionUpdatedPayloadDataFieldLocalAmount          = big.NewInt(1 << 9)
+	postCardTransactionUpdatedPayloadDataFieldMerchantCategory     = big.NewInt(1 << 10)
+	postCardTransactionUpdatedPayloadDataFieldMerchantCategoryCode = big.NewInt(1 << 11)
+	postCardTransactionUpdatedPayloadDataFieldMerchantIconURL      = big.NewInt(1 << 12)
+	postCardTransactionUpdatedPayloadDataFieldMerchantName         = big.NewInt(1 << 13)
+	postCardTransactionUpdatedPayloadDataFieldPostedAt             = big.NewInt(1 << 14)
+	postCardTransactionUpdatedPayloadDataFieldStatus               = big.NewInt(1 << 15)
+	postCardTransactionUpdatedPayloadDataFieldTransactionType      = big.NewInt(1 << 16)
+	postCardTransactionUpdatedPayloadDataFieldUsdAmount            = big.NewInt(1 << 17)
+)
+
+// postCardTransactionUpdatedPayloadDataNullableFields maps the wire names of PostCardTransactionUpdatedPayloadData's nullable fields (required or optional) to their field bits.
+var postCardTransactionUpdatedPayloadDataNullableFields = map[string]*big.Int{
+	"cardholder_id":          postCardTransactionUpdatedPayloadDataFieldCardholderID,
+	"cashback_usd_amount":    postCardTransactionUpdatedPayloadDataFieldCashbackUsdAmount,
+	"currency":               postCardTransactionUpdatedPayloadDataFieldCurrency,
+	"declined_reason":        postCardTransactionUpdatedPayloadDataFieldDeclinedReason,
+	"levels_points":          postCardTransactionUpdatedPayloadDataFieldLevelsPoints,
+	"local_amount":           postCardTransactionUpdatedPayloadDataFieldLocalAmount,
+	"merchant_category":      postCardTransactionUpdatedPayloadDataFieldMerchantCategory,
+	"merchant_category_code": postCardTransactionUpdatedPayloadDataFieldMerchantCategoryCode,
+	"merchant_icon_url":      postCardTransactionUpdatedPayloadDataFieldMerchantIconURL,
+	"merchant_name":          postCardTransactionUpdatedPayloadDataFieldMerchantName,
+	"posted_at":              postCardTransactionUpdatedPayloadDataFieldPostedAt,
+	"usd_amount":             postCardTransactionUpdatedPayloadDataFieldUsdAmount,
+}
+
+type PostCardTransactionUpdatedPayloadData struct {
+	// The card this transaction was charged to, prefixed `icrd_`.
+	CardID string `json:"card_id" url:"card_id"`
+	// The user the card is assigned to, prefixed `user_`. Null when the card has no assigned cardholder.
+	CardholderID *string `json:"cardholder_id,omitempty" url:"cardholder_id,omitempty"`
+	// Cashback earned on this transaction as a USD amount. Zero for declined or ineligible transactions, and null when cashback has not been computed yet.
+	CashbackUsdAmount *float64 `json:"cashback_usd_amount,omitempty" url:"cashback_usd_amount,omitempty"`
+	// When the transaction was authorized, as an ISO 8601 timestamp.
+	CreatedAt string `json:"created_at" url:"created_at"`
+	// ISO 4217 currency code the merchant charged in.
+	Currency *string `json:"currency,omitempty" url:"currency,omitempty"`
+	// Why the transaction was declined. Null unless `status` is `declined`.
+	DeclinedReason *string `json:"declined_reason,omitempty" url:"declined_reason,omitempty"`
+	// Card transaction ID, prefixed `citx_`.
+	ID string `json:"id" url:"id"`
+	// True when the merchant is outside the card's home country.
+	International bool `json:"international" url:"international"`
+	// Whop Levels points this transaction earned for the business. Negative for a refund that takes them back. For a pending transaction, the points it will earn once it settles. Null when it earns none, such as a declined transaction.
+	LevelsPoints *float64 `json:"levels_points,omitempty" url:"levels_points,omitempty"`
+	// Amount the merchant charged in their own currency. Pair with `currency`.
+	LocalAmount *float64 `json:"local_amount,omitempty" url:"local_amount,omitempty"`
+	// Merchant category label, enriched where available and otherwise as the card network reported it.
+	MerchantCategory *string `json:"merchant_category,omitempty" url:"merchant_category,omitempty"`
+	// Four-digit ISO 18245 merchant category code (MCC).
+	MerchantCategoryCode *string `json:"merchant_category_code,omitempty" url:"merchant_category_code,omitempty"`
+	// URL of the enriched merchant logo. Null when no logo was matched.
+	MerchantIconURL *string `json:"merchant_icon_url,omitempty" url:"merchant_icon_url,omitempty"`
+	// Merchant name, enriched where available and otherwise as the card network reported it.
+	MerchantName *string `json:"merchant_name,omitempty" url:"merchant_name,omitempty"`
+	// When the card network settled the transaction, as an ISO 8601 timestamp. Null until it settles.
+	PostedAt *string `json:"posted_at,omitempty" url:"posted_at,omitempty"`
+	// Current status of the transaction.
+	Status PostCardTransactionUpdatedPayloadDataStatus `json:"status" url:"status"`
+	// The kind of card transaction. Always `spend` today.
+	TransactionType PostCardTransactionUpdatedPayloadDataTransactionType `json:"transaction_type" url:"transaction_type"`
+	// Amount charged in USD. Negative when the merchant refunded the card.
+	UsdAmount *float64 `json:"usd_amount,omitempty" url:"usd_amount,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (p *PostCardTransactionUpdatedPayloadData) GetCardID() string {
+	if p == nil {
+		return ""
+	}
+	return p.CardID
+}
+
+func (p *PostCardTransactionUpdatedPayloadData) GetCardholderID() *string {
+	if p == nil {
+		return nil
+	}
+	return p.CardholderID
+}
+
+func (p *PostCardTransactionUpdatedPayloadData) GetCashbackUsdAmount() *float64 {
+	if p == nil {
+		return nil
+	}
+	return p.CashbackUsdAmount
+}
+
+func (p *PostCardTransactionUpdatedPayloadData) GetCreatedAt() string {
+	if p == nil {
+		return ""
+	}
+	return p.CreatedAt
+}
+
+func (p *PostCardTransactionUpdatedPayloadData) GetCurrency() *string {
+	if p == nil {
+		return nil
+	}
+	return p.Currency
+}
+
+func (p *PostCardTransactionUpdatedPayloadData) GetDeclinedReason() *string {
+	if p == nil {
+		return nil
+	}
+	return p.DeclinedReason
+}
+
+func (p *PostCardTransactionUpdatedPayloadData) GetID() string {
+	if p == nil {
+		return ""
+	}
+	return p.ID
+}
+
+func (p *PostCardTransactionUpdatedPayloadData) GetInternational() bool {
+	if p == nil {
+		return false
+	}
+	return p.International
+}
+
+func (p *PostCardTransactionUpdatedPayloadData) GetLevelsPoints() *float64 {
+	if p == nil {
+		return nil
+	}
+	return p.LevelsPoints
+}
+
+func (p *PostCardTransactionUpdatedPayloadData) GetLocalAmount() *float64 {
+	if p == nil {
+		return nil
+	}
+	return p.LocalAmount
+}
+
+func (p *PostCardTransactionUpdatedPayloadData) GetMerchantCategory() *string {
+	if p == nil {
+		return nil
+	}
+	return p.MerchantCategory
+}
+
+func (p *PostCardTransactionUpdatedPayloadData) GetMerchantCategoryCode() *string {
+	if p == nil {
+		return nil
+	}
+	return p.MerchantCategoryCode
+}
+
+func (p *PostCardTransactionUpdatedPayloadData) GetMerchantIconURL() *string {
+	if p == nil {
+		return nil
+	}
+	return p.MerchantIconURL
+}
+
+func (p *PostCardTransactionUpdatedPayloadData) GetMerchantName() *string {
+	if p == nil {
+		return nil
+	}
+	return p.MerchantName
+}
+
+func (p *PostCardTransactionUpdatedPayloadData) GetPostedAt() *string {
+	if p == nil {
+		return nil
+	}
+	return p.PostedAt
+}
+
+func (p *PostCardTransactionUpdatedPayloadData) GetStatus() PostCardTransactionUpdatedPayloadDataStatus {
+	if p == nil {
+		return ""
+	}
+	return p.Status
+}
+
+func (p *PostCardTransactionUpdatedPayloadData) GetTransactionType() PostCardTransactionUpdatedPayloadDataTransactionType {
+	if p == nil {
+		return ""
+	}
+	return p.TransactionType
+}
+
+func (p *PostCardTransactionUpdatedPayloadData) GetUsdAmount() *float64 {
+	if p == nil {
+		return nil
+	}
+	return p.UsdAmount
+}
+
+func (p *PostCardTransactionUpdatedPayloadData) GetExtraProperties() map[string]interface{} {
+	if p == nil {
+		return nil
+	}
+	return p.extraProperties
+}
+
+func (p *PostCardTransactionUpdatedPayloadData) require(field *big.Int) {
+	next := new(big.Int)
+	if p.explicitFields != nil {
+		next.Set(p.explicitFields)
+	}
+	next.Or(next, field)
+	p.explicitFields = next
+}
+
+// SetCardID sets the CardID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PostCardTransactionUpdatedPayloadData) SetCardID(cardID string) {
+	p.CardID = cardID
+	p.require(postCardTransactionUpdatedPayloadDataFieldCardID)
+}
+
+// SetCardholderID sets the CardholderID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PostCardTransactionUpdatedPayloadData) SetCardholderID(cardholderID *string) {
+	p.CardholderID = cardholderID
+	p.require(postCardTransactionUpdatedPayloadDataFieldCardholderID)
+}
+
+// SetCashbackUsdAmount sets the CashbackUsdAmount field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PostCardTransactionUpdatedPayloadData) SetCashbackUsdAmount(cashbackUsdAmount *float64) {
+	p.CashbackUsdAmount = cashbackUsdAmount
+	p.require(postCardTransactionUpdatedPayloadDataFieldCashbackUsdAmount)
+}
+
+// SetCreatedAt sets the CreatedAt field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PostCardTransactionUpdatedPayloadData) SetCreatedAt(createdAt string) {
+	p.CreatedAt = createdAt
+	p.require(postCardTransactionUpdatedPayloadDataFieldCreatedAt)
+}
+
+// SetCurrency sets the Currency field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PostCardTransactionUpdatedPayloadData) SetCurrency(currency *string) {
+	p.Currency = currency
+	p.require(postCardTransactionUpdatedPayloadDataFieldCurrency)
+}
+
+// SetDeclinedReason sets the DeclinedReason field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PostCardTransactionUpdatedPayloadData) SetDeclinedReason(declinedReason *string) {
+	p.DeclinedReason = declinedReason
+	p.require(postCardTransactionUpdatedPayloadDataFieldDeclinedReason)
+}
+
+// SetID sets the ID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PostCardTransactionUpdatedPayloadData) SetID(id string) {
+	p.ID = id
+	p.require(postCardTransactionUpdatedPayloadDataFieldID)
+}
+
+// SetInternational sets the International field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PostCardTransactionUpdatedPayloadData) SetInternational(international bool) {
+	p.International = international
+	p.require(postCardTransactionUpdatedPayloadDataFieldInternational)
+}
+
+// SetLevelsPoints sets the LevelsPoints field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PostCardTransactionUpdatedPayloadData) SetLevelsPoints(levelsPoints *float64) {
+	p.LevelsPoints = levelsPoints
+	p.require(postCardTransactionUpdatedPayloadDataFieldLevelsPoints)
+}
+
+// SetLocalAmount sets the LocalAmount field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PostCardTransactionUpdatedPayloadData) SetLocalAmount(localAmount *float64) {
+	p.LocalAmount = localAmount
+	p.require(postCardTransactionUpdatedPayloadDataFieldLocalAmount)
+}
+
+// SetMerchantCategory sets the MerchantCategory field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PostCardTransactionUpdatedPayloadData) SetMerchantCategory(merchantCategory *string) {
+	p.MerchantCategory = merchantCategory
+	p.require(postCardTransactionUpdatedPayloadDataFieldMerchantCategory)
+}
+
+// SetMerchantCategoryCode sets the MerchantCategoryCode field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PostCardTransactionUpdatedPayloadData) SetMerchantCategoryCode(merchantCategoryCode *string) {
+	p.MerchantCategoryCode = merchantCategoryCode
+	p.require(postCardTransactionUpdatedPayloadDataFieldMerchantCategoryCode)
+}
+
+// SetMerchantIconURL sets the MerchantIconURL field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PostCardTransactionUpdatedPayloadData) SetMerchantIconURL(merchantIconURL *string) {
+	p.MerchantIconURL = merchantIconURL
+	p.require(postCardTransactionUpdatedPayloadDataFieldMerchantIconURL)
+}
+
+// SetMerchantName sets the MerchantName field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PostCardTransactionUpdatedPayloadData) SetMerchantName(merchantName *string) {
+	p.MerchantName = merchantName
+	p.require(postCardTransactionUpdatedPayloadDataFieldMerchantName)
+}
+
+// SetPostedAt sets the PostedAt field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PostCardTransactionUpdatedPayloadData) SetPostedAt(postedAt *string) {
+	p.PostedAt = postedAt
+	p.require(postCardTransactionUpdatedPayloadDataFieldPostedAt)
+}
+
+// SetStatus sets the Status field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PostCardTransactionUpdatedPayloadData) SetStatus(status PostCardTransactionUpdatedPayloadDataStatus) {
+	p.Status = status
+	p.require(postCardTransactionUpdatedPayloadDataFieldStatus)
+}
+
+// SetTransactionType sets the TransactionType field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PostCardTransactionUpdatedPayloadData) SetTransactionType(transactionType PostCardTransactionUpdatedPayloadDataTransactionType) {
+	p.TransactionType = transactionType
+	p.require(postCardTransactionUpdatedPayloadDataFieldTransactionType)
+}
+
+// SetUsdAmount sets the UsdAmount field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PostCardTransactionUpdatedPayloadData) SetUsdAmount(usdAmount *float64) {
+	p.UsdAmount = usdAmount
+	p.require(postCardTransactionUpdatedPayloadDataFieldUsdAmount)
+}
+
+func (p *PostCardTransactionUpdatedPayloadData) UnmarshalJSON(data []byte) error {
+	type unmarshaler PostCardTransactionUpdatedPayloadData
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*p = PostCardTransactionUpdatedPayloadData(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *p)
+	if err != nil {
+		return err
+	}
+	p.extraProperties = extraProperties
+	presentFields, err := internal.ExplicitFieldsFromJSON(data, postCardTransactionUpdatedPayloadDataNullableFields)
+	if err != nil {
+		return err
+	}
+	if presentFields != nil {
+		p.require(presentFields)
+	}
+	p.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (p *PostCardTransactionUpdatedPayloadData) MarshalJSON() ([]byte, error) {
+	type embed PostCardTransactionUpdatedPayloadData
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*p),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, p.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (p *PostCardTransactionUpdatedPayloadData) String() string {
+	if p == nil {
+		return "<nil>"
+	}
+	if len(p.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(p.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(p); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", p)
+}
+
+// Current status of the transaction.
+type PostCardTransactionUpdatedPayloadDataStatus string
+
+const (
+	PostCardTransactionUpdatedPayloadDataStatusPending   PostCardTransactionUpdatedPayloadDataStatus = "pending"
+	PostCardTransactionUpdatedPayloadDataStatusCompleted PostCardTransactionUpdatedPayloadDataStatus = "completed"
+	PostCardTransactionUpdatedPayloadDataStatusReversed  PostCardTransactionUpdatedPayloadDataStatus = "reversed"
+	PostCardTransactionUpdatedPayloadDataStatusDeclined  PostCardTransactionUpdatedPayloadDataStatus = "declined"
+)
+
+func NewPostCardTransactionUpdatedPayloadDataStatusFromString(s string) (PostCardTransactionUpdatedPayloadDataStatus, error) {
+	switch s {
+	case "pending":
+		return PostCardTransactionUpdatedPayloadDataStatusPending, nil
+	case "completed":
+		return PostCardTransactionUpdatedPayloadDataStatusCompleted, nil
+	case "reversed":
+		return PostCardTransactionUpdatedPayloadDataStatusReversed, nil
+	case "declined":
+		return PostCardTransactionUpdatedPayloadDataStatusDeclined, nil
+	}
+	var t PostCardTransactionUpdatedPayloadDataStatus
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (p PostCardTransactionUpdatedPayloadDataStatus) Ptr() *PostCardTransactionUpdatedPayloadDataStatus {
+	return &p
+}
+
+// The kind of card transaction. Always `spend` today.
+type PostCardTransactionUpdatedPayloadDataTransactionType string
+
+const (
+	PostCardTransactionUpdatedPayloadDataTransactionTypeSpend PostCardTransactionUpdatedPayloadDataTransactionType = "spend"
+)
+
+func NewPostCardTransactionUpdatedPayloadDataTransactionTypeFromString(s string) (PostCardTransactionUpdatedPayloadDataTransactionType, error) {
+	switch s {
+	case "spend":
+		return PostCardTransactionUpdatedPayloadDataTransactionTypeSpend, nil
+	}
+	var t PostCardTransactionUpdatedPayloadDataTransactionType
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (p PostCardTransactionUpdatedPayloadDataTransactionType) Ptr() *PostCardTransactionUpdatedPayloadDataTransactionType {
 	return &p
 }
 
