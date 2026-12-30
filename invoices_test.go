@@ -18046,7 +18046,7 @@ func TestSettersUpdateInvoicesRequest(t *testing.T) {
 
 	t.Run("SetMetadata", func(t *testing.T) {
 		obj := &UpdateInvoicesRequest{}
-		var fernTestValueMetadata map[string]string
+		var fernTestValueMetadata map[string]*string
 		obj.SetMetadata(fernTestValueMetadata)
 		assert.Equal(t, fernTestValueMetadata, obj.Metadata)
 		assert.NotNil(t, obj.explicitFields)
@@ -18448,7 +18448,7 @@ func TestSettersMarkExplicitUpdateInvoicesRequest(t *testing.T) {
 		t.Parallel()
 		// Arrange
 		obj := &UpdateInvoicesRequest{}
-		var fernTestValueMetadata map[string]string
+		var fernTestValueMetadata map[string]*string
 
 		// Act
 		obj.SetMetadata(fernTestValueMetadata)
