@@ -573,47 +573,48 @@ var (
 	appFieldBusinessesCreatedLogoURLs      = big.NewInt(1 << 9)
 	appFieldBusinessesWithRecentSalesCount = big.NewInt(1 << 10)
 	appFieldCategory                       = big.NewInt(1 << 11)
-	appFieldCreator                        = big.NewInt(1 << 12)
-	appFieldDashboardPath                  = big.NewInt(1 << 13)
-	appFieldDefaultAPIKey                  = big.NewInt(1 << 14)
-	appFieldDeployment                     = big.NewInt(1 << 15)
-	appFieldDescription                    = big.NewInt(1 << 16)
-	appFieldDiscoverPath                   = big.NewInt(1 << 17)
-	appFieldDomainID                       = big.NewInt(1 << 18)
-	appFieldDomains                        = big.NewInt(1 << 19)
-	appFieldElementsUsed                   = big.NewInt(1 << 20)
-	appFieldExperiencePath                 = big.NewInt(1 << 21)
-	appFieldHostedURL                      = big.NewInt(1 << 22)
-	appFieldIcon                           = big.NewInt(1 << 23)
-	appFieldID                             = big.NewInt(1 << 24)
-	appFieldImportedFromURL                = big.NewInt(1 << 25)
-	appFieldIsAppStoreListed               = big.NewInt(1 << 26)
-	appFieldIsWhopApp                      = big.NewInt(1 << 27)
-	appFieldLocalizedDescription           = big.NewInt(1 << 28)
-	appFieldLocalizedName                  = big.NewInt(1 << 29)
-	appFieldMarketplaceStatus              = big.NewInt(1 << 30)
-	appFieldMigratedFromWebsite            = big.NewInt(1 << 31)
-	appFieldName                           = big.NewInt(1 << 32)
-	appFieldOauthClientType                = big.NewInt(1 << 33)
-	appFieldOpenapiPath                    = big.NewInt(1 << 34)
-	appFieldOrigin                         = big.NewInt(1 << 35)
-	appFieldPerInstallSchedule             = big.NewInt(1 << 36)
-	appFieldPreviewToken                   = big.NewInt(1 << 37)
-	appFieldProductCategory                = big.NewInt(1 << 38)
-	appFieldProductID                      = big.NewInt(1 << 39)
-	appFieldProductionAndroidBuild         = big.NewInt(1 << 40)
-	appFieldProductionIosBuild             = big.NewInt(1 << 41)
-	appFieldProductionWebBuild             = big.NewInt(1 << 42)
-	appFieldPublishedReviewsCount          = big.NewInt(1 << 43)
-	appFieldRedirectURIs                   = big.NewInt(1 << 44)
-	appFieldRequestedPermissions           = big.NewInt(1 << 45)
-	appFieldRequiredScopes                 = big.NewInt(1 << 46)
-	appFieldRoute                          = big.NewInt(1 << 47)
-	appFieldSchedule                       = big.NewInt(1 << 48)
-	appFieldSecrets                        = big.NewInt(1 << 49)
-	appFieldSkillsPath                     = big.NewInt(1 << 50)
-	appFieldStatus                         = big.NewInt(1 << 51)
-	appFieldVerified                       = big.NewInt(1 << 52)
+	appFieldCreatedAt                      = big.NewInt(1 << 12)
+	appFieldCreator                        = big.NewInt(1 << 13)
+	appFieldDashboardPath                  = big.NewInt(1 << 14)
+	appFieldDefaultAPIKey                  = big.NewInt(1 << 15)
+	appFieldDeployment                     = big.NewInt(1 << 16)
+	appFieldDescription                    = big.NewInt(1 << 17)
+	appFieldDiscoverPath                   = big.NewInt(1 << 18)
+	appFieldDomainID                       = big.NewInt(1 << 19)
+	appFieldDomains                        = big.NewInt(1 << 20)
+	appFieldElementsUsed                   = big.NewInt(1 << 21)
+	appFieldExperiencePath                 = big.NewInt(1 << 22)
+	appFieldHostedURL                      = big.NewInt(1 << 23)
+	appFieldIcon                           = big.NewInt(1 << 24)
+	appFieldID                             = big.NewInt(1 << 25)
+	appFieldImportedFromURL                = big.NewInt(1 << 26)
+	appFieldIsAppStoreListed               = big.NewInt(1 << 27)
+	appFieldIsWhopApp                      = big.NewInt(1 << 28)
+	appFieldLocalizedDescription           = big.NewInt(1 << 29)
+	appFieldLocalizedName                  = big.NewInt(1 << 30)
+	appFieldMarketplaceStatus              = big.NewInt(1 << 31)
+	appFieldMigratedFromWebsite            = big.NewInt(1 << 32)
+	appFieldName                           = big.NewInt(1 << 33)
+	appFieldOauthClientType                = big.NewInt(1 << 34)
+	appFieldOpenapiPath                    = big.NewInt(1 << 35)
+	appFieldOrigin                         = big.NewInt(1 << 36)
+	appFieldPerInstallSchedule             = big.NewInt(1 << 37)
+	appFieldPreviewToken                   = big.NewInt(1 << 38)
+	appFieldProductCategory                = big.NewInt(1 << 39)
+	appFieldProductID                      = big.NewInt(1 << 40)
+	appFieldProductionAndroidBuild         = big.NewInt(1 << 41)
+	appFieldProductionIosBuild             = big.NewInt(1 << 42)
+	appFieldProductionWebBuild             = big.NewInt(1 << 43)
+	appFieldPublishedReviewsCount          = big.NewInt(1 << 44)
+	appFieldRedirectURIs                   = big.NewInt(1 << 45)
+	appFieldRequestedPermissions           = big.NewInt(1 << 46)
+	appFieldRequiredScopes                 = big.NewInt(1 << 47)
+	appFieldRoute                          = big.NewInt(1 << 48)
+	appFieldSchedule                       = big.NewInt(1 << 49)
+	appFieldSecrets                        = big.NewInt(1 << 50)
+	appFieldSkillsPath                     = big.NewInt(1 << 51)
+	appFieldStatus                         = big.NewInt(1 << 52)
+	appFieldVerified                       = big.NewInt(1 << 53)
 )
 
 // appNullableFields maps the wire names of App's nullable fields (required or optional) to their field bits.
@@ -674,6 +675,8 @@ type App struct {
 	BusinessesWithRecentSalesCount int `json:"businesses_with_recent_sales_count" url:"businesses_with_recent_sales_count"`
 	// The app's App Store category, or `null` when none has been set. An app can show a category that `GET /apps/categories` does not list, if it was categorized before the current store categories.
 	Category *AppCategory `json:"category,omitempty" url:"category,omitempty"`
+	// When the app was created, as an ISO 8601 timestamp.
+	CreatedAt string `json:"created_at" url:"created_at"`
 	// The user who owns the publishing account.
 	Creator *AppCreator `json:"creator" url:"creator"`
 	// URL path for the account dashboard view, or `null` when not configured.
@@ -843,6 +846,13 @@ func (a *App) GetCategory() *AppCategory {
 		return nil
 	}
 	return a.Category
+}
+
+func (a *App) GetCreatedAt() string {
+	if a == nil {
+		return ""
+	}
+	return a.CreatedAt
 }
 
 func (a *App) GetCreator() *AppCreator {
@@ -1230,6 +1240,13 @@ func (a *App) SetBusinessesWithRecentSalesCount(businessesWithRecentSalesCount i
 func (a *App) SetCategory(category *AppCategory) {
 	a.Category = category
 	a.require(appFieldCategory)
+}
+
+// SetCreatedAt sets the CreatedAt field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *App) SetCreatedAt(createdAt string) {
+	a.CreatedAt = createdAt
+	a.require(appFieldCreatedAt)
 }
 
 // SetCreator sets the Creator field and marks it as non-optional;
@@ -2727,29 +2744,30 @@ var (
 	appListItemFieldBusinessesCreatedLogoURLs      = big.NewInt(1 << 6)
 	appListItemFieldBusinessesWithRecentSalesCount = big.NewInt(1 << 7)
 	appListItemFieldCategory                       = big.NewInt(1 << 8)
-	appListItemFieldCreator                        = big.NewInt(1 << 9)
-	appListItemFieldDashboardPath                  = big.NewInt(1 << 10)
-	appListItemFieldDescription                    = big.NewInt(1 << 11)
-	appListItemFieldDiscoverPath                   = big.NewInt(1 << 12)
-	appListItemFieldDomainID                       = big.NewInt(1 << 13)
-	appListItemFieldDomains                        = big.NewInt(1 << 14)
-	appListItemFieldExperiencePath                 = big.NewInt(1 << 15)
-	appListItemFieldHostedURL                      = big.NewInt(1 << 16)
-	appListItemFieldIcon                           = big.NewInt(1 << 17)
-	appListItemFieldID                             = big.NewInt(1 << 18)
-	appListItemFieldIsWhopApp                      = big.NewInt(1 << 19)
-	appListItemFieldLocalizedDescription           = big.NewInt(1 << 20)
-	appListItemFieldLocalizedName                  = big.NewInt(1 << 21)
-	appListItemFieldMigratedFromWebsite            = big.NewInt(1 << 22)
-	appListItemFieldName                           = big.NewInt(1 << 23)
-	appListItemFieldOpenapiPath                    = big.NewInt(1 << 24)
-	appListItemFieldOrigin                         = big.NewInt(1 << 25)
-	appListItemFieldProductCategory                = big.NewInt(1 << 26)
-	appListItemFieldPublishedReviewsCount          = big.NewInt(1 << 27)
-	appListItemFieldRoute                          = big.NewInt(1 << 28)
-	appListItemFieldSkillsPath                     = big.NewInt(1 << 29)
-	appListItemFieldStatus                         = big.NewInt(1 << 30)
-	appListItemFieldVerified                       = big.NewInt(1 << 31)
+	appListItemFieldCreatedAt                      = big.NewInt(1 << 9)
+	appListItemFieldCreator                        = big.NewInt(1 << 10)
+	appListItemFieldDashboardPath                  = big.NewInt(1 << 11)
+	appListItemFieldDescription                    = big.NewInt(1 << 12)
+	appListItemFieldDiscoverPath                   = big.NewInt(1 << 13)
+	appListItemFieldDomainID                       = big.NewInt(1 << 14)
+	appListItemFieldDomains                        = big.NewInt(1 << 15)
+	appListItemFieldExperiencePath                 = big.NewInt(1 << 16)
+	appListItemFieldHostedURL                      = big.NewInt(1 << 17)
+	appListItemFieldIcon                           = big.NewInt(1 << 18)
+	appListItemFieldID                             = big.NewInt(1 << 19)
+	appListItemFieldIsWhopApp                      = big.NewInt(1 << 20)
+	appListItemFieldLocalizedDescription           = big.NewInt(1 << 21)
+	appListItemFieldLocalizedName                  = big.NewInt(1 << 22)
+	appListItemFieldMigratedFromWebsite            = big.NewInt(1 << 23)
+	appListItemFieldName                           = big.NewInt(1 << 24)
+	appListItemFieldOpenapiPath                    = big.NewInt(1 << 25)
+	appListItemFieldOrigin                         = big.NewInt(1 << 26)
+	appListItemFieldProductCategory                = big.NewInt(1 << 27)
+	appListItemFieldPublishedReviewsCount          = big.NewInt(1 << 28)
+	appListItemFieldRoute                          = big.NewInt(1 << 29)
+	appListItemFieldSkillsPath                     = big.NewInt(1 << 30)
+	appListItemFieldStatus                         = big.NewInt(1 << 31)
+	appListItemFieldVerified                       = big.NewInt(1 << 32)
 )
 
 // appListItemNullableFields maps the wire names of AppListItem's nullable fields (required or optional) to their field bits.
@@ -2789,6 +2807,8 @@ type AppListItem struct {
 	BusinessesWithRecentSalesCount int `json:"businesses_with_recent_sales_count" url:"businesses_with_recent_sales_count"`
 	// The app's App Store category, or `null` when none has been set. An app can show a category that `GET /apps/categories` does not list, if it was categorized before the current store categories.
 	Category *AppCategory `json:"category,omitempty" url:"category,omitempty"`
+	// When the app was created, as an ISO 8601 timestamp.
+	CreatedAt string `json:"created_at" url:"created_at"`
 	// The user who owns the publishing account.
 	Creator *AppCreator `json:"creator" url:"creator"`
 	// URL path for the account dashboard view, or `null` when not configured.
@@ -2905,6 +2925,13 @@ func (a *AppListItem) GetCategory() *AppCategory {
 		return nil
 	}
 	return a.Category
+}
+
+func (a *AppListItem) GetCreatedAt() string {
+	if a == nil {
+		return ""
+	}
+	return a.CreatedAt
 }
 
 func (a *AppListItem) GetCreator() *AppCreator {
@@ -3145,6 +3172,13 @@ func (a *AppListItem) SetBusinessesWithRecentSalesCount(businessesWithRecentSale
 func (a *AppListItem) SetCategory(category *AppCategory) {
 	a.Category = category
 	a.require(appListItemFieldCategory)
+}
+
+// SetCreatedAt sets the CreatedAt field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AppListItem) SetCreatedAt(createdAt string) {
+	a.CreatedAt = createdAt
+	a.require(appListItemFieldCreatedAt)
 }
 
 // SetCreator sets the Creator field and marks it as non-optional;
