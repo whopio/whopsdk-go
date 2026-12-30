@@ -5027,17 +5027,18 @@ var (
 	accountPreferencesFieldEconomicIntelligencePreviousPeriod      = big.NewInt(1 << 29)
 	accountPreferencesFieldFailedPaymentEmails                     = big.NewInt(1 << 30)
 	accountPreferencesFieldFeedbackOptions                         = big.NewInt(1 << 31)
-	accountPreferencesFieldInvoiceReminderEmails                   = big.NewInt(1 << 32)
-	accountPreferencesFieldMerchantOfRecord                        = big.NewInt(1 << 33)
-	accountPreferencesFieldOffSessionPaymentRules                  = big.NewInt(1 << 34)
-	accountPreferencesFieldPosReceipt                              = big.NewInt(1 << 35)
-	accountPreferencesFieldPreferredSettlementCurrency             = big.NewInt(1 << 36)
-	accountPreferencesFieldPreferredSettlementCurrencyChangeableAt = big.NewInt(1 << 37)
-	accountPreferencesFieldRenewalReminderEmails                   = big.NewInt(1 << 38)
-	accountPreferencesFieldReviewRequestEmails                     = big.NewInt(1 << 39)
-	accountPreferencesFieldSubaccountNotifications                 = big.NewInt(1 << 40)
-	accountPreferencesFieldSubaccountTeamViewOnly                  = big.NewInt(1 << 41)
-	accountPreferencesFieldSubscriptionFailureBehavior             = big.NewInt(1 << 42)
+	accountPreferencesFieldHandwrittenCardsPaymentMethod           = big.NewInt(1 << 32)
+	accountPreferencesFieldInvoiceReminderEmails                   = big.NewInt(1 << 33)
+	accountPreferencesFieldMerchantOfRecord                        = big.NewInt(1 << 34)
+	accountPreferencesFieldOffSessionPaymentRules                  = big.NewInt(1 << 35)
+	accountPreferencesFieldPosReceipt                              = big.NewInt(1 << 36)
+	accountPreferencesFieldPreferredSettlementCurrency             = big.NewInt(1 << 37)
+	accountPreferencesFieldPreferredSettlementCurrencyChangeableAt = big.NewInt(1 << 38)
+	accountPreferencesFieldRenewalReminderEmails                   = big.NewInt(1 << 39)
+	accountPreferencesFieldReviewRequestEmails                     = big.NewInt(1 << 40)
+	accountPreferencesFieldSubaccountNotifications                 = big.NewInt(1 << 41)
+	accountPreferencesFieldSubaccountTeamViewOnly                  = big.NewInt(1 << 42)
+	accountPreferencesFieldSubscriptionFailureBehavior             = big.NewInt(1 << 43)
 )
 
 // accountPreferencesNullableFields maps the wire names of AccountPreferences's nullable fields (required or optional) to their field bits.
@@ -5052,6 +5053,7 @@ var accountPreferencesNullableFields = map[string]*big.Int{
 	"economic_intelligence_fee_percentage":        accountPreferencesFieldEconomicIntelligenceFeePercentage,
 	"economic_intelligence_first_renewal_at":      accountPreferencesFieldEconomicIntelligenceFirstRenewalAt,
 	"economic_intelligence_previous_period":       accountPreferencesFieldEconomicIntelligencePreviousPeriod,
+	"handwritten_cards_payment_method":            accountPreferencesFieldHandwrittenCardsPaymentMethod,
 	"merchant_of_record":                          accountPreferencesFieldMerchantOfRecord,
 	"preferred_settlement_currency":               accountPreferencesFieldPreferredSettlementCurrency,
 	"preferred_settlement_currency_changeable_at": accountPreferencesFieldPreferredSettlementCurrencyChangeableAt,
@@ -5121,6 +5123,8 @@ type AccountPreferences struct {
 	// Whether Whop emails members when a renewal payment fails or needs them to verify it. `true` by default. Set it to `false` to stop these emails while keeping the account's other customer emails. Subscriptions billed by invoice still get the invoice, since that is how the member pays, and its past due reminders unless `invoice_reminder_emails` is `false`. These emails also stop while the account's `send_customer_emails` is `false`.
 	FailedPaymentEmails bool              `json:"failed_payment_emails" url:"failed_payment_emails"`
 	FeedbackOptions     []*FeedbackOption `json:"feedback_options" url:"feedback_options"`
+	// How the account pays for handwritten cards. The account's balance unless a saved card is set. `null` when neither can pay, or when the caller lacks `payment:manage`.
+	HandwrittenCardsPaymentMethod map[string]any `json:"handwritten_cards_payment_method,omitempty" url:"handwritten_cards_payment_method,omitempty"`
 	// Whether Whop emails customers past due reminders for unpaid invoices, from the day after the due date up to 60 days after it. `true` by default. Set it to `false` to stop them, including ones already scheduled. The invoice itself is still sent.
 	InvoiceReminderEmails bool `json:"invoice_reminder_emails" url:"invoice_reminder_emails"`
 	// The merchant of record for the account's payments. `whop` means Whop is the merchant of record and the account can switch. `null` means Whop is the merchant of record and the account cannot switch. `pending` means the account switched and waits for approval. Checkout takes no payments until then. `rejected` means the payment provider declined the account. Checkout takes no payments. Contact support. `account` means the account is the merchant of record.
@@ -5373,6 +5377,13 @@ func (a *AccountPreferences) GetFeedbackOptions() []*FeedbackOption {
 		return nil
 	}
 	return a.FeedbackOptions
+}
+
+func (a *AccountPreferences) GetHandwrittenCardsPaymentMethod() map[string]any {
+	if a == nil {
+		return nil
+	}
+	return a.HandwrittenCardsPaymentMethod
 }
 
 func (a *AccountPreferences) GetInvoiceReminderEmails() bool {
@@ -5690,6 +5701,13 @@ func (a *AccountPreferences) SetFailedPaymentEmails(failedPaymentEmails bool) {
 func (a *AccountPreferences) SetFeedbackOptions(feedbackOptions []*FeedbackOption) {
 	a.FeedbackOptions = feedbackOptions
 	a.require(accountPreferencesFieldFeedbackOptions)
+}
+
+// SetHandwrittenCardsPaymentMethod sets the HandwrittenCardsPaymentMethod field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AccountPreferences) SetHandwrittenCardsPaymentMethod(handwrittenCardsPaymentMethod map[string]any) {
+	a.HandwrittenCardsPaymentMethod = handwrittenCardsPaymentMethod
+	a.require(accountPreferencesFieldHandwrittenCardsPaymentMethod)
 }
 
 // SetInvoiceReminderEmails sets the InvoiceReminderEmails field and marks it as non-optional;
@@ -22391,17 +22409,140 @@ func (e ExternalAccountResourceType) Ptr() *ExternalAccountResourceType {
 }
 
 // The message outside chat that this message was sent or received as. `object` says which kind it is.
-type ExternalMessage = *ExternalMessageEmail
+type ExternalMessage struct {
+	Object          string
+	EmailMessage    *ExternalMessageEmail
+	HandwrittenCard *ExternalMessageHandwrittenCard
+
+	rawJSON json.RawMessage
+}
+
+func (e *ExternalMessage) GetObject() string {
+	if e == nil {
+		return ""
+	}
+	return e.Object
+}
+
+func (e *ExternalMessage) GetEmailMessage() *ExternalMessageEmail {
+	if e == nil {
+		return nil
+	}
+	return e.EmailMessage
+}
+
+func (e *ExternalMessage) GetHandwrittenCard() *ExternalMessageHandwrittenCard {
+	if e == nil {
+		return nil
+	}
+	return e.HandwrittenCard
+}
+
+func (e *ExternalMessage) UnmarshalJSON(data []byte) error {
+	var unmarshaler struct {
+		Object string `json:"object"`
+	}
+	if err := json.Unmarshal(data, &unmarshaler); err != nil {
+		return err
+	}
+	e.Object = unmarshaler.Object
+	if unmarshaler.Object == "" {
+		return fmt.Errorf("%T did not include discriminant object", e)
+	}
+	switch unmarshaler.Object {
+	case "email_message":
+		value := new(ExternalMessageEmail)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		e.EmailMessage = value
+	case "handwritten_card":
+		value := new(ExternalMessageHandwrittenCard)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		e.HandwrittenCard = value
+	}
+	e.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (e ExternalMessage) MarshalJSON() ([]byte, error) {
+	if err := e.validate(); err != nil {
+		return nil, err
+	}
+	if e.EmailMessage != nil {
+		return internal.MarshalJSONWithExtraProperty(e.EmailMessage, "object", "email_message")
+	}
+	if e.HandwrittenCard != nil {
+		return internal.MarshalJSONWithExtraProperty(e.HandwrittenCard, "object", "handwritten_card")
+	}
+	if len(e.rawJSON) > 0 {
+		return e.rawJSON, nil
+	}
+	return nil, fmt.Errorf("type %T does not define a non-empty union type", e)
+}
+
+type ExternalMessageVisitor interface {
+	VisitEmailMessage(*ExternalMessageEmail) error
+	VisitHandwrittenCard(*ExternalMessageHandwrittenCard) error
+}
+
+func (e *ExternalMessage) Accept(visitor ExternalMessageVisitor) error {
+	if e.EmailMessage != nil {
+		return visitor.VisitEmailMessage(e.EmailMessage)
+	}
+	if e.HandwrittenCard != nil {
+		return visitor.VisitHandwrittenCard(e.HandwrittenCard)
+	}
+	return fmt.Errorf("type %T does not define a non-empty union type", e)
+}
+
+func (e *ExternalMessage) validate() error {
+	if e == nil {
+		return fmt.Errorf("type %T is nil", e)
+	}
+	var fields []string
+	if e.EmailMessage != nil {
+		fields = append(fields, "email_message")
+	}
+	if e.HandwrittenCard != nil {
+		fields = append(fields, "handwritten_card")
+	}
+	if len(fields) == 0 {
+		if e.Object != "" {
+			if len(e.rawJSON) > 0 {
+				return nil
+			}
+			return fmt.Errorf("type %T defines a discriminant set to %q but the field is not set", e, e.Object)
+		}
+		return fmt.Errorf("type %T is empty", e)
+	}
+	if len(fields) > 1 {
+		return fmt.Errorf("type %T defines values for %s, but only one value is allowed", e, fields)
+	}
+	if e.Object != "" {
+		field := fields[0]
+		if e.Object != field {
+			return fmt.Errorf(
+				"type %T defines a discriminant set to %q, but it does not match the %T field; either remove or update the discriminant to match",
+				e,
+				e.Object,
+				e,
+			)
+		}
+	}
+	return nil
+}
 
 var (
 	externalMessageEmailFieldClickedAt   = big.NewInt(1 << 0)
 	externalMessageEmailFieldFromAddress = big.NewInt(1 << 1)
 	externalMessageEmailFieldID          = big.NewInt(1 << 2)
-	externalMessageEmailFieldObject      = big.NewInt(1 << 3)
-	externalMessageEmailFieldOpenedAt    = big.NewInt(1 << 4)
-	externalMessageEmailFieldStatus      = big.NewInt(1 << 5)
-	externalMessageEmailFieldSubject     = big.NewInt(1 << 6)
-	externalMessageEmailFieldToAddress   = big.NewInt(1 << 7)
+	externalMessageEmailFieldOpenedAt    = big.NewInt(1 << 3)
+	externalMessageEmailFieldStatus      = big.NewInt(1 << 4)
+	externalMessageEmailFieldSubject     = big.NewInt(1 << 5)
+	externalMessageEmailFieldToAddress   = big.NewInt(1 << 6)
 )
 
 // externalMessageEmailNullableFields maps the wire names of ExternalMessageEmail's nullable fields (required or optional) to their field bits.
@@ -22420,8 +22561,6 @@ type ExternalMessageEmail struct {
 	FromAddress *string `json:"from_address,omitempty" url:"from_address,omitempty"`
 	// The email's ID, prefixed `emsg_`.
 	ID string `json:"id" url:"id"`
-	// Always `email_message`.
-	Object ExternalMessageEmailObject `json:"object" url:"object"`
 	// When the recipient first opened the email, as an ISO 8601 timestamp. `null` when no open was reported.
 	OpenedAt *string `json:"opened_at,omitempty" url:"opened_at,omitempty"`
 	// The delivery status for this email.
@@ -22457,13 +22596,6 @@ func (e *ExternalMessageEmail) GetID() string {
 		return ""
 	}
 	return e.ID
-}
-
-func (e *ExternalMessageEmail) GetObject() ExternalMessageEmailObject {
-	if e == nil {
-		return ""
-	}
-	return e.Object
 }
 
 func (e *ExternalMessageEmail) GetOpenedAt() *string {
@@ -22529,13 +22661,6 @@ func (e *ExternalMessageEmail) SetFromAddress(fromAddress *string) {
 func (e *ExternalMessageEmail) SetID(id string) {
 	e.ID = id
 	e.require(externalMessageEmailFieldID)
-}
-
-// SetObject sets the Object field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (e *ExternalMessageEmail) SetObject(object ExternalMessageEmailObject) {
-	e.Object = object
-	e.require(externalMessageEmailFieldObject)
 }
 
 // SetOpenedAt sets the OpenedAt field and marks it as non-optional;
@@ -22615,26 +22740,6 @@ func (e *ExternalMessageEmail) String() string {
 	return fmt.Sprintf("%#v", e)
 }
 
-// Always `email_message`.
-type ExternalMessageEmailObject string
-
-const (
-	ExternalMessageEmailObjectEmailMessage ExternalMessageEmailObject = "email_message"
-)
-
-func NewExternalMessageEmailObjectFromString(s string) (ExternalMessageEmailObject, error) {
-	switch s {
-	case "email_message":
-		return ExternalMessageEmailObjectEmailMessage, nil
-	}
-	var t ExternalMessageEmailObject
-	return "", fmt.Errorf("%s is not a valid %T", s, t)
-}
-
-func (e ExternalMessageEmailObject) Ptr() *ExternalMessageEmailObject {
-	return &e
-}
-
 // The delivery status for this email.
 type ExternalMessageEmailStatus string
 
@@ -22688,6 +22793,182 @@ func NewExternalMessageEmailStatusFromString(s string) (ExternalMessageEmailStat
 }
 
 func (e ExternalMessageEmailStatus) Ptr() *ExternalMessageEmailStatus {
+	return &e
+}
+
+var (
+	externalMessageHandwrittenCardFieldID               = big.NewInt(1 << 0)
+	externalMessageHandwrittenCardFieldMailedAt         = big.NewInt(1 << 1)
+	externalMessageHandwrittenCardFieldMailingAddressID = big.NewInt(1 << 2)
+	externalMessageHandwrittenCardFieldStatus           = big.NewInt(1 << 3)
+)
+
+// externalMessageHandwrittenCardNullableFields maps the wire names of ExternalMessageHandwrittenCard's nullable fields (required or optional) to their field bits.
+var externalMessageHandwrittenCardNullableFields = map[string]*big.Int{
+	"mailed_at": externalMessageHandwrittenCardFieldMailedAt,
+}
+
+type ExternalMessageHandwrittenCard struct {
+	// ID of the payment for the card, prefixed `pay_`.
+	ID string `json:"id" url:"id"`
+	// When the card was mailed, as an ISO 8601 timestamp. `null` until then.
+	MailedAt *string `json:"mailed_at,omitempty" url:"mailed_at,omitempty"`
+	// ID of the address the card is mailed to, prefixed `ma_`.
+	MailingAddressID string `json:"mailing_address_id" url:"mailing_address_id"`
+	// Status of the card. A `canceled` card is refunded and never mailed.
+	Status ExternalMessageHandwrittenCardStatus `json:"status" url:"status"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (e *ExternalMessageHandwrittenCard) GetID() string {
+	if e == nil {
+		return ""
+	}
+	return e.ID
+}
+
+func (e *ExternalMessageHandwrittenCard) GetMailedAt() *string {
+	if e == nil {
+		return nil
+	}
+	return e.MailedAt
+}
+
+func (e *ExternalMessageHandwrittenCard) GetMailingAddressID() string {
+	if e == nil {
+		return ""
+	}
+	return e.MailingAddressID
+}
+
+func (e *ExternalMessageHandwrittenCard) GetStatus() ExternalMessageHandwrittenCardStatus {
+	if e == nil {
+		return ""
+	}
+	return e.Status
+}
+
+func (e *ExternalMessageHandwrittenCard) GetExtraProperties() map[string]interface{} {
+	if e == nil {
+		return nil
+	}
+	return e.extraProperties
+}
+
+func (e *ExternalMessageHandwrittenCard) require(field *big.Int) {
+	next := new(big.Int)
+	if e.explicitFields != nil {
+		next.Set(e.explicitFields)
+	}
+	next.Or(next, field)
+	e.explicitFields = next
+}
+
+// SetID sets the ID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *ExternalMessageHandwrittenCard) SetID(id string) {
+	e.ID = id
+	e.require(externalMessageHandwrittenCardFieldID)
+}
+
+// SetMailedAt sets the MailedAt field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *ExternalMessageHandwrittenCard) SetMailedAt(mailedAt *string) {
+	e.MailedAt = mailedAt
+	e.require(externalMessageHandwrittenCardFieldMailedAt)
+}
+
+// SetMailingAddressID sets the MailingAddressID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *ExternalMessageHandwrittenCard) SetMailingAddressID(mailingAddressID string) {
+	e.MailingAddressID = mailingAddressID
+	e.require(externalMessageHandwrittenCardFieldMailingAddressID)
+}
+
+// SetStatus sets the Status field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *ExternalMessageHandwrittenCard) SetStatus(status ExternalMessageHandwrittenCardStatus) {
+	e.Status = status
+	e.require(externalMessageHandwrittenCardFieldStatus)
+}
+
+func (e *ExternalMessageHandwrittenCard) UnmarshalJSON(data []byte) error {
+	type unmarshaler ExternalMessageHandwrittenCard
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*e = ExternalMessageHandwrittenCard(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *e)
+	if err != nil {
+		return err
+	}
+	e.extraProperties = extraProperties
+	presentFields, err := internal.ExplicitFieldsFromJSON(data, externalMessageHandwrittenCardNullableFields)
+	if err != nil {
+		return err
+	}
+	if presentFields != nil {
+		e.require(presentFields)
+	}
+	e.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (e *ExternalMessageHandwrittenCard) MarshalJSON() ([]byte, error) {
+	type embed ExternalMessageHandwrittenCard
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*e),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, e.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (e *ExternalMessageHandwrittenCard) String() string {
+	if e == nil {
+		return "<nil>"
+	}
+	if len(e.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(e.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(e); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", e)
+}
+
+// Status of the card. A `canceled` card is refunded and never mailed.
+type ExternalMessageHandwrittenCardStatus string
+
+const (
+	ExternalMessageHandwrittenCardStatusProcessing ExternalMessageHandwrittenCardStatus = "processing"
+	ExternalMessageHandwrittenCardStatusMailed     ExternalMessageHandwrittenCardStatus = "mailed"
+	ExternalMessageHandwrittenCardStatusCanceled   ExternalMessageHandwrittenCardStatus = "canceled"
+)
+
+func NewExternalMessageHandwrittenCardStatusFromString(s string) (ExternalMessageHandwrittenCardStatus, error) {
+	switch s {
+	case "processing":
+		return ExternalMessageHandwrittenCardStatusProcessing, nil
+	case "mailed":
+		return ExternalMessageHandwrittenCardStatusMailed, nil
+	case "canceled":
+		return ExternalMessageHandwrittenCardStatusCanceled, nil
+	}
+	var t ExternalMessageHandwrittenCardStatus
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (e ExternalMessageHandwrittenCardStatus) Ptr() *ExternalMessageHandwrittenCardStatus {
 	return &e
 }
 

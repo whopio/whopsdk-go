@@ -16,11 +16,12 @@ var (
 	createMessagesRequestFieldChannelID           = big.NewInt(1 << 2)
 	createMessagesRequestFieldContent             = big.NewInt(1 << 3)
 	createMessagesRequestFieldEmailAddress        = big.NewInt(1 << 4)
-	createMessagesRequestFieldGifs                = big.NewInt(1 << 5)
-	createMessagesRequestFieldID                  = big.NewInt(1 << 6)
-	createMessagesRequestFieldLinkPreviews        = big.NewInt(1 << 7)
-	createMessagesRequestFieldPoll                = big.NewInt(1 << 8)
-	createMessagesRequestFieldReplyingToMessageID = big.NewInt(1 << 9)
+	createMessagesRequestFieldExternalMessage     = big.NewInt(1 << 5)
+	createMessagesRequestFieldGifs                = big.NewInt(1 << 6)
+	createMessagesRequestFieldID                  = big.NewInt(1 << 7)
+	createMessagesRequestFieldLinkPreviews        = big.NewInt(1 << 8)
+	createMessagesRequestFieldPoll                = big.NewInt(1 << 9)
+	createMessagesRequestFieldReplyingToMessageID = big.NewInt(1 << 10)
 )
 
 type CreateMessagesRequest struct {
@@ -34,6 +35,8 @@ type CreateMessagesRequest struct {
 	Content string `json:"content" url:"-"`
 	// Send this message as an email from this email address. The customer does not see it in the chat. Pass the address, like `support@example.com`, or its ID, prefixed `emaddr_`.
 	EmailAddress *string `json:"email_address,omitempty" url:"-"`
+	// Mail `content` to the customer as a handwritten card. The customer does not see it in the chat. Works only in a support chat, with up to 500 characters and no emoji. The text can't be edited later. The account pays $3 with its `handwritten_cards_payment_method` preference, and gets a refund if the card can't be mailed. Requires `payment:manage`.
+	ExternalMessage *CreateMessagesRequestExternalMessage `json:"external_message,omitempty" url:"-"`
 	// Up to 10 GIFs to attach. URLs must use HTTPS on static.klipy.com, static1.klipy.com, or static2.klipy.com. Omit to preserve on edit; an empty list clears them.
 	Gifs []*CreateMessagesRequestGifsItem `json:"gifs,omitempty" url:"-"`
 	// Optional, for clients that show a message before the server confirms it. Use `post_` followed by 22 Base58 characters. Omit to generate an ID. Reuse the same ID and `Idempotency-Key` when retrying a send.
@@ -90,6 +93,13 @@ func (c *CreateMessagesRequest) SetContent(content string) {
 func (c *CreateMessagesRequest) SetEmailAddress(emailAddress *string) {
 	c.EmailAddress = emailAddress
 	c.require(createMessagesRequestFieldEmailAddress)
+}
+
+// SetExternalMessage sets the ExternalMessage field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateMessagesRequest) SetExternalMessage(externalMessage *CreateMessagesRequestExternalMessage) {
+	c.ExternalMessage = externalMessage
+	c.require(createMessagesRequestFieldExternalMessage)
 }
 
 // SetGifs sets the Gifs field and marks it as non-optional;
@@ -978,6 +988,148 @@ func (c *CreateMessagesRequestAttachmentsItem) String() string {
 		return value
 	}
 	return fmt.Sprintf("%#v", c)
+}
+
+var (
+	createMessagesRequestExternalMessageFieldDesignID         = big.NewInt(1 << 0)
+	createMessagesRequestExternalMessageFieldMailingAddressID = big.NewInt(1 << 1)
+	createMessagesRequestExternalMessageFieldObject           = big.NewInt(1 << 2)
+)
+
+// Mail `content` to the customer as a handwritten card. The customer does not see it in the chat. Works only in a support chat, with up to 500 characters and no emoji. The text can't be edited later. The account pays $3 with its `handwritten_cards_payment_method` preference, and gets a refund if the card can't be mailed. Requires `payment:manage`.
+type CreateMessagesRequestExternalMessage struct {
+	// The design for the front of the card: a product ID from `GET /products?account_id=biz_bCrnmdXBrGX4vB`, prefixed `prod_`.
+	DesignID string `json:"design_id" url:"design_id"`
+	// The address to mail the card to, from `GET /mailing_addresses?member_id=`, prefixed `ma_`.
+	MailingAddressID string `json:"mailing_address_id" url:"mailing_address_id"`
+	// Always `handwritten_card`.
+	Object CreateMessagesRequestExternalMessageObject `json:"object" url:"object"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (c *CreateMessagesRequestExternalMessage) GetDesignID() string {
+	if c == nil {
+		return ""
+	}
+	return c.DesignID
+}
+
+func (c *CreateMessagesRequestExternalMessage) GetMailingAddressID() string {
+	if c == nil {
+		return ""
+	}
+	return c.MailingAddressID
+}
+
+func (c *CreateMessagesRequestExternalMessage) GetObject() CreateMessagesRequestExternalMessageObject {
+	if c == nil {
+		return ""
+	}
+	return c.Object
+}
+
+func (c *CreateMessagesRequestExternalMessage) GetExtraProperties() map[string]interface{} {
+	if c == nil {
+		return nil
+	}
+	return c.extraProperties
+}
+
+func (c *CreateMessagesRequestExternalMessage) require(field *big.Int) {
+	next := new(big.Int)
+	if c.explicitFields != nil {
+		next.Set(c.explicitFields)
+	}
+	next.Or(next, field)
+	c.explicitFields = next
+}
+
+// SetDesignID sets the DesignID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateMessagesRequestExternalMessage) SetDesignID(designID string) {
+	c.DesignID = designID
+	c.require(createMessagesRequestExternalMessageFieldDesignID)
+}
+
+// SetMailingAddressID sets the MailingAddressID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateMessagesRequestExternalMessage) SetMailingAddressID(mailingAddressID string) {
+	c.MailingAddressID = mailingAddressID
+	c.require(createMessagesRequestExternalMessageFieldMailingAddressID)
+}
+
+// SetObject sets the Object field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateMessagesRequestExternalMessage) SetObject(object CreateMessagesRequestExternalMessageObject) {
+	c.Object = object
+	c.require(createMessagesRequestExternalMessageFieldObject)
+}
+
+func (c *CreateMessagesRequestExternalMessage) UnmarshalJSON(data []byte) error {
+	type unmarshaler CreateMessagesRequestExternalMessage
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*c = CreateMessagesRequestExternalMessage(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *c)
+	if err != nil {
+		return err
+	}
+	c.extraProperties = extraProperties
+	c.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (c *CreateMessagesRequestExternalMessage) MarshalJSON() ([]byte, error) {
+	type embed CreateMessagesRequestExternalMessage
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*c),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, c.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (c *CreateMessagesRequestExternalMessage) String() string {
+	if c == nil {
+		return "<nil>"
+	}
+	if len(c.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(c.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(c); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", c)
+}
+
+// Always `handwritten_card`.
+type CreateMessagesRequestExternalMessageObject string
+
+const (
+	CreateMessagesRequestExternalMessageObjectHandwrittenCard CreateMessagesRequestExternalMessageObject = "handwritten_card"
+)
+
+func NewCreateMessagesRequestExternalMessageObjectFromString(s string) (CreateMessagesRequestExternalMessageObject, error) {
+	switch s {
+	case "handwritten_card":
+		return CreateMessagesRequestExternalMessageObjectHandwrittenCard, nil
+	}
+	var t CreateMessagesRequestExternalMessageObject
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (c CreateMessagesRequestExternalMessageObject) Ptr() *CreateMessagesRequestExternalMessageObject {
+	return &c
 }
 
 var (

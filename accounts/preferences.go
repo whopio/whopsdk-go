@@ -71,17 +71,18 @@ var (
 	retrievePreferencesResponseFieldEconomicIntelligencePreviousPeriod      = big.NewInt(1 << 29)
 	retrievePreferencesResponseFieldFailedPaymentEmails                     = big.NewInt(1 << 30)
 	retrievePreferencesResponseFieldFeedbackOptions                         = big.NewInt(1 << 31)
-	retrievePreferencesResponseFieldInvoiceReminderEmails                   = big.NewInt(1 << 32)
-	retrievePreferencesResponseFieldMerchantOfRecord                        = big.NewInt(1 << 33)
-	retrievePreferencesResponseFieldOffSessionPaymentRules                  = big.NewInt(1 << 34)
-	retrievePreferencesResponseFieldPosReceipt                              = big.NewInt(1 << 35)
-	retrievePreferencesResponseFieldPreferredSettlementCurrency             = big.NewInt(1 << 36)
-	retrievePreferencesResponseFieldPreferredSettlementCurrencyChangeableAt = big.NewInt(1 << 37)
-	retrievePreferencesResponseFieldRenewalReminderEmails                   = big.NewInt(1 << 38)
-	retrievePreferencesResponseFieldReviewRequestEmails                     = big.NewInt(1 << 39)
-	retrievePreferencesResponseFieldSubaccountNotifications                 = big.NewInt(1 << 40)
-	retrievePreferencesResponseFieldSubaccountTeamViewOnly                  = big.NewInt(1 << 41)
-	retrievePreferencesResponseFieldSubscriptionFailureBehavior             = big.NewInt(1 << 42)
+	retrievePreferencesResponseFieldHandwrittenCardsPaymentMethod           = big.NewInt(1 << 32)
+	retrievePreferencesResponseFieldInvoiceReminderEmails                   = big.NewInt(1 << 33)
+	retrievePreferencesResponseFieldMerchantOfRecord                        = big.NewInt(1 << 34)
+	retrievePreferencesResponseFieldOffSessionPaymentRules                  = big.NewInt(1 << 35)
+	retrievePreferencesResponseFieldPosReceipt                              = big.NewInt(1 << 36)
+	retrievePreferencesResponseFieldPreferredSettlementCurrency             = big.NewInt(1 << 37)
+	retrievePreferencesResponseFieldPreferredSettlementCurrencyChangeableAt = big.NewInt(1 << 38)
+	retrievePreferencesResponseFieldRenewalReminderEmails                   = big.NewInt(1 << 39)
+	retrievePreferencesResponseFieldReviewRequestEmails                     = big.NewInt(1 << 40)
+	retrievePreferencesResponseFieldSubaccountNotifications                 = big.NewInt(1 << 41)
+	retrievePreferencesResponseFieldSubaccountTeamViewOnly                  = big.NewInt(1 << 42)
+	retrievePreferencesResponseFieldSubscriptionFailureBehavior             = big.NewInt(1 << 43)
 )
 
 // retrievePreferencesResponseNullableFields maps the wire names of RetrievePreferencesResponse's nullable fields (required or optional) to their field bits.
@@ -96,6 +97,7 @@ var retrievePreferencesResponseNullableFields = map[string]*big.Int{
 	"economic_intelligence_fee_percentage":        retrievePreferencesResponseFieldEconomicIntelligenceFeePercentage,
 	"economic_intelligence_first_renewal_at":      retrievePreferencesResponseFieldEconomicIntelligenceFirstRenewalAt,
 	"economic_intelligence_previous_period":       retrievePreferencesResponseFieldEconomicIntelligencePreviousPeriod,
+	"handwritten_cards_payment_method":            retrievePreferencesResponseFieldHandwrittenCardsPaymentMethod,
 	"merchant_of_record":                          retrievePreferencesResponseFieldMerchantOfRecord,
 	"preferred_settlement_currency":               retrievePreferencesResponseFieldPreferredSettlementCurrency,
 	"preferred_settlement_currency_changeable_at": retrievePreferencesResponseFieldPreferredSettlementCurrencyChangeableAt,
@@ -168,6 +170,8 @@ type RetrievePreferencesResponse struct {
 	FailedPaymentEmails bool `json:"failed_payment_emails" url:"failed_payment_emails"`
 	// The account's own cancel reasons, in the order members see them when they cancel. Each is filed under a standard category, saved as the membership's `cancel_option`, so reports keep grouping cancellations. Empty when the account uses Whop's default reasons.
 	FeedbackOptions []*RetrievePreferencesResponseFeedbackOptionsItem `json:"feedback_options" url:"feedback_options"`
+	// How the account pays for handwritten cards. The account's balance unless a saved card is set. `null` when neither can pay, or when the caller lacks `payment:manage`.
+	HandwrittenCardsPaymentMethod *RetrievePreferencesResponseHandwrittenCardsPaymentMethod `json:"handwritten_cards_payment_method,omitempty" url:"handwritten_cards_payment_method,omitempty"`
 	// Whether Whop emails customers past due reminders for unpaid invoices, from the day after the due date up to 60 days after it. `true` by default. Set it to `false` to stop them, including ones already scheduled. The invoice itself is still sent.
 	InvoiceReminderEmails bool `json:"invoice_reminder_emails" url:"invoice_reminder_emails"`
 	// The merchant of record for the account's payments. `whop` means Whop is the merchant of record and the account can switch. `null` means Whop is the merchant of record and the account cannot switch. `pending` means the account switched and waits for approval. Checkout takes no payments until then. `rejected` means the payment provider declined the account. Checkout takes no payments. Contact support. `account` means the account is the merchant of record.
@@ -420,6 +424,13 @@ func (r *RetrievePreferencesResponse) GetFeedbackOptions() []*RetrievePreference
 		return nil
 	}
 	return r.FeedbackOptions
+}
+
+func (r *RetrievePreferencesResponse) GetHandwrittenCardsPaymentMethod() *RetrievePreferencesResponseHandwrittenCardsPaymentMethod {
+	if r == nil {
+		return nil
+	}
+	return r.HandwrittenCardsPaymentMethod
 }
 
 func (r *RetrievePreferencesResponse) GetInvoiceReminderEmails() bool {
@@ -737,6 +748,13 @@ func (r *RetrievePreferencesResponse) SetFailedPaymentEmails(failedPaymentEmails
 func (r *RetrievePreferencesResponse) SetFeedbackOptions(feedbackOptions []*RetrievePreferencesResponseFeedbackOptionsItem) {
 	r.FeedbackOptions = feedbackOptions
 	r.require(retrievePreferencesResponseFieldFeedbackOptions)
+}
+
+// SetHandwrittenCardsPaymentMethod sets the HandwrittenCardsPaymentMethod field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (r *RetrievePreferencesResponse) SetHandwrittenCardsPaymentMethod(handwrittenCardsPaymentMethod *RetrievePreferencesResponseHandwrittenCardsPaymentMethod) {
+	r.HandwrittenCardsPaymentMethod = handwrittenCardsPaymentMethod
+	r.require(retrievePreferencesResponseFieldHandwrittenCardsPaymentMethod)
 }
 
 // SetInvoiceReminderEmails sets the InvoiceReminderEmails field and marks it as non-optional;
@@ -2624,6 +2642,253 @@ func (r RetrievePreferencesResponseFeedbackOptionsItemCategory) Ptr() *RetrieveP
 	return &r
 }
 
+var (
+	retrievePreferencesResponseHandwrittenCardsPaymentMethodFieldCardBrand = big.NewInt(1 << 0)
+	retrievePreferencesResponseHandwrittenCardsPaymentMethodFieldExpMonth  = big.NewInt(1 << 1)
+	retrievePreferencesResponseHandwrittenCardsPaymentMethodFieldExpYear   = big.NewInt(1 << 2)
+	retrievePreferencesResponseHandwrittenCardsPaymentMethodFieldIconURL   = big.NewInt(1 << 3)
+	retrievePreferencesResponseHandwrittenCardsPaymentMethodFieldID        = big.NewInt(1 << 4)
+	retrievePreferencesResponseHandwrittenCardsPaymentMethodFieldLast4     = big.NewInt(1 << 5)
+	retrievePreferencesResponseHandwrittenCardsPaymentMethodFieldTitle     = big.NewInt(1 << 6)
+	retrievePreferencesResponseHandwrittenCardsPaymentMethodFieldType      = big.NewInt(1 << 7)
+)
+
+// retrievePreferencesResponseHandwrittenCardsPaymentMethodNullableFields maps the wire names of RetrievePreferencesResponseHandwrittenCardsPaymentMethod's nullable fields (required or optional) to their field bits.
+var retrievePreferencesResponseHandwrittenCardsPaymentMethodNullableFields = map[string]*big.Int{
+	"card_brand": retrievePreferencesResponseHandwrittenCardsPaymentMethodFieldCardBrand,
+	"exp_month":  retrievePreferencesResponseHandwrittenCardsPaymentMethodFieldExpMonth,
+	"exp_year":   retrievePreferencesResponseHandwrittenCardsPaymentMethodFieldExpYear,
+	"icon_url":   retrievePreferencesResponseHandwrittenCardsPaymentMethodFieldIconURL,
+	"last4":      retrievePreferencesResponseHandwrittenCardsPaymentMethodFieldLast4,
+	"title":      retrievePreferencesResponseHandwrittenCardsPaymentMethodFieldTitle,
+}
+
+// How the account pays for handwritten cards. The account's balance unless a saved card is set. `null` when neither can pay, or when the caller lacks `payment:manage`.
+type RetrievePreferencesResponseHandwrittenCardsPaymentMethod struct {
+	// Card brand, present for `card` entries.
+	CardBrand *string `json:"card_brand,omitempty" url:"card_brand,omitempty"`
+	// Expiration month, present for `card` entries.
+	ExpMonth *int `json:"exp_month,omitempty" url:"exp_month,omitempty"`
+	// Expiration year, present for `card` entries.
+	ExpYear *int `json:"exp_year,omitempty" url:"exp_year,omitempty"`
+	// Balance owner icon URL, present for `platform_balance` entries.
+	IconURL *string `json:"icon_url,omitempty" url:"icon_url,omitempty"`
+	// The funding source ID: a Whop balance (`ldgr_`) for `platform_balance`, or a payment method (`payt_`) for `card`.
+	ID string `json:"id" url:"id"`
+	// Last four digits, present for `card` entries.
+	Last4 *string `json:"last4,omitempty" url:"last4,omitempty"`
+	// Balance name, present for account `platform_balance` entries (null for a personal balance).
+	Title *string `json:"title,omitempty" url:"title,omitempty"`
+	// The funding source kind: a Whop balance or a saved card.
+	Type RetrievePreferencesResponseHandwrittenCardsPaymentMethodType `json:"type" url:"type"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (r *RetrievePreferencesResponseHandwrittenCardsPaymentMethod) GetCardBrand() *string {
+	if r == nil {
+		return nil
+	}
+	return r.CardBrand
+}
+
+func (r *RetrievePreferencesResponseHandwrittenCardsPaymentMethod) GetExpMonth() *int {
+	if r == nil {
+		return nil
+	}
+	return r.ExpMonth
+}
+
+func (r *RetrievePreferencesResponseHandwrittenCardsPaymentMethod) GetExpYear() *int {
+	if r == nil {
+		return nil
+	}
+	return r.ExpYear
+}
+
+func (r *RetrievePreferencesResponseHandwrittenCardsPaymentMethod) GetIconURL() *string {
+	if r == nil {
+		return nil
+	}
+	return r.IconURL
+}
+
+func (r *RetrievePreferencesResponseHandwrittenCardsPaymentMethod) GetID() string {
+	if r == nil {
+		return ""
+	}
+	return r.ID
+}
+
+func (r *RetrievePreferencesResponseHandwrittenCardsPaymentMethod) GetLast4() *string {
+	if r == nil {
+		return nil
+	}
+	return r.Last4
+}
+
+func (r *RetrievePreferencesResponseHandwrittenCardsPaymentMethod) GetTitle() *string {
+	if r == nil {
+		return nil
+	}
+	return r.Title
+}
+
+func (r *RetrievePreferencesResponseHandwrittenCardsPaymentMethod) GetType() RetrievePreferencesResponseHandwrittenCardsPaymentMethodType {
+	if r == nil {
+		return ""
+	}
+	return r.Type
+}
+
+func (r *RetrievePreferencesResponseHandwrittenCardsPaymentMethod) GetExtraProperties() map[string]interface{} {
+	if r == nil {
+		return nil
+	}
+	return r.extraProperties
+}
+
+func (r *RetrievePreferencesResponseHandwrittenCardsPaymentMethod) require(field *big.Int) {
+	next := new(big.Int)
+	if r.explicitFields != nil {
+		next.Set(r.explicitFields)
+	}
+	next.Or(next, field)
+	r.explicitFields = next
+}
+
+// SetCardBrand sets the CardBrand field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (r *RetrievePreferencesResponseHandwrittenCardsPaymentMethod) SetCardBrand(cardBrand *string) {
+	r.CardBrand = cardBrand
+	r.require(retrievePreferencesResponseHandwrittenCardsPaymentMethodFieldCardBrand)
+}
+
+// SetExpMonth sets the ExpMonth field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (r *RetrievePreferencesResponseHandwrittenCardsPaymentMethod) SetExpMonth(expMonth *int) {
+	r.ExpMonth = expMonth
+	r.require(retrievePreferencesResponseHandwrittenCardsPaymentMethodFieldExpMonth)
+}
+
+// SetExpYear sets the ExpYear field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (r *RetrievePreferencesResponseHandwrittenCardsPaymentMethod) SetExpYear(expYear *int) {
+	r.ExpYear = expYear
+	r.require(retrievePreferencesResponseHandwrittenCardsPaymentMethodFieldExpYear)
+}
+
+// SetIconURL sets the IconURL field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (r *RetrievePreferencesResponseHandwrittenCardsPaymentMethod) SetIconURL(iconURL *string) {
+	r.IconURL = iconURL
+	r.require(retrievePreferencesResponseHandwrittenCardsPaymentMethodFieldIconURL)
+}
+
+// SetID sets the ID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (r *RetrievePreferencesResponseHandwrittenCardsPaymentMethod) SetID(id string) {
+	r.ID = id
+	r.require(retrievePreferencesResponseHandwrittenCardsPaymentMethodFieldID)
+}
+
+// SetLast4 sets the Last4 field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (r *RetrievePreferencesResponseHandwrittenCardsPaymentMethod) SetLast4(last4 *string) {
+	r.Last4 = last4
+	r.require(retrievePreferencesResponseHandwrittenCardsPaymentMethodFieldLast4)
+}
+
+// SetTitle sets the Title field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (r *RetrievePreferencesResponseHandwrittenCardsPaymentMethod) SetTitle(title *string) {
+	r.Title = title
+	r.require(retrievePreferencesResponseHandwrittenCardsPaymentMethodFieldTitle)
+}
+
+// SetType sets the Type field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (r *RetrievePreferencesResponseHandwrittenCardsPaymentMethod) SetType(type_ RetrievePreferencesResponseHandwrittenCardsPaymentMethodType) {
+	r.Type = type_
+	r.require(retrievePreferencesResponseHandwrittenCardsPaymentMethodFieldType)
+}
+
+func (r *RetrievePreferencesResponseHandwrittenCardsPaymentMethod) UnmarshalJSON(data []byte) error {
+	type unmarshaler RetrievePreferencesResponseHandwrittenCardsPaymentMethod
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*r = RetrievePreferencesResponseHandwrittenCardsPaymentMethod(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *r)
+	if err != nil {
+		return err
+	}
+	r.extraProperties = extraProperties
+	presentFields, err := internal.ExplicitFieldsFromJSON(data, retrievePreferencesResponseHandwrittenCardsPaymentMethodNullableFields)
+	if err != nil {
+		return err
+	}
+	if presentFields != nil {
+		r.require(presentFields)
+	}
+	r.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (r *RetrievePreferencesResponseHandwrittenCardsPaymentMethod) MarshalJSON() ([]byte, error) {
+	type embed RetrievePreferencesResponseHandwrittenCardsPaymentMethod
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*r),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, r.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (r *RetrievePreferencesResponseHandwrittenCardsPaymentMethod) String() string {
+	if r == nil {
+		return "<nil>"
+	}
+	if len(r.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(r.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(r); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", r)
+}
+
+// The funding source kind: a Whop balance or a saved card.
+type RetrievePreferencesResponseHandwrittenCardsPaymentMethodType string
+
+const (
+	RetrievePreferencesResponseHandwrittenCardsPaymentMethodTypePlatformBalance RetrievePreferencesResponseHandwrittenCardsPaymentMethodType = "platform_balance"
+	RetrievePreferencesResponseHandwrittenCardsPaymentMethodTypeCard            RetrievePreferencesResponseHandwrittenCardsPaymentMethodType = "card"
+)
+
+func NewRetrievePreferencesResponseHandwrittenCardsPaymentMethodTypeFromString(s string) (RetrievePreferencesResponseHandwrittenCardsPaymentMethodType, error) {
+	switch s {
+	case "platform_balance":
+		return RetrievePreferencesResponseHandwrittenCardsPaymentMethodTypePlatformBalance, nil
+	case "card":
+		return RetrievePreferencesResponseHandwrittenCardsPaymentMethodTypeCard, nil
+	}
+	var t RetrievePreferencesResponseHandwrittenCardsPaymentMethodType
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (r RetrievePreferencesResponseHandwrittenCardsPaymentMethodType) Ptr() *RetrievePreferencesResponseHandwrittenCardsPaymentMethodType {
+	return &r
+}
+
 // The merchant of record for the account's payments. `whop` means Whop is the merchant of record and the account can switch. `null` means Whop is the merchant of record and the account cannot switch. `pending` means the account switched and waits for approval. Checkout takes no payments until then. `rejected` means the payment provider declined the account. Checkout takes no payments. Contact support. `account` means the account is the merchant of record.
 type RetrievePreferencesResponseMerchantOfRecord string
 
@@ -4329,6 +4594,134 @@ func (u UpdatePreferencesRequestFeedbackOptionsItemCategory) Ptr() *UpdatePrefer
 	return &u
 }
 
+var (
+	updatePreferencesRequestHandwrittenCardsPaymentMethodFieldID   = big.NewInt(1 << 0)
+	updatePreferencesRequestHandwrittenCardsPaymentMethodFieldType = big.NewInt(1 << 1)
+)
+
+// How the account pays for handwritten cards, replaced as a whole.
+type UpdatePreferencesRequestHandwrittenCardsPaymentMethod struct {
+	// The signed-in user's saved card, from `GET /payment_methods`, prefixed `payt_`. Required for `card`. Leave it out for the account's balance.
+	ID *string `json:"id,omitempty" url:"id,omitempty"`
+	// The funding source kind.
+	Type UpdatePreferencesRequestHandwrittenCardsPaymentMethodType `json:"type" url:"type"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (u *UpdatePreferencesRequestHandwrittenCardsPaymentMethod) GetID() *string {
+	if u == nil {
+		return nil
+	}
+	return u.ID
+}
+
+func (u *UpdatePreferencesRequestHandwrittenCardsPaymentMethod) GetType() UpdatePreferencesRequestHandwrittenCardsPaymentMethodType {
+	if u == nil {
+		return ""
+	}
+	return u.Type
+}
+
+func (u *UpdatePreferencesRequestHandwrittenCardsPaymentMethod) GetExtraProperties() map[string]interface{} {
+	if u == nil {
+		return nil
+	}
+	return u.extraProperties
+}
+
+func (u *UpdatePreferencesRequestHandwrittenCardsPaymentMethod) require(field *big.Int) {
+	next := new(big.Int)
+	if u.explicitFields != nil {
+		next.Set(u.explicitFields)
+	}
+	next.Or(next, field)
+	u.explicitFields = next
+}
+
+// SetID sets the ID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdatePreferencesRequestHandwrittenCardsPaymentMethod) SetID(id *string) {
+	u.ID = id
+	u.require(updatePreferencesRequestHandwrittenCardsPaymentMethodFieldID)
+}
+
+// SetType sets the Type field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdatePreferencesRequestHandwrittenCardsPaymentMethod) SetType(type_ UpdatePreferencesRequestHandwrittenCardsPaymentMethodType) {
+	u.Type = type_
+	u.require(updatePreferencesRequestHandwrittenCardsPaymentMethodFieldType)
+}
+
+func (u *UpdatePreferencesRequestHandwrittenCardsPaymentMethod) UnmarshalJSON(data []byte) error {
+	type unmarshaler UpdatePreferencesRequestHandwrittenCardsPaymentMethod
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*u = UpdatePreferencesRequestHandwrittenCardsPaymentMethod(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *u)
+	if err != nil {
+		return err
+	}
+	u.extraProperties = extraProperties
+	u.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (u *UpdatePreferencesRequestHandwrittenCardsPaymentMethod) MarshalJSON() ([]byte, error) {
+	type embed UpdatePreferencesRequestHandwrittenCardsPaymentMethod
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*u),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, u.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (u *UpdatePreferencesRequestHandwrittenCardsPaymentMethod) String() string {
+	if u == nil {
+		return "<nil>"
+	}
+	if len(u.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(u.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(u); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", u)
+}
+
+// The funding source kind.
+type UpdatePreferencesRequestHandwrittenCardsPaymentMethodType string
+
+const (
+	UpdatePreferencesRequestHandwrittenCardsPaymentMethodTypePlatformBalance UpdatePreferencesRequestHandwrittenCardsPaymentMethodType = "platform_balance"
+	UpdatePreferencesRequestHandwrittenCardsPaymentMethodTypeCard            UpdatePreferencesRequestHandwrittenCardsPaymentMethodType = "card"
+)
+
+func NewUpdatePreferencesRequestHandwrittenCardsPaymentMethodTypeFromString(s string) (UpdatePreferencesRequestHandwrittenCardsPaymentMethodType, error) {
+	switch s {
+	case "platform_balance":
+		return UpdatePreferencesRequestHandwrittenCardsPaymentMethodTypePlatformBalance, nil
+	case "card":
+		return UpdatePreferencesRequestHandwrittenCardsPaymentMethodTypeCard, nil
+	}
+	var t UpdatePreferencesRequestHandwrittenCardsPaymentMethodType
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (u UpdatePreferencesRequestHandwrittenCardsPaymentMethodType) Ptr() *UpdatePreferencesRequestHandwrittenCardsPaymentMethodType {
+	return &u
+}
+
 // Set it to `account` to make the account the merchant of record. Only some business categories can switch. A subaccount can also switch when Whop has approved its platform. Its business category must not be prohibited. The business must be verified and registered in the United States. The switch cannot be undone. The response shows `pending` until approval. Checkout takes no payments until then. After the switch, the account accepts only card, Apple Pay, Google Pay, crypto and bank wire payments. The account is the merchant of record for card, Apple Pay and Google Pay payments. Whop stays the merchant of record for crypto and bank wire payments. PayPal, buy now pay later and local payment methods stop. Requires the `payout:account:update` scope on your API key.
 type UpdatePreferencesRequestMerchantOfRecord string
 
@@ -5036,17 +5429,18 @@ var (
 	updatePreferencesResponseFieldEconomicIntelligencePreviousPeriod      = big.NewInt(1 << 29)
 	updatePreferencesResponseFieldFailedPaymentEmails                     = big.NewInt(1 << 30)
 	updatePreferencesResponseFieldFeedbackOptions                         = big.NewInt(1 << 31)
-	updatePreferencesResponseFieldInvoiceReminderEmails                   = big.NewInt(1 << 32)
-	updatePreferencesResponseFieldMerchantOfRecord                        = big.NewInt(1 << 33)
-	updatePreferencesResponseFieldOffSessionPaymentRules                  = big.NewInt(1 << 34)
-	updatePreferencesResponseFieldPosReceipt                              = big.NewInt(1 << 35)
-	updatePreferencesResponseFieldPreferredSettlementCurrency             = big.NewInt(1 << 36)
-	updatePreferencesResponseFieldPreferredSettlementCurrencyChangeableAt = big.NewInt(1 << 37)
-	updatePreferencesResponseFieldRenewalReminderEmails                   = big.NewInt(1 << 38)
-	updatePreferencesResponseFieldReviewRequestEmails                     = big.NewInt(1 << 39)
-	updatePreferencesResponseFieldSubaccountNotifications                 = big.NewInt(1 << 40)
-	updatePreferencesResponseFieldSubaccountTeamViewOnly                  = big.NewInt(1 << 41)
-	updatePreferencesResponseFieldSubscriptionFailureBehavior             = big.NewInt(1 << 42)
+	updatePreferencesResponseFieldHandwrittenCardsPaymentMethod           = big.NewInt(1 << 32)
+	updatePreferencesResponseFieldInvoiceReminderEmails                   = big.NewInt(1 << 33)
+	updatePreferencesResponseFieldMerchantOfRecord                        = big.NewInt(1 << 34)
+	updatePreferencesResponseFieldOffSessionPaymentRules                  = big.NewInt(1 << 35)
+	updatePreferencesResponseFieldPosReceipt                              = big.NewInt(1 << 36)
+	updatePreferencesResponseFieldPreferredSettlementCurrency             = big.NewInt(1 << 37)
+	updatePreferencesResponseFieldPreferredSettlementCurrencyChangeableAt = big.NewInt(1 << 38)
+	updatePreferencesResponseFieldRenewalReminderEmails                   = big.NewInt(1 << 39)
+	updatePreferencesResponseFieldReviewRequestEmails                     = big.NewInt(1 << 40)
+	updatePreferencesResponseFieldSubaccountNotifications                 = big.NewInt(1 << 41)
+	updatePreferencesResponseFieldSubaccountTeamViewOnly                  = big.NewInt(1 << 42)
+	updatePreferencesResponseFieldSubscriptionFailureBehavior             = big.NewInt(1 << 43)
 )
 
 // updatePreferencesResponseNullableFields maps the wire names of UpdatePreferencesResponse's nullable fields (required or optional) to their field bits.
@@ -5061,6 +5455,7 @@ var updatePreferencesResponseNullableFields = map[string]*big.Int{
 	"economic_intelligence_fee_percentage":        updatePreferencesResponseFieldEconomicIntelligenceFeePercentage,
 	"economic_intelligence_first_renewal_at":      updatePreferencesResponseFieldEconomicIntelligenceFirstRenewalAt,
 	"economic_intelligence_previous_period":       updatePreferencesResponseFieldEconomicIntelligencePreviousPeriod,
+	"handwritten_cards_payment_method":            updatePreferencesResponseFieldHandwrittenCardsPaymentMethod,
 	"merchant_of_record":                          updatePreferencesResponseFieldMerchantOfRecord,
 	"preferred_settlement_currency":               updatePreferencesResponseFieldPreferredSettlementCurrency,
 	"preferred_settlement_currency_changeable_at": updatePreferencesResponseFieldPreferredSettlementCurrencyChangeableAt,
@@ -5133,6 +5528,8 @@ type UpdatePreferencesResponse struct {
 	FailedPaymentEmails bool `json:"failed_payment_emails" url:"failed_payment_emails"`
 	// The account's own cancel reasons, in the order members see them when they cancel. Each is filed under a standard category, saved as the membership's `cancel_option`, so reports keep grouping cancellations. Empty when the account uses Whop's default reasons.
 	FeedbackOptions []*UpdatePreferencesResponseFeedbackOptionsItem `json:"feedback_options" url:"feedback_options"`
+	// How the account pays for handwritten cards. The account's balance unless a saved card is set. `null` when neither can pay, or when the caller lacks `payment:manage`.
+	HandwrittenCardsPaymentMethod *UpdatePreferencesResponseHandwrittenCardsPaymentMethod `json:"handwritten_cards_payment_method,omitempty" url:"handwritten_cards_payment_method,omitempty"`
 	// Whether Whop emails customers past due reminders for unpaid invoices, from the day after the due date up to 60 days after it. `true` by default. Set it to `false` to stop them, including ones already scheduled. The invoice itself is still sent.
 	InvoiceReminderEmails bool `json:"invoice_reminder_emails" url:"invoice_reminder_emails"`
 	// The merchant of record for the account's payments. `whop` means Whop is the merchant of record and the account can switch. `null` means Whop is the merchant of record and the account cannot switch. `pending` means the account switched and waits for approval. Checkout takes no payments until then. `rejected` means the payment provider declined the account. Checkout takes no payments. Contact support. `account` means the account is the merchant of record.
@@ -5385,6 +5782,13 @@ func (u *UpdatePreferencesResponse) GetFeedbackOptions() []*UpdatePreferencesRes
 		return nil
 	}
 	return u.FeedbackOptions
+}
+
+func (u *UpdatePreferencesResponse) GetHandwrittenCardsPaymentMethod() *UpdatePreferencesResponseHandwrittenCardsPaymentMethod {
+	if u == nil {
+		return nil
+	}
+	return u.HandwrittenCardsPaymentMethod
 }
 
 func (u *UpdatePreferencesResponse) GetInvoiceReminderEmails() bool {
@@ -5702,6 +6106,13 @@ func (u *UpdatePreferencesResponse) SetFailedPaymentEmails(failedPaymentEmails b
 func (u *UpdatePreferencesResponse) SetFeedbackOptions(feedbackOptions []*UpdatePreferencesResponseFeedbackOptionsItem) {
 	u.FeedbackOptions = feedbackOptions
 	u.require(updatePreferencesResponseFieldFeedbackOptions)
+}
+
+// SetHandwrittenCardsPaymentMethod sets the HandwrittenCardsPaymentMethod field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdatePreferencesResponse) SetHandwrittenCardsPaymentMethod(handwrittenCardsPaymentMethod *UpdatePreferencesResponseHandwrittenCardsPaymentMethod) {
+	u.HandwrittenCardsPaymentMethod = handwrittenCardsPaymentMethod
+	u.require(updatePreferencesResponseFieldHandwrittenCardsPaymentMethod)
 }
 
 // SetInvoiceReminderEmails sets the InvoiceReminderEmails field and marks it as non-optional;
@@ -7589,6 +8000,253 @@ func (u UpdatePreferencesResponseFeedbackOptionsItemCategory) Ptr() *UpdatePrefe
 	return &u
 }
 
+var (
+	updatePreferencesResponseHandwrittenCardsPaymentMethodFieldCardBrand = big.NewInt(1 << 0)
+	updatePreferencesResponseHandwrittenCardsPaymentMethodFieldExpMonth  = big.NewInt(1 << 1)
+	updatePreferencesResponseHandwrittenCardsPaymentMethodFieldExpYear   = big.NewInt(1 << 2)
+	updatePreferencesResponseHandwrittenCardsPaymentMethodFieldIconURL   = big.NewInt(1 << 3)
+	updatePreferencesResponseHandwrittenCardsPaymentMethodFieldID        = big.NewInt(1 << 4)
+	updatePreferencesResponseHandwrittenCardsPaymentMethodFieldLast4     = big.NewInt(1 << 5)
+	updatePreferencesResponseHandwrittenCardsPaymentMethodFieldTitle     = big.NewInt(1 << 6)
+	updatePreferencesResponseHandwrittenCardsPaymentMethodFieldType      = big.NewInt(1 << 7)
+)
+
+// updatePreferencesResponseHandwrittenCardsPaymentMethodNullableFields maps the wire names of UpdatePreferencesResponseHandwrittenCardsPaymentMethod's nullable fields (required or optional) to their field bits.
+var updatePreferencesResponseHandwrittenCardsPaymentMethodNullableFields = map[string]*big.Int{
+	"card_brand": updatePreferencesResponseHandwrittenCardsPaymentMethodFieldCardBrand,
+	"exp_month":  updatePreferencesResponseHandwrittenCardsPaymentMethodFieldExpMonth,
+	"exp_year":   updatePreferencesResponseHandwrittenCardsPaymentMethodFieldExpYear,
+	"icon_url":   updatePreferencesResponseHandwrittenCardsPaymentMethodFieldIconURL,
+	"last4":      updatePreferencesResponseHandwrittenCardsPaymentMethodFieldLast4,
+	"title":      updatePreferencesResponseHandwrittenCardsPaymentMethodFieldTitle,
+}
+
+// How the account pays for handwritten cards. The account's balance unless a saved card is set. `null` when neither can pay, or when the caller lacks `payment:manage`.
+type UpdatePreferencesResponseHandwrittenCardsPaymentMethod struct {
+	// Card brand, present for `card` entries.
+	CardBrand *string `json:"card_brand,omitempty" url:"card_brand,omitempty"`
+	// Expiration month, present for `card` entries.
+	ExpMonth *int `json:"exp_month,omitempty" url:"exp_month,omitempty"`
+	// Expiration year, present for `card` entries.
+	ExpYear *int `json:"exp_year,omitempty" url:"exp_year,omitempty"`
+	// Balance owner icon URL, present for `platform_balance` entries.
+	IconURL *string `json:"icon_url,omitempty" url:"icon_url,omitempty"`
+	// The funding source ID: a Whop balance (`ldgr_`) for `platform_balance`, or a payment method (`payt_`) for `card`.
+	ID string `json:"id" url:"id"`
+	// Last four digits, present for `card` entries.
+	Last4 *string `json:"last4,omitempty" url:"last4,omitempty"`
+	// Balance name, present for account `platform_balance` entries (null for a personal balance).
+	Title *string `json:"title,omitempty" url:"title,omitempty"`
+	// The funding source kind: a Whop balance or a saved card.
+	Type UpdatePreferencesResponseHandwrittenCardsPaymentMethodType `json:"type" url:"type"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (u *UpdatePreferencesResponseHandwrittenCardsPaymentMethod) GetCardBrand() *string {
+	if u == nil {
+		return nil
+	}
+	return u.CardBrand
+}
+
+func (u *UpdatePreferencesResponseHandwrittenCardsPaymentMethod) GetExpMonth() *int {
+	if u == nil {
+		return nil
+	}
+	return u.ExpMonth
+}
+
+func (u *UpdatePreferencesResponseHandwrittenCardsPaymentMethod) GetExpYear() *int {
+	if u == nil {
+		return nil
+	}
+	return u.ExpYear
+}
+
+func (u *UpdatePreferencesResponseHandwrittenCardsPaymentMethod) GetIconURL() *string {
+	if u == nil {
+		return nil
+	}
+	return u.IconURL
+}
+
+func (u *UpdatePreferencesResponseHandwrittenCardsPaymentMethod) GetID() string {
+	if u == nil {
+		return ""
+	}
+	return u.ID
+}
+
+func (u *UpdatePreferencesResponseHandwrittenCardsPaymentMethod) GetLast4() *string {
+	if u == nil {
+		return nil
+	}
+	return u.Last4
+}
+
+func (u *UpdatePreferencesResponseHandwrittenCardsPaymentMethod) GetTitle() *string {
+	if u == nil {
+		return nil
+	}
+	return u.Title
+}
+
+func (u *UpdatePreferencesResponseHandwrittenCardsPaymentMethod) GetType() UpdatePreferencesResponseHandwrittenCardsPaymentMethodType {
+	if u == nil {
+		return ""
+	}
+	return u.Type
+}
+
+func (u *UpdatePreferencesResponseHandwrittenCardsPaymentMethod) GetExtraProperties() map[string]interface{} {
+	if u == nil {
+		return nil
+	}
+	return u.extraProperties
+}
+
+func (u *UpdatePreferencesResponseHandwrittenCardsPaymentMethod) require(field *big.Int) {
+	next := new(big.Int)
+	if u.explicitFields != nil {
+		next.Set(u.explicitFields)
+	}
+	next.Or(next, field)
+	u.explicitFields = next
+}
+
+// SetCardBrand sets the CardBrand field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdatePreferencesResponseHandwrittenCardsPaymentMethod) SetCardBrand(cardBrand *string) {
+	u.CardBrand = cardBrand
+	u.require(updatePreferencesResponseHandwrittenCardsPaymentMethodFieldCardBrand)
+}
+
+// SetExpMonth sets the ExpMonth field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdatePreferencesResponseHandwrittenCardsPaymentMethod) SetExpMonth(expMonth *int) {
+	u.ExpMonth = expMonth
+	u.require(updatePreferencesResponseHandwrittenCardsPaymentMethodFieldExpMonth)
+}
+
+// SetExpYear sets the ExpYear field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdatePreferencesResponseHandwrittenCardsPaymentMethod) SetExpYear(expYear *int) {
+	u.ExpYear = expYear
+	u.require(updatePreferencesResponseHandwrittenCardsPaymentMethodFieldExpYear)
+}
+
+// SetIconURL sets the IconURL field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdatePreferencesResponseHandwrittenCardsPaymentMethod) SetIconURL(iconURL *string) {
+	u.IconURL = iconURL
+	u.require(updatePreferencesResponseHandwrittenCardsPaymentMethodFieldIconURL)
+}
+
+// SetID sets the ID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdatePreferencesResponseHandwrittenCardsPaymentMethod) SetID(id string) {
+	u.ID = id
+	u.require(updatePreferencesResponseHandwrittenCardsPaymentMethodFieldID)
+}
+
+// SetLast4 sets the Last4 field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdatePreferencesResponseHandwrittenCardsPaymentMethod) SetLast4(last4 *string) {
+	u.Last4 = last4
+	u.require(updatePreferencesResponseHandwrittenCardsPaymentMethodFieldLast4)
+}
+
+// SetTitle sets the Title field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdatePreferencesResponseHandwrittenCardsPaymentMethod) SetTitle(title *string) {
+	u.Title = title
+	u.require(updatePreferencesResponseHandwrittenCardsPaymentMethodFieldTitle)
+}
+
+// SetType sets the Type field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdatePreferencesResponseHandwrittenCardsPaymentMethod) SetType(type_ UpdatePreferencesResponseHandwrittenCardsPaymentMethodType) {
+	u.Type = type_
+	u.require(updatePreferencesResponseHandwrittenCardsPaymentMethodFieldType)
+}
+
+func (u *UpdatePreferencesResponseHandwrittenCardsPaymentMethod) UnmarshalJSON(data []byte) error {
+	type unmarshaler UpdatePreferencesResponseHandwrittenCardsPaymentMethod
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*u = UpdatePreferencesResponseHandwrittenCardsPaymentMethod(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *u)
+	if err != nil {
+		return err
+	}
+	u.extraProperties = extraProperties
+	presentFields, err := internal.ExplicitFieldsFromJSON(data, updatePreferencesResponseHandwrittenCardsPaymentMethodNullableFields)
+	if err != nil {
+		return err
+	}
+	if presentFields != nil {
+		u.require(presentFields)
+	}
+	u.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (u *UpdatePreferencesResponseHandwrittenCardsPaymentMethod) MarshalJSON() ([]byte, error) {
+	type embed UpdatePreferencesResponseHandwrittenCardsPaymentMethod
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*u),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, u.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (u *UpdatePreferencesResponseHandwrittenCardsPaymentMethod) String() string {
+	if u == nil {
+		return "<nil>"
+	}
+	if len(u.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(u.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(u); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", u)
+}
+
+// The funding source kind: a Whop balance or a saved card.
+type UpdatePreferencesResponseHandwrittenCardsPaymentMethodType string
+
+const (
+	UpdatePreferencesResponseHandwrittenCardsPaymentMethodTypePlatformBalance UpdatePreferencesResponseHandwrittenCardsPaymentMethodType = "platform_balance"
+	UpdatePreferencesResponseHandwrittenCardsPaymentMethodTypeCard            UpdatePreferencesResponseHandwrittenCardsPaymentMethodType = "card"
+)
+
+func NewUpdatePreferencesResponseHandwrittenCardsPaymentMethodTypeFromString(s string) (UpdatePreferencesResponseHandwrittenCardsPaymentMethodType, error) {
+	switch s {
+	case "platform_balance":
+		return UpdatePreferencesResponseHandwrittenCardsPaymentMethodTypePlatformBalance, nil
+	case "card":
+		return UpdatePreferencesResponseHandwrittenCardsPaymentMethodTypeCard, nil
+	}
+	var t UpdatePreferencesResponseHandwrittenCardsPaymentMethodType
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (u UpdatePreferencesResponseHandwrittenCardsPaymentMethodType) Ptr() *UpdatePreferencesResponseHandwrittenCardsPaymentMethodType {
+	return &u
+}
+
 // The merchant of record for the account's payments. `whop` means Whop is the merchant of record and the account can switch. `null` means Whop is the merchant of record and the account cannot switch. `pending` means the account switched and waits for approval. Checkout takes no payments until then. `rejected` means the payment provider declined the account. Checkout takes no payments. Contact support. `account` means the account is the merchant of record.
 type UpdatePreferencesResponseMerchantOfRecord string
 
@@ -7698,16 +8356,17 @@ var (
 	updatePreferencesRequestFieldEconomicIntelligenceDurationKey    = big.NewInt(1 << 21)
 	updatePreferencesRequestFieldFailedPaymentEmails                = big.NewInt(1 << 22)
 	updatePreferencesRequestFieldFeedbackOptions                    = big.NewInt(1 << 23)
-	updatePreferencesRequestFieldInvoiceReminderEmails              = big.NewInt(1 << 24)
-	updatePreferencesRequestFieldMerchantOfRecord                   = big.NewInt(1 << 25)
-	updatePreferencesRequestFieldOffSessionPaymentRules             = big.NewInt(1 << 26)
-	updatePreferencesRequestFieldPosReceipt                         = big.NewInt(1 << 27)
-	updatePreferencesRequestFieldPreferredSettlementCurrency        = big.NewInt(1 << 28)
-	updatePreferencesRequestFieldRenewalReminderEmails              = big.NewInt(1 << 29)
-	updatePreferencesRequestFieldReviewRequestEmails                = big.NewInt(1 << 30)
-	updatePreferencesRequestFieldSubaccountNotifications            = big.NewInt(1 << 31)
-	updatePreferencesRequestFieldSubaccountTeamViewOnly             = big.NewInt(1 << 32)
-	updatePreferencesRequestFieldSubscriptionFailureBehavior        = big.NewInt(1 << 33)
+	updatePreferencesRequestFieldHandwrittenCardsPaymentMethod      = big.NewInt(1 << 24)
+	updatePreferencesRequestFieldInvoiceReminderEmails              = big.NewInt(1 << 25)
+	updatePreferencesRequestFieldMerchantOfRecord                   = big.NewInt(1 << 26)
+	updatePreferencesRequestFieldOffSessionPaymentRules             = big.NewInt(1 << 27)
+	updatePreferencesRequestFieldPosReceipt                         = big.NewInt(1 << 28)
+	updatePreferencesRequestFieldPreferredSettlementCurrency        = big.NewInt(1 << 29)
+	updatePreferencesRequestFieldRenewalReminderEmails              = big.NewInt(1 << 30)
+	updatePreferencesRequestFieldReviewRequestEmails                = big.NewInt(1 << 31)
+	updatePreferencesRequestFieldSubaccountNotifications            = big.NewInt(1 << 32)
+	updatePreferencesRequestFieldSubaccountTeamViewOnly             = big.NewInt(1 << 33)
+	updatePreferencesRequestFieldSubscriptionFailureBehavior        = big.NewInt(1 << 34)
 )
 
 type UpdatePreferencesRequest struct {
@@ -7759,6 +8418,8 @@ type UpdatePreferencesRequest struct {
 	FailedPaymentEmails *bool `json:"failed_payment_emails,omitempty" url:"-"`
 	// Replaces the account's own cancel reasons, shown to members in this order when they cancel. Pass an option's `id` to keep it, for example when renaming it. Options without an `id` are added, and options left out are removed. Pass an empty array to go back to Whop's default reasons. Members who already picked an option keep the label they saw. Requires the `company:manage_checkout` scope on your API key.
 	FeedbackOptions []*UpdatePreferencesRequestFeedbackOptionsItem `json:"feedback_options,omitempty" url:"-"`
+	// How the account pays for handwritten cards, replaced as a whole.
+	HandwrittenCardsPaymentMethod *UpdatePreferencesRequestHandwrittenCardsPaymentMethod `json:"handwritten_cards_payment_method,omitempty" url:"-"`
 	// Whether Whop emails customers past due reminders for unpaid invoices. Set it to `false` to stop them, including ones already scheduled. The invoice itself is still sent. Requires the `company:update` scope on your API key.
 	InvoiceReminderEmails *bool `json:"invoice_reminder_emails,omitempty" url:"-"`
 	// Set it to `account` to make the account the merchant of record. Only some business categories can switch. A subaccount can also switch when Whop has approved its platform. Its business category must not be prohibited. The business must be verified and registered in the United States. The switch cannot be undone. The response shows `pending` until approval. Checkout takes no payments until then. After the switch, the account accepts only card, Apple Pay, Google Pay, crypto and bank wire payments. The account is the merchant of record for card, Apple Pay and Google Pay payments. Whop stays the merchant of record for crypto and bank wire payments. PayPal, buy now pay later and local payment methods stop. Requires the `payout:account:update` scope on your API key.
@@ -7959,6 +8620,13 @@ func (u *UpdatePreferencesRequest) SetFailedPaymentEmails(failedPaymentEmails *b
 func (u *UpdatePreferencesRequest) SetFeedbackOptions(feedbackOptions []*UpdatePreferencesRequestFeedbackOptionsItem) {
 	u.FeedbackOptions = feedbackOptions
 	u.require(updatePreferencesRequestFieldFeedbackOptions)
+}
+
+// SetHandwrittenCardsPaymentMethod sets the HandwrittenCardsPaymentMethod field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdatePreferencesRequest) SetHandwrittenCardsPaymentMethod(handwrittenCardsPaymentMethod *UpdatePreferencesRequestHandwrittenCardsPaymentMethod) {
+	u.HandwrittenCardsPaymentMethod = handwrittenCardsPaymentMethod
+	u.require(updatePreferencesRequestFieldHandwrittenCardsPaymentMethod)
 }
 
 // SetInvoiceReminderEmails sets the InvoiceReminderEmails field and marks it as non-optional;

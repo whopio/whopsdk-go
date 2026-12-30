@@ -2110,6 +2110,39 @@ func TestGettersAutomationStepConfig(t *testing.T) {
 		_ = obj.GetAutomationStepMessageConfig() // Should return zero value
 	})
 
+	t.Run("GetAutomationStepHandwrittenCardConfig", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AutomationStepConfig{}
+		var expected *AutomationStepHandwrittenCardConfig
+		obj.AutomationStepHandwrittenCardConfig = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetAutomationStepHandwrittenCardConfig(), "getter should return the property value")
+	})
+
+	t.Run("GetAutomationStepHandwrittenCardConfig_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AutomationStepConfig{}
+		obj.AutomationStepHandwrittenCardConfig = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetAutomationStepHandwrittenCardConfig(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetAutomationStepHandwrittenCardConfig_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AutomationStepConfig
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetAutomationStepHandwrittenCardConfig() // Should return zero value
+	})
+
 	t.Run("GetAutomationStepBranchConfig", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
@@ -2406,6 +2439,87 @@ func TestSettersMarkExplicitAutomationStepEmailConfig(t *testing.T) {
 
 		// Act
 		obj.SetSenderID(fernTestValueSenderID)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+}
+
+func TestSettersAutomationStepHandwrittenCardConfig(t *testing.T) {
+	t.Run("SetDesignID", func(t *testing.T) {
+		obj := &AutomationStepHandwrittenCardConfig{}
+		var fernTestValueDesignID *string
+		obj.SetDesignID(fernTestValueDesignID)
+		assert.Equal(t, fernTestValueDesignID, obj.DesignID)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+}
+
+func TestGettersAutomationStepHandwrittenCardConfig(t *testing.T) {
+	t.Run("GetDesignID", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AutomationStepHandwrittenCardConfig{}
+		var expected *string
+		obj.DesignID = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetDesignID(), "getter should return the property value")
+	})
+
+	t.Run("GetDesignID_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AutomationStepHandwrittenCardConfig{}
+		obj.DesignID = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetDesignID(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetDesignID_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AutomationStepHandwrittenCardConfig
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetDesignID() // Should return zero value
+	})
+
+}
+
+func TestSettersMarkExplicitAutomationStepHandwrittenCardConfig(t *testing.T) {
+	t.Run("SetDesignID_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AutomationStepHandwrittenCardConfig{}
+		var fernTestValueDesignID *string
+
+		// Act
+		obj.SetDesignID(fernTestValueDesignID)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -4313,6 +4427,39 @@ func TestJSONMarshalingAutomationStepEmailConfig(t *testing.T) {
 	})
 }
 
+func TestJSONMarshalingAutomationStepHandwrittenCardConfig(t *testing.T) {
+	t.Run("MarshalUnmarshal", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AutomationStepHandwrittenCardConfig{}
+
+		// Act - Marshal to JSON
+		data, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed")
+		assert.NotNil(t, data, "marshaled data should not be nil")
+		assert.NotEmpty(t, data, "marshaled data should not be empty")
+
+		// Unmarshal back and verify round-trip
+		var unmarshaled AutomationStepHandwrittenCardConfig
+		err = json.Unmarshal(data, &unmarshaled)
+		assert.NoError(t, err, "round-trip unmarshal should succeed")
+	})
+
+	t.Run("UnmarshalInvalidJSON", func(t *testing.T) {
+		t.Parallel()
+		var obj AutomationStepHandwrittenCardConfig
+		err := json.Unmarshal([]byte(`{invalid json}`), &obj)
+		assert.Error(t, err, "unmarshaling invalid JSON should return an error")
+	})
+
+	t.Run("UnmarshalEmptyObject", func(t *testing.T) {
+		t.Parallel()
+		var obj AutomationStepHandwrittenCardConfig
+		err := json.Unmarshal([]byte(`{}`), &obj)
+		assert.NoError(t, err, "unmarshaling empty object should succeed")
+	})
+}
+
 func TestJSONMarshalingAutomationStepMessageConfig(t *testing.T) {
 	t.Run("MarshalUnmarshal", func(t *testing.T) {
 		t.Parallel()
@@ -4601,6 +4748,49 @@ func TestRequiredNullableRoundTripAutomationStepEmailConfig(t *testing.T) {
 	})
 }
 
+func TestRequiredNullableRoundTripAutomationStepHandwrittenCardConfig(t *testing.T) {
+	requiredNullableKeys := []string{
+		"design_id",
+	}
+	marshalToMap := func(t *testing.T, obj *AutomationStepHandwrittenCardConfig) map[string]json.RawMessage {
+		data, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed")
+		var result map[string]json.RawMessage
+		require.NoError(t, json.Unmarshal(data, &result), "marshaled data should be a JSON object")
+		return result
+	}
+
+	t.Run("NullPreserved", func(t *testing.T) {
+		t.Parallel()
+		var obj AutomationStepHandwrittenCardConfig
+		require.NoError(t, json.Unmarshal([]byte(`{"design_id":null}`), &obj))
+		result := marshalToMap(t, &obj)
+		for _, key := range requiredNullableKeys {
+			value, ok := result[key]
+			require.True(t, ok, "required nullable field %q received as null should be present in the output", key)
+			assert.Equal(t, "null", string(value), "required nullable field %q received as null should be null in the output", key)
+		}
+	})
+
+	t.Run("AbsentStaysAbsent", func(t *testing.T) {
+		t.Parallel()
+		var obj AutomationStepHandwrittenCardConfig
+		require.NoError(t, json.Unmarshal([]byte(`{}`), &obj))
+		result := marshalToMap(t, &obj)
+		for _, key := range requiredNullableKeys {
+			assert.NotContains(t, result, key, "required nullable field %q absent from the input should be absent from the output", key)
+		}
+	})
+
+	t.Run("FreshValueOmits", func(t *testing.T) {
+		t.Parallel()
+		result := marshalToMap(t, &AutomationStepHandwrittenCardConfig{})
+		for _, key := range requiredNullableKeys {
+			assert.NotContains(t, result, key, "required nullable field %q should be omitted from a freshly constructed value", key)
+		}
+	})
+}
+
 func TestRequiredNullableRoundTripAutomationStepMessageConfig(t *testing.T) {
 	requiredNullableKeys := []string{
 		"sender_id",
@@ -4843,6 +5033,22 @@ func TestStringAutomationStepEmailConfig(t *testing.T) {
 	})
 }
 
+func TestStringAutomationStepHandwrittenCardConfig(t *testing.T) {
+	t.Run("StringMethod", func(t *testing.T) {
+		t.Parallel()
+		obj := &AutomationStepHandwrittenCardConfig{}
+		result := obj.String()
+		assert.NotEmpty(t, result, "String() should return a non-empty representation")
+	})
+
+	t.Run("StringMethod_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AutomationStepHandwrittenCardConfig
+		result := obj.String()
+		assert.Equal(t, "<nil>", result, "String() should return <nil> for nil receiver")
+	})
+}
+
 func TestStringAutomationStepMessageConfig(t *testing.T) {
 	t.Run("StringMethod", func(t *testing.T) {
 		t.Parallel()
@@ -4961,6 +5167,13 @@ func TestEnumAutomationStepActionType(t *testing.T) {
 		assert.Equal(t, AutomationStepActionType("message"), val, "enum value should match expected wire value")
 	})
 
+	t.Run("NewFromString_handwritten_card", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAutomationStepActionTypeFromString("handwritten_card")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AutomationStepActionType("handwritten_card"), val, "enum value should match expected wire value")
+	})
+
 	t.Run("NewFromString_logic_branch", func(t *testing.T) {
 		t.Parallel()
 		val, err := NewAutomationStepActionTypeFromString("logic_branch")
@@ -4995,6 +5208,13 @@ func TestEnumAutomationStepPreviewActionType(t *testing.T) {
 		val, err := NewAutomationStepPreviewActionTypeFromString("message")
 		assert.NoError(t, err, "valid enum value should not return error")
 		assert.Equal(t, AutomationStepPreviewActionType("message"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_handwritten_card", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAutomationStepPreviewActionTypeFromString("handwritten_card")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AutomationStepPreviewActionType("handwritten_card"), val, "enum value should match expected wire value")
 	})
 
 	t.Run("NewFromString_logic_branch", func(t *testing.T) {
@@ -5112,6 +5332,13 @@ func TestEnumCreateAutomationStepsRequestActionType(t *testing.T) {
 		assert.Equal(t, CreateAutomationStepsRequestActionType("message"), val, "enum value should match expected wire value")
 	})
 
+	t.Run("NewFromString_handwritten_card", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewCreateAutomationStepsRequestActionTypeFromString("handwritten_card")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, CreateAutomationStepsRequestActionType("handwritten_card"), val, "enum value should match expected wire value")
+	})
+
 	t.Run("NewFromString_logic_branch", func(t *testing.T) {
 		t.Parallel()
 		val, err := NewCreateAutomationStepsRequestActionTypeFromString("logic_branch")
@@ -5204,6 +5431,13 @@ func TestEnumUpdateAutomationStepsRequestActionType(t *testing.T) {
 		val, err := NewUpdateAutomationStepsRequestActionTypeFromString("message")
 		assert.NoError(t, err, "valid enum value should not return error")
 		assert.Equal(t, UpdateAutomationStepsRequestActionType("message"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_handwritten_card", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewUpdateAutomationStepsRequestActionTypeFromString("handwritten_card")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, UpdateAutomationStepsRequestActionType("handwritten_card"), val, "enum value should match expected wire value")
 	})
 
 	t.Run("NewFromString_logic_branch", func(t *testing.T) {
@@ -5314,6 +5548,29 @@ func TestExtraPropertiesAutomationStepEmailConfig(t *testing.T) {
 	t.Run("GetExtraProperties_NilReceiver", func(t *testing.T) {
 		t.Parallel()
 		var obj *AutomationStepEmailConfig
+		extraProps := obj.GetExtraProperties()
+		assert.Nil(t, extraProps, "nil receiver should return nil without panicking")
+	})
+}
+
+func TestExtraPropertiesAutomationStepHandwrittenCardConfig(t *testing.T) {
+	t.Run("GetExtraProperties", func(t *testing.T) {
+		t.Parallel()
+		obj := &AutomationStepHandwrittenCardConfig{}
+		// Should not panic when calling GetExtraProperties()
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("GetExtraProperties() panicked: %v", r)
+			}
+		}()
+		extraProps := obj.GetExtraProperties()
+		// Result can be nil or an empty/non-empty map
+		_ = extraProps
+	})
+
+	t.Run("GetExtraProperties_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AutomationStepHandwrittenCardConfig
 		extraProps := obj.GetExtraProperties()
 		assert.Nil(t, extraProps, "nil receiver should return nil without panicking")
 	})

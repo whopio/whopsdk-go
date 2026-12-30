@@ -51,6 +51,14 @@ func TestSettersCreateMessagesRequest(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetExternalMessage", func(t *testing.T) {
+		obj := &CreateMessagesRequest{}
+		var fernTestValueExternalMessage *CreateMessagesRequestExternalMessage
+		obj.SetExternalMessage(fernTestValueExternalMessage)
+		assert.Equal(t, fernTestValueExternalMessage, obj.ExternalMessage)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 	t.Run("SetGifs", func(t *testing.T) {
 		obj := &CreateMessagesRequest{}
 		var fernTestValueGifs []*CreateMessagesRequestGifsItem
@@ -226,6 +234,37 @@ func TestSettersMarkExplicitCreateMessagesRequest(t *testing.T) {
 
 		// Act
 		obj.SetEmailAddress(fernTestValueEmailAddress)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetExternalMessage_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateMessagesRequest{}
+		var fernTestValueExternalMessage *CreateMessagesRequestExternalMessage
+
+		// Act
+		obj.SetExternalMessage(fernTestValueExternalMessage)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -2555,6 +2594,201 @@ func TestSettersMarkExplicitCreateMessagesRequestAttachmentsItem(t *testing.T) {
 
 		// Act
 		obj.SetID(fernTestValueID)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+}
+
+func TestSettersCreateMessagesRequestExternalMessage(t *testing.T) {
+	t.Run("SetDesignID", func(t *testing.T) {
+		obj := &CreateMessagesRequestExternalMessage{}
+		var fernTestValueDesignID string
+		obj.SetDesignID(fernTestValueDesignID)
+		assert.Equal(t, fernTestValueDesignID, obj.DesignID)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetMailingAddressID", func(t *testing.T) {
+		obj := &CreateMessagesRequestExternalMessage{}
+		var fernTestValueMailingAddressID string
+		obj.SetMailingAddressID(fernTestValueMailingAddressID)
+		assert.Equal(t, fernTestValueMailingAddressID, obj.MailingAddressID)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetObject", func(t *testing.T) {
+		obj := &CreateMessagesRequestExternalMessage{}
+		var fernTestValueObject CreateMessagesRequestExternalMessageObject
+		obj.SetObject(fernTestValueObject)
+		assert.Equal(t, fernTestValueObject, obj.Object)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+}
+
+func TestGettersCreateMessagesRequestExternalMessage(t *testing.T) {
+	t.Run("GetDesignID", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateMessagesRequestExternalMessage{}
+		var expected string
+		obj.DesignID = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetDesignID(), "getter should return the property value")
+	})
+
+	t.Run("GetDesignID_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CreateMessagesRequestExternalMessage
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetDesignID() // Should return zero value
+	})
+
+	t.Run("GetMailingAddressID", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateMessagesRequestExternalMessage{}
+		var expected string
+		obj.MailingAddressID = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetMailingAddressID(), "getter should return the property value")
+	})
+
+	t.Run("GetMailingAddressID_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CreateMessagesRequestExternalMessage
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetMailingAddressID() // Should return zero value
+	})
+
+	t.Run("GetObject", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateMessagesRequestExternalMessage{}
+		var expected CreateMessagesRequestExternalMessageObject
+		obj.Object = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetObject(), "getter should return the property value")
+	})
+
+	t.Run("GetObject_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CreateMessagesRequestExternalMessage
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetObject() // Should return zero value
+	})
+
+}
+
+func TestSettersMarkExplicitCreateMessagesRequestExternalMessage(t *testing.T) {
+	t.Run("SetDesignID_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateMessagesRequestExternalMessage{}
+		var fernTestValueDesignID string
+
+		// Act
+		obj.SetDesignID(fernTestValueDesignID)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetMailingAddressID_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateMessagesRequestExternalMessage{}
+		var fernTestValueMailingAddressID string
+
+		// Act
+		obj.SetMailingAddressID(fernTestValueMailingAddressID)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetObject_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateMessagesRequestExternalMessage{}
+		var fernTestValueObject CreateMessagesRequestExternalMessageObject
+
+		// Act
+		obj.SetObject(fernTestValueObject)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -6208,6 +6442,39 @@ func TestJSONMarshalingCreateMessagesRequestAttachmentsItem(t *testing.T) {
 	})
 }
 
+func TestJSONMarshalingCreateMessagesRequestExternalMessage(t *testing.T) {
+	t.Run("MarshalUnmarshal", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateMessagesRequestExternalMessage{}
+
+		// Act - Marshal to JSON
+		data, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed")
+		assert.NotNil(t, data, "marshaled data should not be nil")
+		assert.NotEmpty(t, data, "marshaled data should not be empty")
+
+		// Unmarshal back and verify round-trip
+		var unmarshaled CreateMessagesRequestExternalMessage
+		err = json.Unmarshal(data, &unmarshaled)
+		assert.NoError(t, err, "round-trip unmarshal should succeed")
+	})
+
+	t.Run("UnmarshalInvalidJSON", func(t *testing.T) {
+		t.Parallel()
+		var obj CreateMessagesRequestExternalMessage
+		err := json.Unmarshal([]byte(`{invalid json}`), &obj)
+		assert.Error(t, err, "unmarshaling invalid JSON should return an error")
+	})
+
+	t.Run("UnmarshalEmptyObject", func(t *testing.T) {
+		t.Parallel()
+		var obj CreateMessagesRequestExternalMessage
+		err := json.Unmarshal([]byte(`{}`), &obj)
+		assert.NoError(t, err, "unmarshaling empty object should succeed")
+	})
+}
+
 func TestJSONMarshalingCreateMessagesRequestGifsItem(t *testing.T) {
 	t.Run("MarshalUnmarshal", func(t *testing.T) {
 		t.Parallel()
@@ -6920,6 +7187,22 @@ func TestStringCreateMessagesRequestAttachmentsItem(t *testing.T) {
 	})
 }
 
+func TestStringCreateMessagesRequestExternalMessage(t *testing.T) {
+	t.Run("StringMethod", func(t *testing.T) {
+		t.Parallel()
+		obj := &CreateMessagesRequestExternalMessage{}
+		result := obj.String()
+		assert.NotEmpty(t, result, "String() should return a non-empty representation")
+	})
+
+	t.Run("StringMethod_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CreateMessagesRequestExternalMessage
+		result := obj.String()
+		assert.Equal(t, "<nil>", result, "String() should return <nil> for nil receiver")
+	})
+}
+
 func TestStringCreateMessagesRequestGifsItem(t *testing.T) {
 	t.Run("StringMethod", func(t *testing.T) {
 		t.Parallel()
@@ -7141,6 +7424,28 @@ func TestStringUpdateMessagesRequestLinkPreviewsItem(t *testing.T) {
 		var obj *UpdateMessagesRequestLinkPreviewsItem
 		result := obj.String()
 		assert.Equal(t, "<nil>", result, "String() should return <nil> for nil receiver")
+	})
+}
+
+func TestEnumCreateMessagesRequestExternalMessageObject(t *testing.T) {
+	t.Run("NewFromString_handwritten_card", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewCreateMessagesRequestExternalMessageObjectFromString("handwritten_card")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, CreateMessagesRequestExternalMessageObject("handwritten_card"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_Invalid", func(t *testing.T) {
+		_, err := NewCreateMessagesRequestExternalMessageObjectFromString("invalid_value_that_does_not_exist")
+		assert.Error(t, err)
+	})
+
+	t.Run("Ptr", func(t *testing.T) {
+		val, err := NewCreateMessagesRequestExternalMessageObjectFromString("handwritten_card")
+		assert.NoError(t, err)
+		ptr := val.Ptr()
+		assert.NotNil(t, ptr)
+		assert.Equal(t, val, *ptr)
 	})
 }
 
@@ -7467,6 +7772,29 @@ func TestExtraPropertiesCreateMessagesRequestAttachmentsItem(t *testing.T) {
 	t.Run("GetExtraProperties_NilReceiver", func(t *testing.T) {
 		t.Parallel()
 		var obj *CreateMessagesRequestAttachmentsItem
+		extraProps := obj.GetExtraProperties()
+		assert.Nil(t, extraProps, "nil receiver should return nil without panicking")
+	})
+}
+
+func TestExtraPropertiesCreateMessagesRequestExternalMessage(t *testing.T) {
+	t.Run("GetExtraProperties", func(t *testing.T) {
+		t.Parallel()
+		obj := &CreateMessagesRequestExternalMessage{}
+		// Should not panic when calling GetExtraProperties()
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("GetExtraProperties() panicked: %v", r)
+			}
+		}()
+		extraProps := obj.GetExtraProperties()
+		// Result can be nil or an empty/non-empty map
+		_ = extraProps
+	})
+
+	t.Run("GetExtraProperties_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CreateMessagesRequestExternalMessage
 		extraProps := obj.GetExtraProperties()
 		assert.Nil(t, extraProps, "nil receiver should return nil without panicking")
 	})
