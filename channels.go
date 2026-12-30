@@ -301,16 +301,18 @@ var (
 	listChannelsRequestFieldUnread             = big.NewInt(1 << 12)
 	listChannelsRequestFieldPinned             = big.NewInt(1 << 13)
 	listChannelsRequestFieldViewed             = big.NewInt(1 << 14)
-	listChannelsRequestFieldRequested          = big.NewInt(1 << 15)
-	listChannelsRequestFieldHasMessages        = big.NewInt(1 << 16)
-	listChannelsRequestFieldOrder              = big.NewInt(1 << 17)
-	listChannelsRequestFieldIncludeMembers     = big.NewInt(1 << 18)
-	listChannelsRequestFieldIncludeLastMessage = big.NewInt(1 << 19)
-	listChannelsRequestFieldDirection          = big.NewInt(1 << 20)
-	listChannelsRequestFieldIncludeDeleted     = big.NewInt(1 << 21)
-	listChannelsRequestFieldUpdatedAfter       = big.NewInt(1 << 22)
-	listChannelsRequestFieldCreatedBefore      = big.NewInt(1 << 23)
-	listChannelsRequestFieldCreatedAfter       = big.NewInt(1 << 24)
+	listChannelsRequestFieldExperienceID       = big.NewInt(1 << 15)
+	listChannelsRequestFieldJoined             = big.NewInt(1 << 16)
+	listChannelsRequestFieldRequested          = big.NewInt(1 << 17)
+	listChannelsRequestFieldHasMessages        = big.NewInt(1 << 18)
+	listChannelsRequestFieldOrder              = big.NewInt(1 << 19)
+	listChannelsRequestFieldIncludeMembers     = big.NewInt(1 << 20)
+	listChannelsRequestFieldIncludeLastMessage = big.NewInt(1 << 21)
+	listChannelsRequestFieldDirection          = big.NewInt(1 << 22)
+	listChannelsRequestFieldIncludeDeleted     = big.NewInt(1 << 23)
+	listChannelsRequestFieldUpdatedAfter       = big.NewInt(1 << 24)
+	listChannelsRequestFieldCreatedBefore      = big.NewInt(1 << 25)
+	listChannelsRequestFieldCreatedAfter       = big.NewInt(1 << 26)
 )
 
 type ListChannelsRequest struct {
@@ -344,6 +346,10 @@ type ListChannelsRequest struct {
 	Pinned *bool `json:"-" url:"pinned,omitempty"`
 	// `true` returns community channels you have opened; `false` returns those you never have. Requires authenticating as a user.
 	Viewed *bool `json:"-" url:"viewed,omitempty"`
+	// Pass an experience ID prefixed `exp_` for one experience, `not_null` for any channel with an experience, or `null` for channels without one. Omit to return both.
+	ExperienceID *string `json:"-" url:"experience_id,omitempty"`
+	// `true` returns channels where you have an active, accepted channel membership. `false` returns other channels you can access. Access through an experience or an account alone does not count. Requires authenticating as a user.
+	Joined *bool `json:"-" url:"joined,omitempty"`
 	// `true` returns your pending direct-message requests; `false` returns your accepted private channels. Requires `private` in `kind` and authenticating as a user. With `support` also in `kind`, `false` keeps support channels and `true` returns only pending requests.
 	Requested *bool `json:"-" url:"requested,omitempty"`
 	// `true` returns channels with a cached `last_message_at` timestamp. `false` returns channels without one. Omit to return both. Deleted or moderated messages may leave a timestamp. Pending messages may not set one.
@@ -358,7 +364,7 @@ type ListChannelsRequest struct {
 	Direction *ListChannelsRequestDirection `json:"-" url:"direction,omitempty"`
 	// Include redacted entries for deleted channels and your removed memberships. Use deleted_at to remove these channels from your cache.
 	IncludeDeleted *bool `json:"-" url:"include_deleted,omitempty"`
-	// Return channels where the channel or your membership changed at or after this ISO 8601 timestamp. Cannot be more than one hour old, including on subsequent pages. For older changes, reload channels without updated_after. Results use ascending synchronized_at order. Cannot be combined with order, direction, query, status, awaiting_reply, unread, pinned, viewed, requested, has_messages, created_before, or created_after.
+	// Return channels where the channel or your membership changed at or after this ISO 8601 timestamp. Cannot be more than one hour old, including on subsequent pages. For older changes, reload channels without updated_after. Results use ascending synchronized_at order. Cannot be combined with order, direction, query, status, awaiting_reply, unread, pinned, viewed, requested, has_messages, experience_id, joined, created_before, or created_after.
 	UpdatedAfter *string `json:"-" url:"updated_after,omitempty"`
 	// Return only channels created before this ISO 8601 timestamp.
 	CreatedBefore *string `json:"-" url:"created_before,omitempty"`
@@ -481,6 +487,20 @@ func (l *ListChannelsRequest) SetPinned(pinned *bool) {
 func (l *ListChannelsRequest) SetViewed(viewed *bool) {
 	l.Viewed = viewed
 	l.require(listChannelsRequestFieldViewed)
+}
+
+// SetExperienceID sets the ExperienceID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *ListChannelsRequest) SetExperienceID(experienceID *string) {
+	l.ExperienceID = experienceID
+	l.require(listChannelsRequestFieldExperienceID)
+}
+
+// SetJoined sets the Joined field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *ListChannelsRequest) SetJoined(joined *bool) {
+	l.Joined = joined
+	l.require(listChannelsRequestFieldJoined)
 }
 
 // SetRequested sets the Requested field and marks it as non-optional;
