@@ -10,6 +10,125 @@ import (
 )
 
 var (
+	createMailingAddressesRequestFieldCity       = big.NewInt(1 << 0)
+	createMailingAddressesRequestFieldCountry    = big.NewInt(1 << 1)
+	createMailingAddressesRequestFieldLine1      = big.NewInt(1 << 2)
+	createMailingAddressesRequestFieldLine2      = big.NewInt(1 << 3)
+	createMailingAddressesRequestFieldMemberID   = big.NewInt(1 << 4)
+	createMailingAddressesRequestFieldName       = big.NewInt(1 << 5)
+	createMailingAddressesRequestFieldPostalCode = big.NewInt(1 << 6)
+	createMailingAddressesRequestFieldState      = big.NewInt(1 << 7)
+)
+
+type CreateMailingAddressesRequest struct {
+	// City name.
+	City string `json:"city" url:"-"`
+	// ISO 3166-1 alpha-2 country code, such as `US`.
+	Country string `json:"country" url:"-"`
+	// First line of the street address.
+	Line1 string `json:"line1" url:"-"`
+	// Second line of the street address, such as an apartment or suite.
+	Line2 *string `json:"line2,omitempty" url:"-"`
+	// The member the address is for, prefixed `mber_`.
+	MemberID string `json:"member_id" url:"-"`
+	// The recipient's full name.
+	Name *string `json:"name,omitempty" url:"-"`
+	// Postal or ZIP code. Required in countries that use one.
+	PostalCode *string `json:"postal_code,omitempty" url:"-"`
+	// State, province, or region code, such as `CA`.
+	State *string `json:"state,omitempty" url:"-"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+}
+
+func (c *CreateMailingAddressesRequest) require(field *big.Int) {
+	next := new(big.Int)
+	if c.explicitFields != nil {
+		next.Set(c.explicitFields)
+	}
+	next.Or(next, field)
+	c.explicitFields = next
+}
+
+// SetCity sets the City field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateMailingAddressesRequest) SetCity(city string) {
+	c.City = city
+	c.require(createMailingAddressesRequestFieldCity)
+}
+
+// SetCountry sets the Country field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateMailingAddressesRequest) SetCountry(country string) {
+	c.Country = country
+	c.require(createMailingAddressesRequestFieldCountry)
+}
+
+// SetLine1 sets the Line1 field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateMailingAddressesRequest) SetLine1(line1 string) {
+	c.Line1 = line1
+	c.require(createMailingAddressesRequestFieldLine1)
+}
+
+// SetLine2 sets the Line2 field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateMailingAddressesRequest) SetLine2(line2 *string) {
+	c.Line2 = line2
+	c.require(createMailingAddressesRequestFieldLine2)
+}
+
+// SetMemberID sets the MemberID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateMailingAddressesRequest) SetMemberID(memberID string) {
+	c.MemberID = memberID
+	c.require(createMailingAddressesRequestFieldMemberID)
+}
+
+// SetName sets the Name field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateMailingAddressesRequest) SetName(name *string) {
+	c.Name = name
+	c.require(createMailingAddressesRequestFieldName)
+}
+
+// SetPostalCode sets the PostalCode field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateMailingAddressesRequest) SetPostalCode(postalCode *string) {
+	c.PostalCode = postalCode
+	c.require(createMailingAddressesRequestFieldPostalCode)
+}
+
+// SetState sets the State field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateMailingAddressesRequest) SetState(state *string) {
+	c.State = state
+	c.require(createMailingAddressesRequestFieldState)
+}
+
+func (c *CreateMailingAddressesRequest) UnmarshalJSON(data []byte) error {
+	type unmarshaler CreateMailingAddressesRequest
+	var body unmarshaler
+	if err := json.Unmarshal(data, &body); err != nil {
+		return err
+	}
+	*c = CreateMailingAddressesRequest(body)
+	return nil
+}
+
+func (c *CreateMailingAddressesRequest) MarshalJSON() ([]byte, error) {
+	type embed CreateMailingAddressesRequest
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*c),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, c.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+var (
 	listMailingAddressesRequestFieldMemberID = big.NewInt(1 << 0)
 	listMailingAddressesRequestFieldFirst    = big.NewInt(1 << 1)
 	listMailingAddressesRequestFieldAfter    = big.NewInt(1 << 2)

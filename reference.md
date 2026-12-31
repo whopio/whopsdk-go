@@ -28401,6 +28401,125 @@ client.MailingAddresses.List(
 </dl>
 </details>
 
+<details><summary><code>client.MailingAddresses.Create(request) -> *whopsdk.MailingAddress</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Adds a mailing address for a member of an account. The address is separate from the ones the member saved, which do not change. It comes first in the member's mailing addresses. If the same address was already added and the caller can list the member's addresses, that address is returned.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```go
+request := &whopsdk.CreateMailingAddressesRequest{
+    City: "San Francisco",
+    Country: "US",
+    Line1: "500 Howard St",
+    MemberID: "mber_xxxxxxxxxxxxx",
+}
+client.MailingAddresses.Create(
+    context.TODO(),
+    request,
+)
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**city:** `string` — City name.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**country:** `string` — ISO 3166-1 alpha-2 country code, such as `US`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**line1:** `string` — First line of the street address.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**line2:** `*string` — Second line of the street address, such as an apartment or suite.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**memberID:** `string` — The member the address is for, prefixed `mber_`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**name:** `*string` — The recipient's full name.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**postalCode:** `*string` — Postal or ZIP code. Required in countries that use one.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**state:** `*string` — State, province, or region code, such as `CA`.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 ## Media
 <details><summary><code>client.Media.Generate(request) -> *whopsdk.MediaAsset</code></summary>
 <dl>

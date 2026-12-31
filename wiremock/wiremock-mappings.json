@@ -10686,6 +10686,37 @@
       "postServeActions": []
     },
     {
+      "id": "575b1792-4f82-453f-ada2-cbebf54221ee",
+      "name": "Create mailing address - default",
+      "request": {
+        "urlPathTemplate": "/mailing_addresses",
+        "method": "POST",
+        "headers": {
+          "Authorization": {
+            "matches": "Bearer .+"
+          }
+        }
+      },
+      "response": {
+        "status": 201,
+        "body": "{\n  \"city\": \"New York\",\n  \"country\": \"US\",\n  \"created_at\": \"2026-01-01T12:00:00.000Z\",\n  \"id\": \"ma_xxxxxxxxxxxxxx\",\n  \"line1\": \"123 Main St\",\n  \"line2\": \"Apt 3\",\n  \"name\": \"Marcus Webb\",\n  \"phone\": \"+xxxxxxxxxxx\",\n  \"postal_code\": \"10001\",\n  \"state\": \"NY\",\n  \"updated_at\": \"2026-01-01T12:00:00.000Z\"\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "575b1792-4f82-453f-ada2-cbebf54221ee",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
       "id": "cc1003e4-e7f3-4df5-b4a2-ee9d7ce9b5fd",
       "name": "Generate Media Asset - default",
       "request": {
@@ -20851,6 +20882,6 @@
     }
   ],
   "meta": {
-    "total": 583
+    "total": 584
   }
 }

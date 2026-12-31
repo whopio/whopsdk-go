@@ -118,3 +118,33 @@ func (c *Client) List(
 	)
 	return pager.GetPage(ctx, request.After)
 }
+
+// Adds a mailing address for a member of an account. The address is separate from the ones the member saved, which do not change. It comes first in the member's mailing addresses. If the same address was already added and the caller can list the member's addresses, that address is returned.
+//
+// Example:
+//
+//	request := &whopsdk.CreateMailingAddressesRequest{
+//	    City: "San Francisco",
+//	    Country: "US",
+//	    Line1: "500 Howard St",
+//	    MemberID: "mber_xxxxxxxxxxxxx",
+//	}
+//	client.MailingAddresses.Create(
+//	    context.TODO(),
+//	    request,
+//	)
+func (c *Client) Create(
+	ctx context.Context,
+	request *whopsdk.CreateMailingAddressesRequest,
+	opts ...option.RequestOption,
+) (*whopsdk.MailingAddress, error) {
+	response, err := c.WithRawResponse.Create(
+		ctx,
+		request,
+		opts...,
+	)
+	if err != nil {
+		return nil, err
+	}
+	return response.Body, nil
+}

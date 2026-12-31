@@ -100,3 +100,32 @@ func TestMailingAddressesListWithWireMock(
 	require.NoError(t, invocationErr, "Client method call should succeed")
 	VerifyRequestCount(t, "TestMailingAddressesListWithWireMock", "GET", "/mailing_addresses", nil, 1)
 }
+
+func TestMailingAddressesCreateWithWireMock(
+	t *testing.T,
+) {
+	WireMockBaseURL := os.Getenv("WIREMOCK_URL")
+	if WireMockBaseURL == "" {
+		WireMockBaseURL = "http://localhost:8080"
+	}
+	client := client.NewWhop(
+		option.WithBaseURL(WireMockBaseURL),
+		option.WithToken("test-token"),
+	)
+	request := &whopsdk.CreateMailingAddressesRequest{
+		City:     "San Francisco",
+		Country:  "US",
+		Line1:    "500 Howard St",
+		MemberID: "mber_xxxxxxxxxxxxx",
+	}
+	_, invocationErr := client.MailingAddresses.Create(
+		context.TODO(),
+		request,
+		option.WithHTTPHeader(
+			http.Header{"X-Test-Id": []string{"TestMailingAddressesCreateWithWireMock"}},
+		),
+	)
+
+	require.NoError(t, invocationErr, "Client method call should succeed")
+	VerifyRequestCount(t, "TestMailingAddressesCreateWithWireMock", "POST", "/mailing_addresses", nil, 1)
+}
