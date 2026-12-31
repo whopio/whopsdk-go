@@ -1092,6 +1092,7 @@ const (
 	PaymentRuleConditionFieldCardBrand         PaymentRuleConditionField = "card_brand"
 	PaymentRuleConditionFieldCardFunding       PaymentRuleConditionField = "card_funding"
 	PaymentRuleConditionFieldCardBin           PaymentRuleConditionField = "card_bin"
+	PaymentRuleConditionFieldCardCurrencyMatch PaymentRuleConditionField = "card_currency_match"
 	PaymentRuleConditionFieldBillingCountry    PaymentRuleConditionField = "billing_country"
 	PaymentRuleConditionFieldBillingPostalCode PaymentRuleConditionField = "billing_postal_code"
 	PaymentRuleConditionFieldBillingCity       PaymentRuleConditionField = "billing_city"
@@ -1119,6 +1120,8 @@ func NewPaymentRuleConditionFieldFromString(s string) (PaymentRuleConditionField
 		return PaymentRuleConditionFieldCardFunding, nil
 	case "card_bin":
 		return PaymentRuleConditionFieldCardBin, nil
+	case "card_currency_match":
+		return PaymentRuleConditionFieldCardCurrencyMatch, nil
 	case "billing_country":
 		return PaymentRuleConditionFieldBillingCountry, nil
 	case "billing_postal_code":
@@ -1203,7 +1206,7 @@ func (p PaymentRuleConditionOperator) Ptr() *PaymentRuleConditionOperator {
 	return &p
 }
 
-// The value to compare against. `risk_score` takes a whole number from 0 to 100, and `amount_in_usd` a number of at least 0. The `in` and `not_in` operators take an array of strings. Other fields take a string. `cvv_check` and `avs_check` take the bank's result for a card the buyer types in. `avs_check` is the address verification result for the billing postal code and street address. `PASS` means the detail matched and `FAIL` means it did not match. `UNAVAILABLE` means the bank could not check it and `UNCHECKED` means the bank did not check it. On `avs_check`, `PASS` means every checked part of the address matched and `FAIL` means none matched. `PARTIAL` means the postal code or the street address matched and the other did not. A condition on `FAIL` does not match the other results, so use `in` to match several results.
+// The value to compare against. `risk_score` takes a whole number from 0 to 100, and `amount_in_usd` a number of at least 0. The `in` and `not_in` operators take an array of strings. Other fields take a string. A condition never matches a payment that has no value for its field, even with `neq` or `not_in`. `card_currency_match` compares the issuing bank's currency with the checkout currency, and takes `match` or `mismatch`. It is rolling out to some accounts. It has no value for a wallet such as Apple Pay or when the issuing bank's currency is not known. Most older saved cards have no currency, so it won't match them. `cvv_check` and `avs_check` take the bank's result for a card the buyer types in. `avs_check` is the address verification result for the billing postal code and street address. `PASS` means the detail matched and `FAIL` means it did not match. `UNAVAILABLE` means the bank could not check it and `UNCHECKED` means the bank did not check it. On `avs_check`, `PASS` means every checked part of the address matched and `FAIL` means none matched. `PARTIAL` means the postal code or the street address matched and the other did not. A condition on `FAIL` does not match the other results, so use `in` to match several results.
 type PaymentRuleConditionValue struct {
 	Double     float64
 	String     string
@@ -1629,6 +1632,7 @@ const (
 	PaymentRuleFieldFieldCardBrand         PaymentRuleFieldField = "card_brand"
 	PaymentRuleFieldFieldCardFunding       PaymentRuleFieldField = "card_funding"
 	PaymentRuleFieldFieldCardBin           PaymentRuleFieldField = "card_bin"
+	PaymentRuleFieldFieldCardCurrencyMatch PaymentRuleFieldField = "card_currency_match"
 	PaymentRuleFieldFieldBillingCountry    PaymentRuleFieldField = "billing_country"
 	PaymentRuleFieldFieldBillingPostalCode PaymentRuleFieldField = "billing_postal_code"
 	PaymentRuleFieldFieldBillingCity       PaymentRuleFieldField = "billing_city"
@@ -1656,6 +1660,8 @@ func NewPaymentRuleFieldFieldFromString(s string) (PaymentRuleFieldField, error)
 		return PaymentRuleFieldFieldCardFunding, nil
 	case "card_bin":
 		return PaymentRuleFieldFieldCardBin, nil
+	case "card_currency_match":
+		return PaymentRuleFieldFieldCardCurrencyMatch, nil
 	case "billing_country":
 		return PaymentRuleFieldFieldBillingCountry, nil
 	case "billing_postal_code":
@@ -2165,6 +2171,7 @@ const (
 	CreatePaymentRulesRequestConditionsAllItemFieldCardBrand         CreatePaymentRulesRequestConditionsAllItemField = "card_brand"
 	CreatePaymentRulesRequestConditionsAllItemFieldCardFunding       CreatePaymentRulesRequestConditionsAllItemField = "card_funding"
 	CreatePaymentRulesRequestConditionsAllItemFieldCardBin           CreatePaymentRulesRequestConditionsAllItemField = "card_bin"
+	CreatePaymentRulesRequestConditionsAllItemFieldCardCurrencyMatch CreatePaymentRulesRequestConditionsAllItemField = "card_currency_match"
 	CreatePaymentRulesRequestConditionsAllItemFieldBillingCountry    CreatePaymentRulesRequestConditionsAllItemField = "billing_country"
 	CreatePaymentRulesRequestConditionsAllItemFieldBillingPostalCode CreatePaymentRulesRequestConditionsAllItemField = "billing_postal_code"
 	CreatePaymentRulesRequestConditionsAllItemFieldBillingCity       CreatePaymentRulesRequestConditionsAllItemField = "billing_city"
@@ -2192,6 +2199,8 @@ func NewCreatePaymentRulesRequestConditionsAllItemFieldFromString(s string) (Cre
 		return CreatePaymentRulesRequestConditionsAllItemFieldCardFunding, nil
 	case "card_bin":
 		return CreatePaymentRulesRequestConditionsAllItemFieldCardBin, nil
+	case "card_currency_match":
+		return CreatePaymentRulesRequestConditionsAllItemFieldCardCurrencyMatch, nil
 	case "billing_country":
 		return CreatePaymentRulesRequestConditionsAllItemFieldBillingCountry, nil
 	case "billing_postal_code":
@@ -3114,6 +3123,7 @@ const (
 	ReplacePaymentRulesRequestConditionsAllItemFieldCardBrand         ReplacePaymentRulesRequestConditionsAllItemField = "card_brand"
 	ReplacePaymentRulesRequestConditionsAllItemFieldCardFunding       ReplacePaymentRulesRequestConditionsAllItemField = "card_funding"
 	ReplacePaymentRulesRequestConditionsAllItemFieldCardBin           ReplacePaymentRulesRequestConditionsAllItemField = "card_bin"
+	ReplacePaymentRulesRequestConditionsAllItemFieldCardCurrencyMatch ReplacePaymentRulesRequestConditionsAllItemField = "card_currency_match"
 	ReplacePaymentRulesRequestConditionsAllItemFieldBillingCountry    ReplacePaymentRulesRequestConditionsAllItemField = "billing_country"
 	ReplacePaymentRulesRequestConditionsAllItemFieldBillingPostalCode ReplacePaymentRulesRequestConditionsAllItemField = "billing_postal_code"
 	ReplacePaymentRulesRequestConditionsAllItemFieldBillingCity       ReplacePaymentRulesRequestConditionsAllItemField = "billing_city"
@@ -3141,6 +3151,8 @@ func NewReplacePaymentRulesRequestConditionsAllItemFieldFromString(s string) (Re
 		return ReplacePaymentRulesRequestConditionsAllItemFieldCardFunding, nil
 	case "card_bin":
 		return ReplacePaymentRulesRequestConditionsAllItemFieldCardBin, nil
+	case "card_currency_match":
+		return ReplacePaymentRulesRequestConditionsAllItemFieldCardCurrencyMatch, nil
 	case "billing_country":
 		return ReplacePaymentRulesRequestConditionsAllItemFieldBillingCountry, nil
 	case "billing_postal_code":

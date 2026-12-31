@@ -5628,6 +5628,13 @@ func TestEnumCreatePaymentRulesRequestConditionsAllItemField(t *testing.T) {
 		assert.Equal(t, CreatePaymentRulesRequestConditionsAllItemField("card_bin"), val, "enum value should match expected wire value")
 	})
 
+	t.Run("NewFromString_card_currency_match", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewCreatePaymentRulesRequestConditionsAllItemFieldFromString("card_currency_match")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, CreatePaymentRulesRequestConditionsAllItemField("card_currency_match"), val, "enum value should match expected wire value")
+	})
+
 	t.Run("NewFromString_billing_country", func(t *testing.T) {
 		t.Parallel()
 		val, err := NewCreatePaymentRulesRequestConditionsAllItemFieldFromString("billing_country")
@@ -6034,6 +6041,13 @@ func TestEnumPaymentRuleConditionField(t *testing.T) {
 		assert.Equal(t, PaymentRuleConditionField("card_bin"), val, "enum value should match expected wire value")
 	})
 
+	t.Run("NewFromString_card_currency_match", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewPaymentRuleConditionFieldFromString("card_currency_match")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, PaymentRuleConditionField("card_currency_match"), val, "enum value should match expected wire value")
+	})
+
 	t.Run("NewFromString_billing_country", func(t *testing.T) {
 		t.Parallel()
 		val, err := NewPaymentRuleConditionFieldFromString("billing_country")
@@ -6308,6 +6322,13 @@ func TestEnumPaymentRuleFieldField(t *testing.T) {
 		val, err := NewPaymentRuleFieldFieldFromString("card_bin")
 		assert.NoError(t, err, "valid enum value should not return error")
 		assert.Equal(t, PaymentRuleFieldField("card_bin"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_card_currency_match", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewPaymentRuleFieldFieldFromString("card_currency_match")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, PaymentRuleFieldField("card_currency_match"), val, "enum value should match expected wire value")
 	})
 
 	t.Run("NewFromString_billing_country", func(t *testing.T) {
@@ -6685,6 +6706,13 @@ func TestEnumReplacePaymentRulesRequestConditionsAllItemField(t *testing.T) {
 		val, err := NewReplacePaymentRulesRequestConditionsAllItemFieldFromString("card_bin")
 		assert.NoError(t, err, "valid enum value should not return error")
 		assert.Equal(t, ReplacePaymentRulesRequestConditionsAllItemField("card_bin"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_card_currency_match", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewReplacePaymentRulesRequestConditionsAllItemFieldFromString("card_currency_match")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ReplacePaymentRulesRequestConditionsAllItemField("card_currency_match"), val, "enum value should match expected wire value")
 	})
 
 	t.Run("NewFromString_billing_country", func(t *testing.T) {
