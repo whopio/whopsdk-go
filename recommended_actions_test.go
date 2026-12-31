@@ -10744,13 +10744,6 @@ func TestEnumRecommendedActionType(t *testing.T) {
 		assert.Equal(t, RecommendedActionType("launch_static_ad_campaign"), val, "enum value should match expected wire value")
 	})
 
-	t.Run("NewFromString_refresh_ad_creative", func(t *testing.T) {
-		t.Parallel()
-		val, err := NewRecommendedActionTypeFromString("refresh_ad_creative")
-		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, RecommendedActionType("refresh_ad_creative"), val, "enum value should match expected wire value")
-	})
-
 	t.Run("NewFromString_create_ad_variation", func(t *testing.T) {
 		t.Parallel()
 		val, err := NewRecommendedActionTypeFromString("create_ad_variation")

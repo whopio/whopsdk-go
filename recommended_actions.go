@@ -3487,7 +3487,6 @@ const (
 	RecommendedActionTypeTestBrandedCheckout                 RecommendedActionType = "test_branded_checkout"
 	RecommendedActionTypeCreateAndLaunchAdCampaign           RecommendedActionType = "create_and_launch_ad_campaign"
 	RecommendedActionTypeLaunchStaticAdCampaign              RecommendedActionType = "launch_static_ad_campaign"
-	RecommendedActionTypeRefreshAdCreative                   RecommendedActionType = "refresh_ad_creative"
 	RecommendedActionTypeCreateAdVariation                   RecommendedActionType = "create_ad_variation"
 	RecommendedActionTypeChangeAdConversionEvent             RecommendedActionType = "change_ad_conversion_event"
 )
@@ -3582,8 +3581,6 @@ func NewRecommendedActionTypeFromString(s string) (RecommendedActionType, error)
 		return RecommendedActionTypeCreateAndLaunchAdCampaign, nil
 	case "launch_static_ad_campaign":
 		return RecommendedActionTypeLaunchStaticAdCampaign, nil
-	case "refresh_ad_creative":
-		return RecommendedActionTypeRefreshAdCreative, nil
 	case "create_ad_variation":
 		return RecommendedActionTypeCreateAdVariation, nil
 	case "change_ad_conversion_event":
