@@ -351,7 +351,7 @@ type ListProductsRequest struct {
 	PriceMinimum *float64 `json:"-" url:"price_minimum,omitempty"`
 	// Only return products whose advertised buyable variant has a displayed price of at most this amount. Recurring variants use renewal price. On an account list, needs the `access_pass:basic:read` permission.
 	PriceMaximum *float64 `json:"-" url:"price_maximum,omitempty"`
-	// Filter to only products matching these visibility states. Ignored on the public marketplace list, which only returns visible products. Without the `access_pass:basic:read` permission on the account, only `visible` matches anything.
+	// Filter to only products matching these visibility states: `visible`, `hidden`, `archived` or `quick_link`. Ignored on the public marketplace list, which only returns visible products. Without the `access_pass:basic:read` permission on the account, only `visible` matches anything.
 	Visibilities []*string `json:"-" url:"visibilities,omitempty"`
 	// Filter to only products matching these types.
 	AccessPassTypes []*string `json:"-" url:"access_pass_types,omitempty"`

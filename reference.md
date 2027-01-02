@@ -39848,7 +39848,7 @@ client.Products.List(
 <dl>
 <dd>
 
-**visibilities:** `*string` — Filter to only products matching these visibility states. Ignored on the public marketplace list, which only returns visible products. Without the `access_pass:basic:read` permission on the account, only `visible` matches anything.
+**visibilities:** `*string` — Filter to only products matching these visibility states: `visible`, `hidden`, `archived` or `quick_link`. Ignored on the public marketplace list, which only returns visible products. Without the `access_pass:basic:read` permission on the account, only `visible` matches anything.
     
 </dd>
 </dl>
@@ -48731,7 +48731,7 @@ client.Variants.List(
 <dl>
 <dd>
 
-**visibilities:** `*string` — Filter to only variants matching these visibility states.
+**visibilities:** `*string` — Filter to only variants matching these visibility states: `visible`, `hidden`, `archived` or `quick_link`.
     
 </dd>
 </dl>

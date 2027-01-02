@@ -495,7 +495,7 @@ type ListVariantsRequest struct {
 	Order *ListVariantsRequestOrder `json:"-" url:"order,omitempty"`
 	// Filter to only variants matching these release methods.
 	ReleaseMethods []*string `json:"-" url:"release_methods,omitempty"`
-	// Filter to only variants matching these visibility states.
+	// Filter to only variants matching these visibility states: `visible`, `hidden`, `archived` or `quick_link`.
 	Visibilities []*string `json:"-" url:"visibilities,omitempty"`
 	// Filter to only variants matching these billing types.
 	BillingTypes []*string `json:"-" url:"billing_types,omitempty"`
