@@ -641,67 +641,70 @@ var (
 	adGroupFieldBudgetType                   = big.NewInt(1 << 8)
 	adGroupFieldClickThroughRate             = big.NewInt(1 << 9)
 	adGroupFieldClicks                       = big.NewInt(1 << 10)
-	adGroupFieldCompletedRegistrationValue   = big.NewInt(1 << 11)
-	adGroupFieldCompletedRegistrations       = big.NewInt(1 << 12)
-	adGroupFieldContactValue                 = big.NewInt(1 << 13)
-	adGroupFieldContacts                     = big.NewInt(1 << 14)
-	adGroupFieldConversionEvent              = big.NewInt(1 << 15)
-	adGroupFieldCostPerAddedToCart           = big.NewInt(1 << 16)
-	adGroupFieldCostPerClick                 = big.NewInt(1 << 17)
-	adGroupFieldCostPerCompletedRegistration = big.NewInt(1 << 18)
-	adGroupFieldCostPerContact               = big.NewInt(1 << 19)
-	adGroupFieldCostPerLead                  = big.NewInt(1 << 20)
-	adGroupFieldCostPerMille                 = big.NewInt(1 << 21)
-	adGroupFieldCostPerPurchase              = big.NewInt(1 << 22)
-	adGroupFieldCostPerResult                = big.NewInt(1 << 23)
-	adGroupFieldCostPerSchedule              = big.NewInt(1 << 24)
-	adGroupFieldCostPerSubmittedApplication  = big.NewInt(1 << 25)
-	adGroupFieldCostPerUniqueClick           = big.NewInt(1 << 26)
-	adGroupFieldCostPerViewedContent         = big.NewInt(1 << 27)
-	adGroupFieldCreatedAt                    = big.NewInt(1 << 28)
-	adGroupFieldCustomConversions            = big.NewInt(1 << 29)
-	adGroupFieldCustomEventCounts            = big.NewInt(1 << 30)
-	adGroupFieldCustomEventValues            = big.NewInt(1 << 31)
-	adGroupFieldDeliverySchedule             = big.NewInt(1 << 32)
-	adGroupFieldDeliveryStatus               = big.NewInt(1 << 33)
-	adGroupFieldDemographics                 = big.NewInt(1 << 34)
-	adGroupFieldDesiredCostPerResult         = big.NewInt(1 << 35)
-	adGroupFieldDevices                      = big.NewInt(1 << 36)
-	adGroupFieldEndsAt                       = big.NewInt(1 << 37)
-	adGroupFieldFrequency                    = big.NewInt(1 << 38)
-	adGroupFieldID                           = big.NewInt(1 << 39)
-	adGroupFieldImpressions                  = big.NewInt(1 << 40)
-	adGroupFieldIssues                       = big.NewInt(1 << 41)
-	adGroupFieldKeywords                     = big.NewInt(1 << 42)
-	adGroupFieldLanguages                    = big.NewInt(1 << 43)
-	adGroupFieldLeadValue                    = big.NewInt(1 << 44)
-	adGroupFieldLeads                        = big.NewInt(1 << 45)
-	adGroupFieldLearningProgress             = big.NewInt(1 << 46)
-	adGroupFieldLinkClicks                   = big.NewInt(1 << 47)
-	adGroupFieldMedium                       = big.NewInt(1 << 48)
-	adGroupFieldNextScheduleChangeAt         = big.NewInt(1 << 49)
-	adGroupFieldPurchaseValue                = big.NewInt(1 << 50)
-	adGroupFieldPurchases                    = big.NewInt(1 << 51)
-	adGroupFieldReach                        = big.NewInt(1 << 52)
-	adGroupFieldRegions                      = big.NewInt(1 << 53)
-	adGroupFieldResultEvent                  = big.NewInt(1 << 54)
-	adGroupFieldResultEventName              = big.NewInt(1 << 55)
-	adGroupFieldResults                      = big.NewInt(1 << 56)
-	adGroupFieldReturnOnAdSpend              = big.NewInt(1 << 57)
-	adGroupFieldScheduleValue                = big.NewInt(1 << 58)
-	adGroupFieldSchedules                    = big.NewInt(1 << 59)
-	adGroupFieldSpend                        = big.NewInt(1 << 60)
-	adGroupFieldSpendCurrency                = big.NewInt(1 << 61)
-	adGroupFieldStartsAt                     = big.NewInt(1 << 62)
-	adGroupFieldStatus                       = big.NewInt(0).Lsh(big.NewInt(1), 63)
-	adGroupFieldSubmittedApplicationValue    = big.NewInt(0).Lsh(big.NewInt(1), 64)
-	adGroupFieldSubmittedApplications        = big.NewInt(0).Lsh(big.NewInt(1), 65)
-	adGroupFieldTitle                        = big.NewInt(0).Lsh(big.NewInt(1), 66)
-	adGroupFieldUniqueClickThroughRate       = big.NewInt(0).Lsh(big.NewInt(1), 67)
-	adGroupFieldUniqueClicks                 = big.NewInt(0).Lsh(big.NewInt(1), 68)
-	adGroupFieldUpdatedAt                    = big.NewInt(0).Lsh(big.NewInt(1), 69)
-	adGroupFieldViewedContentValue           = big.NewInt(0).Lsh(big.NewInt(1), 70)
-	adGroupFieldViewedContents               = big.NewInt(0).Lsh(big.NewInt(1), 71)
+	adGroupFieldComments                     = big.NewInt(1 << 11)
+	adGroupFieldCompletedRegistrationValue   = big.NewInt(1 << 12)
+	adGroupFieldCompletedRegistrations       = big.NewInt(1 << 13)
+	adGroupFieldContactValue                 = big.NewInt(1 << 14)
+	adGroupFieldContacts                     = big.NewInt(1 << 15)
+	adGroupFieldConversionEvent              = big.NewInt(1 << 16)
+	adGroupFieldCostPerAddedToCart           = big.NewInt(1 << 17)
+	adGroupFieldCostPerClick                 = big.NewInt(1 << 18)
+	adGroupFieldCostPerCompletedRegistration = big.NewInt(1 << 19)
+	adGroupFieldCostPerContact               = big.NewInt(1 << 20)
+	adGroupFieldCostPerLead                  = big.NewInt(1 << 21)
+	adGroupFieldCostPerMille                 = big.NewInt(1 << 22)
+	adGroupFieldCostPerPurchase              = big.NewInt(1 << 23)
+	adGroupFieldCostPerResult                = big.NewInt(1 << 24)
+	adGroupFieldCostPerSchedule              = big.NewInt(1 << 25)
+	adGroupFieldCostPerSubmittedApplication  = big.NewInt(1 << 26)
+	adGroupFieldCostPerUniqueClick           = big.NewInt(1 << 27)
+	adGroupFieldCostPerViewedContent         = big.NewInt(1 << 28)
+	adGroupFieldCreatedAt                    = big.NewInt(1 << 29)
+	adGroupFieldCustomConversions            = big.NewInt(1 << 30)
+	adGroupFieldCustomEventCounts            = big.NewInt(1 << 31)
+	adGroupFieldCustomEventValues            = big.NewInt(1 << 32)
+	adGroupFieldDeliverySchedule             = big.NewInt(1 << 33)
+	adGroupFieldDeliveryStatus               = big.NewInt(1 << 34)
+	adGroupFieldDemographics                 = big.NewInt(1 << 35)
+	adGroupFieldDesiredCostPerResult         = big.NewInt(1 << 36)
+	adGroupFieldDevices                      = big.NewInt(1 << 37)
+	adGroupFieldEndsAt                       = big.NewInt(1 << 38)
+	adGroupFieldFrequency                    = big.NewInt(1 << 39)
+	adGroupFieldID                           = big.NewInt(1 << 40)
+	adGroupFieldImpressions                  = big.NewInt(1 << 41)
+	adGroupFieldIssues                       = big.NewInt(1 << 42)
+	adGroupFieldKeywords                     = big.NewInt(1 << 43)
+	adGroupFieldLanguages                    = big.NewInt(1 << 44)
+	adGroupFieldLeadValue                    = big.NewInt(1 << 45)
+	adGroupFieldLeads                        = big.NewInt(1 << 46)
+	adGroupFieldLearningProgress             = big.NewInt(1 << 47)
+	adGroupFieldLikes                        = big.NewInt(1 << 48)
+	adGroupFieldLinkClicks                   = big.NewInt(1 << 49)
+	adGroupFieldMedium                       = big.NewInt(1 << 50)
+	adGroupFieldNextScheduleChangeAt         = big.NewInt(1 << 51)
+	adGroupFieldPurchaseValue                = big.NewInt(1 << 52)
+	adGroupFieldPurchases                    = big.NewInt(1 << 53)
+	adGroupFieldReach                        = big.NewInt(1 << 54)
+	adGroupFieldRegions                      = big.NewInt(1 << 55)
+	adGroupFieldResultEvent                  = big.NewInt(1 << 56)
+	adGroupFieldResultEventName              = big.NewInt(1 << 57)
+	adGroupFieldResults                      = big.NewInt(1 << 58)
+	adGroupFieldReturnOnAdSpend              = big.NewInt(1 << 59)
+	adGroupFieldScheduleValue                = big.NewInt(1 << 60)
+	adGroupFieldSchedules                    = big.NewInt(1 << 61)
+	adGroupFieldShares                       = big.NewInt(1 << 62)
+	adGroupFieldSpend                        = big.NewInt(0).Lsh(big.NewInt(1), 63)
+	adGroupFieldSpendCurrency                = big.NewInt(0).Lsh(big.NewInt(1), 64)
+	adGroupFieldStartsAt                     = big.NewInt(0).Lsh(big.NewInt(1), 65)
+	adGroupFieldStatus                       = big.NewInt(0).Lsh(big.NewInt(1), 66)
+	adGroupFieldSubmittedApplicationValue    = big.NewInt(0).Lsh(big.NewInt(1), 67)
+	adGroupFieldSubmittedApplications        = big.NewInt(0).Lsh(big.NewInt(1), 68)
+	adGroupFieldTitle                        = big.NewInt(0).Lsh(big.NewInt(1), 69)
+	adGroupFieldUniqueClickThroughRate       = big.NewInt(0).Lsh(big.NewInt(1), 70)
+	adGroupFieldUniqueClicks                 = big.NewInt(0).Lsh(big.NewInt(1), 71)
+	adGroupFieldUpdatedAt                    = big.NewInt(0).Lsh(big.NewInt(1), 72)
+	adGroupFieldViewedContentValue           = big.NewInt(0).Lsh(big.NewInt(1), 73)
+	adGroupFieldViewedContents               = big.NewInt(0).Lsh(big.NewInt(1), 74)
 )
 
 // adGroupNullableFields maps the wire names of AdGroup's nullable fields (required or optional) to their field bits.
@@ -760,6 +763,8 @@ type AdGroup struct {
 	ClickThroughRate float64 `json:"click_through_rate" url:"click_through_rate"`
 	// The number of clicks.
 	Clicks float64 `json:"clicks" url:"clicks"`
+	// Comments on the ad in this period, as reported. Zero when none were reported.
+	Comments float64 `json:"comments" url:"comments"`
 	// USD value attributed to complete-registration events. Sums the value sent with each event, normalized to USD; events without a value contribute 0.
 	CompletedRegistrationValue float64 `json:"completed_registration_value" url:"completed_registration_value"`
 	// Whop pixel-attributed complete-registration events, last-click.
@@ -828,6 +833,8 @@ type AdGroup struct {
 	Leads float64 `json:"leads" url:"leads"`
 	// Progress toward the conversions this ad group's learning phase needs. Null unless it is learning or learning limited and valid counts are available. Reaching the threshold does not determine delivery status.
 	LearningProgress *AdGroupLearningProgress `json:"learning_progress,omitempty" url:"learning_progress,omitempty"`
+	// Likes on the ad in this period, as reported. Zero when none were reported.
+	Likes float64 `json:"likes" url:"likes"`
 	// Page views on your destination from people who clicked the ad, recorded by the Whop pixel. Counted the same way on every ad platform.
 	LinkClicks float64 `json:"link_clicks" url:"link_clicks"`
 	// The object that shows the ad group's ads. `null` outside a `physical` campaign.
@@ -854,6 +861,8 @@ type AdGroup struct {
 	ScheduleValue float64 `json:"schedule_value" url:"schedule_value"`
 	// Whop pixel-attributed schedule events, last-click.
 	Schedules float64 `json:"schedules" url:"schedules"`
+	// Shares of the ad in this period, as reported. Zero when none were reported.
+	Shares float64 `json:"shares" url:"shares"`
 	// The amount charged, in spend_currency.
 	Spend float64 `json:"spend" url:"spend"`
 	// The ISO 4217 currency code of all monetary metrics.
@@ -961,6 +970,13 @@ func (a *AdGroup) GetClicks() float64 {
 		return 0
 	}
 	return a.Clicks
+}
+
+func (a *AdGroup) GetComments() float64 {
+	if a == nil {
+		return 0
+	}
+	return a.Comments
 }
 
 func (a *AdGroup) GetCompletedRegistrationValue() float64 {
@@ -1215,6 +1231,13 @@ func (a *AdGroup) GetLearningProgress() *AdGroupLearningProgress {
 	return a.LearningProgress
 }
 
+func (a *AdGroup) GetLikes() float64 {
+	if a == nil {
+		return 0
+	}
+	return a.Likes
+}
+
 func (a *AdGroup) GetLinkClicks() float64 {
 	if a == nil {
 		return 0
@@ -1304,6 +1327,13 @@ func (a *AdGroup) GetSchedules() float64 {
 		return 0
 	}
 	return a.Schedules
+}
+
+func (a *AdGroup) GetShares() float64 {
+	if a == nil {
+		return 0
+	}
+	return a.Shares
 }
 
 func (a *AdGroup) GetSpend() float64 {
@@ -1481,6 +1511,13 @@ func (a *AdGroup) SetClickThroughRate(clickThroughRate float64) {
 func (a *AdGroup) SetClicks(clicks float64) {
 	a.Clicks = clicks
 	a.require(adGroupFieldClicks)
+}
+
+// SetComments sets the Comments field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AdGroup) SetComments(comments float64) {
+	a.Comments = comments
+	a.require(adGroupFieldComments)
 }
 
 // SetCompletedRegistrationValue sets the CompletedRegistrationValue field and marks it as non-optional;
@@ -1735,6 +1772,13 @@ func (a *AdGroup) SetLearningProgress(learningProgress *AdGroupLearningProgress)
 	a.require(adGroupFieldLearningProgress)
 }
 
+// SetLikes sets the Likes field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AdGroup) SetLikes(likes float64) {
+	a.Likes = likes
+	a.require(adGroupFieldLikes)
+}
+
 // SetLinkClicks sets the LinkClicks field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
 func (a *AdGroup) SetLinkClicks(linkClicks float64) {
@@ -1824,6 +1868,13 @@ func (a *AdGroup) SetScheduleValue(scheduleValue float64) {
 func (a *AdGroup) SetSchedules(schedules float64) {
 	a.Schedules = schedules
 	a.require(adGroupFieldSchedules)
+}
+
+// SetShares sets the Shares field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AdGroup) SetShares(shares float64) {
+	a.Shares = shares
+	a.require(adGroupFieldShares)
 }
 
 // SetSpend sets the Spend field and marks it as non-optional;

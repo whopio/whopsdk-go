@@ -105,11 +105,12 @@ var (
 	createAdsRequestFieldCreatives      = big.NewInt(1 << 4)
 	createAdsRequestFieldDescriptions   = big.NewInt(1 << 5)
 	createAdsRequestFieldHeadlines      = big.NewInt(1 << 6)
-	createAdsRequestFieldPrimaryTexts   = big.NewInt(1 << 7)
-	createAdsRequestFieldReferenceFiles = big.NewInt(1 << 8)
-	createAdsRequestFieldTitle          = big.NewInt(1 << 9)
-	createAdsRequestFieldURL            = big.NewInt(1 << 10)
-	createAdsRequestFieldURLParameters  = big.NewInt(1 << 11)
+	createAdsRequestFieldPostURL        = big.NewInt(1 << 7)
+	createAdsRequestFieldPrimaryTexts   = big.NewInt(1 << 8)
+	createAdsRequestFieldReferenceFiles = big.NewInt(1 << 9)
+	createAdsRequestFieldTitle          = big.NewInt(1 << 10)
+	createAdsRequestFieldURL            = big.NewInt(1 << 11)
+	createAdsRequestFieldURLParameters  = big.NewInt(1 << 12)
 )
 
 type CreateAdsRequest struct {
@@ -127,6 +128,8 @@ type CreateAdsRequest struct {
 	Descriptions []*CreateAdsRequestDescriptionsItem `json:"descriptions,omitempty" url:"-"`
 	// The headline shown on the ad.
 	Headlines []*CreateAdsRequestHeadlinesItem `json:"headlines,omitempty" url:"-"`
+	// An optional link to the live social post. Whop stores it and does not fetch the post. Send an empty string to clear it. The ad still needs its uploaded creative.
+	PostURL *string `json:"post_url,omitempty" url:"-"`
 	// The primary text shown in the ad body. Several entries make text variations.
 	PrimaryTexts []*CreateAdsRequestPrimaryTextsItem `json:"primary_texts,omitempty" url:"-"`
 	// Files that give context for the ad, such as product photos, brand guidelines, or example ads. Each file is at most 10 MB. Send PNG, JPEG, WebP, or GIF images, MP4 or MOV videos, PDFs, or plain text or markdown files. They are never shown in the ad.
@@ -198,6 +201,13 @@ func (c *CreateAdsRequest) SetDescriptions(descriptions []*CreateAdsRequestDescr
 func (c *CreateAdsRequest) SetHeadlines(headlines []*CreateAdsRequestHeadlinesItem) {
 	c.Headlines = headlines
 	c.require(createAdsRequestFieldHeadlines)
+}
+
+// SetPostURL sets the PostURL field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateAdsRequest) SetPostURL(postURL *string) {
+	c.PostURL = postURL
+	c.require(createAdsRequestFieldPostURL)
 }
 
 // SetPrimaryTexts sets the PrimaryTexts field and marks it as non-optional;
@@ -741,10 +751,13 @@ var (
 	reportStatsAdsRequestFieldAdID          = big.NewInt(1 << 0)
 	reportStatsAdsRequestFieldBidCap        = big.NewInt(1 << 1)
 	reportStatsAdsRequestFieldBreakdowns    = big.NewInt(1 << 2)
-	reportStatsAdsRequestFieldCostCap       = big.NewInt(1 << 3)
-	reportStatsAdsRequestFieldHourStartedAt = big.NewInt(1 << 4)
-	reportStatsAdsRequestFieldImpressions   = big.NewInt(1 << 5)
-	reportStatsAdsRequestFieldSpend         = big.NewInt(1 << 6)
+	reportStatsAdsRequestFieldComments      = big.NewInt(1 << 3)
+	reportStatsAdsRequestFieldCostCap       = big.NewInt(1 << 4)
+	reportStatsAdsRequestFieldHourStartedAt = big.NewInt(1 << 5)
+	reportStatsAdsRequestFieldImpressions   = big.NewInt(1 << 6)
+	reportStatsAdsRequestFieldLikes         = big.NewInt(1 << 7)
+	reportStatsAdsRequestFieldShares        = big.NewInt(1 << 8)
+	reportStatsAdsRequestFieldSpend         = big.NewInt(1 << 9)
 )
 
 type ReportStatsAdsRequest struct {
@@ -754,14 +767,20 @@ type ReportStatsAdsRequest struct {
 	BidCap *ReportStatsAdsRequestBidCap `json:"bid_cap,omitempty" url:"-"`
 	// The ad's hour split by audience or placement, such as by gender or age. Each entry is one value of one dimension, with its spend and impressions so far. A dimension sent replaces what the hour held for it, and a value left out of it drops to zero. A dimension not sent keeps what it held. A dimension's values can add up to less than the hour's totals, but not more.
 	Breakdowns []*ReportStatsAdsRequestBreakdownsItem `json:"breakdowns,omitempty" url:"-"`
+	// Comments on the ad in the hour so far. Zero when left out, which replaces comments already recorded for the hour.
+	Comments *ReportStatsAdsRequestComments `json:"comments,omitempty" url:"-"`
 	// The cost cap the ad runs under on your network now, in USD to the cent. It's the average cost per result the network keeps the ad to. Omit or send `null` when it runs without one.
 	CostCap *ReportStatsAdsRequestCostCap `json:"cost_cap,omitempty" url:"-"`
 	// Start of the hour, on the hour, for an hour that has already started.
 	HourStartedAt time.Time `json:"hour_started_at" url:"-"`
 	// The ad's impressions in the hour so far. Zero when left out.
 	Impressions *ReportStatsAdsRequestImpressions `json:"impressions,omitempty" url:"-"`
-	// Total in USD for this ad so far this hour, to the cent, including your margin. For a 5% margin on a 100.00 daily budget, spend 95.00 on ads and report 100.00 across the day.
-	Spend *ReportStatsAdsRequestSpend `json:"spend" url:"-"`
+	// Likes on the ad in the hour so far. Zero when left out, which replaces likes already recorded for the hour.
+	Likes *ReportStatsAdsRequestLikes `json:"likes,omitempty" url:"-"`
+	// Shares of the ad in the hour so far. Zero when left out, which replaces shares already recorded for the hour.
+	Shares *ReportStatsAdsRequestShares `json:"shares,omitempty" url:"-"`
+	// Total in USD for this ad so far this hour, to the cent, including your margin. Required while the campaign is still running. For a 5% margin on a 100.00 daily budget, spend 95.00 on ads and report 100.00 across the day. After the campaign is completed, leave it out to keep the spend already recorded, or send that same spend. A higher spend is refused.
+	Spend *ReportStatsAdsRequestSpend `json:"spend,omitempty" url:"-"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -797,6 +816,13 @@ func (r *ReportStatsAdsRequest) SetBreakdowns(breakdowns []*ReportStatsAdsReques
 	r.require(reportStatsAdsRequestFieldBreakdowns)
 }
 
+// SetComments sets the Comments field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (r *ReportStatsAdsRequest) SetComments(comments *ReportStatsAdsRequestComments) {
+	r.Comments = comments
+	r.require(reportStatsAdsRequestFieldComments)
+}
+
 // SetCostCap sets the CostCap field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
 func (r *ReportStatsAdsRequest) SetCostCap(costCap *ReportStatsAdsRequestCostCap) {
@@ -816,6 +842,20 @@ func (r *ReportStatsAdsRequest) SetHourStartedAt(hourStartedAt time.Time) {
 func (r *ReportStatsAdsRequest) SetImpressions(impressions *ReportStatsAdsRequestImpressions) {
 	r.Impressions = impressions
 	r.require(reportStatsAdsRequestFieldImpressions)
+}
+
+// SetLikes sets the Likes field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (r *ReportStatsAdsRequest) SetLikes(likes *ReportStatsAdsRequestLikes) {
+	r.Likes = likes
+	r.require(reportStatsAdsRequestFieldLikes)
+}
+
+// SetShares sets the Shares field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (r *ReportStatsAdsRequest) SetShares(shares *ReportStatsAdsRequestShares) {
+	r.Shares = shares
+	r.require(reportStatsAdsRequestFieldShares)
 }
 
 // SetSpend sets the Spend field and marks it as non-optional;
@@ -931,64 +971,68 @@ var (
 	adFieldCallToAction                 = big.NewInt(1 << 5)
 	adFieldClickThroughRate             = big.NewInt(1 << 6)
 	adFieldClicks                       = big.NewInt(1 << 7)
-	adFieldCompletedRegistrationValue   = big.NewInt(1 << 8)
-	adFieldCompletedRegistrations       = big.NewInt(1 << 9)
-	adFieldContactValue                 = big.NewInt(1 << 10)
-	adFieldContacts                     = big.NewInt(1 << 11)
-	adFieldContentReview                = big.NewInt(1 << 12)
-	adFieldCostPerAddedToCart           = big.NewInt(1 << 13)
-	adFieldCostPerClick                 = big.NewInt(1 << 14)
-	adFieldCostPerCompletedRegistration = big.NewInt(1 << 15)
-	adFieldCostPerContact               = big.NewInt(1 << 16)
-	adFieldCostPerLead                  = big.NewInt(1 << 17)
-	adFieldCostPerMille                 = big.NewInt(1 << 18)
-	adFieldCostPerPurchase              = big.NewInt(1 << 19)
-	adFieldCostPerResult                = big.NewInt(1 << 20)
-	adFieldCostPerSchedule              = big.NewInt(1 << 21)
-	adFieldCostPerSubmittedApplication  = big.NewInt(1 << 22)
-	adFieldCostPerUniqueClick           = big.NewInt(1 << 23)
-	adFieldCostPerViewedContent         = big.NewInt(1 << 24)
-	adFieldCreatedAt                    = big.NewInt(1 << 25)
-	adFieldCreatives                    = big.NewInt(1 << 26)
-	adFieldCustomConversions            = big.NewInt(1 << 27)
-	adFieldCustomEventCounts            = big.NewInt(1 << 28)
-	adFieldCustomEventValues            = big.NewInt(1 << 29)
-	adFieldDeclineNote                  = big.NewInt(1 << 30)
-	adFieldDeclineReason                = big.NewInt(1 << 31)
-	adFieldDeliveryStatus               = big.NewInt(1 << 32)
-	adFieldDescriptions                 = big.NewInt(1 << 33)
-	adFieldFrequency                    = big.NewInt(1 << 34)
-	adFieldHeadlines                    = big.NewInt(1 << 35)
-	adFieldID                           = big.NewInt(1 << 36)
-	adFieldImpressions                  = big.NewInt(1 << 37)
-	adFieldIssues                       = big.NewInt(1 << 38)
-	adFieldLeadValue                    = big.NewInt(1 << 39)
-	adFieldLeads                        = big.NewInt(1 << 40)
-	adFieldLinkClicks                   = big.NewInt(1 << 41)
-	adFieldPrimaryTexts                 = big.NewInt(1 << 42)
-	adFieldPurchaseValue                = big.NewInt(1 << 43)
-	adFieldPurchases                    = big.NewInt(1 << 44)
-	adFieldReach                        = big.NewInt(1 << 45)
-	adFieldReferenceFiles               = big.NewInt(1 << 46)
-	adFieldResultEvent                  = big.NewInt(1 << 47)
-	adFieldResultEventName              = big.NewInt(1 << 48)
-	adFieldResults                      = big.NewInt(1 << 49)
-	adFieldReturnOnAdSpend              = big.NewInt(1 << 50)
-	adFieldScheduleValue                = big.NewInt(1 << 51)
-	adFieldSchedules                    = big.NewInt(1 << 52)
-	adFieldSpend                        = big.NewInt(1 << 53)
-	adFieldSpendCurrency                = big.NewInt(1 << 54)
-	adFieldStatus                       = big.NewInt(1 << 55)
-	adFieldSubmittedApplicationValue    = big.NewInt(1 << 56)
-	adFieldSubmittedApplications        = big.NewInt(1 << 57)
-	adFieldTitle                        = big.NewInt(1 << 58)
-	adFieldUniqueClickThroughRate       = big.NewInt(1 << 59)
-	adFieldUniqueClicks                 = big.NewInt(1 << 60)
-	adFieldUpdatedAt                    = big.NewInt(1 << 61)
-	adFieldURL                          = big.NewInt(1 << 62)
-	adFieldURLParameters                = big.NewInt(0).Lsh(big.NewInt(1), 63)
-	adFieldViewedContentValue           = big.NewInt(0).Lsh(big.NewInt(1), 64)
-	adFieldViewedContents               = big.NewInt(0).Lsh(big.NewInt(1), 65)
+	adFieldComments                     = big.NewInt(1 << 8)
+	adFieldCompletedRegistrationValue   = big.NewInt(1 << 9)
+	adFieldCompletedRegistrations       = big.NewInt(1 << 10)
+	adFieldContactValue                 = big.NewInt(1 << 11)
+	adFieldContacts                     = big.NewInt(1 << 12)
+	adFieldContentReview                = big.NewInt(1 << 13)
+	adFieldCostPerAddedToCart           = big.NewInt(1 << 14)
+	adFieldCostPerClick                 = big.NewInt(1 << 15)
+	adFieldCostPerCompletedRegistration = big.NewInt(1 << 16)
+	adFieldCostPerContact               = big.NewInt(1 << 17)
+	adFieldCostPerLead                  = big.NewInt(1 << 18)
+	adFieldCostPerMille                 = big.NewInt(1 << 19)
+	adFieldCostPerPurchase              = big.NewInt(1 << 20)
+	adFieldCostPerResult                = big.NewInt(1 << 21)
+	adFieldCostPerSchedule              = big.NewInt(1 << 22)
+	adFieldCostPerSubmittedApplication  = big.NewInt(1 << 23)
+	adFieldCostPerUniqueClick           = big.NewInt(1 << 24)
+	adFieldCostPerViewedContent         = big.NewInt(1 << 25)
+	adFieldCreatedAt                    = big.NewInt(1 << 26)
+	adFieldCreatives                    = big.NewInt(1 << 27)
+	adFieldCustomConversions            = big.NewInt(1 << 28)
+	adFieldCustomEventCounts            = big.NewInt(1 << 29)
+	adFieldCustomEventValues            = big.NewInt(1 << 30)
+	adFieldDeclineNote                  = big.NewInt(1 << 31)
+	adFieldDeclineReason                = big.NewInt(1 << 32)
+	adFieldDeliveryStatus               = big.NewInt(1 << 33)
+	adFieldDescriptions                 = big.NewInt(1 << 34)
+	adFieldFrequency                    = big.NewInt(1 << 35)
+	adFieldHeadlines                    = big.NewInt(1 << 36)
+	adFieldID                           = big.NewInt(1 << 37)
+	adFieldImpressions                  = big.NewInt(1 << 38)
+	adFieldIssues                       = big.NewInt(1 << 39)
+	adFieldLeadValue                    = big.NewInt(1 << 40)
+	adFieldLeads                        = big.NewInt(1 << 41)
+	adFieldLikes                        = big.NewInt(1 << 42)
+	adFieldLinkClicks                   = big.NewInt(1 << 43)
+	adFieldPostURL                      = big.NewInt(1 << 44)
+	adFieldPrimaryTexts                 = big.NewInt(1 << 45)
+	adFieldPurchaseValue                = big.NewInt(1 << 46)
+	adFieldPurchases                    = big.NewInt(1 << 47)
+	adFieldReach                        = big.NewInt(1 << 48)
+	adFieldReferenceFiles               = big.NewInt(1 << 49)
+	adFieldResultEvent                  = big.NewInt(1 << 50)
+	adFieldResultEventName              = big.NewInt(1 << 51)
+	adFieldResults                      = big.NewInt(1 << 52)
+	adFieldReturnOnAdSpend              = big.NewInt(1 << 53)
+	adFieldScheduleValue                = big.NewInt(1 << 54)
+	adFieldSchedules                    = big.NewInt(1 << 55)
+	adFieldShares                       = big.NewInt(1 << 56)
+	adFieldSpend                        = big.NewInt(1 << 57)
+	adFieldSpendCurrency                = big.NewInt(1 << 58)
+	adFieldStatus                       = big.NewInt(1 << 59)
+	adFieldSubmittedApplicationValue    = big.NewInt(1 << 60)
+	adFieldSubmittedApplications        = big.NewInt(1 << 61)
+	adFieldTitle                        = big.NewInt(1 << 62)
+	adFieldUniqueClickThroughRate       = big.NewInt(0).Lsh(big.NewInt(1), 63)
+	adFieldUniqueClicks                 = big.NewInt(0).Lsh(big.NewInt(1), 64)
+	adFieldUpdatedAt                    = big.NewInt(0).Lsh(big.NewInt(1), 65)
+	adFieldURL                          = big.NewInt(0).Lsh(big.NewInt(1), 66)
+	adFieldURLParameters                = big.NewInt(0).Lsh(big.NewInt(1), 67)
+	adFieldViewedContentValue           = big.NewInt(0).Lsh(big.NewInt(1), 68)
+	adFieldViewedContents               = big.NewInt(0).Lsh(big.NewInt(1), 69)
 )
 
 // adNullableFields maps the wire names of Ad's nullable fields (required or optional) to their field bits.
@@ -1008,6 +1052,7 @@ var adNullableFields = map[string]*big.Int{
 	"decline_note":                    adFieldDeclineNote,
 	"decline_reason":                  adFieldDeclineReason,
 	"frequency":                       adFieldFrequency,
+	"post_url":                        adFieldPostURL,
 	"result_event":                    adFieldResultEvent,
 	"result_event_name":               adFieldResultEventName,
 	"results":                         adFieldResults,
@@ -1034,6 +1079,8 @@ type Ad struct {
 	ClickThroughRate float64 `json:"click_through_rate" url:"click_through_rate"`
 	// The number of clicks.
 	Clicks float64 `json:"clicks" url:"clicks"`
+	// Comments on the ad in this period, as reported. Zero when none were reported.
+	Comments float64 `json:"comments" url:"comments"`
 	// USD value attributed to complete-registration events. Sums the value sent with each event, normalized to USD; events without a value contribute 0.
 	CompletedRegistrationValue float64 `json:"completed_registration_value" url:"completed_registration_value"`
 	// Whop pixel-attributed complete-registration events, last-click.
@@ -1096,8 +1143,12 @@ type Ad struct {
 	LeadValue float64 `json:"lead_value" url:"lead_value"`
 	// Whop pixel-attributed leads, last-click.
 	Leads float64 `json:"leads" url:"leads"`
+	// Likes on the ad in this period, as reported. Zero when none were reported.
+	Likes float64 `json:"likes" url:"likes"`
 	// Page views on your destination from people who clicked the ad, recorded by the Whop pixel. Counted the same way on every ad platform.
-	LinkClicks   float64   `json:"link_clicks" url:"link_clicks"`
+	LinkClicks float64 `json:"link_clicks" url:"link_clicks"`
+	// An optional link to the live social post. Whop stores it and does not fetch the post. The ad still needs its uploaded creative.
+	PostURL      *string   `json:"post_url,omitempty" url:"post_url,omitempty"`
 	PrimaryTexts []*AdText `json:"primary_texts" url:"primary_texts"`
 	// USD value of pixel-attributed purchases.
 	PurchaseValue float64 `json:"purchase_value" url:"purchase_value"`
@@ -1118,6 +1169,8 @@ type Ad struct {
 	ScheduleValue float64 `json:"schedule_value" url:"schedule_value"`
 	// Whop pixel-attributed schedule events, last-click.
 	Schedules float64 `json:"schedules" url:"schedules"`
+	// Shares of the ad in this period, as reported. Zero when none were reported.
+	Shares float64 `json:"shares" url:"shares"`
 	// The amount charged, in spend_currency.
 	Spend float64 `json:"spend" url:"spend"`
 	// The ISO 4217 currency code of all monetary metrics.
@@ -1206,6 +1259,13 @@ func (a *Ad) GetClicks() float64 {
 		return 0
 	}
 	return a.Clicks
+}
+
+func (a *Ad) GetComments() float64 {
+	if a == nil {
+		return 0
+	}
+	return a.Comments
 }
 
 func (a *Ad) GetCompletedRegistrationValue() float64 {
@@ -1439,11 +1499,25 @@ func (a *Ad) GetLeads() float64 {
 	return a.Leads
 }
 
+func (a *Ad) GetLikes() float64 {
+	if a == nil {
+		return 0
+	}
+	return a.Likes
+}
+
 func (a *Ad) GetLinkClicks() float64 {
 	if a == nil {
 		return 0
 	}
 	return a.LinkClicks
+}
+
+func (a *Ad) GetPostURL() *string {
+	if a == nil {
+		return nil
+	}
+	return a.PostURL
 }
 
 func (a *Ad) GetPrimaryTexts() []*AdText {
@@ -1521,6 +1595,13 @@ func (a *Ad) GetSchedules() float64 {
 		return 0
 	}
 	return a.Schedules
+}
+
+func (a *Ad) GetShares() float64 {
+	if a == nil {
+		return 0
+	}
+	return a.Shares
 }
 
 func (a *Ad) GetSpend() float64 {
@@ -1684,6 +1765,13 @@ func (a *Ad) SetClickThroughRate(clickThroughRate float64) {
 func (a *Ad) SetClicks(clicks float64) {
 	a.Clicks = clicks
 	a.require(adFieldClicks)
+}
+
+// SetComments sets the Comments field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *Ad) SetComments(comments float64) {
+	a.Comments = comments
+	a.require(adFieldComments)
 }
 
 // SetCompletedRegistrationValue sets the CompletedRegistrationValue field and marks it as non-optional;
@@ -1917,11 +2005,25 @@ func (a *Ad) SetLeads(leads float64) {
 	a.require(adFieldLeads)
 }
 
+// SetLikes sets the Likes field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *Ad) SetLikes(likes float64) {
+	a.Likes = likes
+	a.require(adFieldLikes)
+}
+
 // SetLinkClicks sets the LinkClicks field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
 func (a *Ad) SetLinkClicks(linkClicks float64) {
 	a.LinkClicks = linkClicks
 	a.require(adFieldLinkClicks)
+}
+
+// SetPostURL sets the PostURL field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *Ad) SetPostURL(postURL *string) {
+	a.PostURL = postURL
+	a.require(adFieldPostURL)
 }
 
 // SetPrimaryTexts sets the PrimaryTexts field and marks it as non-optional;
@@ -1999,6 +2101,13 @@ func (a *Ad) SetScheduleValue(scheduleValue float64) {
 func (a *Ad) SetSchedules(schedules float64) {
 	a.Schedules = schedules
 	a.require(adFieldSchedules)
+}
+
+// SetShares sets the Shares field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *Ad) SetShares(shares float64) {
+	a.Shares = shares
+	a.require(adFieldShares)
 }
 
 // SetSpend sets the Spend field and marks it as non-optional;
@@ -3411,10 +3520,13 @@ var (
 	adStatFieldBidCap        = big.NewInt(1 << 3)
 	adStatFieldBreakdowns    = big.NewInt(1 << 4)
 	adStatFieldClicks        = big.NewInt(1 << 5)
-	adStatFieldCostCap       = big.NewInt(1 << 6)
-	adStatFieldHourStartedAt = big.NewInt(1 << 7)
-	adStatFieldImpressions   = big.NewInt(1 << 8)
-	adStatFieldSpend         = big.NewInt(1 << 9)
+	adStatFieldComments      = big.NewInt(1 << 6)
+	adStatFieldCostCap       = big.NewInt(1 << 7)
+	adStatFieldHourStartedAt = big.NewInt(1 << 8)
+	adStatFieldImpressions   = big.NewInt(1 << 9)
+	adStatFieldLikes         = big.NewInt(1 << 10)
+	adStatFieldShares        = big.NewInt(1 << 11)
+	adStatFieldSpend         = big.NewInt(1 << 12)
 )
 
 // adStatNullableFields maps the wire names of AdStat's nullable fields (required or optional) to their field bits.
@@ -3435,12 +3547,18 @@ type AdStat struct {
 	Breakdowns []*AdStatBreakdown `json:"breakdowns" url:"breakdowns"`
 	// Always 0. Whop stores no clicks for a runner's hour: an ad's clicks are its Whop pixel page views, counted when its stats are shown.
 	Clicks int `json:"clicks" url:"clicks"`
+	// Comments on the ad in the hour. Zero when left out, which replaces comments already recorded for the hour.
+	Comments int `json:"comments" url:"comments"`
 	// The cost cap the runner last reported for the ad. `null` when it reported none.
 	CostCap *Money `json:"cost_cap,omitempty" url:"cost_cap,omitempty"`
 	// Start of the hour, as an ISO 8601 timestamp.
 	HourStartedAt string `json:"hour_started_at" url:"hour_started_at"`
 	// The ad's impressions in the hour.
 	Impressions int `json:"impressions" url:"impressions"`
+	// Likes on the ad in the hour. Zero when left out, which replaces likes already recorded for the hour.
+	Likes int `json:"likes" url:"likes"`
+	// Shares of the ad in the hour. Zero when left out, which replaces shares already recorded for the hour.
+	Shares int `json:"shares" url:"shares"`
 	// The spend recorded for the ad in the hour, exactly as reported.
 	Spend *Money `json:"spend" url:"spend"`
 
@@ -3493,6 +3611,13 @@ func (a *AdStat) GetClicks() int {
 	return a.Clicks
 }
 
+func (a *AdStat) GetComments() int {
+	if a == nil {
+		return 0
+	}
+	return a.Comments
+}
+
 func (a *AdStat) GetCostCap() *Money {
 	if a == nil {
 		return nil
@@ -3512,6 +3637,20 @@ func (a *AdStat) GetImpressions() int {
 		return 0
 	}
 	return a.Impressions
+}
+
+func (a *AdStat) GetLikes() int {
+	if a == nil {
+		return 0
+	}
+	return a.Likes
+}
+
+func (a *AdStat) GetShares() int {
+	if a == nil {
+		return 0
+	}
+	return a.Shares
 }
 
 func (a *AdStat) GetSpend() *Money {
@@ -3579,6 +3718,13 @@ func (a *AdStat) SetClicks(clicks int) {
 	a.require(adStatFieldClicks)
 }
 
+// SetComments sets the Comments field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AdStat) SetComments(comments int) {
+	a.Comments = comments
+	a.require(adStatFieldComments)
+}
+
 // SetCostCap sets the CostCap field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
 func (a *AdStat) SetCostCap(costCap *Money) {
@@ -3598,6 +3744,20 @@ func (a *AdStat) SetHourStartedAt(hourStartedAt string) {
 func (a *AdStat) SetImpressions(impressions int) {
 	a.Impressions = impressions
 	a.require(adStatFieldImpressions)
+}
+
+// SetLikes sets the Likes field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AdStat) SetLikes(likes int) {
+	a.Likes = likes
+	a.require(adStatFieldLikes)
+}
+
+// SetShares sets the Shares field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AdStat) SetShares(shares int) {
+	a.Shares = shares
+	a.require(adStatFieldShares)
 }
 
 // SetSpend sets the Spend field and marks it as non-optional;
@@ -5643,13 +5803,14 @@ var (
 	postAdUpdatedPayloadDataFieldHeadlines         = big.NewInt(1 << 11)
 	postAdUpdatedPayloadDataFieldID                = big.NewInt(1 << 12)
 	postAdUpdatedPayloadDataFieldIssues            = big.NewInt(1 << 13)
-	postAdUpdatedPayloadDataFieldPrimaryTexts      = big.NewInt(1 << 14)
-	postAdUpdatedPayloadDataFieldReferenceFiles    = big.NewInt(1 << 15)
-	postAdUpdatedPayloadDataFieldStatus            = big.NewInt(1 << 16)
-	postAdUpdatedPayloadDataFieldTitle             = big.NewInt(1 << 17)
-	postAdUpdatedPayloadDataFieldUpdatedAt         = big.NewInt(1 << 18)
-	postAdUpdatedPayloadDataFieldURL               = big.NewInt(1 << 19)
-	postAdUpdatedPayloadDataFieldURLParameters     = big.NewInt(1 << 20)
+	postAdUpdatedPayloadDataFieldPostURL           = big.NewInt(1 << 14)
+	postAdUpdatedPayloadDataFieldPrimaryTexts      = big.NewInt(1 << 15)
+	postAdUpdatedPayloadDataFieldReferenceFiles    = big.NewInt(1 << 16)
+	postAdUpdatedPayloadDataFieldStatus            = big.NewInt(1 << 17)
+	postAdUpdatedPayloadDataFieldTitle             = big.NewInt(1 << 18)
+	postAdUpdatedPayloadDataFieldUpdatedAt         = big.NewInt(1 << 19)
+	postAdUpdatedPayloadDataFieldURL               = big.NewInt(1 << 20)
+	postAdUpdatedPayloadDataFieldURLParameters     = big.NewInt(1 << 21)
 )
 
 // postAdUpdatedPayloadDataNullableFields maps the wire names of PostAdUpdatedPayloadData's nullable fields (required or optional) to their field bits.
@@ -5658,6 +5819,7 @@ var postAdUpdatedPayloadDataNullableFields = map[string]*big.Int{
 	"call_to_action":      postAdUpdatedPayloadDataFieldCallToAction,
 	"decline_note":        postAdUpdatedPayloadDataFieldDeclineNote,
 	"decline_reason":      postAdUpdatedPayloadDataFieldDeclineReason,
+	"post_url":            postAdUpdatedPayloadDataFieldPostURL,
 	"title":               postAdUpdatedPayloadDataFieldTitle,
 	"url":                 postAdUpdatedPayloadDataFieldURL,
 }
@@ -5685,10 +5847,12 @@ type PostAdUpdatedPayloadData struct {
 	Descriptions   []*AdText                              `json:"descriptions" url:"descriptions"`
 	Headlines      []*AdText                              `json:"headlines" url:"headlines"`
 	// Unique identifier for the ad, prefixed `ad_`.
-	ID             string             `json:"id" url:"id"`
-	Issues         []*AdPlatformIssue `json:"issues" url:"issues"`
-	PrimaryTexts   []*AdText          `json:"primary_texts" url:"primary_texts"`
-	ReferenceFiles []*File            `json:"reference_files" url:"reference_files"`
+	ID     string             `json:"id" url:"id"`
+	Issues []*AdPlatformIssue `json:"issues" url:"issues"`
+	// An optional link to the live social post. Whop stores it and does not fetch the post. The ad still needs its uploaded creative.
+	PostURL        *string   `json:"post_url,omitempty" url:"post_url,omitempty"`
+	PrimaryTexts   []*AdText `json:"primary_texts" url:"primary_texts"`
+	ReferenceFiles []*File   `json:"reference_files" url:"reference_files"`
 	// Whether the ad is enabled. `active` and `paused` are set by you. `in_review` and `rejected` come from ad review. An ad that another user adds to the campaign starts as `pending_approval`. It becomes `active` when the business approves it. It becomes `declined` when the business declines it.
 	Status PostAdUpdatedPayloadDataStatus `json:"status" url:"status"`
 	// Display title of the ad.
@@ -5803,6 +5967,13 @@ func (p *PostAdUpdatedPayloadData) GetIssues() []*AdPlatformIssue {
 		return nil
 	}
 	return p.Issues
+}
+
+func (p *PostAdUpdatedPayloadData) GetPostURL() *string {
+	if p == nil {
+		return nil
+	}
+	return p.PostURL
 }
 
 func (p *PostAdUpdatedPayloadData) GetPrimaryTexts() []*AdText {
@@ -5966,6 +6137,13 @@ func (p *PostAdUpdatedPayloadData) SetID(id string) {
 func (p *PostAdUpdatedPayloadData) SetIssues(issues []*AdPlatformIssue) {
 	p.Issues = issues
 	p.require(postAdUpdatedPayloadDataFieldIssues)
+}
+
+// SetPostURL sets the PostURL field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PostAdUpdatedPayloadData) SetPostURL(postURL *string) {
+	p.PostURL = postURL
+	p.require(postAdUpdatedPayloadDataFieldPostURL)
 }
 
 // SetPrimaryTexts sets the PrimaryTexts field and marks it as non-optional;
@@ -6962,6 +7140,69 @@ func (r *ReportStatsAdsRequestBreakdownsItemSpend) Accept(visitor ReportStatsAds
 	return fmt.Errorf("type %T does not include a non-empty union type", r)
 }
 
+// Comments on the ad in the hour so far. Zero when left out, which replaces comments already recorded for the hour.
+type ReportStatsAdsRequestComments struct {
+	Integer int
+	String  string
+
+	typ string
+}
+
+func (r *ReportStatsAdsRequestComments) GetInteger() int {
+	if r == nil {
+		return 0
+	}
+	return r.Integer
+}
+
+func (r *ReportStatsAdsRequestComments) GetString() string {
+	if r == nil {
+		return ""
+	}
+	return r.String
+}
+
+func (r *ReportStatsAdsRequestComments) UnmarshalJSON(data []byte) error {
+	var valueInteger int
+	if err := json.Unmarshal(data, &valueInteger); err == nil {
+		r.typ = "Integer"
+		r.Integer = valueInteger
+		return nil
+	}
+	var valueString string
+	if err := json.Unmarshal(data, &valueString); err == nil {
+		r.typ = "String"
+		r.String = valueString
+		return nil
+	}
+	return fmt.Errorf("%s cannot be deserialized as a %T", data, r)
+}
+
+func (r ReportStatsAdsRequestComments) MarshalJSON() ([]byte, error) {
+	if r.typ == "Integer" || r.Integer != 0 {
+		return json.Marshal(r.Integer)
+	}
+	if r.typ == "String" || r.String != "" {
+		return json.Marshal(r.String)
+	}
+	return nil, fmt.Errorf("type %T does not include a non-empty union type", r)
+}
+
+type ReportStatsAdsRequestCommentsVisitor interface {
+	VisitInteger(int) error
+	VisitString(string) error
+}
+
+func (r *ReportStatsAdsRequestComments) Accept(visitor ReportStatsAdsRequestCommentsVisitor) error {
+	if r.typ == "Integer" || r.Integer != 0 {
+		return visitor.VisitInteger(r.Integer)
+	}
+	if r.typ == "String" || r.String != "" {
+		return visitor.VisitString(r.String)
+	}
+	return fmt.Errorf("type %T does not include a non-empty union type", r)
+}
+
 // The cost cap the ad runs under on your network now, in USD to the cent. It's the average cost per result the network keeps the ad to. Omit or send `null` when it runs without one.
 type ReportStatsAdsRequestCostCap struct {
 	Double float64
@@ -7088,7 +7329,133 @@ func (r *ReportStatsAdsRequestImpressions) Accept(visitor ReportStatsAdsRequestI
 	return fmt.Errorf("type %T does not include a non-empty union type", r)
 }
 
-// Total in USD for this ad so far this hour, to the cent, including your margin. For a 5% margin on a 100.00 daily budget, spend 95.00 on ads and report 100.00 across the day.
+// Likes on the ad in the hour so far. Zero when left out, which replaces likes already recorded for the hour.
+type ReportStatsAdsRequestLikes struct {
+	Integer int
+	String  string
+
+	typ string
+}
+
+func (r *ReportStatsAdsRequestLikes) GetInteger() int {
+	if r == nil {
+		return 0
+	}
+	return r.Integer
+}
+
+func (r *ReportStatsAdsRequestLikes) GetString() string {
+	if r == nil {
+		return ""
+	}
+	return r.String
+}
+
+func (r *ReportStatsAdsRequestLikes) UnmarshalJSON(data []byte) error {
+	var valueInteger int
+	if err := json.Unmarshal(data, &valueInteger); err == nil {
+		r.typ = "Integer"
+		r.Integer = valueInteger
+		return nil
+	}
+	var valueString string
+	if err := json.Unmarshal(data, &valueString); err == nil {
+		r.typ = "String"
+		r.String = valueString
+		return nil
+	}
+	return fmt.Errorf("%s cannot be deserialized as a %T", data, r)
+}
+
+func (r ReportStatsAdsRequestLikes) MarshalJSON() ([]byte, error) {
+	if r.typ == "Integer" || r.Integer != 0 {
+		return json.Marshal(r.Integer)
+	}
+	if r.typ == "String" || r.String != "" {
+		return json.Marshal(r.String)
+	}
+	return nil, fmt.Errorf("type %T does not include a non-empty union type", r)
+}
+
+type ReportStatsAdsRequestLikesVisitor interface {
+	VisitInteger(int) error
+	VisitString(string) error
+}
+
+func (r *ReportStatsAdsRequestLikes) Accept(visitor ReportStatsAdsRequestLikesVisitor) error {
+	if r.typ == "Integer" || r.Integer != 0 {
+		return visitor.VisitInteger(r.Integer)
+	}
+	if r.typ == "String" || r.String != "" {
+		return visitor.VisitString(r.String)
+	}
+	return fmt.Errorf("type %T does not include a non-empty union type", r)
+}
+
+// Shares of the ad in the hour so far. Zero when left out, which replaces shares already recorded for the hour.
+type ReportStatsAdsRequestShares struct {
+	Integer int
+	String  string
+
+	typ string
+}
+
+func (r *ReportStatsAdsRequestShares) GetInteger() int {
+	if r == nil {
+		return 0
+	}
+	return r.Integer
+}
+
+func (r *ReportStatsAdsRequestShares) GetString() string {
+	if r == nil {
+		return ""
+	}
+	return r.String
+}
+
+func (r *ReportStatsAdsRequestShares) UnmarshalJSON(data []byte) error {
+	var valueInteger int
+	if err := json.Unmarshal(data, &valueInteger); err == nil {
+		r.typ = "Integer"
+		r.Integer = valueInteger
+		return nil
+	}
+	var valueString string
+	if err := json.Unmarshal(data, &valueString); err == nil {
+		r.typ = "String"
+		r.String = valueString
+		return nil
+	}
+	return fmt.Errorf("%s cannot be deserialized as a %T", data, r)
+}
+
+func (r ReportStatsAdsRequestShares) MarshalJSON() ([]byte, error) {
+	if r.typ == "Integer" || r.Integer != 0 {
+		return json.Marshal(r.Integer)
+	}
+	if r.typ == "String" || r.String != "" {
+		return json.Marshal(r.String)
+	}
+	return nil, fmt.Errorf("type %T does not include a non-empty union type", r)
+}
+
+type ReportStatsAdsRequestSharesVisitor interface {
+	VisitInteger(int) error
+	VisitString(string) error
+}
+
+func (r *ReportStatsAdsRequestShares) Accept(visitor ReportStatsAdsRequestSharesVisitor) error {
+	if r.typ == "Integer" || r.Integer != 0 {
+		return visitor.VisitInteger(r.Integer)
+	}
+	if r.typ == "String" || r.String != "" {
+		return visitor.VisitString(r.String)
+	}
+	return fmt.Errorf("type %T does not include a non-empty union type", r)
+}
+
+// Total in USD for this ad so far this hour, to the cent, including your margin. Required while the campaign is still running. For a 5% margin on a 100.00 daily budget, spend 95.00 on ads and report 100.00 across the day. After the campaign is completed, leave it out to keep the spend already recorded, or send that same spend. A higher spend is refused.
 type ReportStatsAdsRequestSpend struct {
 	Double float64
 	String string
@@ -7944,11 +8311,12 @@ var (
 	updateAdsRequestFieldCreatives      = big.NewInt(1 << 2)
 	updateAdsRequestFieldDescriptions   = big.NewInt(1 << 3)
 	updateAdsRequestFieldHeadlines      = big.NewInt(1 << 4)
-	updateAdsRequestFieldPrimaryTexts   = big.NewInt(1 << 5)
-	updateAdsRequestFieldReferenceFiles = big.NewInt(1 << 6)
-	updateAdsRequestFieldTitle          = big.NewInt(1 << 7)
-	updateAdsRequestFieldURL            = big.NewInt(1 << 8)
-	updateAdsRequestFieldURLParameters  = big.NewInt(1 << 9)
+	updateAdsRequestFieldPostURL        = big.NewInt(1 << 5)
+	updateAdsRequestFieldPrimaryTexts   = big.NewInt(1 << 6)
+	updateAdsRequestFieldReferenceFiles = big.NewInt(1 << 7)
+	updateAdsRequestFieldTitle          = big.NewInt(1 << 8)
+	updateAdsRequestFieldURL            = big.NewInt(1 << 9)
+	updateAdsRequestFieldURLParameters  = big.NewInt(1 << 10)
 )
 
 type UpdateAdsRequest struct {
@@ -7962,6 +8330,8 @@ type UpdateAdsRequest struct {
 	Descriptions []*UpdateAdsRequestDescriptionsItem `json:"descriptions,omitempty" url:"-"`
 	// The headline shown on the ad.
 	Headlines []*UpdateAdsRequestHeadlinesItem `json:"headlines,omitempty" url:"-"`
+	// An optional link to the live social post. Whop stores it and does not fetch the post. Send an empty string to clear it. The ad still needs its uploaded creative.
+	PostURL *string `json:"post_url,omitempty" url:"-"`
 	// The primary text shown in the ad body. Several entries make text variations.
 	PrimaryTexts []*UpdateAdsRequestPrimaryTextsItem `json:"primary_texts,omitempty" url:"-"`
 	// Files that give context for the ad, such as product photos, brand guidelines, or example ads. Each file is at most 10 MB. Send PNG, JPEG, WebP, or GIF images, MP4 or MOV videos, PDFs, or plain text or markdown files. Replaces the ad's reference files. Send an empty list to remove them.
@@ -8019,6 +8389,13 @@ func (u *UpdateAdsRequest) SetDescriptions(descriptions []*UpdateAdsRequestDescr
 func (u *UpdateAdsRequest) SetHeadlines(headlines []*UpdateAdsRequestHeadlinesItem) {
 	u.Headlines = headlines
 	u.require(updateAdsRequestFieldHeadlines)
+}
+
+// SetPostURL sets the PostURL field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateAdsRequest) SetPostURL(postURL *string) {
+	u.PostURL = postURL
+	u.require(updateAdsRequestFieldPostURL)
 }
 
 // SetPrimaryTexts sets the PrimaryTexts field and marks it as non-optional;

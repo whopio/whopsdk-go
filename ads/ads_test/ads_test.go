@@ -123,9 +123,6 @@ func TestAdsReportStatsWithWireMock(
 		HourStartedAt: whopsdk.MustParseDateTime(
 			"2026-01-01T12:00:00Z",
 		),
-		Spend: &whopsdk.ReportStatsAdsRequestSpend{
-			Double: 1.1,
-		},
 	}
 	_, invocationErr := client.Ads.ReportStats(
 		context.TODO(),

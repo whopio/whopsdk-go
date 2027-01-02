@@ -603,64 +603,67 @@ var (
 	adCampaignFieldCampaignType                 = big.NewInt(1 << 11)
 	adCampaignFieldClickThroughRate             = big.NewInt(1 << 12)
 	adCampaignFieldClicks                       = big.NewInt(1 << 13)
-	adCampaignFieldCompletedRegistrationValue   = big.NewInt(1 << 14)
-	adCampaignFieldCompletedRegistrations       = big.NewInt(1 << 15)
-	adCampaignFieldContactValue                 = big.NewInt(1 << 16)
-	adCampaignFieldContacts                     = big.NewInt(1 << 17)
-	adCampaignFieldCostPerAddedToCart           = big.NewInt(1 << 18)
-	adCampaignFieldCostPerClick                 = big.NewInt(1 << 19)
-	adCampaignFieldCostPerCompletedRegistration = big.NewInt(1 << 20)
-	adCampaignFieldCostPerContact               = big.NewInt(1 << 21)
-	adCampaignFieldCostPerLead                  = big.NewInt(1 << 22)
-	adCampaignFieldCostPerMille                 = big.NewInt(1 << 23)
-	adCampaignFieldCostPerPurchase              = big.NewInt(1 << 24)
-	adCampaignFieldCostPerResult                = big.NewInt(1 << 25)
-	adCampaignFieldCostPerSchedule              = big.NewInt(1 << 26)
-	adCampaignFieldCostPerSubmittedApplication  = big.NewInt(1 << 27)
-	adCampaignFieldCostPerUniqueClick           = big.NewInt(1 << 28)
-	adCampaignFieldCostPerViewedContent         = big.NewInt(1 << 29)
-	adCampaignFieldCreatedAt                    = big.NewInt(1 << 30)
-	adCampaignFieldCustomConversions            = big.NewInt(1 << 31)
-	adCampaignFieldCustomEventCounts            = big.NewInt(1 << 32)
-	adCampaignFieldCustomEventValues            = big.NewInt(1 << 33)
-	adCampaignFieldDeliverySchedule             = big.NewInt(1 << 34)
-	adCampaignFieldDeliveryStatus               = big.NewInt(1 << 35)
-	adCampaignFieldDesiredCostPerResult         = big.NewInt(1 << 36)
-	adCampaignFieldEffectiveBudgetAmount        = big.NewInt(1 << 37)
-	adCampaignFieldEndsAt                       = big.NewInt(1 << 38)
-	adCampaignFieldFrequency                    = big.NewInt(1 << 39)
-	adCampaignFieldID                           = big.NewInt(1 << 40)
-	adCampaignFieldImpressions                  = big.NewInt(1 << 41)
-	adCampaignFieldIssues                       = big.NewInt(1 << 42)
-	adCampaignFieldLeadValue                    = big.NewInt(1 << 43)
-	adCampaignFieldLeads                        = big.NewInt(1 << 44)
-	adCampaignFieldLinkClicks                   = big.NewInt(1 << 45)
-	adCampaignFieldNextScheduleChangeAt         = big.NewInt(1 << 46)
-	adCampaignFieldObjective                    = big.NewInt(1 << 47)
-	adCampaignFieldPurchaseValue                = big.NewInt(1 << 48)
-	adCampaignFieldPurchases                    = big.NewInt(1 << 49)
-	adCampaignFieldReach                        = big.NewInt(1 << 50)
-	adCampaignFieldResultEvent                  = big.NewInt(1 << 51)
-	adCampaignFieldResultEventName              = big.NewInt(1 << 52)
-	adCampaignFieldResults                      = big.NewInt(1 << 53)
-	adCampaignFieldReturnOnAdSpend              = big.NewInt(1 << 54)
-	adCampaignFieldScheduleValue                = big.NewInt(1 << 55)
-	adCampaignFieldSchedules                    = big.NewInt(1 << 56)
-	adCampaignFieldSpecialAdCategories          = big.NewInt(1 << 57)
-	adCampaignFieldSpend                        = big.NewInt(1 << 58)
-	adCampaignFieldSpendCurrency                = big.NewInt(1 << 59)
-	adCampaignFieldStartsAt                     = big.NewInt(1 << 60)
-	adCampaignFieldStatus                       = big.NewInt(1 << 61)
-	adCampaignFieldSubmittedApplicationValue    = big.NewInt(1 << 62)
-	adCampaignFieldSubmittedApplications        = big.NewInt(0).Lsh(big.NewInt(1), 63)
-	adCampaignFieldTargetCostPerResult          = big.NewInt(0).Lsh(big.NewInt(1), 64)
-	adCampaignFieldTargetResultEvent            = big.NewInt(0).Lsh(big.NewInt(1), 65)
-	adCampaignFieldTitle                        = big.NewInt(0).Lsh(big.NewInt(1), 66)
-	adCampaignFieldUniqueClickThroughRate       = big.NewInt(0).Lsh(big.NewInt(1), 67)
-	adCampaignFieldUniqueClicks                 = big.NewInt(0).Lsh(big.NewInt(1), 68)
-	adCampaignFieldUpdatedAt                    = big.NewInt(0).Lsh(big.NewInt(1), 69)
-	adCampaignFieldViewedContentValue           = big.NewInt(0).Lsh(big.NewInt(1), 70)
-	adCampaignFieldViewedContents               = big.NewInt(0).Lsh(big.NewInt(1), 71)
+	adCampaignFieldComments                     = big.NewInt(1 << 14)
+	adCampaignFieldCompletedRegistrationValue   = big.NewInt(1 << 15)
+	adCampaignFieldCompletedRegistrations       = big.NewInt(1 << 16)
+	adCampaignFieldContactValue                 = big.NewInt(1 << 17)
+	adCampaignFieldContacts                     = big.NewInt(1 << 18)
+	adCampaignFieldCostPerAddedToCart           = big.NewInt(1 << 19)
+	adCampaignFieldCostPerClick                 = big.NewInt(1 << 20)
+	adCampaignFieldCostPerCompletedRegistration = big.NewInt(1 << 21)
+	adCampaignFieldCostPerContact               = big.NewInt(1 << 22)
+	adCampaignFieldCostPerLead                  = big.NewInt(1 << 23)
+	adCampaignFieldCostPerMille                 = big.NewInt(1 << 24)
+	adCampaignFieldCostPerPurchase              = big.NewInt(1 << 25)
+	adCampaignFieldCostPerResult                = big.NewInt(1 << 26)
+	adCampaignFieldCostPerSchedule              = big.NewInt(1 << 27)
+	adCampaignFieldCostPerSubmittedApplication  = big.NewInt(1 << 28)
+	adCampaignFieldCostPerUniqueClick           = big.NewInt(1 << 29)
+	adCampaignFieldCostPerViewedContent         = big.NewInt(1 << 30)
+	adCampaignFieldCreatedAt                    = big.NewInt(1 << 31)
+	adCampaignFieldCustomConversions            = big.NewInt(1 << 32)
+	adCampaignFieldCustomEventCounts            = big.NewInt(1 << 33)
+	adCampaignFieldCustomEventValues            = big.NewInt(1 << 34)
+	adCampaignFieldDeliverySchedule             = big.NewInt(1 << 35)
+	adCampaignFieldDeliveryStatus               = big.NewInt(1 << 36)
+	adCampaignFieldDesiredCostPerResult         = big.NewInt(1 << 37)
+	adCampaignFieldEffectiveBudgetAmount        = big.NewInt(1 << 38)
+	adCampaignFieldEndsAt                       = big.NewInt(1 << 39)
+	adCampaignFieldFrequency                    = big.NewInt(1 << 40)
+	adCampaignFieldID                           = big.NewInt(1 << 41)
+	adCampaignFieldImpressions                  = big.NewInt(1 << 42)
+	adCampaignFieldIssues                       = big.NewInt(1 << 43)
+	adCampaignFieldLeadValue                    = big.NewInt(1 << 44)
+	adCampaignFieldLeads                        = big.NewInt(1 << 45)
+	adCampaignFieldLikes                        = big.NewInt(1 << 46)
+	adCampaignFieldLinkClicks                   = big.NewInt(1 << 47)
+	adCampaignFieldNextScheduleChangeAt         = big.NewInt(1 << 48)
+	adCampaignFieldObjective                    = big.NewInt(1 << 49)
+	adCampaignFieldPurchaseValue                = big.NewInt(1 << 50)
+	adCampaignFieldPurchases                    = big.NewInt(1 << 51)
+	adCampaignFieldReach                        = big.NewInt(1 << 52)
+	adCampaignFieldResultEvent                  = big.NewInt(1 << 53)
+	adCampaignFieldResultEventName              = big.NewInt(1 << 54)
+	adCampaignFieldResults                      = big.NewInt(1 << 55)
+	adCampaignFieldReturnOnAdSpend              = big.NewInt(1 << 56)
+	adCampaignFieldScheduleValue                = big.NewInt(1 << 57)
+	adCampaignFieldSchedules                    = big.NewInt(1 << 58)
+	adCampaignFieldShares                       = big.NewInt(1 << 59)
+	adCampaignFieldSpecialAdCategories          = big.NewInt(1 << 60)
+	adCampaignFieldSpend                        = big.NewInt(1 << 61)
+	adCampaignFieldSpendCurrency                = big.NewInt(1 << 62)
+	adCampaignFieldStartsAt                     = big.NewInt(0).Lsh(big.NewInt(1), 63)
+	adCampaignFieldStatus                       = big.NewInt(0).Lsh(big.NewInt(1), 64)
+	adCampaignFieldSubmittedApplicationValue    = big.NewInt(0).Lsh(big.NewInt(1), 65)
+	adCampaignFieldSubmittedApplications        = big.NewInt(0).Lsh(big.NewInt(1), 66)
+	adCampaignFieldTargetCostPerResult          = big.NewInt(0).Lsh(big.NewInt(1), 67)
+	adCampaignFieldTargetResultEvent            = big.NewInt(0).Lsh(big.NewInt(1), 68)
+	adCampaignFieldTitle                        = big.NewInt(0).Lsh(big.NewInt(1), 69)
+	adCampaignFieldUniqueClickThroughRate       = big.NewInt(0).Lsh(big.NewInt(1), 70)
+	adCampaignFieldUniqueClicks                 = big.NewInt(0).Lsh(big.NewInt(1), 71)
+	adCampaignFieldUpdatedAt                    = big.NewInt(0).Lsh(big.NewInt(1), 72)
+	adCampaignFieldViewedContentValue           = big.NewInt(0).Lsh(big.NewInt(1), 73)
+	adCampaignFieldViewedContents               = big.NewInt(0).Lsh(big.NewInt(1), 74)
 )
 
 // adCampaignNullableFields maps the wire names of AdCampaign's nullable fields (required or optional) to their field bits.
@@ -726,6 +729,8 @@ type AdCampaign struct {
 	ClickThroughRate float64 `json:"click_through_rate" url:"click_through_rate"`
 	// The number of clicks.
 	Clicks float64 `json:"clicks" url:"clicks"`
+	// Comments on the ad in this period, as reported. Zero when none were reported.
+	Comments float64 `json:"comments" url:"comments"`
 	// USD value attributed to complete-registration events. Sums the value sent with each event, normalized to USD; events without a value contribute 0.
 	CompletedRegistrationValue float64 `json:"completed_registration_value" url:"completed_registration_value"`
 	// Whop pixel-attributed complete-registration events, last-click.
@@ -787,6 +792,8 @@ type AdCampaign struct {
 	LeadValue float64 `json:"lead_value" url:"lead_value"`
 	// Whop pixel-attributed leads, last-click.
 	Leads float64 `json:"leads" url:"leads"`
+	// Likes on the ad in this period, as reported. Zero when none were reported.
+	Likes float64 `json:"likes" url:"likes"`
 	// Page views on your destination from people who clicked the ad, recorded by the Whop pixel. Counted the same way on every ad platform.
 	LinkClicks float64 `json:"link_clicks" url:"link_clicks"`
 	// When the campaign next turns on or off for its `delivery_schedule`, as an ISO 8601 timestamp. While it's off, `delivery_status` is `off_schedule` and Whop pauses the campaign. `null` when it has no schedule.
@@ -810,7 +817,9 @@ type AdCampaign struct {
 	// USD value attributed to schedule events. Sums the value sent with each event, normalized to USD; events without a value contribute 0.
 	ScheduleValue float64 `json:"schedule_value" url:"schedule_value"`
 	// Whop pixel-attributed schedule events, last-click.
-	Schedules           float64                             `json:"schedules" url:"schedules"`
+	Schedules float64 `json:"schedules" url:"schedules"`
+	// Shares of the ad in this period, as reported. Zero when none were reported.
+	Shares              float64                             `json:"shares" url:"shares"`
 	SpecialAdCategories []AdCampaignSpecialAdCategoriesItem `json:"special_ad_categories" url:"special_ad_categories"`
 	// The amount charged, in spend_currency.
 	Spend float64 `json:"spend" url:"spend"`
@@ -944,6 +953,13 @@ func (a *AdCampaign) GetClicks() float64 {
 		return 0
 	}
 	return a.Clicks
+}
+
+func (a *AdCampaign) GetComments() float64 {
+	if a == nil {
+		return 0
+	}
+	return a.Comments
 }
 
 func (a *AdCampaign) GetCompletedRegistrationValue() float64 {
@@ -1163,6 +1179,13 @@ func (a *AdCampaign) GetLeads() float64 {
 	return a.Leads
 }
 
+func (a *AdCampaign) GetLikes() float64 {
+	if a == nil {
+		return 0
+	}
+	return a.Likes
+}
+
 func (a *AdCampaign) GetLinkClicks() float64 {
 	if a == nil {
 		return 0
@@ -1245,6 +1268,13 @@ func (a *AdCampaign) GetSchedules() float64 {
 		return 0
 	}
 	return a.Schedules
+}
+
+func (a *AdCampaign) GetShares() float64 {
+	if a == nil {
+		return 0
+	}
+	return a.Shares
 }
 
 func (a *AdCampaign) GetSpecialAdCategories() []AdCampaignSpecialAdCategoriesItem {
@@ -1466,6 +1496,13 @@ func (a *AdCampaign) SetClicks(clicks float64) {
 	a.require(adCampaignFieldClicks)
 }
 
+// SetComments sets the Comments field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AdCampaign) SetComments(comments float64) {
+	a.Comments = comments
+	a.require(adCampaignFieldComments)
+}
+
 // SetCompletedRegistrationValue sets the CompletedRegistrationValue field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
 func (a *AdCampaign) SetCompletedRegistrationValue(completedRegistrationValue float64) {
@@ -1683,6 +1720,13 @@ func (a *AdCampaign) SetLeads(leads float64) {
 	a.require(adCampaignFieldLeads)
 }
 
+// SetLikes sets the Likes field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AdCampaign) SetLikes(likes float64) {
+	a.Likes = likes
+	a.require(adCampaignFieldLikes)
+}
+
 // SetLinkClicks sets the LinkClicks field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
 func (a *AdCampaign) SetLinkClicks(linkClicks float64) {
@@ -1765,6 +1809,13 @@ func (a *AdCampaign) SetScheduleValue(scheduleValue float64) {
 func (a *AdCampaign) SetSchedules(schedules float64) {
 	a.Schedules = schedules
 	a.require(adCampaignFieldSchedules)
+}
+
+// SetShares sets the Shares field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AdCampaign) SetShares(shares float64) {
+	a.Shares = shares
+	a.require(adCampaignFieldShares)
 }
 
 // SetSpecialAdCategories sets the SpecialAdCategories field and marks it as non-optional;

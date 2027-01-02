@@ -131761,7 +131761,7 @@ func TestSettersPaymentQr(t *testing.T) {
 
 	t.Run("SetQrFormat", func(t *testing.T) {
 		obj := &PaymentQr{}
-		var fernTestValueQrFormat *string
+		var fernTestValueQrFormat *PaymentQrQrFormat
 		obj.SetQrFormat(fernTestValueQrFormat)
 		assert.Equal(t, fernTestValueQrFormat, obj.QrFormat)
 		assert.NotNil(t, obj.explicitFields)
@@ -131972,7 +131972,7 @@ func TestGettersPaymentQr(t *testing.T) {
 		t.Parallel()
 		// Arrange
 		obj := &PaymentQr{}
-		var expected *string
+		var expected *PaymentQrQrFormat
 		obj.QrFormat = expected
 
 		// Act & Assert
@@ -132194,7 +132194,7 @@ func TestSettersMarkExplicitPaymentQr(t *testing.T) {
 		t.Parallel()
 		// Arrange
 		obj := &PaymentQr{}
-		var fernTestValueQrFormat *string
+		var fernTestValueQrFormat *PaymentQrQrFormat
 
 		// Act
 		obj.SetQrFormat(fernTestValueQrFormat)
@@ -214752,13 +214752,6 @@ func TestEnumFinancingProviderProvider(t *testing.T) {
 		assert.Equal(t, FinancingProviderProvider("claritypay"), val, "enum value should match expected wire value")
 	})
 
-	t.Run("NewFromString_flex_pay", func(t *testing.T) {
-		t.Parallel()
-		val, err := NewFinancingProviderProviderFromString("flex_pay")
-		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, FinancingProviderProvider("flex_pay"), val, "enum value should match expected wire value")
-	})
-
 	t.Run("NewFromString_Invalid", func(t *testing.T) {
 		_, err := NewFinancingProviderProviderFromString("invalid_value_that_does_not_exist")
 		assert.Error(t, err)
@@ -222314,6 +222307,35 @@ func TestEnumPaymentProviders(t *testing.T) {
 
 	t.Run("Ptr", func(t *testing.T) {
 		val, err := NewPaymentProvidersFromString("stripe")
+		assert.NoError(t, err)
+		ptr := val.Ptr()
+		assert.NotNil(t, ptr)
+		assert.Equal(t, val, *ptr)
+	})
+}
+
+func TestEnumPaymentQrQrFormat(t *testing.T) {
+	t.Run("NewFromString_text", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewPaymentQrQrFormatFromString("text")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, PaymentQrQrFormat("text"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_png_base64", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewPaymentQrQrFormatFromString("png_base64")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, PaymentQrQrFormat("png_base64"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_Invalid", func(t *testing.T) {
+		_, err := NewPaymentQrQrFormatFromString("invalid_value_that_does_not_exist")
+		assert.Error(t, err)
+	})
+
+	t.Run("Ptr", func(t *testing.T) {
+		val, err := NewPaymentQrQrFormatFromString("text")
 		assert.NoError(t, err)
 		ptr := val.Ptr()
 		assert.NotNil(t, ptr)

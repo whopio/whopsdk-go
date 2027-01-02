@@ -182,25 +182,26 @@ var (
 	listMembersRequestFieldUsdTotalSpentMin  = big.NewInt(1 << 10)
 	listMembersRequestFieldUsdTotalSpentMax  = big.NewInt(1 << 11)
 	listMembersRequestFieldMostRecentActions = big.NewInt(1 << 12)
-	listMembersRequestFieldMembershipStatus  = big.NewInt(1 << 13)
-	listMembersRequestFieldProductIDs        = big.NewInt(1 << 14)
-	listMembersRequestFieldVariantIDs        = big.NewInt(1 << 15)
-	listMembersRequestFieldPromoCodeIDs      = big.NewInt(1 << 16)
-	listMembersRequestFieldAffiliateID       = big.NewInt(1 << 17)
-	listMembersRequestFieldBuyerAccountIDs   = big.NewInt(1 << 18)
-	listMembersRequestFieldMetadata          = big.NewInt(1 << 19)
-	listMembersRequestFieldSupportStatus     = big.NewInt(1 << 20)
-	listMembersRequestFieldBanned            = big.NewInt(1 << 21)
-	listMembersRequestFieldQuery             = big.NewInt(1 << 22)
-	listMembersRequestFieldCreatedAfter      = big.NewInt(1 << 23)
-	listMembersRequestFieldCreatedBefore     = big.NewInt(1 << 24)
-	listMembersRequestFieldOrder             = big.NewInt(1 << 25)
-	listMembersRequestFieldDirection         = big.NewInt(1 << 26)
-	listMembersRequestFieldFirst             = big.NewInt(1 << 27)
-	listMembersRequestFieldAfter             = big.NewInt(1 << 28)
-	listMembersRequestFieldLast              = big.NewInt(1 << 29)
-	listMembersRequestFieldBefore            = big.NewInt(1 << 30)
-	listMembersRequestFieldIncludeTotalCount = big.NewInt(1 << 31)
+	listMembersRequestFieldInvoiceStatuses   = big.NewInt(1 << 13)
+	listMembersRequestFieldMembershipStatus  = big.NewInt(1 << 14)
+	listMembersRequestFieldProductIDs        = big.NewInt(1 << 15)
+	listMembersRequestFieldVariantIDs        = big.NewInt(1 << 16)
+	listMembersRequestFieldPromoCodeIDs      = big.NewInt(1 << 17)
+	listMembersRequestFieldAffiliateID       = big.NewInt(1 << 18)
+	listMembersRequestFieldBuyerAccountIDs   = big.NewInt(1 << 19)
+	listMembersRequestFieldMetadata          = big.NewInt(1 << 20)
+	listMembersRequestFieldSupportStatus     = big.NewInt(1 << 21)
+	listMembersRequestFieldBanned            = big.NewInt(1 << 22)
+	listMembersRequestFieldQuery             = big.NewInt(1 << 23)
+	listMembersRequestFieldCreatedAfter      = big.NewInt(1 << 24)
+	listMembersRequestFieldCreatedBefore     = big.NewInt(1 << 25)
+	listMembersRequestFieldOrder             = big.NewInt(1 << 26)
+	listMembersRequestFieldDirection         = big.NewInt(1 << 27)
+	listMembersRequestFieldFirst             = big.NewInt(1 << 28)
+	listMembersRequestFieldAfter             = big.NewInt(1 << 29)
+	listMembersRequestFieldLast              = big.NewInt(1 << 30)
+	listMembersRequestFieldBefore            = big.NewInt(1 << 31)
+	listMembersRequestFieldIncludeTotalCount = big.NewInt(1 << 32)
 )
 
 type ListMembersRequest struct {
@@ -230,6 +231,8 @@ type ListMembersRequest struct {
 	UsdTotalSpentMax *float64 `json:"-" url:"usd_total_spent_max,omitempty"`
 	// Only return members whose `most_recent_action` is one of these values.
 	MostRecentActions []*ListMembersRequestMostRecentActionsItem `json:"-" url:"most_recent_actions,omitempty"`
+	// Only return members with at least one invoice in one of these statuses. A quote is a `draft` invoice. An overdue invoice is `open`. Legacy invoices do not count. A search that takes over 5 seconds returns a 400. Requires `payment:basic:read`.
+	InvoiceStatuses []*ListMembersRequestInvoiceStatusesItem `json:"-" url:"invoice_statuses,omitempty"`
 	// `active` returns members holding at least one membership that currently grants access; `inactive` returns members holding at least one membership that does not. Combined with `product_ids`, `variant_ids`, or `promo_code_ids`, one membership must match all of them.
 	MembershipStatus *ListMembersRequestMembershipStatus `json:"-" url:"membership_status,omitempty"`
 	// Only return members holding a membership to one of these products, prefixed `prod_`. Unknown IDs match nothing.
@@ -248,7 +251,7 @@ type ListMembersRequest struct {
 	SupportStatus *ListMembersRequestSupportStatus `json:"-" url:"support_status,omitempty"`
 	// `true` returns only members banned from the whole account. `false` returns only members without such a ban. A ban from one product does not count.
 	Banned *bool `json:"-" url:"banned,omitempty"`
-	// Search members by name or username. An exact email address also matches when the credential holds the member:email:read scope.
+	// Search members by name or username. An exact email address also matches when the credential holds the member:email:read scope. A phone number that matches returns only those members when the credential holds the member:phone:read scope. Numbers collected at checkout or imported into member metadata are searched on the account's newest 50,000 members. A phone search that takes over 5 seconds returns a 400, and more than 120 phone searches a minute return a 429.
 	Query *string `json:"-" url:"query,omitempty"`
 	// Only members who joined after this ISO 8601 timestamp.
 	CreatedAfter *string `json:"-" url:"created_after,omitempty"`
@@ -371,6 +374,13 @@ func (l *ListMembersRequest) SetUsdTotalSpentMax(usdTotalSpentMax *float64) {
 func (l *ListMembersRequest) SetMostRecentActions(mostRecentActions []*ListMembersRequestMostRecentActionsItem) {
 	l.MostRecentActions = mostRecentActions
 	l.require(listMembersRequestFieldMostRecentActions)
+}
+
+// SetInvoiceStatuses sets the InvoiceStatuses field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *ListMembersRequest) SetInvoiceStatuses(invoiceStatuses []*ListMembersRequestInvoiceStatusesItem) {
+	l.InvoiceStatuses = invoiceStatuses
+	l.require(listMembersRequestFieldInvoiceStatuses)
 }
 
 // SetMembershipStatus sets the MembershipStatus field and marks it as non-optional;
@@ -2182,6 +2192,28 @@ func NewListMembersRequestDirectionFromString(s string) (ListMembersRequestDirec
 }
 
 func (l ListMembersRequestDirection) Ptr() *ListMembersRequestDirection {
+	return &l
+}
+
+type ListMembersRequestInvoiceStatusesItem string
+
+const (
+	ListMembersRequestInvoiceStatusesItemDraft ListMembersRequestInvoiceStatusesItem = "draft"
+	ListMembersRequestInvoiceStatusesItemOpen  ListMembersRequestInvoiceStatusesItem = "open"
+)
+
+func NewListMembersRequestInvoiceStatusesItemFromString(s string) (ListMembersRequestInvoiceStatusesItem, error) {
+	switch s {
+	case "draft":
+		return ListMembersRequestInvoiceStatusesItemDraft, nil
+	case "open":
+		return ListMembersRequestInvoiceStatusesItemOpen, nil
+	}
+	var t ListMembersRequestInvoiceStatusesItem
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (l ListMembersRequestInvoiceStatusesItem) Ptr() *ListMembersRequestInvoiceStatusesItem {
 	return &l
 }
 

@@ -28,7 +28,7 @@ var (
 )
 
 type CreateAccountsRequest struct {
-	// A saved partner referral link code for this new business account. An existing primary user referral takes priority. Used with user tokens creating top-level accounts.
+	// Code of a partner referral link. The link's partner becomes the new account's partner. The code cannot pay anyone on your platform's team. A code that cannot be used returns a 400 for a new subaccount and has no effect for other accounts. A request that returns an existing subaccount does not change its partner.
 	AffiliateCode *string `json:"affiliate_code,omitempty" url:"-"`
 	// The blueprint App ID, prefixed `app_`. Creates a hosted website for the account and queues its deployment asynchronously; the Account response does not report deployment completion.
 	BlueprintID *string `json:"blueprint_id,omitempty" url:"-"`
@@ -3855,7 +3855,7 @@ var accountPartnerNullableFields = map[string]*big.Int{
 
 type AccountPartner struct {
 	Badges []*UserBadge `json:"badges" url:"badges"`
-	// Email address for contacting the partner. Null when the partner has not added their own email address.
+	// Email address for contacting the partner. Null when the partner has not added their own email address. Also null for a subaccount whose partner came from an `affiliate_code`.
 	Email *string `json:"email,omitempty" url:"email,omitempty"`
 	// User ID, prefixed `user_`.
 	ID string `json:"id" url:"id"`
@@ -3863,7 +3863,7 @@ type AccountPartner struct {
 	Name *string `json:"name,omitempty" url:"name,omitempty"`
 	// Avatar wrapper. Its `url` is always present, and is a generated placeholder when the user set no picture.
 	ProfilePicture *UserProfilePicture `json:"profile_picture" url:"profile_picture"`
-	// Business the partner referred this account on behalf of, when the referral belongs to their team. `null` for a personal referral.
+	// Business the partner referred this account on behalf of, when the referral belongs to their team. `null` for a personal referral. Also `null` for a subaccount whose partner came from an `affiliate_code`.
 	ReferringAccount *AccountSummary `json:"referring_account,omitempty" url:"referring_account,omitempty"`
 	// Public username.
 	Username string `json:"username" url:"username"`
@@ -4337,7 +4337,7 @@ type AccountPaymentControls struct {
 	RestrictedPaymentMethods   []AccountPaymentControlsRestrictedPaymentMethodsItem `json:"restricted_payment_methods" url:"restricted_payment_methods"`
 	// Why pending funds without a settlement date aren't moving yet. `kyc_incomplete`, `pending_information_request`, and `update_payout_profile` are things the merchant can act on. `compliance_review` means a verification the merchant already submitted is being reviewed, so these funds stay pending until it clears. `withdrawals_disabled` means Whop has blocked withdrawals, so these funds cannot become available. `null` when there's no reason to show — still clearing, or held for a reason that isn't named here.
 	UndatedPendingReason *AccountPaymentControlsUndatedPendingReason `json:"undated_pending_reason,omitempty" url:"undated_pending_reason,omitempty"`
-	// How the account's balance automatically withdraws.
+	// How the account's balance automatically withdraws. You can change it with `PATCH /accounts/{id}`.
 	WithdrawalSchedule *AccountWithdrawalScheduleControl `json:"withdrawal_schedule" url:"withdrawal_schedule"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
@@ -7203,12 +7203,14 @@ var (
 	accountWithdrawalScheduleControlFieldDay            = big.NewInt(1 << 0)
 	accountWithdrawalScheduleControlFieldFrequency      = big.NewInt(1 << 1)
 	accountWithdrawalScheduleControlFieldNextPayoutDate = big.NewInt(1 << 2)
+	accountWithdrawalScheduleControlFieldPayoutMethodID = big.NewInt(1 << 3)
 )
 
 // accountWithdrawalScheduleControlNullableFields maps the wire names of AccountWithdrawalScheduleControl's nullable fields (required or optional) to their field bits.
 var accountWithdrawalScheduleControlNullableFields = map[string]*big.Int{
 	"day":              accountWithdrawalScheduleControlFieldDay,
 	"next_payout_date": accountWithdrawalScheduleControlFieldNextPayoutDate,
+	"payout_method_id": accountWithdrawalScheduleControlFieldPayoutMethodID,
 }
 
 type AccountWithdrawalScheduleControl struct {
@@ -7218,6 +7220,8 @@ type AccountWithdrawalScheduleControl struct {
 	Frequency AccountWithdrawalScheduleControlFrequency `json:"frequency" url:"frequency"`
 	// Next date the automatic withdrawal is scheduled to run, as an ISO 8601 date. `null` for `manual` and `daily`, where no single next date applies.
 	NextPayoutDate *string `json:"next_payout_date,omitempty" url:"next_payout_date,omitempty"`
+	// Payout method ID, prefixed `potk_`, that automatic withdrawals pay out to. `null` without the `payout:destination:read` scope, when no payout method is set, or when it can no longer receive payouts.
+	PayoutMethodID *string `json:"payout_method_id,omitempty" url:"payout_method_id,omitempty"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -7245,6 +7249,13 @@ func (a *AccountWithdrawalScheduleControl) GetNextPayoutDate() *string {
 		return nil
 	}
 	return a.NextPayoutDate
+}
+
+func (a *AccountWithdrawalScheduleControl) GetPayoutMethodID() *string {
+	if a == nil {
+		return nil
+	}
+	return a.PayoutMethodID
 }
 
 func (a *AccountWithdrawalScheduleControl) GetExtraProperties() map[string]interface{} {
@@ -7282,6 +7293,13 @@ func (a *AccountWithdrawalScheduleControl) SetFrequency(frequency AccountWithdra
 func (a *AccountWithdrawalScheduleControl) SetNextPayoutDate(nextPayoutDate *string) {
 	a.NextPayoutDate = nextPayoutDate
 	a.require(accountWithdrawalScheduleControlFieldNextPayoutDate)
+}
+
+// SetPayoutMethodID sets the PayoutMethodID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AccountWithdrawalScheduleControl) SetPayoutMethodID(payoutMethodID *string) {
+	a.PayoutMethodID = payoutMethodID
+	a.require(accountWithdrawalScheduleControlFieldPayoutMethodID)
 }
 
 func (a *AccountWithdrawalScheduleControl) UnmarshalJSON(data []byte) error {
@@ -10647,14 +10665,17 @@ func (u UpdateAccountsRequestOpengraphImageVariant) Ptr() *UpdateAccountsRequest
 var (
 	updateAccountsRequestPaymentControlsFieldReserve                    = big.NewInt(1 << 0)
 	updateAccountsRequestPaymentControlsFieldResolutionCenterAutoRefund = big.NewInt(1 << 1)
+	updateAccountsRequestPaymentControlsFieldWithdrawalSchedule         = big.NewInt(1 << 2)
 )
 
-// Payment controls to change. Only `resolution_center_auto_refund` and `reserve` can change. Whop ignores the other fields, so you can send back the object from `GET`. `resolution_center_auto_refund` requires the `payment:resolution_center` and `company:balance:read` scopes. `reserve` requires `company:balance:read`.
+// Payment controls to change. Only `resolution_center_auto_refund`, `reserve` and `withdrawal_schedule` can change. Whop ignores the other fields, so you can send back the object from `GET`. `resolution_center_auto_refund` requires the `payment:resolution_center` and `company:balance:read` scopes. `reserve` requires `company:balance:read`. `withdrawal_schedule` requires `company:balance:read`, and `payout:account:update` to change it. Turning automatic withdrawals on, or changing them while on, also requires `payout:withdraw_funds`.
 type UpdateAccountsRequestPaymentControls struct {
 	// Who sets the subaccount's reserve, and the reserve itself. Send `set_by` `platform` with `percentage` to take the reserve, or `set_by` `whop` to hand it back to Whop. Only the platform that covers this subaccount's negative balances can change it, with its API key. Sending back the object from `GET` unchanged, or without `set_by`, changes nothing. A reserve applies to payments from now on and doesn't release funds already in reserve.
 	Reserve *UpdateAccountsRequestPaymentControlsReserve `json:"reserve,omitempty" url:"reserve,omitempty"`
 	// Settings for automatic refunds of Resolution Center cases. Fields you leave out keep their value. A threshold change while `locked` is `true` returns a `403`. You can send back the object from `GET` unchanged.
 	ResolutionCenterAutoRefund *UpdateAccountsRequestPaymentControlsResolutionCenterAutoRefund `json:"resolution_center_auto_refund,omitempty" url:"resolution_center_auto_refund,omitempty"`
+	// How often the account's balance withdraws automatically, and to which payout method. A platform can set it on its subaccounts. Sending back the object from `GET` unchanged changes nothing.
+	WithdrawalSchedule *UpdateAccountsRequestPaymentControlsWithdrawalSchedule `json:"withdrawal_schedule,omitempty" url:"withdrawal_schedule,omitempty"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -10675,6 +10696,13 @@ func (u *UpdateAccountsRequestPaymentControls) GetResolutionCenterAutoRefund() *
 		return nil
 	}
 	return u.ResolutionCenterAutoRefund
+}
+
+func (u *UpdateAccountsRequestPaymentControls) GetWithdrawalSchedule() *UpdateAccountsRequestPaymentControlsWithdrawalSchedule {
+	if u == nil {
+		return nil
+	}
+	return u.WithdrawalSchedule
 }
 
 func (u *UpdateAccountsRequestPaymentControls) GetExtraProperties() map[string]interface{} {
@@ -10705,6 +10733,13 @@ func (u *UpdateAccountsRequestPaymentControls) SetReserve(reserve *UpdateAccount
 func (u *UpdateAccountsRequestPaymentControls) SetResolutionCenterAutoRefund(resolutionCenterAutoRefund *UpdateAccountsRequestPaymentControlsResolutionCenterAutoRefund) {
 	u.ResolutionCenterAutoRefund = resolutionCenterAutoRefund
 	u.require(updateAccountsRequestPaymentControlsFieldResolutionCenterAutoRefund)
+}
+
+// SetWithdrawalSchedule sets the WithdrawalSchedule field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateAccountsRequestPaymentControls) SetWithdrawalSchedule(withdrawalSchedule *UpdateAccountsRequestPaymentControlsWithdrawalSchedule) {
+	u.WithdrawalSchedule = withdrawalSchedule
+	u.require(updateAccountsRequestPaymentControlsFieldWithdrawalSchedule)
 }
 
 func (u *UpdateAccountsRequestPaymentControls) UnmarshalJSON(data []byte) error {
@@ -11219,6 +11254,188 @@ func (u *UpdateAccountsRequestPaymentControlsResolutionCenterAutoRefund) String(
 		return value
 	}
 	return fmt.Sprintf("%#v", u)
+}
+
+var (
+	updateAccountsRequestPaymentControlsWithdrawalScheduleFieldDay            = big.NewInt(1 << 0)
+	updateAccountsRequestPaymentControlsWithdrawalScheduleFieldFrequency      = big.NewInt(1 << 1)
+	updateAccountsRequestPaymentControlsWithdrawalScheduleFieldNextPayoutDate = big.NewInt(1 << 2)
+	updateAccountsRequestPaymentControlsWithdrawalScheduleFieldPayoutMethodID = big.NewInt(1 << 3)
+)
+
+// updateAccountsRequestPaymentControlsWithdrawalScheduleNullableFields maps the wire names of UpdateAccountsRequestPaymentControlsWithdrawalSchedule's nullable fields (required or optional) to their field bits.
+var updateAccountsRequestPaymentControlsWithdrawalScheduleNullableFields = map[string]*big.Int{
+	"day":              updateAccountsRequestPaymentControlsWithdrawalScheduleFieldDay,
+	"next_payout_date": updateAccountsRequestPaymentControlsWithdrawalScheduleFieldNextPayoutDate,
+	"payout_method_id": updateAccountsRequestPaymentControlsWithdrawalScheduleFieldPayoutMethodID,
+}
+
+// How often the account's balance withdraws automatically, and to which payout method. A platform can set it on its subaccounts. Sending back the object from `GET` unchanged changes nothing.
+type UpdateAccountsRequestPaymentControlsWithdrawalSchedule struct {
+	// Day the automatic withdrawal runs on. Required for `weekly`, from `0` (Sunday) to `6` (Saturday). Required for `monthly`, from `1` to `31`. Send it again when you change `frequency`. Whop ignores it for `daily` and `manual`.
+	Day *int `json:"day,omitempty" url:"day,omitempty"`
+	// How often the balance withdraws automatically. `manual` turns automatic withdrawals off.
+	Frequency *UpdateAccountsRequestPaymentControlsWithdrawalScheduleFrequency `json:"frequency,omitempty" url:"frequency,omitempty"`
+	// Read only. Whop ignores it when you send it.
+	NextPayoutDate *string `json:"next_payout_date,omitempty" url:"next_payout_date,omitempty"`
+	// Payout method ID, prefixed `potk_`, that automatic withdrawals pay out to. It must be one of the account's own payout methods. Required to turn automatic withdrawals on when the account has no payout method set for them. `null` keeps the current payout method.
+	PayoutMethodID *string `json:"payout_method_id,omitempty" url:"payout_method_id,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (u *UpdateAccountsRequestPaymentControlsWithdrawalSchedule) GetDay() *int {
+	if u == nil {
+		return nil
+	}
+	return u.Day
+}
+
+func (u *UpdateAccountsRequestPaymentControlsWithdrawalSchedule) GetFrequency() *UpdateAccountsRequestPaymentControlsWithdrawalScheduleFrequency {
+	if u == nil {
+		return nil
+	}
+	return u.Frequency
+}
+
+func (u *UpdateAccountsRequestPaymentControlsWithdrawalSchedule) GetNextPayoutDate() *string {
+	if u == nil {
+		return nil
+	}
+	return u.NextPayoutDate
+}
+
+func (u *UpdateAccountsRequestPaymentControlsWithdrawalSchedule) GetPayoutMethodID() *string {
+	if u == nil {
+		return nil
+	}
+	return u.PayoutMethodID
+}
+
+func (u *UpdateAccountsRequestPaymentControlsWithdrawalSchedule) GetExtraProperties() map[string]interface{} {
+	if u == nil {
+		return nil
+	}
+	return u.extraProperties
+}
+
+func (u *UpdateAccountsRequestPaymentControlsWithdrawalSchedule) require(field *big.Int) {
+	next := new(big.Int)
+	if u.explicitFields != nil {
+		next.Set(u.explicitFields)
+	}
+	next.Or(next, field)
+	u.explicitFields = next
+}
+
+// SetDay sets the Day field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateAccountsRequestPaymentControlsWithdrawalSchedule) SetDay(day *int) {
+	u.Day = day
+	u.require(updateAccountsRequestPaymentControlsWithdrawalScheduleFieldDay)
+}
+
+// SetFrequency sets the Frequency field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateAccountsRequestPaymentControlsWithdrawalSchedule) SetFrequency(frequency *UpdateAccountsRequestPaymentControlsWithdrawalScheduleFrequency) {
+	u.Frequency = frequency
+	u.require(updateAccountsRequestPaymentControlsWithdrawalScheduleFieldFrequency)
+}
+
+// SetNextPayoutDate sets the NextPayoutDate field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateAccountsRequestPaymentControlsWithdrawalSchedule) SetNextPayoutDate(nextPayoutDate *string) {
+	u.NextPayoutDate = nextPayoutDate
+	u.require(updateAccountsRequestPaymentControlsWithdrawalScheduleFieldNextPayoutDate)
+}
+
+// SetPayoutMethodID sets the PayoutMethodID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateAccountsRequestPaymentControlsWithdrawalSchedule) SetPayoutMethodID(payoutMethodID *string) {
+	u.PayoutMethodID = payoutMethodID
+	u.require(updateAccountsRequestPaymentControlsWithdrawalScheduleFieldPayoutMethodID)
+}
+
+func (u *UpdateAccountsRequestPaymentControlsWithdrawalSchedule) UnmarshalJSON(data []byte) error {
+	type unmarshaler UpdateAccountsRequestPaymentControlsWithdrawalSchedule
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*u = UpdateAccountsRequestPaymentControlsWithdrawalSchedule(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *u)
+	if err != nil {
+		return err
+	}
+	u.extraProperties = extraProperties
+	presentFields, err := internal.ExplicitFieldsFromJSON(data, updateAccountsRequestPaymentControlsWithdrawalScheduleNullableFields)
+	if err != nil {
+		return err
+	}
+	if presentFields != nil {
+		u.require(presentFields)
+	}
+	u.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (u *UpdateAccountsRequestPaymentControlsWithdrawalSchedule) MarshalJSON() ([]byte, error) {
+	type embed UpdateAccountsRequestPaymentControlsWithdrawalSchedule
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*u),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, u.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (u *UpdateAccountsRequestPaymentControlsWithdrawalSchedule) String() string {
+	if u == nil {
+		return "<nil>"
+	}
+	if len(u.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(u.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(u); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", u)
+}
+
+// How often the balance withdraws automatically. `manual` turns automatic withdrawals off.
+type UpdateAccountsRequestPaymentControlsWithdrawalScheduleFrequency string
+
+const (
+	UpdateAccountsRequestPaymentControlsWithdrawalScheduleFrequencyManual  UpdateAccountsRequestPaymentControlsWithdrawalScheduleFrequency = "manual"
+	UpdateAccountsRequestPaymentControlsWithdrawalScheduleFrequencyWeekly  UpdateAccountsRequestPaymentControlsWithdrawalScheduleFrequency = "weekly"
+	UpdateAccountsRequestPaymentControlsWithdrawalScheduleFrequencyMonthly UpdateAccountsRequestPaymentControlsWithdrawalScheduleFrequency = "monthly"
+	UpdateAccountsRequestPaymentControlsWithdrawalScheduleFrequencyDaily   UpdateAccountsRequestPaymentControlsWithdrawalScheduleFrequency = "daily"
+)
+
+func NewUpdateAccountsRequestPaymentControlsWithdrawalScheduleFrequencyFromString(s string) (UpdateAccountsRequestPaymentControlsWithdrawalScheduleFrequency, error) {
+	switch s {
+	case "manual":
+		return UpdateAccountsRequestPaymentControlsWithdrawalScheduleFrequencyManual, nil
+	case "weekly":
+		return UpdateAccountsRequestPaymentControlsWithdrawalScheduleFrequencyWeekly, nil
+	case "monthly":
+		return UpdateAccountsRequestPaymentControlsWithdrawalScheduleFrequencyMonthly, nil
+	case "daily":
+		return UpdateAccountsRequestPaymentControlsWithdrawalScheduleFrequencyDaily, nil
+	}
+	var t UpdateAccountsRequestPaymentControlsWithdrawalScheduleFrequency
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (u UpdateAccountsRequestPaymentControlsWithdrawalScheduleFrequency) Ptr() *UpdateAccountsRequestPaymentControlsWithdrawalScheduleFrequency {
+	return &u
 }
 
 var (
@@ -12692,7 +12909,7 @@ type UpdateAccountsRequest struct {
 	OtherBusinessDescription *string `json:"other_business_description,omitempty" url:"-"`
 	// The description of the industry type when industry_type is other.
 	OtherIndustryDescription *string `json:"other_industry_description,omitempty" url:"-"`
-	// Payment controls to change. Only `resolution_center_auto_refund` and `reserve` can change. Whop ignores the other fields, so you can send back the object from `GET`. `resolution_center_auto_refund` requires the `payment:resolution_center` and `company:balance:read` scopes. `reserve` requires `company:balance:read`.
+	// Payment controls to change. Only `resolution_center_auto_refund`, `reserve` and `withdrawal_schedule` can change. Whop ignores the other fields, so you can send back the object from `GET`. `resolution_center_auto_refund` requires the `payment:resolution_center` and `company:balance:read` scopes. `reserve` requires `company:balance:read`. `withdrawal_schedule` requires `company:balance:read`, and `payout:account:update` to change it. Turning automatic withdrawals on, or changing them while on, also requires `payout:withdraw_funds`.
 	PaymentControls *UpdateAccountsRequestPaymentControls `json:"payment_controls,omitempty" url:"-"`
 	// The account's privacy policy document. PDF only. Pass a JSON object containing an `id` from [Create File](/api-reference/files/create-file), or `null` to remove it.
 	PrivacyPolicy *UpdateAccountsRequestPrivacyPolicy `json:"privacy_policy,omitempty" url:"-"`

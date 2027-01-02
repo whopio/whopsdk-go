@@ -24891,7 +24891,6 @@ const (
 	FinancingProviderProviderAlma             FinancingProviderProvider = "alma"
 	FinancingProviderProviderSplitit          FinancingProviderProvider = "splitit"
 	FinancingProviderProviderClaritypay       FinancingProviderProvider = "claritypay"
-	FinancingProviderProviderFlexPay          FinancingProviderProvider = "flex_pay"
 )
 
 func NewFinancingProviderProviderFromString(s string) (FinancingProviderProvider, error) {
@@ -24920,8 +24919,6 @@ func NewFinancingProviderProviderFromString(s string) (FinancingProviderProvider
 		return FinancingProviderProviderSplitit, nil
 	case "claritypay":
 		return FinancingProviderProviderClaritypay, nil
-	case "flex_pay":
-		return FinancingProviderProviderFlexPay, nil
 	}
 	var t FinancingProviderProvider
 	return "", fmt.Errorf("%s is not a valid %T", s, t)
@@ -66223,10 +66220,10 @@ type PaymentQr struct {
 	ExpiresAt *string `json:"expires_at,omitempty" url:"expires_at,omitempty"`
 	// An account key the buyer can pay to directly (Colombia's Bre-B llave), for apps that take a key instead of a scan.
 	Key *string `json:"key,omitempty" url:"key,omitempty"`
-	// The QR code's contents, ready to render as a scannable image. `qr_format` says how it is encoded.
+	// The QR code to show the buyer. `qr_format` says how to show it.
 	QrCode *string `json:"qr_code,omitempty" url:"qr_code,omitempty"`
-	// How `qr_code` is encoded.
-	QrFormat *string `json:"qr_format,omitempty" url:"qr_format,omitempty"`
+	// How to show `qr_code`. `text` means draw a QR code from it. `png_base64` means it is a base64-encoded PNG image. Show it as it is. Present whenever `qr_code` is.
+	QrFormat *PaymentQrQrFormat `json:"qr_format,omitempty" url:"qr_format,omitempty"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -66277,7 +66274,7 @@ func (p *PaymentQr) GetQrCode() *string {
 	return p.QrCode
 }
 
-func (p *PaymentQr) GetQrFormat() *string {
+func (p *PaymentQr) GetQrFormat() *PaymentQrQrFormat {
 	if p == nil {
 		return nil
 	}
@@ -66344,7 +66341,7 @@ func (p *PaymentQr) SetQrCode(qrCode *string) {
 
 // SetQrFormat sets the QrFormat field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentQr) SetQrFormat(qrFormat *string) {
+func (p *PaymentQr) SetQrFormat(qrFormat *PaymentQrQrFormat) {
 	p.QrFormat = qrFormat
 	p.require(paymentQrFieldQrFormat)
 }
@@ -66476,6 +66473,29 @@ func (p *PaymentQrInstructions) String() string {
 		return value
 	}
 	return fmt.Sprintf("%#v", p)
+}
+
+// How to show `qr_code`. `text` means draw a QR code from it. `png_base64` means it is a base64-encoded PNG image. Show it as it is. Present whenever `qr_code` is.
+type PaymentQrQrFormat string
+
+const (
+	PaymentQrQrFormatText      PaymentQrQrFormat = "text"
+	PaymentQrQrFormatPngBase64 PaymentQrQrFormat = "png_base64"
+)
+
+func NewPaymentQrQrFormatFromString(s string) (PaymentQrQrFormat, error) {
+	switch s {
+	case "text":
+		return PaymentQrQrFormatText, nil
+	case "png_base64":
+		return PaymentQrQrFormatPngBase64, nil
+	}
+	var t PaymentQrQrFormat
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (p PaymentQrQrFormat) Ptr() *PaymentQrQrFormat {
+	return &p
 }
 
 type PaymentRegisterDiscount struct {

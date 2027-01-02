@@ -1764,6 +1764,14 @@ func TestSettersAdCampaign(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetComments", func(t *testing.T) {
+		obj := &AdCampaign{}
+		var fernTestValueComments float64
+		obj.SetComments(fernTestValueComments)
+		assert.Equal(t, fernTestValueComments, obj.Comments)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 	t.Run("SetCompletedRegistrationValue", func(t *testing.T) {
 		obj := &AdCampaign{}
 		var fernTestValueCompletedRegistrationValue float64
@@ -2012,6 +2020,14 @@ func TestSettersAdCampaign(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetLikes", func(t *testing.T) {
+		obj := &AdCampaign{}
+		var fernTestValueLikes float64
+		obj.SetLikes(fernTestValueLikes)
+		assert.Equal(t, fernTestValueLikes, obj.Likes)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 	t.Run("SetLinkClicks", func(t *testing.T) {
 		obj := &AdCampaign{}
 		var fernTestValueLinkClicks float64
@@ -2105,6 +2121,14 @@ func TestSettersAdCampaign(t *testing.T) {
 		var fernTestValueSchedules float64
 		obj.SetSchedules(fernTestValueSchedules)
 		assert.Equal(t, fernTestValueSchedules, obj.Schedules)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetShares", func(t *testing.T) {
+		obj := &AdCampaign{}
+		var fernTestValueShares float64
+		obj.SetShares(fernTestValueShares)
+		assert.Equal(t, fernTestValueShares, obj.Shares)
 		assert.NotNil(t, obj.explicitFields)
 	})
 
@@ -2621,6 +2645,29 @@ func TestGettersAdCampaign(t *testing.T) {
 			}
 		}()
 		_ = obj.GetClicks() // Should return zero value
+	})
+
+	t.Run("GetComments", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AdCampaign{}
+		var expected float64
+		obj.Comments = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetComments(), "getter should return the property value")
+	})
+
+	t.Run("GetComments_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AdCampaign
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetComments() // Should return zero value
 	})
 
 	t.Run("GetCompletedRegistrationValue", func(t *testing.T) {
@@ -3516,6 +3563,29 @@ func TestGettersAdCampaign(t *testing.T) {
 		_ = obj.GetLeads() // Should return zero value
 	})
 
+	t.Run("GetLikes", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AdCampaign{}
+		var expected float64
+		obj.Likes = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetLikes(), "getter should return the property value")
+	})
+
+	t.Run("GetLikes_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AdCampaign
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetLikes() // Should return zero value
+	})
+
 	t.Run("GetLinkClicks", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
@@ -3840,6 +3910,29 @@ func TestGettersAdCampaign(t *testing.T) {
 			}
 		}()
 		_ = obj.GetSchedules() // Should return zero value
+	})
+
+	t.Run("GetShares", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AdCampaign{}
+		var expected float64
+		obj.Shares = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetShares(), "getter should return the property value")
+	})
+
+	t.Run("GetShares_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AdCampaign
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetShares() // Should return zero value
 	})
 
 	t.Run("GetSpecialAdCategories", func(t *testing.T) {
@@ -4661,6 +4754,37 @@ func TestSettersMarkExplicitAdCampaign(t *testing.T) {
 
 		// Act
 		obj.SetClicks(fernTestValueClicks)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetComments_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AdCampaign{}
+		var fernTestValueComments float64
+
+		// Act
+		obj.SetComments(fernTestValueComments)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -5645,6 +5769,37 @@ func TestSettersMarkExplicitAdCampaign(t *testing.T) {
 		// It verifies that setting a field via setter allows successful JSON round-trip
 	})
 
+	t.Run("SetLikes_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AdCampaign{}
+		var fernTestValueLikes float64
+
+		// Act
+		obj.SetLikes(fernTestValueLikes)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
 	t.Run("SetLinkClicks_MarksExplicit", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
@@ -5994,6 +6149,37 @@ func TestSettersMarkExplicitAdCampaign(t *testing.T) {
 
 		// Act
 		obj.SetSchedules(fernTestValueSchedules)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetShares_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AdCampaign{}
+		var fernTestValueShares float64
+
+		// Act
+		obj.SetShares(fernTestValueShares)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
