@@ -73,6 +73,7 @@ import (
 	memberships "github.com/whopio/whopsdk-go/v2/memberships"
 	messages "github.com/whopio/whopsdk-go/v2/messages"
 	notificationsclient "github.com/whopio/whopsdk-go/v2/notifications/client"
+	oidctrusts "github.com/whopio/whopsdk-go/v2/oidctrusts"
 	option "github.com/whopio/whopsdk-go/v2/option"
 	partnerreferralrequests "github.com/whopio/whopsdk-go/v2/partnerreferralrequests"
 	partnersclient "github.com/whopio/whopsdk-go/v2/partners/client"
@@ -183,6 +184,7 @@ type Whop struct {
 	Memberships              *memberships.Client
 	Messages                 *messages.Client
 	Notifications            *notificationsclient.Client
+	OidcTrusts               *oidctrusts.Client
 	PartnerReferralRequests  *partnerreferralrequests.Client
 	Partners                 *partnersclient.Client
 	PaymentMethodDomains     *paymentmethoddomains.Client
@@ -302,6 +304,7 @@ func NewWhop(opts ...option.RequestOption) *Whop {
 		Memberships:              memberships.NewClient(options),
 		Messages:                 messages.NewClient(options),
 		Notifications:            notificationsclient.NewClient(options),
+		OidcTrusts:               oidctrusts.NewClient(options),
 		PartnerReferralRequests:  partnerreferralrequests.NewClient(options),
 		Partners:                 partnersclient.NewClient(options),
 		PaymentMethodDomains:     paymentmethoddomains.NewClient(options),

@@ -12250,6 +12250,214 @@
       }
     },
     {
+      "id": "62ebb83a-d427-45ec-9524-69870fa99151",
+      "name": "List OIDC trusts - default",
+      "request": {
+        "urlPathTemplate": "/oidc_trusts",
+        "method": "GET",
+        "headers": {
+          "Authorization": {
+            "matches": "Bearer .+"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "{\n  \"data\": [\n    {\n      \"account_id\": \"biz_xxxxxxxxxxxxxx\",\n      \"assumable_role_ids\": [\n        \"aurl_xxxxxxxxxxxxxx\"\n      ],\n      \"audience\": \"https://api.whop.com\",\n      \"claim_conditions\": [\n        {\n          \"claim\": \"environment\",\n          \"match\": \"exact\",\n          \"values\": [\n            \"staging\"\n          ]\n        }\n      ],\n      \"created_at\": \"2026-01-01T12:00:00.000Z\",\n      \"id\": \"oidct_xxxxxxxxxxxxxx\",\n      \"ip_allowlist\": [\n        \"198.51.100.0/24\"\n      ],\n      \"issuer\": \"https://token.actions.githubusercontent.com\",\n      \"name\": \"Renamed CI\",\n      \"subject_patterns\": [\n        {\n          \"match\": \"exact\",\n          \"value\": \"repo:shinetime/deploy:ref:refs/heads/main\"\n        }\n      ],\n      \"updated_at\": \"2026-01-01T12:00:00.000Z\"\n    }\n  ],\n  \"page_info\": {\n    \"end_cursor\": \"end_cursor\",\n    \"has_next_page\": false,\n    \"has_previous_page\": false,\n    \"start_cursor\": \"WyJjdXJzb3IiLDFd\"\n  }\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "62ebb83a-d427-45ec-9524-69870fa99151",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      },
+      "postServeActions": []
+    },
+    {
+      "id": "06b66185-7432-4302-b1c1-337b3b13a43f",
+      "name": "Create an OIDC trust - default",
+      "request": {
+        "urlPathTemplate": "/oidc_trusts",
+        "method": "POST",
+        "headers": {
+          "Authorization": {
+            "matches": "Bearer .+"
+          }
+        }
+      },
+      "response": {
+        "status": 201,
+        "body": "{\n  \"account_id\": \"biz_xxxxxxxxxxxxxx\",\n  \"assumable_role_ids\": [\n    \"aurl_xxxxxxxxxxxxxx\"\n  ],\n  \"audience\": \"https://api.whop.com\",\n  \"claim_conditions\": [\n    {\n      \"claim\": \"environment\",\n      \"match\": \"exact\",\n      \"values\": [\n        \"staging\"\n      ]\n    }\n  ],\n  \"created_at\": \"2026-01-01T12:00:00.000Z\",\n  \"id\": \"oidct_xxxxxxxxxxxxxx\",\n  \"ip_allowlist\": [\n    \"198.51.100.0/24\"\n  ],\n  \"issuer\": \"https://token.actions.githubusercontent.com\",\n  \"name\": \"Renamed CI\",\n  \"subject_patterns\": [\n    {\n      \"match\": \"exact\",\n      \"value\": \"repo:shinetime/deploy:ref:refs/heads/main\"\n    }\n  ],\n  \"updated_at\": \"2026-01-01T12:00:00.000Z\"\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "06b66185-7432-4302-b1c1-337b3b13a43f",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
+      "id": "1c9a8edb-c189-43b0-ac2f-69538a75744d",
+      "name": "List the roles an OIDC trust can assume - default",
+      "request": {
+        "urlPathTemplate": "/oidc_trusts/assumable_roles",
+        "method": "GET",
+        "headers": {
+          "Authorization": {
+            "matches": "Bearer .+"
+          }
+        },
+        "queryParameters": {
+          "account_id": {
+            "equalTo": "account_id"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "{\n  \"data\": [\n    {\n      \"grantable\": true,\n      \"id\": \"aurl_xxxxxxxxxxxxxx\",\n      \"name\": \"deployer\"\n    }\n  ],\n  \"page_info\": {\n    \"end_cursor\": \"end_cursor\",\n    \"has_next_page\": false,\n    \"has_previous_page\": false,\n    \"start_cursor\": \"WyJjdXJzb3IiLDFd\"\n  }\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "1c9a8edb-c189-43b0-ac2f-69538a75744d",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      },
+      "postServeActions": []
+    },
+    {
+      "id": "3de58aad-f70e-4bb8-90fc-9b55b0d9496e",
+      "name": "Retrieve an OIDC trust - default",
+      "request": {
+        "urlPathTemplate": "/oidc_trusts/{id}",
+        "method": "GET",
+        "headers": {
+          "Authorization": {
+            "matches": "Bearer .+"
+          }
+        },
+        "pathParameters": {
+          "id": {
+            "equalTo": "id"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "{\n  \"account_id\": \"biz_xxxxxxxxxxxxxx\",\n  \"assumable_role_ids\": [\n    \"aurl_xxxxxxxxxxxxxx\"\n  ],\n  \"audience\": \"https://api.whop.com\",\n  \"claim_conditions\": [\n    {\n      \"claim\": \"environment\",\n      \"match\": \"exact\",\n      \"values\": [\n        \"staging\"\n      ]\n    }\n  ],\n  \"created_at\": \"2026-01-01T12:00:00.000Z\",\n  \"id\": \"oidct_xxxxxxxxxxxxxx\",\n  \"ip_allowlist\": [\n    \"198.51.100.0/24\"\n  ],\n  \"issuer\": \"https://token.actions.githubusercontent.com\",\n  \"name\": \"Renamed CI\",\n  \"subject_patterns\": [\n    {\n      \"match\": \"exact\",\n      \"value\": \"repo:shinetime/deploy:ref:refs/heads/main\"\n    }\n  ],\n  \"updated_at\": \"2026-01-01T12:00:00.000Z\"\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "3de58aad-f70e-4bb8-90fc-9b55b0d9496e",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
+      "id": "b9647b4a-f83c-47e0-aea2-03e375b4e331",
+      "name": "Delete an OIDC trust - default",
+      "request": {
+        "urlPathTemplate": "/oidc_trusts/{id}",
+        "method": "DELETE",
+        "headers": {
+          "Authorization": {
+            "matches": "Bearer .+"
+          }
+        },
+        "pathParameters": {
+          "id": {
+            "equalTo": "id"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "{\n  \"deleted\": true,\n  \"id\": \"oidct_xxxxxxxxxxxxxx\"\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "b9647b4a-f83c-47e0-aea2-03e375b4e331",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
+      "id": "18a60d9d-3c73-492c-86b5-da01ed378965",
+      "name": "Update an OIDC trust - default",
+      "request": {
+        "urlPathTemplate": "/oidc_trusts/{id}",
+        "method": "PATCH",
+        "headers": {
+          "Authorization": {
+            "matches": "Bearer .+"
+          }
+        },
+        "pathParameters": {
+          "id": {
+            "equalTo": "id"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "{\n  \"account_id\": \"biz_xxxxxxxxxxxxxx\",\n  \"assumable_role_ids\": [\n    \"aurl_xxxxxxxxxxxxxx\"\n  ],\n  \"audience\": \"https://api.whop.com\",\n  \"claim_conditions\": [\n    {\n      \"claim\": \"environment\",\n      \"match\": \"exact\",\n      \"values\": [\n        \"staging\"\n      ]\n    }\n  ],\n  \"created_at\": \"2026-01-01T12:00:00.000Z\",\n  \"id\": \"oidct_xxxxxxxxxxxxxx\",\n  \"ip_allowlist\": [\n    \"198.51.100.0/24\"\n  ],\n  \"issuer\": \"https://token.actions.githubusercontent.com\",\n  \"name\": \"Renamed CI\",\n  \"subject_patterns\": [\n    {\n      \"match\": \"exact\",\n      \"value\": \"repo:shinetime/deploy:ref:refs/heads/main\"\n    }\n  ],\n  \"updated_at\": \"2026-01-01T12:00:00.000Z\"\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "18a60d9d-3c73-492c-86b5-da01ed378965",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
       "id": "2b7fb0ff-a25e-4ea7-bc5f-c09673212678",
       "name": "List partner referral requests - default",
       "request": {
@@ -20882,6 +21090,6 @@
     }
   ],
   "meta": {
-    "total": 584
+    "total": 590
   }
 }

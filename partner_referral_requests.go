@@ -119,7 +119,7 @@ type ListPartnerReferralRequestsRequest struct {
 	TargetUserID *string `json:"-" url:"target_user_id,omitempty"`
 	// Only requests sent by this partner's user ID, prefixed `user_`.
 	PartnerID *string `json:"-" url:"partner_id,omitempty"`
-	// Only the referral links created for memberships on this business's team, prefixed `biz_`. Needs read access to the business: its owner sees every member's links, a manager the links of the people reporting to them, and other members only their own. With `request_type=lead`, it lists your lead offers that count toward this team, plus your personal lead offers.
+	// Only the referral links created for memberships on this business's team, prefixed `biz_`. Needs read access to the business. Its owner sees every member's links. A manager sees the links of the people who report to them, and other members see only their own. With `request_type=lead`, it lists your lead offers that count toward this team, plus your personal lead offers.
 	ReferringAccountID *string `json:"-" url:"referring_account_id,omitempty"`
 	// Only requests with this approval status.
 	Status *ListPartnerReferralRequestsRequestStatus `json:"-" url:"status,omitempty"`

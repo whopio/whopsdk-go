@@ -502,6 +502,12 @@ notifications/topics/notifications_topics_test/notifications_topics_test.go
 notifications/topics/raw_client.go
 notifications/topics_test.go
 notifications_test.go
+oidc_trusts.go
+oidc_trusts_test.go
+oidctrusts/client.go
+oidctrusts/doc.go
+oidctrusts/oidc_trusts_test/oidc_trusts_test.go
+oidctrusts/raw_client.go
 option/request_option.go
 partner_referral_requests.go
 partner_referral_requests_test.go
